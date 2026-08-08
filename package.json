@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "test:m1c": "vitest run src/components/trolley/renderer.test.tsx src/content/catalog.test.ts && playwright test tests/e2e/m1c-renderer.spec.ts",
     "test:m2a": "pnpm db:reset:seeded && pnpm db:test:m2a && vitest run src/lib/guest/assignment.test.ts src/lib/guest/credential.test.ts && playwright test tests/e2e/m2a-guest-warmups.spec.ts",
+    "test:m2b": "pnpm db:reset:seeded && pnpm db:test:m2b && playwright test tests/e2e/m2b-direct-play.spec.ts",
     "test:live:ai": "RUN_LIVE_AI_SMOKE=1 node --env-file=.env.local node_modules/vitest/vitest.mjs run src/lib/ai/live-smoke.test.ts --reporter=verbose",
     "test:live:email": "RUN_LIVE_EMAIL_SMOKE=1 node --env-file=.env.local node_modules/vitest/vitest.mjs run src/lib/email/live-smoke.test.ts --reporter=verbose",
     "scan:secrets": "node scripts/scan-secrets.mjs",
@@ -30,7 +31,8 @@
     "db:smoke": "pnpm db:reset:seeded && supabase migration list --local",
     "db:test:m1b": "supabase test db supabase/tests/m1b_schema_rls.test.sql",
     "db:test:m2a": "supabase test db supabase/tests/m2a_guest_warmups.test.sql",
-    "db:test": "pnpm db:test:m1b && pnpm db:test:m2a",
+    "db:test:m2b": "supabase test db supabase/tests/m2b_direct_play.test.sql",
+    "db:test": "pnpm db:test:m1b && pnpm db:test:m2a && pnpm db:test:m2b",
     "db:verify": "pnpm db:smoke && pnpm db:test",
     "db:status": "supabase status"
   },

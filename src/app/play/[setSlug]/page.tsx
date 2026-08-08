@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 
 import { AgeGate } from "@/components/trolley/age-gate";
 import { AppShell } from "@/components/trolley/app-shell";
+import { DirectDilemmaFlow } from "@/components/trolley/direct-dilemma-flow";
 import { OtherModeLink } from "@/components/trolley/result-shell";
-import { ScenarioHeader } from "@/components/trolley/scenario-header";
 import styles from "@/components/trolley/trolley.module.css";
 import { WarmupFlow } from "@/components/trolley/warmup-flow";
 import { CONTENT_CATALOG } from "@/content/catalog";
@@ -53,20 +53,38 @@ export default async function PlayPage({
     );
   }
 
-  const first = set.dilemmas[0];
+  if (state.kind === "dilemma") {
+    return (
+      <AppShell minimal statusLabel={set.title}>
+        <main className={styles.page}>
+          {state.current === 1 && (
+            <p className={styles.playProvenance}>
+              {state.profileReused ? "Shared warm-up profile reused" : "Four clues saved"}
+            </p>
+          )}
+          <DirectDilemmaFlow
+            current={state.current}
+            dilemma={state.dilemma}
+            draftOption={state.draftOption}
+            draftSequence={state.draftSequence}
+            firstRenderedAt={state.firstRenderedAt}
+            key={state.presentationId}
+            mode={set.mode}
+            optionOrder={state.optionOrder}
+            presentationId={state.presentationId}
+          />
+        </main>
+      </AppShell>
+    );
+  }
+
   return (
     <AppShell minimal statusLabel={set.title}>
       <main className={styles.page}>
-        <section className={styles.readyStage} aria-labelledby="ready-title">
-          <p className={styles.eyebrow}>{state.profileReused ? "Shared warm-up profile reused" : "Four clues saved"}</p>
-          <h1 id="ready-title">Your first dilemma is ready.</h1>
-          <p>{state.profileReused ? "You already gave the AI four clues in the other mode, so you will not repeat them." : "The AI has the warm-up profile it needs. No answer or prediction has been created yet."}</p>
-          <ScenarioHeader asset={first.asset} />
-          <div className={styles.readyCopy}>
-            <strong>Question 1 of 10 · {first.title}</strong>
-            <span>{first.scenario}</span>
-          </div>
-          <p className={styles.trustCopy}>Dilemma choices remain unavailable until the direct-play lock milestone is active.</p>
+        <section className={styles.readyStage} aria-labelledby="direct-complete-title">
+          <p className={styles.eyebrow}>Ten choices locked</p>
+          <h1 id="direct-complete-title">Your decisions are saved.</h1>
+          <p>All ten answers are immutable. The factual AI-disabled result arrives in the next recovery milestone.</p>
         </section>
         <OtherModeLink label={other.title} slug={other.slug} />
       </main>

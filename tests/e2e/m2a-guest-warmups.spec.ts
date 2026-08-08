@@ -37,7 +37,7 @@ test("guest completes one shared warm-up profile and reuses it across modes", as
     }
   }
 
-  await expect(page.getByRole("heading", { name: "Your first dilemma is ready." })).toBeVisible();
+  await expect(page.getByText("Question 1 of 10", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Four clues saved", { exact: true })).toBeVisible();
   await page.goto("/play/social-stakes-v1");
   await expect(page.getByText("already saved in this browser")).toBeVisible();

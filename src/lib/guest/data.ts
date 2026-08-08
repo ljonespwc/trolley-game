@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
-import type { SemanticOption, WarmupQuestion } from "@/content/types";
+import type { DilemmaDefinition, SemanticOption, WarmupQuestion } from "@/content/types";
 import { getServerEnvironment } from "@/lib/env/config";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 
@@ -80,7 +80,19 @@ export type GuestPlayState =
       question: WarmupQuestion;
       optionOrder: readonly [SemanticOption, SemanticOption];
     }
-  | { kind: "ready"; runId: string; profileReused: boolean };
+  | {
+      kind: "dilemma";
+      runId: string;
+      presentationId: string;
+      current: number;
+      dilemma: DilemmaDefinition;
+      optionOrder: readonly [SemanticOption, SemanticOption];
+      draftOption: SemanticOption | null;
+      draftSequence: number;
+      firstRenderedAt: string | null;
+      profileReused: boolean;
+    }
+  | { kind: "direct_complete"; runId: string };
 
 export async function loadGuestPlayState(
   credential: string | undefined,
@@ -91,22 +103,58 @@ export async function loadGuestPlayState(
   if (!guest) return { kind: "none" };
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
   if (!set) return { kind: "none" };
-  const runResult = await client.from("play_runs").select("id,prediction_profile_id,status,created_at")
+  const runResult = await client.from("play_runs").select("id,prediction_profile_id,status,current_position,created_at")
     .eq("guest_session_id", guest.id)
     .eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode])
     .neq("status", "abandoned")
     .maybeSingle();
   if (runResult.error) throw new Error(runResult.error.message);
-  const run = runResult.data as { id: string; prediction_profile_id: string; status: string; created_at: string } | null;
+  const run = runResult.data as {
+    id: string;
+    prediction_profile_id: string;
+    status: string;
+    current_position: number;
+    created_at: string;
+  } | null;
   if (!run) return { kind: "eligible" };
 
   const profile = await requireData<{ status: string; completed_at: string | null }>(
     client.from("prediction_profiles").select("status,completed_at").eq("id", run.prediction_profile_id).single(),
   );
-  if (profile.status === "completed" || run.status === "checkpoint") {
+  if (profile.status === "completed" || run.status === "checkpoint" || run.status === "playing") {
+    if (run.current_position >= 10) return { kind: "direct_complete", runId: run.id };
+    await requireData(client.rpc("prepare_direct_play", {
+      p_guest_session_id: guest.id,
+      p_play_run_id: run.id,
+    }));
+    const presentation = await requireData<{
+      id: string;
+      dilemma_id: string;
+      dilemma_version: number;
+      position: number;
+      option_order_variant: "AB" | "BA";
+      draft_option: SemanticOption | null;
+      draft_sequence: number;
+      first_rendered_at: string | null;
+    }>(client.from("dilemma_presentations")
+      .select("id,dilemma_id,dilemma_version,position,option_order_variant,draft_option,draft_sequence,first_rendered_at")
+      .eq("play_run_id", run.id)
+      .eq("position", run.current_position + 1)
+      .single());
+    const dilemma = set.dilemmas.find(
+      (candidate) => candidate.id === presentation.dilemma_id && candidate.version === presentation.dilemma_version,
+    );
+    if (!dilemma) throw new Error("Prepared dilemma is missing from the versioned catalog.");
     return {
-      kind: "ready",
+      kind: "dilemma",
       runId: run.id,
+      presentationId: presentation.id,
+      current: presentation.position,
+      dilemma,
+      optionOrder: presentation.option_order_variant === "AB" ? ["A", "B"] : ["B", "A"],
+      draftOption: presentation.draft_option,
+      draftSequence: presentation.draft_sequence,
+      firstRenderedAt: presentation.first_rendered_at,
       profileReused: Boolean(profile.completed_at && new Date(run.created_at) >= new Date(profile.completed_at)),
     };
   }
@@ -125,7 +173,7 @@ export async function loadGuestPlayState(
   ]);
   const answered = new Set(responses.map((response) => `${response.profile_question_id}:${response.profile_question_version}`));
   const next = assignments.find((assignment) => !answered.has(`${assignment.profile_question_id}:${assignment.profile_question_version}`));
-  if (!next) return { kind: "ready", runId: run.id, profileReused: false };
+  if (!next) throw new Error("Completed warm-up profile did not advance the run.");
   const question = CONTENT_CATALOG.warmupBank.questions.find(
     (candidate) => candidate.id === next.profile_question_id && candidate.version === next.profile_question_version,
   );

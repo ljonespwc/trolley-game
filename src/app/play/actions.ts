@@ -18,6 +18,25 @@ const answerSchema = z.object({
   semanticOption: z.enum(["A", "B"]),
   idempotencyKey: z.uuid(),
 });
+const visibleSchema = z.object({
+  presentationId: z.uuid(),
+  renderNonce: z.uuid(),
+  idempotencyKey: z.uuid(),
+});
+const draftSchema = z.object({
+  presentationId: z.uuid(),
+  provisionalOption: z.enum(["A", "B"]),
+  draftSequence: z.int().positive(),
+  draftVersion: z.string().min(1).max(64),
+  idempotencyKey: z.uuid(),
+});
+const lockSchema = z.object({
+  presentationId: z.uuid(),
+  finalOption: z.enum(["A", "B"]),
+  displayedFirstRenderedAt: z.iso.datetime({ offset: true }),
+  displayedResponseMs: z.int().nonnegative().nullable(),
+  idempotencyKey: z.uuid(),
+});
 
 export async function startGuestPlayAction(formData: FormData): Promise<never> {
   const setSlug = String(formData.get("setSlug") ?? "");
@@ -87,4 +106,96 @@ export async function submitWarmupAction(input: unknown): Promise<WarmupActionRe
   if (error) return { ok: false, code: error.code === "23505" ? "CONFLICT" : "INVALID_INPUT" };
   const row = (data as Array<{ profile_completed: boolean }> | null)?.[0];
   return { ok: true, completed: row?.profile_completed ?? false };
+}
+
+async function requireGuestForMutation() {
+  const client = createServiceClient();
+  const cookieStore = await cookies();
+  const guest = await resolveGuestCredential(cookieStore.get(GUEST_COOKIE_NAME)?.value, client);
+  return guest ? { client, guest } : null;
+}
+
+export type DilemmaMutationResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; code: "INVALID_INPUT" | "SESSION_EXPIRED" | "ALREADY_LOCKED" | "STALE_DRAFT" };
+
+export async function markDilemmaVisibleAction(input: unknown): Promise<DilemmaMutationResult<{
+  canonicalFirstRenderedAt: string;
+}>> {
+  const parsed = visibleSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
+  const context = await requireGuestForMutation();
+  if (!context) return { ok: false, code: "SESSION_EXPIRED" };
+  const { data, error } = await context.client.rpc("mark_direct_dilemma_visible", {
+    p_guest_session_id: context.guest.id,
+    p_presentation_id: parsed.data.presentationId,
+    p_render_nonce: parsed.data.renderNonce,
+    p_idempotency_key: parsed.data.idempotencyKey,
+  });
+  if (error) return { ok: false, code: "INVALID_INPUT" };
+  const row = (data as Array<{ canonical_first_rendered_at: string }> | null)?.[0];
+  return row
+    ? { ok: true, data: { canonicalFirstRenderedAt: row.canonical_first_rendered_at } }
+    : { ok: false, code: "INVALID_INPUT" };
+}
+
+export async function updateDilemmaDraftAction(input: unknown): Promise<DilemmaMutationResult<{
+  canonicalOption: "A" | "B";
+  draftSequence: number;
+  selectionChangeCount: number;
+}>> {
+  const parsed = draftSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
+  const context = await requireGuestForMutation();
+  if (!context) return { ok: false, code: "SESSION_EXPIRED" };
+  const { data, error } = await context.client.rpc("update_direct_answer_draft", {
+    p_guest_session_id: context.guest.id,
+    p_presentation_id: parsed.data.presentationId,
+    p_provisional_option: parsed.data.provisionalOption,
+    p_draft_sequence: parsed.data.draftSequence,
+    p_draft_version: parsed.data.draftVersion,
+    p_idempotency_key: parsed.data.idempotencyKey,
+  });
+  if (error) return { ok: false, code: error.message.includes("already locked") ? "ALREADY_LOCKED" : "INVALID_INPUT" };
+  const row = (data as Array<{
+    canonical_option: "A" | "B";
+    canonical_draft_sequence: number;
+    selection_change_count: number;
+    stale: boolean;
+  }> | null)?.[0];
+  if (!row) return { ok: false, code: "INVALID_INPUT" };
+  if (row.stale && row.canonical_draft_sequence !== parsed.data.draftSequence) {
+    return { ok: false, code: "STALE_DRAFT" };
+  }
+  return { ok: true, data: {
+    canonicalOption: row.canonical_option,
+    draftSequence: row.canonical_draft_sequence,
+    selectionChangeCount: row.selection_change_count,
+  } };
+}
+
+export async function lockDilemmaAction(input: unknown): Promise<DilemmaMutationResult<{
+  currentPosition: number;
+  runFinished: boolean;
+  responseMs: number | null;
+}>> {
+  const parsed = lockSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
+  const context = await requireGuestForMutation();
+  if (!context) return { ok: false, code: "SESSION_EXPIRED" };
+  const { data, error } = await context.client.rpc("lock_direct_self_answer", {
+    p_guest_session_id: context.guest.id,
+    p_presentation_id: parsed.data.presentationId,
+    p_final_option: parsed.data.finalOption,
+    p_displayed_first_rendered_at: parsed.data.displayedFirstRenderedAt,
+    p_displayed_response_ms: parsed.data.displayedResponseMs,
+    p_idempotency_key: parsed.data.idempotencyKey,
+  });
+  if (error) return { ok: false, code: error.message.includes("already locked") ? "ALREADY_LOCKED" : "INVALID_INPUT" };
+  const row = (data as Array<{ current_position: number; run_finished: boolean; response_ms: number | null }> | null)?.[0];
+  return row ? { ok: true, data: {
+    currentPosition: row.current_position,
+    runFinished: row.run_finished,
+    responseMs: row.response_ms,
+  } } : { ok: false, code: "INVALID_INPUT" };
 }
