@@ -1,7 +1,7 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.2
+**Version:** 1.3
 **Date:** August 8, 2026
 **Product owner:** Lance Jones
 **Product authority:** [Trolley V1 PRD, Version 1.5](trolley-v1-prd.md)
@@ -34,13 +34,13 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 
 ## 3. Operating rules
 
-1. **One milestone at a time.** Completing a milestone does not authorize the next one.
+1. **One milestone at a time.** Work is implemented and verified one milestone at a time. A normal assignment authorizes only its named milestone. The full local-build kickoff may explicitly authorize a dependency-ordered sequence; in that case each exit is a checkpoint and commit before the agent continues.
 2. **Build vertical slices.** Each milestone ends in a coherent behavior that can be run and inspected.
 3. **Use real launch contracts.** Content, schema, scoring, permissions, and states come from versioned sources—not duplicated UI literals.
 4. **Test boundaries as they appear.** Authorization, idempotency, recovery, and provider failure tests are built with the feature they protect.
 5. **No silent product judgment.** Ambiguity, contradiction, unsafe behavior, or material scope change is recorded and escalated.
 6. **Evidence before status.** `Implemented` means code exists; `Verified` requires the milestone's automated and manual evidence.
-7. **Stop at the exit.** The agent updates the ledger and hands off before beginning later work.
+7. **Honor the authorization envelope.** At each exit, update the ledger and create a clean checkpoint. Stop when the current authorization ends; when a full-build kickoff explicitly authorizes the next milestone, continue automatically after verifying its dependencies.
 
 ## 4. Milestone map
 
@@ -48,7 +48,7 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 |---|---|---|---|
 | M0A — Two-mode content contract | Both exact ten-question modes and the shared warm-up bank are buildable | None | Typed manifests match PRD v1.5 and placeholder rules |
 | M0B — Content and final-art release gate | Both modes have pilot base rates and twenty approved setup-only assets | M1C; may run alongside later build | Both pilots and the final art manifest pass release review |
-| M1A — Project and environment foundation | The product has reproducible local, preview, and production-shaped environments | M0A | App, database, CI, configuration, and deployment skeleton run safely |
+| M1A — Project and environment foundation | The product has a reproducible local environment and production-shaped provider boundaries | M0A | App, local database, checks, configuration, and live-AI/local-email boundaries run safely |
 | M1B — Data, authorization, and content foundation | Versioned content and protected records have a stable source of truth | M1A | Migrations, seed, indexes, RLS skeleton, and content validation pass |
 | M1C — Responsive content renderer | Both modes and the shared warm-ups render accessibly from versioned content | M1B | All twenty dilemmas render with the placeholder contract at target sizes |
 | M2A — Mode entry and shared warm-ups | A 16+ visitor chooses a mode and completes or reuses four stable warm-ups | M1C | Mode binding, signed guest, age gate, profile assignment/reuse, autosave, and resume work |
@@ -124,26 +124,26 @@ The critical path is:
 
 ### M1A — Project and environment foundation
 
-**Goal:** Establish the smallest production-shaped Next.js, TypeScript, Supabase, Vercel, OpenAI, and transactional-email foundation required by the PRD.
+**Goal:** Establish the smallest production-shaped Next.js, TypeScript, Supabase, AI-provider, and transactional-email foundation required for the complete local build.
 
 **PRD authority:** Sections 18, 22.3, 25.4; NFR-033 through NFR-035.
 
 **Required work:**
 
 - Create application structure, package scripts, formatting, type-checking, test runners, and CI.
-- Define local, preview, and production environment separation.
+- Define local configuration now and typed preview/production boundaries without provisioning external environments.
 - Add typed environment validation with no secrets in source or client bundles.
-- Establish migration, seed, and deployment paths with rollback conventions.
+- Establish migration, seed, local reset, and future deployment paths with rollback conventions.
 - Add dependency, static-analysis, and secret scanning.
-- Add provider adapters so AI and email failures can be simulated without live calls.
+- Add provider adapters that support the selected live AI provider and allow AI/email failure states to be exercised safely in isolated tests.
 
-**Explicit exclusions:** Product journeys, final schemas, live provider credentials, and production deployment.
+**Explicit exclusions:** Product journeys, final schemas, cloud-resource creation, unbounded provider use beyond the protected foundation smoke test, and production deployment.
 
 **Automated evidence:** Clean install; lint; type-check; unit-test harness; build; migration smoke test; secret scan.
 
-**Manual evidence:** Local setup from a clean checkout and preview-environment smoke test.
+**Manual evidence:** Local setup from a clean checkout, Docker/Supabase health checks, local email-inbox access, protected live-provider smoke test, and provider-disabled fallback smoke test.
 
-**Exit:** A new agent can start the stack from documented commands, produce a preview build, and run CI without hidden local state.
+**Exit:** A new agent can start the local stack from documented commands, run the complete check suite, exercise the configured live AI boundary without exposing secrets, and verify local email plus provider-disabled fallback behavior. Hosted preview and CI-service evidence remain external until separately authorized.
 
 ### M1B — Data, authorization, and content foundation
 
@@ -546,7 +546,7 @@ Every build assignment should state:
 7. **Automated acceptance:** named commands and test cases.
 8. **Manual acceptance:** exact journeys, roles, devices, browsers, and states.
 9. **Evidence to return:** files, migrations, tests, screenshots, logs, and runtime URLs as applicable.
-10. **Stop condition:** update the ledger and stop when the milestone exit is met.
+10. **Checkpoint/stop condition:** update the ledger and commit when the milestone exit is met; stop there unless the assignment explicitly authorizes a continuing milestone sequence.
 
 ## 8. Agent working protocol
 
@@ -561,7 +561,7 @@ For each milestone, the agent must:
 7. Perform the defined manual journeys against a running build.
 8. Update every owned ledger row with implementation, automated, and manual evidence.
 9. Record approved deviations and newly discovered blockers.
-10. Hand off a concise completion report and stop.
+10. Create a concise milestone record and clean commit. Stop if the authorization envelope ends; otherwise continue to the next explicitly authorized milestone after verifying its dependencies.
 
 ## 9. Evidence standard
 
@@ -608,7 +608,7 @@ Use this compact record after every milestone:
 - Ledger rows updated:
 - Deviations approved:
 - Open blockers:
-- Next milestone authorized: No / [explicit authorization]
+- Next milestone authorized: No / [explicit milestone or full-build authorization]
 ```
 
 ## 12. Definition of build-plan success

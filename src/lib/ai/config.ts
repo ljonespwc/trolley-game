@@ -4,7 +4,7 @@ import { z } from "zod";
 
 const aiEnvironmentSchema = z
   .object({
-    AI_PROVIDER: z.enum(["mock", "openai", "gemini"]).default("mock"),
+    AI_PROVIDER: z.enum(["openai", "gemini"]).default("openai"),
     OPENAI_API_KEY: z.string().min(1).optional(),
     OPENAI_PREDICTION_MODEL: z.string().min(1).default("gpt-5.6-luna"),
     GEMINI_API_KEY: z.string().min(1).optional(),

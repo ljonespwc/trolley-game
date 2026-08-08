@@ -4,7 +4,7 @@ This checklist tracks the path from the Golden Three prototype review to the
 complete local Trolley build. It does not replace the PRD, Build Plan, or Build
 Ledger.
 
-## 1. Gameplay review — In progress
+## 1. Gameplay review — Complete for PRD Version 1.5
 
 - Walk through the intended experience from entry through Circles.
 - Discuss and approve changes to warm-ups, dilemma play, timing, reveals,
@@ -25,8 +25,9 @@ Ledger.
   - The actual AI score creates the friend challenge, with a score-free availability fallback.
   - Honest invitation progress separates email delivery and link-share actions from claimed, started, and completed lifecycle states.
   - The relational payoff unlocks only when the invited player completes.
-- Still open: the remaining gameplay review Lance wants to conduct before the
-  first real implementation milestone is authorized.
+- No gameplay decision currently blocks the complete local build. Any later
+  product change must update the PRD first and then be reconciled into the plan
+  and ledger.
 
 ## 2. Update the PRD — Completed for Version 1.5
 
@@ -50,18 +51,21 @@ Ledger.
 - Local functional milestones may use placeholders and explicit scoring
   fixtures; the two pilots and final-art manifest remain public-release gates.
 
-## 4. Complete local infrastructure — Not started
+## 4. Complete local infrastructure — Completed August 8, 2026
 
-- Install and start an approved Docker-compatible runtime.
-- Start and verify the local Supabase stack.
-- Confirm local database, authentication, storage, and email development paths.
+- Installed and started Docker Desktop.
+- Started and verified the lean local Supabase stack.
+- Confirmed local Postgres, authentication, REST, storage, Studio, and Mailpit paths.
+- Synchronized the ignored `.env.local` with the running local Supabase instance.
+- Disabled unused local Realtime, Edge Runtime, and analytics/log services.
 - Keep cloud resources and deployment out of scope unless separately approved.
 
-## 5. Hand off the real build — Not started
+## 5. Hand off the real build — Ready August 8, 2026
 
-- Give the building agent the revised repository instructions and overall goal.
-- Execute one authorized milestone at a time in the same continuing build
-  session where practical.
-- Require verification, evidence, a clean commit, and a review stop after each
-  meaningful phase.
+- Use the copy-paste prompt in `trolley-full-build-kickoff.md` from a fresh task
+  opened in this repository.
+- The prompt explicitly authorizes the complete locally executable milestone
+  sequence while retaining one-milestone-at-a-time implementation.
+- Require verification, ledger evidence, and a clean commit at each checkpoint;
+  the agent continues automatically unless a kickoff stop condition is reached.
 - Treat `prototype/golden-three` as a reference branch, not product authority.

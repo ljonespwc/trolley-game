@@ -8,10 +8,16 @@ Read these files completely before changing product behavior:
 2. `trolley-v1-build-plan.md` — milestone sequencing and execution authority
 3. `trolley-v1-build-ledger.md` — requirement status and evidence
 4. `trolley-product-visual-assets.md` — visual-production direction
+5. `trolley-prd-build-handoff.md` — implementation and evidence protocol
+
+When Lance starts a complete local build using `trolley-full-build-kickoff.md`,
+read that file as the explicit authorization envelope for the named milestones.
 
 If these sources conflict, the PRD wins. Surface the conflict before changing
-state. Work on only the milestone Lance has explicitly authorized and stop at
-its exit condition.
+state. Work only on explicitly authorized milestones. A normal assignment stops
+at its milestone exit. The full-build kickoff explicitly authorizes its listed
+milestones as one continuing sequence: checkpoint, verify, update the ledger,
+commit, and continue until the kickoff's stop condition is reached.
 
 ## Local-first build boundary
 
@@ -23,8 +29,11 @@ its exit condition.
 - Local Supabase is the intended database, authentication, storage, and email
   environment. It runs through the Supabase CLI and a local Docker-compatible
   runtime.
-- Default AI behavior is deterministic and local. Live OpenAI or Gemini calls
-  require an explicit provider selection and a locally configured key.
+- The complete-build authorization uses a real OpenAI or Gemini provider for
+  playable AI predictions. Provider selection remains explicit and server-side,
+  keys remain local, and live calls are kept to the PRD's bounded checkpoints.
+- Test stubs may exercise failures and deterministic contracts, but mocked
+  predictions are not acceptable end-to-end gameplay evidence.
 - Never print, commit, log, or expose secret values.
 
 ## Engineering rules
@@ -34,7 +43,7 @@ its exit condition.
   migrations, and versioned content.
 - Read the relevant local Next.js guidance in `node_modules/next/dist/docs/`
   before using framework APIs that may have changed.
-- Run `pnpm check` before handing off implementation work.
+- Run focused milestone tests and `pnpm check` before every milestone checkpoint.
 - Update only the ledger rows owned by the authorized milestone, with direct
   evidence.
 

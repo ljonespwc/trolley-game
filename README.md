@@ -9,6 +9,15 @@ this scaffold does not indicate that content, visual, pilot, or release gates
 have passed. The complete local build uses coded scenario placeholders until a
 final illustration direction and twenty-image manifest are approved.
 
+## Fresh-agent full build
+
+Open a new Codex task in this folder and paste the prompt from
+[`trolley-full-build-kickoff.md`](trolley-full-build-kickoff.md). That prompt
+authorizes the complete locally executable build as a sequence of verified,
+committed milestones, including bounded live OpenAI or Gemini prediction calls.
+Pilots, final art, cloud resources, unrelated provider spend, legal review, and
+deployment remain outside its authority.
+
 ## Local prerequisites
 
 - Node.js 20.9 or newer

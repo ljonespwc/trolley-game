@@ -1,7 +1,7 @@
 # Trolley V1 PRD Build Handoff
 
 **Status:** Current handoff method for PRD Version 1.5
-**Version:** 1.2
+**Version:** 1.3
 **Date:** August 8, 2026
 **Purpose:** Define how the complete Trolley V1 PRD should be converted into bounded, verifiable implementation work for an AI agent or small engineering team.
 
@@ -9,7 +9,8 @@
 
 ## 1. Core recommendation
 
-Do not hand an agent the full PRD with the instruction “build this.”
+Do not hand an agent the full PRD with only the instruction “build this.” Use
+`trolley-full-build-kickoff.md` when authorizing the complete local build.
 
 The full PRD should remain intact as the authoritative product contract. An execution layer should sit beneath it and translate the contract into dependency-ordered milestones, acceptance tests, and evidence. This prevents a large amount of plausible software from quietly omitting invitation races, privacy boundaries, scoring rules, failure states, or release requirements.
 
@@ -66,7 +67,7 @@ The PRD answers what the product must do. The build plan and ledger may organize
 
 ### 3.3 One milestone at a time
 
-An agent should read the full PRD during orientation, then implement only the currently authorized milestone. It should stop after proving that milestone rather than automatically expanding into the next phase.
+An agent should read the full PRD during orientation and implement one milestone at a time. A normal assignment stops after its authorized milestone. The full local-build kickoff is a distinct explicit authorization for its complete named sequence: after proving and committing one milestone, the agent continues to the next dependency-satisfied milestone without waiting for another prompt.
 
 ### 3.4 Observable exit conditions
 
@@ -310,7 +311,7 @@ For each milestone, the implementation agent should:
 8. Complete the defined manual journey.
 9. Update the build ledger with direct evidence.
 10. Record ambiguities and approved deviations.
-11. Stop before beginning the next milestone.
+11. Stop if the current authorization ends. Under the full local-build kickoff, continue to the next named milestone after its dependencies are verified.
 
 ## 8. Requirements traceability
 
@@ -358,6 +359,7 @@ The implementation must not quietly choose a more convenient product behavior.
 - Build deterministic result rules before polishing result prose.
 - Run authorization tests continuously rather than leaving privacy verification to the final phase.
 - Do not parallelize changes to shared schema or scoring contracts until those contracts are frozen.
+- For a full local build, use real local Supabase/Auth/Storage/Mailpit, a configured live OpenAI or Gemini provider for playable predictions, synthetic base-rate fixtures, and the shared coded scenario placeholder. Provider stubs may cover isolated failure tests but do not count as end-to-end AI evidence. Keep pilots, final art, other cloud resources, legal review, and deployment as explicit external gates.
 
 ## 11. Definition of a successful handoff
 

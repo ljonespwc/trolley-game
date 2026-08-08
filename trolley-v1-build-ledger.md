@@ -1,7 +1,7 @@
 # Trolley V1 Build Ledger
 
 **Status:** Live traceability tracker
-**Version:** 1.2
+**Version:** 1.3
 **Date:** August 8, 2026
 **Product authority:** [Trolley V1 PRD, Version 1.5](trolley-v1-prd.md)
 **Execution authority:** [Trolley V1 Build Plan](trolley-v1-build-plan.md)
@@ -39,7 +39,7 @@ The implementation agent updates only rows affected by the authorized milestone.
 |---|---|---|---|---|
 | M0A | Two-mode build-content contract | None | `In progress` | PRD v1.5 defines both provisional exact sets, shared warm-ups, gameplay contract, and placeholder boundary; typed seed verification remains |
 | M0B | Content and final-art release gate | M1C; may run alongside later build | `Pending content/visual validation` | — |
-| M1A | Project and environment foundation | M0A | `Not started` | — |
+| M1A | Project and environment foundation | M0A | `In progress` | Next.js/pnpm scaffold at `715b3ee`; lean Docker/local Supabase runtime and documentation at `99d68f7`; typed content, CI/scans, migration smoke, and full M1A evidence remain |
 | M1B | Data, authorization, and content foundation | M1A | `Not started` | — |
 | M1C | Responsive two-mode content renderer | M1B | `Not started` | — |
 | M2A | Mode entry and shared warm-ups | M1C | `Not started` | — |
@@ -75,7 +75,7 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 | CT-09 | Section 15 | Both mode manifests, the separate shared warm-up profile, editorial gate, and set invariants are represented in one validated versioned source. | M1B | `Not started` | — | — | — | — |
 | CT-10 | Section 16 | The shared ten-candidate warm-up bank, assignment/reuse rules, and acceptance criteria are versioned independently from mode sets. | M0A | `In progress` | PRD v1.5 Section 16 | — | — | — |
 | CT-11 | Section 17 | The exact twenty dilemmas, two-level labels, mode pacing, placeholder boundary, independent pilots, and later twenty-asset release gate are approved. | M0B | `Pending content/visual validation` | PRD v1.5 supplies provisional exact content and local placeholder contract | — | — | — |
-| CT-12 | Section 18 | Required stack, application boundaries, environment separation, and deployment model are implemented without speculative infrastructure. | M1A | `Not started` | — | — | — | — |
+| CT-12 | Section 18 | Required stack, application boundaries, environment separation, and deployment model are implemented without speculative infrastructure. | M1A | `In progress` | `package.json`; `.env.example`; `src/lib/ai/config.ts`; `supabase/config.toml`; `README.md`; commits `715b3ee`, `99d68f7` | `pnpm check` passed August 8, 2026; Docker 29.6.2 and eight-service local Supabase health smoke passed | Local Studio, REST, Auth, Storage, Postgres, and Mailpit verified August 8, 2026 | — |
 | CT-13 | Section 19 | All required tables, draft/final boundaries, combined-round records, invitation evidence, constraints, versioning, and indexes are implemented and migrated. | M1B | `Not started` | — | — | — | — |
 | CT-14 | Sections 20–21 | Draft and atomic-lock server interfaces, authorization intent, security-definer boundaries, RLS, and token safety are implemented and tested. | M1B | `Not started` | — | — | — | — |
 | CT-15 | Section 22 | Passwordless authentication, required email types, and production deliverability controls meet the contract. | M4B | `Not started` | — | — | — | — |
