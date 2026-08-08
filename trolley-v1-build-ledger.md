@@ -44,7 +44,7 @@ The implementation agent updates only rows affected by the authorized milestone.
 | M1C | Responsive two-mode content renderer | M1B | `Verified` | Equal mode selector, global/focused shells, warm-up and dilemma renderers, one placeholder system, choice semantics, responsive result primitives, and browser evidence recorded by `milestone-handoffs/M1C.md`; `pnpm test:m1c` and `pnpm check` passed August 8, 2026 |
 | M2A | Mode entry and shared warm-ups | M1C | `Verified` | Exact-set guest runs, signed 30-day browser credentials, age attestation, population-balanced immutable warm-up assignment, autosave/resume, and cross-mode profile reuse recorded by `milestone-handoffs/M2A.md`; `pnpm test:m2a`, `pnpm db:verify`, and `pnpm check` passed August 8, 2026 |
 | M2B | Direct provisional selection and commitment | M2A | `Verified` | Ten-question direct play in both modes, persisted drafts, stable count-up timing, explicit immutable first-lock-wins answers, cross-mode isolation, and browser evidence recorded by `milestone-handoffs/M2B.md`; `pnpm test:m2b` and `pnpm check` passed August 8, 2026 |
-| M2C | Recovery and AI-disabled completion | M2B | `Not started` | — |
+| M2C | Recovery and AI-disabled completion | M2B | `Verified` | Refresh/back/reopen/offline/duplicate-tab recovery plus idempotent ten-answer completion and a useful no-email AI-unavailable decision trail recorded by `milestone-handoffs/M2C.md`; `pnpm test:m2c` and `pnpm check` passed August 8, 2026 |
 | M3A | Sealed AI predictions | M2C | `Not started` | — |
 | M3B | Scoring and deterministic results | M3A; M0A | `Not started` | — |
 | M3C | Complete solo Personal and Humanity experience | M3B | `Not started` | — |
@@ -156,9 +156,8 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 
 | Requirement | PRD source | Mandatory behavior | Status | Implementation evidence | Automated evidence | Manual evidence | Deviation |
 |---|---|---|---|---|---|---|---|
-| FR-012 | § 8.2 Global shell | Browser Back or closing with an unsubmitted choice does not corrupt progress; submitted answers remain saved. | `Not started` | Traceability owner corrected from M1C to M2C because the build plan explicitly excludes persistence from M1C and assigns refresh/navigation recovery to M2C | — | — | — |
-| FR-023 | § 9.1 Guest sessions and identity | A guest can see their current result without giving an email. | `Not started` | Traceability owner corrected from M2A to M2C because M2A ends before direct answers and a result exists only after AI-disabled completion | — | — | — |
-| NFR-010 | § 25.2 Reliability | Locked direct answers and invited atomic round locks survive retries/refresh while resumable drafts remain non-counting. | `Not started` | — | — | — | — |
+| FR-012 | § 8.2 Global shell | Browser Back or closing with an unsubmitted choice does not corrupt progress; submitted answers remain saved. | `Verified` | Canonical route state derives from immutable responses plus the one persisted presentation draft/timer; no browser-only answer state determines progress | M2C Playwright covers refresh at question six, home/Back, close/reopen, offline retry, and duplicate tabs; pgTAP proves stale drafts and duplicate locks do not rewrite evidence | Chrome restored question six and its provisional selection after every ordinary navigation interruption | Traceability owner corrected from M1C to M2C because persistence was excluded from M1C |
+| FR-023 | § 9.1 Guest sessions and identity | A guest can see their current result without giving an email. | `Verified` | `complete_direct_run_without_ai`, `loadGuestPlayState`, and `FactualResult` return the exact ten-answer trail from the signed guest session with no identity requirement | M2C pgTAP proves exact-ten/idempotent completion and no invented prediction; Playwright asserts ten rows, reload persistence, and no email input | Desktop and 320px Chrome showed the complete mode-labeled factual result from the guest cookie alone | Traceability owner corrected from M2A to M2C because a result exists only after direct completion |
 
 ### M3A — Sealed AI predictions
 
@@ -266,6 +265,7 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 | Requirement | PRD source | Mandatory behavior | Status | Implementation evidence | Automated evidence | Manual evidence | Deviation |
 |---|---|---|---|---|---|---|---|
 | FR-033 | § 9.2 Warm-up assignment | Another Circle reuses the completed warm-up profile and exact invited-set self answers. | `Not started` | Traceability owner corrected from M2A to M5A because exact invited-set self-answer reuse is exercised only by combined invited play | — | — | — |
+| NFR-010 | § 25.2 Reliability | Locked direct answers and invited atomic round locks survive retries/refresh while resumable drafts remain non-counting. | `Not started` | Direct lock/draft recovery is verified by M2B–M2C; final owner corrected from M2C to M5A because the same requirement includes the not-yet-built invited atomic lock | M2B pgTAP and M2C Playwright already prove the direct half | Direct refresh/offline/duplicate-tab journey passed; invited half remains M5A | — |
 | FR-100 | § 9.7 Reuse across circles | If an invited player already completed the exact question-set version, the system reuses their self answers rather than asking them to vote again. | `Not started` | — | — | — | — |
 | FR-101 | § 9.7 Reuse across circles | Before reuse, show the player that their prior choices will remain locked and will be used in this comparison. | `Not started` | — | — | — | — |
 | FR-102 | § 9.7 Reuse across circles | The player must still make fresh friend predictions about the new subject. | `Not started` | — | — | — | — |

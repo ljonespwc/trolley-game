@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AgeGate } from "@/components/trolley/age-gate";
 import { AppShell } from "@/components/trolley/app-shell";
 import { DirectDilemmaFlow } from "@/components/trolley/direct-dilemma-flow";
+import { FactualResult } from "@/components/trolley/factual-result";
 import { OtherModeLink } from "@/components/trolley/result-shell";
 import styles from "@/components/trolley/trolley.module.css";
 import { WarmupFlow } from "@/components/trolley/warmup-flow";
@@ -79,13 +80,9 @@ export default async function PlayPage({
   }
 
   return (
-    <AppShell minimal statusLabel={set.title}>
+    <AppShell statusLabel={set.title}>
       <main className={styles.page}>
-        <section className={styles.readyStage} aria-labelledby="direct-complete-title">
-          <p className={styles.eyebrow}>Ten choices locked</p>
-          <h1 id="direct-complete-title">Your decisions are saved.</h1>
-          <p>All ten answers are immutable. The factual AI-disabled result arrives in the next recovery milestone.</p>
-        </section>
+        <FactualResult answers={state.answers} modeTitle={set.title} />
         <OtherModeLink label={other.title} slug={other.slug} />
       </main>
     </AppShell>

@@ -92,7 +92,15 @@ export type GuestPlayState =
       firstRenderedAt: string | null;
       profileReused: boolean;
     }
-  | { kind: "direct_complete"; runId: string };
+  | {
+      kind: "result";
+      runId: string;
+      answers: readonly {
+        dilemma: DilemmaDefinition;
+        finalOption: SemanticOption;
+        responseMs: number | null;
+      }[];
+    };
 
 export async function loadGuestPlayState(
   credential: string | undefined,
@@ -122,7 +130,30 @@ export async function loadGuestPlayState(
     client.from("prediction_profiles").select("status,completed_at").eq("id", run.prediction_profile_id).single(),
   );
   if (profile.status === "completed" || run.status === "checkpoint" || run.status === "playing") {
-    if (run.current_position >= 10) return { kind: "direct_complete", runId: run.id };
+    if (run.current_position >= 10) {
+      await requireData(client.rpc("complete_direct_run_without_ai", {
+        p_guest_session_id: guest.id,
+        p_play_run_id: run.id,
+      }));
+      const responses = await requireData<Array<{
+        dilemma_id: string;
+        dilemma_version: number;
+        final_option: SemanticOption;
+        response_ms: number | null;
+      }>>(client.from("self_responses")
+        .select("dilemma_id,dilemma_version,final_option,response_ms")
+        .eq("play_run_id", run.id));
+      const byDilemma = new Map(responses.map((response) => [
+        `${response.dilemma_id}:${response.dilemma_version}`,
+        response,
+      ]));
+      const answers = set.dilemmas.map((dilemma) => {
+        const response = byDilemma.get(`${dilemma.id}:${dilemma.version}`);
+        if (!response) throw new Error("Completed run is missing a canonical answer.");
+        return { dilemma, finalOption: response.final_option, responseMs: response.response_ms };
+      });
+      return { kind: "result", runId: run.id, answers };
+    }
     await requireData(client.rpc("prepare_direct_play", {
       p_guest_session_id: guest.id,
       p_play_run_id: run.id,

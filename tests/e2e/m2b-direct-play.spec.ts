@@ -26,7 +26,7 @@ async function chooseAndLock(page: Page, question: number) {
   await expect(page.getByText("Choice locked.", { exact: true })).toBeVisible();
   const acknowledgementMs = performance.now() - startedAt;
   if (question < 10) await expect(page.getByText(`Question ${question + 1} of 10`, { exact: true }).first()).toBeVisible();
-  else await expect(page.getByRole("heading", { name: "Your decisions are saved." })).toBeVisible();
+  else await expect(page.getByRole("heading", { name: "Your ten decisions." })).toBeVisible();
   return acknowledgementMs;
 }
 
@@ -66,7 +66,7 @@ test("desktop guest revises, resumes, times, and locks all ten High Stakes choic
   await page.keyboard.press("Enter");
 
   for (let question = 3; question <= 10; question += 1) await chooseAndLock(page, question);
-  await expect(page.getByRole("heading", { name: "Your decisions are saved." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your ten decisions." })).toBeVisible();
 });
 
 test("320px guest completes all ten Social Stakes choices without urgency or overflow", async ({ page }, testInfo) => {
@@ -82,5 +82,5 @@ test("320px guest completes all ten Social Stakes choices without urgency or ove
   for (let question = 1; question <= 10; question += 1) lockAcknowledgements.push(await chooseAndLock(page, question));
   const measured = lockAcknowledgements.slice(1).sort((a, b) => a - b);
   expect(measured[Math.ceil(measured.length * 0.95) - 1]).toBeLessThanOrEqual(500);
-  await expect(page.getByRole("heading", { name: "Your decisions are saved." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your ten decisions." })).toBeVisible();
 });

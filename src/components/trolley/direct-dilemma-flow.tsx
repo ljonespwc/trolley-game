@@ -57,13 +57,17 @@ export function DirectDilemmaFlow({
     let secondFrame = 0;
     const firstFrame = requestAnimationFrame(() => {
       secondFrame = requestAnimationFrame(async () => {
-        const result = await markDilemmaVisibleAction({
-          presentationId,
-          renderNonce: renderNonceRef.current,
-          idempotencyKey: renderIdempotencyRef.current,
-        });
-        if (!cancelled && result.ok) setCanonicalStart(result.data.canonicalFirstRenderedAt);
-        if (!cancelled && !result.ok) setStatus("The timer could not be recovered. You can still choose and lock an answer.");
+        try {
+          const result = await markDilemmaVisibleAction({
+            presentationId,
+            renderNonce: renderNonceRef.current,
+            idempotencyKey: renderIdempotencyRef.current,
+          });
+          if (!cancelled && result.ok) setCanonicalStart(result.data.canonicalFirstRenderedAt);
+          if (!cancelled && !result.ok) setStatus("The timer could not be recovered. Refresh to retry without losing progress.");
+        } catch {
+          if (!cancelled) setStatus("The timer could not be recovered. Refresh to retry without losing progress.");
+        }
       });
     });
     return () => {
@@ -104,7 +108,7 @@ export function DirectDilemmaFlow({
       } else {
         setStatus("That provisional choice did not save. Choose again or refresh to recover.");
       }
-    });
+    }).catch(() => setStatus("That provisional choice did not save. Choose again or refresh to recover."));
   }
 
   function lockChoice() {
@@ -112,13 +116,19 @@ export function DirectDilemmaFlow({
     const displayedResponseMs = Math.max(0, Date.now() - Date.parse(canonicalStart));
     startLockTransition(async () => {
       setStatus("Locking your choice…");
-      const result = await lockDilemmaAction({
-        presentationId,
-        finalOption: selected,
-        displayedFirstRenderedAt: canonicalStart,
-        displayedResponseMs,
-        idempotencyKey: lockIdempotencyRef.current,
-      });
+      let result: Awaited<ReturnType<typeof lockDilemmaAction>>;
+      try {
+        result = await lockDilemmaAction({
+          presentationId,
+          finalOption: selected,
+          displayedFirstRenderedAt: canonicalStart,
+          displayedResponseMs,
+          idempotencyKey: lockIdempotencyRef.current,
+        });
+      } catch {
+        setStatus("Network interrupted the acknowledgement. It is safe to try the same lock again.");
+        return;
+      }
       if (!result.ok) {
         if (result.code === "ALREADY_LOCKED") router.refresh();
         else setStatus("Your choice did not lock. It is safe to try again.");
