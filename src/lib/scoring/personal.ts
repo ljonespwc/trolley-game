@@ -1,0 +1,97 @@
+import "server-only";
+
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+import type { SemanticOption } from "@/content/types";
+import { requireData } from "@/lib/supabase/service";
+
+export const PERSONAL_SCORE_VERSION = "personal-score-v1";
+
+export type PersonalScoreSummary = Readonly<{
+  snapshotId: string;
+  aiCorrect: number;
+  aiEligible: number;
+  weightedAiScore: number;
+  fixtureComponentCount: number;
+  components: readonly {
+    dilemmaId: string;
+    actualOption: SemanticOption;
+    aiPrediction: SemanticOption | null;
+    aiCorrect: boolean | null;
+    aiWeight: number | null;
+    aiFollowedMajority: boolean | null;
+    difficultyClass: "coin_flip" | "split" | "lopsided";
+    baseRateSource: "fixture" | "pilot" | "production";
+  }[];
+}>;
+
+export async function ensurePersonalManifest(
+  client: SupabaseClient,
+  guestSessionId: string,
+  playRunId: string,
+): Promise<void> {
+  await requireData(client.rpc("freeze_personal_base_rate_manifest", {
+    p_guest_session_id: guestSessionId,
+    p_play_run_id: playRunId,
+  }));
+}
+
+export async function ensurePersonalScore(
+  client: SupabaseClient,
+  guestSessionId: string,
+  playRunId: string,
+): Promise<PersonalScoreSummary> {
+  const rows = await requireData<Array<{
+    snapshot_id: string;
+    ai_correct: number;
+    ai_eligible: number;
+    weighted_ai_score: number | string;
+    fixture_component_count: number;
+  }>>(client.rpc("snapshot_personal_ai_score", {
+    p_guest_session_id: guestSessionId,
+    p_play_run_id: playRunId,
+    p_calculation_version: PERSONAL_SCORE_VERSION,
+  }));
+  const summary = rows[0];
+  if (!summary) throw new Error("Personal score snapshot was not returned.");
+  const components = await requireData<Array<{
+    dilemma_id: string;
+    subject_actual_option: SemanticOption;
+    ai_prediction: SemanticOption | null;
+    ai_correct: boolean | null;
+    ai_weight: number | string | null;
+    ai_followed_majority: boolean | null;
+  }>>(client.from("result_score_components")
+    .select("dilemma_id,subject_actual_option,ai_prediction,ai_correct,ai_weight,ai_followed_majority")
+    .eq("result_score_snapshot_id", summary.snapshot_id));
+  const snapshot = await requireData<{ base_rate_manifest_id: string }>(client.from("result_score_snapshots")
+    .select("base_rate_manifest_id").eq("id", summary.snapshot_id).single());
+  const rates = await requireData<Array<{
+    dilemma_id: string;
+    difficulty_class: "coin_flip" | "split" | "lopsided";
+    source: "fixture" | "pilot" | "production";
+  }>>(client.from("base_rate_manifest_components")
+    .select("dilemma_id,difficulty_class,source").eq("manifest_id", snapshot.base_rate_manifest_id));
+  const byId = new Map(rates.map((rate) => [rate.dilemma_id, rate]));
+  return {
+    snapshotId: summary.snapshot_id,
+    aiCorrect: summary.ai_correct,
+    aiEligible: summary.ai_eligible,
+    weightedAiScore: Number(summary.weighted_ai_score),
+    fixtureComponentCount: summary.fixture_component_count,
+    components: components.map((component) => {
+      const rate = byId.get(component.dilemma_id);
+      if (!rate) throw new Error("Score component is missing its frozen base rate.");
+      return {
+        dilemmaId: component.dilemma_id,
+        actualOption: component.subject_actual_option,
+        aiPrediction: component.ai_prediction,
+        aiCorrect: component.ai_correct,
+        aiWeight: component.ai_weight === null ? null : Number(component.ai_weight),
+        aiFollowedMajority: component.ai_followed_majority,
+        difficultyClass: rate.difficulty_class,
+        baseRateSource: rate.source,
+      };
+    }),
+  };
+}

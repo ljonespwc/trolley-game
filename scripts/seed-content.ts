@@ -4,6 +4,7 @@ import { CONTENT_CATALOG } from "../src/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "../src/content/database-ids";
 import { getContentHashes } from "../src/content/hash-core";
 import { validateContentCatalog } from "../src/content/validate";
+import { LOCAL_FIXTURE_BASE_RATES, LOCAL_FIXTURE_VERSION } from "../src/lib/scoring/fixtures";
 
 function required(name: string): string {
   const value = process.env[name];
@@ -128,6 +129,22 @@ for (const set of catalog.questionSets) {
 }
 
 await expectSuccess(
+  client.from("fixture_base_rates").upsert(
+    catalog.questionSets.flatMap((set) =>
+      LOCAL_FIXTURE_BASE_RATES[set.mode].map((rate) => ({
+        question_set_id: QUESTION_SET_DATABASE_IDS[set.mode],
+        dilemma_id: rate.dilemmaId,
+        dilemma_version: set.dilemmas.find((dilemma) => dilemma.id === rate.dilemmaId)?.version ?? 1,
+        fixture_version: LOCAL_FIXTURE_VERSION,
+        option_a_count: rate.optionACount,
+        option_b_count: rate.optionBCount,
+      })),
+    ),
+    { onConflict: "question_set_id,dilemma_id,dilemma_version,fixture_version" },
+  ),
+);
+
+await expectSuccess(
   client.from("admin_audit_events").insert({
     actor_user_id: null,
     action: "seed_draft_content",
@@ -150,5 +167,5 @@ if (sets.length !== 2 || questions.length !== 10 || dilemmas.length !== 20) {
   throw new Error(`Unexpected seed counts: ${sets.length}/${questions.length}/${dilemmas.length}.`);
 }
 
-console.log("Seeded draft content: 2 sets, 10 warm-ups, 20 dilemmas.");
+console.log("Seeded draft content: 2 sets, 10 warm-ups, 20 dilemmas, 20 local fixture rates.");
 console.log(`Manifest hashes: ${hashes.warmupBank} ${hashes.highStakes} ${hashes.socialStakes}`);

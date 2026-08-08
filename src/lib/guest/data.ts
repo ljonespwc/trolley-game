@@ -8,6 +8,7 @@ import type { DilemmaDefinition, SemanticOption, WarmupQuestion } from "@/conten
 import { getServerEnvironment } from "@/lib/env/config";
 import { ensurePredictionCheckpoint } from "@/lib/ai/predictions";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { ensurePersonalManifest, ensurePersonalScore, type PersonalScoreSummary } from "@/lib/scoring/personal";
 
 import { assignWarmups, hashWarmupAssignment, type WarmupAssignment } from "./assignment";
 import { verifyGuestCredential } from "./credential";
@@ -101,6 +102,7 @@ export type GuestPlayState =
         finalOption: SemanticOption;
         responseMs: number | null;
       }[];
+      score: PersonalScoreSummary;
     };
 
 export async function loadGuestPlayState(
@@ -136,6 +138,7 @@ export async function loadGuestPlayState(
         p_guest_session_id: guest.id,
         p_play_run_id: run.id,
       }));
+      const score = await ensurePersonalScore(client, guest.id, run.id);
       const responses = await requireData<Array<{
         dilemma_id: string;
         dilemma_version: number;
@@ -153,9 +156,12 @@ export async function loadGuestPlayState(
         if (!response) throw new Error("Completed run is missing a canonical answer.");
         return { dilemma, finalOption: response.final_option, responseMs: response.response_ms };
       });
-      return { kind: "result", runId: run.id, answers };
+      return { kind: "result", runId: run.id, answers, score };
     }
-    if (run.current_position === 0) await ensurePredictionCheckpoint(client, guest.id, run.id, set, "A");
+    if (run.current_position === 0) {
+      await ensurePersonalManifest(client, guest.id, run.id);
+      await ensurePredictionCheckpoint(client, guest.id, run.id, set, "A");
+    }
     if (run.current_position === 5) await ensurePredictionCheckpoint(client, guest.id, run.id, set, "B");
     await requireData(client.rpc("prepare_direct_play", {
       p_guest_session_id: guest.id,

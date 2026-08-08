@@ -82,7 +82,7 @@ export default async function PlayPage({
   return (
     <AppShell statusLabel={set.title}>
       <main className={styles.page}>
-        <FactualResult answers={state.answers} modeTitle={set.title} />
+        <FactualResult answers={state.answers} modeTitle={set.title} score={state.score} />
         <OtherModeLink label={other.title} slug={other.slug} />
       </main>
     </AppShell>
