@@ -17,6 +17,7 @@ export type PersonalScoreSummary = Readonly<{
     dilemmaId: string;
     actualOption: SemanticOption;
     aiPrediction: SemanticOption | null;
+    aiConfidence: "low" | "medium" | "high" | null;
     aiCorrect: boolean | null;
     aiWeight: number | null;
     aiFollowedMajority: boolean | null;
@@ -72,7 +73,13 @@ export async function ensurePersonalScore(
     source: "fixture" | "pilot" | "production";
   }>>(client.from("base_rate_manifest_components")
     .select("dilemma_id,difficulty_class,source").eq("manifest_id", snapshot.base_rate_manifest_id));
+  const predictions = await requireData<Array<{
+    dilemma_id: string;
+    confidence: "low" | "medium" | "high" | null;
+    eligible: boolean;
+  }>>(client.from("ai_predictions").select("dilemma_id,confidence,eligible").eq("play_run_id", playRunId));
   const byId = new Map(rates.map((rate) => [rate.dilemma_id, rate]));
+  const predictionById = new Map(predictions.map((prediction) => [prediction.dilemma_id, prediction]));
   return {
     snapshotId: summary.snapshot_id,
     aiCorrect: summary.ai_correct,
@@ -86,6 +93,9 @@ export async function ensurePersonalScore(
         dilemmaId: component.dilemma_id,
         actualOption: component.subject_actual_option,
         aiPrediction: component.ai_prediction,
+        aiConfidence: predictionById.get(component.dilemma_id)?.eligible
+          ? predictionById.get(component.dilemma_id)?.confidence ?? null
+          : null,
         aiCorrect: component.ai_correct,
         aiWeight: component.ai_weight === null ? null : Number(component.ai_weight),
         aiFollowedMajority: component.ai_followed_majority,

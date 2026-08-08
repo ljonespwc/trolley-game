@@ -7,7 +7,7 @@ import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import type { DilemmaDefinition, SemanticOption, WarmupQuestion } from "@/content/types";
 import { getServerEnvironment } from "@/lib/env/config";
 import { ensurePredictionCheckpoint } from "@/lib/ai/predictions";
-import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
 import { ensurePersonalManifest, ensurePersonalScore, type PersonalScoreSummary } from "@/lib/scoring/personal";
 
 import { assignWarmups, hashWarmupAssignment, type WarmupAssignment } from "./assignment";
@@ -95,6 +95,21 @@ export type GuestPlayState =
       profileReused: boolean;
     }
   | {
+      kind: "reveal";
+      runId: string;
+      presentationId: string;
+      current: number;
+      dilemma: DilemmaDefinition;
+      chosenOption: SemanticOption;
+      responseMs: number | null;
+      aiPrediction: SemanticOption | null;
+      aiConfidence: "low" | "medium" | "high" | null;
+      aiCorrect: boolean | null;
+      oddsFact: "played_the_odds" | "against_crowd_right" | null;
+      runningAiCorrect: number;
+      runningAiEligible: number;
+    }
+  | {
       kind: "result";
       runId: string;
       answers: readonly {
@@ -133,6 +148,57 @@ export async function loadGuestPlayState(
     client.from("prediction_profiles").select("status,completed_at").eq("id", run.prediction_profile_id).single(),
   );
   if (profile.status === "completed" || run.status === "checkpoint" || run.status === "playing") {
+    if (run.current_position > 0) {
+      const pending = await optionalData<{
+        id: string;
+        dilemma_id: string;
+        dilemma_version: number;
+        position: number;
+      } | null>(client.from("dilemma_presentations")
+        .select("id,dilemma_id,dilemma_version,position")
+        .eq("play_run_id", run.id)
+        .eq("position", run.current_position)
+        .is("reveal_acknowledged_at", null)
+        .maybeSingle());
+      if (pending) {
+        const [response, prediction, allResponses, allPredictions, manifest] = await Promise.all([
+          requireData<{ final_option: SemanticOption; response_ms: number | null }>(client.from("self_responses")
+            .select("final_option,response_ms").eq("play_run_id", run.id)
+            .eq("dilemma_id", pending.dilemma_id).eq("dilemma_version", pending.dilemma_version).single()),
+          optionalData<{ predicted_option: SemanticOption | null; confidence: "low" | "medium" | "high" | null; eligible: boolean }>(
+            client.from("ai_predictions").select("predicted_option,confidence,eligible").eq("play_run_id", run.id)
+              .eq("dilemma_id", pending.dilemma_id).eq("dilemma_version", pending.dilemma_version).maybeSingle(),
+          ),
+          requireData<Array<{ dilemma_id: string; final_option: SemanticOption }>>(client.from("self_responses")
+            .select("dilemma_id,final_option").eq("play_run_id", run.id)),
+          requireData<Array<{ dilemma_id: string; predicted_option: SemanticOption | null; eligible: boolean }>>(client.from("ai_predictions")
+            .select("dilemma_id,predicted_option,eligible").eq("play_run_id", run.id)),
+          requireData<{ id: string }>(client.from("base_rate_manifests").select("id")
+            .eq("scope", "personal").eq("scope_id", run.id).single()),
+        ]);
+        const rate = await requireData<{ majority_option: SemanticOption }>(client.from("base_rate_manifest_components")
+          .select("majority_option").eq("manifest_id", manifest.id)
+          .eq("dilemma_id", pending.dilemma_id).eq("dilemma_version", pending.dilemma_version).single());
+        const eligiblePrediction = prediction?.eligible ? prediction.predicted_option : null;
+        const actualById = new Map(allResponses.map((item) => [item.dilemma_id, item.final_option]));
+        const eligibleSoFar = allPredictions.filter((item) => item.eligible && actualById.has(item.dilemma_id));
+        const correctSoFar = eligibleSoFar.filter((item) => item.predicted_option === actualById.get(item.dilemma_id)).length;
+        const dilemma = set.dilemmas.find((item) => item.id === pending.dilemma_id && item.version === pending.dilemma_version);
+        if (!dilemma) throw new Error("Reveal dilemma is missing from the versioned catalog.");
+        return {
+          kind: "reveal", runId: run.id, presentationId: pending.id, current: pending.position, dilemma,
+          chosenOption: response.final_option, responseMs: response.response_ms,
+          aiPrediction: eligiblePrediction,
+          aiConfidence: prediction?.eligible ? prediction.confidence : null,
+          aiCorrect: eligiblePrediction ? eligiblePrediction === response.final_option : null,
+          oddsFact: eligiblePrediction === rate.majority_option
+            ? "played_the_odds"
+            : eligiblePrediction === response.final_option ? "against_crowd_right" : null,
+          runningAiCorrect: correctSoFar,
+          runningAiEligible: eligibleSoFar.length,
+        };
+      }
+    }
     if (run.current_position >= 10) {
       await requireData(client.rpc("complete_direct_run_without_ai", {
         p_guest_session_id: guest.id,

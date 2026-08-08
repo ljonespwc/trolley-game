@@ -25,6 +25,8 @@ async function chooseAndLock(page: Page, question: number) {
   await page.getByRole("button", { name: "Lock it in" }).click();
   await expect(page.getByText("Choice locked.", { exact: true })).toBeVisible();
   const acknowledgementMs = performance.now() - startedAt;
+  await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
+  await page.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" }).click();
   if (question < 10) await expect(page.getByText(`Question ${question + 1} of 10`, { exact: true }).first()).toBeVisible();
   else await expect(page.getByRole("heading", { name: "Your ten decisions." })).toBeVisible();
   return acknowledgementMs;
@@ -58,12 +60,17 @@ test("desktop guest revises, resumes, times, and locks all ten High Stakes choic
   expect(beforeReload).toMatch(/^0:0[1-9]$/);
 
   await page.getByRole("button", { name: "Lock it in" }).click();
+  await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
+  await page.getByRole("button", { name: "Next dilemma" }).click();
   await expect(page.getByText("Question 2 of 10", { exact: true }).first()).toBeVisible();
+  await expect(page.locator('[data-semantic-option]').first()).toBeEnabled();
   await page.locator('[data-semantic-option]').first().focus();
   await page.keyboard.press("Enter");
   await expect(page.getByText(/selected provisionally\. Saved\./)).toBeVisible();
   await page.getByRole("button", { name: "Lock it in" }).focus();
   await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
+  await page.getByRole("button", { name: "Next dilemma" }).click();
 
   for (let question = 3; question <= 10; question += 1) await chooseAndLock(page, question);
   await expect(page.getByRole("heading", { name: "Your ten decisions." })).toBeVisible();

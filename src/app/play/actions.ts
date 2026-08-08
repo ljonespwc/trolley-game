@@ -37,6 +37,7 @@ const lockSchema = z.object({
   displayedResponseMs: z.int().nonnegative().nullable(),
   idempotencyKey: z.uuid(),
 });
+const revealSchema = z.object({ presentationId: z.uuid() });
 
 export async function startGuestPlayAction(formData: FormData): Promise<never> {
   const setSlug = String(formData.get("setSlug") ?? "");
@@ -198,4 +199,20 @@ export async function lockDilemmaAction(input: unknown): Promise<DilemmaMutation
     runFinished: row.run_finished,
     responseMs: row.response_ms,
   } } : { ok: false, code: "INVALID_INPUT" };
+}
+
+export async function acknowledgeDirectRevealAction(input: unknown): Promise<DilemmaMutationResult<{
+  runFinished: boolean;
+}>> {
+  const parsed = revealSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
+  const context = await requireGuestForMutation();
+  if (!context) return { ok: false, code: "SESSION_EXPIRED" };
+  const { data, error } = await context.client.rpc("acknowledge_direct_reveal", {
+    p_guest_session_id: context.guest.id,
+    p_presentation_id: parsed.data.presentationId,
+  });
+  if (error) return { ok: false, code: "INVALID_INPUT" };
+  const row = (data as Array<{ run_finished: boolean }> | null)?.[0];
+  return row ? { ok: true, data: { runFinished: row.run_finished } } : { ok: false, code: "INVALID_INPUT" };
 }

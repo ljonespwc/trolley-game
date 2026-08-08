@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AgeGate } from "@/components/trolley/age-gate";
 import { AppShell } from "@/components/trolley/app-shell";
 import { DirectDilemmaFlow } from "@/components/trolley/direct-dilemma-flow";
+import { DirectRoundReveal } from "@/components/trolley/direct-round-reveal";
 import { FactualResult } from "@/components/trolley/factual-result";
 import { OtherModeLink } from "@/components/trolley/result-shell";
 import styles from "@/components/trolley/trolley.module.css";
@@ -79,10 +80,31 @@ export default async function PlayPage({
     );
   }
 
+  if (state.kind === "reveal") {
+    return (
+      <AppShell minimal statusLabel={set.title}>
+        <main className={styles.page}>
+          <DirectRoundReveal
+            aiConfidence={state.aiConfidence}
+            aiCorrect={state.aiCorrect}
+            aiPrediction={state.aiPrediction}
+            chosenOption={state.chosenOption}
+            current={state.current}
+            dilemma={state.dilemma}
+            oddsFact={state.oddsFact}
+            presentationId={state.presentationId}
+            runningAiCorrect={state.runningAiCorrect}
+            runningAiEligible={state.runningAiEligible}
+          />
+        </main>
+      </AppShell>
+    );
+  }
+
   return (
     <AppShell statusLabel={set.title}>
       <main className={styles.page}>
-        <FactualResult answers={state.answers} modeTitle={set.title} score={state.score} />
+        <FactualResult answers={state.answers} modeSlug={set.slug} modeTitle={set.title} score={state.score} />
         <OtherModeLink label={other.title} slug={other.slug} />
       </main>
     </AppShell>

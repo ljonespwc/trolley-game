@@ -17,6 +17,8 @@ async function lockQuestion(page: Page, question: number) {
   await expect(page.getByText(/selected provisionally\. Saved\./)).toBeVisible();
   await page.getByRole("button", { name: "Lock it in" }).click();
   await expect(page.getByText("Choice locked.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
+  await page.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" }).click();
   if (question < 10) await expect(page.getByText(`Question ${question + 1} of 10`, { exact: true }).first()).toBeVisible();
 }
 
@@ -55,6 +57,8 @@ test("guest recovers question six and reaches a no-email AI-unavailable result",
   await expect(page.getByText("Network interrupted the acknowledgement. It is safe to try the same lock again.", { exact: true })).toBeVisible();
   await context.setOffline(false);
   await page.getByRole("button", { name: "Lock it in" }).click();
+  await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
+  await page.getByRole("button", { name: "Next dilemma" }).click();
   await expect(page.getByText("Question 7 of 10", { exact: true }).first()).toBeVisible();
 
   await page.locator('[data-semantic-option]').first().click();
@@ -63,6 +67,8 @@ test("guest recovers question six and reaches a no-email AI-unavailable result",
   await duplicate.goto("/play/high-stakes-v1");
   await expect(duplicate.getByText("Provisional choice restored.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Lock it in" }).click();
+  await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
+  await page.getByRole("button", { name: "Next dilemma" }).click();
   await expect(page.getByText("Question 8 of 10", { exact: true }).first()).toBeVisible();
   await duplicate.getByRole("button", { name: "Lock it in" }).click();
   await expect(duplicate.getByText("Question 8 of 10", { exact: true }).first()).toBeVisible();

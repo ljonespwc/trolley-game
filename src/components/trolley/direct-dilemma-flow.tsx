@@ -44,7 +44,9 @@ export function DirectDilemmaFlow({
   const [draftSaved, setDraftSaved] = useState(Boolean(draftOption));
   const [canonicalStart, setCanonicalStart] = useState(firstRenderedAt);
   const [elapsedMs, setElapsedMs] = useState(0);
-  const [status, setStatus] = useState(draftOption ? "Provisional choice restored." : "Choose a card, then lock it in.");
+  const [status, setStatus] = useState(draftOption
+    ? "Provisional choice restored."
+    : firstRenderedAt ? "Choose a card, then lock it in." : "Preparing the choices and timer…");
   const [isLocking, startLockTransition] = useTransition();
   const sequenceRef = useRef(draftSequence);
   const renderNonceRef = useRef(crypto.randomUUID());
@@ -63,7 +65,10 @@ export function DirectDilemmaFlow({
             renderNonce: renderNonceRef.current,
             idempotencyKey: renderIdempotencyRef.current,
           });
-          if (!cancelled && result.ok) setCanonicalStart(result.data.canonicalFirstRenderedAt);
+          if (!cancelled && result.ok) {
+            setCanonicalStart(result.data.canonicalFirstRenderedAt);
+            setStatus("Choose a card, then lock it in.");
+          }
           if (!cancelled && !result.ok) setStatus("The timer could not be recovered. Refresh to retry without losing progress.");
         } catch {
           if (!cancelled) setStatus("The timer could not be recovered. Refresh to retry without losing progress.");
@@ -165,7 +170,7 @@ export function DirectDilemmaFlow({
               </span>
             </div>
             <ChoicePair
-              disabled={isLocking}
+              disabled={isLocking || !canonicalStart}
               hidePreviewNote
               onSelect={selectOption}
               optionOrder={optionOrder}

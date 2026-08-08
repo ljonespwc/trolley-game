@@ -730,6 +730,57 @@
   outline-offset: 4px;
 }
 
+.resultTabs,
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.resultTabs a,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  color: var(--paper-50);
+  background: rgb(255 255 255 / 4%);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.resultTabs a[aria-current="page"] {
+  border-color: var(--amber-300);
+  color: var(--amber-300);
+}
+
+.resultActions .lockAction {
+  width: auto;
+  margin-top: 0;
+  padding: 0.8rem 1.2rem;
+  text-decoration: none;
+}
+
+.challengeCard {
+  display: grid;
+  gap: 0.9rem;
+  border: 1px solid var(--amber-300);
+  border-radius: 1.25rem;
+  padding: clamp(1.1rem, 4vw, 2rem);
+  background: linear-gradient(135deg, rgb(216 164 66 / 12%), rgb(255 255 255 / 2%));
+}
+
+.challengeCard h2,
+.challengeCard p {
+  margin: 0;
+}
+
 .srOnly {
   position: absolute;
   width: 1px;

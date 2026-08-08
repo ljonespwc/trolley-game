@@ -27,7 +27,9 @@ export function AppShell({
           <Link className={styles.accountControl} href={accountControl.href}>
             {accountControl.label}
           </Link>
-        ) : <span />}
+        ) : (
+          <Link className={styles.accountControl} href="/results">Results</Link>
+        )}
       </header>
       {children}
     </div>

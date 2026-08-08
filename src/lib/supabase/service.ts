@@ -21,3 +21,11 @@ export async function requireData<T>(
   if (data === null) throw new Error("Database operation returned no data.");
   return data;
 }
+
+export async function optionalData<T>(
+  operation: PromiseLike<{ data: T | null; error: { message: string } | null }>,
+): Promise<T | null> {
+  const { data, error } = await operation;
+  if (error) throw new Error(error.message);
+  return data;
+}
