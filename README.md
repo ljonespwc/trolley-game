@@ -40,6 +40,12 @@ pnpm db:stop
 URL, and local email-inbox URL. Put only the required local values in
 `.env.local`; never commit that file.
 
+The Trolley local profile runs Postgres, Auth, REST, Storage, Studio, and the
+development email inbox. Realtime, Supabase Edge Runtime, and Supabase's local
+analytics/log stack are intentionally disabled because V1 assigns those jobs to
+ordinary asynchronous application flows, Next.js server boundaries, and a
+later analytics-provider decision.
+
 ## Verification
 
 ```bash
