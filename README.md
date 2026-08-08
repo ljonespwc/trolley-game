@@ -98,3 +98,10 @@ local seed path:
 ```bash
 pnpm db:smoke
 ```
+
+M1B database verification resets and seeds the real local database, then runs
+the pgTAP schema and owner/member/unrelated-user RLS matrix:
+
+```bash
+pnpm db:verify
+```

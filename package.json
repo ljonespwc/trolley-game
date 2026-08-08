@@ -22,7 +22,11 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:smoke": "supabase db reset && supabase migration list --local",
+    "db:seed": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs scripts/seed-content.ts",
+    "db:reset:seeded": "pnpm db:reset && pnpm db:seed",
+    "db:smoke": "pnpm db:reset:seeded && supabase migration list --local",
+    "db:test": "supabase test db supabase/tests/m1b_schema_rls.test.sql",
+    "db:verify": "pnpm db:smoke && pnpm db:test",
     "db:status": "supabase status"
   },
   "dependencies": {
@@ -48,6 +52,7 @@
     "postcss": "8.5.26",
     "supabase": "2.112.0",
     "tailwindcss": "4.3.3",
+    "tsx": "4.23.11",
     "typescript": "5.9.3",
     "vitest": "4.1.10"
   }
