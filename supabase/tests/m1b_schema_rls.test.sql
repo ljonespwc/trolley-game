@@ -22,8 +22,9 @@ select is(
   (select count(*)::integer from pg_class c join pg_namespace n on n.oid = c.relnamespace
    where n.nspname = 'public' and c.relkind = 'r' and c.relrowsecurity
      and c.relname not like 'schema_migrations%'),
-  33,
-  'RLS is enabled on every M1B public table'
+  (select count(*)::integer from pg_class c join pg_namespace n on n.oid = c.relnamespace
+   where n.nspname = 'public' and c.relkind = 'r' and c.relname not like 'schema_migrations%'),
+  'RLS remains enabled on every public table as later migrations extend the schema'
 );
 
 select is((select count(*)::integer from public.question_sets), 2, 'two question sets seeded');

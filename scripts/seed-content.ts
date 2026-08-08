@@ -1,13 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
 import { CONTENT_CATALOG } from "../src/content/catalog";
+import { QUESTION_SET_DATABASE_IDS } from "../src/content/database-ids";
 import { getContentHashes } from "../src/content/hash-core";
 import { validateContentCatalog } from "../src/content/validate";
-
-const SET_IDS = {
-  high_stakes: "10000000-0000-4000-8000-000000000001",
-  social_stakes: "10000000-0000-4000-8000-000000000002",
-} as const;
 
 function required(name: string): string {
   const value = process.env[name];
@@ -33,7 +29,7 @@ const client = createClient(
 
 const existingSets =
   (await expectSuccess(
-    client.from("question_sets").select("id,status").in("id", Object.values(SET_IDS)),
+    client.from("question_sets").select("id,status").in("id", Object.values(QUESTION_SET_DATABASE_IDS)),
   )) ?? [];
 if (existingSets.some(({ status }) => status === "published" || status === "retired")) {
   throw new Error("The draft seed refuses to overwrite a published or retired set.");
@@ -84,7 +80,7 @@ await expectSuccess(
 await expectSuccess(
   client.from("question_sets").upsert(
     catalog.questionSets.map((set) => ({
-      id: SET_IDS[set.mode],
+      id: QUESTION_SET_DATABASE_IDS[set.mode],
       slug: set.slug,
       version: set.version,
       mode: set.mode,
@@ -102,7 +98,7 @@ await expectSuccess(
 );
 
 for (const set of catalog.questionSets) {
-  const questionSetId = SET_IDS[set.mode];
+  const questionSetId = QUESTION_SET_DATABASE_IDS[set.mode];
   await expectSuccess(
     client.from("question_set_profile_questions").upsert(
       catalog.warmupBank.questions.map((question) => ({

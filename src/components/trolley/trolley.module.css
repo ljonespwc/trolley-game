@@ -548,6 +548,133 @@
   text-underline-offset: 0.25rem;
 }
 
+.ageGate,
+.playStage,
+.readyStage {
+  width: min(42rem, 100%);
+  margin: 0 auto;
+}
+
+.ageGate h1,
+.warmupIntro h1,
+.readyStage h1 {
+  margin: 0.7rem 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+
+.ageGate > p,
+.warmupIntro > p,
+.readyStage > p {
+  color: var(--paper-200);
+  line-height: 1.55;
+}
+
+.contentNote {
+  border-left: 3px solid var(--amber-300);
+  padding-left: 0.9rem;
+}
+
+.ageGate form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.ageCheck {
+  display: flex;
+  min-height: 3.4rem;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.ageCheck input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--amber-300);
+}
+
+.primaryAction {
+  min-height: 3.6rem;
+  border: 0;
+  border-radius: 1rem;
+  color: var(--ink-950);
+  background: var(--amber-300);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 950;
+}
+
+.primaryAction:hover {
+  filter: brightness(1.06);
+}
+
+.primaryAction:focus-visible,
+.ageCheck:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.formError {
+  margin: 0;
+  color: #ff9b86;
+  font-weight: 750;
+}
+
+.trustCopy {
+  color: var(--paper-300) !important;
+  font-size: 0.82rem;
+}
+
+.playStage {
+  display: grid;
+  gap: 2rem;
+}
+
+.warmupIntro {
+  margin-top: 1.5rem;
+}
+
+.warmupActionList {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.warmupActionList .choiceCard:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.readyStage {
+  display: grid;
+  gap: 1rem;
+}
+
+.readyStage .scenarioHeader {
+  margin-top: 1rem;
+  border: 1px solid var(--line-subtle);
+  border-radius: 1.25rem;
+}
+
+.readyCopy {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--paper-200);
+  line-height: 1.55;
+}
+
+.readyCopy strong {
+  color: var(--paper-50);
+  font-size: 1.15rem;
+}
+
 @keyframes ambient-shift {
   from { transform: rotate(-8deg) scale(0.94); }
   to { transform: rotate(10deg) scale(1.06); }

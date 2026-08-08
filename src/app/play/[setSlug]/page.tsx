@@ -1,84 +1,75 @@
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
+import { AgeGate } from "@/components/trolley/age-gate";
 import { AppShell } from "@/components/trolley/app-shell";
-import { DilemmaRenderer } from "@/components/trolley/dilemma-renderer";
-import { OtherModeLink, ResultShell } from "@/components/trolley/result-shell";
-import { WarmupCard } from "@/components/trolley/warmup-card";
+import { OtherModeLink } from "@/components/trolley/result-shell";
+import { ScenarioHeader } from "@/components/trolley/scenario-header";
 import styles from "@/components/trolley/trolley.module.css";
+import { WarmupFlow } from "@/components/trolley/warmup-flow";
 import { CONTENT_CATALOG } from "@/content/catalog";
+import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
+import { loadGuestPlayState } from "@/lib/guest/data";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return CONTENT_CATALOG.questionSets.map((set) => ({ setSlug: set.slug }));
-}
-
-export default async function RendererReviewPage({ params }: { params: Promise<{ setSlug: string }> }) {
+export default async function PlayPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ setSlug: string }>;
+  searchParams: Promise<{ age?: string }>;
+}) {
   const { setSlug } = await params;
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
   if (!set) notFound();
-  const other = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug !== set.slug)!;
-  const warmups = CONTENT_CATALOG.warmupBank.questions.slice(0, 4);
+  const cookieStore = await cookies();
+  const state = await loadGuestPlayState(cookieStore.get(GUEST_COOKIE_NAME)?.value, setSlug);
+  const other = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug !== setSlug)!;
 
-  return (
-    <AppShell minimal statusLabel="Mode review">
-      <main className={styles.page}>
-        <header className={styles.reviewHeader}>
-          <p className={styles.eyebrow}>Local renderer review · no answers are saved</p>
-          <h1>{set.title}</h1>
-          <p className={styles.reviewNotice}>{set.framing} This milestone review renders the exact versioned copy, shared placeholder system, and complete choice-label pairs without starting a gameplay run.</p>
-          <ProgressPreview />
-        </header>
-
-        <section className={styles.warmupSection} aria-labelledby="warmup-heading">
-          <div className={styles.sectionHeading}>
-            <div><p className={styles.eyebrow}>Shared profile</p><h2 className={styles.sectionTitle} id="warmup-heading">Four warm-up slots</h2></div>
-            <p className={styles.sectionMeta}>Bank {CONTENT_CATALOG.warmupBank.version}</p>
-          </div>
-          <div className={styles.warmupGrid}>
-            {warmups.map((question, index) => <WarmupCard key={question.id} question={question} slot={index + 1} />)}
-          </div>
-        </section>
-
-        <section className={styles.dilemmaSection} aria-labelledby="dilemma-heading">
-          <div className={styles.sectionHeading}>
-            <div><p className={styles.eyebrow}>Exact draft catalog</p><h2 className={styles.sectionTitle} id="dilemma-heading">All ten dilemmas</h2></div>
-            <p className={styles.sectionMeta}>Placeholder {set.dilemmas[0].asset.kind === "placeholder" ? set.dilemmas[0].asset.placeholderVersion : "approved"}</p>
-          </div>
-          <div className={styles.dilemmaList}>
-            {set.dilemmas.map((dilemma, index) => (
-              <DilemmaRenderer
-                dilemma={dilemma}
-                key={dilemma.id}
-                mode={set.mode}
-                optionOrder={index % 2 === 0 ? ["A", "B"] : ["B", "A"]}
-              />
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.resultPrimitives} aria-labelledby="results-heading">
-          <div className={styles.sectionHeading}>
-            <div><p className={styles.eyebrow}>Mode-isolated primitives</p><h2 className={styles.sectionTitle} id="results-heading">Result shells</h2></div>
-          </div>
-          <div className={styles.resultGrid}>
-            <ResultShell mode={set.mode} state="locked" title="Your ten choices" />
-            <ResultShell mode={set.mode} state="below_threshold" title="Humanity" />
-          </div>
+  if (state.kind === "none" || state.kind === "eligible") {
+    const query = await searchParams;
+    return (
+      <AppShell>
+        <main className={styles.page}>
+          <AgeGate ageAlreadyConfirmed={state.kind === "eligible"} set={set} showError={query.age === "required"} />
           <OtherModeLink label={other.title} slug={other.slug} />
+        </main>
+      </AppShell>
+    );
+  }
+
+  if (state.kind === "warmup") {
+    return (
+      <AppShell minimal statusLabel={set.title}>
+        <main className={styles.page}>
+          <WarmupFlow
+            current={state.current}
+            key={state.question.id}
+            optionOrder={state.optionOrder}
+            question={state.question}
+            runId={state.runId}
+          />
+        </main>
+      </AppShell>
+    );
+  }
+
+  const first = set.dilemmas[0];
+  return (
+    <AppShell minimal statusLabel={set.title}>
+      <main className={styles.page}>
+        <section className={styles.readyStage} aria-labelledby="ready-title">
+          <p className={styles.eyebrow}>{state.profileReused ? "Shared warm-up profile reused" : "Four clues saved"}</p>
+          <h1 id="ready-title">Your first dilemma is ready.</h1>
+          <p>{state.profileReused ? "You already gave the AI four clues in the other mode, so you will not repeat them." : "The AI has the warm-up profile it needs. No answer or prediction has been created yet."}</p>
+          <ScenarioHeader asset={first.asset} />
+          <div className={styles.readyCopy}>
+            <strong>Question 1 of 10 · {first.title}</strong>
+            <span>{first.scenario}</span>
+          </div>
+          <p className={styles.trustCopy}>Dilemma choices remain unavailable until the direct-play lock milestone is active.</p>
         </section>
+        <OtherModeLink label={other.title} slug={other.slug} />
       </main>
     </AppShell>
-  );
-}
-
-function ProgressPreview() {
-  return (
-    <div className={styles.progress}>
-      <div className={styles.progressLine}><span>Question 6 of 10</span><span>60%</span></div>
-      <div aria-label="Question 6 of 10" aria-valuemax={10} aria-valuemin={1} aria-valuenow={6} className={styles.progressTrack} role="progressbar">
-        <div className={styles.progressFill} style={{ width: "60%" }} />
-      </div>
-    </div>
   );
 }
