@@ -11,7 +11,8 @@ import styles from "@/components/trolley/trolley.module.css";
 import { WarmupFlow } from "@/components/trolley/warmup-flow";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
-import { loadGuestPlayState } from "@/lib/guest/data";
+import { loadGuestPlayState, loadVerifiedResultState } from "@/lib/guest/data";
+import { getVerifiedUser } from "@/lib/auth/server";
 
 export default async function PlayPage({
   params,
@@ -24,7 +25,10 @@ export default async function PlayPage({
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
   if (!set) notFound();
   const cookieStore = await cookies();
-  const state = await loadGuestPlayState(cookieStore.get(GUEST_COOKIE_NAME)?.value, setSlug);
+  const user = await getVerifiedUser();
+  const state = user
+    ? await loadVerifiedResultState(user.id, setSlug)
+    : await loadGuestPlayState(cookieStore.get(GUEST_COOKIE_NAME)?.value, setSlug);
   const other = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug !== setSlug)!;
 
   if (state.kind === "none" || state.kind === "eligible") {
@@ -102,7 +106,7 @@ export default async function PlayPage({
   }
 
   return (
-    <AppShell statusLabel={set.title}>
+    <AppShell accountControl={user ? { href: "/account", label: "Account" } : undefined} statusLabel={set.title}>
       <main className={styles.page}>
         <FactualResult answers={state.answers} modeSlug={set.slug} modeTitle={set.title} score={state.score} />
         <OtherModeLink label={other.title} slug={other.slug} />

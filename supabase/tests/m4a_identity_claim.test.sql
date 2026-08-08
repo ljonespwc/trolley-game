@@ -1,0 +1,61 @@
+begin;
+
+select plan(20);
+
+select ok(not has_function_privilege('anon', 'public.claim_guest_session(uuid,uuid,text,uuid)', 'EXECUTE'), 'anonymous clients cannot claim a guest');
+select ok(not has_function_privilege('authenticated', 'public.claim_guest_session(uuid,uuid,text,uuid)', 'EXECUTE'), 'authenticated clients cannot bypass the server claim boundary');
+select ok(has_function_privilege('service_role', 'public.claim_guest_session(uuid,uuid,text,uuid)', 'EXECUTE'), 'service role mediates verified claims');
+
+insert into auth.users (id,aud,role,email,email_confirmed_at,created_at,updated_at) values
+ ('a1000000-0000-4000-8000-000000000001','authenticated','authenticated','new@trolley.local',now(),now(),now()),
+ ('a1000000-0000-4000-8000-000000000002','authenticated','authenticated','existing@trolley.local',now(),now(),now()),
+ ('a1000000-0000-4000-8000-000000000003','authenticated','authenticated','racer@trolley.local',now(),now(),now());
+
+insert into public.guest_sessions (id,cookie_hash,age_16_confirmed_at,expires_at) values
+ ('a2000000-0000-4000-8000-000000000001',repeat('a',64),now(),now()+interval '30 days'),
+ ('a2000000-0000-4000-8000-000000000002',repeat('b',64),now(),now()+interval '30 days');
+insert into public.prediction_profiles (id,warmup_bank_version,guest_session_id,status,assignment_hash) values
+ ('a3000000-0000-4000-8000-000000000001','trolley-warmups-v1','a2000000-0000-4000-8000-000000000001','completed',repeat('c',64)),
+ ('a3000000-0000-4000-8000-000000000002','trolley-warmups-v1','a2000000-0000-4000-8000-000000000002','completed',repeat('d',64));
+insert into public.play_runs (id,question_set_id,prediction_profile_id,guest_session_id,entry_type,status,current_position,completed_at) values
+ ('a4000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','a3000000-0000-4000-8000-000000000001','a2000000-0000-4000-8000-000000000001','direct','completed',10,now()),
+ ('a4000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000001','a3000000-0000-4000-8000-000000000002','a2000000-0000-4000-8000-000000000002','direct','completed',10,now());
+insert into public.self_responses (play_run_id,guest_session_id,dilemma_id,dilemma_version,source_context,initial_option,final_option,idempotency_key) values
+ ('a4000000-0000-4000-8000-000000000001','a2000000-0000-4000-8000-000000000001','hs01_stranger_caused_v1',1,'direct','A','A',gen_random_uuid()),
+ ('a4000000-0000-4000-8000-000000000002','a2000000-0000-4000-8000-000000000002','hs01_stranger_caused_v1',1,'direct','B','B',gen_random_uuid());
+
+create temporary table first_claim as select * from public.claim_guest_session(
+ 'a2000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000001','New Player','a5000000-0000-4000-8000-000000000001');
+select is((select claimed_run_count from first_claim),1,'fresh account claims its run');
+select is((select duplicate_run_count from first_claim),0,'fresh account has no collision');
+select is((select user_id from public.play_runs where id='a4000000-0000-4000-8000-000000000001'),'a1000000-0000-4000-8000-000000000001'::uuid,'run receives verified identity');
+select is((select user_id from public.self_responses where play_run_id='a4000000-0000-4000-8000-000000000001'),'a1000000-0000-4000-8000-000000000001'::uuid,'canonical answer receives verified identity');
+select is((select display_name from public.profiles where user_id='a1000000-0000-4000-8000-000000000001'),'New Player','claim creates private profile');
+select ok((select claimed_at is not null from public.guest_sessions where id='a2000000-0000-4000-8000-000000000001'),'guest is sealed as claimed');
+
+create temporary table retry_claim as select * from public.claim_guest_session(
+ 'a2000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000001','New Player','a5000000-0000-4000-8000-000000000002');
+select ok((select already_claimed from retry_claim),'same-account retry is idempotent');
+select is((select count(*)::integer from public.guest_claims where guest_session_id='a2000000-0000-4000-8000-000000000001'),1,'retry writes no duplicate claim receipt');
+select throws_ok(
+ $$select * from public.claim_guest_session('a2000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000003','Racer',gen_random_uuid())$$,
+ '42501','guest session already claimed','claim race fails closed for the losing identity');
+
+insert into public.profiles(user_id,display_name) values ('a1000000-0000-4000-8000-000000000002','Existing');
+insert into public.play_runs (id,question_set_id,user_id,entry_type,status,current_position,completed_at) values
+ ('a4000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000002','direct','completed',10,now());
+insert into public.self_responses (play_run_id,user_id,dilemma_id,dilemma_version,source_context,initial_option,final_option,idempotency_key) values
+ ('a4000000-0000-4000-8000-000000000003','a1000000-0000-4000-8000-000000000002','hs01_stranger_caused_v1',1,'direct','A','A',gen_random_uuid());
+create temporary table collision_claim as select * from public.claim_guest_session(
+ 'a2000000-0000-4000-8000-000000000002','a1000000-0000-4000-8000-000000000002','Ignored Rename','a5000000-0000-4000-8000-000000000003');
+select is((select duplicate_run_count from collision_claim),1,'same-set collision is identified');
+select ok(not (select aggregate_eligible from public.play_runs where id='a4000000-0000-4000-8000-000000000002'),'duplicate guest run is non-counting');
+select ok(not (select aggregate_eligible from public.self_responses where play_run_id='a4000000-0000-4000-8000-000000000002'),'duplicate guest vote is non-counting');
+select is((select final_option::text from public.self_responses where play_run_id='a4000000-0000-4000-8000-000000000003'),'A','earlier account answer remains canonical');
+select is((select claimed_duplicate_of_play_run_id from public.play_runs where id='a4000000-0000-4000-8000-000000000002'),'a4000000-0000-4000-8000-000000000003'::uuid,'collision records its canonical run');
+select is((select display_name from public.profiles where user_id='a1000000-0000-4000-8000-000000000002'),'Existing','claim never silently renames an existing profile');
+select is((select count(*)::integer from information_schema.columns where table_schema='public' and column_name='email'),0,'public product tables store no email address column');
+select is((select count(*)::integer from information_schema.columns where table_schema='public' and table_name='guest_claims' and column_name ilike '%token%'),0,'claim receipts contain no authentication token');
+
+select * from finish();
+rollback;

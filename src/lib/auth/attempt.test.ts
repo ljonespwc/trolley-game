@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+
+import { createAuthAttempt, maskEmail, safeNextPath, verifyAuthAttempt } from "./attempt";
+
+const secret = "test-secret-that-is-long-enough";
+
+describe("server-held passwordless attempt", () => {
+  it("normalizes and verifies a signed short-lived attempt", () => {
+    const token = createAuthAttempt({ email: " USER@Example.COM ", displayName: " Lance ", nextPath: "/results?from=save" }, secret, 1_000);
+    expect(verifyAuthAttempt(token, secret, 2_000)).toEqual({
+      email: "user@example.com", displayName: "Lance", nextPath: "/results?from=save", expiresAt: 901_000,
+    });
+  });
+
+  it("rejects tampering, expiry, and external redirects", () => {
+    const token = createAuthAttempt({ email: "user@example.com", displayName: "Lance", nextPath: "https://evil.test" }, secret, 1_000);
+    expect(verifyAuthAttempt(`${token}x`, secret, 2_000)).toBeNull();
+    expect(verifyAuthAttempt(token, secret, 902_000)).toBeNull();
+    expect(safeNextPath("//evil.test/path")).toBe("/results");
+    expect(safeNextPath("/play/high-stakes-v1")).toBe("/play/high-stakes-v1");
+  });
+
+  it("masks email without returning the complete address", () => {
+    expect(maskEmail("lance@example.com")).toBe("l****@e***.com");
+    expect(maskEmail("lance@example.com")).not.toContain("example");
+  });
+});

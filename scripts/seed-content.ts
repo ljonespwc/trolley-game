@@ -28,6 +28,17 @@ const client = createClient(
   { auth: { persistSession: false, autoRefreshToken: false } },
 );
 
+async function waitForSchemaCache(): Promise<void> {
+  for (let attempt = 1; attempt <= 20; attempt += 1) {
+    const { error } = await client.from("question_sets").select("id").limit(1);
+    if (!error) return;
+    if (attempt === 20) throw new Error(error.message);
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+}
+
+await waitForSchemaCache();
+
 const existingSets =
   (await expectSuccess(
     client.from("question_sets").select("id,status").in("id", Object.values(QUESTION_SET_DATABASE_IDS)),

@@ -129,8 +129,8 @@ export function FactualResult({ answers, modeTitle, modeSlug, score }: { answers
       </section>
 
       <div className={styles.unavailableNotice}>
-        <strong>Save my game and notify me when my friend finishes</strong>
-        <span>Verified email will add cross-device saving, invitation status, Pair/Circle access, and requested completion notifications. Your solo results are already available.</span>
+        <Link href={`/sign-in?next=${encodeURIComponent(`/play/${modeSlug}`)}`}><strong>Save my game and notify me when my friend finishes</strong></Link>
+        <span>Verify an email to add cross-device saving, invitation status, Pair/Circle access, and requested completion notifications. Your solo results are already available.</span>
       </div>
 
       <p className={styles.pendingActions}>This browser keeps the guest result for 30 days. No identity, invitation, email, link copy, or share action is required.</p>

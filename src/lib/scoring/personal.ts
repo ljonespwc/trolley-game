@@ -55,6 +55,48 @@ export async function ensurePersonalScore(
   }));
   const summary = rows[0];
   if (!summary) throw new Error("Personal score snapshot was not returned.");
+  return loadPersonalScoreBySnapshot(client, playRunId, {
+    snapshot_id: summary.snapshot_id,
+    ai_correct: summary.ai_correct,
+    ai_eligible: summary.ai_eligible,
+    weighted_ai_score: summary.weighted_ai_score,
+    fixture_component_count: summary.fixture_component_count,
+  });
+}
+
+export async function loadPersonalScore(
+  client: SupabaseClient,
+  playRunId: string,
+): Promise<PersonalScoreSummary> {
+  const snapshot = await requireData<{
+    id: string;
+    raw_ai_correct: number;
+    weighted_ai_score: number | string;
+    base_rate_manifest_id: string;
+  }>(client.from("result_score_snapshots")
+    .select("id,raw_ai_correct,weighted_ai_score,base_rate_manifest_id")
+    .eq("scope", "personal").eq("scope_id", playRunId)
+    .eq("calculation_version", PERSONAL_SCORE_VERSION).single());
+  const [eligible, fixtures] = await Promise.all([
+    requireData<Array<{ dilemma_id: string }>>(client.from("result_score_components")
+      .select("dilemma_id").eq("result_score_snapshot_id", snapshot.id).not("ai_prediction", "is", null)),
+    requireData<Array<{ dilemma_id: string }>>(client.from("base_rate_manifest_components")
+      .select("dilemma_id").eq("manifest_id", snapshot.base_rate_manifest_id).eq("source", "fixture")),
+  ]);
+  return loadPersonalScoreBySnapshot(client, playRunId, {
+    snapshot_id: snapshot.id,
+    ai_correct: snapshot.raw_ai_correct,
+    ai_eligible: eligible.length,
+    weighted_ai_score: snapshot.weighted_ai_score,
+    fixture_component_count: fixtures.length,
+  });
+}
+
+async function loadPersonalScoreBySnapshot(
+  client: SupabaseClient,
+  playRunId: string,
+  summary: { snapshot_id: string; ai_correct: number; ai_eligible: number; weighted_ai_score: number | string; fixture_component_count: number },
+): Promise<PersonalScoreSummary> {
   const components = await requireData<Array<{
     dilemma_id: string;
     subject_actual_option: SemanticOption;

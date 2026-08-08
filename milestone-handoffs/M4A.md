@@ -1,0 +1,22 @@
+# Milestone handoff — M4A Passwordless identity and atomic guest claim
+
+- Status: Verified locally
+- PRD version: 1.5
+- Commit or build: M4A checkpoint commit containing this record
+- Environment: local Next.js 16.3 application, local Supabase/Postgres Auth, and Mailpit at `/Users/lancejones/Desktop/Trolley Game`
+- Authentication: six-digit email OTP with no password, signed 15-minute server-held attempt state, masked email confirmation, and explicit **Accept and continue**
+- Scanner safety: confirmation URLs contain no OTP or authentication token; GET `/auth/confirm` is inert and creates no session; only the same-origin POST with a valid code verifies identity
+- Session security: Supabase auth cookies remain server-managed; identity mutations require an exact Origin/Host match; unverified browsers cannot read account or export paths
+- Guest claim: service-only `claim_guest_session` serializes on the guest ID, requires an email-confirmed auth user, records one immutable claim receipt, and returns the original receipt on same-account retry
+- Collision rule: an existing account's earlier same-set run and locked answers remain canonical; the claimed guest duplicate keeps its evidence but is linked and made non-counting at both run and answer level
+- Cross-device: a second independent browser can verify the same email, retain the existing display name, and open account-scoped results; a claimed completed direct result loads by verified user identity
+- Email privacy: public product tables have no email column; account UI states the boundary; the verified no-store JSON export is the only product response containing the account email
+- Data rights: `/account/data` offers private JSON export and records an idempotent account deletion request; full deletion propagation remains M7A
+- Policy: local Terms and Privacy pages cover locked-choice semantics, no advice/inference, private fields, local processors, 30-day guest retention, 16+ posture, and the unresolved jurisdictional legal review
+- Operational honesty: no production host, region, SMTP sender, or legal approval is claimed; OTP evidence uses local Mailpit only
+- Automated checks and results: `pnpm test:m4a` passed 20 pgTAP assertions, five auth unit tests, and two passwordless/account E2E tests; `pnpm db:verify` passed all 184 database assertions; `pnpm check` passed 62 tests with four explicit live-provider skips, 35-route production build, and both secret scans on August 8, 2026
+- Manual evidence: expired and valid confirmation, masked email, first-account profile, same-email second-browser sign-in without rename, account/export controls, privacy/terms, and anonymous denial were inspected in local Chrome
+- Ledger rows updated: M4A, FR-024 through FR-028, NFR-031, NFR-040 through NFR-044
+- Deviations approved: none
+- External blockers carried accurately: final production processor/region disclosure, public policy publication, operational deletion propagation, and jurisdiction-appropriate legal approval remain M7A/M7C evidence
+- Next milestone authorized: M4B under the complete local-build kickoff

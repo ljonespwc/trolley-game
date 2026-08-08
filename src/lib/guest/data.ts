@@ -8,7 +8,7 @@ import type { DilemmaDefinition, SemanticOption, WarmupQuestion } from "@/conten
 import { getServerEnvironment } from "@/lib/env/config";
 import { ensurePredictionCheckpoint } from "@/lib/ai/predictions";
 import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
-import { ensurePersonalManifest, ensurePersonalScore, type PersonalScoreSummary } from "@/lib/scoring/personal";
+import { ensurePersonalManifest, ensurePersonalScore, loadPersonalScore, type PersonalScoreSummary } from "@/lib/scoring/personal";
 
 import { assignWarmups, hashWarmupAssignment, type WarmupAssignment } from "./assignment";
 import { verifyGuestCredential } from "./credential";
@@ -292,5 +292,35 @@ export async function loadGuestPlayState(
     total: 4,
     question,
     optionOrder: next.option_order_variant === "AB" ? ["A", "B"] : ["B", "A"],
+  };
+}
+
+export async function loadVerifiedResultState(
+  userId: string,
+  setSlug: string,
+  client: SupabaseClient = createServiceClient(),
+): Promise<GuestPlayState> {
+  const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
+  if (!set) return { kind: "none" };
+  const run = await optionalData<{ id: string } | null>(client.from("play_runs").select("id")
+    .eq("user_id", userId).eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode])
+    .eq("status", "completed").eq("aggregate_eligible", true).order("created_at").limit(1).maybeSingle());
+  if (!run) return { kind: "none" };
+  const [score, responses] = await Promise.all([
+    loadPersonalScore(client, run.id),
+    requireData<Array<{ dilemma_id: string; dilemma_version: number; final_option: SemanticOption; response_ms: number | null }>>(
+      client.from("self_responses").select("dilemma_id,dilemma_version,final_option,response_ms").eq("play_run_id", run.id),
+    ),
+  ]);
+  const byDilemma = new Map(responses.map((response) => [`${response.dilemma_id}:${response.dilemma_version}`, response]));
+  return {
+    kind: "result",
+    runId: run.id,
+    score,
+    answers: set.dilemmas.map((dilemma) => {
+      const response = byDilemma.get(`${dilemma.id}:${dilemma.version}`);
+      if (!response) throw new Error("Completed account run is missing a canonical answer.");
+      return { dilemma, finalOption: response.final_option, responseMs: response.response_ms };
+    }),
   };
 }

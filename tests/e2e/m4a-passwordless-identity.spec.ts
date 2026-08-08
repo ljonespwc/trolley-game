@@ -1,0 +1,58 @@
+import { expect, test, type Page } from "@playwright/test";
+
+type MailpitList = { messages: Array<{ ID: string; To: Array<{ Address: string }> }> };
+type MailpitMessage = { Text: string; HTML: string };
+
+async function codeFor(email: string): Promise<string> {
+  const deadline = Date.now() + 10_000;
+  while (Date.now() < deadline) {
+    const list = await fetch("http://127.0.0.1:54324/api/v1/messages").then((response) => response.json() as Promise<MailpitList>);
+    const match = list.messages.find((message) => message.To.some((recipient) => recipient.Address === email));
+    if (match) {
+      const message = await fetch(`http://127.0.0.1:54324/api/v1/message/${match.ID}`).then((response) => response.json() as Promise<MailpitMessage>);
+      const code = `${message.Text}\n${message.HTML}`.match(/\b\d{6}\b/)?.[0];
+      if (code) return code;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+  throw new Error("Passwordless code did not reach local Mailpit.");
+}
+
+async function signIn(page: Page, email: string, displayName: string) {
+  await page.goto("/sign-in?next=/account");
+  await page.getByLabel("Display name").fill(displayName);
+  await page.getByLabel("Email").fill(email);
+  await page.getByRole("button", { name: "Send my code" }).click();
+  await expect(page).toHaveURL(/\/auth\/confirm\?sent=1$/);
+  expect(page.url()).not.toContain("token");
+  await page.getByLabel("Verification code").fill(await codeFor(email));
+  await page.getByRole("button", { name: "Accept and continue" }).click();
+  await expect(page).toHaveURL(/\/account$/);
+}
+
+test("GET confirmation is inert and one-time code creates a private cross-device account", async ({ browser, page }, testInfo) => {
+  await page.goto("/auth/confirm");
+  await expect(page.getByText("This sign-in attempt expired or is unavailable.")).toBeVisible();
+  expect((await page.context().cookies()).some((cookie) => cookie.name.startsWith("sb-"))).toBe(false);
+
+  const email = `m4a-${testInfo.project.name}-${Date.now()}@trolley.local`;
+  await signIn(page, email, "Private Player");
+  await expect(page.getByRole("heading", { name: "Hi, Private Player." })).toBeVisible();
+  await expect(page.getByText("Your email remains private.")).toBeVisible();
+  const exportResponse = await page.request.get("/account/export");
+  expect(exportResponse.status()).toBe(200);
+  expect((await exportResponse.json()).account.email).toBe(email);
+
+  const otherDevice = await browser.newContext();
+  const otherPage = await otherDevice.newPage();
+  await signIn(otherPage, email, "Attempted Rename");
+  await expect(otherPage.getByRole("heading", { name: "Hi, Private Player." })).toBeVisible();
+  await otherDevice.close();
+});
+
+test("account and export reject an unverified browser", async ({ page }) => {
+  await page.goto("/account");
+  await expect(page).toHaveURL(/\/sign-in\?next=(?:%2F|\/)account$/);
+  const response = await page.request.get("/account/export", { maxRedirects: 0 });
+  expect(response.status()).toBe(401);
+});
