@@ -1,12 +1,13 @@
 # Trolley
 
-Trolley is a browser-based social prediction game: make ten difficult choices,
-then discover whether someone who knows you can predict those choices better
-than AI can.
+Trolley is a browser-based social prediction game: choose High Stakes or Social
+Stakes, make ten difficult choices, then discover whether someone who knows you
+can predict those choices better than AI can.
 
 The repository is currently local-only. The PRD remains the product authority;
 this scaffold does not indicate that content, visual, pilot, or release gates
-have passed.
+have passed. The complete local build uses coded scenario placeholders until a
+final illustration direction and twenty-image manifest are approved.
 
 ## Local prerequisites
 

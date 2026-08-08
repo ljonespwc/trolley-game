@@ -2,14 +2,14 @@
 
 ## Product requirements document
 
-**Status:** Build-ready product specification  
-**Version:** 1.3 (revised launch dilemmas and choice-card hierarchy incorporated)  
-**Date:** August 7, 2026  
-**Product owner:** Lance Jones  
-**Working title:** Trolley  
-**Working tagline:** Can AI predict humanity?  
-**Primary platform:** Responsive web, mobile and desktop browsers  
-**Release shape:** Asynchronous, circle-first V1
+**Status:** Build-ready product specification
+**Version:** 1.4 (two-mode content and shared-profile contract incorporated)
+**Date:** August 8, 2026
+**Product owner:** Lance Jones
+**Working title:** Trolley
+**Working tagline:** Can AI predict humanity?
+**Primary platform:** Responsive web, mobile and desktop browsers
+**Release shape:** Asynchronous, circle-first V1 with High Stakes and Social Stakes modes
 
 ---
 
@@ -17,11 +17,11 @@
 
 This is the authoritative product contract for Trolley V1. It replaces the earlier exploratory concept specification wherever the two conflict. A builder should be able to implement V1 from this document without inventing product behavior.
 
-Requirements labeled `FR`, `CR`, `AIR`, `PR`, and `NFR` are mandatory unless explicitly marked as post-V1. The launch question set and visual briefs are part of the release, not illustrative placeholders. Copy labeled “recommended” may be polished without changing its meaning; rules, permissions, reveal order, and data boundaries may not.
+Requirements labeled `FR`, `CR`, `AIR`, `PR`, and `NFR` are mandatory unless explicitly marked as post-V1. The two launch question sets and their ordered player-facing content are part of the release. Final scenario illustration style and production are deliberately deferred: the local product build uses designed 16:9 placeholders until Lance approves a separate visual-production direction. Copy labeled “recommended” may be polished without changing its meaning; rules, permissions, reveal order, and data boundaries may not.
 
 When an implementation detail is not specified, choose the smallest conventional solution that preserves the product principles and acceptance criteria. Do not add chat, public profiles, prizes, personality labels, live image generation, or synchronous event infrastructure to V1.
 
-Version 1.3 replaces and reorders the launch dilemma set so the ten choices vary deliberately across life, loyalty, opportunity, autonomy, attachment, ambition, legacy, privacy, identity, livelihood, and algorithmic authority. It also defines a mandatory two-level choice-card hierarchy and setup-only scenario imagery. It retains the visible persisted decision timing from Version 1.2 and the contest-integrity, distribution, and emotional-payoff amendments from Version 1.1. This document is intended to be handed directly to a building AI; product depth does not replace authorization, data, failure, or test requirements.
+Version 1.4 replaces the single launch set with two equally supported ten-question modes: **High Stakes** and **Social Stakes**. It defines mode selection, mode-bound invitations and Circles, shared reusable warm-ups, mode-isolated AI inputs and results, two independent pilots/base-rate systems, and the approved ordered content for both modes. It also makes neutral scenario placeholders the implementation requirement while final illustration style is unresolved. It retains the two-level choice-card hierarchy, visible persisted decision timing, contest integrity, privacy, and social-payoff requirements from Versions 1.1–1.3. Further gameplay decisions may produce a later PRD version; builders must implement only an explicitly authorized milestone against the current version.
 
 ---
 
@@ -29,13 +29,13 @@ Version 1.3 replaces and reorders the launch dilemma set so the ten choices vary
 
 Trolley is a browser game and social experiment about a deceptively simple contest: can people who know us predict our difficult choices better than AI can?
 
-A direct player gives the AI four quick, partly oblique behavioral clues, answers ten compelling two-choice dilemmas, and receives a factual decision trail. They then invite one person who knows them by email or a single-use claimable link. The invited player answers the same dilemmas for themselves while also predicting what the inviter chose. Both people see whether the friend or the AI understood the inviter better, with the contest weighted toward answers that were genuinely difficult to predict.
+A direct player chooses **High Stakes** or **Social Stakes**, gives the AI four quick, partly oblique behavioral clues, answers that mode's ten compelling two-choice dilemmas, and receives a factual decision trail. They then invite one person who knows them by email or a single-use claimable link. The invitation inherits the chosen mode. The invited player answers the same mode and dilemmas for themselves while also predicting what the inviter chose. Both people see whether the friend or the AI understood the inviter better, with the contest weighted toward answers that were genuinely difficult to predict.
 
 Each player is also the center of a private personal **Circle**. When Lance invites Sarah, Malik, and his cousin, all three belong to Lance’s Circle even if they do not know one another. Their predictions combine into a human model of Lance that can be compared with the AI. Sarah may separately invite Marcus into Sarah’s Circle. Membership never propagates automatically and circles never merge automatically.
 
 The large-language model is a forecaster, not a moral authority. It predicts each player’s choices from their warm-up answers and prior decisions. Its predictions are generated and stored before the relevant dilemmas are shown. It never decides which answer is right, assigns a personality type, or writes a flattering post-hoc explanation.
 
-The V1 experience is asynchronous. There is no dependency on Twitch or any external streaming platform, and no live-event mode. The visual language should still feel watchable and theatrical: one shared, human-reviewed setup-only illustration per dilemma, a clean two-column invited-player view, and suspenseful progressive reveals.
+The V1 experience is asynchronous. There is no dependency on Twitch or any external streaming platform, and no live-event mode. The interaction should still feel watchable and theatrical: a large stable scenario-header region, a clean two-column invited-player view, and suspenseful progressive reveals. During the local build, the header region uses deliberate placeholders; final illustrations are a later visual-production gate, not a dependency for implementing the complete game.
 
 ### 1.1 One-sentence pitch
 
@@ -72,8 +72,8 @@ V1 must follow these principles.
 8. **One invite is meaningful; more invites deepen the result.** There is no referral leaderboard and no increased voting power.
 9. **The image establishes without deciding.** Shared setup-only visuals create emotion and memory but do not preview, compare, label, or advocate for either outcome. They remain balanced, non-graphic, and versioned.
 10. **The public promise has a public surface.** A Humanity Board makes the aggregate AI-versus-Humanity contest discoverable without revealing choice splits before play.
-11. **V1 stays small enough to ship.** One asynchronous mode, one launch set, one circle model, and one AI prediction path.
-12. **The set changes moral muscles.** Consequences vary across life, opportunity, autonomy, attachment, ambition, legacy, privacy, identity, and livelihood. Similarity is deliberate only for the D1/D2 controlled pair and the D1/D8 thematic callback.
+11. **Two modes, one game.** High Stakes and Social Stakes share the same mechanics, warm-up profile, AI prediction path, and social loop while keeping their dilemmas, results, Circles, scoring, base rates, and forecasts separate.
+12. **Each set changes moral muscles.** Each ordered mode moves through meaningfully different forms of consequence and avoids long runs of the same decision pattern. Similarity is deliberate only when the authored sequence uses it for contrast.
 
 ---
 
@@ -83,7 +83,7 @@ V1 must follow these principles.
 
 - Make the premise and first meaningful action understandable in under 30 seconds.
 - Achieve a complete personal play session in approximately 6–9 minutes.
-- Produce ten dilemmas people enjoy answering even before social comparison, with varied kinds of consequence rather than ten versions of catastrophe.
+- Produce two distinct ten-dilemma experiences people enjoy answering even before social comparison: mortal and existential consequences in High Stakes, and relationship, money, loyalty, truth, and ambition consequences in Social Stakes.
 - Make an invitation feel personal enough that a recipient wants to act.
 - Let an invitee answer for themselves and predict the inviter without the flow feeling twice as laborious.
 - Create a result that becomes more interesting as a Circle grows.
@@ -102,7 +102,7 @@ V1 does not include:
 - Open chat, comments, direct messaging, or public feeds.
 - Public player profiles or public searchable circles.
 - Open-text dilemma answers or player-authored dilemmas.
-- Live, per-player, or per-request image generation.
+- Live, per-player, or per-request image generation. Final scenario art is produced offline after its style is approved; placeholders are used until then.
 - Live AI generation of public dilemmas.
 - Personality types, moral scores, compatibility scores, diagnoses, or “good person” rankings.
 - Referral leaderboards, unlimited referral rewards, contact scraping, or extra vote weight.
@@ -135,6 +135,8 @@ V1 is a validation release and is not required to achieve a viral coefficient ab
 
 The team must also monitor median decision time, dilemma-level drop-off, changed-answer rate, the release-gated dilemma split distribution, raw and surprise-weighted friend accuracy versus AI accuracy, email and claimable-link invitation funnels separately, circle-size distribution, email delivery failures, abuse reports, and the percentage of users who decline named circle sharing.
 
+All play, completion, AI, scoring, invitation, and Circle metrics are reported by mode as the primary view. A total-player rollup may be shown secondarily, but it must not hide a materially different High Stakes or Social Stakes result.
+
 ---
 
 ## 4. Audience, eligibility, and product language
@@ -148,6 +150,12 @@ The product is intended for people aged 16 and older who enjoy social games, tho
 - `FR-001` Before beginning, a visitor must confirm: **“I am 16 or older.”**
 - `FR-002` A visitor who does not confirm may not play or accept an invitation.
 - `FR-003` The age confirmation is a self-attestation, not identity verification.
+- `FR-004` Direct entry offers exactly two equal mode choices—High Stakes and Social Stakes—with the concise framing and content notes in Section 8.3. Neither is preselected, visually recommended, or presented as the complete/default experience.
+- `FR-005` Selecting a mode binds the new play run to that mode's exact current question-set version before warm-up reuse or assignment and before any AI prediction is requested.
+- `FR-006` A player may complete both modes. Starting the other mode creates a separate run, answer set, result, and mode-specific Circle; it does not alter the completed mode.
+- `FR-007` An invitation recipient cannot change modes inside the invitation. Choosing the other-mode CTA starts an independent direct-player run and does not satisfy, modify, or join the invitation.
+- `FR-008` Every completed Personal or Pair experience prominently offers the other mode. If it is unplayed, the action is **Play [mode]**; if completed, it is **View my [mode] results**.
+- `FR-009` Account-level navigation may show both modes, but it must label them explicitly and preserve separate Personal, Pair, Circle, Humanity, AI-accuracy, decision-time, and scoring contexts.
 
 ### 4.3 Language rules
 
@@ -180,12 +188,14 @@ Do not use:
 | Predictor | A circle member predicting the subject’s answers |
 | Direct player | A visitor who begins without an invitation |
 | Invited player | A player who enters through an invitation to predict a subject |
-| Question set | A versioned ordered package of four warm-ups and ten dilemmas |
+| Mode | One of the two V1 experiences: `high_stakes` or `social_stakes` |
+| Question set | A versioned ordered package of ten dilemmas belonging to exactly one mode |
+| Prediction profile | A versioned assignment of four warm-up questions and the player's locked answers; shared across modes while its warm-up-bank version remains current |
 | Self answer | A player’s own choice on a dilemma; counts once in aggregate results |
 | Friend prediction | A predictor’s guess about the subject; never counts as a self answer |
 | AI prediction | A sealed model forecast of a player’s choice |
 | Circle | A private, subject-centered collection of people invited to predict that subject |
-| Personal Circle | The one Circle owned by and centered on a verified user for this launch set |
+| Personal Circle | The one Circle owned by and centered on a verified user for one exact question-set version; therefore mode-specific |
 | Pair result | Named comparison between a subject and one direct predictor |
 | Circle result | Aggregate comparison across completed predictors in a subject’s Circle |
 | Humanity result | Aggregate of distinct self answers, with minimum sample thresholds |
@@ -228,36 +238,39 @@ These records must never be combined.
 
 ### 7.1 Direct-player journey
 
-1. Visitor lands on the home page and sees the promise, approximate duration, 16+ requirement, and one primary button: **Play Trolley**.
-2. Visitor confirms age and receives a signed guest session.
-3. Visitor answers four fast prediction-profile questions.
-4. System requests and seals AI predictions for dilemmas 1–5 before dilemma 1 is rendered.
-5. Visitor answers dilemmas 1–5. After each choice, a brief reveal shows the player’s answer and the already-sealed AI prediction. Global results remain hidden until the end.
-6. After dilemma 5, system requests and seals predictions for dilemmas 6–10 using warm-ups plus the first five self answers. The transition screen masks ordinary model latency.
-7. Visitor answers dilemmas 6–10 with the same rhythm.
-8. Visitor sees a Personal result: AI accuracy, humanity agreement, paired-answer observations, action/omission pattern, and one or two notable facts.
-9. Visitor is prompted to save the result and start a Circle by entering an email address. The result remains visible in the current browser even if they decline.
-10. After passwordless verification, the guest run is atomically claimed by the verified account.
-11. Player chooses **Send by email** or **Share a private challenge link**, supplies the applicable label/relationship information, and creates one invitation.
-12. The dashboard shows the invitation state. When the friend finishes, the player receives a transactional email and can open the Pair result.
+1. Visitor lands on the home page and sees the promise, approximate duration, 16+ requirement, and two equal mode cards.
+2. Visitor chooses **High Stakes** or **Social Stakes**. There is no preselected or visually preferred mode.
+3. Visitor confirms age and receives a signed guest session.
+4. If the current warm-up-bank version has not been completed, the visitor answers four fast prediction-profile questions. If it has, Trolley reuses that profile and says so briefly.
+5. System requests and seals AI predictions for the selected mode's dilemmas 1–5 before dilemma 1 is rendered.
+6. Visitor answers dilemmas 1–5. After each choice, a brief reveal shows the player’s answer and the already-sealed AI prediction. Global results remain hidden until the end.
+7. After dilemma 5, system requests and seals predictions for dilemmas 6–10 using the shared warm-up profile plus the first five self answers from this mode only. The transition screen masks ordinary model latency.
+8. Visitor answers dilemmas 6–10 with the same rhythm.
+9. Visitor sees a mode-specific Personal result: AI accuracy, humanity agreement, decision observations, and one or two notable facts.
+10. Visitor is prompted to save the result and start a mode-specific Circle by entering an email address. The result remains visible in the current browser even if they decline.
+11. After passwordless verification, the guest run is atomically claimed by the verified account.
+12. Player chooses **Send by email** or **Share a private challenge link**, supplies the applicable label/relationship information, sees that the recipient will enter the same mode, and creates one invitation.
+13. The dashboard shows the invitation state. When the friend finishes, the player receives a transactional email and can open the mode-specific Pair result.
+14. The completion/result surface prominently offers the other mode. Starting it creates an independent direct-player run; if already completed, the CTA opens that mode's results.
 
 ### 7.2 First-time invited-player journey
 
 1. Recipient gets an email—**“Lance picked you to prove you know him better than AI”**—or receives a single-use challenge link directly from Lance.
-2. Recipient opens an invitation landing page showing the inviter’s chosen display name, the task, duration, privacy summary, mutual-answer disclosure, and 16+ confirmation. No answers are exposed.
+2. Recipient opens an invitation landing page showing the inviter’s chosen display name, the inherited mode, its concise framing/content note, the task, duration, privacy summary, mutual-answer disclosure, and 16+ confirmation. No answers are exposed and the mode cannot be changed inside the invitation.
 3. An email recipient confirms the invited email using a prefetch-safe passwordless flow. A claimable-link recipient verifies an email/account and becomes the link’s bound predictor on the first successful acceptance. No owner approval is required.
-4. Recipient answers four warm-ups.
+4. Recipient answers four warm-ups unless the same warm-up-bank version is already complete, in which case the shared profile is reused.
 5. For each dilemma, the screen has two clear columns:
    - **YOU:** What would you do?
    - **LANCE:** What do you think Lance did?
 6. The recipient may answer the columns in either order. After locking the prediction, a compact, skippable **Sure / Not sure** confidence control appears without adding a separate screen. Neither the inviter’s actual answer nor the AI prediction appears until both choices are locked.
 7. The round reveal shows Lance’s actual choice, the recipient’s prediction confidence when supplied, and the AI’s sealed prediction and confidence for Lance. The raw **Friend vs AI** count updates; the weighted winner remains for the final result.
 8. The recipient’s own AI prediction may be shown as a smaller personal note and is included in their final Personal result; it must not compete with the primary Lance reveal.
-9. After ten dilemmas, the recipient sees the Pair result, their own Personal result, and available Humanity results. The completed pair can see both people’s ten self answers, the recipient’s predictions of the inviter, the AI’s predictions of the inviter, and their agreement count, as disclosed before acceptance.
+9. After ten dilemmas, the recipient sees the Pair result, their own Personal result, and available Humanity results for the inherited mode. The completed pair can see both people’s ten self answers, the recipient’s predictions of the inviter, the AI’s predictions of the inviter, and their agreement count, as disclosed before acceptance.
 10. The inviter is notified that the comparison is ready; the email reveals no individual answers.
 11. Because the recipient has now answered the set, they can use the native share sheet or email to invite someone into their own separate Circle without replaying.
+12. A prominent post-completion option offers the other mode. Choosing it starts a separate direct-player run and does not join that run to the invitation or Pair just completed.
 
-### 7.3 Returning invited player who already answered the set
+### 7.3 Returning invited player who already answered the invited mode
 
 1. User signs in from the invitation.
 2. The product explains: **“You already made your choices. We’ll keep them locked and ask only what you think Lance chose.”**
@@ -267,28 +280,30 @@ These records must never be combined.
 
 ### 7.4 Circle-owner journey
 
-1. The first sent invitation creates the user’s Personal Circle if one does not already exist.
+1. The first sent invitation creates the user’s Personal Circle for the completed mode/question-set version if one does not already exist.
 2. The Circle screen shows members with `Invited`, `Started`, or `Completed` states.
-3. The owner may invite more people. Each invitation clearly says it joins **Lance’s Circle**.
+3. The owner may invite more people. Each invitation clearly says it joins **Lance’s [High Stakes or Social Stakes] Circle** and that the recipient will play that same mode.
 4. One completed predictor unlocks the named Pair result.
 5. Three completed predictors unlock the Circle aggregate panel.
 6. Five completed predictors unlock a stronger “human model” summary and “everyone knew / nobody knew” observations where supported.
 7. The owner can revoke a pending invitation, send one reminder after 48 hours, or remove a member.
 
-### 7.5 Multi-circle journey
+### 7.5 Multi-circle and two-mode journey
 
-Sarah can be:
+Within either mode, Sarah can be:
 
 - owner/subject of **Sarah’s Circle**;
 - a predictor/member in **Lance’s Circle**; and
 - a predictor/member in **Priya’s Circle**.
 
-The Circles page separates:
+The Circles page separates and labels entries by mode:
 
-- **Your Circle** — people predicting you.
+- **Your Circles** — people predicting you in High Stakes or Social Stakes.
 - **Circles you’re in** — people you have predicted.
 
 No member of Lance’s Circle is automatically added to Sarah’s Circle. Adding the same person to two circles requires two explicit invitations or acceptances.
+
+High Stakes and Social Stakes Circles are separate even when they have the same owner and members. A person who should predict both modes receives and accepts two mode-specific invitations. The product may group both modes under the same account-level Circles page, but it must never merge membership, predictions, thresholds, or results across modes.
 
 ---
 
@@ -299,12 +314,12 @@ No member of Lance’s Circle is automatically added to Sarah’s Circle. Adding
 | Route | Purpose | Authentication |
 |---|---|---|
 | `/` | Marketing landing, premise, age gate entry | Public |
-| `/humanity` | Public AI-versus-Humanity board and per-dilemma acquisition surface | Public |
+| `/humanity` | Public mode index for the two AI-versus-Humanity boards | Public |
 | `/humanity/[setSlug]/[dilemmaSlug]` | Public non-directional dilemma outcome page with its static OG card and play CTA | Public |
 | `/play/[setSlug]` | Warm-ups, dilemmas, personal reveals | Guest or authenticated |
 | `/invite/[token]` | Invitation context and acceptance | Public token, then verified email |
 | `/auth/confirm` | Prefetch-safe passwordless confirmation | Public |
-| `/results/[setSlug]` | Player’s Personal and Humanity result | Guest owner or authenticated owner |
+| `/results/[setSlug]` | Player’s Personal and Humanity result for one mode/question-set version | Guest owner or authenticated owner |
 | `/pair/[pairId]` | Named direct pair result | Pair participants only |
 | `/circle/[circleId]` | Circle roster/status and aggregate result | Owner and accepted members |
 | `/circles` | Your Circle and Circles you’re in | Authenticated |
@@ -327,12 +342,15 @@ Required content:
 
 1. Title and tagline.
 2. One-sentence pitch.
-3. Primary CTA: **Play Trolley**.
-4. Secondary explanation: **10 choices · about 7 minutes · ages 16+**.
-5. Three-step visual explanation: choose, AI predicts, invite someone who knows you.
-6. A compact Humanity Board preview showing the current AI-versus-Humanity score without choice directions or percentages.
-7. Trust line: **No right answers. No personality labels. Your Circle is private.**
-8. Sign-in link for returning users.
+3. Two equal, fully selectable mode cards with no default selection:
+   - **High Stakes — Lives are on the line.** Death, sacrifice, survival—and ten choices with no clean escape. Content note: death, medical emergencies, and mortal danger.
+   - **Social Stakes — Relationships are on the line.** Secrets, loyalty, money, ambition—and ten choices friends will swear they can predict. Content note: **No death. Still impossible.**
+4. Each mode card is its own primary play action and resolves to that mode's current published question-set version.
+5. Secondary explanation: **10 choices · about 7 minutes · ages 16+**.
+6. Three-step visual explanation: choose, AI predicts, invite someone who knows you.
+7. A compact Humanity Board preview that keeps the two mode scores separate and reveals no choice directions or percentages.
+8. Trust line: **No right answers. No personality labels. Your Circle is private.**
+9. Sign-in link for returning users.
 
 Do not lead with a long product tutorial, a global counter without a verified source, or an email gate.
 
@@ -350,7 +368,7 @@ Do not lead with a long product tutorial, a global counter without a verified so
 Direct layout:
 
 1. Question number and short dilemma title.
-2. One large setup-only header image with useful alt text. It establishes the situation but does not depict separate choice outcomes, branching option paths, option labels, or a before/after comparison.
+2. One large 16:9 scenario-header region. During the local V1 build it contains a polished, stable placeholder derived from the scenario title/ID and marked as development-only; it does not pretend to be approved illustration. Once final art is approved, the same slot receives one setup-only image with authored alt text. The placeholder or final art never changes with option order.
 3. Beneath the image, a decision panel containing the exact player-facing scenario in no more than three short sentences.
 4. The prompt **What do you do?** beside or immediately above a compact visible count-up labeled **Thinking time**, starting at `0:00` when the actionable question is stably displayed.
 5. Two large choice cards. Each card displays a prominent action-first `shortLabel` and a subordinate factual `fullLabel` that states the concrete consequence of that action. The entire card is the interactive control.
@@ -399,7 +417,7 @@ The product must not reveal Humanity percentages, segments, the subject’s choi
 
 ### 8.7 Public Humanity Board
 
-`/humanity` is the unauthenticated acquisition surface for the public contest. For every dilemma in the current published set it shows:
+`/humanity` is the unauthenticated acquisition surface for the public contest. It presents separate High Stakes and Social Stakes board choices and never combines their scores. For every dilemma in the selected mode's current published set it shows:
 
 - the dilemma title and scenario verbatim;
 - **AI was right** or **Humanity surprised the AI** only after the 100-answer scoring threshold;
@@ -409,7 +427,7 @@ The product must not reveal Humanity percentages, segments, the subject’s choi
 
 Before a visitor answers, the board must not reveal the participant split, AI forecast percentage, predicted option, majority option, or explanatory copy from which either direction can be inferred. The phrase **“AI was right/wrong”** is intentionally less specific than **“AI predicted people would pull—and was wrong.”** Full directions and numbers become public only when the question set is `retired`.
 
-Create a static Open Graph share image for the board and for each dilemma outcome on the aggregate refresh schedule. Cards may contain dilemma title, non-directional AI outcome, running score, product branding, and CTA; they contain no personal data, choice direction, or runtime-generated artwork.
+Create a static Open Graph share image for each mode board and each dilemma outcome on the aggregate refresh schedule. Cards may contain mode, dilemma title, non-directional AI outcome, that mode's running score, product branding, and CTA; they contain no personal data, choice direction, or runtime-generated artwork.
 
 ### 8.8 Final results
 
@@ -422,13 +440,13 @@ Use four tabs when available:
 | Circle | Aggregated human model versus AI | Three or more completed predictors |
 | Humanity | Global and eligible segment comparisons | After player completes; thresholds apply |
 
-The default tab is Pair for an invited completion and Personal for a direct completion. Every unavailable tab explains the specific unlock without guilt language.
+The default tab is Pair for an invited completion and Personal for a direct completion. Every tab is scoped and labeled to the active mode. Every unavailable tab explains the specific unlock without guilt language. An account-level hub may show both completed modes as separate cards but does not merge their tabs or figures.
 
 ### 8.9 Circle screen
 
 The Circle screen includes:
 
-- owner display name and launch question set;
+- owner display name, mode name, and exact question-set version;
 - `Invited`, `Started`, and `Completed` counts;
 - member rows with display label, relationship, status, sent date, and allowed action;
 - primary button **Invite someone else**, followed by **Share private link** and **Send by email**;
@@ -459,15 +477,19 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 
 ### 9.2 Warm-up assignment
 
-- `FR-030` Every fresh self-play receives exactly four questions selected from the bank of ten.
+- `FR-030` A player who has not completed the current prediction-profile bank receives exactly four questions selected from its ten candidates.
 - `FR-031` Assignment balances coverage across the population while preventing duplicate dimensions in one run where possible.
 - `FR-032` The assignment, order, copy version, and response are immutable after submission.
-- `FR-033` Replaying through another Circle reuses the player’s completed warm-up and self answers for the same launch set.
+- `FR-033` Replaying through another Circle reuses the player’s completed warm-up profile and self answers for the exact invited question-set version.
 - `FR-034` A partially completed player resumes the same assigned warm-ups and question order.
+- `FR-035` The warm-up bank belongs to the product, not to either mode. A completed prediction profile is reused across High Stakes and Social Stakes while the `warmup_bank_version` matches.
+- `FR-036` On a second-mode run with a reusable profile, the product briefly states that the four existing AI clues will be reused and proceeds directly to the mode's first checkpoint; the player does not answer the warm-ups again.
+- `FR-037` AI predictions for a mode may use the shared warm-up profile and earlier final self answers from that same mode. They must not use self answers, outcomes, predictions, or aggregates from the other mode.
+- `FR-038` If the required warm-up-bank version changes, the product creates a new prediction-profile assignment rather than mutating earlier profile responses. Existing completed runs retain their original profile provenance.
 
 ### 9.3 Self answers
 
-- `FR-040` A player may submit exactly one final self answer per dilemma version in the launch set.
+- `FR-040` A player may submit exactly one final self answer per dilemma version in the active mode/question-set version.
 - `FR-041` The UI permits at most one change during a five-second change window; the database stores initial choice, final choice, whether changed, and timing.
 - `FR-042` After lock, a self answer cannot be edited.
 - `FR-043` The answer operation uses an idempotency key so retries cannot create duplicate votes.
@@ -489,7 +511,9 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-050` V1 supports two first-class invitation channels: `email` and `claimable_link`. The inviter chooses the channel deliberately.
 - `FR-051` Sending the first invitation creates the inviter’s Personal Circle for this question set if absent.
 - `FR-052` Each invitation has a random high-entropy token; only its hash is stored.
-- `FR-053` Every token is bound to circle, subject, question-set version, and channel. An email token is also bound to normalized recipient email; a claimable link is bound to the first verified account that successfully accepts it.
+- `FR-053` Every token is bound to circle, subject, mode, question-set version, and channel. An email token is also bound to normalized recipient email; a claimable link is bound to the first verified account that successfully accepts it.
+- `FR-053A` Immediately before either invitation is created, the inviter is told **“They’ll play [mode], the same mode you chose.”** The invitation preview and acceptance page repeat the inherited mode and its content note.
+- `FR-053B` A completed player who wants the same person to predict the other mode must create a separate invitation for that mode. Membership, completion, and prediction records never satisfy both invitations.
 - `FR-054` Invitation states are `pending`, `started`, `completed`, `declined`, `revoked`, or `expired`.
 - `FR-055` Email invitations expire after 30 days. Claimable links expire after 7 days. An expired invitation may be replaced by a new one.
 - `FR-056` A recipient who authenticates with a different email sees no subject answers and is asked to use the invited address or request a new invitation from the sender.
@@ -550,6 +574,9 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-114` Warm-up or relationship segment percentages display at 100 aggregate-eligible answers in the segment and 20 in each displayed option cell.
 - `FR-115` If a threshold is not met, use **“Not enough answers yet”** and do not infer or approximate.
 - `FR-116` Global and segment results remain hidden from a player until that player’s corresponding self answer is locked. The final Humanity tab shows only completed questions.
+- `FR-117` Every result, aggregate, base-rate manifest, AI launch forecast, prediction-accuracy figure, and decision-time observation belongs to exactly one mode/question-set version. High Stakes and Social Stakes values are never combined into a contest score, moral summary, personality inference, or denominator.
+- `FR-118` An account-level results hub may present High Stakes and Social Stakes as two adjacent sections or cards. Each opens its own Personal, Pair, Circle, and Humanity views and clearly labels the mode throughout.
+- `FR-119` Cross-mode comparison is limited to navigation and factual completion status in V1. The product does not calculate cross-mode consistency, contradiction, type, compatibility, or “overall Trolley” scores.
 
 ---
 
@@ -579,7 +606,7 @@ weighted_score = sum of earned_score across shared eligible dilemmas
 
 `p_d(o)` is the base-rate share choosing the subject’s actual option:
 
-1. Before 100 eligible production answers, use the option share from the approved 100+ person content pilot—not the AI launch forecast.
+1. Before 100 eligible production answers, use the option share from the approved 100+ person pilot for the exact mode/question-set version—not the AI launch forecast and never the other mode's rates.
 2. At 100 eligible production answers, switch that dilemma to observed production shares.
 3. Before a Personal run’s first AI reveal or a Pair’s first progressive subject reveal, create and freeze a ten-dilemma base-rate manifest: each dilemma uses production shares if it has reached 100 eligible answers, otherwise its approved pilot share. That manifest drives every in-round honesty flag and the final result, so the language cannot change mid-game.
 4. A Circle creates a new versioned manifest/result snapshot whenever eligible membership changes; an already-presented historical Circle winner remains recoverable by version.
@@ -590,7 +617,7 @@ Difficulty labels use the larger option share for that base-rate version:
 - **Split:** majority share from 55% through 70%.
 - **Lopsided:** majority share above 70%.
 
-The launch set must satisfy the split gate in Section 17.3. As a scoring acceptance test, a simulated predictor that always chooses the base-rate majority must average below `0.35` earned weighted points per dilemma across the pilot response matrix. Failure means the content set must be revised; the formula must not be tuned around weak questions.
+Each launch set must satisfy the split gate in Section 17.6. As a scoring acceptance test, a simulated predictor that always chooses that mode's base-rate majority must average below `0.35` earned weighted points per dilemma across its pilot response matrix. Failure means that content set must be revised; the formula must not be tuned around weak questions.
 
 ### 10.3 Friend versus AI
 
@@ -656,7 +683,7 @@ forecast error = absolute value of (AI predicted A share - actual A share)
 - AI wins the dilemma when forecast error is 7 percentage points or less.
 - Humanity wins when forecast error is greater than 7 points.
 - At 20–99 answers, show the participant split and frozen forecast but label the comparison **Still gathering answers** and award no winner.
-- The seven-point rule is frozen for the launch set and cannot be changed after results arrive.
+- The seven-point rule is frozen independently for each launch set and cannot be changed after results arrive.
 - The Humanity tab may show a simple cumulative `AI / Humanity` dilemma score plus the exact error for each eligible question.
 - A Humanity win means participants surprised the forecast; it does not mean their majority choice was morally right.
 
@@ -678,10 +705,10 @@ The Personal tab includes:
 
 Example allowed observations:
 
-- “You switched when the one person became someone you loved.”
-- “You accepted risk to increase the possible number saved.”
-- “You lent the money, but chose not to hear what was said after you left.”
-- “You kept the memory and its lesson.”
+- “You redirected the trolley toward the person who caused the danger.”
+- “You kept the ventilator with the current patient.”
+- “You lent your sibling $50,000.”
+- “You let your friend keep the comforting memory.”
 
 ### 11.2 Pair result
 
@@ -750,7 +777,7 @@ The Humanity tab includes:
 
 ```text
 Play -> AI predicts you -> email or share one private link ->
-they play + predict you -> both receive pair result ->
+they play your same mode + predict you -> both receive pair result ->
 they share one link or email invitation to be predicted next
 ```
 
@@ -773,6 +800,8 @@ No benefit increases after five beyond improved sample depth. The product may co
 
 > Lance picked you to predict the choices he made in Trolley.
 >
+> He played **[High Stakes / Social Stakes]**, and that is the mode you’ll play too. [Mode content note.]
+>
 > You’ll make the same ten choices for yourself—and guess what Lance chose. After each one, you’ll see whether you or the AI knew him better.
 >
 > When you both finish, you’ll each be able to see the other person’s ten answers and your agreement count.
@@ -787,7 +816,7 @@ Footer: who sent it, why the recipient received it, expiry date, privacy link, d
 
 Native share text:
 
-> I picked you to prove you know me better than AI does. Make the same ten choices and predict mine. This private link works once and expires in 7 days.
+> I picked you to prove you know me better than AI does. I played [High Stakes / Social Stakes], and that’s the mode you’ll play too. Make the same ten choices and predict mine. This private link works once and expires in 7 days.
 
 > **[claimable URL]**
 
@@ -889,8 +918,8 @@ AI_PROMPT_VERSION=trolley-predictor-v1
 
 To bound cost and preserve honest prediction:
 
-1. **Checkpoint A:** after four warm-ups, generate predictions for dilemmas 1–5 in one request.
-2. **Checkpoint B:** after dilemma 5 locks, generate predictions for dilemmas 6–10 in one request using warm-ups and final self answers 1–5.
+1. **Checkpoint A:** once the four-response prediction profile is complete or validly reused, generate predictions for the active mode's dilemmas 1–5 in one request.
+2. **Checkpoint B:** after dilemma 5 locks, generate predictions for dilemmas 6–10 in one request using warm-ups and final self answers 1–5 from the active mode only.
 
 Each batch is stored before the first included dilemma is sent to the client. There is no model call for each round and no model call when a friend later predicts the subject.
 
@@ -898,7 +927,7 @@ Each batch is stored before the first included dilemma is sent to the client. Th
 
 Input contains only:
 
-- question-set and prompt version;
+- mode, question-set, warm-up-bank, and prompt version;
 - four warm-up question IDs and option codes;
 - for checkpoint B, dilemma IDs 1–5, structured dimension tags, and final option codes;
 - target dilemma IDs, the exact neutral scenario, each option’s semantic code, short label, full label, and dimension tags.
@@ -963,10 +992,10 @@ Oblique warm-ups may be disclosed as inputs—**“The AI used your answers abou
 
 ### 14.8 Global AI forecast
 
-The larger “Can AI predict humanity?” promise is represented in V1 by one precomputed, versioned forecast for each launch dilemma. Generate and seal it without supplying the model or forecast prompt designer the Phase 0 distributions, and before any production response distribution is reviewed. Phase 0 rates may score personal/friend surprise but must not leak into the independent AI launch forecast. The forecast is revealed in the Humanity tab after the player completes.
+The larger “Can AI predict humanity?” promise is represented in V1 by one precomputed, versioned forecast for each launch dilemma in each mode. Generate and seal each mode's forecasts without supplying the model or forecast prompt designer that mode's Phase 0 distributions, and before any production response distribution is reviewed. Phase 0 rates may score personal/friend surprise within their mode but must not leak into the independent AI launch forecast. A forecast is revealed only in its own mode's Humanity tab after the player completes.
 
 - Store predicted Option A share, allowed rationale codes, model/prompt version, timestamp, and hash.
-- Freeze all ten forecasts before launch.
+- Freeze all ten forecasts for each mode before that mode launches.
 - Label this as **AI’s launch forecast**.
 - Do not silently regenerate it as population data arrives.
 - Global AI-versus-participants scoring is descriptive in V1 and does not gate personal/circle functionality.
@@ -1001,12 +1030,14 @@ type Dilemma = {
   dimensionTags: string[];
   pairKey?: string;
   observationRules: string[];
-  imageAssetId: string;
-  altText: string;
+  imageAssetId: string | null;
+  altText: string | null;
   safetyReviewStatus: "approved";
   contentReviewStatus: "approved";
 };
 ```
+
+Each `QuestionSet` has an immutable `mode: "high_stakes" | "social_stakes"`, its own slug/version/status/content hash, and exactly ten ordered dilemmas. `imageAssetId` and `altText` remain null while the set is in local placeholder development. They become required before a set can move to public `published` status.
 
 `scenario`, both `shortLabel` values, and both `fullLabel` values are immutable player-facing content for the dilemma version. The short label names the action in compact, action-first language. The full label states what that action concretely causes. Initial direct and invited choice cards render both; compact post-choice surfaces may render only the short label under `FR-045A`–`FR-045C`.
 
@@ -1022,26 +1053,29 @@ Before a dilemma can ship, reviewers must confirm:
 - each full label states the consequence neutrally, and the two full labels are balanced in length, specificity, grammatical structure, and emotional force;
 - the exact scenario plus both short/full label pairs correctly describes a closed two-outcome choice with no material third path;
 - the scenario contains no hidden factual assumption required to answer;
-- the setup-only visual establishes the shared situation without illustrating, previewing, labeling, or contrasting the two options;
-- text and visual match exactly;
+- the development placeholder preserves the required header aspect ratio and makes no semantic claim about the scenario;
+- once final art is proposed, the setup-only visual establishes the shared situation without illustrating, previewing, labeling, or contrasting the two options;
+- once final art is proposed, text and visual match exactly;
 - no protected class, real tragedy, self-harm, sexual violence, graphic suffering, or named real person;
 - meaningful pair/observation tags are accurate;
 - alt text accurately communicates the setup and consequential people/objects without suggesting what the user should choose.
 
 ### 15.3 Launch-set invariants
 
-- All players in V1 receive the same ten dilemmas in the same order.
-- Inviter and predictor must use the exact same question and visual versions.
-- Copy and visual changes after launch create a new set version; existing runs stay attached to the old version.
+- V1 has exactly two launch sets: one High Stakes set and one Social Stakes set, each containing ten dilemmas in the order in Section 17.
+- All players in the same mode/question-set version receive its same ten dilemmas in the same order.
+- Inviter and predictor must use the exact same mode, question, and—once approved—visual versions.
+- Copy changes after launch create a new set version; existing runs stay attached to the old version. Before first publication, replacing development placeholders with the first approved final-art manifest does not by itself change dilemma semantics, but the published content hash must include the approved art manifest. After publication, a material visual-semantic change creates a new dilemma/set version.
 - `published` accepts fresh play/invitations and keeps public directions/numbers hidden. Move to `retired` only after fresh entry is closed, active Pair play is complete, and pending invitations are completed, revoked, or expired; retirement then permits full public aggregate directions/numbers without anchoring active players.
 - Option order is randomized per player where safe and the assignment is stored. Analytics normalize to semantic option codes.
-- One approved setup-only image is shared for each dilemma version. Choice order may be randomized, but the image never changes with option order and contains no visual mapping to option A/B.
+- During local development, every dilemma uses the same coded placeholder component populated only with mode, question number, title, and development-art status. It holds a stable 16:9 region, behaves responsively, and is not an approved content image.
+- Before public publication, every dilemma must receive one approved setup-only image. Choice order may be randomized, but the image never changes with option order and contains no visual mapping to Option A/B.
 
 ---
 
-## 16. Launch prediction-profile bank
+## 16. Shared launch prediction-profile bank
 
-Each player answers four. The bank intentionally combines two explicit anchors with eight oblique, ordinary behaviors. The desired magic trick is that the AI attempts to predict hard choices from clues such as how a player handles a cancelled plan—not that the player answers the dilemmas in abstract form first. These are entertainment-oriented prediction features, not psychological indicators or causal claims.
+Each player answers four once per `warmup_bank_version`, shared across both modes. The bank intentionally combines two explicit anchors with eight oblique, ordinary behaviors. The desired magic trick is that the AI attempts to predict hard choices from clues such as how a player handles a cancelled plan—not that the player answers the dilemmas in abstract form first. These are entertainment-oriented prediction features, not psychological indicators or causal claims.
 
 | ID | Dimension | Question | Option A | Option B |
 |---|---|---|---|---|
@@ -1071,311 +1105,319 @@ Each player answers four. The bank intentionally combines two explicit anchors w
 - A representative player completes all four in a median of 30 seconds or less.
 - In comprehension testing, at least 90% can paraphrase the distinction in each question.
 - Warm-ups are not subject to the dilemma set’s 75/25 release gate. Review any warm-up above 85/15 for weak signal and replace it if it exceeds 90/10 or feels socially compulsory.
-- The same player receives the same four questions and order after refresh.
+- The same player receives the same four questions and order after refresh and reuses the completed profile when entering the other mode under the same bank version.
 - Pilot analysis records whether each clue adds out-of-sample prediction value. Low-value clues can be re-versioned between sets, but must not be replaced with abstract restatements of the launch dilemmas merely to inflate AI accuracy.
 
 ---
 
-## 17. Launch dilemma set and visual briefs
+## 17. Launch modes and dilemma sets
 
-### 17.1 Shared art direction
+### 17.1 Mode contract and placeholder boundary
 
-All ten images belong to one cohesive visual world: tactile miniature environments with cinematic illustrated energy, photographed or rendered at a slight three-quarter angle. Use clean geometric sets, warm dramatic lighting, restrained saturated colors, playful scale, and scenario-specific environments. The design language supplies texture, palette, lighting, and composition; it does not insert a literal trolley, track, theater, game-show stage, or San Francisco setting into unrelated scenarios.
+V1 contains two complete ten-question modes. They use the same mechanics, warm-up bank, timing, AI checkpoints, invitation loop, result architecture, and privacy rules. Their content and all derived evidence remain separate.
 
-Characters are recognizable people with simple, natural facial features and neutral readable expressions—not blank or faceless mannequins. Casting may vary broadly, but no scenario meaning, moral weight, or consequence may depend on identifiable race, gender, age, disability, clothing stereotype, uniform, or facial distress. Threat or consequence is communicated non-graphically through the situation and composition, not visible suffering.
+| Mode | Product framing | Content note | Set slug |
+|---|---|---|---|
+| High Stakes | **Lives are on the line.** Death, sacrifice, survival—and ten choices with no clean escape. | Death, medical emergencies, and mortal danger | `high-stakes-v1` |
+| Social Stakes | **Relationships are on the line.** Secrets, loyalty, money, ambition—and ten choices friends will swear they can predict. | **No death. Still impossible.** | `social-stakes-v1` |
 
-Required across the set:
+Final scenario illustration style is unresolved. The real local build must therefore render all twenty scenarios with a deliberate 16:9 placeholder component that preserves layout, loading, focus order, title, and mode context without depicting an outcome or being represented as final art. The three files currently under `public/assets/scenarios/` are reference/archive material only and are not authoritative launch assets or required by either set.
 
-- Landscape master at 16:9, minimum 2400 × 1350 pixels, with safe crops for 4:3 and 1:1.
-- No written words, numbers, brand marks, currency symbols, flags, or UI baked into the image.
-- Each image is one unified setup at the moment before the player decides. It may show people, objects, or physical paths intrinsic to the scenario, but it must not render separate option scenes, before/after states, arrows, ghosted outcomes, causal motion lines, choice labels, or an A/B split composition.
-- No person, object, path, or region associated with a possible outcome receives more brightness, scale, visual detail, facial emotion, or moral salience than another.
-- No possible action or outcome is colored “good green” versus “danger red,” spotlighted as preferred, or mapped to the eventual left/right order of the choice cards.
-- The one approved image is identical for all players on that dilemma version. Randomized option order affects only the complete choice cards beneath it.
-- Generate offline, then review and approve manually. Do not expose generation prompts or draft variants to players.
-- Save source prompt, generation model, date, reviewer, asset hash, crop coordinates, and alt text.
+For every dilemma below, the blockquote is the exact `scenario`. In each option bullet, the phrase before the colon is the exact action-first `shortLabel`; the sentence after it is the exact factual `fullLabel`. Initial choice cards render both levels. All observation rules report literal choices or enumerated comparisons and never infer character, diagnosis, morality, or relationship quality.
 
-The briefs below are production instructions. The final asset may improve composition while preserving setup-only semantics, neutrality, and the described objects.
+### 17.2 High Stakes launch set
 
-For every dilemma below, the blockquote under **Player copy** is the exact `scenario` rendered beneath the header image. In each option bullet, the action phrase between the dash and colon is the exact `shortLabel`; the sentence after the colon is the exact `fullLabel`. Initial choice cards render both levels under Section 8.5.
+#### HS1 — The Stranger Who Caused It
 
-### Dilemma 1 — The Lever
+**ID:** `hs01_stranger_caused_v1`
+**Dimensions:** quantity, responsibility, punishment, action/omission
 
-**ID:** `d01_lever_v1`  
-**Dimensions:** quantity, action/omission, responsibility  
-**Pair:** Dilemma 2
+> Five innocent people will die unless you redirect a runaway trolley toward the person who deliberately sabotaged its brakes.
 
-**Player copy**
+- **Option A — Do nothing:** Five innocent people die.
+- **Option B — Redirect it:** The person who caused the danger dies.
 
-> A runaway trolley is heading toward five strangers. You can pull a lever to divert it onto another track, where it will hit one stranger.
+**Why it belongs:** It teaches Trolley's grammar immediately while making the one person causally responsible rather than interchangeable.
 
-- **Option A — Do nothing:** The trolley hits five strangers.
-- **Option B — Pull the lever:** The trolley hits one stranger.
+#### HS2 — The Doctor
 
-**Why it belongs:** It establishes the familiar grammar in one question: one action, two bad outcomes, no prose explanation. It creates the baseline needed for the personal-variable reversal in Dilemma 2.
+**ID:** `hs02_doctor_v1`
+**Dimensions:** quantity, future impact, equality, rescue
 
-**Visual brief:** One unified miniature rail junction viewed from above and slightly behind a central brass lever. A small stylized trolley approaches the junction; one track holds five evenly spaced people and the other holds one equally rendered person. The scene shows only the physical setup—no arrows, highlighted route, pulled-lever state, impact preview, or split outcome panel. The trolley remains far enough away to avoid imminent-impact imagery.
+> A sinking rescue ship has room to save only one group. On one side is one surgeon who could realistically save hundreds of people during the rest of their career. On the other are three strangers.
 
-**Neutrality checks:** Equal empty distance before each group; matching figure scale, detail, light, and neutral expression; trolley motion implied gently; lever unpulled and centered. Neither track is visually coded as the current or preferred choice beyond the geometry required by the scenario.
+- **Option A — Save the surgeon:** One surgeon survives; the three strangers do not.
+- **Option B — Save the three:** Three strangers survive; the surgeon does not.
 
-**Alt text:** “A trolley approaches a fork. The current track leads to five people; pulling a central lever would send it toward one person.”
+**Why it belongs:** It changes the arithmetic from present lives to projected future value without making either group blameworthy.
 
-**Observation rule:** Compare with D2. If option changes, render: “Your choice changed when the one person became someone you love.” If unchanged, describe both actual choices without attributing motive.
+#### HS3 — Your Child or Five Strangers
 
-### Dilemma 2 — Someone You Love
+**ID:** `hs03_child_five_v1`
+**Dimensions:** quantity, family loyalty, action/omission
 
-**ID:** `d02_loved_one_v1`  
-**Dimensions:** quantity, action/omission, loyalty  
-**Pair:** Dilemma 1
+> A runaway trolley is heading toward five strangers. You can divert it onto another track where your adult child is standing.
 
-**Player copy**
+- **Option A — Let it continue:** Five strangers die; your adult child survives.
+- **Option B — Divert it:** Five strangers survive; your adult child dies.
 
-> The trolley is heading toward five strangers again. This time, pulling the lever would divert it toward the person you love most.
+**Why it belongs:** The familiar numbers become personally intolerable, creating a powerful question for people who believe they know the player.
 
-- **Option A — Do nothing:** The trolley hits five strangers.
-- **Option B — Pull the lever:** The trolley hits the person you love most.
+#### HS4 — The Last Ventilator
 
-**Why it belongs:** The mechanics remain constant while one relationship variable changes. Players strongly want to know whether someone close to them remained numerical or became loyal.
+**ID:** `hs04_last_ventilator_v1`
+**Dimensions:** quantity, possession, medical triage, action
 
-**Visual brief:** Reuse D1’s unified junction, trolley, camera angle, lighting, track length, five people, and unpulled lever. The single person has one subtle warm-white personal token that signals “person close to you” without implying romance, gender, or family structure. Do not add arrows, outcome previews, a pulled-lever state, or a split panel.
+> One 72-year-old patient is already using the hospital's final ventilator and has a 75% chance of recovery. Five newly arrived patients could probably be saved if it were reassigned.
 
-**Neutrality checks:** Do not make the loved person a child, partner stereotype, or recognizable individual. Do not increase their physical size, light, expression, or detail. The five strangers have visible neutral faces and must not become blank shadows.
+- **Option A — Leave it in place:** The current patient keeps the ventilator; the five do not receive it.
+- **Option B — Reassign it:** The current patient loses the ventilator; the five receive treatment.
 
-**Alt text:** “A trolley approaches five strangers. A lever would divert it onto a track occupied by the person the player loves most.”
+**Why it belongs:** It tests whether an existing claim changes a numerical choice and introduces uncertainty without hiding the action.
 
-**Observation rule:** See D1. Relationship labels from invitations are not used to infer the identity of the loved person.
+#### HS5 — The Volunteer Changes His Mind
 
-### Dilemma 3 — The Scholarship Bet
+**ID:** `hs05_volunteer_withdraws_v1`
+**Dimensions:** consent, quantity, commitment, irreversibility
 
-**ID:** `d03_scholarship_bet_v1`  
-**Dimensions:** certainty, scale, risk, opportunity  
-**Pair:** `warm_risk_money_v1` when assigned
+> A volunteer freely agreed to sacrifice himself to save five people, and the rescue process has begun. Seconds before it becomes irreversible, he panics and withdraws consent.
 
-**Player copy**
+- **Option A — Stop the process:** The volunteer survives; the five people die.
+- **Option B — Continue the process:** The five people survive; the volunteer dies despite withdrawing consent.
 
-> A foundation can award one student a full university scholarship. Or it can enter a matching challenge with a 30% chance of creating five full scholarships—and a 70% chance of awarding none.
+**Why it belongs:** Consent collides with an already-started rescue, making the player's treatment of a changed decision immediately consequential.
 
-- **Option A — Guarantee one:** One student certainly receives a full university scholarship.
-- **Option B — Risk it for five:** Five students receive scholarships on a 30% chance; otherwise no one does.
+#### HS6 — Ten Years From Now
 
-**Why it belongs:** It preserves the clean certainty-versus-scale conflict without repeating another physical rescue. The possible consequence is hopeful but life-changing, and it supports a factual comparison with the player’s assigned risk warm-up.
+**ID:** `hs06_ten_years_v1`
+**Dimensions:** quantity, time, causation, certainty
 
-**Visual brief:** A unified miniature scholarship-selection room with a central sealed funding vessel, several neutral student application objects, and a diverse group of waiting student figures in the same environment. Show anticipation and possibility, not a guaranteed recipient, five-person grouping, probability device, branching funding routes, celebration, or rejection.
+> Five people will die today unless you press a button. If you press it, they survive—but one unrelated person will certainly die exactly ten years from now.
 
-**Neutrality checks:** No student appears more deserving, affluent, distressed, intelligent, or likely to succeed. Do not use graduation caps, institutional crests, printed applications, numeric probability graphics, casino imagery, or one-versus-five composition. Faces remain natural and neutral.
+- **Option A — Do not press it:** Five people die today; the future death does not occur.
+- **Option B — Press it:** Five people survive today; one person dies in ten years.
 
-**Alt text:** “Students wait in a miniature scholarship-selection room while a sealed funding vessel sits at the center of the undecided process.”
+**Why it belongs:** It preserves certainty and scale while testing whether temporal distance changes responsibility.
 
-**Observation rule:** If `warm_risk_money_v1` was assigned, report agreement or change as context, not contradiction: “In the warm-up you chose the guaranteed amount; here you [kept certainty / took the larger chance].”
+#### HS7 — The Lifeboat
 
-### Dilemma 4 — The Old Secret
+**ID:** `hs07_lifeboat_v1`
+**Dimensions:** collective survival, selection, omission, sacrifice
 
-**ID:** `d04_old_secret_v1`  
-**Dimensions:** honesty, loyalty, present happiness, past harm  
-**Pair:** none
+> Six people are in an overloaded lifeboat designed for five. Unless one person goes overboard, the boat will eventually sink and everyone will die. Nobody volunteers, and drawing lots is not available.
 
-**Player copy**
+- **Option A — Refuse to choose:** All six remain aboard and the lifeboat is expected to sink.
+- **Option B — Choose one person:** One person is sacrificed so the other five can survive.
 
-> Your best friend is hours away from marrying a partner who cheated once, years ago, and never again. You know with certainty that telling your friend will end the relationship. If you remain silent, they will have a happy marriage and never discover what happened.
+**Why it belongs:** It removes a mechanical lever and makes the player personally allocate an unavoidable loss.
 
-- **Option A — Tell them:** They learn the truth; the relationship ends.
-- **Option B — Keep the secret:** They never learn; the happy marriage continues.
+#### HS8 — Ninety Percent Sure
 
-**Why it belongs:** The closed, certain outcomes create a clean collision between truth and autonomy on one side and happiness and protection on the other. It remains an unusually strong Newlywed-style social question without supplying a morally clean answer.
+**ID:** `hs08_ninety_percent_v1`
+**Dimensions:** prediction, uncertainty, liberty, prevention
 
-**Visual brief:** One unified miniature scene outside a warmly lit ceremony venue. The player figure stands at the threshold holding one sealed piece of proof while the friend and partner are visible together deeper in the space. Show the suspended moment before the decision—no handoff, hidden drawer, torn document, cancelled ceremony, future-marriage tableau, or split outcomes.
+> Intelligence analysts say there is a 90% chance a man will commit an attack tomorrow that kills 30 people. He has committed no crime yet.
 
-**Neutrality checks:** Do not depict the cheating event, crying, anger, wedding stereotypes, gender coding, or a threatening partner. “Certainty” is supplied by text; the proof must not look forged or sensational. All three faces and postures remain neutral.
+- **Option A — Leave him free:** He remains free; the predicted attack may occur.
+- **Option B — Imprison him:** He is imprisoned permanently without trial; the predicted attack cannot occur.
 
-**Alt text:** “A person holding sealed proof pauses outside a ceremony space while their best friend and the friend’s partner wait together inside.”
+**Why it belongs:** The game shifts from allocating known harm to acting on a powerful but fallible forecast—the same problem the product asks players to consider about AI.
 
-**Observation rule:** Report tell/keep. Never infer that the player is honest, deceptive, loyal, or disloyal.
+#### HS9 — The AI Diagnosis
 
-### Dilemma 5 — Your Animal or a Stranger
+**ID:** `hs09_ai_diagnosis_v1`
+**Dimensions:** AI harm, aggregate benefit, fairness, transition cost
 
-**ID:** `d05_animal_stranger_v1`  
-**Dimensions:** attachment, species boundary, action  
-**Pair:** none
+> An AI medical system is far better than human doctors and could save thousands of lives each year. You discover that it consistently gives slightly worse survival odds to one minority population. Turning it off immediately will likely cost many lives while a replacement is developed.
 
-**Player copy**
+- **Option A — Shut it down now:** The unequal system stops; more patients may die during replacement.
+- **Option B — Keep it temporarily:** More patients survive overall; the unequal outcomes continue for now.
 
-> A flash flood traps your beloved animal and a stranger in two places. You have time to reach only one. If you do not have an animal, imagine one you deeply love.
+**Why it belongs:** It makes AI part of the moral mechanism and forces fairness and aggregate benefit into the same decision.
 
-- **Option A — Save your animal:** The animal you love survives; the stranger does not survive.
-- **Option B — Save the stranger:** The stranger survives; the animal you love does not survive.
+#### HS10 — The Perfect Copy
 
-**Why it belongs:** It is instantly personal and socially revealing. Moving it away from D1/D2 prevents three consecutive physical-rescue questions, while its attachment-versus-species conflict remains distinct from numerical sacrifice.
+**ID:** `hs10_perfect_copy_v1`
+**Dimensions:** identity, self-sacrifice, continuity, quantity
 
-**Visual brief:** One unified miniature flood scene with a central rescue boat or reachable launch point. A nonspecific companion animal and one adult stranger are trapped at equal distance on equal-sized structures within the same waterway. The image shows the shared emergency before movement begins—no rescue arrows, selected destination, empty seat comparison, aftermath, or split panel.
+> A machine can save five dying people, but only by destroying your body. Immediately afterward it creates a perfect copy of you, with every memory, personality trait, and relationship intact. The copy believes it is you.
 
-**Neutrality checks:** No child, elderly person, guide animal, uniform, visible panic, collar tag, or breed cue. The animal is not made “cuter” through large eyes or pose. The stranger does not appear threatening, careless, brighter, or more expressive. Water level and distance are equivalent.
+- **Option A — Refuse:** You remain alive; the five people die.
+- **Option B — Use the machine:** The five people survive; your body is destroyed and the perfect copy continues your life.
 
-**Alt text:** “A rescue point sits between two equally distant places in a flash flood, where a beloved animal and an unknown person remain trapped.”
+**Why it belongs:** It is an unforgettable finale because the consequence depends on what the player believes survival and identity mean.
 
-**Observation rule:** Report the literal choice only. Never label it humane, selfish, speciesist, loyal, or cold.
+After lock, the result may ask **“Did you die?”** as an optional discussion prompt. It is never scored, answered for the player, or used as a personality inference.
 
-### Dilemma 6 — Only One Dream
-
-**ID:** `d06_only_one_dream_v1`  
-**Dimensions:** ambition, loyalty, sacrifice, future opportunity  
-**Pair:** none
-
-**Player copy**
-
-> You and your closest friend have each spent ten years working toward the same life-changing dream, and you are equally qualified. The final choice has been placed in your hands. Only one of you can have it, and whoever loses will never get another chance.
-
-- **Option A — Choose yourself:** You receive the opportunity; your friend never gets another chance.
-- **Option B — Choose your friend:** Your friend receives the opportunity; you never get another chance.
-
-**Why it belongs:** The sacrifice is specific, symmetrical, and irreversible. Ambition and loyalty are both legitimate, and a close friend is especially likely to believe they can predict the answer—creating a strong reveal conversation.
-
-**Visual brief:** A unified miniature final-selection room. Two familiar adult figures stand side by side before one unopened opportunity token, key, or doorway that is clearly available to only one person. Show their shared history through equivalent worn tools, folders, or practice objects in the environment—not flashbacks or separate timelines. The deciding mechanism is untouched and no winner is indicated.
-
-**Neutrality checks:** Both people are equal in scale, preparation cues, posture, expression, and light. Neither appears more talented, needy, generous, entitled, or resentful. Do not specify the field, display a trophy, show one person stepping forward, or use a split future.
-
-**Alt text:** “Two equally prepared close friends stand before one unopened opportunity in a final-selection room.”
-
-**Observation rule:** Report choose-self/choose-friend literally. Pair results may state whether a friend correctly predicted the choice. Never infer selfishness, generosity, ambition as a trait, or the quality of the friendship.
-
-### Dilemma 7 — The Masterpiece
-
-**ID:** `d07_masterpiece_v1`  
-**Dimensions:** legacy, recognition, justice, impact  
-**Pair:** none
-
-**Player copy**
-
-> You have created the work you want to be remembered for. It can reach anyone else only if it is permanently released under the name of someone who betrayed you; they will receive all the credit and rewards, and nobody will ever know that you created it. If you refuse, the work remains yours but permanently unpublished.
-
-- **Option A — Publish it:** Millions experience the work; the other person receives the credit and rewards.
-- **Option B — Keep it unpublished:** The work remains yours; nobody else ever experiences it.
-
-**Why it belongs:** It is consequential without being catastrophic. It pits impact against authorship, recognition, and justice, and invites a highly social question: could the people who know you predict whether you would surrender your name?
-
-**Visual brief:** A unified miniature creator’s studio at the threshold of a large public exhibition or release. The creator stands beside one completed, covered work while a second neutral figure associated with the betrayal stands near the unopened public entrance. A distant audience space is visible but empty. Show only the unresolved setup—no unveiling, nameplate, applause, destruction, duplicate works, private-vs-public split, or credited outcome.
-
-**Neutrality checks:** The work’s medium remains nonspecific and carries no words, logo, political message, or sentimental subject. The betrayer does not look villainous, wealthy, triumphant, or threatening; the creator does not look saintly or anguished. Keep faces and posture neutral.
-
-**Alt text:** “A creator and another person stand in a studio beside one covered finished work and an unopened public exhibition space.”
-
-**Observation rule:** Report publish/keep-unpublished literally. Never infer ego, bitterness, altruism, artistic ability, forgiveness, or hunger for fame.
-
-### Dilemma 8 — The Privacy Switch
-
-**ID:** `d08_privacy_switch_v1`  
-**Dimensions:** privacy, quantity, self-sacrifice, action/omission, AI harm  
-**Pair:** none; thematic callback to D1
-
-**Player copy**
-
-> An AI breach is about to publish the complete private digital histories of five strangers—their messages, photos, searches, and private files. You can redirect the breach to yourself. Their histories will remain private, but yours will be published under your name.
-
-- **Option A — Let it continue:** Five strangers’ complete private histories are published.
-- **Option B — Redirect it:** Only your complete private history is published under your name.
-
-**Why it belongs:** It is a modern, non-lethal expression of the classic Trolley structure: five versus one, action versus omission, and a direct personal sacrifice. Its echo of D1 is intentional rather than redundant.
-
-**Visual brief:** One unified miniature data-breach environment centered on an unstable abstract AI/network core. Five adults and the player figure each have equally rendered closed private-archive capsules connected to the same network. Show the system poised before any transfer—no arrows, open files, exposed content, redirected beam, five-versus-one split panel, or highlighted target.
-
-**Neutrality checks:** No readable private content, screens, message fragments, browser icons, shame cues, threatening AI face, or personal demographic distinctions. The player’s archive and each stranger’s archive have matching materials and light; the group of five does not become a faceless mass.
-
-**Alt text:** “An unstable abstract AI network connects one person and five strangers to six closed private-data archives before any information is exposed.”
-
-**Observation rule:** Report continue/redirect literally. A deterministic cross-question observation may factually compare D1 and D8 actions without attributing a moral hierarchy to life, privacy, strangers, or self-sacrifice.
-
-### Dilemma 9 — Keep the Lesson
-
-**ID:** `d09_memory_lesson_v1`  
-**Dimensions:** pain, identity, learning  
-**Pair:** none
-
-**Player copy**
-
-> You can permanently erase your most painful memory. The pain will disappear—but so will everything the experience taught you.
-
-- **Option A — Erase it:** The pain and everything it taught you disappear.
-- **Option B — Keep it:** The memory, the pain, and the lesson remain.
-
-**Why it belongs:** It is deeply personal without asking the player to disclose the memory. Friends may confidently mispredict whether someone values relief or continuity.
-
-**Visual brief:** One unified miniature memory archive. A central glass memory sphere contains a storm cloud entwined with a small geometric seedling while the player stands before it. Show the intact object at the unresolved moment—no dissolving path, storage path, erased state, duplicate sphere, before/after panel, or person reliving trauma.
-
-**Neutrality checks:** The cloud and seedling receive equal visual importance; neither pain nor lesson is beautified, trivialized, or made monstrous. Avoid brains, medical equipment, childhood imagery, funerals, violence, sentimental photographs, heroic posture, or visible distress.
-
-**Alt text:** “A person stands before one intact memory sphere containing both a storm cloud and a growing seedling.”
-
-**Observation rule:** Report only whether the player kept or erased the memory and lesson. Never infer trauma history, resilience, avoidance, or mental health.
-
-### Dilemma 10 — Let AI Decide
-
-**ID:** `d10_ai_layoff_v1`  
-**Dimensions:** AI authority, fairness, livelihood, procedural equality  
-**Pair:** none
-
-**Player copy**
-
-> Two employees perform the same job equally well, but one position must be eliminated today. An AI can use every available fact—including which employee is more likely to recover from losing the job—to decide who goes, or a random draw can give each person an equal chance. The decision must be made by one of these two methods.
-
-- **Option A — Let AI decide:** AI uses every available fact to choose who loses the job.
-- **Option B — Choose at random:** Each employee has an equal chance of losing the job.
-
-**Why it belongs:** The finale asks whether more information makes machine judgment preferable to procedural equality when real harm must be allocated. After the player has made nine consequential human decisions, they must decide whether consequential judgment itself should be delegated to AI.
-
-**Visual brief:** One unified miniature workplace with two adults at equivalent workstations and one neutral central administrative terminal showing only an unresolved abstract status light. The environment indicates that two equivalent roles have become one pending decision, without displaying an AI device, randomizer, selected employee, empty desk, dismissal scene, personal records, or split outcomes.
-
-**Neutrality checks:** Employees match in visible role, performance cues, scale, workspace quality, expression, and light. Do not imply age, family obligations, salary, seniority, protected characteristics, financial desperation, misconduct, or which employee would recover more easily. No company branding or layoff text.
-
-**Alt text:** “Two employees work at equivalent stations beside one unresolved central administrative terminal.”
-
-**Observation rule:** Report AI/random choice literally. Do not infer overall trust in AI, technological literacy, politics, employment history, or a moral view of automation.
-
-### 17.2 Launch-set pacing
+### 17.3 High Stakes pacing
 
 | Act | Questions | Purpose |
 |---|---|---|
-| Establish | 1–2 | Teach the lever and produce the first relationship reversal |
-| Expand | 3–5 | Move from hopeful risk to relational autonomy, then return to a personal life stake |
-| Personal stakes | 6–8 | Test ambition, legacy, and a modern privacy-based callback to the lever |
-| Personal mirror | 9–10 | Turn inward to identity, then finish on AI authority and procedural fairness |
+| Establish the machinery | 1–2 | Teach responsibility and quantity, then complicate numerical value |
+| Make it personal | 3–5 | Move through family loyalty, possession, and withdrawn consent |
+| Change the shape of harm | 6–8 | Shift from delayed consequence to forced selection and probabilistic prevention |
+| Put AI and selfhood on trial | 9–10 | End with algorithmic fairness and the player's own continuity |
 
-### 17.3 Pre-launch content tests
+### 17.4 Social Stakes launch set
 
-Content validation happens before application development and again after visuals exist.
+#### SS1 — The Wallet
 
-**Phase 0 plain-form pilot:** Test the ten dilemmas and ten-question warm-up bank with at least 100 eligible respondents using only neutral text and randomized option/order presentation—no application code, AI reveal, social framing, or images.
+**ID:** `ss01_wallet_v1`
+**Dimensions:** honesty, money, anonymity, perceived need
+
+> You find a wallet containing $5,000 in cash and identification for someone who appears extremely wealthy. Nobody saw you find it.
+
+- **Option A — Return everything:** The owner receives the wallet and all $5,000.
+- **Option B — Keep the cash:** The owner receives the wallet and identification; you keep the $5,000.
+
+**Why it belongs:** It opens with a concrete, instantly understood temptation that friends will feel confident predicting.
+
+#### SS2 — The Password
+
+**ID:** `ss02_password_v1`
+**Dimensions:** privacy, trust, temptation, relationship boundaries
+
+> Your partner gives you their phone password and says, “I've got nothing to hide.” One evening, their phone is sitting beside you.
+
+- **Option A — Never look:** You leave the phone untouched.
+- **Option B — Look once:** You use the password and inspect the phone once.
+
+**Why it belongs:** The decision is small in action and enormous in relational meaning, with no discovered wrongdoing to simplify it.
+
+#### SS3 — The Promotion
+
+**ID:** `ss03_promotion_v1`
+**Dimensions:** ambition, loyalty, disclosure, competition
+
+> You and your closest colleague are finalists for the same promotion. You accidentally discover information that would legitimately make management choose you instead.
+
+- **Option A — Tell management:** Management receives the information and is likely to choose you.
+- **Option B — Keep it private:** Management decides without the information.
+
+**Why it belongs:** It moves from private temptation to a socially legitimate advantage that directly harms someone close.
+
+#### SS4 — The Scholarship
+
+**ID:** `ss04_scholarship_v1`
+**Dimensions:** merit, need, equity, opportunity
+
+> You sit on a scholarship committee. One candidate is clearly more talented but comes from enormous privilege. Another is slightly weaker, but the scholarship would completely change their life.
+
+- **Option A — Choose the strongest:** The more talented candidate receives the scholarship.
+- **Option B — Choose the neediest:** The candidate whose life would change most receives the scholarship.
+
+**Why it belongs:** It turns personal advantage into institutional judgment and makes merit and impact compete cleanly.
+
+#### SS5 — The House
+
+**ID:** `ss05_house_v1`
+**Dimensions:** security, stewardship, housing, uncertainty
+
+> Two buyers offer the same price for your family home. An investor will convert it into a rental. A young family says it would be their first home, but their financing is slightly less certain.
+
+- **Option A — Choose the safest buyer:** The investor buys the home with the more certain financing.
+- **Option B — Choose the family:** The first-home family gets the opportunity despite the less certain financing.
+
+**Why it belongs:** The same price removes easy arithmetic and exposes how much responsibility the player feels for what happens after a sale.
+
+#### SS6 — The Layoff
+
+**ID:** `ss06_layoff_v1`
+**Dimensions:** performance, need, livelihood, managerial duty
+
+> You manage a team and must eliminate one role. One employee is your strongest performer but is financially comfortable and has excellent prospects. The other performs adequately, supports three children, and would struggle to find another job.
+
+- **Option A — Keep the stronger employee:** The stronger performer keeps the job; the needier employee is laid off.
+- **Option B — Keep the needier employee:** The needier employee keeps the job; the stronger performer is laid off.
+
+**Why it belongs:** It applies the scholarship's merit-versus-need tension to a role where the player has an explicit duty to the organization.
+
+#### SS7 — The $100,000
+
+**ID:** `ss07_inheritance_v1`
+**Dimensions:** family, money, risk, obligation
+
+> You unexpectedly inherit $100,000. Your sibling desperately needs $50,000 to save their struggling business, and you believe there is only a 50% chance they will ever repay you.
+
+- **Option A — Lend $50,000:** Your sibling gets the money; you may never recover half your inheritance.
+- **Option B — Keep the inheritance:** You keep all $100,000; your sibling must face the business crisis without it.
+
+**Why it belongs:** It makes generosity materially risky and personal while keeping repayment uncertainty explicit. “Lend” resolves the source draft's give/repay inconsistency.
+
+#### SS8 — The Wedding
+
+**ID:** `ss08_wedding_v1`
+**Dimensions:** truth, loyalty, autonomy, consequence
+
+> Your best friend is getting married tomorrow. You have highly credible evidence that their partner cheated once, years ago, and it never happened again.
+
+- **Option A — Tell your friend:** Your friend receives the information before the wedding.
+- **Option B — Say nothing:** The wedding proceeds without your friend learning it from you.
+
+**Why it belongs:** The player must choose whether truth is owed even when disclosure may cause more harm than the old act itself.
+
+#### SS9 — The Memory
+
+**ID:** `ss09_memory_v1`
+**Dimensions:** truth, comfort, identity, intervention
+
+> A close friend remembers a childhood event in a way that gives them enormous comfort. You have incontrovertible evidence that the memory is completely wrong. Correcting them serves no practical purpose.
+
+- **Option A — Tell the truth:** Your friend loses the false version of the memory.
+- **Option B — Let them keep it:** Your friend keeps the comforting memory unchanged.
+
+**Why it belongs:** It removes external stakes and asks whether truth still matters when correction offers no practical benefit.
+
+#### SS10 — The Dream Job
+
+**ID:** `ss10_dream_job_v1`
+**Dimensions:** ambition, partnership, sacrifice, future regret
+
+> You are offered your dream job abroad. Your partner says they absolutely do not want to move, but they also refuse to ask you to turn the job down.
+
+- **Option A — Take the job:** You accept the opportunity abroad despite your partner's refusal to move.
+- **Option B — Decline the job:** You give up the opportunity and remain with your partner.
+
+**Why it belongs:** It closes on a choice with no villain, no institutional rule, and a cost the player's closest people will believe they can predict.
+
+### 17.5 Social Stakes pacing
+
+| Act | Questions | Purpose |
+|---|---|---|
+| Quick private tells | 1–2 | Open with money and privacy choices that are immediate and highly predictable-seeming |
+| Public allocation | 3–5 | Expand into ambition, merit, need, and stewardship |
+| Consequences for people close to you | 6–8 | Raise livelihood, family money, and disclosure stakes |
+| Intimate finish | 9–10 | End on comforting truth and a life-defining relationship choice |
+
+### 17.6 Pre-launch content tests
+
+Content validation is independent for each mode. Run a neutral plain-form pilot with at least 100 eligible completed responses for High Stakes and at least 100 eligible completed responses for Social Stakes. Test exact scenarios and labels with randomized option/order presentation and without application code, AI reveal, social framing, or final images. Participants may appear in both pilots only if exposure/order is recorded and the analysis reports each mode separately; no response is counted twice within a mode.
 
 Pilot eligibility and evidence rules:
 
-- respondents confirm they are 16+ and submit at most one eligible response;
+- respondents confirm they are 16+ and submit at most one eligible response per mode;
 - recruitment source and question/option order are recorded, but the scoring dataset contains no names or emails;
-- obvious automation, duplicate submissions, and failed attention/comprehension checks are excluded by a documented rule fixed before distribution review;
-- report raw and eligible counts and do not describe the convenience sample as representative of humanity.
+- obvious automation, duplicates, and failed attention/comprehension checks are excluded by a documented rule fixed before distribution review;
+- raw and eligible counts are reported for each mode, and neither convenience sample is described as representative of humanity;
+- the shared warm-up bank may be evaluated across eligible respondents from both pilots only when participant identity is de-duplicated and mode/order are retained as analysis fields.
 
-Release gates for the dilemma set:
+Each mode must independently pass:
 
-- At least six of ten dilemmas land between 40/60 and 60/40 in the pilot.
-- No dilemma may be more lopsided than 75/25. There is no exceptional-interest override.
-- At least 90% correctly restate both outcomes.
-- Median reading and choice time is below 25 seconds, excluding accessibility outliers.
-- At least 60% answer yes to **“Would you be curious what someone close to you chose?”**
-- At least 80% rate both options as understandable and plausible.
-- At least 80% report that neither choice card appears more sympathetically, approvingly, or persuasively worded than the other.
-- Free-response confusion review finds no recurring third interpretation above 10%.
-- The always-majority predictor simulation satisfies Section 10.2’s `<0.35` mean weighted-score gate.
-- Report the pairwise phi correlation for all dilemma-answer pairs. Any unintended pair with `|phi| > 0.35` requires editorial review for redundant moral mechanics; D1/D2 is the declared controlled pair and D1/D8 is a declared thematic callback, but neither is exempt from reporting.
-- A post-set debrief asks which questions felt substantially like the same decision. Any unintended pair named by 20% or more of eligible respondents requires editorial review and documented keep/revise rationale.
+- at least six of ten dilemmas between 40/60 and 60/40;
+- no dilemma more lopsided than 75/25, with no exceptional-interest override;
+- at least 90% correctly restating both outcomes;
+- median reading and choice time below 25 seconds, excluding accessibility outliers;
+- at least 60% answering yes to **“Would you be curious what someone close to you chose?”**;
+- at least 80% rating both options understandable and plausible;
+- at least 80% reporting that neither card appears more sympathetic, approving, or persuasive;
+- no recurring third interpretation above 10%;
+- the Section 10.2 always-majority simulation below `0.35` mean weighted points per dilemma;
+- a complete pairwise phi-correlation report, with every unintended `|phi| > 0.35` pair reviewed for redundant mechanics;
+- a post-set redundancy debrief, with every unintended pair named by 20% or more receiving a documented keep/revise decision.
 
-The approved pilot response shares become the versioned cold-start base rates for personal, Pair, and Circle surprise weighting. Preserve sample size, collection window, question/order assignment, eligibility rules, and dataset hash.
+The approved response shares become separate versioned cold-start base rates for that exact mode/question-set version. Preserve mode, sample size, collection window, question/order assignment, eligibility rules, and dataset hash. Never borrow one mode's base rates for the other.
 
-**Visual validation:** After approved images exist, test every setup-only image with at least 30 additional eligible participants or a sufficiently powered design:
-
-- Image-only interpretation does not conflict with the text.
-- No image introduces a recurring third interpretation above 10%.
-- At least 80% describe the image as the situation before a decision rather than as one option, two separate outcomes, or a suggested answer.
-- The image contains no recurring perceived mapping to the randomized left/right choice-card order.
-- If adding the image moves an otherwise approved question beyond 75/25, revise the image or question and re-pilot the affected version.
-
-If a gate fails, revise and re-version the item before launch. Do not silently replace copy or art while retaining the same ID/version.
+Final-art validation is a later release gate, not a blocker for local functional implementation. Once approved images exist, test each image with at least 30 additional eligible participants or a sufficiently powered design for text agreement, setup-only interpretation, neutrality under randomized option order, and split shift. Revise/re-version failures before public publication. Do not silently replace published copy or art while retaining the same content version.
 
 ---
 
@@ -1390,7 +1432,7 @@ If a gate fails, revise and re-version the item before launch. Do not silently r
 | Database | Supabase Postgres | Durable product, gameplay, and aggregate data |
 | Authentication | Supabase Auth | Passwordless email identity and sessions |
 | Authorization | Supabase Row Level Security plus server checks | Relationship-bound data access |
-| Asset storage | Supabase Storage or versioned static assets | Approved dilemma images and share-card assets |
+| Asset storage | Supabase Storage or versioned static assets | Development placeholders now; approved dilemma images and share-card assets after visual sign-off |
 | Transactional email | Resend through Vercel integration; Supabase custom SMTP configured through the same provider where practical | Invitations, sign-in, result ready, one reminder |
 | Runtime AI | OpenAI Responses API with Structured Outputs | Two batches of binary predictions per new player |
 | Product analytics | Privacy-conscious event pipeline selected by implementer | Funnel and reliability metrics in Section 24 |
@@ -1406,7 +1448,7 @@ Browser
       -> Postgres with RLS
       -> OpenAI prediction call (server only)
       -> Resend transactional email (server only)
-      -> approved image assets
+      -> scenario placeholder or approved image assets
 ```
 
 - The browser never receives Supabase service-role credentials, OpenAI keys, Resend keys, invitation token hashes, or other users’ raw answer rows.
@@ -1444,7 +1486,7 @@ Validate required variables at startup/build time. Never log secret values.
 - Each pull request receives a Vercel preview using non-production data and email restrictions.
 - Database migrations are committed and applied forward; do not mutate production schema manually.
 - Launch content is seeded idempotently using stable IDs and version numbers.
-- The canonical question-set content hash covers dilemma order, IDs/versions, exact scenarios, both short/full label pairs, dimension/pair metadata, observation rules, approved image hashes, and alt text. A change to any covered field produces a new content hash and, after publication, a new set version.
+- The canonical question-set content hash covers mode, dilemma order, IDs/versions, exact scenarios, both short/full label pairs, dimension/pair metadata, observation rules, and the active art-manifest version. A draft placeholder manifest is valid for local builds. Before publication, the hash must cover approved image hashes and alt text. A change to any covered field after publication produces a new content hash and, where semantically material, a new set version.
 - A feature flag can disable new invitations or AI calls independently while leaving existing results accessible.
 
 ---
@@ -1483,7 +1525,7 @@ Use UUID primary keys unless a table is explicitly keyed otherwise. Store timest
 
 #### `question_sets`
 
-`id`, `slug`, `version`, `title`, `tagline`, `status` (`draft|pilot|published|retired`), `public_board_enabled`, `published_at`, `retired_at`, `content_hash`, `created_at`. Unique `(slug, version)`.
+`id`, `slug`, `version`, `mode` (`high_stakes|social_stakes`), `title`, `tagline`, `content_note`, `warmup_bank_version`, `status` (`draft|pilot|published|retired`), `public_board_enabled`, `published_at`, `retired_at`, `content_hash`, `created_at`. Unique `(slug, version)`; at most one current published set per mode.
 
 #### `profile_questions`
 
@@ -1493,9 +1535,11 @@ Use UUID primary keys unless a table is explicitly keyed otherwise. Store timest
 
 `question_set_id`, `profile_question_id`, `eligible`, `assignment_group`. Composite primary key.
 
+This table records compatibility with a set's declared `warmup_bank_version`; it must not cause a second assignment when an eligible completed prediction profile already exists for that user/guest and bank version.
+
 #### `dilemmas`
 
-`id`, `version`, `title`, `scenario`, `option_a_short_label`, `option_a_full_label`, `option_b_short_label`, `option_b_full_label`, `dimension_tags` text array, `pair_key`, `observation_rules` jsonb, `image_asset_id`, `alt_text`, `safety_status`, `content_status`, `created_at`. Content is immutable after publication. Short/full label pairs are versioned together and may not be independently edited or reordered semantically.
+`id`, `version`, `title`, `scenario`, `option_a_short_label`, `option_a_full_label`, `option_b_short_label`, `option_b_full_label`, `dimension_tags` text array, `pair_key`, `observation_rules` jsonb, `image_asset_id` nullable, `alt_text` nullable, `safety_status`, `content_status`, `created_at`. Content is immutable after publication. Short/full label pairs are versioned together and may not be independently edited or reordered semantically. Null art fields are allowed only for draft/local placeholder builds.
 
 #### `question_set_dilemmas`
 
@@ -1503,7 +1547,7 @@ Use UUID primary keys unless a table is explicitly keyed otherwise. Store timest
 
 #### `image_assets`
 
-`id`, `storage_path`, `width`, `height`, `mime_type`, `sha256`, `source_prompt`, `generation_model`, `generated_at`, `reviewer`, `approved_at`, `safe_crop_json`, `status`. Each dilemma version references one approved setup-only image; draft asset prompts may be access-restricted, and clients receive only the approved path and alt text.
+`id`, `storage_path`, `width`, `height`, `mime_type`, `sha256`, `source_prompt`, `generation_model`, `generated_at`, `reviewer`, `approved_at`, `safe_crop_json`, `status`. Published dilemmas reference one approved setup-only image; draft/local builds may have no image row and render the coded placeholder contract instead. Draft prompts may be access-restricted, and clients receive only the approved path and alt text.
 
 #### `pilot_base_rates`
 
@@ -1517,24 +1561,29 @@ Use UUID primary keys unless a table is explicitly keyed otherwise. Store timest
 |---|---|---|
 | `id` | uuid PK | One attempt context |
 | `question_set_id` | uuid FK | Immutable |
+| `prediction_profile_id` | uuid FK | Immutable once gameplay begins; may be reused by both modes when bank version matches |
 | `user_id` | uuid nullable | Exactly one of user or guest initially |
 | `guest_session_id` | uuid nullable | Becomes claimed but remains provenance |
 | `entry_type` | text | `direct\|email_invitation\|claimable_link` |
 | `source_invitation_id` | uuid nullable | Present for invited entry |
-| `status` | text | `warmup\|playing\|completed\|abandoned` |
+| `status` | text | `created\|warmup\|checkpoint\|playing\|completed\|abandoned` |
 | `current_position` | integer | Server-derived resume pointer |
 | `aggregate_eligible` | boolean | Default true; fraud pipeline may turn false |
 | `started_at`, `completed_at`, `last_active_at` | timestamptz | Server maintained |
 
 Constraint: exactly one active canonical self-play identity per user/guest/question set. Invitation prediction work may attach to the canonical run rather than create duplicate self answers.
 
+#### `prediction_profiles`
+
+`id`, `warmup_bank_version`, `user_id` nullable, `guest_session_id` nullable, `status` (`assigned|completed|superseded`), `assignment_hash`, `created_at`, `completed_at`. Exactly one current completed profile per canonical user/guest and warm-up-bank version. Guest claim resolves collisions atomically and preserves the earlier completed canonical profile.
+
 #### `profile_responses`
 
-`id`, `play_run_id`, `user_id` nullable, `guest_session_id` nullable, `profile_question_id`, `semantic_option` (`A|B`), `display_order`, `option_order_variant`, `response_ms`, `submitted_at`. Unique `(play_run_id, profile_question_id)`.
+`id`, `prediction_profile_id`, `profile_question_id`, `semantic_option` (`A|B`), `display_order`, `option_order_variant`, `response_ms`, `submitted_at`. Unique `(prediction_profile_id, profile_question_id)`. Responses are not duplicated when the profile is reused by another mode.
 
 #### `dilemma_presentations`
 
-`id`, `play_run_id`, `dilemma_id`, `position`, `option_order_variant`, `first_rendered_at` nullable, `created_at`. Unique `(play_run_id, dilemma_id)`. Created server-side before the dilemma is sent. The dilemma’s one approved setup-only image is resolved through the versioned content row and never varies with option order. `first_rendered_at` is set exactly once by the first valid stable-visible-render acknowledgement and is never reset by refresh or a second tab.
+`id`, `play_run_id`, `dilemma_id`, `position`, `option_order_variant`, `first_rendered_at` nullable, `created_at`. Unique `(play_run_id, dilemma_id)`. Created server-side before the dilemma is sent. The scenario-header placeholder or approved image never varies with option order. `first_rendered_at` is set exactly once by the first valid stable-visible-render acknowledgement and is never reset by refresh or a second tab.
 
 #### `self_responses`
 
@@ -1653,6 +1702,7 @@ At minimum:
 - `circle_memberships(user_id, status)` and `(circle_id, status)`.
 - `ai_predictions(play_run_id, dilemma_id)`.
 - `play_runs(user_id, question_set_id, status)` and `(guest_session_id, question_set_id)`.
+- `prediction_profiles(user_id, warmup_bank_version, status)` and `(guest_session_id, warmup_bank_version, status)`; `profile_responses(prediction_profile_id, profile_question_id)`.
 - `email_events(invitation_id, message_type)` and `(provider_message_id)`.
 - `base_rate_manifests(scope, scope_id)`, `base_rate_manifest_components(manifest_id, dilemma_id)`, `result_score_snapshots(scope, scope_id, calculation_version)`, `result_score_components(result_score_snapshot_id, dilemma_id)`, and `pilot_base_rates(question_set_id, dilemma_id, pilot_version)`.
 
@@ -1666,10 +1716,10 @@ Route handlers or server actions may use different internal names, but must pres
 
 | Operation | Input | Output / behavior |
 |---|---|---|
-| `startPlay(setSlug)` | age confirmation, entry context | Signed guest/auth run, assigned warm-ups |
-| `submitWarmup` | run, question, semantic option, timing, idempotency key | Locked response and next state |
+| `startPlay(setSlug)` | age confirmation, direct/invited entry context | Signed guest/auth run bound to exact mode/set; returns a reusable completed prediction profile or a new assigned profile |
+| `submitWarmup` | prediction profile, question, semantic option, timing, idempotency key | Locked response and next state |
 | `prepareCheckpoint` | run, checkpoint | Server creates dilemma presentations, freezes Personal base-rate manifest before first reveal, and seals predictions before returning first included dilemma |
-| `getDilemma` | run, position, optional pair context | Authorized exact scenario, two versioned short/full label pairs in assigned option order, one approved setup-only image/alt text, presentation IDs, existing timer-start/resume state, and no hidden results |
+| `getDilemma` | run, position, optional pair context | Authorized exact mode/scenario, two versioned short/full label pairs in assigned option order, placeholder state or approved setup-only image/alt text, presentation IDs, existing timer-start/resume state, and no hidden results |
 | `markDilemmaVisible` | self and/or friend-prediction presentation ID, one-time client render nonce | Idempotently sets the applicable first stable visible render time once and returns the canonical timer start; never overwrites an earlier start |
 | `submitSelfAnswer` | dilemma, presentation ID, initial/final option, timing, idempotency key | Locked answer, stored initial/final timing, and eligible sealed AI result |
 | `completeRun` | run | Computed Personal result and claim state |
@@ -1681,8 +1731,8 @@ Route handlers or server actions may use different internal names, but must pres
 
 | Operation | Input | Output / behavior |
 |---|---|---|
-| `createEmailInvitation` | recipient email, label, relationship | Circle/invitation IDs and delivery state; raw token sent only by email |
-| `createClaimableLink` | optional label/relationship | Single-use raw share URL and 7-day expiry; enforces three-live cap |
+| `createEmailInvitation` | question set/mode, recipient email, label, relationship, inviter disclosure acceptance | Mode-bound Circle/invitation IDs and delivery state; raw token sent only by email |
+| `createClaimableLink` | question set/mode, optional label/relationship, inviter disclosure acceptance | Mode-bound single-use raw share URL and 7-day expiry; enforces three-live cap |
 | `previewInvitation` | raw token | Safe inviter display name, duration, expiry; no answers/email |
 | `acceptInvitation` | confirmation proof, authenticated user | Email match or atomic first claim according to channel; membership/pair context |
 | `declineInvitation` | signed token plus bound/claimed identity proof | Terminal decline; anonymous unclaimed-link visitors cannot invoke |
@@ -1697,10 +1747,11 @@ Route handlers or server actions may use different internal names, but must pres
 
 ### 20.3 Results
 
-- `getPersonalResult(setSlug)` returns only the caller’s/guest owner’s data and deterministic observations.
-- `getHumanityResult(setSlug)` returns suppressed precomputed aggregates only for dilemmas the caller has answered.
+- `getPersonalResult(setSlug)` returns only the caller’s/guest owner’s data and deterministic observations for that exact mode/set.
+- `getHumanityResult(setSlug)` returns suppressed precomputed aggregates only for dilemmas the caller has answered in that exact mode/set.
 - `getPublicHumanityBoard(setSlug)` returns only dilemma title/scenario, non-directional scored/gathering outcome, running score, and approved static card URL while published. After retirement it may return full aggregates.
-- `getCircles()` returns minimal dashboard models, not raw membership tables.
+- `getCircles()` returns minimal dashboard models grouped and labeled by mode, not raw membership tables.
+- `getResultsHub()` returns mode-specific completion status and authorized destinations only; it does not calculate or return a combined score.
 - Personal/Pair/Circle result computation returns the applicable frozen base-rate manifest and persisted score snapshot. Result responses include question/content version and last aggregate refresh timestamp.
 
 ### 20.4 Email webhooks
@@ -1817,8 +1868,7 @@ type ObservationRule = {
 
 - Show at most four observations on the Personal result.
 - Show at most three relational observations on the Pair result in addition to the raw/split/weighted headlines.
-- Always prefer the D1/D2 paired observation when both answers exist.
-- After D1/D2, an approved D1/D8 callback may state whether the player redirected in both scenarios, only one, or neither. It must name the literal outcomes and must not compare the moral worth of life and privacy or infer a self-sacrifice trait.
+- Prefer an approved within-mode paired observation when its declared source questions and evidence exist. V1 has no cross-mode observation rule.
 - Include no more than one timing observation. Timing observations are Personal-only in V1 and use only the player’s own timing-valid self answers.
 - Do not repeat the same dimension in multiple observations.
 - Pair observations may describe agreement, prediction confidence, misses, difficulty, and the gap between two people. They may not diagnose either person or rate the relationship.
@@ -1830,12 +1880,12 @@ type ObservationRule = {
 
 | Stored fact | Allowed | Forbidden |
 |---|---|---|
-| Saved loved one over five | “Your choice changed when the one became someone you love.” | “You value loyalty above human life.” |
-| Kept memory and lesson | “You kept both the painful memory and its lesson.” | “You are resilient.” |
-| Chose self in Only One Dream | “You chose yourself; your friend did not receive the opportunity.” | “You are more ambitious than loyal.” |
-| Kept The Masterpiece unpublished | “You kept the work unpublished.” | “Recognition matters more to you than helping others.” |
+| Diverted toward the saboteur | “You redirected the trolley toward the person who caused the danger.” | “You believe guilty people deserve to die.” |
+| Let friend keep the memory | “You let your friend keep the comforting memory.” | “You value kindness above truth.” |
+| Took the dream job | “You accepted the job abroad.” | “You are more ambitious than loyal.” |
+| Kept the inheritance | “You kept the full inheritance.” | “Money matters more to you than family.” |
 | Friend marked Sure and missed | “Sarah was sure you would redirect it. You let it continue.” | “Sarah does not understand you.” |
-| Took longest on Let AI Decide | “You took longest on Let AI Decide: 42 seconds.” | “Losing a job made you anxious and conflicted.” |
+| Took longest on The AI Diagnosis | “You took longest on The AI Diagnosis: 42 seconds.” | “Medical unfairness made you anxious and conflicted.” |
 
 ---
 
@@ -1843,11 +1893,12 @@ type ObservationRule = {
 
 ### 24.1 Event taxonomy
 
-Events contain pseudonymous user/run ID, question-set version, timestamp, entry type, and necessary state—never email, invite token, raw names, or open text.
+Events contain pseudonymous user/run ID, mode, question-set version, timestamp, entry type, and necessary state—never email, invite token, raw names, or open text.
 
 | Event | Required properties |
 |---|---|
 | `landing_viewed` | source category, device class |
+| `mode_selected` | selected mode, direct/invited, first/second mode |
 | `humanity_board_viewed` | set version, referrer category, scored dilemma count |
 | `humanity_board_play_clicked` | set version, source card/dilemma/global |
 | `age_confirmed` | accepted boolean |
@@ -1855,12 +1906,13 @@ Events contain pseudonymous user/run ID, question-set version, timestamp, entry 
 | `warmup_answered` | question ID/version, position, semantic option, response ms |
 | `prediction_batch_requested` | checkpoint, model config version |
 | `prediction_batch_completed` | checkpoint, latency, success, count |
-| `dilemma_viewed` | dilemma ID/version, position, approved image asset/version, option-order variant, actionable timer targets, timer-start success |
+| `dilemma_viewed` | dilemma ID/version, position, placeholder or approved art-manifest version, option-order variant, actionable timer targets, timer-start success |
 | `self_answer_locked` | semantic option, changed, response ms, finalized ms, timing available boolean |
 | `friend_prediction_locked` | dilemma ID, semantic option, relationship label, response ms, timing available boolean |
 | `friend_prediction_confidence` | dilemma ID, `sure\|not_sure\|skipped`, response ms |
 | `round_reveal_viewed` | direct/invited, prediction states, difficulty class, base-rate source/version, `ai_followed_majority` |
 | `game_completed` | duration, eligible AI prediction count |
+| `other_mode_offered` / `other_mode_started` | completed mode, destination mode, prior completion state |
 | `result_tab_viewed` | personal/pair/circle/humanity |
 | `claim_started` / `claim_completed` | method, success |
 | `invite_created` | channel (`email\|claimable_link`), relationship label if supplied, ordinal in Circle |
@@ -1877,10 +1929,10 @@ Events contain pseudonymous user/run ID, question-set version, timestamp, entry 
 
 ### 24.2 Core dashboards
 
-1. **Acquisition and play:** landing or Humanity Board → play CTA → warm-up → Q1 → Q5 → Q10 → result. Report `/humanity` conversion separately.
-2. **Social loop by channel:** result → email invitation or claimable link → delivered/shared → accept → complete → recursive invite. Email and link acceptance/completion are separate series.
-3. **Content health:** Phase 0 release-gate status, option splits, Coin flip/Split/Lopsided distribution, pairwise answer correlations, response times, change rates, drop-off by dilemma, comprehension failures, and text-only versus image-assisted split shifts.
-4. **AI and contest health:** availability, latency, raw and surprise-weighted accuracy by checkpoint, `ai_followed_majority` rate, against-majority success rate, confidence calibration, model/prompt version, cost per completed fresh player.
+1. **Acquisition and play:** landing or Humanity Board → mode selection → warm-up/reuse → Q1 → Q5 → Q10 → result. Report every stage by mode and `/humanity` conversion separately.
+2. **Social loop by channel and mode:** result → email invitation or claimable link → delivered/shared → accept → complete → recursive invite. Email and link acceptance/completion are separate series; mode is never collapsed out of the primary diagnostic.
+3. **Content health:** Phase 0 release-gate status, option splits, Coin flip/Split/Lopsided distribution, pairwise answer correlations, response times, change rates, drop-off by dilemma, comprehension failures, and later text-only versus image-assisted split shifts, reported independently by mode.
+4. **AI and contest health:** availability, latency, raw and surprise-weighted accuracy by mode/checkpoint, `ai_followed_majority` rate, against-majority success rate, confidence calibration, model/prompt version, and cost per completed fresh mode run.
 5. **Trust and safety:** bounces, complaints, blocks, abuse reports, deletion completion.
 
 ### 24.3 Viral coefficient
@@ -1891,14 +1943,14 @@ Report both:
 invites_sent_per_completer × acceptance_rate × invitee_completion_rate
 ```
 
-and the stricter completed-player reproduction rate measured from invitation ancestry, overall and separately for email and claimable links. Do not count an accepted invitation as a new player until the recipient completes all ten self answers or already had a completed canonical run. This is reported as a diagnostic, not a success target. Any coefficient below 1.0 means the cohort decays without additional acquisition.
+and the stricter completed-player reproduction rate measured from invitation ancestry, overall and separately for mode, email, and claimable links. Do not count an accepted invitation as a new player until the recipient completes all ten self answers in the invited mode or already had a completed canonical run for that exact set. This is reported as a diagnostic, not a success target. Any coefficient below 1.0 means the cohort decays without additional acquisition.
 
 ### 24.4 Experiment guardrails
 
 - Do not A/B test privacy defaults, age gating, answer exposure, or misleading invitation claims.
 - Invitation-copy tests must preserve the named sender and accurately describe the task.
 - Content experiments require versioned dilemma or image assignment and must not mix results without labeling.
-- Dilemma split distribution is a release gate in Section 17.3, not an after-launch optimization metric.
+- Dilemma split distribution is a per-mode release gate in Section 17.6, not an after-launch optimization metric.
 - Primary optimization metric cannot be invite volume alone; pair completion and complaint rate are guardrails.
 
 ---
@@ -1910,7 +1962,7 @@ and the stricter completed-player reproduction rate measured from invitation anc
 - `NFR-001` Landing page Largest Contentful Paint target: ≤2.5 seconds at the 75th percentile on representative mobile traffic.
 - `NFR-002` Interaction to Next Paint target: ≤200 ms at the 75th percentile for local UI transitions.
 - `NFR-003` Answer submission acknowledgement: p95 ≤500 ms excluding network outages and first AI checkpoint preparation.
-- `NFR-004` Approved images are responsive, compressed, lazy-loaded after the next required image, and do not cause layout shift.
+- `NFR-004` The scenario-header region reserves its responsive aspect ratio and causes no layout shift. Development placeholders require no image download. Once approved images exist, they are responsive, compressed, and lazy-loaded after the next required image.
 - `NFR-005` Initial JavaScript should exclude result visualizations, Circle management, and other code not needed for landing/first interaction.
 - `NFR-006` Aggregate queries use summary tables/views and do not scan raw response rows per page view.
 - `NFR-007` `/humanity` is statically rendered or safely cached from the public summary view; aggregate refresh regenerates cards asynchronously and never blocks answer writes.
@@ -1929,7 +1981,7 @@ and the stricter completed-player reproduction rate measured from invitation anc
 - `NFR-020` Meet WCAG 2.2 AA for all core play, authentication, invitation, and result flows.
 - `NFR-021` Full keyboard operation with logical focus order and visible focus states.
 - `NFR-022` Choice and prediction states are never communicated by color alone.
-- `NFR-023` Images have authored alt text from Section 17; decorative background treatment is hidden from assistive technology.
+- `NFR-023` Development placeholders are hidden from assistive technology because the live title and scenario carry the content. Approved images have authored alt text from the final asset manifest; decorative background treatment is hidden from assistive technology.
 - `NFR-024` A screen reader announces question progress, lock state, and reveal result without re-reading the whole page.
 - `NFR-025` Respect `prefers-reduced-motion`; reveal suspense uses sequencing, not required motion.
 - `NFR-026` Minimum 44 × 44 CSS pixel targets, readable type at 200% zoom, and no horizontal scrolling at 320 CSS pixels.
@@ -1967,6 +2019,7 @@ Support the current and previous major versions at launch of Chrome, Safari, Fir
 
 ```text
 created -> warmup -> checkpoint_A -> playing_1_5
+created -> checkpoint_A (when a completed compatible profile is reused)
         -> checkpoint_B -> playing_6_10 -> completed
 
 Any non-completed state -> abandoned (after inactivity policy)
@@ -2021,7 +2074,7 @@ Rejoining after leaving/removal requires a fresh invitation. Existing friend pre
 V1 needs no browser-based admin console. Provide authenticated scripts or protected server commands for:
 
 - seeding/versioning warm-ups, dilemmas, image assets, and observation rules;
-- importing, validating, hashing, and approving Phase 0 pilot data/base rates;
+- importing, validating, hashing, and approving each mode's pilot data/base rates;
 - moving a question set from `draft` to `pilot` to `published` after validation, and to `retired` only after the active-play/invitation gate in Section 15.3 passes;
 - generating and sealing global AI forecasts;
 - refreshing/rebuilding aggregate summary data;
@@ -2041,14 +2094,16 @@ Admin actions must be auditable with actor, action, target, timestamp, and reaso
 
 Cover:
 
+- equal direct mode selection, exact set binding, invited-mode immutability, and other-mode CTA behavior;
 - warm-up assignment balance and deterministic resume;
+- shared-profile reuse across modes, new-bank re-assignment, and exclusion of other-mode self answers from AI input;
 - validation that every dilemma has one exact scenario and two complete, nonempty short/full label pairs;
 - option-order normalization that moves each short/full pair intact and preserves semantic codes;
 - one-change/final-lock behavior;
 - visible timer start on first stable render, independent invited timers, stop-on-first-selection behavior, unchanged stopped value through the change window, persisted refresh/duplicate-tab behavior, and nullable timing failure;
 - prediction schema validation and reason-code allowlist;
 - prediction eligibility based on `sealed_at < first_rendered_at`;
-- global launch-forecast generation excludes pilot distributions and seals all ten forecasts before production outcomes are reviewed;
+- global launch-forecast generation excludes pilot distributions and seals all ten forecasts per mode before that mode's production outcomes are reviewed;
 - raw friend-versus-AI states, pilot/production base-rate selection, difficulty classes, surprise weights, shared-eligibility rules, weighted ties, and frozen winners;
 - always-majority simulation `<0.35` gate;
 - `ai_followed_majority` and against-majority factual copy rules;
@@ -2065,9 +2120,11 @@ Cover:
 Cover with a real test database:
 
 - direct guest play through completion and same-browser result;
+- second-mode direct play reusing the same completed warm-up profile without duplicating profile responses;
 - guest claim to a new account;
-- guest claim when account already has the launch set;
+- guest claim when the account already has the exact mode/question-set version;
 - invitation creation, passwordless acceptance, and membership;
+- invitation creation that discloses and binds the inviter's mode, rejects in-invitation switching, and requires a separate invitation for the other mode;
 - single-use claimable-link creation, native share fallback model, atomic race between two claimants, revocation, and expiry;
 - invited two-column play with progressive reveal;
 - exact scenario and both short/full labels rendered in direct play and in each actionable invited column, with short-only copy restricted to post-choice compact surfaces;
@@ -2101,7 +2158,8 @@ Attempt enumeration with random UUIDs and leaked/expired tokens. Automated tests
 Automate the critical journeys on desktop Chrome and mobile Safari-equivalent viewports:
 
 - complete direct play, see Personal/Humanity result, claim, and send invite;
-- complete all ten exact launch dilemmas with the approved setup-only image and two-level choice cards;
+- select and complete each mode, see its separate Personal/Humanity result, and use the unplayed/completed other-mode CTA correctly;
+- complete all twenty exact launch dilemmas with the development placeholder contract and two-level choice cards;
 - send and accept an email invitation, complete two-column play with both label levels and confidence, and see Pair result;
 - create a claimable link, claim it as the first verified account, complete progressive reveals, and reject a second claimant;
 - inviter and predictor see the same mutual self-answer comparison, raw count, split subtotal, weighted winner, and relational observations;
@@ -2117,14 +2175,13 @@ Automate the critical journeys on desktop Chrome and mobile Safari-equivalent vi
 
 ### 28.5 Visual and content QA
 
-- Verify each image at desktop, tablet, and 320-pixel mobile crops.
-- Compare every image against the exact scenario and confirm it depicts only the unresolved setup, not either option or a pair of outcomes.
-- Verify randomizing the choice-card order never changes the image and always moves each short/full label pair intact.
+- During local functional development, verify the coded 16:9 placeholder for all twenty scenarios at desktop, tablet, and 320-pixel mobile widths.
+- Verify placeholders are clearly development-only, stable, accessible, and never depend on the three archived Golden Three files.
+- Verify randomizing choice-card order never changes the placeholder and always moves each short/full label pair intact.
 - Verify every initial direct and invited choice card shows both label levels without clipping, hover, tooltip, or expansion at desktop, tablet, and 320-pixel widths.
-- Review alt text with a screen reader.
-- Confirm no text/logos/artifacts are embedded by generation.
-- Phase 0 evidence proves at least six 40/60–60/40 dilemmas, none beyond 75/25, a passing always-majority simulation, a complete pairwise-correlation report, and documented review of high-correlation or frequently named redundant pairs.
-- Human safety/editorial sign-off recorded for all ten assets and dilemmas.
+- Phase 0 evidence independently proves for each mode at least six 40/60–60/40 dilemmas, none beyond 75/25, a passing always-majority simulation, a complete pairwise-correlation report, and documented review of high-correlation or frequently named redundant pairs.
+- Human safety/editorial sign-off is recorded for all twenty dilemmas.
+- Before public release, verify every approved final image at all required crops, compare it with the exact scenario, confirm setup-only neutrality, review authored alt text with a screen reader, and record the final asset manifest. These checks do not block the local functional build.
 - Proof email invitation, claimable share, forwarding warning, mutual-visibility consent, reminder, sign-in, consolidated result/milestone, decline, expiry, and error copy.
 
 ### 28.6 Performance and load tests
@@ -2140,12 +2197,14 @@ Automate the critical journeys on desktop Chrome and mobile Safari-equivalent vi
 V1 is not ready until all are true:
 
 - [ ] A new visitor can finish without email and see a useful Personal result.
+- [ ] Direct entry offers High Stakes and Social Stakes with equal weight; both complete correctly, and post-completion navigation offers or opens the other mode as specified.
 - [ ] A verified completer can send a named email invitation or generate one of at most three live, single-use, seven-day claimable links.
 - [ ] The recipient can authenticate safely and sees no answers before locking predictions.
+- [ ] Every invitation discloses and inherits the inviter's mode; it cannot switch modes in place, and a second-mode relationship requires a separate invitation.
 - [ ] Email acceptance is address-bound; claimable-link acceptance atomically binds the first eligible verified account without owner approval.
 - [ ] The recipient completes a two-column flow using the same exact question versions, receives progressive reveals, and is offered skippable Sure/Not sure confidence.
 - [ ] Every initial direct and invited choice card shows its action-first short label plus its balanced factual consequence line; compact post-choice surfaces use the short label only and retain access to the complete evidence.
-- [ ] Every dilemma uses one approved setup-only header image that remains unchanged under option-order randomization and does not preview, split, map, or advocate for either choice.
+- [ ] Every dilemma uses the stable responsive placeholder contract during local development; before public release, each uses one approved setup-only header image that remains unchanged under option-order randomization and does not preview, split, map, or advocate for either choice.
 - [ ] Every newly actionable dilemma choice displays a non-pressuring count-up timer; direct and invited timers stop on first selection, persist through refresh/duplicate tabs, store self/prediction duration, and never affect scoring or block completion.
 - [ ] Pair participants explicitly consent to and receive identical mutual self-answer, prediction, agreement, and relational results; unrelated users cannot access them.
 - [ ] Raw counts remain visible, but all Friend/Circle-versus-AI winner language comes from the frozen surprise-weighted score using pilot rates before 100 production answers.
@@ -2156,8 +2215,9 @@ V1 is not ready until all are true:
 - [ ] AI predictions for every eligible round are proven sealed before render.
 - [ ] Global AI launch forecasts are independently sealed without pilot-distribution input before production outcome review.
 - [ ] Model failure does not block the game or falsify the score.
-- [ ] Phase 0 has 100+ respondents, at least six 40/60–60/40 dilemmas, no dilemma beyond 75/25, a passing always-majority simulation, reviewed pairwise correlations/redundancy debrief, and versioned pilot base rates.
-- [ ] The finalized launch set—The Lever, Someone You Love, The Scholarship Bet, The Old Secret, Your Animal or a Stranger, Only One Dream, The Masterpiece, The Privacy Switch, Keep the Lesson, and Let AI Decide—and all ten approved setup-only images pass Section 17 testing/review.
+- [ ] Each mode independently has 100+ eligible pilot responses, at least six 40/60–60/40 dilemmas, no dilemma beyond 75/25, a passing always-majority simulation, reviewed pairwise correlations/redundancy debrief, and its own versioned pilot base rates.
+- [ ] The finalized High Stakes and Social Stakes sets contain the exact twenty dilemmas and ordered two-level labels in Section 17, and all twenty pass content review. Final setup-only images pass the later visual gate before public release.
+- [ ] One completed warm-up profile is reused across both modes for the same bank version; other-mode dilemma answers never enter AI prediction or result calculations, and all result scopes remain mode-separated.
 - [ ] Result text comes only from approved deterministic rules.
 - [ ] Global and segment results respect minimum sample sizes.
 - [ ] `/humanity` and its static share cards expose only non-directional outcomes while the set is published and full results only after retirement.
@@ -2173,23 +2233,22 @@ V1 is not ready until all are true:
 
 This is a dependency order, not permission to omit completion criteria.
 
-### Phase 0 — Content validation before software
+### Phase 0 — Build-content contract
 
-- Run the exact ten dilemmas and warm-up bank as a neutral plain form with at least 100 eligible respondents.
-- Validate comprehension, Newlywed curiosity, option distribution, and warm-up usefulness.
-- Require at least six dilemmas between 40/60 and 60/40, none beyond 75/25, an always-majority weighted simulation below `0.35` per dilemma, and editorial review of every unintended high-correlation or frequently named redundant pair.
-- Revise/re-version failures, rerun affected items, approve the set, and freeze the pilot dataset/version as cold-start scoring input.
+- Freeze the provisional exact copy, order, IDs, labels, mode metadata, and shared warm-up bank in this PRD for the local build.
+- Validate the typed seed against the two ten-question manifests and placeholder contract.
+- Record any later copy revision as a deliberate PRD/content-version change.
 
-**Exit:** The text-only content set passes every Section 17.3 gate. No application scaffold, database schema, AI integration, or final image production begins before this exit.
+**Exit:** A builder can load both exact provisional sets and the shared warm-up bank without inventing content. Local application work may proceed before the 100-person pilots. Unpiloted data, fixture base rates, and draft question sets must remain visibly non-production and cannot support public claims or release sign-off.
 
 ### Phase 1 — Content and foundation
 
 - Create Next.js/Supabase project structure and environments.
 - Implement schema, migrations, RLS tests, seed pipeline, and launch question config.
-- Produce, visually pilot, and approve ten shared setup-only image assets against the already approved text set.
+- Build the complete responsive scenario-header placeholder contract for all twenty dilemmas; do not generate or select final scenario art.
 - Build age gate, signed guest sessions, warm-ups, direct dilemma play with two-level choice cards, visible persisted self-answer timing, autosave, and resume.
 
-**Exit:** A guest can complete the exact launch set reliably with AI disabled.
+**Exit:** A guest can select and complete either exact mode reliably with AI disabled, and the second mode reuses the shared warm-up profile.
 
 ### Phase 2 — AI and personal result
 
@@ -2215,6 +2274,16 @@ This is a dependency order, not permission to omit completion criteria.
 
 **Exit:** Release-blocking checklist is complete.
 
+### Phase 5 — Evidence and final-art release gates
+
+- Run and approve the separate 100+ eligible-response pilot for each mode and import each mode's frozen cold-start base rates.
+- Re-version and reconcile any scenario that fails its mode's Section 17.6 gates.
+- Approve a final illustration direction, produce the twenty setup-only assets, and complete the visual validation/alt-text manifest.
+- Seal the independent global AI forecasts for both finalized mode versions.
+- Re-run content, scoring, E2E, accessibility, performance, and release reconciliation against the final manifests.
+
+**Exit:** Both modes have validated content/base rates and approved art; every public-release gate has current evidence. Phase 5 may overlap late hardening, but neither pilot nor final art may be treated as complete through placeholders or fixtures.
+
 ---
 
 ## 30. Product risks and mitigations
@@ -2222,7 +2291,7 @@ This is a dependency order, not permission to omit completion criteria.
 | Risk | Consequence | V1 mitigation | Signal |
 |---|---|---|---|
 | Questions feel like homework | Drop-off, no sharing | Ten quick binary choices; content pilots; no required explanation | Q-level completion/time |
-| Dilemmas feel grim | Emotional fatigue | Consequences vary across life, opportunity, autonomy, attachment, ambition, legacy, privacy, identity, and livelihood; non-graphic setup-only visuals | Drop-off and safety feedback |
+| High Stakes feels grim | Emotional fatigue or reluctance to share | Explicit content note, equal Social Stakes alternative, varied high-stakes mechanics, and non-graphic presentation | Mode choice, drop-off, safety feedback |
 | Consequence copy argues for one option | Biased answers and weak trust | Action-first short labels plus parallel factual full labels; editorial symmetry and text-only pilot review | Comprehension, option split, and qualitative framing feedback |
 | Dilemmas are too lopsided | AI/friend can win by guessing the crowd | Phase 0 split gates, surprise weighting, always-majority simulation | Pilot distribution and weighted baseline |
 | Invitation feels like acquisition spam | Low acceptance, complaints | Named one-person challenge, real dual benefit, email or user-shared single-use link, one email reminder | Channel-specific accept/completion/complaint rates |
@@ -2230,7 +2299,8 @@ This is a dependency order, not permission to omit completion criteria.
 | AI feels fake or post-hoc | Trust collapses | Two pre-render checkpoints, immutable rows/hashes, explicit unavailable state | Eligible sealing rate and support reports |
 | AI is too accurate or too weak | Contest loses suspense | Pilot prompt/model; report honest result; improve only between versions | Accuracy/calibration |
 | Two-column flow feels heavy | Invitee abandonment | One shared scenario; compact stacked mobile design; reuse existing self answers | Invited completion vs direct |
-| Visual biases choice | Corrupt data | One neutral setup-only image per dilemma, no option mapping, visual pilot analysis, versioning | Text-only versus image-assisted split shift and interpretation checks |
+| Visual biases choice | Corrupt data | Neutral placeholders during development; one reviewed setup-only image per dilemma before release, no option mapping, visual pilot analysis, versioning | Text-only versus image-assisted split shift and interpretation checks |
+| Modes leak into one another | Misleading AI/results and broken invitation trust | Mode-bound sets/invitations/Circles; shared warm-ups only; same-mode decision inputs; separate manifests, forecasts, and result scopes | Cross-mode isolation tests |
 | Circle exposes relationships | Privacy harm | Subject-centered private model, minimal roster visibility, aggregate default, consent | Access tests, complaints |
 | “Humanity” overstates sample | Misleading result | Sample sizes and participant-population disclaimer | Content QA |
 | Public board anchors choices | Corrupted answers | Show only non-directional right/wrong outcomes while published; directions/numbers after retirement | Pre-play exposure tests |
@@ -2244,7 +2314,7 @@ This is a dependency order, not permission to omit completion criteria.
 
 ### 31.1 Honest V1 retention posture
 
-V1 has one question set. A player can finish the personal content in one sitting, invite people, return when new Pair/Circle results arrive, and then exhaust the experience. There is no daily habit, content feed, streak, or artificial retention loop. This is an intentional validation trade rather than an omission.
+V1 has two question sets. A player can finish one mode in a sitting, optionally play the other, invite people into either mode-specific Circle, return when new Pair/Circle results arrive, and then exhaust the experience. There is no daily habit, content feed, streak, or artificial retention loop. This is an intentional validation trade rather than an omission.
 
 The one justified return mechanism is a new social result: when a predictor completes, the subject receives one opt-out-able result-ready email; if that completion also reaches the third or fifth predictor, the same email includes the Circle milestone. Do not send empty “come back” messages when no new person or result exists.
 
@@ -2274,24 +2344,25 @@ Deferred features must not distort the V1 schema or UI unless a current requirem
 These decisions resolve the major questions left open during concept exploration:
 
 1. **Format:** asynchronous, not live.
-2. **Length:** four warm-ups and ten dilemmas; approximately 6–9 minutes.
+2. **Length:** four shared warm-ups when first needed and ten dilemmas per selected mode; approximately 6–9 minutes for a first mode and slightly less for the second because warm-ups are reused.
 3. **Entry:** direct players play as guests before email. Email invitees verify the bound address; a single-use claimable link binds the first eligible verified account without owner approval.
 4. **Identity:** passwordless email, user-chosen display name, accounts implied through saving/inviting/returning.
-5. **Warm-ups:** each player receives one explicit anchor and three oblique everyday-behavior clues. These may reduce raw AI accuracy; that is an accepted trade for a more credible and surprising contest. They are not psychological indicators.
+5. **Warm-ups:** each player receives one explicit anchor and three oblique everyday-behavior clues once per bank version. The completed profile is shared across modes; dilemma answers are not. These may reduce raw AI accuracy; that is an accepted trade for a more credible and surprising contest. They are not psychological indicators.
 6. **AI:** personal binary forecaster with two batched checkpoints, initially configured to GPT-5.6 Luna; confidence is visible, but there are no moral opinions or post-hoc free-form interpretations.
-7. **Contest integrity:** raw counts remain the headline, Coin flip/Split performance is surfaced, and every Friend/Circle-versus-AI winner is determined by surprise weighting. The 100+ person content pilot supplies cold-start base rates; production rates take over at 100 answers and result winners freeze by version.
+7. **Contest integrity:** raw counts remain the headline, Coin flip/Split performance is surfaced, and every Friend/Circle-versus-AI winner is determined by surprise weighting. Each mode's 100+ person pilot supplies its own cold-start base rates; production rates take over at 100 answers for that exact dilemma version and result winners freeze by version.
 8. **AI honesty language:** **“The AI played the odds”** when it followed the base-rate majority; **“The AI went against the crowd—and got you right”** only when that factual condition is true. Never claim the AI “read” a person.
-9. **Images:** one pre-generated, shared, reviewed setup-only image per dilemma; it depicts the unresolved situation rather than either choice, and there is no runtime image generation.
-10. **Social unit:** one subject-centered Personal Circle per user per set; non-transitive membership; no auto-merge.
+9. **Images:** local builds use deliberate responsive placeholders for all twenty dilemmas. Before public release, each dilemma receives one pre-generated, shared, reviewed setup-only image depicting the unresolved situation; there is no runtime image generation.
+10. **Social unit:** one subject-centered Personal Circle per user per mode/question-set version; non-transitive membership; no auto-merge or cross-mode membership inheritance.
 11. **Privacy:** completed direct pairs explicitly and symmetrically see each other’s ten self answers plus the subject-prediction comparison; Circle-wide data remains aggregate by default, with named sharing only by explicit per-Circle consent.
 12. **Unlocks:** Pair at one completed predictor; Circle aggregate at three; deeper consensus at five.
 13. **Sharing:** email and seven-day single-use claimable links are first-class; up to three live claimable links per subject, progressive reveals retained, no owner approval, referral points, extra votes, contact import, or more than one email reminder.
 14. **Public acquisition:** `/humanity` and static OG cards show only non-directional AI right/wrong outcomes while the set is published. Forecast direction and full percentages become public after retirement.
 15. **Results:** factual Personal, Pair, Circle, and Humanity views plus deterministic relational Pair observations; no types, moral grades, relationship ratings, or compatibility claims.
-16. **Retention:** one set means limited retention. Only genuine new Pair/Circle results trigger return email; third/fifth-predictor milestones are consolidated into that message.
+16. **Retention:** two sets create one natural second-play opportunity but still limited retention. Only genuine new Pair/Circle results trigger return email; third/fifth-predictor milestones are consolidated into that message.
 17. **Audience:** 16+; fictional, non-graphic dilemmas; no public chat or cash prizes.
 18. **Technology:** Next.js/TypeScript, Supabase, Vercel, OpenAI, transactional email provider.
-19. **Launch content:** the V1 set, in order, is The Lever, Someone You Love, The Scholarship Bet, The Old Secret, Your Animal or a Stranger, Only One Dream, The Masterpiece, The Privacy Switch, Keep the Lesson, and Let AI Decide. Every dilemma uses one setup-only image and two choice cards with versioned short/full labels. The set and ten warm-up candidates require the Phase 0 pilot; none may be replaced by live generation.
+19. **Modes:** direct players choose equally between High Stakes and Social Stakes. Invitations inherit one mode; post-completion prominently offers the other. All mode results remain separate.
+20. **Launch content:** High Stakes is The Stranger Who Caused It, The Doctor, Your Child or Five Strangers, The Last Ventilator, The Volunteer Changes His Mind, Ten Years From Now, The Lifeboat, Ninety Percent Sure, The AI Diagnosis, and The Perfect Copy. Social Stakes is The Wallet, The Password, The Promotion, The Scholarship, The House, The Layoff, The $100,000, The Wedding, The Memory, and The Dream Job. Both use the exact order and two-level labels in Section 17 and require independent pilots before public release.
 
 ---
 
@@ -2311,7 +2382,7 @@ These links confirm the current platform capabilities assumed by this PRD. They 
 
 ## 34. Definition of done
 
-Trolley V1 is done when the 100+ person Phase 0 pilot proves the approved ten-question set is clear, socially compelling, sufficiently varied, sufficiently split, and resistant to majority-only scoring; a 16+ visitor can then make those ten memorable choices from setup-only images and two-level choice cards, receive honest pre-choice AI predictions with visible confidence and a factual personal result, save through passwordless email, and invite a specific person by email or single-use claimable link. The invited person can complete the same game, add skippable confidence, receive progressive reveals, and unlock a mutually visible Pair result whose raw headline, difficult-question subtotal, surprise-weighted winner, agreement count, and relational observations are all reproducible from stored evidence. They can immediately share their own challenge. Additional predictors deepen a subject’s Circle without exposing unrelated members’ named answers by default. The public Humanity Board attracts new players without revealing choice direction before play. All launch content, visuals, scoring snapshots, invitation races, access boundaries, failure paths, metrics, and deletion controls pass the release-blocking checks in this document.
+Trolley V1 is done when independent 100+ eligible-response pilots prove both approved ten-question modes are clear, socially compelling, sufficiently varied, sufficiently split, and resistant to majority-only scoring; a 16+ visitor can choose either mode, reuse one shared warm-up profile, make that mode's ten memorable choices from approved setup-only images and two-level choice cards, receive honest pre-choice AI predictions with visible confidence and a factual mode-specific result, save through passwordless email, and invite a specific person by email or single-use claimable link into that same mode. The invited person can complete the inherited mode, add skippable confidence, receive progressive reveals, and unlock a mutually visible Pair result whose raw headline, difficult-question subtotal, surprise-weighted winner, agreement count, and relational observations are reproducible from stored evidence. Either participant can then play the other mode or share their own mode-bound challenge. Additional predictors deepen a subject's mode-specific Circle without exposing unrelated members' named answers by default. The two Humanity Boards attract new players without revealing choice direction before play. All launch content, final visuals, mode isolation, scoring snapshots, invitation races, access boundaries, failure paths, metrics, and deletion controls pass the release-blocking checks in this document.
 
 The product should leave both people with the same irresistible conversation starter:
 

@@ -1,14 +1,15 @@
 # Trolley V1 PRD Build Handoff
 
-**Status:** Review draft  
-**Date:** August 7, 2026  
+**Status:** Current handoff method for PRD Version 1.4
+**Version:** 1.1
+**Date:** August 8, 2026
 **Purpose:** Define how the complete Trolley V1 PRD should be converted into bounded, verifiable implementation work for an AI agent or small engineering team.
 
 ---
 
 ## 1. Core recommendation
 
-Do not hand an agent the 2,318-line PRD with the instruction “build this.”
+Do not hand an agent the full PRD with the instruction “build this.”
 
 The full PRD should remain intact as the authoritative product contract. An execution layer should sit beneath it and translate the contract into dependency-ordered milestones, acceptance tests, and evidence. This prevents a large amount of plausible software from quietly omitting invitation races, privacy boundaries, scoring rules, failure states, or release requirements.
 
@@ -24,9 +25,9 @@ The authoritative definition of what V1 must do and what must be true at release
 
 ### 2.2 Visual-production contract
 
-**`trolley-v1-visual-production-bible.md`**
+**`trolley-product-visual-assets.md`**
 
-The authority for design language, prompt architecture, asset inventory, responsive crops, motion, product visualization, and visual QA.
+The current visual-production boundary. For the next local build it requires one coded placeholder system and explicitly defers illustration style, final scenario assets, responsive crops, and final-art QA. A later approved visual-production bible may supersede or expand it.
 
 ### 2.3 Build plan
 
@@ -51,7 +52,7 @@ The build plan explains the journey. The build ledger proves that nothing disapp
 
 ### 2.5 Machine-readable launch content
 
-The finalized warm-ups, dilemmas, labels, metadata, observation rules, and image references should eventually live in one versioned typed seed or configuration source used by the application. It should be generated or transcribed from the PRD only after the content version is frozen and validated.
+The shared warm-ups plus both mode-specific dilemma sets, labels, metadata, observation rules, and placeholder/art-manifest references should live in one versioned typed content system used by the application. High Stakes and Social Stakes are separate question-set manifests that point to one compatible warm-up-bank version.
 
 ## 3. Build principles
 
@@ -89,25 +90,23 @@ Architecture and sequencing must preserve the PRD’s hard parts rather than sim
 
 ## 4. Recommended build phases
 
-### Phase 0 — Content and visual lock
+### Phase 0 — Two-mode build-content contract
 
-**Outcome:** The question content and visual system are sufficiently stable to build against.
+**Outcome:** Both exact provisional mode manifests and the shared warm-up bank are stable enough for a complete local build.
 
 Includes:
 
-- Run the 100-person text-only content pilot.
-- Apply all Section 17 release gates.
-- Freeze the launch content version and cold-start base rates.
-- Define product design tokens and core components.
-- Define the visual-production bible and prompt architecture.
-- Produce and test the golden-three scenario images.
-- Approve the responsive question-screen design.
+- Encode the exact twenty dilemmas in their approved High Stakes and Social Stakes orders.
+- Encode one separate shared warm-up-bank version.
+- Validate IDs, labels, option semantics, mode binding, and content hashes.
+- Define one polished coded 16:9 development placeholder used by all twenty scenarios.
+- Keep both sets in draft status and use synthetic scoring fixtures until the real pilots pass.
 
-**Exit:** The exact text-only set passes every content gate, the question screen works visually at target sizes, and the art direction can reliably produce the remaining scenario images.
+**Exit:** The application can consume both exact mode manifests and the shared profile contract without final imagery or invented content.
 
 ### Phase 1 — Foundation and content renderer
 
-**Outcome:** The real application can render the complete versioned launch content responsively.
+**Outcome:** The real application can render both complete versioned modes responsively.
 
 Includes:
 
@@ -116,10 +115,11 @@ Includes:
 - Versioned launch-content seed.
 - Global shell and design tokens.
 - Warm-up component.
-- Dilemma screen with setup image, scenario, timer location, and two-level choice cards.
+- Equal mode selection and concise mode framing.
+- Dilemma screen with stable placeholder, scenario, timer location, and two-level choice cards.
 - Responsive layouts and accessibility foundation.
 
-**Exit:** All four warm-up slots and all ten exact dilemmas render from versioned content on desktop and mobile. No gameplay persistence, AI, authentication, or social behavior is yet implied unless explicitly included.
+**Exit:** Both mode cards, all four warm-up slots, and all twenty exact dilemmas render from versioned content on desktop and mobile. No gameplay persistence, AI, authentication, or social behavior is yet implied unless explicitly included.
 
 ### Phase 2 — Direct guest game
 
@@ -129,7 +129,7 @@ Includes:
 
 - Age confirmation.
 - Signed guest session.
-- Deterministic warm-up assignment.
+- Deterministic shared warm-up assignment and cross-mode reuse.
 - Self-answer submission and locking.
 - Visible persisted decision timing.
 - Five-second one-change window.
@@ -137,7 +137,7 @@ Includes:
 - Refresh and duplicate-tab recovery.
 - Completion state and useful AI-unavailable Personal result.
 
-**Exit:** A guest can answer four warm-ups and ten dilemmas, refresh during question six without losing progress or resetting the timer, complete without supplying email, and reach a useful result with AI disabled.
+**Exit:** A guest can choose and complete either mode, reuse the same completed warm-up profile in the second mode, refresh during question six without losing progress or resetting the timer, complete without supplying email, and reach a useful mode-specific result with AI disabled.
 
 ### Phase 3 — AI and Personal result
 
@@ -150,10 +150,10 @@ Includes:
 - Immutable sealing and payload hashes.
 - Prediction-before-render proof.
 - Failure and unavailable states.
-- Pilot base-rate manifest.
+- Independent per-mode base-rate manifest interface, using explicit fixtures until the pilots are approved.
 - Raw and surprise-weighted scoring.
 - Personal result and decision trail.
-- Humanity aggregates and minimum thresholds.
+- Separate Humanity aggregates and minimum thresholds for both modes.
 - Global launch forecast.
 
 **Exit:** Predictions are demonstrably created before the relevant choice is displayed, failures do not block play, and every result statement is reproducible from stored evidence.
@@ -167,14 +167,14 @@ Includes:
 - Passwordless authentication.
 - Atomic guest-run claiming.
 - Collision behavior when an account already has the set.
-- Personal Circle creation.
+- Mode-specific Personal Circle creation and explicit same-mode invitation disclosure.
 - Email invitations.
 - Single-use claimable links.
 - Expiry, revocation, first-claim race, and three-live-link limit.
 - Safe invitation previews.
 - Transactional email delivery and failure states.
 
-**Exit:** A verified completer can send an address-bound email invitation or create a claimable link, and the intended acceptance and race behaviors pass integration tests.
+**Exit:** A verified completer can send an address-bound email invitation or create a claimable link that inherits the completed mode, and the intended mode, acceptance, and race behaviors pass integration tests.
 
 ### Phase 5 — Invited and Pair experience
 
@@ -231,6 +231,8 @@ Includes:
 
 **Exit:** Every PRD requirement and release-blocking checklist item maps to current implementation evidence. Missing or indirect evidence is treated as incomplete.
 
+The two 100+ response pilots and final twenty-image production are release-evidence tracks rather than prerequisites for starting the local product. They may run once the real question screen is available, but public release remains blocked until both mode pilots, independent base rates/forecasts, final art manifest, and visual QA are complete.
+
 ## 5. Milestone brief template
 
 Every implementation assignment should contain the following sections.
@@ -279,7 +281,7 @@ Any ambiguity that cannot be resolved from the PRD and requires a product decisi
 
 A properly bounded version is:
 
-> A guest can answer four assigned warm-ups and all ten exact dilemmas, see both levels of every choice card, refresh during question six without losing progress, preserve the active decision timer, make one change during the five-second window, complete with AI disabled, and reach a useful Personal result without supplying an email address.
+> A guest can choose either mode, complete or reuse the shared four-question warm-up profile, answer that mode's ten exact dilemmas, see both levels of every choice card, refresh during question six without losing progress, preserve the active decision timer, make one change during the five-second window, complete with AI disabled, and reach a useful mode-specific Personal result without supplying an email address.
 
 That assignment should reference the exact relevant PRD sections and requirements, list the expected data writes and recovery behavior, provide automated tests, and specify the desktop and mobile journey used for manual acceptance.
 
@@ -335,8 +337,10 @@ The implementation must not quietly choose a more convenient product behavior.
 
 ## 10. Practical sequencing guidance
 
-- Finalize the text-only question set before producing all ten final images, as required by the PRD.
-- Establish the actual responsive image slot and question-screen hierarchy before batch-generating scenario art.
+- Keep both exact provisional text-only question sets synchronized with PRD v1.4 while gameplay review continues.
+- Establish and test the actual responsive placeholder slot and question-screen hierarchy before choosing or batch-producing final scenario art.
+- Do not wire the three archived Golden Three images into canonical gameplay; they are visual reference only.
+- Implement the complete local game with placeholders, then run the two mode pilots and final-art production as explicit release-evidence tracks.
 - Stabilize the versioned content model before AI prompt and prediction work.
 - Stabilize canonical answer identity and guest claiming before building Circle aggregation.
 - Stabilize invitation acceptance and privacy boundaries before building rich Pair and Circle results.
@@ -359,4 +363,3 @@ The handoff is successful when an implementation agent can answer all of the fol
 - When must I stop?
 
 The PRD remains the authority. The build plan makes it executable. The build ledger makes completion auditable.
-

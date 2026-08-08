@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
-**Status:** Execution-ready planning artifact  
-**Version:** 1.0  
-**Date:** August 7, 2026  
-**Product owner:** Lance Jones  
-**Product authority:** [Trolley V1 PRD, Version 1.3](trolley-v1-prd.md)  
+**Status:** Execution-ready planning artifact
+**Version:** 1.1
+**Date:** August 8, 2026
+**Product owner:** Lance Jones
+**Product authority:** [Trolley V1 PRD, Version 1.4](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---
@@ -17,21 +17,20 @@ If this plan and the PRD differ, the PRD wins. Any product change must be approv
 
 The build ledger is the audit trail. A milestone is not complete because its code exists; it is complete only when its exit condition is demonstrated and the owned requirements have current evidence in the ledger.
 
-## 2. Visual-decision boundary
+## 2. Two-mode and visual-decision boundary
 
-Fine-grained art direction is deliberately not decided in this document. A future `trolley-v1-visual-production-bible.md` will own the selected design language, prompt architecture, typography, color, motion, asset specifications, responsive crops, and final visual QA.
+The product contract now contains High Stakes and Social Stakes. Engineering must implement both complete ten-question modes, one shared versioned warm-up profile, mode-bound invitations/Circles, and fully separate mode results. No milestone may simplify the product back to one mode or combine evidence across modes.
 
-This plan does preserve the product contracts that engineering must not violate:
+Fine-grained art direction is deliberately unresolved. `trolley-product-visual-assets.md` records the current visual-production boundary and will later be superseded or expanded by an approved visual-production bible. For the complete local build:
 
-- One pre-generated, shared, setup-only header image per dilemma.
-- No runtime image generation.
-- Images depict the unresolved setup, not either option.
-- Images cannot split, map, preview, or advocate for the two choices.
-- Option-order randomization never changes the image.
-- Every image has reviewed alternative text and responsive behavior.
-- A material visual-semantic change creates a new dilemma version.
+- Every one of the twenty dilemmas uses the same polished coded 16:9 placeholder component.
+- The placeholder carries only development-safe mode/question identity and reserves the final art region without implying an outcome.
+- The three existing files in `public/assets/scenarios/` are reference/archive material and are not wired into the canonical sets.
+- No final scenario art is generated, selected, or treated as required by an implementation milestone.
+- Option-order randomization never changes the placeholder.
+- Final art production, alt text, responsive crops, semantic review, and visual pilot remain public-release gates.
 
-Until the visual bible is approved, work may establish asset slots, interfaces, fixtures, responsive constraints, accessibility hooks, and temporary neutral placeholders. It may not invent or freeze the final style. Final asset production and visual approval are an explicit gate in Milestone M0B.
+The builder may create interface tokens, layout, Framer Motion choreography, result visualizations, and accessibility behavior without choosing an illustration style. A future approved image manifest replaces placeholders through the versioned asset boundary rather than a screen rewrite.
 
 ## 3. Operating rules
 
@@ -47,13 +46,13 @@ Until the visual bible is approved, work may establish asset slots, interfaces, 
 
 | Milestone | User-visible outcome | Depends on | Exit summary |
 |---|---|---|---|
-| M0A — Content pilot and freeze | The ten dilemmas and warm-up bank are proven buildable | None | Phase 0 gates pass and pilot manifests are frozen |
-| M0B — Visual production gate | The approved question experience has ten usable setup-only assets | M0A | Visual bible, responsive screen, and all ten assets pass review |
+| M0A — Two-mode content contract | Both exact ten-question modes and the shared warm-up bank are buildable | None | Typed manifests match PRD v1.4 and placeholder rules |
+| M0B — Content and final-art release gate | Both modes have pilot base rates and twenty approved setup-only assets | M1C; may run alongside later build | Both pilots and the final art manifest pass release review |
 | M1A — Project and environment foundation | The product has reproducible local, preview, and production-shaped environments | M0A | App, database, CI, configuration, and deployment skeleton run safely |
 | M1B — Data, authorization, and content foundation | Versioned content and protected records have a stable source of truth | M1A | Migrations, seed, indexes, RLS skeleton, and content validation pass |
-| M1C — Responsive content renderer | Every exact warm-up and dilemma renders accessibly from versioned content | M1B; M0B for final imagery | All content renders at target sizes without embedding product state |
-| M2A — Guest entry and warm-ups | A 16+ visitor can begin anonymously and finish four stable warm-ups | M1C | Signed guest, age gate, assignment, autosave, and resume work |
-| M2B — Direct dilemma play | A guest can make ten immutable timed choices | M2A | Choice hierarchy, timers, locking, idempotency, and progress work |
+| M1C — Responsive content renderer | Both modes and the shared warm-ups render accessibly from versioned content | M1B | All twenty dilemmas render with the placeholder contract at target sizes |
+| M2A — Mode entry and shared warm-ups | A 16+ visitor chooses a mode and completes or reuses four stable warm-ups | M1C | Mode binding, signed guest, age gate, profile assignment/reuse, autosave, and resume work |
+| M2B — Direct dilemma play | A guest can make ten immutable timed choices in either mode | M2A | Choice hierarchy, timers, locking, idempotency, isolation, and progress work |
 | M2C — Recovery and AI-disabled completion | The direct game survives interruption and completes without AI | M2B | Refresh, duplicate-tab, failure, and no-email completion journeys pass |
 | M3A — Sealed AI predictions | Every eligible AI forecast is demonstrably made before the choice appears | M2C | Two checkpoints, hashes, immutability, cost controls, and failure path pass |
 | M3B — Scoring and deterministic results | Every outcome is reproducible from frozen evidence | M3A; M0A | Base rates, scoring, thresholds, and approved rule engine pass |
@@ -66,7 +65,7 @@ Until the visual bible is approved, work may establish asset slots, interfaces, 
 | M6B — Notifications, sharing, and measurement | Genuine new results create safe return and sharing loops that can be measured | M6A | Consolidated email, functional share paths, analytics, and admin controls pass |
 | M7A — Safety, security, and data rights | Abuse paths and personal-data controls are production-ready | M6B | Security, terms/privacy, export/deletion, retention, and abuse tests pass |
 | M7B — Reliability, accessibility, and operations | The complete game meets its non-functional contract | M7A | Browser, accessibility, performance, load, backup, monitoring, and rollback pass |
-| M7C — Release reconciliation | Every mandatory contract has evidence | M7B | Entire ledger and all 27 release gates are verified |
+| M7C — Release reconciliation | Every mandatory contract has evidence | M7B; M0B | Entire ledger and every current release gate are verified |
 
 ## 5. Dependency path
 
@@ -74,56 +73,54 @@ The critical path is:
 
 `M0A → M1A → M1B → M1C → M2A → M2B → M2C → M3A → M3B → M3C → M4A → M4B → M5A → M5B → M6A → M6B → M7A → M7B → M7C`
 
-`M0B` begins only after `M0A` and must finish before final imagery is accepted in `M1C`. Engineering may use neutral placeholders while `M0B` is pending, but the release cannot pass without the approved image set.
+`M0B` is a separate release-evidence track. It may begin once the real responsive question screen exists in M1C and may run alongside later local product milestones. It is not a dependency for implementing the complete local game with placeholders, but M3B cannot be fully verified with real cold-start scores and M7C cannot exit until M0B supplies both approved pilot manifests and the final twenty-image asset manifest.
 
 ## 6. Milestone briefs
 
-### M0A — Content pilot and launch-content freeze
+### M0A — Two-mode build-content contract
 
-**Goal:** Prove that the exact text-only launch set is clear, consequential, socially compelling, sufficiently varied, and resistant to an always-majority strategy before software or final-image production begins.
+**Goal:** Freeze enough exact content structure for a builder to implement the complete local product without inventing or shortening either mode.
 
-**PRD authority:** Sections 15–17, 28.5, 28.7, 29 Phase 0; Release Gates RG-18 and RG-19.
-
-**Required work:**
-
-- Run the exact ten dilemmas and ten-candidate warm-up bank as a neutral plain form with at least 100 eligible respondents.
-- Preserve response-level pilot data, content IDs, semantic versions, order, and consent basis.
-- Evaluate comprehension, option distributions, Newlywed curiosity, warm-up usefulness, pairwise correlations, named redundancy, and safety feedback.
-- Run the always-majority surprise-weighted simulation.
-- Revise and re-version failures, then rerun affected content.
-- Freeze the approved content manifest, pilot dataset/version, pilot base rates, and editorial approval record.
-- Seal the independent global AI launch forecast without using pilot distributions.
-
-**Explicit exclusions:** Application scaffold, production schema, final image generation, and product UI.
-
-**Automated evidence:** Dataset validation; respondent count; split-gate report; majority-strategy simulation; correlation report; immutable manifest hashes.
-
-**Manual evidence:** Editorial review record covering comprehension, framing symmetry, redundancy, safety, and curiosity.
-
-**Exit:** At least 100 eligible respondents; at least six dilemmas between 40/60 and 60/40; none beyond 75/25; always-majority weighted simulation below `0.35` per dilemma; correlation/redundancy review complete; approved versioned pilot base rates frozen.
-
-### M0B — Visual production gate
-
-**Goal:** Supply an approved visual contract and ten setup-only images without changing the already validated choice semantics.
-
-**PRD authority:** Sections 8.5, 15, 17.1, 17.3, 28.5; FR-103; NFR-004, NFR-023; Release Gates RG-07 and RG-19.
+**PRD authority:** Sections 4, 7–9, 15–17, 29 Phase 0; FR-004 through FR-009 and FR-030 through FR-038.
 
 **Required work:**
 
-- Approve the visual production bible separately from this build plan.
-- Validate the final responsive question-screen hierarchy with one neutral image slot and two balanced choice cards.
-- Produce and review golden examples before producing the full set.
-- Deliver ten versioned source assets plus required responsive outputs and alternative text.
-- Test that imagery does not materially shift choice distribution or comprehension relative to the text-only pilot.
-- Record visual-semantic versions and content-to-asset mapping.
+- Encode the exact High Stakes and Social Stakes orders, IDs, scenarios, short labels, full labels, dimensions, and mode metadata from PRD v1.4.
+- Encode the shared ten-question warm-up bank and its version separately from either question set.
+- Validate that each mode has exactly ten unique ordered dilemmas and that every choice has a stable semantic code plus both label levels.
+- Establish one coded 16:9 development placeholder contract for all twenty dilemmas.
+- Mark both sets `draft` until their independent pilots pass; use explicitly synthetic/fixture base rates for development tests only.
 
-**Explicit exclusions:** Marketing/landing-page art and runtime image generation.
+**Explicit exclusions:** Recruiting/running the pilots, final image generation, public content approval, and product UI beyond seed/manifest validation.
 
-**Automated evidence:** Asset manifest validation; file/dimension/format checks; missing-alt checks; responsive layout-shift test.
+**Automated evidence:** Typed content validation, manifest hashes, exact-order tests, cross-mode ID uniqueness, label completeness, and placeholder mapping.
 
-**Manual evidence:** Art-direction approval; setup-only review; option-bias review; mobile and desktop crop review; content safety review.
+**Manual evidence:** PRD-to-seed comparison for all twenty dilemmas and all ten warm-up candidates.
 
-**Exit:** The visual bible, responsive question screen, and all ten setup-only assets pass the PRD review gates. Until then, ledger items owned by M0B remain `Pending visual production`.
+**Exit:** Both exact mode manifests and the shared warm-up manifest load from one validated source with no final-art dependency. This authorizes local foundation work, not public publication.
+
+### M0B — Content and final-art release gate
+
+**Goal:** Supply the real evidence and assets required to convert the fully built local game from draft content to public-release content.
+
+**PRD authority:** Sections 15–17.6, 28.5, 28.7, 29 Phase 5; FR-117 through FR-119; NFR-004, NFR-023; the content/art release gates.
+
+**Required work:**
+
+- Run a separate 100+ eligible-response pilot for each mode and preserve the complete evidence required by Section 17.6.
+- Revise and re-version any failing dilemma; reconcile the application seed and affected tests.
+- Freeze independent High Stakes and Social Stakes base-rate manifests and global AI launch forecasts.
+- Approve the final visual-production bible after reviewing the real responsive question screen.
+- Produce, review, and map twenty final setup-only images with responsive outputs and authored alt text.
+- Test that each image agrees with its scenario and does not materially bias or remap the choices.
+
+**Explicit exclusions:** Campaign/marketing art, runtime image generation, and silently changing published semantics.
+
+**Automated evidence:** Two pilot dataset validations; per-mode split/simulation/correlation reports; content and asset manifest validation; file/dimension/format/missing-alt checks; responsive layout-shift tests.
+
+**Manual evidence:** Per-mode editorial approval, final art direction approval, setup-only/option-bias review, mobile/desktop crop review, accessibility review, and content safety sign-off.
+
+**Exit:** Both pilots, both base-rate/forecast manifests, and all twenty final assets pass PRD release gates. Until then, release-owned rows remain `Pending content/visual validation`; local functional milestones may still be implemented and verified against draft fixtures where their behavior does not depend on real pilot outcomes.
 
 ### M1A — Project and environment foundation
 
@@ -158,7 +155,7 @@ The critical path is:
 
 - Implement migrations for identity, content, gameplay, social, operational, scoring-manifest, consent, and deletion/export records required by V1.
 - Add required uniqueness constraints, foreign keys, check constraints, indexes, and idempotency fields.
-- Build a validated, typed, versioned content seed from the frozen M0A manifest.
+- Build a validated, typed, versioned content seed containing both mode manifests and the separate shared warm-up manifest from M0A.
 - Implement least-privilege RLS policies and narrowly scoped server-side functions.
 - Ensure raw tokens are never stored and cannot enter analytics, referrers, errors, or share metadata.
 - Add safe content administration commands with audit records; no general CMS is required.
@@ -169,73 +166,74 @@ The critical path is:
 
 **Manual evidence:** Database inspection using representative guest, verified user, unrelated user, and service roles.
 
-**Exit:** The versioned launch content loads from one source; protected tables deny unauthorized access; schema invariants fail closed.
+**Exit:** Both versioned mode sets and the shared prediction-profile bank load from one source; mode boundaries and protected tables deny unauthorized access; schema invariants fail closed.
 
 ### M1C — Responsive content renderer
 
-**Goal:** Render the exact launch experience accessibly from versioned content without yet implying completed gameplay behavior.
+**Goal:** Render both exact launch modes accessibly from versioned content without yet implying completed gameplay behavior or final illustration approval.
 
 **PRD authority:** Sections 8, 15–17; FR-010 through FR-014, FR-045A through FR-045C; NFR-004, NFR-005, NFR-020 through NFR-027.
 
 **Required work:**
 
-- Build the global shell, progress treatment, warm-up renderer, dilemma header slot, scenario copy, two-level choice cards, compact labels, and result-shell primitives.
+- Build the equal mode selector, global shell, progress treatment, warm-up renderer, coded 16:9 placeholder, scenario copy, two-level choice cards, compact labels, other-mode navigation primitive, and mode-labeled result-shell primitives.
 - Preserve each option's short/full labels and semantic code under order randomization.
 - Implement responsive behavior down to 320 CSS pixels, keyboard/focus behavior, accessible names, reduced motion, and no-color-only states.
-- Load final M0B assets when approved; otherwise use clearly non-final neutral fixtures.
+- Use the one clearly non-final coded placeholder component for all twenty dilemmas. Do not load the archived Golden Three files into either canonical set. Preserve a versioned asset interface for later M0B replacement.
 
 **Explicit exclusions:** Persisted gameplay, scoring, authentication, invitations, and final marketing/landing-page work.
 
 **Automated evidence:** Component tests; content fixture coverage; keyboard tests; accessibility scan; 320-pixel layout test; semantic option-pairing test.
 
-**Manual evidence:** All four warm-up slots and ten dilemmas reviewed on target desktop/mobile layouts with browser zoom.
+**Manual evidence:** Both mode cards, all four warm-up slots, and all twenty dilemmas reviewed on target desktop/mobile layouts with browser zoom.
 
-**Exit:** Every exact content item renders from the versioned source with correct hierarchy, accessible naming, and stable responsive layout.
+**Exit:** Every exact content item in both modes renders from the versioned source with correct hierarchy, placeholder behavior, accessible naming, and stable responsive layout.
 
-### M2A — Guest entry and warm-ups
+### M2A — Mode entry and shared warm-ups
 
-**Goal:** Let an eligible visitor begin without email and complete a stable four-question prediction profile.
+**Goal:** Let an eligible visitor choose either mode without email and complete or reuse one stable four-question prediction profile.
 
 **PRD authority:** Sections 4.2, 7.1, 8.3–8.4, 9.1–9.2, 16, 26.1; FR-001 through FR-003, FR-020 through FR-024, FR-030 through FR-034.
 
 **Required work:**
 
-- Implement the 16+ self-attestation gate and under-age rejection.
+- Implement equal High Stakes/Social Stakes selection, concise framing/content notes, exact-set binding, the 16+ self-attestation gate, and under-age rejection.
 - Create the cryptographically random signed guest identity and server record.
-- Assign exactly four warm-ups using the balance rules and persist assignment/order/version.
+- Assign exactly four warm-ups using the balance rules and persist one prediction-profile assignment/order/version independently from mode runs.
+- Reuse a completed profile for the second mode when `warmup_bank_version` matches, disclose the reuse briefly, and create no duplicate profile responses.
 - Lock submitted warm-up responses, autosave after each answer, and resume the same run for 30 days.
 - Keep result access available without email while gating verified-only actions.
 
 **Explicit exclusions:** Dilemma answers, AI calls, account creation, and invitations.
 
-**Automated evidence:** Age-gate tests; cookie/security attributes; assignment invariants; autosave/resume; 30-day expiry; verified-action gate.
+**Automated evidence:** Mode-selection/binding tests; age-gate tests; cookie/security attributes; assignment invariants; cross-mode reuse/no-duplication; autosave/resume; 30-day expiry; verified-action gate.
 
-**Manual evidence:** New eligible, under-age, refresh, same-browser resume, and expired-guest journeys.
+**Manual evidence:** First High Stakes run, first Social Stakes run, second-mode profile reuse, under-age, refresh, same-browser resume, and expired-guest journeys.
 
-**Exit:** An eligible guest starts anonymously, receives the correct immutable warm-up assignment, resumes without drift, and reaches the first dilemma.
+**Exit:** An eligible guest can choose either mode, receives or reuses the correct immutable profile, resumes without drift, and reaches that mode's first dilemma.
 
 ### M2B — Direct dilemma play
 
-**Goal:** Let a guest complete ten trustworthy, timed, immutable binary choices.
+**Goal:** Let a guest complete ten trustworthy, timed, immutable binary choices in either mode without cross-mode data leakage.
 
 **PRD authority:** Sections 8.5, 9.3–9.3A, 26.1; FR-040 through FR-049; NFR-003, NFR-010, NFR-013, NFR-027.
 
 **Required work:**
 
-- Submit one canonical self answer per dilemma version with an idempotency key.
+- Submit one canonical self answer per dilemma version with an idempotency key and preserve the run's immutable mode/set binding.
 - Store initial choice, final choice, change flag, presentation start, `response_ms`, `finalized_ms`, and validation state.
 - Permit at most one change during the five-second window and prevent editing after lock.
 - Start the count-up timer only at stable actionable render; stop it at first valid selection; never create urgency or affect scoring.
 - Make earliest valid timer start and first valid lock win across retries and tabs.
-- Keep option-label pairs intact during randomization and count each canonical answer once.
+- Keep option-label pairs intact during randomization, count each canonical answer once within its set, and never reuse an answer across modes.
 
 **Explicit exclusions:** AI scoring, invited prediction timers, and final result claims.
 
 **Automated evidence:** Idempotency and concurrency tests; timer boundary tests; one-change tests; canonical-vote uniqueness; submission latency check.
 
-**Manual evidence:** Ten-question desktop/mobile runs including change/no-change, background tab, slow image, retry, and keyboard-only choice.
+**Manual evidence:** One complete ten-question desktop/mobile run in each mode, including change/no-change, background tab, placeholder stability, retry, and keyboard-only choice.
 
-**Exit:** Ten choices lock exactly once with valid evidence; timing survives ordinary navigation and never blocks a valid answer.
+**Exit:** Ten choices in either mode lock exactly once with valid evidence; timing survives ordinary navigation and never blocks a valid answer; cross-mode isolation tests pass.
 
 ### M2C — Recovery and AI-disabled completion
 
@@ -257,17 +255,18 @@ The critical path is:
 
 **Manual evidence:** Refresh during question six, close/reopen, duplicate-tab race, offline/retry, and no-email completion.
 
-**Exit:** A guest can always finish the exact launch set and receive a useful factual result with AI disabled.
+**Exit:** A guest can always finish either exact mode and receive a useful mode-specific factual result with AI disabled.
 
 ### M3A — Sealed AI predictions
 
 **Goal:** Make personal AI prediction honest, pre-choice, immutable, structured, and non-blocking.
 
-**PRD authority:** Section 14; AIR-001 through AIR-005; NFR-011; Release Gates RG-15 through RG-17.
+**PRD authority:** Section 14; AIR-001 through AIR-005; FR-037; NFR-011; Release Gates RG-17 through RG-19 and RG-22.
 
 **Required work:**
 
-- Make exactly two checkpoint prediction calls for a fresh eligible player.
+- Make exactly two checkpoint prediction calls for each fresh eligible mode run.
+- Supply the shared warm-up profile plus only earlier self answers from the active mode; prove that other-mode answers and results are excluded.
 - Validate strict structured output, model/prompt/content versions, confidence, payload hashes, timestamps, and eligibility.
 - Commit prediction records before the first covered dilemma becomes actionable.
 - Prevent client prediction writes and all post-seal mutation.
@@ -276,7 +275,7 @@ The critical path is:
 
 **Explicit exclusions:** Friend prediction scoring and free-form personality interpretation.
 
-**Automated evidence:** Schema validation; sealed-before-render proof; immutable-row test; replay/hash verification; provider failure matrix; call-count/cost test.
+**Automated evidence:** Schema validation; sealed-before-render proof; immutable-row test; replay/hash verification; cross-mode prompt-isolation test; provider failure matrix; call-count/cost test.
 
 **Manual evidence:** Slow, failed, malformed, partial, and healthy provider journeys with visible honest states.
 
@@ -286,11 +285,11 @@ The critical path is:
 
 **Goal:** Produce reproducible contest outcomes from frozen inputs without personality, morality, or compatibility claims.
 
-**PRD authority:** Sections 10, 14.6, 14.8, 23; CR-001 through CR-004; Release Gates RG-10, RG-11, RG-16, RG-20, RG-21.
+**PRD authority:** Sections 10, 14.6, 14.8, 23; CR-001 through CR-004; Release Gates RG-12, RG-13, and RG-23.
 
 **Required work:**
 
-- Load versioned pilot base rates until each production dilemma reaches 100 eligible answers; then snapshot the production-rate transition.
+- Implement independent per-mode base-rate manifests. Use explicit fixtures locally until M0B supplies approved pilot rates; after import, use only the exact set's pilot rates until each production dilemma reaches 100 eligible answers, then snapshot that dilemma's production-rate transition.
 - Implement raw accuracy, difficult-question subtotal, surprise weighting, ties, coin-flip/split comparison, and frozen winner calculation.
 - Implement global and segment thresholds and independent sealed global forecast handling.
 - Build approved deterministic result rules with evidence fields and forbidden-inference tests.
@@ -302,18 +301,19 @@ The critical path is:
 
 **Manual evidence:** Hand-calculated sample runs for clear win, tie, majority-only behavior, unavailable AI, and insufficient sample.
 
-**Exit:** The same stored inputs always produce the same result, explanation, and evidence across reruns.
+**Exit:** The same stored inputs always produce the same mode-specific result, explanation, and evidence across reruns; no cross-mode denominator or score is possible. Final verification of real cold-start weighting waits for M0B.
 
 ### M3C — Personal result and Humanity experience
 
-**Goal:** Give a guest an interesting factual result and a public AI-versus-Humanity surface that cannot spoil active choices.
+**Goal:** Give a guest an interesting factual mode-specific result and two separate public AI-versus-Humanity surfaces that cannot spoil active choices.
 
 **PRD authority:** Sections 8.6–8.8, 10.1, 10.5, 11.1, 11.4, 12.6, 24; FR-110, FR-113 through FR-116, FR-120 through FR-124; NFR-006, NFR-007.
 
 **Required work:**
 
 - Build round reveals and the complete Personal result, including decision trail, eligible AI comparison, confidence, factual timing note, and approved share card.
-- Build `/humanity` with sample sizes, participant-population disclaimer, and threshold behavior.
+- Build `/humanity` as a mode index plus separate mode boards with sample sizes, participant-population disclaimer, and threshold behavior; never combine their scores.
+- Build a results hub that shows separate completion/navigation cards and the exact other-mode CTA without producing cross-mode interpretations.
 - While the set is active, expose only non-directional AI-right/wrong public outcomes; expose directions/full percentages only after retirement.
 - Produce static/cached, non-personal Humanity share cards and safe web-share fallbacks.
 - Keep all corresponding Humanity results hidden until the player's own answer locks.
@@ -324,7 +324,7 @@ The critical path is:
 
 **Manual evidence:** Guest result, active Humanity board before play, after partial play, after completion, and retired-set review.
 
-**Exit:** A guest sees a useful honest result; public surfaces attract without revealing active choice direction or personal data.
+**Exit:** A guest sees a useful honest result for either mode; mode-separated public surfaces attract without revealing active choice direction or personal data.
 
 ### M4A — Passwordless identity and atomic guest claim
 
@@ -356,7 +356,8 @@ The critical path is:
 
 **Required work:**
 
-- Create the Personal Circle on first invite and support explicit email/link channel choice.
+- Create the mode-specific Personal Circle on first invite and support explicit email/link channel choice.
+- Disclose the inherited mode before creation, bind it through the exact question-set version, repeat it on preview/acceptance, and prevent in-invitation switching.
 - Implement high-entropy hashed tokens, channel bindings, states, expiry, revocation, decline, reminder, and replacement rules.
 - Enforce email-address binding, atomic first eligible claim, self/duplicate prevention, three-live-link cap, and rolling invitation limits under concurrency.
 - Provide safe previews, mandatory mutual-visibility disclosure, interstitial confirmation, native share sheet, and fallbacks.
@@ -364,7 +365,7 @@ The critical path is:
 
 **Explicit exclusions:** Contact import, owner approval for a claim, public Circle URLs, and more than one system reminder.
 
-**Automated evidence:** Token entropy/hash test; acceptance races; wrong-email/self/duplicate tests; expiry/revoke/decline tests; rate-limit concurrency; idempotent email/webhook tests; leak scan.
+**Automated evidence:** Token entropy/hash test; exact mode/set binding; separate other-mode invitation requirement; acceptance races; wrong-email/self/duplicate tests; expiry/revoke/decline tests; rate-limit concurrency; idempotent email/webhook tests; leak scan.
 
 **Manual evidence:** Complete email and claimable-link journeys, forwarded link, scanner/prefetch, claimed link, expired link, revoked link, reminder eligibility, and native-share fallback.
 
@@ -374,15 +375,15 @@ The critical path is:
 
 **Goal:** Let an accepted member answer for self and predict the subject in one clear, spoiler-free flow.
 
-**PRD authority:** Sections 7.2–7.3, 8.5–8.6, 9.7, 10.3; FR-100 through FR-103; AIR-005; PR-010; Release Gates RG-03 through RG-05, RG-08.
+**PRD authority:** Sections 7.2–7.3, 8.5–8.6, 9.7, 10.3; FR-100 through FR-103; AIR-005; PR-010; Release Gates RG-07, RG-10, and RG-14.
 
 **Required work:**
 
-- Render `YOU` and `[NAME]` columns using the exact same versioned label pairs and content order contract.
+- Render `YOU` and `[NAME]` columns using the invitation's exact mode, content order, and versioned label pairs.
 - Collect a canonical self answer and a fresh friend prediction before revealing subject or AI evidence.
 - Run independent visible self and prediction timers with the direct-play timing semantics.
 - Offer skippable `Sure`/`Not sure` confidence after prediction without changing score.
-- Reuse prior same-version self answers with disclosure while always collecting fresh subject predictions.
+- Reuse prior same-version self answers with disclosure while always collecting fresh subject predictions; reuse no self answer from the other mode.
 - Reveal the subject and original sealed AI prediction progressively only after both required choices lock.
 
 **Explicit exclusions:** Circle-wide named visibility and synchronous play.
@@ -405,7 +406,7 @@ The critical path is:
 - Give the direct pair identical access to each other's ten self answers and the subject-prediction comparison after completion.
 - Enforce pair-only authorization and stopping/unsee boundaries.
 - Add pair-result-ready state and route.
-- Offer the invited player a clear action to create their own challenge and Personal Circle.
+- Offer the invited player a clear action to create their own same-mode challenge and Personal Circle plus the independent other-mode play/view action.
 
 **Explicit exclusions:** Relationship ratings, compatibility scores, named Circle-wide sharing, and public pair URLs.
 
@@ -417,13 +418,13 @@ The critical path is:
 
 ### M6A — Circle depth, lifecycle, and consent
 
-**Goal:** Let multiple independent predictors deepen one subject's model without becoming a public or transitive group.
+**Goal:** Let multiple independent predictors deepen one subject's mode-specific model without becoming a public, transitive, or cross-mode group.
 
 **PRD authority:** Sections 7.4–7.5, 8.9, 9.6, 10.4, 11.3, 13; FR-080 through FR-090, FR-112; PR-011 through PR-016.
 
 **Required work:**
 
-- Implement subject-centered, non-transitive, non-merging membership and private roster states.
+- Implement subject-centered, non-transitive, non-merging membership and private roster states separately for each mode/question-set version.
 - Unlock aggregate Circle results at three completed predictors and deeper consensus at five.
 - Compute weighted Circle-versus-AI results from eligible member predictions only.
 - Keep member identity and named answers hidden by default.
@@ -464,7 +465,7 @@ The critical path is:
 
 **Goal:** Close all abuse, access, compliance-readiness, retention, export, and deletion obligations before launch.
 
-**PRD authority:** Sections 13, 21, 25.4–25.5, 26.4, 27; NFR-030 through NFR-044; Release Gates RG-24 and RG-25.
+**PRD authority:** Sections 13, 21, 25.4–25.5, 26.4, 27; NFR-030 through NFR-044; Release Gates RG-27 and RG-28.
 
 **Required work:**
 
@@ -486,7 +487,7 @@ The critical path is:
 
 **Goal:** Prove the complete product meets its browser, accessibility, performance, reliability, recovery, and operating contracts.
 
-**PRD authority:** Sections 25–28; NFR-001 through NFR-027, NFR-014, NFR-015; Release Gates RG-26 and RG-27.
+**PRD authority:** Sections 25–28; NFR-001 through NFR-027, NFR-014, NFR-015; Release Gates RG-29 and RG-30.
 
 **Required work:**
 
@@ -513,7 +514,7 @@ The critical path is:
 **Required work:**
 
 - Reconcile every `FR`, `CR`, `AIR`, `PR`, and `NFR` row in the ledger.
-- Reconcile all 27 release gates and all mandatory non-ID contract rows.
+- Reconcile every release gate in the current PRD and all mandatory non-ID contract rows.
 - Confirm final content, visual, prompt, model, scoring, base-rate, schema, migration, and deployment versions.
 - Run the single complete direct → invite → recipient → Pair → recursive invite → Circle journey.
 - Review unresolved blockers, deviations, security findings, provider readiness, and rollback decision.
@@ -593,7 +594,7 @@ Use this compact record after every milestone:
 ## Milestone handoff — [ID and name]
 
 - Status: Implemented / Verified / Blocked
-- PRD version: 1.3
+- PRD version: 1.4
 - Commit or build:
 - Environment:
 - User-visible outcome demonstrated:
