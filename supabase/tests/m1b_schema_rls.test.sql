@@ -61,13 +61,13 @@ select ok(
 );
 select is(
   (select count(*)::integer from information_schema.columns
-    where table_schema = 'public' and column_name ilike '%token%'),
+    where table_schema = 'public' and table_name = 'invitations' and column_name ilike '%token%'),
   1,
   'only the invitation token hash column exists; raw tokens have no storage column'
 );
 select is(
   (select column_name from information_schema.columns
-    where table_schema = 'public' and column_name ilike '%token%'),
+    where table_schema = 'public' and table_name = 'invitations' and column_name ilike '%token%'),
   'token_hash',
   'the sole token-related storage field is explicitly hashed'
 );

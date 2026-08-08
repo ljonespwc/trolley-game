@@ -1,10 +1,30 @@
 import { describe, expect, it, vi } from "vitest";
 
 import {
+  type AiPredictionInput,
   DisabledAiProvider,
   GeminiAiProvider,
   OpenAiProvider,
 } from "./provider";
+
+const predictionInput: AiPredictionInput = {
+  mode: "high_stakes",
+  questionSetId: "set",
+  questionSetVersion: 1,
+  warmupBankVersion: "warmups-v1",
+  promptVersion: "prompt-v1",
+  warmups: [],
+  priorAnswers: [],
+  targets: Array.from({ length: 5 }, (_, index) => ({
+    dilemmaId: `d${index + 1}`,
+    scenario: "Scenario",
+    dimensions: ["quantity"],
+    options: {
+      A: { shortLabel: "A", fullLabel: "Option A" },
+      B: { shortLabel: "B", fullLabel: "Option B" },
+    },
+  })),
+};
 
 describe("AI provider boundary", () => {
   it("reports the explicit disabled state without a provider call", async () => {
@@ -70,5 +90,39 @@ describe("AI provider boundary", () => {
     );
 
     await expect(provider.healthcheck()).rejects.toThrow(/invalid health-check/);
+  });
+
+  it("validates one strict Gemini prediction for every requested target", async () => {
+    const generateContent = vi.fn().mockResolvedValue({
+      responseId: "batch-id",
+      text: JSON.stringify({ predictions: predictionInput.targets.map((target) => ({
+        dilemma_id: target.dilemmaId,
+        predicted_option: "A",
+        confidence: "low",
+        reason_codes: ["favors_total_outcome"],
+      })) }),
+      usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 50 },
+    });
+    const batch = await new GeminiAiProvider(
+      { models: { generateContent } } as never,
+      "test-gemini-model",
+    ).predictBatch(predictionInput);
+    expect(batch.predictions).toHaveLength(5);
+    expect(batch.inputTokens).toBe(100);
+    expect(generateContent).toHaveBeenCalledWith(expect.objectContaining({
+      config: expect.objectContaining({ responseMimeType: "application/json" }),
+    }));
+  });
+
+  it("rejects missing, duplicate, and unknown structured predictions", async () => {
+    const provider = new GeminiAiProvider({ models: { generateContent: vi.fn().mockResolvedValue({
+      text: JSON.stringify({ predictions: predictionInput.targets.map(() => ({
+        dilemma_id: "d1",
+        predicted_option: "A",
+        confidence: "low",
+        reason_codes: [],
+      })) }),
+    }) } } as never, "test-model");
+    await expect(provider.predictBatch(predictionInput)).rejects.toThrow(/unknown or duplicate/);
   });
 });

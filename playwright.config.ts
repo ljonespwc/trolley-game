@@ -23,7 +23,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm dev",
+    command: "AI_ENABLED=false pnpm dev",
     url: "http://127.0.0.1:3000",
     reuseExistingServer: true,
     timeout: 30_000,

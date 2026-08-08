@@ -6,6 +6,7 @@ import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import type { DilemmaDefinition, SemanticOption, WarmupQuestion } from "@/content/types";
 import { getServerEnvironment } from "@/lib/env/config";
+import { ensurePredictionCheckpoint } from "@/lib/ai/predictions";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 
 import { assignWarmups, hashWarmupAssignment, type WarmupAssignment } from "./assignment";
@@ -154,6 +155,8 @@ export async function loadGuestPlayState(
       });
       return { kind: "result", runId: run.id, answers };
     }
+    if (run.current_position === 0) await ensurePredictionCheckpoint(client, guest.id, run.id, set, "A");
+    if (run.current_position === 5) await ensurePredictionCheckpoint(client, guest.id, run.id, set, "B");
     await requireData(client.rpc("prepare_direct_play", {
       p_guest_session_id: guest.id,
       p_play_run_id: run.id,
