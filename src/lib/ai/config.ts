@@ -4,6 +4,10 @@ import { z } from "zod";
 
 const aiEnvironmentSchema = z
   .object({
+    AI_ENABLED: z
+      .enum(["true", "false"])
+      .default("true")
+      .transform((value) => value === "true"),
     AI_PROVIDER: z.enum(["openai", "gemini"]).default("openai"),
     OPENAI_API_KEY: z.string().min(1).optional(),
     OPENAI_PREDICTION_MODEL: z.string().min(1).default("gpt-5.6-luna"),
@@ -15,6 +19,10 @@ const aiEnvironmentSchema = z
     AI_PROMPT_VERSION: z.string().min(1).default("trolley-prediction-v1"),
   })
   .superRefine((environment, context) => {
+    if (!environment.AI_ENABLED) {
+      return;
+    }
+
     if (environment.AI_PROVIDER === "openai" && !environment.OPENAI_API_KEY) {
       context.addIssue({
         code: "custom",
@@ -34,6 +42,12 @@ const aiEnvironmentSchema = z
 
 export type AiEnvironment = z.infer<typeof aiEnvironmentSchema>;
 
+export function parseAiEnvironment(
+  environment: Record<string, string | undefined>,
+): AiEnvironment {
+  return aiEnvironmentSchema.parse(environment);
+}
+
 export function getAiEnvironment(): AiEnvironment {
-  return aiEnvironmentSchema.parse(process.env);
+  return parseAiEnvironment(process.env);
 }

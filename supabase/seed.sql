@@ -1,0 +1,2 @@
+-- M1B owns the first versioned content/database seed. Keeping this committed file
+-- makes local reset deterministic before that schema exists.

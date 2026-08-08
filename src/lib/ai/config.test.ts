@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { getAiEnvironment } from "./config";
+import { getAiEnvironment, parseAiEnvironment } from "./config";
 
 const originalEnvironment = { ...process.env };
 
@@ -27,5 +27,11 @@ describe("getAiEnvironment", () => {
     process.env.AI_PROVIDER = "mock";
 
     expect(() => getAiEnvironment()).toThrow(/AI_PROVIDER/);
+  });
+
+  it("permits an explicit provider-disabled failure mode without a key", () => {
+    expect(
+      parseAiEnvironment({ AI_ENABLED: "false", AI_PROVIDER: "openai" }),
+    ).toMatchObject({ AI_ENABLED: false, AI_PROVIDER: "openai" });
   });
 });

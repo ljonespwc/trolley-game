@@ -35,6 +35,11 @@ pnpm dev
 
 Open <http://localhost:3000>.
 
+`.env.local` is ignored. Keep real provider credentials and local service keys
+there only. `AI_PROVIDER` selects `openai` or `gemini`; `AI_ENABLED=false`
+exercises the honest provider-unavailable path without introducing a playable
+mock provider.
+
 ## Local Supabase
 
 The local database does not require a Supabase account or cloud project.
@@ -55,8 +60,41 @@ analytics/log stack are intentionally disabled because V1 assigns those jobs to
 ordinary asynchronous application flows, Next.js server boundaries, and a
 later analytics-provider decision.
 
+Local service URLs:
+
+- Application: <http://127.0.0.1:3000>
+- Supabase API: <http://127.0.0.1:54321>
+- Supabase Studio: <http://127.0.0.1:54323>
+- Mailpit: <http://127.0.0.1:54324>
+
+The application email adapter uses Mailpit's local SMTP listener on port 54325.
+It never sends outside the machine.
+
 ## Verification
 
 ```bash
 pnpm check
+```
+
+The checkpoint suite runs lint, TypeScript, unit tests, the production build,
+client-bundle secret detection, and a tracked-file secret scan. Dependency
+auditing is available separately because it may require registry access:
+
+```bash
+pnpm scan:deps
+```
+
+Bounded provider smoke checks are opt-in and never print credentials or raw
+payloads:
+
+```bash
+pnpm test:live:ai
+pnpm test:live:email
+```
+
+The database reset smoke applies every committed migration and the deterministic
+local seed path:
+
+```bash
+pnpm db:smoke
 ```

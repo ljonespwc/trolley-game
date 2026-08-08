@@ -11,11 +11,11 @@ export default function Home() {
         </div>
         <div>
           <dt>Database</dt>
-          <dd>Awaiting local container runtime</dd>
+          <dd>Local Supabase</dd>
         </div>
         <div>
           <dt>AI</dt>
-          <dd>Mock provider by default</dd>
+          <dd>Server-side live provider boundary</dd>
         </div>
       </dl>
     </main>

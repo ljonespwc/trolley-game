@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+
+import { createEmailProvider, DisabledEmailProvider } from "./provider";
+
+describe("email provider boundary", () => {
+  it("supports an explicit disabled state without pretending to send", async () => {
+    await expect(new DisabledEmailProvider().send()).resolves.toEqual({
+      status: "disabled",
+      messageId: null,
+    });
+  });
+
+  it("selects the disabled adapter from typed environment", () => {
+    expect(
+      createEmailProvider({
+        APP_BASE_URL: "http://localhost:3000",
+        NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon",
+        SUPABASE_SERVICE_ROLE_KEY: "service",
+        EMAIL_PROVIDER: "disabled",
+        EMAIL_FROM: "trolley@localhost",
+        LOCAL_SMTP_HOST: "127.0.0.1",
+        LOCAL_SMTP_PORT: 54325,
+      }),
+    ).toBeInstanceOf(DisabledEmailProvider);
+  });
+});

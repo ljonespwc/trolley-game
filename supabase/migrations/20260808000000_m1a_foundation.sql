@@ -1,0 +1,2 @@
+-- M1A establishes the versioned local migration path without creating product
+-- tables owned by M1B. This migration is intentionally schema-neutral.
