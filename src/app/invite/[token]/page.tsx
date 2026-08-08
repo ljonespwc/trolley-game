@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { acceptInvitationAction, declineInvitationAction } from "@/app/invite/actions";
+import { acceptInvitationAction, declineInvitationAction, startInvitedPlayAction } from "@/app/invite/actions";
 import { AppShell } from "@/components/trolley/app-shell";
 import styles from "@/components/trolley/trolley.module.css";
 import { getVerifiedUser } from "@/lib/auth/server";
@@ -25,7 +25,7 @@ export default async function InvitationPage({ params, searchParams }: {
     {query.error === "wrong_email" && <p className={styles.formError} role="alert">Use the invited email address, or ask {preview.subjectName} for a new invitation. The invited address is not shown here.</p>}
     {isAccepted || query.accepted ? <>
       <div className={styles.unavailableNotice}><strong>Challenge claimed</strong><span>Your verified account is bound to this invitation. Reopening this link returns to the same pairing.</span></div>
-      <Link className={styles.primaryAction} href={`/invite/${token}/play`}>Start {preview.modeTitle}</Link>
+      <form action={startInvitedPlayAction}><input name="token" type="hidden" value={token}/><button className={styles.primaryAction} type="submit">Start {preview.modeTitle}</button></form>
     </> : user ? <div className={styles.resultActions}>
       <form action={acceptInvitationAction}><input name="token" type="hidden" value={token} /><button className={styles.primaryAction} type="submit">Accept and continue</button></form>
       {preview.channel === "email" && <form action={declineInvitationAction}><input name="token" type="hidden" value={token} /><button className={styles.secondaryAction} type="submit">Decline</button></form>}

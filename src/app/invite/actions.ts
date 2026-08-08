@@ -9,6 +9,7 @@ import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { assertSameOrigin, getVerifiedUser } from "@/lib/auth/server";
 import { createEmailProvider } from "@/lib/email/provider";
 import { decryptEmail, encryptEmail, hashEmail, hashInvitationToken, normalizeEmail } from "@/lib/invitations/secret";
+import { loadInvitationPreview } from "@/lib/invitations/data";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 
 const relationships = ["Partner", "Family", "Close friend", "Friend", "Work", "School", "Other"] as const;
@@ -145,4 +146,13 @@ export async function updateInvitationLabelAction(formData: FormData): Promise<n
   await createServiceClient().from("invitations").update({ recipient_label: label, relationship_label: relationship })
     .eq("id", invitationId).eq("subject_user_id", user.id).eq("channel", "claimable_link").in("state", ["claimed", "started", "completed"]);
   redirect(`/circle/${encodeURIComponent(setSlug)}?label=1`);
+}
+
+export async function startInvitedPlayAction(formData: FormData): Promise<never> {
+  await assertSameOrigin(); const user = await verified(); const token = String(formData.get("token") ?? "");
+  const preview = await loadInvitationPreview(token);
+  if (!preview || preview.acceptedUserId !== user.id) redirect(`/invite/${token}?error=unavailable`);
+  const { error } = await createServiceClient().rpc("prepare_invited_play", { p_invitation_id: preview.id, p_user_id: user.id });
+  if (error) redirect(`/invite/${token}?error=unavailable`);
+  redirect(`/invite/${token}/play`);
 }
