@@ -3,7 +3,7 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.4 (two-mode content and shared-profile contract incorporated)
+**Version:** 1.5 (explicit commitment, combined invited rounds, and honest social payoff incorporated)
 **Date:** August 8, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
@@ -21,7 +21,7 @@ Requirements labeled `FR`, `CR`, `AIR`, `PR`, and `NFR` are mandatory unless exp
 
 When an implementation detail is not specified, choose the smallest conventional solution that preserves the product principles and acceptance criteria. Do not add chat, public profiles, prizes, personality labels, live image generation, or synchronous event infrastructure to V1.
 
-Version 1.4 replaces the single launch set with two equally supported ten-question modes: **High Stakes** and **Social Stakes**. It defines mode selection, mode-bound invitations and Circles, shared reusable warm-ups, mode-isolated AI inputs and results, two independent pilots/base-rate systems, and the approved ordered content for both modes. It also makes neutral scenario placeholders the implementation requirement while final illustration style is unresolved. It retains the two-level choice-card hierarchy, visible persisted decision timing, contest integrity, privacy, and social-payoff requirements from Versions 1.1–1.3. Further gameplay decisions may produce a later PRD version; builders must implement only an explicitly authorized milestone against the current version.
+Version 1.5 retains the two complete mode and content contract from Version 1.4 and replaces the prototype's first-tap/five-second answer mechanic with a deliberate same-screen commitment model. A player may freely revise a provisional selection while the question remains open; one visible timer continues until an explicit lock action. Invited play is one combined social round with both answer groups visible, one timer, and one atomic lock. This version also makes the solo AI contest complete without sharing, turns the final AI score into the invitation challenge, separates verifiable invitation progress from share/delivery signals, and reserves the real social payoff for a friend's completion. Builders must implement only an explicitly authorized milestone against this version.
 
 ---
 
@@ -62,12 +62,12 @@ The viral mechanism is not a generic referral reward. It is a socially weighted 
 
 V1 must follow these principles.
 
-1. **The choice is simple; the reveal is rich.** Each dilemma is understood quickly and answered with one tap. Complexity appears after the choice in comparisons and patterns.
+1. **The choice is simple; the reveal is rich.** Each dilemma is understood quickly, selected with one tap, and deliberately committed on the same screen. Complexity appears after commitment in comparisons and patterns.
 2. **Both options are defensible.** There is no joke answer, moral answer key, or obvious villain button.
 3. **Every dilemma passes the Newlywed test.** After choosing, a player genuinely wants to know what a specific friend, partner, relative, or colleague chose.
 4. **AI earns its role.** The player gives it clues; it predicts before seeing the answer; the result can prove it wrong.
-5. **The game reports behavior, not identity.** “You changed your answer when the person was someone you loved” is allowed. “You are disloyal” is not.
-6. **The invitation contains real value for both sides.** The owner gets a social mirror; the recipient gets the complete game and an immediate reveal.
+5. **The game reports behavior, not identity.** “You first chose one option and locked the other” is allowed. “You are indecisive” is not.
+6. **The invitation contains real value for both sides.** The owner gets a social mirror; the recipient gets the complete game and a clear mission: beat the AI's sealed score at predicting the owner.
 7. **Privacy follows relationship boundaries.** Direct pairs can see named pair results. A circle sees aggregates by default. Named circle-wide answers require explicit consent.
 8. **One invite is meaningful; more invites deepen the result.** There is no referral leaderboard and no increased voting power.
 9. **The image establishes without deciding.** Shared setup-only visuals create emotion and memory but do not preview, compare, label, or advocate for either outcome. They remain balanced, non-graphic, and versioned.
@@ -133,7 +133,7 @@ The first release is successful enough to continue if it shows both product deli
 
 V1 is a validation release and is not required to achieve a viral coefficient above 1.0. The coefficient is a diagnostic: below 1.0, outside acquisition remains necessary; at or above 1.0, the recursive loop is self-sustaining for the measured cohort. Do not turn a sub-1.0 value into a success target.
 
-The team must also monitor median decision time, dilemma-level drop-off, changed-answer rate, the release-gated dilemma split distribution, raw and surprise-weighted friend accuracy versus AI accuracy, email and claimable-link invitation funnels separately, circle-size distribution, email delivery failures, abuse reports, and the percentage of users who decline named circle sharing.
+The team must also monitor median decision time, dilemma-level drop-off, provisional-selection change rate, the release-gated dilemma split distribution, raw and surprise-weighted friend accuracy versus AI accuracy, email and claimable-link invitation funnels separately, circle-size distribution, email delivery failures, abuse reports, and the percentage of users who decline named circle sharing.
 
 All play, completion, AI, scoring, invitation, and Circle metrics are reported by mode as the primary view. A total-player rollup may be shown secondarily, but it must not hide a materially different High Stakes or Social Stakes result.
 
@@ -200,6 +200,8 @@ Do not use:
 | Circle result | Aggregate comparison across completed predictors in a subject’s Circle |
 | Humanity result | Aggregate of distinct self answers, with minimum sample thresholds |
 | Decision trail | Factual summary of one player’s observed choices and changes |
+| Provisional selection | A currently highlighted option that the player may freely revise and that does not yet count as an answer, vote, prediction, or reveal trigger |
+| Round lock | The explicit, irreversible commitment action that stops the visible timer and writes the final answer or combined invited round atomically |
 | Sealed | Persisted before the player is shown the relevant dilemma and immutable afterward |
 
 The critical distinction is:
@@ -243,11 +245,11 @@ These records must never be combined.
 3. Visitor confirms age and receives a signed guest session.
 4. If the current warm-up-bank version has not been completed, the visitor answers four fast prediction-profile questions. If it has, Trolley reuses that profile and says so briefly.
 5. System requests and seals AI predictions for the selected mode's dilemmas 1–5 before dilemma 1 is rendered.
-6. Visitor answers dilemmas 1–5. After each choice, a brief reveal shows the player’s answer and the already-sealed AI prediction. Global results remain hidden until the end.
+6. Visitor answers dilemmas 1–5. On each screen they may revise the selected card until pressing **Lock it in**; that action stops the timer and opens a brief reveal of the player’s answer and the already-sealed AI prediction. Global results remain hidden until the end.
 7. After dilemma 5, system requests and seals predictions for dilemmas 6–10 using the shared warm-up profile plus the first five self answers from this mode only. The transition screen masks ordinary model latency.
 8. Visitor answers dilemmas 6–10 with the same rhythm.
-9. Visitor sees a mode-specific Personal result: AI accuracy, humanity agreement, decision observations, and one or two notable facts.
-10. Visitor is prompted to save the result and start a mode-specific Circle by entering an email address. The result remains visible in the current browser even if they decline.
+9. Visitor sees a complete mode-specific Personal result: the final **AI knew X of 10** contest, decision trail, humanity agreement, decision observations, and one or two notable facts. This result is complete whether or not the visitor shares.
+10. The result turns the actual eligible AI score into the social challenge—for example, **“The AI predicted 7 of your 10 choices. Who knows you well enough to beat 7?”**—and separately offers verified email as **Save my game and notify me when my friend finishes**. The result and eligible Humanity data remain visible in the current browser if the visitor declines both actions.
 11. After passwordless verification, the guest run is atomically claimed by the verified account.
 12. Player chooses **Send by email** or **Share a private challenge link**, supplies the applicable label/relationship information, sees that the recipient will enter the same mode, and creates one invitation.
 13. The dashboard shows the invitation state. When the friend finishes, the player receives a transactional email and can open the mode-specific Pair result.
@@ -259,11 +261,11 @@ These records must never be combined.
 2. Recipient opens an invitation landing page showing the inviter’s chosen display name, the inherited mode, its concise framing/content note, the task, duration, privacy summary, mutual-answer disclosure, and 16+ confirmation. No answers are exposed and the mode cannot be changed inside the invitation.
 3. An email recipient confirms the invited email using a prefetch-safe passwordless flow. A claimable-link recipient verifies an email/account and becomes the link’s bound predictor on the first successful acceptance. No owner approval is required.
 4. Recipient answers four warm-ups unless the same warm-up-bank version is already complete, in which case the shared profile is reused.
-5. For each dilemma, the screen has two clear columns:
+5. Each dilemma is one combined social round with two clear sections:
    - **YOU:** What would you do?
    - **LANCE:** What do you think Lance did?
-6. The recipient may answer the columns in either order. After locking the prediction, a compact, skippable **Sure / Not sure** confidence control appears without adding a separate screen. Neither the inviter’s actual answer nor the AI prediction appears until both choices are locked.
-7. The round reveal shows Lance’s actual choice, the recipient’s prediction confidence when supplied, and the AI’s sealed prediction and confidence for Lance. The raw **Friend vs AI** count updates; the weighted winner remains for the final result.
+6. The recipient may answer the sections in either order and revise either provisional selection freely while the round remains open. One visible **Thinking time** counter covers the whole round. After a prediction is selected, a compact, optional **Sure / Not sure** control appears in that section. **Lock both choices** enables only when both required selections exist; one press stops the timer and atomically locks the self answer, friend prediction, and supplied confidence. Neither Lance's actual answer nor the AI prediction appears before that lock.
+7. The round reveal shows Lance’s actual choice, the recipient’s prediction confidence when supplied, and the AI’s sealed prediction and confidence for Lance. The raw **Friend vs AI** count updates; the weighted winner remains for the final result. The action area then becomes a visually prominent **Next dilemma** control.
 8. The recipient’s own AI prediction may be shown as a smaller personal note and is included in their final Personal result; it must not compete with the primary Lance reveal.
 9. After ten dilemmas, the recipient sees the Pair result, their own Personal result, and available Humanity results for the inherited mode. The completed pair can see both people’s ten self answers, the recipient’s predictions of the inviter, the AI’s predictions of the inviter, and their agreement count, as disclosed before acceptance.
 10. The inviter is notified that the comparison is ready; the email reveals no individual answers.
@@ -274,19 +276,19 @@ These records must never be combined.
 
 1. User signs in from the invitation.
 2. The product explains: **“You already made your choices. We’ll keep them locked and ask only what you think Lance chose.”**
-3. For each dilemma, the user’s prior self answer is visible but read-only. They submit only the prediction about the new subject.
+3. For each dilemma, the user’s prior self answer is visible but read-only. One shared round timer starts when the read-only answer and actionable prediction group are stably displayed; the user may revise the prediction and optional confidence until pressing **Lock prediction**.
 4. The same progressive Pair reveal follows.
 5. Their self answer is not duplicated in Humanity totals.
 
 ### 7.4 Circle-owner journey
 
 1. The first sent invitation creates the user’s Personal Circle for the completed mode/question-set version if one does not already exist.
-2. The Circle screen shows members with `Invited`, `Started`, or `Completed` states.
+2. The Circle screen shows honest channel-aware progress. Email rows may show `Sending`, `Sent`, `Delivered`, `Accepted`, `Started`, or `Completed`; claimable-link rows may show `Ready to share`, the local action receipt `Link copied` or `Share sheet completed`, then `Claimed`, `Started`, or `Completed`. Terminal failure, decline, revocation, and expiry states remain explicit.
 3. The owner may invite more people. Each invitation clearly says it joins **Lance’s [High Stakes or Social Stakes] Circle** and that the recipient will play that same mode.
 4. One completed predictor unlocks the named Pair result.
 5. Three completed predictors unlock the Circle aggregate panel.
 6. Five completed predictors unlock a stronger “human model” summary and “everyone knew / nobody knew” observations where supported.
-7. The owner can revoke a pending invitation, send one reminder after 48 hours, or remove a member.
+7. The owner can revoke a created, claimed, or started invitation; send one eligible email reminder after 48 hours; or remove a member.
 
 ### 7.5 Multi-circle and two-mode journey
 
@@ -371,8 +373,8 @@ Direct layout:
 2. One large 16:9 scenario-header region. During the local V1 build it contains a polished, stable placeholder derived from the scenario title/ID and marked as development-only; it does not pretend to be approved illustration. Once final art is approved, the same slot receives one setup-only image with authored alt text. The placeholder or final art never changes with option order.
 3. Beneath the image, a decision panel containing the exact player-facing scenario in no more than three short sentences.
 4. The prompt **What do you do?** beside or immediately above a compact visible count-up labeled **Thinking time**, starting at `0:00` when the actionable question is stably displayed.
-5. Two large choice cards. Each card displays a prominent action-first `shortLabel` and a subordinate factual `fullLabel` that states the concrete consequence of that action. The entire card is the interactive control.
-6. Optional **Change choice** control for five seconds after the first tap, before final lock.
+5. Two large choice cards. Each card displays a prominent action-first `shortLabel` and a subordinate factual `fullLabel` that states the concrete consequence of that action. The entire card is the interactive control. Tapping a card gives it a clear provisional selected state; the player may switch between cards freely while the screen remains open.
+6. A distinct, visually prominent **Lock it in** action beneath the cards. It is disabled until a card is selected. Pressing it is the only action that commits the answer, stops the timer, and opens the reveal; there is no second countdown, limited change window, or separate change control.
 
 At desktop widths, the default direct-play decision panel places the scenario in a left region and **What do you do?**, the timer, and both choice cards in a right region beneath the shared image. At narrow widths, the scenario, prompt/timer, and choice cards stack in that order. Neither label may be hidden behind hover, tooltip, expansion, or a secondary confirmation screen. Randomizing display order moves the complete short-label/full-label pair; it never separates or rewrites them.
 
@@ -381,15 +383,16 @@ Invited layout:
 1. Same visual and scenario.
 2. A segmented two-column area on desktop and stacked `YOU` then `[NAME]` cards on narrow mobile.
 3. The first heading is **YOU — What would you do?** and the second is **[NAME] — What do you think [name] did?** Both sections repeat the same complete short-label/full-label choice cards; the visual and scenario are not duplicated.
-4. Each newly actionable section has its own compact visible count-up: **Your time** for the self answer and **Prediction time** for the friend prediction.
-5. Clear state marks show `Your choice locked` and `Your prediction locked`.
-6. Reveal begins only after both are locked.
+4. One compact visible **Thinking time** count-up belongs to the whole round and starts only when both sections and all currently required controls are stably visible and actionable.
+5. The player may answer either section first and revise either provisional selection freely. Once the prediction has a provisional selection, a compact optional **Sure / Not sure** control appears in that section without becoming a separate step.
+6. A distinct **Lock both choices** action is disabled until both required selections exist. One press stops the shared timer and atomically locks the self answer, prediction, and supplied confidence. If an exact-set self answer is being reused, that section is visibly read-only and the action is **Lock prediction**.
+7. Reveal begins only after the one valid atomic lock. After the reveal, the commitment area becomes a prominent **Next dilemma** action; on the final round it becomes **See our results**.
 
-After a choice locks, compact reveals, comparisons, tables, charts, Circle summaries, and Humanity results may use the short label alone—for example, **You chose Redirect it** or **Lance chose Keep it**—provided the full scenario and both complete choices were displayed before selection and remain available from the result evidence view.
+After a choice locks, compact reveals, comparisons, tables, charts, Circle summaries, and Humanity results may use the short label alone—for example, **You chose Redirect it** or **Lance chose Keep it**—provided the full scenario and both complete choices were displayed before commitment and remain available from the result evidence view.
 
-There is no forced countdown in asynchronous V1. A timer counts upward, never creates a deadline, never changes to warning colors, and never adds sounds or urgency. It begins when the relevant choice group reaches first stable visible render and stops on that group’s first selection. The stopped value remains visible through the five-second change window; changing the answer does not restart it. The system separately stores time to initial selection and time to final lock so the one-change window preserves instinct without obscuring the finalization record.
+There is no forced countdown in asynchronous V1. A timer counts upward, never creates a deadline, never changes to warning colors, and never adds sounds or urgency. A provisional selection does not stop, pause, or restart it. In direct play it begins when the choice group reaches first stable visible render and stops only when **Lock it in** succeeds. The stored decision duration therefore measures the complete period from actionable display to deliberate commitment. The system may also store the first selected option, time to first selection, final option, and number of provisional changes for factual product analysis, but these do not create a second visible timer or a gameplay feature.
 
-In invited play, the self-answer and friend-prediction timers begin together when both actionable groups are displayed and stop independently as each selection is made. If the player’s self answer is being reused and is read-only, no new self timer runs; only the new friend-prediction timer appears. A persisted timer start survives refresh and continues as elapsed wall-clock time while the tab is backgrounded. Timing failure never blocks an answer and is stored as unavailable rather than `0`.
+In invited play, one shared timer measures total deliberation for the combined self-and-prediction round. It begins when both sections are stably displayed, including a reused read-only self answer when applicable, and stops only when **Lock both choices** or **Lock prediction** succeeds. It must never be described or analyzed as separate self-answer time or friend-prediction time. A persisted timer start and provisional draft survive refresh and continue as elapsed wall-clock time while the tab is backgrounded. Timing failure never blocks a lock and is stored as unavailable rather than `0`.
 
 ### 8.6 Round reveal
 
@@ -401,7 +404,7 @@ Direct reveal order:
 2. **The AI was [low/medium/high] confidence: [option].**
 3. Correct/incorrect prediction state and, when an eligible base rate exists, the same **played the odds / went against the crowd** factual label defined below.
 4. Running raw AI count, e.g. **AI knows 3 of your 5 choices so far.**
-5. Continue button.
+5. A visually prominent **Next dilemma** action; after dilemma ten, **See my results**.
 
 Invited reveal order:
 
@@ -411,9 +414,9 @@ Invited reveal order:
 4. Whether each prediction was correct.
 5. If the AI predicted the applicable frozen base-rate majority, use the secondary factual label **“The AI played the odds.”** If it predicted against that majority and was right, use **“The AI went against the crowd—and got you right.”** Omit both labels until a valid base rate exists.
 6. Running raw Friend-versus-AI count. Surprise-weighted scoring remains hidden until the Pair result so it does not require in-round mathematical explanation.
-7. Continue button.
+7. A visually prominent **Next dilemma** action; after dilemma ten, **See our results**.
 
-The product must not reveal Humanity percentages, segments, the subject’s choice, or the AI subject prediction before the required choices lock. A claimable-link recipient receives the same progressive reveal as an email recipient; the privacy disclosure must not falsely suggest that all twenty choices are required before any subject answer appears.
+The product must not reveal Humanity percentages, segments, the subject’s choice, or the AI subject prediction before the applicable direct or combined invited round locks. A claimable-link recipient receives the same progressive reveal as an email recipient; the privacy disclosure must not falsely suggest that all twenty choices are required before any subject answer appears.
 
 ### 8.7 Public Humanity Board
 
@@ -447,7 +450,7 @@ The default tab is Pair for an invited completion and Personal for a direct comp
 The Circle screen includes:
 
 - owner display name, mode name, and exact question-set version;
-- `Invited`, `Started`, and `Completed` counts;
+- honest lifecycle counts for `Accepted`, `Started`, and `Completed`, plus channel-specific send/share status that never implies a recipient received or opened a copied link;
 - member rows with display label, relationship, status, sent date, and allowed action;
 - primary button **Invite someone else**, followed by **Share private link** and **Send by email**;
 - a separate list of unclaimed claimable links with created date, expiry, copy/share, and revoke actions;
@@ -489,9 +492,10 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 
 ### 9.3 Self answers
 
-- `FR-040` A player may submit exactly one final self answer per dilemma version in the active mode/question-set version.
-- `FR-041` The UI permits at most one change during a five-second change window; the database stores initial choice, final choice, whether changed, and timing.
-- `FR-042` After lock, a self answer cannot be edited.
+- `FR-039` Before commitment, the server may persist a player's provisional direct or invited selections only as resumable draft state. Draft state is mutable, does not count as an answer, vote, or prediction, and cannot unlock a reveal or result.
+- `FR-040` A player may commit exactly one final self answer per dilemma version in the active mode/question-set version.
+- `FR-041` Selecting a choice card creates or updates a provisional selection. The player may switch freely while the round remains open; the system records first selected option, final selected option, first-selection timing when valid, and selection-change count without surfacing a change limit or second timer.
+- `FR-042` A self answer becomes immutable only after the player presses the enabled explicit commitment action and the server accepts the lock. After lock it cannot be edited.
 - `FR-043` The answer operation uses an idempotency key so retries cannot create duplicate votes.
 - `FR-044` A self answer counts once in global aggregates regardless of how many circles the user joins.
 - `FR-045` Guest answers count provisionally; suspicious or duplicate runs may be excluded by an explicit `aggregate_eligible` flag without deleting the user’s result.
@@ -501,10 +505,10 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 
 ### 9.3A Decision timing
 
-- `FR-046` Every newly actionable dilemma choice group displays a count-up timer beginning at `0:00`. The direct-player label is **Thinking time**; invited labels are **Your time** and **Prediction time**. The timer updates at least once per second but is not a countdown and imposes no limit or penalty.
-- `FR-047` Timing begins only after the scenario, both short/full label pairs, and enabled choice-card controls reach first stable visible render. AI checkpoint latency, image loading needed to prevent layout shift, authentication work, and transition animation time before the controls are usable are excluded.
-- `FR-048` Each timer stops on the first valid selection for its choice group. `response_ms` records first stable render to initial selection. For a self answer, `finalized_ms` separately records first stable render to immutable final lock; the visible timer remains stopped during the five-second change window and never restarts after a change.
-- `FR-049` Timer starts are idempotent and persisted. Refresh, navigation recovery, or a duplicate tab must not reset a running timer; the earliest valid start and first valid lock win. Elapsed wall-clock time continues while the tab is backgrounded. The client submits the displayed elapsed duration and the server validates it against the persisted presentation start and server lock time before storage. If timing cannot be recovered or validated, the answer remains valid and timing is stored as `null`, never fabricated as zero. Decision timing is not used in V1 scoring, prediction accuracy, moral language, personality labels, or friend/Circle comparisons; it may support the factual Personal timing note in Section 11.1.
+- `FR-046` Every newly actionable direct dilemma or invited combined round displays one count-up timer beginning at `0:00` and labeled **Thinking time**. It updates at least once per second but is not a countdown and imposes no limit or penalty.
+- `FR-047` Direct timing begins only after the scenario, both short/full label pairs, and enabled choice-card controls reach first stable visible render. Invited timing begins only after both sections and all currently required controls—including a reused read-only self answer—reach that state. AI latency, authentication work, image loading needed to prevent layout shift, and pre-action transition time are excluded.
+- `FR-048` A visible timer continues through every provisional selection and stops only on the first successful explicit lock. Direct `response_ms` records first stable render to final self-answer lock. Invited `response_ms` records first stable render to atomic combined-round lock and must not be labeled or interpreted as separate self or prediction time. Valid first-selection timing may be stored separately for internal product analysis.
+- `FR-049` Timer starts, draft updates, and locks are idempotent and persisted. Refresh, navigation recovery, or a duplicate tab must not reset a timer or turn draft state into a final answer; the earliest valid start and first valid lock win. Elapsed wall-clock time continues while the tab is backgrounded. The client submits the displayed elapsed duration and the server validates it against persisted start and lock times. If timing cannot be recovered or validated, the committed answer remains valid and timing is stored as `null`, never fabricated as zero. Decision timing and provisional changes are not used in V1 scoring, AI accuracy, moral language, personality labels, or friend/Circle comparisons; only valid direct self-answer timing may support the factual Personal timing note in Section 11.1.
 
 ### 9.4 Invitations
 
@@ -514,13 +518,13 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-053` Every token is bound to circle, subject, mode, question-set version, and channel. An email token is also bound to normalized recipient email; a claimable link is bound to the first verified account that successfully accepts it.
 - `FR-053A` Immediately before either invitation is created, the inviter is told **“They’ll play [mode], the same mode you chose.”** The invitation preview and acceptance page repeat the inherited mode and its content note.
 - `FR-053B` A completed player who wants the same person to predict the other mode must create a separate invitation for that mode. Membership, completion, and prediction records never satisfy both invitations.
-- `FR-054` Invitation states are `pending`, `started`, `completed`, `declined`, `revoked`, or `expired`.
+- `FR-054` Canonical invitation lifecycle states are `created`, `claimed`, `started`, `completed`, `declined`, `revoked`, or `expired`. Email delivery events and claimable-link share actions are separate records and never masquerade as lifecycle progress.
 - `FR-055` Email invitations expire after 30 days. Claimable links expire after 7 days. An expired invitation may be replaced by a new one.
 - `FR-056` A recipient who authenticates with a different email sees no subject answers and is asked to use the invited address or request a new invitation from the sender.
-- `FR-057` The owner may revoke a pending or started invitation. Revocation prevents new access but does not erase self answers the recipient already gave.
-- `FR-058` The owner may send at most one system email reminder for an email invitation, no sooner than 48 hours after the original invite, and never after completion, decline, revocation, or expiry. Trolley does not message a claimable-link recipient before they accept.
+- `FR-057` The owner may revoke a created, claimed, or started invitation. Revocation prevents new access but does not erase self answers the recipient already gave.
+- `FR-058` The owner may send at most one system email reminder for an email invitation, no sooner than 48 hours after the original invite, and only while it is created or claimed. Trolley does not message a claimable-link recipient before they claim it.
 - `FR-059` A verified user may create at most 20 new invitations across both channels per rolling 24 hours and 100 per rolling 30 days. Server-side abuse controls may impose stricter limits.
-- `FR-060` Duplicate pending invitations to the same normalized email and Circle are blocked; the UI offers the eligible reminder instead.
+- `FR-060` Duplicate live email invitations to the same normalized email and Circle are blocked; the UI offers the eligible reminder when allowed instead.
 - `FR-061` The invitation email must identify the inviter by their chosen display name, explain why the recipient was chosen, state the time commitment, and link to privacy information.
 - `FR-062` The inviter never sees whether an email was opened or how often the page was viewed.
 - `FR-063` An email invitation requires recipient email, a 1–40 character owner-facing label, and one relationship label: `Partner`, `Family`, `Close friend`, `Friend`, `Work`, `School`, or `Other`.
@@ -530,6 +534,13 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-067` The claimable-link creation screen states: **“Anyone with this link can claim it. Send it directly to the person you intend. It expires in 7 days and can be revoked until claimed.”**
 - `FR-068` Claimable-link acceptance does not require owner approval. Once claimed, the owner sees the verified user’s display name and can remove them under the ordinary Circle rules.
 - `FR-069` On supported devices, the primary post-result action for a claimable link opens the native share sheet; fallback actions are **Copy private link** and **Send by email**.
+- `FR-091` A copied link proves only that Trolley wrote a URL to the clipboard. A resolved native Web Share action proves only that the share sheet completed. Neither action permits copy such as **Delivered**, **Received**, **Accepted**, or **Your friend has it**.
+- `FR-092` Email transport status is modeled separately as `queued`, `sending`, `sent`, `delivered`, `retrying`, `failed`, `bounced`, or `complained`. Delivery may be displayed when confirmed by the provider, but open/read status is neither tracked nor implied.
+- `FR-093` The invitation dashboard derives channel-aware labels from lifecycle, delivery, and share-action evidence. Generic **Shared** is not used when the only evidence is **Link copied** or **Share sheet completed**.
+- `FR-094` `claimed` means a verified eligible account accepted and became bound to the invitation. `started` means that account reached the first actionable invited round. Neither email delivery nor opening a safe preview advances either state.
+- `FR-095` The real social payoff unlocks only when the invited player completes the required ten friend predictions and canonical self run for the exact set. Creating, sending, copying, or opening an invitation unlocks no extra result, vote weight, point, badge, or artificial reward.
+- `FR-096` A claimable-link share action and an email delivery event are retained as honest operational/analytics evidence even when the recipient never claims the invitation; they do not change the canonical lifecycle.
+- `FR-097` User-facing invitation progress always exposes terminal send failure, bounce, decline, revocation, or expiry when applicable and offers only the recovery action allowed by the underlying state.
 
 ### 9.5 Invitation acceptance and passwordless authentication
 
@@ -565,6 +576,15 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-102` The player must still make fresh friend predictions about the new subject.
 - `FR-103` If a dilemma’s semantic or visual version changed materially, it is a new version and requires a new self answer in a future set; V1 does not mix versions.
 
+### 9.7A Combined invited rounds
+
+- `FR-104` An invited dilemma is one combined round: one scenario, one `YOU` section, one `[NAME]` prediction section, and one shared **Thinking time** counter. Desktop may use columns and mobile may stack the sections, but the game remains ten rounds rather than twenty sequential questions.
+- `FR-105` The invited player may select either section first and may revise either provisional selection freely while the round is open. **Lock both choices** remains disabled until both required selections exist.
+- `FR-106` One successful **Lock both choices** operation atomically commits a first-time invitee's canonical self answer, fresh friend prediction, supplied optional confidence, and shared round duration. A partial database write must never expose a reveal.
+- `FR-107` When an exact-set self answer is reused, its section is visible and read-only. The shared round timer still begins when the complete round is actionable, and **Lock prediction** atomically commits only the fresh friend prediction, supplied optional confidence, and combined round duration.
+- `FR-108` **Sure / Not sure** appears compactly after a provisional friend prediction exists, remains optional, and never prevents either lock action. Supplied confidence is committed in the same transaction as the prediction; skipping creates no confidence value.
+- `FR-109` The subject's actual answer, the subject's sealed AI prediction, correctness, and Friend-versus-AI running score remain unavailable until the combined round lock succeeds. The first valid atomic lock wins across retries or duplicate tabs.
+
 ### 9.8 Result unlocks
 
 - `FR-110` Personal results unlock after all ten self answers.
@@ -577,6 +597,14 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-117` Every result, aggregate, base-rate manifest, AI launch forecast, prediction-accuracy figure, and decision-time observation belongs to exactly one mode/question-set version. High Stakes and Social Stakes values are never combined into a contest score, moral summary, personality inference, or denominator.
 - `FR-118` An account-level results hub may present High Stakes and Social Stakes as two adjacent sections or cards. Each opens its own Personal, Pair, Circle, and Humanity views and clearly labels the mode throughout.
 - `FR-119` Cross-mode comparison is limited to navigation and factual completion status in V1. The product does not calculate cross-mode consistency, contradiction, type, compatibility, or “overall Trolley” scores.
+
+### 9.9 Complete solo payoff and social conversion
+
+- `FR-125` Direct play is a complete single-player experience: every eligible round reveals the sealed AI prediction and running raw count, and completion unlocks the full Personal decision trail, final AI accuracy, factual observations, and eligible Humanity results without requiring identity or sharing.
+- `FR-126` Humanity access is earned only by locking the corresponding self answers and satisfying the published sample thresholds. It is never gated by an invitation creation, email send, link copy, native-share action, claim, or completion.
+- `FR-127` The primary post-Personal-result invitation prompt uses the player's actual eligible raw AI score—for example, **“The AI predicted 7 of your 10 choices. Who knows you well enough to beat 7?”** If fewer than eight eligible AI predictions exist, use the score-free fallback **“Who knows your choices better than AI does?”**
+- `FR-128` The invitation preview and acceptance page state the recipient's mission accurately: make the same ten choices, predict the subject, and try to beat the subject's sealed AI score. They do not promise that merely sharing unlocks results.
+- `FR-129` The guest's completed Personal and eligible Humanity results remain available in the current browser for the guest retention window. Verified email adds cross-device saving, invitation status, Pair/Circle access, and requested completion notifications; the CTA is framed as **Save my game and notify me when my friend finishes**, not as a condition of seeing the solo result.
 
 ---
 
@@ -701,7 +729,8 @@ The Personal tab includes:
 4. **Paired changes:** factual differences across pre-authored paired dilemmas.
 5. **Action/omission count:** only for dilemmas explicitly coded with that dimension.
 6. **Most unusual choice:** only if global threshold is met and the player’s option is at or below 20%; otherwise omit.
-7. **Decision-time note:** fastest/slowest question and elapsed time only, using timing-valid self answers; omit if fewer than eight dilemmas have valid timing. Never equate speed with confidence, conflict, conviction, personality, or morality.
+7. **Decision-time note:** fastest/slowest question and elapsed time only, using timing-valid self answers made in direct-play timing context; omit if fewer than eight dilemmas have valid direct timing. Combined invited-round durations are excluded because they cannot be separated into self and prediction deliberation. Never equate speed with confidence, conflict, conviction, personality, or morality.
+8. **AI score challenge:** after the complete solo result, the score-powered invitation prompt from `FR-127`, plus the accurate save/notification action from `FR-129`. Neither action obscures or conditions access to the result.
 
 Example allowed observations:
 
@@ -776,16 +805,17 @@ The Humanity tab includes:
 ### 12.1 Primary loop
 
 ```text
-Play -> AI predicts you -> email or share one private link ->
-they play your same mode + predict you -> both receive pair result ->
-they share one link or email invitation to be predicted next
+Play -> AI predicts you -> complete solo result ->
+challenge one person to beat the AI's score -> they claim and play ->
+they complete your same mode + predict you -> both receive Pair result ->
+they challenge one person to beat the AI on their own choices
 ```
 
-The first ask should emphasize one carefully chosen person. After sending, the owner may add more people to deepen the Circle.
+The first ask should emphasize one carefully chosen person and the concrete AI score to beat. After sending, the owner may add more people to deepen the Circle. The loop begins from a complete solo payoff; it does not hold Humanity data or basic Personal results hostage to sharing.
 
 ### 12.2 Invitation hierarchy
 
-1. **Primary ask:** “Who knows you well enough to beat the AI?”
+1. **Primary ask:** “The AI predicted [X] of your [Y] eligible choices. Who knows you well enough to beat [X]?” Use the score-free fallback in `FR-127` when AI availability is insufficient.
 2. **After first send:** “Add another point of view.”
 3. **At three completions:** Circle human model unlocks.
 4. **At five completions:** richer consensus observations unlock.
@@ -802,7 +832,7 @@ No benefit increases after five beyond improved sample depth. The product may co
 >
 > He played **[High Stakes / Social Stakes]**, and that is the mode you’ll play too. [Mode content note.]
 >
-> You’ll make the same ten choices for yourself—and guess what Lance chose. After each one, you’ll see whether you or the AI knew him better.
+> The AI predicted [X] of Lance’s [Y] eligible choices. You’ll make the same ten choices for yourself—and guess what Lance chose. After each one, you’ll see whether you or the AI knew him better. Can you beat [X]?
 >
 > When you both finish, you’ll each be able to see the other person’s ten answers and your agreement count.
 >
@@ -821,6 +851,8 @@ Native share text:
 > **[claimable URL]**
 
 The creation screen must show the forwarding risk from `FR-067`. The public link preview may show the subject’s display name, Trolley branding, duration, and privacy summary, but no answers, predictions, result score, recipient email, or Circle roster.
+
+When the subject has at least eight eligible AI predictions, private message copy may add **“The AI got [X] of [Y]. Can you beat it?”** This score belongs to the subject and invitation and is not public Open Graph metadata.
 
 ### 12.5 Result-ready and Circle milestone email
 
@@ -843,6 +875,14 @@ Do not send a separate milestone email for the same completion. The email must n
 - `FR-123` The product does not request address-book access.
 - `FR-124` Public Humanity Board and per-dilemma Open Graph cards may be shared freely because they contain no personal data or choice direction. Personal Pair/Circle result URLs remain authenticated and unguessable; they are not public bearer links.
 
+### 12.7 No simulated sharing reward
+
+- A guest or verified player receives the complete solo result before any share action.
+- The interface may celebrate creating a challenge, copying a link, or completing a native share action only with the exact action that Trolley observed.
+- Copying or sending does not expose Humanity data, change the AI score, create extra votes, or advance Circle thresholds.
+- Claiming and starting may update honest progress, but the relational comparison is unlocked only by completion.
+- The invitation is the promise of a future social result, not a device for pretending that an unverifiable share has already paid off.
+
 ---
 
 ## 13. Privacy and consent model
@@ -859,11 +899,12 @@ Do not send a separate milestone email for the same completion. The email must n
 | Circle aggregate | Yes if member | Yes if member | Yes if member | No |
 | Humanity Board outcome | Yes | Yes | Yes | Non-directional AI right/wrong outcome and running score only |
 | Humanity percentages and directions | After answering | After answering | After answering | Only after set is retired |
-| Individual self-answer timing | Visible while choosing and as a factual fastest/slowest note on own Personal result | No | No | No |
+| Direct self-answer timing | Visible while choosing and as a factual fastest/slowest note on own Personal result | No | No | No |
+| Invited combined-round timing | Visible to the invited player while the round is open; retained for product analysis only in V1 | No | No | No |
 
 ### 13.2 Named circle-sharing consent
 
-- `PR-010` Pair participants can see the progressive subject reveal after each two-column round locks. After Pair completion, both can see each other’s ten named self answers, the friend and AI subject-prediction records, and the agreement count. This symmetric visibility must be disclosed before acceptance.
+- `PR-010` Pair participants can see the progressive subject reveal after each combined invited round locks. After Pair completion, both can see each other’s ten named self answers, the friend and AI subject-prediction records, and the agreement count. This symmetric visibility must be disclosed before acceptance.
 - `PR-011` Circle-wide named answers are off by default.
 - `PR-012` A member may explicitly opt in to **“Let members of this Circle see my name beside my predictions.”** Consent is per Circle, revocable, and not bundled with acceptance.
 - `PR-013` Revocation removes named display prospectively; aggregate inclusion remains unless the member leaves or deletes data.
@@ -878,7 +919,7 @@ Do not send a separate milestone email for the same completion. The email must n
 - Collect a user-chosen display name; real name is not required.
 - Do not collect date of birth, contacts, precise location, political affiliation, religion, health data, or open-text explanations.
 - Do not send email, names, invitation labels, IP addresses, or user-agent strings to the AI provider.
-- Store dilemma timing only as timestamps/durations required by `FR-046`–`FR-049`. In V1 it is used for internal content/product analysis and the player’s own factual Personal timing note; it is not exposed to another player, a Circle, the public, or the AI prediction prompt.
+- Store dilemma timing and provisional-change evidence only as required by `FR-039` and `FR-046`–`FR-049`. Valid direct self-answer durations may support the player’s own factual Personal timing note. Combined invited-round durations and provisional changes are internal product-analysis data only in V1; they are not exposed to another player, a Circle, the public, or the AI prediction prompt.
 - Logs must redact email addresses, auth tokens, invite tokens, and raw answer payloads where not operationally necessary.
 
 ### 13.4 Retention and deletion
@@ -1066,7 +1107,7 @@ Before a dilemma can ship, reviewers must confirm:
 - All players in the same mode/question-set version receive its same ten dilemmas in the same order.
 - Inviter and predictor must use the exact same mode, question, and—once approved—visual versions.
 - Copy changes after launch create a new set version; existing runs stay attached to the old version. Before first publication, replacing development placeholders with the first approved final-art manifest does not by itself change dilemma semantics, but the published content hash must include the approved art manifest. After publication, a material visual-semantic change creates a new dilemma/set version.
-- `published` accepts fresh play/invitations and keeps public directions/numbers hidden. Move to `retired` only after fresh entry is closed, active Pair play is complete, and pending invitations are completed, revoked, or expired; retirement then permits full public aggregate directions/numbers without anchoring active players.
+- `published` accepts fresh play/invitations and keeps public directions/numbers hidden. Move to `retired` only after fresh entry is closed, active Pair play is complete, and all live invitations are completed, revoked, or expired; retirement then permits full public aggregate directions/numbers without anchoring active players.
 - Option order is randomized per player where safe and the assignment is stored. Analytics normalize to semantic option codes.
 - During local development, every dilemma uses the same coded placeholder component populated only with mode, question number, title, and development-art status. It holds a stable 16:9 region, behaves responsively, and is not an approved content image.
 - Before public publication, every dilemma must receive one approved setup-only image. Choice order may be randomized, but the image never changes with option order and contains no visual mapping to Option A/B.
@@ -1583,7 +1624,7 @@ Constraint: exactly one active canonical self-play identity per user/guest/quest
 
 #### `dilemma_presentations`
 
-`id`, `play_run_id`, `dilemma_id`, `position`, `option_order_variant`, `first_rendered_at` nullable, `created_at`. Unique `(play_run_id, dilemma_id)`. Created server-side before the dilemma is sent. The scenario-header placeholder or approved image never varies with option order. `first_rendered_at` is set exactly once by the first valid stable-visible-render acknowledgement and is never reset by refresh or a second tab.
+`id`, `play_run_id`, `dilemma_id`, `position`, `option_order_variant`, `first_rendered_at` nullable, `first_selected_option` nullable, `first_selected_at` nullable, `draft_option` nullable, `selection_change_count` integer default 0, `draft_updated_at` nullable, `created_at`. Unique `(play_run_id, dilemma_id)`. Created server-side before the dilemma is sent. The scenario-header placeholder or approved image never varies with option order. `first_rendered_at` and first-selection evidence are set once; draft fields may change until final lock. Draft state is owner-only, resumable, and excluded from answers, aggregates, predictions, and reveals.
 
 #### `self_responses`
 
@@ -1593,11 +1634,12 @@ Constraint: exactly one active canonical self-play identity per user/guest/quest
 | `play_run_id` | uuid FK | Canonical run |
 | `user_id`, `guest_session_id` | uuid nullable | Owner identity provenance |
 | `dilemma_id` | uuid FK | Exact version |
+| `source_context` | text | `direct\|invited_combined`; determines timing semantics |
 | `initial_option` | text | `A\|B` semantic code |
 | `final_option` | text | `A\|B` semantic code |
-| `changed` | boolean | Derived/validated |
-| `response_ms` | integer nullable | First stable visible render to initial selection; null only on timing failure |
-| `finalized_ms` | integer nullable | First stable visible render to final lock; null only on timing failure |
+| `selection_change_count` | integer | Number of valid provisional switches before lock; zero or greater |
+| `first_selection_ms` | integer nullable | Direct context only: first stable visible render to first provisional selection; internal analysis only |
+| `response_ms` | integer nullable | Direct context only: first stable visible render to explicit final lock; null for invited-combined self answers and direct timing failure |
 | `idempotency_key` | uuid | Unique per client action |
 | `locked_at` | timestamptz | Immutable |
 | `aggregate_eligible` | boolean | Inherits run; adjustable by fraud review |
@@ -1630,32 +1672,32 @@ Unique canonical index on `(user_id, dilemma_id)` where `user_id is not null`; e
 | `recipient_label` | text nullable | Required for email; optional for claimable link |
 | `relationship_label` | enum nullable | Required for email; optional for claimable link |
 | `token_hash` | text unique | Hash of raw invite token |
-| `state` | enum | Defined in FR-054 |
+| `state` | enum | `created\|claimed\|started\|completed\|declined\|revoked\|expired` per FR-054 |
 | `accepted_user_id` | uuid nullable | Email must match bound recipient; claimable link binds first eligible verified user |
 | `acceptance_policy_version` | text nullable | Records the mutual-pair visibility disclosure accepted at claim |
-| `expires_at`, `sent_at`, `claimed_at`, `started_at`, `completed_at`, `declined_at`, `revoked_at` | timestamptz nullable | State timestamps |
+| `expires_at`, `sent_at`, `claimed_at`, `started_at`, `completed_at`, `declined_at`, `revoked_at` | timestamptz nullable | Lifecycle and invitation-send timestamps; delivery truth remains in `email_events` |
 | `reminder_sent_at` | timestamptz nullable | At most once |
 | `created_at` | timestamptz | |
 
-Partial unique indexes prevent multiple live email invitations to the same email hash/Circle and enforce no more than three live unclaimed `claimable_link` rows per subject through a transactional server check/advisory lock. Claiming uses a row lock or single conditional update so only one account can win.
+Partial unique indexes prevent multiple live email invitations to the same email hash/Circle and enforce no more than three live unclaimed `claimable_link` rows per subject through a transactional server check/advisory lock. Claiming uses a row lock or single conditional update so only one account can win. Provider delivery never mutates `state`; acceptance sets `claimed`, and the first valid invited-round presentation sets `started`.
 
 #### `circle_memberships`
 
 `id`, `circle_id`, `user_id`, `source_invitation_id`, `role` (`owner|predictor`), `status` (`active|left|removed`), `named_sharing_consent`, `consent_version`, `consented_at`, `joined_at`, `left_at`. Unique `(circle_id, user_id)`.
 
-#### `friend_prediction_presentations`
+#### `invited_round_presentations`
 
-`id`, `circle_id`, `invitation_id`, `subject_user_id`, `predictor_user_id`, `dilemma_id`, `first_rendered_at` nullable, `created_at`. Unique `(invitation_id, predictor_user_id, dilemma_id)`. The row is created before the prediction choice group is sent. `first_rendered_at` is set once by the first stable-visible-render acknowledgement and persists across refresh or duplicate tabs. A returning player’s historical self-answer presentation is never reused as the start of a new friend-prediction timer.
+`id`, `circle_id`, `invitation_id`, `subject_user_id`, `predictor_user_id`, `dilemma_id`, `reused_self_response_id` nullable, `first_rendered_at` nullable, `draft_self_option` nullable, `first_self_option` nullable, `self_selection_change_count` integer default 0, `draft_prediction_option` nullable, `first_prediction_option` nullable, `prediction_selection_change_count` integer default 0, `draft_confidence` nullable, `draft_updated_at` nullable, `locked_at` nullable, `response_ms` nullable, `created_at`. Unique `(invitation_id, predictor_user_id, dilemma_id)`. The row is created before the combined round is sent. `first_rendered_at` is set once when both sections are stably displayed; it persists across refresh and duplicate tabs. Draft fields remain mutable and private until the one atomic lock. `response_ms` is total combined-round deliberation and is never a separate self or prediction duration.
 
 #### `friend_predictions`
 
-`id`, `circle_id`, `invitation_id`, `subject_user_id`, `predictor_user_id`, `dilemma_id`, `predicted_option`, `response_ms` nullable, `idempotency_key`, `locked_at`. `response_ms` is the elapsed time from the associated prediction presentation’s first stable visible render to the first valid locked prediction and is null only on timing failure. Unique `(circle_id, subject_user_id, predictor_user_id, dilemma_id)`.
+`id`, `circle_id`, `invitation_id`, `subject_user_id`, `predictor_user_id`, `dilemma_id`, `initial_option`, `predicted_option`, `selection_change_count`, `idempotency_key`, `locked_at`. Timing belongs to the associated `invited_round_presentations` row. Unique `(circle_id, subject_user_id, predictor_user_id, dilemma_id)`.
 
 #### `friend_prediction_confidence`
 
-`friend_prediction_id` PK/FK, `value` (`sure|not_sure`), `prompted_at`, `responded_at`. Absence means skipped. The prediction row is immutable after lock; confidence is a separate optional record and cannot change the chosen option.
+`friend_prediction_id` PK/FK, `value` (`sure|not_sure`), `captured_at`. Absence means skipped. When supplied, this row is created in the same transaction that locks the friend prediction and cannot change afterward.
 
-The confidence control is a standard V1 surface but remains skippable and non-blocking. The user always sees **Sure / Not sure** after locking a prediction; skipping creates no confidence row. It never delays the subject reveal beyond the user’s explicit response or skip action.
+The confidence control is a standard V1 surface but remains skippable and non-blocking. It appears after a provisional prediction exists and before the combined round is locked; it never adds a screen, timer, or separate submit requirement.
 
 #### `base_rate_manifests` and `base_rate_manifest_components`
 
@@ -1671,7 +1713,11 @@ The confidence control is a standard V1 surface but remains skippable and non-bl
 
 #### `email_events`
 
-`id`, `user_id` nullable, `invitation_id` nullable, `message_type`, `provider_message_id`, `recipient_email_hash`, `status`, `attempt`, `sent_at`, `delivered_at`, `bounced_at`, `complained_at`, `created_at`. Raw provider payloads are not retained unless redacted and needed for debugging.
+`id`, `user_id` nullable, `invitation_id` nullable, `message_type`, `provider_message_id`, `recipient_email_hash`, `status` (`queued|sending|sent|delivered|retrying|failed|bounced|complained`), `attempt`, `sent_at`, `delivered_at`, `failed_at`, `bounced_at`, `complained_at`, `created_at`. Raw provider payloads are not retained unless redacted and needed for debugging.
+
+#### `invitation_share_actions`
+
+`id`, `invitation_id`, `actor_user_id`, `action` (`native_share_completed|link_copied`), `client_platform` nullable, `created_at`. This append-only operational evidence records only an action Trolley directly observed. It never asserts delivery, receipt, reading, acceptance, or lifecycle advancement.
 
 #### `consent_events`
 
@@ -1696,7 +1742,7 @@ At minimum:
 - `self_responses(user_id, dilemma_id)` and `(dilemma_id, aggregate_eligible, final_option)`.
 - `dilemma_presentations(play_run_id, dilemma_id, first_rendered_at)`.
 - `friend_predictions(circle_id, predictor_user_id, dilemma_id)` and `(subject_user_id, dilemma_id)`.
-- `friend_prediction_presentations(invitation_id, predictor_user_id, dilemma_id, first_rendered_at)`.
+- `invited_round_presentations(invitation_id, predictor_user_id, dilemma_id, first_rendered_at)`.
 - `friend_prediction_confidence(friend_prediction_id)`.
 - `invitations(circle_id, state)`, `(subject_user_id, channel, state)`, `(recipient_email_hash, state)`, and `(token_hash)`.
 - `circle_memberships(user_id, status)` and `(circle_id, status)`.
@@ -1704,6 +1750,7 @@ At minimum:
 - `play_runs(user_id, question_set_id, status)` and `(guest_session_id, question_set_id)`.
 - `prediction_profiles(user_id, warmup_bank_version, status)` and `(guest_session_id, warmup_bank_version, status)`; `profile_responses(prediction_profile_id, profile_question_id)`.
 - `email_events(invitation_id, message_type)` and `(provider_message_id)`.
+- `invitation_share_actions(invitation_id, action, created_at)`.
 - `base_rate_manifests(scope, scope_id)`, `base_rate_manifest_components(manifest_id, dilemma_id)`, `result_score_snapshots(scope, scope_id, calculation_version)`, `result_score_components(result_score_snapshot_id, dilemma_id)`, and `pilot_base_rates(question_set_id, dilemma_id, pilot_version)`.
 
 ---
@@ -1720,8 +1767,9 @@ Route handlers or server actions may use different internal names, but must pres
 | `submitWarmup` | prediction profile, question, semantic option, timing, idempotency key | Locked response and next state |
 | `prepareCheckpoint` | run, checkpoint | Server creates dilemma presentations, freezes Personal base-rate manifest before first reveal, and seals predictions before returning first included dilemma |
 | `getDilemma` | run, position, optional pair context | Authorized exact mode/scenario, two versioned short/full label pairs in assigned option order, placeholder state or approved setup-only image/alt text, presentation IDs, existing timer-start/resume state, and no hidden results |
-| `markDilemmaVisible` | self and/or friend-prediction presentation ID, one-time client render nonce | Idempotently sets the applicable first stable visible render time once and returns the canonical timer start; never overwrites an earlier start |
-| `submitSelfAnswer` | dilemma, presentation ID, initial/final option, timing, idempotency key | Locked answer, stored initial/final timing, and eligible sealed AI result |
+| `markDilemmaVisible` | direct or invited-round presentation ID, one-time client render nonce | Idempotently sets the applicable first stable visible render time once and returns the canonical timer start; never overwrites an earlier start |
+| `updateSelfAnswerDraft` | direct presentation ID, provisional semantic option, draft sequence/version | Persists resumable owner-only draft and first-selection/change evidence without creating a vote, stopping the timer, or returning hidden results |
+| `lockSelfAnswer` | dilemma, presentation ID, final semantic option, displayed timing, idempotency key | Atomically locks one final answer, validates full decision timing, and returns the eligible sealed AI reveal |
 | `completeRun` | run | Computed Personal result and claim state |
 | `claimGuestRun` | verified session, guest proof | Atomic merge result |
 
@@ -1738,8 +1786,9 @@ Route handlers or server actions may use different internal names, but must pres
 | `declineInvitation` | signed token plus bound/claimed identity proof | Terminal decline; anonymous unclaimed-link visitors cannot invoke |
 | `sendReminder` | invitation ID | Enforces owner, email channel, state, 48-hour wait, single reminder |
 | `revokeInvitation` | invitation ID | Terminal revoke |
-| `submitFriendPrediction` | pair, dilemma, prediction presentation ID, semantic option, timing, idempotency key | Locks guess, stores decision timing, freezes Pair base-rate manifest before first reveal, and returns confidence-prompt state |
-| `submitPredictionConfidence` | friend prediction, `sure\|not_sure` or explicit skip, idempotency key | Stores optional confidence or skip state, then returns reveal when self choice is also locked |
+| `recordInvitationShareAction` | invitation ID, `native_share_completed\|link_copied` | Stores the exact observed local action; never advances lifecycle or claims delivery/receipt |
+| `updateInvitedRoundDraft` | invited-round presentation ID, provisional self/prediction options and optional confidence, draft sequence/version | Persists owner-only resumable draft without creating answers/predictions or exposing a reveal |
+| `lockInvitedRound` | pair, dilemma, presentation ID, final required selections, optional confidence, displayed timing, idempotency key | Atomically locks the fresh self answer when required, friend prediction, supplied confidence, and combined duration; freezes Pair base-rate manifest before first reveal and returns the authorized reveal |
 | `getPairResult` | pair ID | Both self-answer sets, subject prediction records, agreement, raw/split/weighted results, and pair observations for either participant |
 | `getCircleResult` | circle ID | RLS-safe aggregate for active owner/member |
 | `leaveCircle` / `removeMember` | membership ID | Updates access and aggregate inclusion |
@@ -1752,7 +1801,7 @@ Route handlers or server actions may use different internal names, but must pres
 - `getPublicHumanityBoard(setSlug)` returns only dilemma title/scenario, non-directional scored/gathering outcome, running score, and approved static card URL while published. After retirement it may return full aggregates.
 - `getCircles()` returns minimal dashboard models grouped and labeled by mode, not raw membership tables.
 - `getResultsHub()` returns mode-specific completion status and authorized destinations only; it does not calculate or return a combined score.
-- Personal/Pair/Circle result computation returns the applicable frozen base-rate manifest and persisted score snapshot. Result responses include question/content version and last aggregate refresh timestamp.
+- Personal/Pair/Circle result computation returns the applicable frozen base-rate manifest and persisted score snapshot. Result responses include question/content version and last aggregate refresh timestamp. Personal result access and eligible Humanity data do not depend on any share or invitation record.
 
 ### 20.4 Email webhooks
 
@@ -1773,7 +1822,7 @@ Minimum policies:
 
 - A verified user can select/update their own `profiles` row, excluding protected deletion fields.
 - A user can select their own `play_runs`, `profile_responses`, `self_responses`, and `ai_predictions`.
-- A user can select only their own self and friend-prediction presentation/timing rows. Presentation writes and canonical timer-start updates occur through the protected gameplay operation, not direct client table updates.
+- A user can select only their own direct and invited-round presentation, draft, and timing rows. Draft writes, canonical timer starts, and final locks occur through protected gameplay operations, not direct client table updates.
 - Guest access uses server mediation; a raw guest ID alone is not a database credential.
 - A Circle owner can select their Circle and minimal membership status records.
 - An active predictor can select the Circle shell and their own membership, not all raw membership records.
@@ -1838,7 +1887,7 @@ The sign-in flow for returning users follows the same prefetch-safe principle.
 - Process bounces and complaints.
 - Do not put personally sensitive answers in subject lines or bodies.
 - Target 95% of accepted provider sends within 60 seconds under ordinary load.
-- Show in-product delivery failure and allow correcting a typo by revoking and replacing the pending invitation.
+- Show in-product delivery failure and allow correcting a typo by revoking and replacing the live invitation.
 
 ---
 
@@ -1907,18 +1956,18 @@ Events contain pseudonymous user/run ID, mode, question-set version, timestamp, 
 | `prediction_batch_requested` | checkpoint, model config version |
 | `prediction_batch_completed` | checkpoint, latency, success, count |
 | `dilemma_viewed` | dilemma ID/version, position, placeholder or approved art-manifest version, option-order variant, actionable timer targets, timer-start success |
-| `self_answer_locked` | semantic option, changed, response ms, finalized ms, timing available boolean |
-| `friend_prediction_locked` | dilemma ID, semantic option, relationship label, response ms, timing available boolean |
-| `friend_prediction_confidence` | dilemma ID, `sure\|not_sure\|skipped`, response ms |
+| `self_answer_locked` | semantic option, selection-change count, first-selection ms when valid, response ms to final lock, timing available boolean |
+| `invited_round_locked` | dilemma ID, reused-self boolean, self/prediction selection-change counts, optional confidence state, combined response ms, timing available boolean |
 | `round_reveal_viewed` | direct/invited, prediction states, difficulty class, base-rate source/version, `ai_followed_majority` |
 | `game_completed` | duration, eligible AI prediction count |
 | `other_mode_offered` / `other_mode_started` | completed mode, destination mode, prior completion state |
 | `result_tab_viewed` | personal/pair/circle/humanity |
 | `claim_started` / `claim_completed` | method, success |
 | `invite_created` | channel (`email\|claimable_link`), relationship label if supplied, ordinal in Circle |
-| `invite_delivery_updated` | delivered/bounced/complained |
-| `invite_shared` | claimable-link native share/copy action |
-| `invite_accepted` | channel, age of invitation |
+| `invite_delivery_updated` | queued/sending/sent/delivered/retrying/failed/bounced/complained |
+| `invite_share_action_recorded` | claimable-link `native_share_completed\|link_copied`; never interpreted as recipient receipt |
+| `invite_claimed` | channel, age of invitation |
+| `invite_started` | channel, age of invitation |
 | `invite_completed` | completion duration |
 | `reminder_sent` | age of invitation |
 | `circle_threshold_unlocked` | threshold 3 or 5, notification consolidated boolean |
@@ -1930,8 +1979,8 @@ Events contain pseudonymous user/run ID, mode, question-set version, timestamp, 
 ### 24.2 Core dashboards
 
 1. **Acquisition and play:** landing or Humanity Board → mode selection → warm-up/reuse → Q1 → Q5 → Q10 → result. Report every stage by mode and `/humanity` conversion separately.
-2. **Social loop by channel and mode:** result → email invitation or claimable link → delivered/shared → accept → complete → recursive invite. Email and link acceptance/completion are separate series; mode is never collapsed out of the primary diagnostic.
-3. **Content health:** Phase 0 release-gate status, option splits, Coin flip/Split/Lopsided distribution, pairwise answer correlations, response times, change rates, drop-off by dilemma, comprehension failures, and later text-only versus image-assisted split shifts, reported independently by mode.
+2. **Social loop by channel and mode:** complete solo result → invitation created → email delivery or local link-share action → claimed → started → completed → recursive invite. Delivery, share-action, and lifecycle series remain distinct; email and link claim/start/completion are separate series, and mode is never collapsed out of the primary diagnostic.
+3. **Content health:** Phase 0 release-gate status, option splits, Coin flip/Split/Lopsided distribution, pairwise answer correlations, direct and combined-round response times, provisional-selection change rates, drop-off by dilemma, comprehension failures, and later text-only versus image-assisted split shifts, reported independently by mode.
 4. **AI and contest health:** availability, latency, raw and surprise-weighted accuracy by mode/checkpoint, `ai_followed_majority` rate, against-majority success rate, confidence calibration, model/prompt version, and cost per completed fresh mode run.
 5. **Trust and safety:** bounces, complaints, blocks, abuse reports, deletion completion.
 
@@ -1961,7 +2010,7 @@ and the stricter completed-player reproduction rate measured from invitation anc
 
 - `NFR-001` Landing page Largest Contentful Paint target: ≤2.5 seconds at the 75th percentile on representative mobile traffic.
 - `NFR-002` Interaction to Next Paint target: ≤200 ms at the 75th percentile for local UI transitions.
-- `NFR-003` Answer submission acknowledgement: p95 ≤500 ms excluding network outages and first AI checkpoint preparation.
+- `NFR-003` Direct or combined-round lock acknowledgement: p95 ≤500 ms excluding network outages and first AI checkpoint preparation. Provisional draft acknowledgement may be asynchronous but must not delay local selection feedback.
 - `NFR-004` The scenario-header region reserves its responsive aspect ratio and causes no layout shift. Development placeholders require no image download. Once approved images exist, they are responsive, compressed, and lazy-loaded after the next required image.
 - `NFR-005` Initial JavaScript should exclude result visualizations, Circle management, and other code not needed for landing/first interaction.
 - `NFR-006` Aggregate queries use summary tables/views and do not scan raw response rows per page view.
@@ -1969,7 +2018,7 @@ and the stricter completed-player reproduction rate measured from invitation anc
 
 ### 25.2 Reliability
 
-- `NFR-010` Submitted locked answers survive refresh, duplicate requests, client retry, and ordinary serverless cold starts.
+- `NFR-010` Submitted locked answers and invited atomic round locks survive refresh, duplicate requests, client retry, and ordinary serverless cold starts. Persisted provisional drafts may be resumed but never count as locked evidence.
 - `NFR-011` Gameplay remains completable when OpenAI or email delivery is unavailable.
 - `NFR-012` A failed email does not create a second membership or duplicate invitation when retried.
 - `NFR-013` Provider webhooks and all public mutations are idempotent.
@@ -1982,10 +2031,10 @@ and the stricter completed-player reproduction rate measured from invitation anc
 - `NFR-021` Full keyboard operation with logical focus order and visible focus states.
 - `NFR-022` Choice and prediction states are never communicated by color alone.
 - `NFR-023` Development placeholders are hidden from assistive technology because the live title and scenario carry the content. Approved images have authored alt text from the final asset manifest; decorative background treatment is hidden from assistive technology.
-- `NFR-024` A screen reader announces question progress, lock state, and reveal result without re-reading the whole page.
+- `NFR-024` A screen reader announces question progress, provisional selection, successful lock state, and reveal result without announcing the timer every second or re-reading the whole page.
 - `NFR-025` Respect `prefers-reduced-motion`; reveal suspense uses sequencing, not required motion.
 - `NFR-026` Minimum 44 × 44 CSS pixel targets, readable type at 200% zoom, and no horizontal scrolling at 320 CSS pixels.
-- `NFR-027` There is no forced countdown. The visible count-up has a static accessible label, is not announced every second by assistive technology, uses no urgency color/sound, and never blocks or penalizes someone who needs more time.
+- `NFR-027` There is no forced countdown. The one visible count-up for a direct dilemma or combined invited round has a static accessible label, is not announced every second by assistive technology, uses no urgency color/sound, continues through provisional changes, stops only on successful explicit lock, and never blocks or penalizes someone who needs more time.
 
 ### 25.4 Security
 
@@ -2031,14 +2080,15 @@ Checkpoint failure transitions to the next playing state with unavailable AI pre
 ### 26.2 Invitation
 
 ```text
-pending -> started -> completed
-pending -> declined | revoked | expired
+created -> claimed -> started -> completed
+created -> declined | revoked | expired
+claimed -> declined | revoked | expired
 started -> declined | revoked | expired
 ```
 
 Terminal states never return to active. A replacement creates a new invitation. `completed` is set only after all ten friend predictions exist and the recipient has a canonical completed self run.
 
-For email, `pending -> started` requires the bound email. For a claimable link, the transition is one atomic conditional write that sets `accepted_user_id`, `claimed_at`, and `started`; only one competing account can succeed. Email expiry is 30 days; claimable-link expiry is 7 days.
+For both channels, acceptance sets `claimed` only after verified identity and channel-specific eligibility checks. For a claimable link, that transition is one atomic conditional write that sets `accepted_user_id` and `claimed_at`; only one competing account can succeed. The first valid stable-visible acknowledgement for invited round one advances `claimed -> started`. Email delivery states and claimable-link share actions run alongside this state machine and never advance it. Email expiry is 30 days; claimable-link expiry is 7 days.
 
 ### 26.3 Membership
 
@@ -2053,17 +2103,17 @@ Rejoining after leaving/removal requires a fresh invitation. Existing friend pre
 
 | Case | Required behavior |
 |---|---|
-| Refresh during question | Reload same question and locked sub-state; no duplicate answer |
+| Refresh during question | Reload the same question, provisional draft, canonical timer start, and any locked sub-state; no draft becomes a vote and no answer is duplicated |
 | Network loss before submit acknowledgement | Retry idempotently; if server locked it, show reveal |
 | AI unavailable | Continue, mark prediction unavailable, exclude from score |
-| Email provider unavailable | Preserve invitation lifecycle as `pending`, record delivery as failed/retrying in `email_events`, retry safely, and show owner status |
+| Email provider unavailable | Preserve invitation lifecycle as `created`, record delivery as failed/retrying in `email_events`, retry safely, and show owner status without implying receipt |
 | Expired invite | Explain expiry and offer “Ask [name] for a new invitation” without exposing contact data |
 | Wrong authenticated email | Reveal no answers; let user sign out/use invited address |
 | Claimable link already claimed | Reveal no subject/predictor identity; show that the link was already used and offer public play |
 | Two accounts claim simultaneously | One transaction succeeds; the loser receives the already-claimed state with no membership |
 | Subject deletes account mid-invite | Revoke invite and show “This challenge is no longer available” |
 | Owner removes member during active prediction | Block further subject reveals; preserve member’s own self run |
-| Duplicate browser tabs | First valid lock wins; second tab reconciles to server state |
+| Duplicate browser tabs | First valid direct or invited atomic lock wins; the second tab discards stale draft state and reconciles to the committed server result |
 | Aggregate below threshold | Show suppression message, not zero percent |
 | Production count crosses 100 during Pair play | Continue using the Pair’s frozen base-rate manifest; do not change prior labels or final scoring basis |
 
@@ -2099,8 +2149,8 @@ Cover:
 - shared-profile reuse across modes, new-bank re-assignment, and exclusion of other-mode self answers from AI input;
 - validation that every dilemma has one exact scenario and two complete, nonempty short/full label pairs;
 - option-order normalization that moves each short/full pair intact and preserves semantic codes;
-- one-change/final-lock behavior;
-- visible timer start on first stable render, independent invited timers, stop-on-first-selection behavior, unchanged stopped value through the change window, persisted refresh/duplicate-tab behavior, and nullable timing failure;
+- provisional selection, unrestricted pre-lock revision, explicit direct lock, immutable post-lock behavior, and draft exclusion from counts/reveals;
+- visible timer start on first stable render, continuation through provisional changes, stop-on-explicit-lock behavior, one shared invited-round timer, persisted refresh/duplicate-tab behavior, and nullable timing failure;
 - prediction schema validation and reason-code allowlist;
 - prediction eligibility based on `sealed_at < first_rendered_at`;
 - global launch-forecast generation excludes pilot distributions and seals all ten forecasts per mode before that mode's production outcomes are reviewed;
@@ -2111,6 +2161,8 @@ Cover:
 - personal and pair-scope deterministic observation rules and supporting evidence;
 - global/segment minimum thresholds;
 - email and claimable-link transition rules, 30/7-day expiry, three-live cap, atomic first claim, and email-only reminder eligibility;
+- separation of canonical invitation lifecycle from email delivery and claimable-link share-action evidence, including truthful user-facing labels;
+- complete solo result/Humanity access before sharing and score-powered invitation fallback behavior;
 - guest claim collision handling;
 - deletion/anonymization transformations;
 - email suppression after bounce, complaint, decline, or block.
@@ -2123,13 +2175,14 @@ Cover with a real test database:
 - second-mode direct play reusing the same completed warm-up profile without duplicating profile responses;
 - guest claim to a new account;
 - guest claim when the account already has the exact mode/question-set version;
-- invitation creation, passwordless acceptance, and membership;
+- invitation creation, passwordless acceptance/claim, distinct start transition, and membership;
 - invitation creation that discloses and binds the inviter's mode, rejects in-invitation switching, and requires a separate invitation for the other mode;
 - single-use claimable-link creation, native share fallback model, atomic race between two claimants, revocation, and expiry;
-- invited two-column play with progressive reveal;
+- combined invited-round play with progressive reveal;
 - exact scenario and both short/full labels rendered in direct play and in each actionable invited column, with short-only copy restricted to post-choice compact surfaces;
-- direct and invited decision timers with persisted starts, independent self/prediction stops, stored durations, background elapsed time, and refresh recovery;
-- standard skippable Sure/Not sure input and visible AI confidence;
+- direct and invited decision timers with persisted starts, one direct or combined-round stop at explicit lock, stored durations, background elapsed time, and refresh recovery;
+- combined invited-round atomic lock, unrestricted provisional revision, standard skippable pre-lock Sure/Not sure input, and visible AI confidence;
+- email delivery, copied-link, native-share, claimed, started, and completed status labels that never overstate observed evidence;
 - already-completed player accepting a new subject invitation;
 - one user owning a Circle while belonging to two others;
 - threshold transition at the third and fifth completed predictor;
@@ -2160,7 +2213,7 @@ Automate the critical journeys on desktop Chrome and mobile Safari-equivalent vi
 - complete direct play, see Personal/Humanity result, claim, and send invite;
 - select and complete each mode, see its separate Personal/Humanity result, and use the unplayed/completed other-mode CTA correctly;
 - complete all twenty exact launch dilemmas with the development placeholder contract and two-level choice cards;
-- send and accept an email invitation, complete two-column play with both label levels and confidence, and see Pair result;
+- send and accept an email invitation, complete ten combined two-section rounds with one timer, atomic lock, both label levels, optional confidence, and Pair result;
 - create a claimable link, claim it as the first verified account, complete progressive reveals, and reject a second claimant;
 - inviter and predictor see the same mutual self-answer comparison, raw count, split subtotal, weighted winner, and relational observations;
 - inviter receives one result-ready email with any applicable Circle milestone combined;
@@ -2170,7 +2223,7 @@ Automate the critical journeys on desktop Chrome and mobile Safari-equivalent vi
 - leave/remove member;
 - use keyboard only and reduced motion;
 - recover from refresh and duplicate tabs.
-- verify each visible decision timer begins when its controls become usable, stops on first selection, survives refresh, and persists the matching duration without affecting scoring;
+- verify each visible decision timer begins when all required controls become usable, continues through provisional changes, stops only on explicit direct or atomic invited lock, survives refresh, and persists the matching duration without affecting scoring;
 - browse `/humanity` anonymously without learning option direction/percentage, start play from it, and reveal full public data only after retirement.
 
 ### 28.5 Visual and content QA
@@ -2196,16 +2249,18 @@ Automate the critical journeys on desktop Chrome and mobile Safari-equivalent vi
 
 V1 is not ready until all are true:
 
-- [ ] A new visitor can finish without email and see a useful Personal result.
+- [ ] A new visitor can finish without email, invitation, or share action and see the complete Personal AI contest, decision trail, factual observations, and eligible Humanity result.
 - [ ] Direct entry offers High Stakes and Social Stakes with equal weight; both complete correctly, and post-completion navigation offers or opens the other mode as specified.
 - [ ] A verified completer can send a named email invitation or generate one of at most three live, single-use, seven-day claimable links.
+- [ ] The Personal result uses the actual eligible AI score to challenge a friend, with the specified score-free fallback when AI availability is insufficient.
+- [ ] Invitation progress distinguishes delivery/share actions from `claimed`, `started`, and `completed`; link copy or share-sheet completion never claims receipt, acceptance, or an unlocked reward.
 - [ ] The recipient can authenticate safely and sees no answers before locking predictions.
 - [ ] Every invitation discloses and inherits the inviter's mode; it cannot switch modes in place, and a second-mode relationship requires a separate invitation.
 - [ ] Email acceptance is address-bound; claimable-link acceptance atomically binds the first eligible verified account without owner approval.
-- [ ] The recipient completes a two-column flow using the same exact question versions, receives progressive reveals, and is offered skippable Sure/Not sure confidence.
+- [ ] The recipient completes ten combined two-section rounds using the same exact question versions, one shared timer and one atomic lock per round, receives progressive reveals, and is offered skippable pre-lock Sure/Not sure confidence.
 - [ ] Every initial direct and invited choice card shows its action-first short label plus its balanced factual consequence line; compact post-choice surfaces use the short label only and retain access to the complete evidence.
 - [ ] Every dilemma uses the stable responsive placeholder contract during local development; before public release, each uses one approved setup-only header image that remains unchanged under option-order randomization and does not preview, split, map, or advocate for either choice.
-- [ ] Every newly actionable dilemma choice displays a non-pressuring count-up timer; direct and invited timers stop on first selection, persist through refresh/duplicate tabs, store self/prediction duration, and never affect scoring or block completion.
+- [ ] Every newly actionable direct dilemma or combined invited round displays one non-pressuring count-up timer that continues through provisional changes, stops only on explicit lock, persists with draft state through refresh/duplicate tabs, stores the correct direct or combined duration, and never affects scoring or blocks completion.
 - [ ] Pair participants explicitly consent to and receive identical mutual self-answer, prediction, agreement, and relational results; unrelated users cannot access them.
 - [ ] Raw counts remain visible, but all Friend/Circle-versus-AI winner language comes from the frozen surprise-weighted score using pilot rates before 100 production answers.
 - [ ] AI confidence and factual played-the-odds/against-the-crowd states render correctly without implying the AI “read” a person.
@@ -2246,7 +2301,7 @@ This is a dependency order, not permission to omit completion criteria.
 - Create Next.js/Supabase project structure and environments.
 - Implement schema, migrations, RLS tests, seed pipeline, and launch question config.
 - Build the complete responsive scenario-header placeholder contract for all twenty dilemmas; do not generate or select final scenario art.
-- Build age gate, signed guest sessions, warm-ups, direct dilemma play with two-level choice cards, visible persisted self-answer timing, autosave, and resume.
+- Build age gate, signed guest sessions, warm-ups, direct dilemma play with two-level choice cards, persisted provisional drafts, explicit same-screen commitment, visible timing through lock, autosave, and resume.
 
 **Exit:** A guest can select and complete either exact mode reliably with AI disabled, and the second mode reuses the shared warm-up profile.
 
@@ -2254,14 +2309,14 @@ This is a dependency order, not permission to omit completion criteria.
 
 - Add two checkpoint prediction calls, strict schema, sealing, hashes, failure path, and cost telemetry.
 - Implement raw and surprise-weighted scoring, pilot/production base-rate transition, deterministic result rules, and Humanity aggregate thresholds.
-- Build Personal/Humanity result tabs, public Humanity Board/static OG cards, and guest claim flow.
+- Build the complete no-share Personal/Humanity payoff, score-powered invitation challenge, public Humanity Board/static OG cards, and guest claim flow.
 
 **Exit:** Predictions are demonstrably pre-choice, failures are safe, and result claims are factual.
 
 ### Phase 3 — Identity and social loop
 
 - Configure passwordless auth and prefetch-safe confirmation.
-- Build Circle creation, email invitations, single-use claimable links, native sharing, delivery/claim acceptance, two-column play with independent visible self/prediction timers, standard confidence input, progressive reveal, and mutual Pair result.
+- Build Circle creation, email invitations, single-use claimable links, native sharing, honest delivery/share/claim/start states, combined two-section invited rounds with one timer and atomic lock, standard optional pre-lock confidence, progressive reveal, and mutual Pair result.
 - Add pair-scope relational observations, returning-player answer reuse, and recursive invitation.
 
 **Exit:** One complete direct → invite → recipient → pair result → recursive invite journey passes E2E.
@@ -2298,7 +2353,7 @@ This is a dependency order, not permission to omit completion criteria.
 | Claimable link is forwarded | Unintended person enters Circle | Explicit warning, first verified claim, three-link cap, 7-day expiry, revocation/removal; no owner approval | Removal/report rate by channel |
 | AI feels fake or post-hoc | Trust collapses | Two pre-render checkpoints, immutable rows/hashes, explicit unavailable state | Eligible sealing rate and support reports |
 | AI is too accurate or too weak | Contest loses suspense | Pilot prompt/model; report honest result; improve only between versions | Accuracy/calibration |
-| Two-column flow feels heavy | Invitee abandonment | One shared scenario; compact stacked mobile design; reuse existing self answers | Invited completion vs direct |
+| Combined invited round feels heavy | Invitee abandonment | One shared scenario, both tasks visible together, one timer/lock, compact stacked mobile design, and reuse of existing self answers | Invited completion vs direct |
 | Visual biases choice | Corrupt data | Neutral placeholders during development; one reviewed setup-only image per dilemma before release, no option mapping, visual pilot analysis, versioning | Text-only versus image-assisted split shift and interpretation checks |
 | Modes leak into one another | Misleading AI/results and broken invitation trust | Mode-bound sets/invitations/Circles; shared warm-ups only; same-mode decision inputs; separate manifests, forecasts, and result scopes | Cross-mode isolation tests |
 | Circle exposes relationships | Privacy harm | Subject-centered private model, minimal roster visibility, aggregate default, consent | Access tests, complaints |
@@ -2355,7 +2410,7 @@ These decisions resolve the major questions left open during concept exploration
 10. **Social unit:** one subject-centered Personal Circle per user per mode/question-set version; non-transitive membership; no auto-merge or cross-mode membership inheritance.
 11. **Privacy:** completed direct pairs explicitly and symmetrically see each other’s ten self answers plus the subject-prediction comparison; Circle-wide data remains aggregate by default, with named sharing only by explicit per-Circle consent.
 12. **Unlocks:** Pair at one completed predictor; Circle aggregate at three; deeper consensus at five.
-13. **Sharing:** email and seven-day single-use claimable links are first-class; up to three live claimable links per subject, progressive reveals retained, no owner approval, referral points, extra votes, contact import, or more than one email reminder.
+13. **Sharing:** email and seven-day single-use claimable links are first-class; up to three live claimable links per subject, progressive reveals retained, no owner approval, referral points, extra votes, contact import, or more than one email reminder. Delivery, local share actions, claims, starts, and completions remain distinct and are described only from evidence Trolley actually has.
 14. **Public acquisition:** `/humanity` and static OG cards show only non-directional AI right/wrong outcomes while the set is published. Forecast direction and full percentages become public after retirement.
 15. **Results:** factual Personal, Pair, Circle, and Humanity views plus deterministic relational Pair observations; no types, moral grades, relationship ratings, or compatibility claims.
 16. **Retention:** two sets create one natural second-play opportunity but still limited retention. Only genuine new Pair/Circle results trigger return email; third/fifth-predictor milestones are consolidated into that message.
@@ -2363,6 +2418,9 @@ These decisions resolve the major questions left open during concept exploration
 18. **Technology:** Next.js/TypeScript, Supabase, Vercel, OpenAI, transactional email provider.
 19. **Modes:** direct players choose equally between High Stakes and Social Stakes. Invitations inherit one mode; post-completion prominently offers the other. All mode results remain separate.
 20. **Launch content:** High Stakes is The Stranger Who Caused It, The Doctor, Your Child or Five Strangers, The Last Ventilator, The Volunteer Changes His Mind, Ten Years From Now, The Lifeboat, Ninety Percent Sure, The AI Diagnosis, and The Perfect Copy. Social Stakes is The Wallet, The Password, The Promotion, The Scholarship, The House, The Layoff, The $100,000, The Wedding, The Memory, and The Dream Job. Both use the exact order and two-level labels in Section 17 and require independent pilots before public release.
+21. **Commitment:** choice-card taps are freely revisable provisional selections. One explicit same-screen lock stops the timer and commits the answer; there is no five-second change window, separate change control, or second countdown.
+22. **Invited round:** the invited player sees both self and subject-prediction sections together, uses one shared Thinking time counter, and commits both with one atomic lock. A reused self answer is read-only and reduces that lock to the fresh prediction plus optional confidence.
+23. **Solo and social payoff:** the Personal AI contest and eligible Humanity result are complete without sharing. The final AI score creates the invitation challenge; the relational payoff unlocks only when a claimed friend completes.
 
 ---
 
@@ -2382,7 +2440,7 @@ These links confirm the current platform capabilities assumed by this PRD. They 
 
 ## 34. Definition of done
 
-Trolley V1 is done when independent 100+ eligible-response pilots prove both approved ten-question modes are clear, socially compelling, sufficiently varied, sufficiently split, and resistant to majority-only scoring; a 16+ visitor can choose either mode, reuse one shared warm-up profile, make that mode's ten memorable choices from approved setup-only images and two-level choice cards, receive honest pre-choice AI predictions with visible confidence and a factual mode-specific result, save through passwordless email, and invite a specific person by email or single-use claimable link into that same mode. The invited person can complete the inherited mode, add skippable confidence, receive progressive reveals, and unlock a mutually visible Pair result whose raw headline, difficult-question subtotal, surprise-weighted winner, agreement count, and relational observations are reproducible from stored evidence. Either participant can then play the other mode or share their own mode-bound challenge. Additional predictors deepen a subject's mode-specific Circle without exposing unrelated members' named answers by default. The two Humanity Boards attract new players without revealing choice direction before play. All launch content, final visuals, mode isolation, scoring snapshots, invitation races, access boundaries, failure paths, metrics, and deletion controls pass the release-blocking checks in this document.
+Trolley V1 is done when independent 100+ eligible-response pilots prove both approved ten-question modes are clear, socially compelling, sufficiently varied, sufficiently split, and resistant to majority-only scoring; a 16+ visitor can choose either mode, reuse one shared warm-up profile, make that mode's ten memorable choices from approved setup-only images and two-level choice cards, freely revise each provisional selection until an explicit timed lock, receive honest pre-choice AI predictions with visible confidence, and reach a complete factual mode-specific Personal/Humanity payoff without sharing or email. The actual eligible AI score creates a private challenge for a specific person by email or single-use claimable link. Invitation delivery/share evidence is reported honestly and never substituted for claim, start, or completion. The invited person can complete ten combined self-and-prediction rounds with one timer and atomic lock, add skippable pre-lock confidence, receive progressive reveals, and unlock a mutually visible Pair result whose raw headline, difficult-question subtotal, surprise-weighted winner, agreement count, and relational observations are reproducible from stored evidence. Either participant can then play the other mode or create their own mode-bound challenge. Additional predictors deepen a subject's mode-specific Circle without exposing unrelated members' named answers by default. The two Humanity Boards attract new players without revealing choice direction before play. All launch content, final visuals, mode isolation, scoring snapshots, invitation races, access boundaries, failure paths, metrics, and deletion controls pass the release-blocking checks in this document.
 
 The product should leave both people with the same irresistible conversation starter:
 

@@ -1,9 +1,9 @@
 # Trolley V1 Build Ledger
 
 **Status:** Live traceability tracker
-**Version:** 1.1
+**Version:** 1.2
 **Date:** August 8, 2026
-**Product authority:** [Trolley V1 PRD, Version 1.4](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.5](trolley-v1-prd.md)
 **Execution authority:** [Trolley V1 Build Plan](trolley-v1-build-plan.md)
 
 ---
@@ -37,20 +37,20 @@ The implementation agent updates only rows affected by the authorized milestone.
 
 | Milestone | Outcome | Prerequisites | Status | Completion record |
 |---|---|---|---|---|
-| M0A | Two-mode build-content contract | None | `In progress` | PRD v1.4 defines both provisional exact sets, shared warm-ups, and placeholder boundary; typed seed verification remains |
+| M0A | Two-mode build-content contract | None | `In progress` | PRD v1.5 defines both provisional exact sets, shared warm-ups, gameplay contract, and placeholder boundary; typed seed verification remains |
 | M0B | Content and final-art release gate | M1C; may run alongside later build | `Pending content/visual validation` | — |
 | M1A | Project and environment foundation | M0A | `Not started` | — |
 | M1B | Data, authorization, and content foundation | M1A | `Not started` | — |
 | M1C | Responsive two-mode content renderer | M1B | `Not started` | — |
 | M2A | Mode entry and shared warm-ups | M1C | `Not started` | — |
-| M2B | Direct dilemma play | M2A | `Not started` | — |
+| M2B | Direct provisional selection and commitment | M2A | `Not started` | — |
 | M2C | Recovery and AI-disabled completion | M2B | `Not started` | — |
 | M3A | Sealed AI predictions | M2C | `Not started` | — |
 | M3B | Scoring and deterministic results | M3A; M0A | `Not started` | — |
-| M3C | Personal and Humanity experience | M3B | `Not started` | — |
+| M3C | Complete solo Personal and Humanity experience | M3B | `Not started` | — |
 | M4A | Verified identity and guest claim | M3C | `Not started` | — |
-| M4B | Invitations and token lifecycle | M4A | `Not started` | — |
-| M5A | Invited two-column play | M4B | `Not started` | — |
+| M4B | Invitations, token lifecycle, and honest progress | M4A | `Not started` | — |
+| M5A | Combined invited-round play | M4B | `Not started` | — |
 | M5B | Mutual Pair result and recursive loop | M5A | `Not started` | — |
 | M6A | Circle depth and consent | M5B | `Not started` | — |
 | M6B | Notifications, sharing, measurement, and administration | M6A | `Not started` | — |
@@ -65,29 +65,29 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 | ID | PRD source | Contract | Owner | Status | Implementation evidence | Automated evidence | Manual evidence | Deviation |
 |---|---|---|---|---|---|---|---|---|
 | CT-01 | Sections 4–6 | Audience, language, two-mode definitions, roles, and permission model remain consistent across the product. | M7C | `Not started` | — | — | — | — |
-| CT-02 | Section 7 | All direct, invited, returning, owner, multi-Circle, and cross-mode journeys follow the specified order and boundaries. | M7C | `Not started` | — | — | — | — |
-| CT-03 | Section 8 | Route inventory, equal mode selection, placeholder shell, screens, reveal order, mode-specific result views, and Circle surface match the page contracts. | M1C | `Not started` | — | — | — | — |
+| CT-02 | Section 7 | All direct, combined invited, returning, owner, multi-Circle, and cross-mode journeys follow the specified order and boundaries. | M7C | `Not started` | — | — | — | — |
+| CT-03 | Section 8 | Route inventory, equal mode selection, placeholder shell, provisional/commitment screens, combined invited rounds, reveal order, mode-specific result views, and Circle surface match the page contracts. | M1C | `Not started` | — | — | — | — |
 | CT-04 | Section 10 | Raw, difficult-question, surprise-weighted, Circle, and Humanity calculations use the specified formulas and frozen base-rate rules. | M3B | `Not started` | — | — | — | — |
 | CT-05 | Section 11 | Personal, Pair, Circle, and Humanity result contents include the required evidence and exclude personality/moral inference. | M3B | `Not started` | — | — | — | — |
-| CT-06 | Section 12 | Invitation hierarchy, recommended meaning, result-ready email, viral loop, and sharing constraints remain intact. | M6B | `Not started` | — | — | — | — |
+| CT-06 | Section 12 | Score-powered invitation hierarchy, complete-solo-to-social loop, result-ready email, evidence-honest sharing, and no simulated reward constraints remain intact. | M6B | `Not started` | — | — | — | — |
 | CT-07 | Section 13 | Visibility matrix, consent, minimization, retention/deletion, and safety/reporting rules are enforced. | M7A | `Not started` | — | — | — | — |
 | CT-08 | Section 14 | AI role, checkpoints, inputs, structured output, explanation, failure, global forecast, and cost controls match the contract. | M3A | `Not started` | — | — | — | — |
 | CT-09 | Section 15 | Both mode manifests, the separate shared warm-up profile, editorial gate, and set invariants are represented in one validated versioned source. | M1B | `Not started` | — | — | — | — |
-| CT-10 | Section 16 | The shared ten-candidate warm-up bank, assignment/reuse rules, and acceptance criteria are versioned independently from mode sets. | M0A | `In progress` | PRD v1.4 Section 16 | — | — | — |
-| CT-11 | Section 17 | The exact twenty dilemmas, two-level labels, mode pacing, placeholder boundary, independent pilots, and later twenty-asset release gate are approved. | M0B | `Pending content/visual validation` | PRD v1.4 supplies provisional exact content and local placeholder contract | — | — | — |
+| CT-10 | Section 16 | The shared ten-candidate warm-up bank, assignment/reuse rules, and acceptance criteria are versioned independently from mode sets. | M0A | `In progress` | PRD v1.5 Section 16 | — | — | — |
+| CT-11 | Section 17 | The exact twenty dilemmas, two-level labels, mode pacing, placeholder boundary, independent pilots, and later twenty-asset release gate are approved. | M0B | `Pending content/visual validation` | PRD v1.5 supplies provisional exact content and local placeholder contract | — | — | — |
 | CT-12 | Section 18 | Required stack, application boundaries, environment separation, and deployment model are implemented without speculative infrastructure. | M1A | `Not started` | — | — | — | — |
-| CT-13 | Section 19 | All required tables, fields, constraints, versioning, and indexes are implemented and migrated. | M1B | `Not started` | — | — | — | — |
-| CT-14 | Sections 20–21 | Server interfaces, authorization intent, security-definer boundaries, RLS, and token safety are implemented and tested. | M1B | `Not started` | — | — | — | — |
+| CT-13 | Section 19 | All required tables, draft/final boundaries, combined-round records, invitation evidence, constraints, versioning, and indexes are implemented and migrated. | M1B | `Not started` | — | — | — | — |
+| CT-14 | Sections 20–21 | Draft and atomic-lock server interfaces, authorization intent, security-definer boundaries, RLS, and token safety are implemented and tested. | M1B | `Not started` | — | — | — | — |
 | CT-15 | Section 22 | Passwordless authentication, required email types, and production deliverability controls meet the contract. | M4B | `Not started` | — | — | — | — |
 | CT-16 | Section 23 | Result observations come only from enumerated deterministic rules with evidence and forbidden-inference protection. | M3B | `Not started` | — | — | — | — |
-| CT-17 | Section 24 | Event taxonomy, dashboards, viral-coefficient measurement, and experiment guardrails are implemented without changing product rules. | M6B | `Not started` | — | — | — | — |
-| CT-18 | Sections 26–27 | State machines, recovery cases, and protected content/operational administration behave as specified. | M6B | `Not started` | — | — | — | — |
-| CT-19 | Section 28 | Unit, integration, authorization, E2E, visual/content, performance, and load test strategy is implemented. | M7B | `Not started` | — | — | — | — |
+| CT-17 | Section 24 | Event taxonomy, dashboards, viral-coefficient measurement, invitation-evidence separation, and experiment guardrails are implemented without changing product rules. | M6B | `Not started` | — | — | — | — |
+| CT-18 | Sections 26–27 | Invitation state machines, provisional recovery, first-lock-wins behavior, and protected content/operational administration behave as specified. | M6B | `Not started` | — | — | — | — |
+| CT-19 | Section 28 | Unit, integration, authorization, E2E, visual/content, performance, and load tests cover explicit direct locks, atomic invited rounds, honest invitation progress, and all other required behavior. | M7B | `Not started` | — | — | — | — |
 | CT-20 | Sections 31–32 | Deferred features remain out of V1 and final product decisions are not contradicted by implementation. | M7C | `Not started` | — | — | — | — |
 
 ## 4. Labeled requirement ledger
 
-**Coverage:** 143 of 143 labeled mandatory requirements assigned to exactly one owning milestone.
+**Coverage:** 178 of 178 labeled mandatory requirements assigned to exactly one owning milestone.
 
 ### M1A — Project and environment foundation
 
@@ -143,22 +143,23 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 
 | Requirement | PRD source | Mandatory behavior | Status | Implementation evidence | Automated evidence | Manual evidence | Deviation |
 |---|---|---|---|---|---|---|---|
-| FR-040 | § 9.3 Self answers | A player may submit exactly one final self answer per dilemma version in the launch set. | `Not started` | — | — | — | — |
-| FR-041 | § 9.3 Self answers | The UI permits at most one change during a five-second change window; the database stores initial choice, final choice, whether changed, and timing. | `Not started` | — | — | — | — |
-| FR-042 | § 9.3 Self answers | After lock, a self answer cannot be edited. | `Not started` | — | — | — | — |
+| FR-039 | § 9.3 Self answers | Provisional direct or invited selections may persist only as resumable mutable draft state; they never count or unlock a reveal/result. | `Not started` | — | — | — | — |
+| FR-040 | § 9.3 Self answers | A player may commit exactly one final self answer per dilemma version in the active mode/set. | `Not started` | — | — | — | — |
+| FR-041 | § 9.3 Self answers | A card tap is provisional; the player may switch freely before lock while first/final selection, valid first-selection timing, and change count are recorded without becoming gameplay limits. | `Not started` | — | — | — | — |
+| FR-042 | § 9.3 Self answers | A self answer becomes immutable only after the enabled explicit commitment action succeeds; after lock it cannot be edited. | `Not started` | — | — | — | — |
 | FR-043 | § 9.3 Self answers | The answer operation uses an idempotency key so retries cannot create duplicate votes. | `Not started` | — | — | — | — |
 | FR-044 | § 9.3 Self answers | A self answer counts once in global aggregates regardless of how many circles the user joins. | `Not started` | — | — | — | — |
 | FR-045 | § 9.3 Self answers | Guest answers count provisionally; suspicious or duplicate runs may be excluded by an explicit `aggregate_eligible` flag without deleting the user’s result. | `Not started` | — | — | — | — |
-| FR-046 | § 9.3A Decision timing | Every newly actionable dilemma choice group displays a count-up timer beginning at `0:00`. The direct-player label is **Thinking time**; invited labels are **Your time** and **Prediction time**. The timer updates at least once per second but is not a countdown and imposes no limit or penalty. | `Not started` | — | — | — | — |
-| FR-047 | § 9.3A Decision timing | Timing begins only after the scenario, both short/full label pairs, and enabled choice-card controls reach first stable visible render. AI checkpoint latency, image loading needed to prevent layout shift, authentication work, and transition animation time before the controls are usable are excluded. | `Not started` | — | — | — | — |
-| FR-048 | § 9.3A Decision timing | Each timer stops on the first valid selection for its choice group. `response_ms` records first stable render to initial selection. For a self answer, `finalized_ms` separately records first stable render to immutable final lock; the visible timer remains stopped during the five-second change window and never restarts after a change. | `Not started` | — | — | — | — |
-| FR-049 | § 9.3A Decision timing | Timer starts are idempotent and persisted. Refresh, navigation recovery, or a duplicate tab must not reset a running timer; the earliest valid start and first valid lock win. Elapsed wall-clock time continues while the tab is backgrounded. The client submits the displayed elapsed duration and the server validates it against the persisted presentation start and server lock time before storage. If timing cannot be recovered or validated, the answer remains valid and timing is stored as `null`, never fabricated as zero. Decision timing is not used in V1 scoring, prediction accuracy, moral language, personality labels, or friend/Circle comparisons; it may support the factual Personal timing note in Section 11.1. | `Not started` | — | — | — | — |
+| FR-046 | § 9.3A Decision timing | Each direct dilemma or combined invited round displays one non-pressuring **Thinking time** count-up beginning at `0:00`. | `Not started` | — | — | — | — |
+| FR-047 | § 9.3A Decision timing | Timing begins only when every currently required element and control for the direct dilemma or complete invited round reaches first stable actionable render. | `Not started` | — | — | — | — |
+| FR-048 | § 9.3A Decision timing | The visible timer continues through provisional changes and stops only on explicit final lock; direct timing ends at self lock and invited timing is one combined-round duration. | `Not started` | — | — | — | — |
+| FR-049 | § 9.3A Decision timing | Timer/draft state survives refresh and duplicate tabs; earliest valid start and first valid lock win, invalid timing becomes null, and timing/changes never affect scoring or inference. | `Not started` | — | — | — | — |
 
 ### M2C — Recovery and AI-disabled completion
 
 | Requirement | PRD source | Mandatory behavior | Status | Implementation evidence | Automated evidence | Manual evidence | Deviation |
 |---|---|---|---|---|---|---|---|
-| NFR-010 | § 25.2 Reliability | Submitted locked answers survive refresh, duplicate requests, client retry, and ordinary serverless cold starts. | `Not started` | — | — | — | — |
+| NFR-010 | § 25.2 Reliability | Locked direct answers and invited atomic round locks survive retries/refresh while resumable drafts remain non-counting. | `Not started` | — | — | — | — |
 
 ### M3A — Sealed AI predictions
 
@@ -197,6 +198,11 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 | FR-120 | § 12.6 Sharing constraints | Share actions may create result cards containing the player’s own chosen display name, aggregate score, and approved non-sensitive copy. | `Not started` | — | — | — | — |
 | FR-121 | § 12.6 Sharing constraints | A public share card must never contain another person’s name, email, exact answer, or Circle membership without that person’s explicit share action. | `Not started` | — | — | — | — |
 | FR-124 | § 12.6 Sharing constraints | Public Humanity Board and per-dilemma Open Graph cards may be shared freely because they contain no personal data or choice direction. Personal Pair/Circle result URLs remain authenticated and unguessable; they are not public bearer links. | `Not started` | — | — | — | — |
+| FR-125 | § 9.9 Complete solo payoff | Every eligible direct round and final Personal result form a complete AI contest without identity or sharing. | `Not started` | — | — | — | — |
+| FR-126 | § 9.9 Complete solo payoff | Humanity access depends only on corresponding committed self answers and sample thresholds, never a share or invitation action. | `Not started` | — | — | — | — |
+| FR-127 | § 9.9 Complete solo payoff | The post-result invitation prompt uses the actual eligible raw AI score, with the specified score-free fallback below eight eligible predictions. | `Not started` | — | — | — | — |
+| FR-128 | § 9.9 Complete solo payoff | Invitation surfaces accurately state the recipient's mission to make the same choices, predict the subject, and beat the sealed AI score without promising a share unlock. | `Not started` | — | — | — | — |
+| FR-129 | § 9.9 Complete solo payoff | Guest results persist in-browser; verified email adds cross-device saving, social status/results, and requested completion notification under accurate CTA framing. | `Not started` | — | — | — | — |
 
 ### M4A — Verified identity and guest claim
 
@@ -219,13 +225,13 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 | FR-053 | § 9.4 Invitations | Every token is bound to circle, subject, mode, question-set version, and channel, plus the channel-specific recipient binding. | `Not started` | — | — | — | — |
 | FR-053A | § 9.4 Invitations | Before creation and again on preview/acceptance, the product states that the recipient will play the inviter's same named mode and shows its content note. | `Not started` | — | — | — | — |
 | FR-053B | § 9.4 Invitations | Predicting the other mode requires a separate invitation; membership, completion, and predictions never satisfy both. | `Not started` | — | — | — | — |
-| FR-054 | § 9.4 Invitations | Invitation states are `pending`, `started`, `completed`, `declined`, `revoked`, or `expired`. | `Not started` | — | — | — | — |
+| FR-054 | § 9.4 Invitations | Canonical invitation states are `created`, `claimed`, `started`, `completed`, `declined`, `revoked`, or `expired`; delivery/share evidence remains separate. | `Not started` | — | — | — | — |
 | FR-055 | § 9.4 Invitations | Email invitations expire after 30 days. Claimable links expire after 7 days. An expired invitation may be replaced by a new one. | `Not started` | — | — | — | — |
 | FR-056 | § 9.4 Invitations | A recipient who authenticates with a different email sees no subject answers and is asked to use the invited address or request a new invitation from the sender. | `Not started` | — | — | — | — |
-| FR-057 | § 9.4 Invitations | The owner may revoke a pending or started invitation. Revocation prevents new access but does not erase self answers the recipient already gave. | `Not started` | — | — | — | — |
-| FR-058 | § 9.4 Invitations | The owner may send at most one system email reminder for an email invitation, no sooner than 48 hours after the original invite, and never after completion, decline, revocation, or expiry. Trolley does not message a claimable-link recipient before they accept. | `Not started` | — | — | — | — |
+| FR-057 | § 9.4 Invitations | The owner may revoke a created, claimed, or started invitation without erasing the recipient's existing self answers. | `Not started` | — | — | — | — |
+| FR-058 | § 9.4 Invitations | One email reminder is allowed after 48 hours only while the invitation is created or claimed; no pre-claim link reminder exists. | `Not started` | — | — | — | — |
 | FR-059 | § 9.4 Invitations | A verified user may create at most 20 new invitations across both channels per rolling 24 hours and 100 per rolling 30 days. Server-side abuse controls may impose stricter limits. | `Not started` | — | — | — | — |
-| FR-060 | § 9.4 Invitations | Duplicate pending invitations to the same normalized email and Circle are blocked; the UI offers the eligible reminder instead. | `Not started` | — | — | — | — |
+| FR-060 | § 9.4 Invitations | Duplicate live email invitations to the same normalized email and Circle are blocked; the UI offers the eligible reminder instead. | `Not started` | — | — | — | — |
 | FR-061 | § 9.4 Invitations | The invitation email must identify the inviter by their chosen display name, explain why the recipient was chosen, state the time commitment, and link to privacy information. | `Not started` | — | — | — | — |
 | FR-062 | § 9.4 Invitations | The inviter never sees whether an email was opened or how often the page was viewed. | `Not started` | — | — | — | — |
 | FR-063 | § 9.4 Invitations | An email invitation requires recipient email, a 1–40 character owner-facing label, and one relationship label: `Partner`, `Family`, `Close friend`, `Friend`, `Work`, `School`, or `Other`. | `Not started` | — | — | — | — |
@@ -235,6 +241,13 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 | FR-067 | § 9.4 Invitations | The claimable-link creation screen states: **“Anyone with this link can claim it. Send it directly to the person you intend. It expires in 7 days and can be revoked until claimed.”** | `Not started` | — | — | — | — |
 | FR-068 | § 9.4 Invitations | Claimable-link acceptance does not require owner approval. Once claimed, the owner sees the verified user’s display name and can remove them under the ordinary Circle rules. | `Not started` | — | — | — | — |
 | FR-069 | § 9.4 Invitations | On supported devices, the primary post-result action for a claimable link opens the native share sheet; fallback actions are **Copy private link** and **Send by email**. | `Not started` | — | — | — | — |
+| FR-091 | § 9.4 Invitations | Link copy and completed native-share actions prove only the local action; UI copy never upgrades them to delivery, receipt, acceptance, or completion. | `Not started` | — | — | — | — |
+| FR-092 | § 9.4 Invitations | Email transport status uses a separate queued/sending/sent/delivered/retrying/failed/bounced/complained record and never tracks or implies opens. | `Not started` | — | — | — | — |
+| FR-093 | § 9.4 Invitations | Dashboard labels are channel-aware and evidence-derived; generic **Shared** is not used for link copy or share-sheet completion alone. | `Not started` | — | — | — | — |
+| FR-094 | § 9.4 Invitations | `claimed` requires verified acceptance; `started` requires the first actionable invited round; delivery/preview does neither. | `Not started` | — | — | — | — |
+| FR-095 | § 9.4 Invitations | The Pair payoff and any social benefit unlock only on exact-set completion, never creation, send, copy, preview, claim, or start. | `Not started` | — | — | — | — |
+| FR-096 | § 9.4 Invitations | Delivery and share-action evidence may remain for operations/analytics without changing canonical lifecycle. | `Not started` | — | — | — | — |
+| FR-097 | § 9.4 Invitations | Terminal send failure, bounce, decline, revocation, and expiry render honestly with only state-valid recovery actions. | `Not started` | — | — | — | — |
 | FR-070 | § 9.5 Invitation acceptance and passwordless authentication | Email links must land on an interstitial confirmation page rather than directly consuming a single-use sign-in token. | `Not started` | — | — | — | — |
 | FR-071 | § 9.5 Invitation acceptance and passwordless authentication | The user explicitly taps **Accept and continue** to exchange the server-held token/OTP and establish a session. This avoids automated email-security scanners consuming the link. | `Not started` | — | — | — | — |
 | FR-072 | § 9.5 Invitation acceptance and passwordless authentication | Accepting creates or signs into the account, records circle membership, and redirects to the correct play state. | `Not started` | — | — | — | — |
@@ -249,7 +262,7 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 | PR-015 | § 13.2 Named circle-sharing consent | The inviter sees the same mutual-pair visibility disclosure immediately before creating either invitation type; creation records the subject’s acceptance. The recipient accepts it separately under `FR-076`. Pair visibility is therefore symmetric and disclosed to both participants, not inferred from general Circle consent. | `Not started` | — | — | — | — |
 | NFR-012 | § 25.2 Reliability | A failed email does not create a second membership or duplicate invitation when retried. | `Not started` | — | — | — | — |
 
-### M5A — Invited two-column play
+### M5A — Combined invited-round play
 
 | Requirement | PRD source | Mandatory behavior | Status | Implementation evidence | Automated evidence | Manual evidence | Deviation |
 |---|---|---|---|---|---|---|---|
@@ -257,6 +270,12 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 | FR-101 | § 9.7 Reuse across circles | Before reuse, show the player that their prior choices will remain locked and will be used in this comparison. | `Not started` | — | — | — | — |
 | FR-102 | § 9.7 Reuse across circles | The player must still make fresh friend predictions about the new subject. | `Not started` | — | — | — | — |
 | FR-103 | § 9.7 Reuse across circles | A material semantic or post-publication visual version change requires a new self answer; V1 never mixes versions. Pre-publication placeholder replacement follows the approved art manifest rule. | `Not started` | — | — | — | — |
+| FR-104 | § 9.7A Combined invited rounds | Each invited dilemma is one scenario with `YOU` and `[NAME]` sections plus one shared **Thinking time** counter; it remains ten rounds, not twenty questions. | `Not started` | — | — | — | — |
+| FR-105 | § 9.7A Combined invited rounds | The player may answer either section first and revise either provisional selection freely; **Lock both choices** requires both selections. | `Not started` | — | — | — | — |
+| FR-106 | § 9.7A Combined invited rounds | One atomic lock commits a first-time invitee's canonical self answer, friend prediction, optional confidence, and combined duration with no partial reveal. | `Not started` | — | — | — | — |
+| FR-107 | § 9.7A Combined invited rounds | A reused self answer is visible/read-only; **Lock prediction** atomically commits the fresh prediction, optional confidence, and combined duration. | `Not started` | — | — | — | — |
+| FR-108 | § 9.7A Combined invited rounds | Optional **Sure / Not sure** appears after a provisional prediction, never blocks lock, and commits with the prediction. | `Not started` | — | — | — | — |
+| FR-109 | § 9.7A Combined invited rounds | Subject/AI evidence remains hidden until the first valid combined atomic lock wins across retries/tabs. | `Not started` | — | — | — | — |
 | AIR-005 | § 14.5 Sealing and immutability | A friend comparison always uses the subject’s original eligible sealed prediction. | `Not started` | — | — | — | — |
 
 ### M5B — Mutual Pair result and recursive loop
@@ -265,7 +284,7 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 |---|---|---|---|---|---|---|---|
 | FR-085 | § 9.6 Circle rules | One completed member unlocks that member’s named Pair result with the subject. | `Not started` | — | — | — | — |
 | FR-111 | § 9.8 Result unlocks | Pair results unlock only after all ten friend predictions for that pair. | `Not started` | — | — | — | — |
-| PR-010 | § 13.2 Named circle-sharing consent | Pair participants can see the progressive subject reveal after each two-column round locks. After Pair completion, both can see each other’s ten named self answers, the friend and AI subject-prediction records, and the agreement count. This symmetric visibility must be disclosed before acceptance. | `Not started` | — | — | — | — |
+| PR-010 | § 13.2 Named circle-sharing consent | Pair participants see progressive subject reveal after each combined invited round lock and symmetric named Pair evidence after completion, as disclosed before acceptance. | `Not started` | — | — | — | — |
 | PR-016 | § 13.2 Named circle-sharing consent | Either person may stop before Pair completion. After mutual answers have been revealed they cannot be made unseen; leaving/removal ends future application access and aggregate use according to the deletion rules but the disclosure must not promise retroactive secrecy. | `Not started` | — | — | — | — |
 
 ### M6A — Circle depth and consent
@@ -316,7 +335,7 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 |---|---|---|---|---|---|---|---|
 | NFR-001 | § 25.1 Performance | Landing page Largest Contentful Paint target: ≤2.5 seconds at the 75th percentile on representative mobile traffic. | `Not started` | — | — | — | — |
 | NFR-002 | § 25.1 Performance | Interaction to Next Paint target: ≤200 ms at the 75th percentile for local UI transitions. | `Not started` | — | — | — | — |
-| NFR-003 | § 25.1 Performance | Answer submission acknowledgement: p95 ≤500 ms excluding network outages and first AI checkpoint preparation. | `Not started` | — | — | — | — |
+| NFR-003 | § 25.1 Performance | Direct or combined-round lock acknowledgement is p95 ≤500 ms; asynchronous draft persistence never delays local selection feedback. | `Not started` | — | — | — | — |
 | NFR-004 | § 25.1 Performance | The scenario-header region causes no layout shift; placeholders require no image download, and later approved images are responsive, compressed, and lazy-loaded. | `Not started` | — | — | — | — |
 | NFR-005 | § 25.1 Performance | Initial JavaScript should exclude result visualizations, Circle management, and other code not needed for landing/first interaction. | `Not started` | — | — | — | — |
 | NFR-006 | § 25.1 Performance | Aggregate queries use summary tables/views and do not scan raw response rows per page view. | `Not started` | — | — | — | — |
@@ -328,27 +347,27 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 | NFR-021 | § 25.3 Accessibility | Full keyboard operation with logical focus order and visible focus states. | `Not started` | — | — | — | — |
 | NFR-022 | § 25.3 Accessibility | Choice and prediction states are never communicated by color alone. | `Not started` | — | — | — | — |
 | NFR-023 | § 25.3 Accessibility | Development placeholders are hidden from assistive technology; approved images later use authored alt text and decorative treatments remain hidden. | `Not started` | — | — | — | — |
-| NFR-024 | § 25.3 Accessibility | A screen reader announces question progress, lock state, and reveal result without re-reading the whole page. | `Not started` | — | — | — | — |
+| NFR-024 | § 25.3 Accessibility | A screen reader announces progress, provisional selection, successful lock, and reveal without per-second timer announcements or whole-page repetition. | `Not started` | — | — | — | — |
 | NFR-025 | § 25.3 Accessibility | Respect `prefers-reduced-motion`; reveal suspense uses sequencing, not required motion. | `Not started` | — | — | — | — |
 | NFR-026 | § 25.3 Accessibility | Minimum 44 × 44 CSS pixel targets, readable type at 200% zoom, and no horizontal scrolling at 320 CSS pixels. | `Not started` | — | — | — | — |
-| NFR-027 | § 25.3 Accessibility | There is no forced countdown. The visible count-up has a static accessible label, is not announced every second by assistive technology, uses no urgency color/sound, and never blocks or penalizes someone who needs more time. | `Not started` | — | — | — | — |
+| NFR-027 | § 25.3 Accessibility | One calm visible count-up per direct or combined invited round continues through provisional changes, stops only on explicit lock, and never creates urgency, repeated announcements, blocking, or penalty. | `Not started` | — | — | — | — |
 
 ## 5. Release-blocking gate ledger
 
-These are the 30 checks in PRD Section 28.7. A gate is `Verified` only when its underlying requirement rows are verified and the complete release-shaped behavior has direct evidence.
+These are the 32 checks in PRD Section 28.7. A gate is `Verified` only when its underlying requirement rows are verified and the complete release-shaped behavior has direct evidence.
 
 | Gate | Release condition | Owner | Status | Evidence | Deviation |
 |---|---|---|---|---|---|
-| RG-01 | A new visitor can finish without email and see a useful Personal result. | M3C | `Not started` | — | — |
+| RG-01 | A new visitor can finish without email or sharing and see the complete Personal AI contest, decision trail, observations, and eligible Humanity result. | M3C | `Not started` | — | — |
 | RG-02 | Direct entry gives both modes equal weight; each completes and the other-mode action behaves correctly. | M3C | `Not started` | — | — |
 | RG-03 | A verified completer can send email or one of at most three live single-use claimable links. | M4B | `Not started` | — | — |
 | RG-04 | The recipient authenticates safely and sees no answers before locking predictions. | M4B | `Not started` | — | — |
 | RG-05 | Every invitation discloses and inherits one mode; switching requires an independent direct run or separate invitation. | M4B | `Not started` | — | — |
 | RG-06 | Email acceptance is address-bound and claimable-link acceptance atomically binds the first eligible verified account. | M4B | `Not started` | — | — |
-| RG-07 | The recipient completes the exact inherited two-column set with progressive reveals and optional confidence. | M5A | `Not started` | — | — |
+| RG-07 | The recipient completes the exact inherited set as ten combined two-section rounds with one timer/atomic lock, progressive reveals, and optional pre-lock confidence. | M5A | `Not started` | — | — |
 | RG-08 | Every initial choice card shows the exact short and balanced full labels; compact surfaces retain evidence access. | M1C | `Not started` | — | — |
-| RG-09 | Local dilemmas use the stable placeholder contract; public release uses twenty approved neutral setup-only images. | M0B | `Pending content/visual validation` | Local placeholder contract specified in PRD v1.4; final assets pending | — |
-| RG-10 | Direct and invited count-up timers follow the complete persistence and non-scoring contract. | M5A | `Not started` | — | — |
+| RG-09 | Local dilemmas use the stable placeholder contract; public release uses twenty approved neutral setup-only images. | M0B | `Pending content/visual validation` | Local placeholder contract specified in PRD v1.5; final assets pending | — |
+| RG-10 | Direct and combined invited count-up timers continue through provisional changes, stop on explicit lock, persist with drafts, and remain non-scoring. | M5A | `Not started` | — | — |
 | RG-11 | Pair participants consent to and receive identical mutual results; unrelated users are denied. | M5B | `Not started` | — | — |
 | RG-12 | Friend/Circle-versus-AI winner language uses frozen surprise-weighted scores with exact-set base rates. | M3B | `Not started` | — | — |
 | RG-13 | AI confidence and factual odds/crowd states never imply the AI read a person. | M3B | `Not started` | — | — |
@@ -359,7 +378,7 @@ These are the 30 checks in PRD Section 28.7. A gate is `Verified` only when its 
 | RG-18 | Each mode's global AI forecasts are independently sealed without its pilot distribution before production review. | M3A | `Not started` | — | — |
 | RG-19 | Model failure does not block the game or falsify the score. | M3A | `Not started` | — | — |
 | RG-20 | Each mode independently passes its 100+ response pilot and freezes its own base rates. | M0B | `Pending content/visual validation` | — | — |
-| RG-21 | Both exact ordered ten-question sets pass content review and all twenty final images pass the later visual gate. | M0B | `Pending content/visual validation` | Provisional exact sets in PRD v1.4; pilots and final art pending | — |
+| RG-21 | Both exact ordered ten-question sets pass content review and all twenty final images pass the later visual gate. | M0B | `Pending content/visual validation` | Provisional exact sets in PRD v1.5; pilots and final art pending | — |
 | RG-22 | One current-bank warm-up profile is reused across modes while all dilemma inputs/results remain isolated. | M3A | `Not started` | — | — |
 | RG-23 | Result text comes only from approved deterministic rules. | M3B | `Not started` | — | — |
 | RG-24 | Global and segment results respect exact-mode minimum sample sizes. | M3C | `Not started` | — | — |
@@ -369,13 +388,15 @@ These are the 30 checks in PRD Section 28.7. A gate is `Verified` only when its 
 | RG-28 | RLS/authorization tests pass with no cross-circle or cross-mode leaks. | M7A | `Not started` | — | — |
 | RG-29 | Core E2E, accessibility, browser, load, backup, and recovery checks pass. | M7B | `Not started` | — | — |
 | RG-30 | Production domain, sending domain, SPF, DKIM, DMARC, monitoring, alerts, and rollback are verified. | M7B | `Not started` | — | — |
+| RG-31 | The Personal result uses the actual eligible AI score for the invitation challenge, with the specified score-free fallback. | M3C | `Not started` | — | — |
+| RG-32 | Invitation progress keeps delivery/share evidence distinct from claim/start/completion and never presents a simulated share reward. | M4B | `Not started` | — | — |
 
 ## 6. Coverage and reconciliation checks
 
-- Labeled mandatory requirements discovered in PRD Version 1.4: **159**.
-- Labeled requirements assigned to an owning milestone: **159**.
+- Labeled mandatory requirements discovered in PRD Version 1.5: **178**.
+- Labeled requirements assigned to an owning milestone: **178**.
 - Mandatory non-ID contract rows: **20**.
-- Release-blocking gates: **30**.
+- Release-blocking gates: **32**.
 - Duplicate labeled requirement owners: **0 by construction**.
 - Unowned labeled requirements: **0**.
 - Local placeholder behavior is buildable now; real pilot/base-rate and final-art release items remain explicitly pending.

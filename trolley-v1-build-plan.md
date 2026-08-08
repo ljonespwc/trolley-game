@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.1
+**Version:** 1.2
 **Date:** August 8, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.4](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.5](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---
@@ -46,20 +46,20 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 
 | Milestone | User-visible outcome | Depends on | Exit summary |
 |---|---|---|---|
-| M0A — Two-mode content contract | Both exact ten-question modes and the shared warm-up bank are buildable | None | Typed manifests match PRD v1.4 and placeholder rules |
+| M0A — Two-mode content contract | Both exact ten-question modes and the shared warm-up bank are buildable | None | Typed manifests match PRD v1.5 and placeholder rules |
 | M0B — Content and final-art release gate | Both modes have pilot base rates and twenty approved setup-only assets | M1C; may run alongside later build | Both pilots and the final art manifest pass release review |
 | M1A — Project and environment foundation | The product has reproducible local, preview, and production-shaped environments | M0A | App, database, CI, configuration, and deployment skeleton run safely |
 | M1B — Data, authorization, and content foundation | Versioned content and protected records have a stable source of truth | M1A | Migrations, seed, indexes, RLS skeleton, and content validation pass |
 | M1C — Responsive content renderer | Both modes and the shared warm-ups render accessibly from versioned content | M1B | All twenty dilemmas render with the placeholder contract at target sizes |
 | M2A — Mode entry and shared warm-ups | A 16+ visitor chooses a mode and completes or reuses four stable warm-ups | M1C | Mode binding, signed guest, age gate, profile assignment/reuse, autosave, and resume work |
-| M2B — Direct dilemma play | A guest can make ten immutable timed choices in either mode | M2A | Choice hierarchy, timers, locking, idempotency, isolation, and progress work |
+| M2B — Direct dilemma play | A guest can make and deliberately commit ten timed choices in either mode | M2A | Provisional drafts, explicit lock, timing, idempotency, isolation, and progress work |
 | M2C — Recovery and AI-disabled completion | The direct game survives interruption and completes without AI | M2B | Refresh, duplicate-tab, failure, and no-email completion journeys pass |
 | M3A — Sealed AI predictions | Every eligible AI forecast is demonstrably made before the choice appears | M2C | Two checkpoints, hashes, immutability, cost controls, and failure path pass |
 | M3B — Scoring and deterministic results | Every outcome is reproducible from frozen evidence | M3A; M0A | Base rates, scoring, thresholds, and approved rule engine pass |
-| M3C — Personal and Humanity experience | A player receives factual personal results and safe public context | M3B | Personal result, Humanity Board, public sharing rules, and guest result pass |
+| M3C — Personal and Humanity experience | A player receives a complete no-share AI payoff and safe public context | M3B | Solo AI result, Humanity access, score-powered invitation prompt, public sharing rules, and guest result pass |
 | M4A — Verified identity and guest claim | A guest can safely keep a run using passwordless email | M3C | Auth, claim, collision, cross-device, export identity, and privacy pass |
-| M4B — Invitations and token lifecycle | A verified player can invite one specific person safely | M4A | Email and claimable-link creation, delivery, limits, races, and recovery pass |
-| M5A — Invited two-column play | An invited player answers for self and predicts the subject without spoilers | M4B | Acceptance, reuse, two timers, confidence, and progressive reveals pass |
+| M4B — Invitations and token lifecycle | A verified player can invite one specific person safely with honest progress | M4A | Email/link creation, distinct delivery/share/lifecycle evidence, limits, races, and recovery pass |
+| M5A — Combined invited-round play | An invited player answers for self and predicts the subject without spoilers | M4B | Acceptance, reuse, one timer, atomic lock, confidence, and progressive reveals pass |
 | M5B — Mutual Pair result and recursive loop | Both people receive the same authorized contest result; the invitee can invite next | M5A | Pair scoring, mutual visibility, relational rules, and recursive invite pass |
 | M6A — Circle depth and consent | Three and five predictors deepen a subject's private Circle safely | M5B | Aggregate unlocks, roster states, consent, leave/remove, and privacy pass |
 | M6B — Notifications, sharing, and measurement | Genuine new results create safe return and sharing loops that can be measured | M6A | Consolidated email, functional share paths, analytics, and admin controls pass |
@@ -85,7 +85,7 @@ The critical path is:
 
 **Required work:**
 
-- Encode the exact High Stakes and Social Stakes orders, IDs, scenarios, short labels, full labels, dimensions, and mode metadata from PRD v1.4.
+- Encode the exact High Stakes and Social Stakes orders, IDs, scenarios, short labels, full labels, dimensions, and mode metadata from PRD v1.5.
 - Encode the shared ten-question warm-up bank and its version separately from either question set.
 - Validate that each mode has exactly ten unique ordered dilemmas and that every choice has a stable semantic code plus both label levels.
 - Establish one coded 16:9 development placeholder contract for all twenty dilemmas.
@@ -214,24 +214,24 @@ The critical path is:
 
 ### M2B — Direct dilemma play
 
-**Goal:** Let a guest complete ten trustworthy, timed, immutable binary choices in either mode without cross-mode data leakage.
+**Goal:** Let a guest freely consider and then deliberately commit ten trustworthy timed binary choices in either mode without cross-mode data leakage.
 
-**PRD authority:** Sections 8.5, 9.3–9.3A, 26.1; FR-040 through FR-049; NFR-003, NFR-010, NFR-013, NFR-027.
+**PRD authority:** Sections 8.5, 9.3–9.3A, 26.1; FR-039 through FR-049; NFR-003, NFR-010, NFR-013, NFR-027.
 
 **Required work:**
 
-- Submit one canonical self answer per dilemma version with an idempotency key and preserve the run's immutable mode/set binding.
-- Store initial choice, final choice, change flag, presentation start, `response_ms`, `finalized_ms`, and validation state.
-- Permit at most one change during the five-second window and prevent editing after lock.
-- Start the count-up timer only at stable actionable render; stop it at first valid selection; never create urgency or affect scoring.
+- Persist provisional direct selections as resumable draft state that never counts as an answer, vote, reveal trigger, or AI input.
+- Let the player switch freely between choice cards while the question remains open; store initial option, final option, selection-change count, optional first-selection timing, final `response_ms`, and validation state.
+- Enable a visually distinct **Lock it in** action only after selection; its first successful idempotent server operation commits the one canonical self answer and prevents later editing.
+- Start the count-up timer only at stable actionable render; keep it running through provisional changes and stop it only on successful explicit lock; never create urgency or affect scoring.
 - Make earliest valid timer start and first valid lock win across retries and tabs.
 - Keep option-label pairs intact during randomization, count each canonical answer once within its set, and never reuse an answer across modes.
 
-**Explicit exclusions:** AI scoring, invited prediction timers, and final result claims.
+**Explicit exclusions:** AI scoring, invited combined-round timing, and final result claims.
 
-**Automated evidence:** Idempotency and concurrency tests; timer boundary tests; one-change tests; canonical-vote uniqueness; submission latency check.
+**Automated evidence:** Draft/final separation; unrestricted pre-lock revision; explicit-lock idempotency and concurrency; timer boundary tests; canonical-vote uniqueness; submission latency check.
 
-**Manual evidence:** One complete ten-question desktop/mobile run in each mode, including change/no-change, background tab, placeholder stability, retry, and keyboard-only choice.
+**Manual evidence:** One complete ten-question desktop/mobile run in each mode, including multiple provisional changes, disabled/enabled lock, background tab, placeholder stability, retry, and keyboard-only choice/commitment.
 
 **Exit:** Ten choices in either mode lock exactly once with valid evidence; timing survives ordinary navigation and never blocks a valid answer; cross-mode isolation tests pass.
 
@@ -243,7 +243,7 @@ The critical path is:
 
 **Required work:**
 
-- Recover progress and the earliest valid active timer after refresh, navigation, or duplicate-tab use.
+- Recover progress, provisional draft, and earliest valid active timer after refresh, navigation, or duplicate-tab use.
 - Resolve stale client writes and duplicate submissions without changing locked evidence.
 - Complete the run when the AI adapter is disabled or fails.
 - Provide the factual decision trail and a clear AI-unavailable state without inventing an accuracy score.
@@ -305,14 +305,16 @@ The critical path is:
 
 ### M3C — Personal result and Humanity experience
 
-**Goal:** Give a guest an interesting factual mode-specific result and two separate public AI-versus-Humanity surfaces that cannot spoil active choices.
+**Goal:** Give a guest a complete factual mode-specific AI contest and two separate public AI-versus-Humanity surfaces that cannot spoil active choices.
 
-**PRD authority:** Sections 8.6–8.8, 10.1, 10.5, 11.1, 11.4, 12.6, 24; FR-110, FR-113 through FR-116, FR-120 through FR-124; NFR-006, NFR-007.
+**PRD authority:** Sections 8.6–8.8, 9.9, 10.1, 10.5, 11.1, 11.4, 12.6–12.7, 24; FR-110, FR-113 through FR-121, FR-124 through FR-129; NFR-006, NFR-007; Release Gate RG-31.
 
 **Required work:**
 
-- Build round reveals and the complete Personal result, including decision trail, eligible AI comparison, confidence, factual timing note, and approved share card.
+- Build round reveals and the complete no-share Personal result, including decision trail, running/final eligible AI comparison, confidence, factual timing note, and approved share card.
 - Build `/humanity` as a mode index plus separate mode boards with sample sizes, participant-population disclaimer, and threshold behavior; never combine their scores.
+- Unlock eligible Humanity data through the player's committed answers alone; do not gate Personal or Humanity results behind identity, invitation creation, email delivery, link copy, native sharing, claim, or completion.
+- Turn the actual eligible AI raw score into the post-result one-person challenge, use the approved score-free fallback when availability is insufficient, and frame verified email accurately as saving the game plus completion notification.
 - Build a results hub that shows separate completion/navigation cards and the exact other-mode CTA without producing cross-mode interpretations.
 - While the set is active, expose only non-directional AI-right/wrong public outcomes; expose directions/full percentages only after retirement.
 - Produce static/cached, non-personal Humanity share cards and safe web-share fallbacks.
@@ -320,7 +322,7 @@ The critical path is:
 
 **Explicit exclusions:** Pair/Circle results, public personal-result URLs, and personalized generated images.
 
-**Automated evidence:** Result-content snapshots; threshold tests; published/retired board tests; cache/static generation; no-personal-data share tests.
+**Automated evidence:** Result-content snapshots; no-share solo completion; score-powered/fallback challenge copy; non-gating tests; threshold tests; published/retired board tests; cache/static generation; no-personal-data share tests.
 
 **Manual evidence:** Guest result, active Humanity board before play, after partial play, after completion, and retired-set review.
 
@@ -350,49 +352,52 @@ The critical path is:
 
 ### M4B — Invitations and token lifecycle
 
-**Goal:** Let a verified subject invite a specific person by email or private claimable link with safe lifecycle behavior.
+**Goal:** Let a verified subject invite a specific person by email or private claimable link with safe lifecycle behavior and evidence-honest progress.
 
-**PRD authority:** Sections 9.4–9.5, 12, 22.2–22.3, 26.2; FR-050 through FR-079; NFR-012, NFR-013, NFR-036, NFR-038.
+**PRD authority:** Sections 9.4–9.5, 12, 22.2–22.3, 26.2; FR-050 through FR-079, FR-091 through FR-097, FR-123; PR-015; NFR-012, NFR-013, NFR-036, NFR-038; Release Gate RG-32.
 
 **Required work:**
 
 - Create the mode-specific Personal Circle on first invite and support explicit email/link channel choice.
 - Disclose the inherited mode before creation, bind it through the exact question-set version, repeat it on preview/acceptance, and prevent in-invitation switching.
-- Implement high-entropy hashed tokens, channel bindings, states, expiry, revocation, decline, reminder, and replacement rules.
+- Implement high-entropy hashed tokens, channel bindings, `created → claimed → started → completed` lifecycle, expiry, revocation, decline, reminder, and replacement rules.
 - Enforce email-address binding, atomic first eligible claim, self/duplicate prevention, three-live-link cap, and rolling invitation limits under concurrency.
 - Provide safe previews, mandatory mutual-visibility disclosure, interstitial confirmation, native share sheet, and fallbacks.
-- Build transactional invite/reminder delivery with retry safety, complaint/bounce handling, and no open tracking.
+- Store native-share completion and link copy as local action receipts only. Model email `queued/sent/delivered/bounced/complained` events separately from invitation lifecycle; never infer receipt, reading, acceptance, or reward from a copy/share action.
+- Advance `claimed` only on valid verified acceptance and `started` only when the first combined invited round becomes actionable. Build transactional invite/reminder delivery with retry safety, complaint/bounce handling, and no open tracking.
 
 **Explicit exclusions:** Contact import, owner approval for a claim, public Circle URLs, and more than one system reminder.
 
-**Automated evidence:** Token entropy/hash test; exact mode/set binding; separate other-mode invitation requirement; acceptance races; wrong-email/self/duplicate tests; expiry/revoke/decline tests; rate-limit concurrency; idempotent email/webhook tests; leak scan.
+**Automated evidence:** Token entropy/hash test; exact mode/set binding; separate other-mode invitation requirement; lifecycle and acceptance races; delivery/share-state separation; truthful-label snapshots; wrong-email/self/duplicate tests; expiry/revoke/decline tests; rate-limit concurrency; idempotent email/webhook tests; leak scan.
 
 **Manual evidence:** Complete email and claimable-link journeys, forwarded link, scanner/prefetch, claimed link, expired link, revoked link, reminder eligibility, and native-share fallback.
 
 **Exit:** Both invitation channels work safely and reveal no subject answer before the required choices lock.
 
-### M5A — Invited two-column play
+### M5A — Combined invited-round play
 
-**Goal:** Let an accepted member answer for self and predict the subject in one clear, spoiler-free flow.
+**Goal:** Let an accepted member answer for self and predict the subject in ten clear, combined, spoiler-free rounds.
 
-**PRD authority:** Sections 7.2–7.3, 8.5–8.6, 9.7, 10.3; FR-100 through FR-103; AIR-005; PR-010; Release Gates RG-07, RG-10, and RG-14.
+**PRD authority:** Sections 7.2–7.3, 8.5–8.6, 9.7–9.7A, 10.3; FR-100 through FR-109; AIR-005; PR-010; Release Gates RG-07, RG-10, and RG-14.
 
 **Required work:**
 
-- Render `YOU` and `[NAME]` columns using the invitation's exact mode, content order, and versioned label pairs.
-- Collect a canonical self answer and a fresh friend prediction before revealing subject or AI evidence.
-- Run independent visible self and prediction timers with the direct-play timing semantics.
-- Offer skippable `Sure`/`Not sure` confidence after prediction without changing score.
+- Render one scenario once with `YOU` and `[NAME]` sections using the invitation's exact mode, content order, and versioned label pairs; use columns on desktop and stacked sections on mobile.
+- Persist both provisional selections as one resumable round draft. Allow either order and unrestricted revision while open.
+- Run one visible **Thinking time** counter from stable display of the complete round through the successful atomic lock; never label the duration as separate self or prediction time.
+- Enable **Lock both choices** only when both selections exist, then atomically commit the fresh canonical self answer, friend prediction, supplied optional confidence, and combined duration before revealing subject or AI evidence.
+- Offer skippable `Sure`/`Not sure` after a provisional prediction and before lock without adding a screen, timer, or blocking requirement.
 - Reuse prior same-version self answers with disclosure while always collecting fresh subject predictions; reuse no self answer from the other mode.
+- For reused self answers, show the self section read-only and use **Lock prediction** to atomically commit the new prediction, optional confidence, and combined duration.
 - Reveal the subject and original sealed AI prediction progressively only after both required choices lock.
 
 **Explicit exclusions:** Circle-wide named visibility and synchronous play.
 
-**Automated evidence:** No-spoiler authorization tests; same-version reuse; new-version behavior; independent timers; exact-label pairing; confidence optionality; reveal-order E2E.
+**Automated evidence:** No-spoiler authorization tests; draft/final separation; atomic first-lock-wins behavior; same-version reuse; new-version behavior; one shared timer; exact-label pairing; confidence optionality; reveal-order E2E.
 
 **Manual evidence:** First-time invitee, returning invitee, partially completed invitee, uncertain prediction, and failed-AI comparison journeys.
 
-**Exit:** An invitee completes ten valid self/prediction rounds with no premature answer access and no duplicate Humanity votes.
+**Exit:** An invitee completes ten valid combined rounds with one lock each, no premature answer access, and no duplicate Humanity votes.
 
 ### M5B — Mutual Pair result and recursive invitation loop
 
@@ -443,14 +448,14 @@ The critical path is:
 
 **Goal:** Complete the genuine-result return loop and make the launch observable and operable without exposing private behavior.
 
-**PRD authority:** Sections 12.5–12.6, 22.2–22.3, 24, 27; FR-058, FR-069, FR-120 through FR-124; NFR-006, NFR-007, NFR-012.
+**PRD authority:** Sections 12.5–12.6, 22.2–22.3, 24, 27; FR-058, FR-069, FR-122; NFR-006, NFR-007, NFR-012.
 
 **Required work:**
 
 - Send one opt-out-able result-ready email when a predictor completes; consolidate the third/fifth-predictor milestone into that message.
-- Complete channel-specific invitation and Humanity share templates with safe fallbacks.
+- Complete channel-specific invitation and Humanity share templates with safe fallbacks and evidence-honest action receipts.
 - Instrument the required event taxonomy without raw invitation or authentication tokens and without email-open tracking.
-- Build core funnel, completion, AI, invitation-channel, Circle-depth, timing-quality, and abuse dashboards/queries.
+- Build core funnel, completion, AI, invitation-channel, Circle-depth, direct/combined timing-quality, and abuse dashboards/queries; keep delivery, share action, claim, start, and completion distinct.
 - Provide protected operational controls for content status, invitations, provider disablement, eligibility flags, audit review, and safe recovery.
 
 **Explicit exclusions:** Empty return nudges, automated marketing campaigns, public leaderboards, and address-book access.
@@ -594,7 +599,7 @@ Use this compact record after every milestone:
 ## Milestone handoff — [ID and name]
 
 - Status: Implemented / Verified / Blocked
-- PRD version: 1.4
+- PRD version: 1.5
 - Commit or build:
 - Environment:
 - User-visible outcome demonstrated:

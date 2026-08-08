@@ -1,9 +1,9 @@
 # Trolley V1 Product Visual Assets
 
 **Status:** Current local-build visual boundary; final illustration direction deferred
-**Version:** 1.2
+**Version:** 1.3
 **Date:** August 8, 2026
-**PRD authority:** [Trolley V1 PRD, Version 1.4](trolley-v1-prd.md)
+**PRD authority:** [Trolley V1 PRD, Version 1.5](trolley-v1-prd.md)
 **Scope:** The playable product and its functional social loop. Marketing artwork and campaign assets are excluded.
 
 ---
@@ -77,12 +77,13 @@ The following are coded product systems and do not require an illustration-style
 | Layout | Responsive shell, mode selection, progress, scenario header, scenario copy, two-level choice cards, and result tabs |
 | Typography | A legible provisional product type scale with clear action/consequence hierarchy |
 | Color and surfaces | Accessible provisional tokens that distinguish modes without implying that one is primary |
-| Choice states | Resting, hover, focus, selected, change-window, locked, unavailable, and revealed |
-| Timers | Calm visible count-up states with accessible static labels |
+| Choice states | Resting, hover, focus, provisional selection, freely revised selection, lock-ready, locked, unavailable, and revealed |
+| Commitment actions | Disabled/enabled/submitting/confirmed states for **Lock it in**, **Lock both choices**, and **Lock prediction**; reveal-to-**Next dilemma** transformation |
+| Timers | Calm visible count-up states with accessible static labels; one timer per direct dilemma or combined invited round |
 | Result visualizations | Personal trail, Friend-versus-AI, Circle consensus, Humanity comparison, unavailable/tied/below-threshold states |
 | Utility icons | One polished existing icon family for email, link, share, lock, warning, settings, navigation, and close |
 | Motion | Framer Motion for staged reveals; CSS for small state changes and ambient effects |
-| System states | AI unavailable, insufficient data, empty Circle, pending/claimed/expired invitation, recovery, completion, and deletion confirmation |
+| System states | AI unavailable, insufficient data, empty Circle, created/claimed/started/completed invitation, channel-specific delivery/share action, terminal failure/expiry, recovery, and deletion confirmation |
 
 Provisional tokens are implementation tools, not a final brand approval. Keep them centralized so a later visual direction can replace them predictably.
 
@@ -96,7 +97,7 @@ The header region settles into view, the decision panel becomes actionable, and 
 
 ### 4.2 The choice locks
 
-The selected card gains physical weight and a clear locked state while the unselected card recedes neutrally. The five-second change window remains obvious and calm.
+Before commitment, the selected card gains tactile emphasis while remaining unmistakably provisional; moving to the other card should feel immediate and reversible. The enabled lock action becomes inviting through weight, contrast, and restrained motion without urgency. On successful lock, the chosen card gains physical permanence, the unselected card recedes neutrally, and the lock action becomes the reveal's prominent **Next dilemma** control. There is no change countdown or separate correction control.
 
 ### 4.3 The sealed prediction opens
 
@@ -111,6 +112,10 @@ The head-to-head result updates with a concise theatrical beat without resemblin
 The third and fifth completed predictors visibly expand the human model and unlock the corresponding mode-specific Circle result.
 
 Framer Motion is preferred for coordinated layout, sequencing, interruption, and reveal states. CSS handles hover, press, focus, glow, and ambient effects. Every motion has an immediate reduced-motion equivalent and never delays continuation.
+
+### 4.6 The combined social round commits
+
+The `YOU` and `[NAME]` sections should read as one shared decision stage rather than two consecutive forms. Provisional changes remain fluid in either section. When both required selections exist, **Lock both choices** becomes the visual focal action; one coordinated beat confirms both locks before the Friend-versus-AI reveal. A reused self answer is visibly settled and shifts emphasis to **Lock prediction**. The single **Thinking time** display remains calm and continuous until the atomic lock succeeds.
 
 ## 5. Result visualization system
 

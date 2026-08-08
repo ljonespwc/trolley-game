@@ -16,24 +16,37 @@ Ledger.
   - Shared versioned warm-up profile reused across modes.
   - Mode-isolated AI decision inputs, base rates, forecasts, and results.
   - Prominent post-completion other-mode action.
+- Completed gameplay decision set incorporated in PRD v1.5:
+  - Freely revisable provisional selections and one explicit same-screen lock.
+  - One Thinking time counter that continues until commitment; no second timer or five-second change window.
+  - One combined invited round with both sections visible, one timer, and one atomic lock; reused self answers remain read-only.
+  - Optional Sure/Not sure confidence appears before the combined lock and never blocks it.
+  - Complete single-player AI/Personal/Humanity payoff without sharing.
+  - The actual AI score creates the friend challenge, with a score-free availability fallback.
+  - Honest invitation progress separates email delivery and link-share actions from claimed, started, and completed lifecycle states.
+  - The relational payoff unlocks only when the invited player completes.
 - Still open: the remaining gameplay review Lance wants to conduct before the
   first real implementation milestone is authorized.
 
-## 2. Update the PRD — Completed for Version 1.4
+## 2. Update the PRD — Completed for Version 1.5
 
 - Incorporated the approved two-mode/content/shared-warm-up decisions.
 - Replaced the obsolete single-mode ten-question set with the exact two-mode
   launch content.
 - Added the placeholder-only local-build boundary and deferred final art.
+- Replaced the prototype's first-selection/five-second mechanic across UI,
+  timing, persistence, schema, recovery, and tests.
+- Added the combined invited-round contract, complete solo payoff,
+  score-powered invitation, and evidence-honest invitation lifecycle.
 - Rechecked requirement coverage, terminology, journeys, data boundaries,
   tests, and release gates.
-- A later gameplay decision may create Version 1.5 before implementation.
 
-## 3. Reconcile supporting documents — Completed for Version 1.4
+## 3. Reconcile supporting documents — Completed for Version 1.5
 
 - Updated the Build Plan, Build Ledger, visual-assets boundary, and build-handoff
-  method to match PRD v1.4.
-- Ledger coverage is 159 of 159 labeled requirements and 30 release gates.
+  method to match PRD v1.5.
+- Ledger coverage and release-gate counts are regenerated from PRD v1.5 and
+  recorded in the ledger.
 - Local functional milestones may use placeholders and explicit scoring
   fixtures; the two pilots and final-art manifest remain public-release gates.
 

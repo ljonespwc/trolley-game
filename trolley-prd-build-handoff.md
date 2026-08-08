@@ -1,7 +1,7 @@
 # Trolley V1 PRD Build Handoff
 
-**Status:** Current handoff method for PRD Version 1.4
-**Version:** 1.1
+**Status:** Current handoff method for PRD Version 1.5
+**Version:** 1.2
 **Date:** August 8, 2026
 **Purpose:** Define how the complete Trolley V1 PRD should be converted into bounded, verifiable implementation work for an AI agent or small engineering team.
 
@@ -86,6 +86,10 @@ Architecture and sequencing must preserve the PRD’s hard parts rather than sim
 - Pilot and production base-rate manifests.
 - Surprise-weighted scoring.
 - Decision timing semantics.
+- Provisional-versus-committed answer state.
+- Atomic combined invited rounds.
+- Separation of invitation delivery/share evidence from claim/start/completion.
+- A complete solo AI/Humanity payoff before social conversion.
 - Data deletion and authorization.
 
 ## 4. Recommended build phases
@@ -132,7 +136,8 @@ Includes:
 - Deterministic shared warm-up assignment and cross-mode reuse.
 - Self-answer submission and locking.
 - Visible persisted decision timing.
-- Five-second one-change window.
+- Resumable provisional selections with unrestricted correction before commitment.
+- Explicit same-screen **Lock it in** action; the timer continues until that lock succeeds.
 - Autosave and resume.
 - Refresh and duplicate-tab recovery.
 - Completion state and useful AI-unavailable Personal result.
@@ -141,7 +146,7 @@ Includes:
 
 ### Phase 3 — AI and Personal result
 
-**Outcome:** The AI contest is honest, sealed, fault-tolerant, and understandable.
+**Outcome:** The solo AI contest is honest, sealed, fault-tolerant, complete without sharing, and understandable.
 
 Includes:
 
@@ -153,7 +158,9 @@ Includes:
 - Independent per-mode base-rate manifest interface, using explicit fixtures until the pilots are approved.
 - Raw and surprise-weighted scoring.
 - Personal result and decision trail.
+- Final raw AI score and score-powered invitation challenge, with a safe no-score fallback.
 - Separate Humanity aggregates and minimum thresholds for both modes.
+- Personal and eligible Humanity access based on completed answers, never a share action.
 - Global launch forecast.
 
 **Exit:** Predictions are demonstrably created before the relevant choice is displayed, failures do not block play, and every result statement is reproducible from stored evidence.
@@ -172,21 +179,25 @@ Includes:
 - Single-use claimable links.
 - Expiry, revocation, first-claim race, and three-live-link limit.
 - Safe invitation previews.
+- Separate canonical `created/claimed/started/completed` lifecycle, email delivery events, and local link-share action receipts.
+- Evidence-honest progress copy that never equates copy/share completion with receipt or acceptance.
 - Transactional email delivery and failure states.
 
 **Exit:** A verified completer can send an address-bound email invitation or create a claimable link that inherits the completed mode, and the intended mode, acceptance, and race behaviors pass integration tests.
 
 ### Phase 5 — Invited and Pair experience
 
-**Outcome:** Someone who knows the subject can compete with AI through the complete two-column journey.
+**Outcome:** Someone who knows the subject can compete with AI through ten combined social rounds.
 
 Includes:
 
 - Invitation acceptance and disclosure.
-- `YOU` and `[NAME]` choice columns.
+- One scenario with `YOU` and `[NAME]` sections together.
 - Reuse of existing canonical self answers.
-- Independent self and prediction timers.
-- Friend confidence input.
+- One shared **Thinking time** counter per round.
+- Resumable provisional self/prediction choices and one atomic **Lock both choices** action.
+- Read-only reused self answer plus **Lock prediction** when applicable.
+- Optional pre-lock friend confidence input.
 - Progressive subject and AI reveals.
 - Raw and surprise-weighted Friend-versus-AI comparison.
 - Mutual ten-answer Pair result.
@@ -281,7 +292,7 @@ Any ambiguity that cannot be resolved from the PRD and requires a product decisi
 
 A properly bounded version is:
 
-> A guest can choose either mode, complete or reuse the shared four-question warm-up profile, answer that mode's ten exact dilemmas, see both levels of every choice card, refresh during question six without losing progress, preserve the active decision timer, make one change during the five-second window, complete with AI disabled, and reach a useful mode-specific Personal result without supplying an email address.
+> A guest can choose either mode, complete or reuse the shared four-question warm-up profile, answer that mode's ten exact dilemmas, see both levels of every choice card, revise provisional selections freely, refresh during question six without losing the draft or active timer, explicitly lock each answer, complete with AI disabled, and reach a useful mode-specific Personal result without supplying an email address.
 
 That assignment should reference the exact relevant PRD sections and requirements, list the expected data writes and recovery behavior, provide automated tests, and specify the desktop and mobile journey used for manual acceptance.
 
@@ -337,7 +348,7 @@ The implementation must not quietly choose a more convenient product behavior.
 
 ## 10. Practical sequencing guidance
 
-- Keep both exact provisional text-only question sets synchronized with PRD v1.4 while gameplay review continues.
+- Keep both exact provisional text-only question sets synchronized with PRD v1.5 while gameplay review continues.
 - Establish and test the actual responsive placeholder slot and question-screen hierarchy before choosing or batch-producing final scenario art.
 - Do not wire the three archived Golden Three images into canonical gameplay; they are visual reference only.
 - Implement the complete local game with placeholders, then run the two mode pilots and final-art production as explicit release-evidence tracks.
