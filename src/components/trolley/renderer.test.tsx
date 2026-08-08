@@ -1,0 +1,92 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+
+import { CONTENT_CATALOG } from "@/content/catalog";
+
+import { AppShell } from "./app-shell";
+import { DilemmaRenderer } from "./dilemma-renderer";
+import { Progress } from "./progress";
+import { ResultShell } from "./result-shell";
+import { ScenarioHeader } from "./scenario-header";
+
+describe("Trolley content renderers", () => {
+  it("renders both the public and signed-in global-shell primitives", () => {
+    const signedIn = renderToStaticMarkup(
+      <AppShell accountControl={{ href: "/circles", label: "Circles / Lance" }}><main /></AppShell>,
+    );
+    const focused = renderToStaticMarkup(<AppShell minimal><main /></AppShell>);
+    expect(signedIn).toContain("Circles / Lance");
+    expect(signedIn).toContain('href="/circles"');
+    expect(focused).toContain("Playing");
+    expect(focused).not.toContain("/circles");
+  });
+
+  it("renders every exact dilemma from both versioned modes with one placeholder contract", () => {
+    const html = CONTENT_CATALOG.questionSets.flatMap((set) =>
+      set.dilemmas.map((dilemma) => renderToStaticMarkup(
+        <DilemmaRenderer dilemma={dilemma} mode={set.mode} />,
+      )),
+    );
+
+    expect(html).toHaveLength(20);
+    expect(html.every((markup) => markup.includes('data-asset-kind="placeholder"'))).toBe(true);
+    expect(html.every((markup) => markup.includes("Illustration in production"))).toBe(true);
+    expect(html.some((markup) => markup.includes("/assets/scenarios/"))).toBe(false);
+  });
+
+  it("keeps each semantic short/full label pair intact when display order changes", () => {
+    const dilemma = CONTENT_CATALOG.questionSets[0].dilemmas[0];
+    const reversed = renderToStaticMarkup(
+      <DilemmaRenderer dilemma={dilemma} mode="high_stakes" optionOrder={["B", "A"]} />,
+    );
+
+    const bName = `${dilemma.options.B.shortLabel}. ${dilemma.options.B.fullLabel}`;
+    const aName = `${dilemma.options.A.shortLabel}. ${dilemma.options.A.fullLabel}`;
+    expect(reversed.indexOf(bName)).toBeLessThan(reversed.indexOf(aName));
+    expect(reversed).toContain('data-semantic-option="B"');
+    expect(reversed).toContain('data-semantic-option="A"');
+  });
+
+  it("gives every choice button an accessible name containing both label levels", () => {
+    for (const set of CONTENT_CATALOG.questionSets) {
+      for (const dilemma of set.dilemmas) {
+        const html = renderToStaticMarkup(<DilemmaRenderer dilemma={dilemma} mode={set.mode} />);
+        for (const option of ["A", "B"] as const) {
+          const accessibleName = `${dilemma.options[option].shortLabel}. ${dilemma.options[option].fullLabel}`
+            .replaceAll("'", "&#x27;")
+            .replaceAll('"', "&quot;");
+          expect(html).toContain(
+            `aria-label="${accessibleName}"`,
+          );
+        }
+      }
+    }
+  });
+
+  it("uses factual progress and mode-labeled result primitives", () => {
+    const progress = renderToStaticMarkup(<Progress current={2} kind="Warm-up" total={4} />);
+    const result = renderToStaticMarkup(
+      <ResultShell mode="social_stakes" state="below_threshold" title="Humanity" />,
+    );
+    expect(progress).toContain("Warm-up 2 of 4");
+    expect(result).toContain("Social Stakes");
+    expect(result).toContain("Not enough answers yet.");
+  });
+
+  it("preserves the versioned approved-image replacement interface", () => {
+    const crop = { x: 0, y: 0, width: 1, height: 1 };
+    const html = renderToStaticMarkup(<ScenarioHeader asset={{
+      kind: "approved_image",
+      assetId: "approved-hs01-v1",
+      src: "/assets/scenarios/approved-hs01-v1.webp",
+      width: 2400,
+      height: 1350,
+      altText: "A neutral setup-only scene.",
+      safeCrops: { "16:9": crop, "4:3": crop, "1:1": crop },
+      sha256: "a".repeat(64),
+    }} />);
+    expect(html).toContain('role="img"');
+    expect(html).toContain('aria-label="A neutral setup-only scene."');
+    expect(html).toContain("approved-hs01-v1.webp");
+  });
+});

@@ -2,73 +2,60 @@
 
 :root {
   color-scheme: dark;
-  --background: #071a2d;
-  --foreground: #fff4d6;
-  --accent: #f4be3e;
-  --signal: #ef4338;
+  --ink-950: #061321;
+  --surface-900: #0e1d2f;
+  --surface-850: #14263b;
+  --paper-50: #fff9eb;
+  --paper-200: #e8e0cb;
+  --paper-300: #aaa99f;
+  --coral-400: #ff6a4e;
+  --amber-300: #f4c95d;
+  --focus: #70e8f1;
+  --line-subtle: rgb(255 249 235 / 13%);
+  --line-strong: rgb(255 249 235 / 25%);
+  --font-display: ui-rounded, "Arial Rounded MT Bold", "Avenir Next", sans-serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  background: var(--ink-950);
+  scroll-padding-top: 1rem;
+}
+
 body {
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(circle at 75% 20%, rgb(0 191 211 / 28%), transparent 28rem),
-    var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink-950);
+  color: var(--paper-50);
+  font-family: var(--font-body);
 }
 
-main {
-  width: min(52rem, calc(100% - 3rem));
-  margin: 0 auto;
-  padding: 14vh 0;
+a {
+  text-decoration-thickness: 0.08em;
 }
 
-.kicker {
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
-h1 {
-  margin: 0;
-  color: var(--signal);
-  font-size: clamp(4rem, 14vw, 9rem);
-  line-height: 0.9;
-  text-transform: uppercase;
+::selection {
+  color: var(--ink-950);
+  background: var(--amber-300);
 }
 
-main > p:not(.kicker) {
-  max-width: 32rem;
-  font-size: clamp(1.25rem, 3vw, 2rem);
-}
-
-dl {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 4rem;
-}
-
-dl div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-top: 1px solid rgb(255 244 214 / 24%);
-  padding-top: 0.75rem;
-}
-
-dt {
-  font-weight: 700;
-}
-
-dd {
-  margin: 0;
-  color: rgb(255 244 214 / 72%);
-  text-align: right;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

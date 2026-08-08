@@ -18,6 +18,26 @@ export type PlaceholderScenarioAsset = Readonly<{
   placeholderVersion: string;
 }>;
 
+export type ScenarioCrop = Readonly<{
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}>;
+
+export type ApprovedScenarioAsset = Readonly<{
+  kind: "approved_image";
+  assetId: string;
+  src: string;
+  width: number;
+  height: number;
+  altText: string;
+  safeCrops: Readonly<Record<"16:9" | "4:3" | "1:1", ScenarioCrop>>;
+  sha256: string;
+}>;
+
+export type ScenarioHeaderAsset = PlaceholderScenarioAsset | ApprovedScenarioAsset;
+
 export type DilemmaDefinition = Readonly<{
   id: string;
   version: number;
@@ -30,7 +50,7 @@ export type DilemmaDefinition = Readonly<{
   }>;
   dimensionTags: readonly string[];
   observationRuleIds: readonly string[];
-  asset: PlaceholderScenarioAsset;
+  asset: ScenarioHeaderAsset;
 }>;
 
 export type QuestionSetManifest = Readonly<{
