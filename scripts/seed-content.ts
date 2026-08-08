@@ -29,10 +29,10 @@ const client = createClient(
 );
 
 async function waitForSchemaCache(): Promise<void> {
-  for (let attempt = 1; attempt <= 20; attempt += 1) {
+  for (let attempt = 1; attempt <= 120; attempt += 1) {
     const { error } = await client.from("question_sets").select("id").limit(1);
     if (!error) return;
-    if (attempt === 20) throw new Error(error.message);
+    if (attempt === 120) throw new Error(error.message);
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
 }

@@ -18,7 +18,7 @@ function formatDuration(milliseconds: number) {
   return `${seconds.toFixed(seconds % 1 === 0 ? 0 : 1)} ${seconds === 1 ? "second" : "seconds"}`;
 }
 
-export function FactualResult({ answers, modeTitle, modeSlug, score }: { answers: readonly Answer[]; modeTitle: string; modeSlug: string; score: PersonalScoreSummary }) {
+export function FactualResult({ answers, modeTitle, modeSlug, score, verified = false }: { answers: readonly Answer[]; modeTitle: string; modeSlug: string; score: PersonalScoreSummary; verified?: boolean }) {
   const validTiming = answers.filter((answer): answer is Answer & { responseMs: number } => answer.responseMs !== null);
   const fastest = validTiming.length >= 8
     ? validTiming.reduce((best, answer) => answer.responseMs < best.responseMs ? answer : best)
@@ -129,8 +129,8 @@ export function FactualResult({ answers, modeTitle, modeSlug, score }: { answers
       </section>
 
       <div className={styles.unavailableNotice}>
-        <Link href={`/sign-in?next=${encodeURIComponent(`/play/${modeSlug}`)}`}><strong>Save my game and notify me when my friend finishes</strong></Link>
-        <span>Verify an email to add cross-device saving, invitation status, Pair/Circle access, and requested completion notifications. Your solo results are already available.</span>
+        <Link href={verified ? `/invite/new/${modeSlug}` : `/sign-in?next=${encodeURIComponent(`/play/${modeSlug}`)}`}><strong>{verified ? "Challenge one person who knows you" : "Save my game and notify me when my friend finishes"}</strong></Link>
+        <span>{verified ? "Choose email or a private single-use link. Your solo results stay available either way." : "Verify an email to add cross-device saving, invitation status, Pair/Circle access, and requested completion notifications. Your solo results are already available."}</span>
       </div>
 
       <p className={styles.pendingActions}>This browser keeps the guest result for 30 days. No identity, invitation, email, link copy, or share action is required.</p>

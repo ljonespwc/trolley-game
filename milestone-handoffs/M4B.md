@@ -1,0 +1,22 @@
+# Milestone handoff — M4B Invitations and token lifecycle
+
+- Status: Verified locally
+- PRD version: 1.5
+- Commit or build: M4B checkpoint commit containing this record
+- Environment: local Next.js, Supabase/Postgres/Auth, and Mailpit; no production sender, host, or analytics service
+- Exact-set Circle: first invitation transactionally creates one mode/question-set-specific subject Circle and owner membership; other-mode play remains independent
+- Channels: creation deliberately selects `email` or `claimable_link`; email requires normalized address, 1–40 label, and exact relationship enum; a link requires no address and optional owner-only metadata
+- Secrets: raw invitations use 32 random bytes; only an HMAC-SHA256 token hash is stored; recipient email is HMAC-bound for comparison and AES-256-GCM encrypted for delivery/reminder use
+- Preview safety: both channels use the same read-only allowlisted preview of inviter display name, mode, content note, expiry, duration, privacy, and mutual-pair disclosure; no answer, score, recipient email, roster, raw token metadata, or Open Graph token URL is returned
+- Authentication/claim: scanner-safe six-digit OTP remains separate from invitation acceptance; email acceptance matches the verified address HMAC; claimable links row-lock and bind the first eligible verified account; self, duplicate membership, wrong email, and losing racer fail closed
+- Lifecycle: guarded `created → claimed → started → completed` plus declined/revoked/expired terminals; started is a separate M5A boundary requiring ten prepared actionable rounds; preview/delivery/copy/share cannot advance it
+- Evidence honesty: email queued/sent/delivered/retrying/failed/bounced/complained records and link copy/native-share receipts are separate append-only evidence; the dashboard never uses generic **Shared**, never tracks opens, and does not infer receipt
+- Recovery: channel expiries are seven/30 days; owner revoke preserves recipient self data; bound decline removes only social access; one reminder requires email, 48 hours, created/claimed state, no prior reminder, and no suppression; bounce/complaint suppress later non-security sends
+- Limits: advisory-locked 20/24-hour and 100/30-day creation limits plus at most three unclaimed live links; creation, acceptance, reminders, and provider events are idempotent
+- Sharing: Web Share is primary with exact **Copy private link** and **Send by email** fallbacks; the forwarding warning appears before and after link creation; no address-book permission exists
+- Automated checks and results: `pnpm test:m4b` passed 34 pgTAP assertions, two secret-contract tests, and the full completed-subject → claimable-link → recipient OTP/claim → losing claimant plus email → Mailpit → bound OTP/claim browser journey; `pnpm db:verify` passed all cumulative database suites; `pnpm check` passed 64 tests with four live-provider skips, 36-route build, and both secret scans August 8, 2026
+- Manual evidence: create forms, exact-mode disclosures, email copy, safe forwarded/late preview, claimed reopen, link share fallbacks, evidence-derived dashboard, expiry/revoke/reminder controls, and no-open/no-reward copy were inspected
+- Ledger rows updated: M4B, FR-007, FR-050 through FR-079, FR-091 through FR-097, FR-123, PR-015, NFR-012, NFR-013, NFR-036, NFR-038, RG-03 through RG-06, RG-26, RG-32, CT-15
+- Deviations approved: none
+- External blockers carried accurately: production SMTP/provider domain and deliverability configuration remain M7B; live provider webhook endpoint/secret configuration remains M6B/M7A
+- Next milestone authorized: M5A under the complete local-build kickoff

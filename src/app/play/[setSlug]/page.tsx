@@ -108,7 +108,7 @@ export default async function PlayPage({
   return (
     <AppShell accountControl={user ? { href: "/account", label: "Account" } : undefined} statusLabel={set.title}>
       <main className={styles.page}>
-        <FactualResult answers={state.answers} modeSlug={set.slug} modeTitle={set.title} score={state.score} />
+        <FactualResult answers={state.answers} modeSlug={set.slug} modeTitle={set.title} score={state.score} verified={Boolean(user)} />
         <OtherModeLink label={other.title} slug={other.slug} />
       </main>
     </AppShell>
