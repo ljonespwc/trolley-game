@@ -1,0 +1,22 @@
+# Dependencies and build output
+/node_modules/
+/.next/
+/out/
+/coverage/
+/playwright-report/
+/test-results/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local Supabase state
+/supabase/.temp/
+/supabase/.branches/
+
+# Logs and local metadata
+*.log
+*.tsbuildinfo
+.DS_Store
+.vercel/
