@@ -134,6 +134,7 @@ export async function loadPairResult(invitationId: string, userId: string) {
 
   return {
     invitationId,
+    circleId: invitation.circle_id,
     set,
     subjectName,
     predictorName,
