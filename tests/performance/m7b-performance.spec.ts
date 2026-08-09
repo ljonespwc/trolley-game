@@ -59,12 +59,11 @@ test("mobile landing, initial code, local interaction, and lock acknowledgement 
     }));
     await expect(choice).toHaveAttribute("aria-pressed", "true");
     selectionTimes.push(selectionMs);
-    await expect(page.getByText(/selected provisionally\. Saved\./)).toBeVisible();
+    await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
     const lockStart = performance.now();
     await page.getByRole("button", { name: "Lock it in" }).click();
-    await expect(page.getByText("Choice locked.", { exact: true })).toBeVisible();
-    lockTimes.push(performance.now() - lockStart);
     await expect(page.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" })).toBeVisible();
+    lockTimes.push(performance.now() - lockStart);
     await page.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" }).click();
   }
   expect(percentile(selectionTimes, 0.75), JSON.stringify(selectionTimes)).toBeLessThanOrEqual(200);

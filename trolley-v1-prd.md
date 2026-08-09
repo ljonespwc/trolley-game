@@ -3,7 +3,7 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.5 (explicit commitment, combined invited rounds, and honest social payoff incorporated)
+**Version:** 1.6 (invitation metadata simplification incorporated)
 **Date:** August 8, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
@@ -22,6 +22,8 @@ Requirements labeled `FR`, `CR`, `AIR`, `PR`, and `NFR` are mandatory unless exp
 When an implementation detail is not specified, choose the smallest conventional solution that preserves the product principles and acceptance criteria. Do not add chat, public profiles, prizes, personality labels, live image generation, or synchronous event infrastructure to V1.
 
 Version 1.5 retains the two complete mode and content contract from Version 1.4 and replaces the prototype's first-tap/five-second answer mechanic with a deliberate same-screen commitment model. A player may freely revise a provisional selection while the question remains open; one visible timer continues until an explicit lock action. Invited play is one combined social round with both answer groups visible, one timer, and one atomic lock. This version also makes the solo AI contest complete without sharing, turns the final AI score into the invitation challenge, separates verifiable invitation progress from share/delivery signals, and reserves the real social payoff for a friend's completion. Builders must implement only an explicitly authorized milestone against this version.
+
+Version 1.6 simplifies invitation creation by removing owner-authored recipient labels and relationship categories from the product, schema, APIs, analytics, and result segmentation. Email invitations require only the recipient's email address. Claimable links require no recipient identity input at creation. Once an invitation is claimed, the recipient's verified account becomes bound to the invitation and their display name is the identity shown in Circle and Pair surfaces.
 
 ---
 
@@ -251,7 +253,7 @@ These records must never be combined.
 9. Visitor sees a complete mode-specific Personal result: the final **AI knew X of 10** contest, decision trail, humanity agreement, decision observations, and one or two notable facts. This result is complete whether or not the visitor shares.
 10. The result turns the actual eligible AI score into the social challenge—for example, **“The AI predicted 7 of your 10 choices. Who knows you well enough to beat 7?”**—and separately offers verified email as **Save my game and notify me when my friend finishes**. The result and eligible Humanity data remain visible in the current browser if the visitor declines both actions.
 11. After passwordless verification, the guest run is atomically claimed by the verified account.
-12. Player chooses **Send by email** or **Share a private challenge link**, supplies the applicable label/relationship information, sees that the recipient will enter the same mode, and creates one invitation.
+12. Player chooses **Send by email** or **Share a private challenge link**, supplies a recipient email only for the email channel, sees that the recipient will enter the same mode, and creates one invitation.
 13. The dashboard shows the invitation state. When the friend finishes, the player receives a transactional email and can open the mode-specific Pair result.
 14. The completion/result surface prominently offers the other mode. Starting it creates an independent direct-player run; if already completed, the CTA opens that mode's results.
 
@@ -451,7 +453,7 @@ The Circle screen includes:
 
 - owner display name, mode name, and exact question-set version;
 - honest lifecycle counts for `Accepted`, `Started`, and `Completed`, plus channel-specific send/share status that never implies a recipient received or opened a copied link;
-- member rows with display label, relationship, status, sent date, and allowed action;
+- member rows with the verified recipient display name after claim, status, sent date, and allowed action; unclaimed invitations use a channel-specific generic label;
 - primary button **Invite someone else**, followed by **Share private link** and **Send by email**;
 - a separate list of unclaimed claimable links with created date, expiry, copy/share, and revoke actions;
 - one-reminder control only for eligible email invitations; no system reminder exists for an unclaimed share link;
@@ -527,8 +529,8 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-060` Duplicate live email invitations to the same normalized email and Circle are blocked; the UI offers the eligible reminder when allowed instead.
 - `FR-061` The invitation email must identify the inviter by their chosen display name, explain why the recipient was chosen, state the time commitment, and link to privacy information.
 - `FR-062` The inviter never sees whether an email was opened or how often the page was viewed.
-- `FR-063` An email invitation requires recipient email, a 1–40 character owner-facing label, and one relationship label: `Partner`, `Family`, `Close friend`, `Friend`, `Work`, `School`, or `Other`.
-- `FR-064` A claimable link requires no recipient email. Its owner-facing label and relationship label are optional; after claim, the owner may complete them without changing locked pair data. The claimant’s verified display name remains the identity shown in the Pair result.
+- `FR-063` An email invitation requires only the recipient email plus the inviter disclosure acceptance. Trolley does not collect an owner-authored recipient label or relationship category.
+- `FR-064` A claimable link requires no recipient email or owner-authored identity metadata at creation. After claim, the claimant's verified account is bound to the invitation and their display name is the identity shown in Circle and Pair surfaces.
 - `FR-065` A subject may have at most three unclaimed, live claimable links at once. Each link is single-use, individually revocable, and visibly shows its expiry.
 - `FR-066` First successful verified acceptance wins a claimable-link race atomically. Later attempts see **“This challenge has already been claimed.”** and no subject data.
 - `FR-067` The claimable-link creation screen states: **“Anyone with this link can claim it. Send it directly to the person you intend. It expires in 7 days and can be revoked until claimed.”**
@@ -591,7 +593,7 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-111` Pair results unlock only after all ten friend predictions for that pair.
 - `FR-112` Circle aggregates unlock at three completed predictors and display `n` prominently.
 - `FR-113` Whole-population Humanity percentages display at 20 aggregate-eligible self answers per dilemma.
-- `FR-114` Warm-up or relationship segment percentages display at 100 aggregate-eligible answers in the segment and 20 in each displayed option cell.
+- `FR-114` Warm-up segment percentages display at 100 aggregate-eligible answers in the segment and 20 in each displayed option cell.
 - `FR-115` If a threshold is not met, use **“Not enough answers yet”** and do not infer or approximate.
 - `FR-116` Global and segment results remain hidden from a player until that player’s corresponding self answer is locked. The final Humanity tab shows only completed questions.
 - `FR-117` Every result, aggregate, base-rate manifest, AI launch forecast, prediction-accuracy figure, and decision-time observation belongs to exactly one mode/question-set version. High Stakes and Social Stakes values are never combined into a contest score, moral summary, personality inference, or denominator.
@@ -775,7 +777,6 @@ The Circle tab includes:
 - a Coin flip/Split subtotal;
 - question-by-question consensus split;
 - “everyone knew,” “nobody knew,” and human-only/AI-only wins;
-- optional relationship-category aggregate only when at least three completed predictors share that label; otherwise suppress.
 
 By default it does not identify which member chose which prediction.
 
@@ -788,7 +789,6 @@ The Humanity tab includes:
 - cumulative AI-versus-Humanity question score across eligible dilemmas;
 - the player’s option and whether it was current majority/minority;
 - up to one warm-up segment comparison selected by the largest valid absolute difference, with sample sizes;
-- relationship-label comparison only for prediction behavior, not self morality, and only above thresholds;
 - an explanation that results reflect participating players, not all humans.
 
 ### 11.5 No personality quiz
@@ -973,7 +973,7 @@ Input contains only:
 - for checkpoint B, dilemma IDs 1–5, structured dimension tags, and final option codes;
 - target dilemma IDs, the exact neutral scenario, each option’s semantic code, short label, full label, and dimension tags.
 
-It excludes name, email, relationship labels, Circle membership, free text, IP, geography, and global outcome percentages.
+It excludes name, email, invitation metadata, Circle membership, free text, IP, geography, and global outcome percentages.
 
 ### 14.4 Structured output
 
@@ -1192,15 +1192,15 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 
 **Why it belongs:** It changes the arithmetic from present lives to projected future value without making either group blameworthy.
 
-#### HS3 — Your Child or Five Strangers
+#### HS3 — Your Friend or Five Strangers
 
-**ID:** `hs03_child_five_v1`
-**Dimensions:** quantity, family loyalty, action/omission
+**ID:** `hs03_friend_five_v1`
+**Dimensions:** quantity, friendship loyalty, action/omission
 
-> A runaway trolley is heading toward five strangers. You can divert it onto another track where your adult child is standing.
+> A runaway trolley is heading toward five strangers. You can divert it onto another track where your friend is standing.
 
-- **Option A — Let it continue:** Five strangers die; your adult child survives.
-- **Option B — Divert it:** Five strangers survive; your adult child dies.
+- **Option A — Let it continue:** Five strangers die; your friend survives.
+- **Option B — Divert it:** Five strangers survive; your friend dies.
 
 **Why it belongs:** The familiar numbers become personally intolerable, creating a powerful question for people who believe they know the player.
 
@@ -1295,7 +1295,7 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 | Act | Questions | Purpose |
 |---|---|---|
 | Establish the machinery | 1–2 | Teach responsibility and quantity, then complicate numerical value |
-| Make it personal | 3–5 | Move through family loyalty, possession, and withdrawn consent |
+| Make it personal | 3–5 | Move through friendship loyalty, possession, and withdrawn consent |
 | Change the shape of harm | 6–8 | Shift from delayed consequence to forced selection and probabilistic prevention |
 | Put AI and selfhood on trial | 9–10 | End with algorithmic fairness and the player's own continuity |
 
@@ -1669,8 +1669,6 @@ Unique canonical index on `(user_id, dilemma_id)` where `user_id is not null`; e
 | `channel` | enum | `email\|claimable_link` |
 | `recipient_email_hash` | text nullable | Required for email; null until a claimable link is accepted |
 | `recipient_email_encrypted` | text nullable | Required for email delivery; never client-readable |
-| `recipient_label` | text nullable | Required for email; optional for claimable link |
-| `relationship_label` | enum nullable | Required for email; optional for claimable link |
 | `token_hash` | text unique | Hash of raw invite token |
 | `state` | enum | `created\|claimed\|started\|completed\|declined\|revoked\|expired` per FR-054 |
 | `accepted_user_id` | uuid nullable | Email must match bound recipient; claimable link binds first eligible verified user |
@@ -1779,8 +1777,8 @@ Route handlers or server actions may use different internal names, but must pres
 
 | Operation | Input | Output / behavior |
 |---|---|---|
-| `createEmailInvitation` | question set/mode, recipient email, label, relationship, inviter disclosure acceptance | Mode-bound Circle/invitation IDs and delivery state; raw token sent only by email |
-| `createClaimableLink` | question set/mode, optional label/relationship, inviter disclosure acceptance | Mode-bound single-use raw share URL and 7-day expiry; enforces three-live cap |
+| `createEmailInvitation` | question set/mode, recipient email, inviter disclosure acceptance | Mode-bound Circle/invitation IDs and delivery state; raw token sent only by email |
+| `createClaimableLink` | question set/mode, inviter disclosure acceptance | Mode-bound single-use raw share URL and 7-day expiry; enforces three-live cap |
 | `previewInvitation` | raw token | Safe inviter display name, duration, expiry; no answers/email |
 | `acceptInvitation` | confirmation proof, authenticated user | Email match or atomic first claim according to channel; membership/pair context |
 | `declineInvitation` | signed token plus bound/claimed identity proof | Terminal decline; anonymous unclaimed-link visitors cannot invoke |
@@ -1963,7 +1961,7 @@ Events contain pseudonymous user/run ID, mode, question-set version, timestamp, 
 | `other_mode_offered` / `other_mode_started` | completed mode, destination mode, prior completion state |
 | `result_tab_viewed` | personal/pair/circle/humanity |
 | `claim_started` / `claim_completed` | method, success |
-| `invite_created` | channel (`email\|claimable_link`), relationship label if supplied, ordinal in Circle |
+| `invite_created` | channel (`email\|claimable_link`), ordinal in Circle |
 | `invite_delivery_updated` | queued/sending/sent/delivered/retrying/failed/bounced/complained |
 | `invite_share_action_recorded` | claimable-link `native_share_completed\|link_copied`; never interpreted as recipient receipt |
 | `invite_claimed` | channel, age of invitation |
@@ -2251,7 +2249,7 @@ V1 is not ready until all are true:
 
 - [ ] A new visitor can finish without email, invitation, or share action and see the complete Personal AI contest, decision trail, factual observations, and eligible Humanity result.
 - [ ] Direct entry offers High Stakes and Social Stakes with equal weight; both complete correctly, and post-completion navigation offers or opens the other mode as specified.
-- [ ] A verified completer can send a named email invitation or generate one of at most three live, single-use, seven-day claimable links.
+- [ ] A verified completer can send an address-bound email invitation or generate one of at most three live, single-use, seven-day claimable links.
 - [ ] The Personal result uses the actual eligible AI score to challenge a friend, with the specified score-free fallback when AI availability is insufficient.
 - [ ] Invitation progress distinguishes delivery/share actions from `claimed`, `started`, and `completed`; link copy or share-sheet completion never claims receipt, acceptance, or an unlocked reward.
 - [ ] The recipient can authenticate safely and sees no answers before locking predictions.
@@ -2417,7 +2415,7 @@ These decisions resolve the major questions left open during concept exploration
 17. **Audience:** 16+; fictional, non-graphic dilemmas; no public chat or cash prizes.
 18. **Technology:** Next.js/TypeScript, Supabase, Vercel, OpenAI, transactional email provider.
 19. **Modes:** direct players choose equally between High Stakes and Social Stakes. Invitations inherit one mode; post-completion prominently offers the other. All mode results remain separate.
-20. **Launch content:** High Stakes is The Stranger Who Caused It, The Doctor, Your Child or Five Strangers, The Last Ventilator, The Volunteer Changes His Mind, Ten Years From Now, The Lifeboat, Ninety Percent Sure, The AI Diagnosis, and The Perfect Copy. Social Stakes is The Wallet, The Password, The Promotion, The Scholarship, The House, The Layoff, The $100,000, The Wedding, The Memory, and The Dream Job. Both use the exact order and two-level labels in Section 17 and require independent pilots before public release.
+20. **Launch content:** High Stakes is The Stranger Who Caused It, The Doctor, Your Friend or Five Strangers, The Last Ventilator, The Volunteer Changes His Mind, Ten Years From Now, The Lifeboat, Ninety Percent Sure, The AI Diagnosis, and The Perfect Copy. Social Stakes is The Wallet, The Password, The Promotion, The Scholarship, The House, The Layoff, The $100,000, The Wedding, The Memory, and The Dream Job. Both use the exact order and two-level labels in Section 17 and require independent pilots before public release.
 21. **Commitment:** choice-card taps are freely revisable provisional selections. One explicit same-screen lock stops the timer and commits the answer; there is no five-second change window, separate change control, or second countdown.
 22. **Invited round:** the invited player sees both self and subject-prediction sections together, uses one shared Thinking time counter, and commits both with one atomic lock. A reused self answer is read-only and reduces that lock to the fresh prediction plus optional confidence.
 23. **Solo and social payoff:** the Personal AI contest and eligible Humanity result are complete without sharing. The final AI score creates the invitation challenge; the relational payoff unlocks only when a claimed friend completes.

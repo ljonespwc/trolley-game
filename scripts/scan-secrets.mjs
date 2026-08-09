@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const trackedFiles = execFileSync("git", ["ls-files", "-z"], {
   encoding: "utf8",
@@ -16,8 +16,11 @@ const secretPatterns = [
 ];
 
 const findings = [];
+let scannedFileCount = 0;
 for (const file of trackedFiles) {
+  if (!existsSync(file)) continue;
   const buffer = readFileSync(file);
+  scannedFileCount += 1;
   if (buffer.includes(0)) continue;
   const text = buffer.toString("utf8");
   if (secretPatterns.some((pattern) => pattern.test(text))) findings.push(file);
@@ -28,4 +31,4 @@ if (findings.length > 0) {
   process.exit(1);
 }
 
-console.log(`Secret scan passed across ${trackedFiles.length} tracked text/binary paths.`);
+console.log(`Secret scan passed across ${scannedFileCount} tracked text/binary paths.`);

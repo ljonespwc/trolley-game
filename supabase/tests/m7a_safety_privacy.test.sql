@@ -24,13 +24,13 @@ insert into public.circles(id,question_set_id,owner_user_id,subject_user_id,titl
 insert into public.circle_memberships(circle_id,user_id,role,status) values
  ('a3000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000002','owner','active');
 
-insert into public.invitations(id,circle_id,subject_user_id,inviter_user_id,channel,recipient_email_hash,recipient_email_encrypted,recipient_label,relationship_label,token_hash,state,expires_at)
-values('a4000000-0000-4000-8000-000000000001','a3000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000002','a1000000-0000-4000-8000-000000000002','email',repeat('e',64),'cipher','Recipient','Friend',repeat('t',64),'created',now()+interval '30 days');
+insert into public.invitations(id,circle_id,subject_user_id,inviter_user_id,channel,recipient_email_hash,recipient_email_encrypted,token_hash,state,expires_at)
+values('a4000000-0000-4000-8000-000000000001','a3000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000002','a1000000-0000-4000-8000-000000000002','email',repeat('e',64),'cipher',repeat('t',64),'created',now()+interval '30 days');
 create temporary table anonymous_report as select public.create_abuse_report(null,repeat('t',64),'unwanted_invitation',true) id;
 select isnt((select id from anonymous_report),null,'an email recipient can report without exposing account existence');
 select is((select count(*)::integer from public.sender_blocks where blocked_sender_user_id='a1000000-0000-4000-8000-000000000002' and blocker_email_hash=repeat('e',64)),1,'report blocks the exact sender-email relationship');
 select is((select reason from public.email_suppressions where recipient_email_hash=repeat('e',64)),'abuse','abuse block suppresses later non-security email');
-select throws_ok($$insert into public.invitations(circle_id,subject_user_id,inviter_user_id,channel,recipient_email_hash,recipient_email_encrypted,recipient_label,relationship_label,token_hash,state,expires_at) values('a3000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000002','a1000000-0000-4000-8000-000000000002','email',repeat('e',64),'cipher2','Recipient','Friend',repeat('u',64),'created',now()+interval '30 days')$$,'42501','invitation unavailable','blocked email relationship cannot be bypassed');
+select throws_ok($$insert into public.invitations(circle_id,subject_user_id,inviter_user_id,channel,recipient_email_hash,recipient_email_encrypted,token_hash,state,expires_at) values('a3000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000002','a1000000-0000-4000-8000-000000000002','email',repeat('e',64),'cipher2',repeat('u',64),'created',now()+interval '30 days')$$,'42501','invitation unavailable','blocked sender-recipient pair cannot be bypassed');
 
 insert into public.invitations(id,circle_id,subject_user_id,inviter_user_id,channel,token_hash,state,expires_at)
 values('a4000000-0000-4000-8000-000000000002','a3000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000002','a1000000-0000-4000-8000-000000000002','claimable_link',repeat('v',64),'created',now()+interval '7 days');
@@ -57,8 +57,8 @@ insert into public.play_runs(id,question_set_id,guest_session_id,entry_type,stat
  ('a2000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','a9000000-0000-4000-8000-000000000001','direct','completed',10,now()-interval '30 days');
 insert into public.self_responses(play_run_id,guest_session_id,dilemma_id,dilemma_version,source_context,initial_option,final_option,idempotency_key)
 values('a2000000-0000-4000-8000-000000000001','a9000000-0000-4000-8000-000000000001','hs01_stranger_caused_v1',1,'direct','A','A','a5000000-0000-4000-8000-000000000001');
-insert into public.invitations(id,circle_id,subject_user_id,inviter_user_id,channel,recipient_email_hash,recipient_email_encrypted,recipient_label,relationship_label,token_hash,state,expires_at,revoked_at)
-values('a4000000-0000-4000-8000-000000000004','a3000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000002','a1000000-0000-4000-8000-000000000002','email',repeat('r',64),'oldcipher','Old','Other',repeat('x',64),'revoked',now()-interval '100 days',now()-interval '91 days');
+insert into public.invitations(id,circle_id,subject_user_id,inviter_user_id,channel,recipient_email_hash,recipient_email_encrypted,token_hash,state,expires_at,revoked_at)
+values('a4000000-0000-4000-8000-000000000004','a3000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000002','a1000000-0000-4000-8000-000000000002','email',repeat('r',64),'oldcipher',repeat('x',64),'revoked',now()-interval '100 days',now()-interval '91 days');
 insert into public.email_events(user_id,message_type,recipient_email_hash,status,created_at) values('a1000000-0000-4000-8000-000000000002','old_notice',repeat('o',64),'sent',now()-interval '91 days');
 select lives_ok($$select public.run_retention('a1000000-0000-4000-8000-000000000001','scheduled retention test')$$,'allowlisted retention completes');
 select is((select count(*)::integer from public.guest_sessions where id='a9000000-0000-4000-8000-000000000001'),0,'expired unclaimed guest is deleted');

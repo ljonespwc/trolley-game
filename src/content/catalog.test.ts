@@ -13,7 +13,7 @@ import { validateContentCatalog } from "./validate";
 const EXPECTED_HIGH_STAKES_ORDER = [
   "hs01_stranger_caused_v1",
   "hs02_doctor_v1",
-  "hs03_child_five_v1",
+  "hs03_friend_five_v1",
   "hs04_last_ventilator_v1",
   "hs05_volunteer_withdraws_v1",
   "hs06_ten_years_v1",
@@ -92,7 +92,7 @@ describe("Trolley V1 content catalog", () => {
     }
   });
 
-  it("matches every player-facing content field to PRD v1.5", () => {
+  it("matches every player-facing content field to PRD v1.6", () => {
     const prd = readFileSync("trolley-v1-prd.md", "utf8").replaceAll("**", "");
 
     for (const question of CONTENT_CATALOG.warmupBank.questions) {
@@ -128,7 +128,7 @@ describe("Trolley V1 content catalog", () => {
       warmupBank:
         "fed1ed68f3ad4a3b595bb1a58e9ae3cbc4be9c480878fbab9ae18140b53b0eb7",
       highStakes:
-        "049918b07be0cd8a79aaf0d0aa9ad2d14df83a3efd0073b10b0db5614e94d518",
+        "c4c0b72ea32f228070d7f3464d10ced68ef1254c7bba43ab1de74d79e4173a80",
       socialStakes:
         "ef59a2f55fb92572429eec3dff7c0ea1d9ace002725dc5e5959e4109878ec1a8",
     });

@@ -47,7 +47,7 @@ test("core direct play is keyboard-operable, non-color-only, stable, quiet, and 
   await choice.focus();
   await page.keyboard.press("Space");
   await expect(choice).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeVisible();
+  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
   await page.getByRole("button", { name: "Lock it in" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Next dilemma" })).toBeVisible();

@@ -9,6 +9,14 @@ import { FactualResult } from "./factual-result";
 const set = CONTENT_CATALOG.questionSets[0];
 const answers = set.dilemmas.map((dilemma) => ({ dilemma, finalOption: "A" as const, responseMs: 1_000 }));
 
+function readableText(html: string) {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&(?:#x27|apos);/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function score(aiEligible: number): PersonalScoreSummary {
   return {
     snapshotId: "snapshot",
@@ -31,19 +39,28 @@ function score(aiEligible: number): PersonalScoreSummary {
 }
 
 describe("complete solo result content", () => {
-  it("renders raw score, evidence, score-powered challenge, Humanity access, and non-gating copy", () => {
+  it("renders the visual result summary, shared scenario assets, challenge, and clear next steps", () => {
     const html = renderToStaticMarkup(<FactualResult answers={answers} modeSlug={set.slug} modeTitle={set.title} score={score(10)} />);
-    expect(html).toContain("The AI predicted 7 of 10 choices");
-    expect(html).toContain("Who knows you well enough to beat 7?");
-    expect(html).toContain("Why am I seeing this?");
+    expect(readableText(html)).toContain("The AI predicted 7 of 10");
+    expect(html).toContain("Who knows you better than AI?");
+    expect(html).toContain("try to beat the AI’s 7-of-10 score");
+    expect(html).toContain("Invite a Friend");
+    expect(html).toContain("How Others Voted");
+    expect(html).toContain("Save Your Results");
+    expect(html).toContain("Play Social Stakes");
     expect(html).toContain(`/humanity/${set.slug}`);
-    expect(html).toContain("Sharing is optional. It does not unlock or change your result.");
-    expect(html).toContain("No identity, invitation, email, link copy, or share action is required.");
+    expect((html.match(/data-asset-kind="placeholder"/g) ?? [])).toHaveLength(10);
+    expect(html).not.toContain("Question and full choices");
+    expect(html).not.toContain("A few things you chose");
+    expect(html).not.toContain("This factual trail is saved");
+    expect(html).not.toContain("Review Social Stakes");
+    expect(html).not.toContain("href=\"#personal-result\"");
   });
 
-  it("uses the exact score-free challenge when fewer than eight predictions are eligible", () => {
+  it("uses score-free challenge copy when fewer than eight predictions are eligible", () => {
     const html = renderToStaticMarkup(<FactualResult answers={answers} modeSlug={set.slug} modeTitle={set.title} score={score(0)} />);
-    expect(html).toContain("Who knows your choices better than AI does?");
-    expect(html).not.toContain("Who knows you well enough to beat");
+    expect(html).toContain("No eligible AI predictions were created for this run.");
+    expect(html).toContain("see how well they really know you");
+    expect(html).not.toContain("try to beat the AI’s");
   });
 });

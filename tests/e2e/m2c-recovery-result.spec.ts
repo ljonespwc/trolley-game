@@ -14,9 +14,8 @@ async function startRun(page: Page, setSlug: string, modeTitle: string) {
 async function lockQuestion(page: Page, question: number) {
   await expect(page.getByText(`Question ${question} of 10`, { exact: true }).first()).toBeVisible();
   await page.locator('[data-semantic-option]').first().click();
-  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeVisible();
+  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
   await page.getByRole("button", { name: "Lock it in" }).click();
-  await expect(page.getByText("Choice locked.", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
   await page.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" }).click();
   if (question < 10) await expect(page.getByText(`Question ${question + 1} of 10`, { exact: true }).first()).toBeVisible();
@@ -34,22 +33,22 @@ test("guest recovers question six and reaches a no-email AI-unavailable result",
 
   await expect(page.getByText("Question 6 of 10", { exact: true }).first()).toBeVisible();
   await page.locator('[data-semantic-option]').nth(1).click();
-  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeVisible();
+  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
   await page.waitForTimeout(1100);
   await page.reload();
-  await expect(page.getByText("Provisional choice restored.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Provisional choice restored.", { exact: true })).toBeAttached();
   await expect(page.locator('[aria-pressed="true"]')).toHaveCount(1);
   expect(await page.locator("[class*='timer'] strong").textContent()).not.toBe("0:00");
 
   await page.goto("/");
   await page.goBack();
   await expect(page.getByText("Question 6 of 10", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Provisional choice restored.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Provisional choice restored.", { exact: true })).toBeAttached();
 
   const reopened = await context.newPage();
   await reopened.goto("/play/high-stakes-v1");
   await expect(reopened.getByText("Question 6 of 10", { exact: true }).first()).toBeVisible();
-  await expect(reopened.getByText("Provisional choice restored.", { exact: true })).toBeVisible();
+  await expect(reopened.getByText("Provisional choice restored.", { exact: true })).toBeAttached();
   await reopened.close();
 
   await context.setOffline(true);
@@ -62,10 +61,10 @@ test("guest recovers question six and reaches a no-email AI-unavailable result",
   await expect(page.getByText("Question 7 of 10", { exact: true }).first()).toBeVisible();
 
   await page.locator('[data-semantic-option]').first().click();
-  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeVisible();
+  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
   const duplicate = await context.newPage();
   await duplicate.goto("/play/high-stakes-v1");
-  await expect(duplicate.getByText("Provisional choice restored.", { exact: true })).toBeVisible();
+  await expect(duplicate.getByText("Provisional choice restored.", { exact: true })).toBeAttached();
   await page.getByRole("button", { name: "Lock it in" }).click();
   await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
   await page.getByRole("button", { name: "Next dilemma" }).click();

@@ -16,7 +16,7 @@ export async function GET() {
       .eq("subject_user_id", user.id)),
     requireData(service.from("circle_memberships").select("circle_id,role,status,named_sharing_consent,consent_version,consented_at,joined_at,left_at")
       .eq("user_id", user.id)),
-    requireData(service.from("invitations").select("id,circle_id,channel,state,recipient_label,relationship_label,accepted_user_id,expires_at,sent_at,claimed_at,started_at,completed_at,declined_at,revoked_at,created_at")
+    requireData(service.from("invitations").select("id,circle_id,channel,state,accepted_user_id,expires_at,sent_at,claimed_at,started_at,completed_at,declined_at,revoked_at,created_at")
       .or(`subject_user_id.eq.${user.id},accepted_user_id.eq.${user.id}`)),
     requireData(service.from("friend_predictions").select("circle_id,invitation_id,subject_user_id,predictor_user_id,dilemma_id,dilemma_version,predicted_option,selection_change_count,locked_at")
       .or(`subject_user_id.eq.${user.id},predictor_user_id.eq.${user.id}`)),

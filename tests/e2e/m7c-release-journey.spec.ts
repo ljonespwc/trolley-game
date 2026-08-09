@@ -25,7 +25,8 @@ async function signIn(page: Page, email: string, name: string, next: string) {
   const message = await getMail(email, /Trolley sign-in code/);
   const code = `${message.Text}${message.HTML}`.match(/\b\d{6}\b/)?.[0];
   expect(code).toBeTruthy();
-  await page.getByLabel("Verification code").fill(code!);
+  await page.getByLabel("Digit 1 of 6").click();
+  await page.keyboard.type(code!);
   await page.getByRole("button", { name: "Accept and continue" }).click();
   await expect(page).toHaveURL(new RegExp(`${next.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
 }
@@ -72,8 +73,6 @@ async function seedCircleDepth(client: SupabaseClient, ownerEmail: string, stamp
       subject_user_id: owner.id,
       inviter_user_id: owner.id,
       channel: "claimable_link",
-      recipient_label: `Release P${index}`,
-      relationship_label: "Friend",
       token_hash: createHash("sha256").update(`${stamp}:${index}`).digest("hex"),
       state: "completed",
       accepted_user_id: userId,
@@ -114,7 +113,7 @@ test("one release-shaped journey reaches Pair, recursive sharing, Circle control
   await signIn(page, ownerEmail, "Alex", "/play/high-stakes-v1");
   await page.goto("/invite/new/high-stakes-v1");
   await page.getByRole("checkbox", { name: /I understand/ }).check();
-  await page.getByRole("button", { name: "Create private invitation" }).click();
+  await page.getByRole("button", { name: "Create Private Link" }).click();
   const invitePath = invitationPath(await page.locator('a[href^="mailto:"]').getAttribute("href") ?? "");
 
   const recipientContext = await browser.newContext();

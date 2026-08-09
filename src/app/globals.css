@@ -10,7 +10,8 @@
   --paper-300: #aaa99f;
   --coral-400: #ff6a4e;
   --amber-300: #f4c95d;
-  --focus: #70e8f1;
+  --cyan-300: #70e8f1;
+  --focus: var(--cyan-300);
   --line-subtle: rgb(255 249 235 / 13%);
   --line-strong: rgb(255 249 235 / 25%);
   --font-display: ui-rounded, "Arial Rounded MT Bold", "Avenir Next", sans-serif;

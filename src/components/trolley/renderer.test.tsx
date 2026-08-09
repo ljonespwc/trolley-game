@@ -15,10 +15,18 @@ describe("Trolley content renderers", () => {
       <AppShell accountControl={{ href: "/circles", label: "Circles / Lance" }}><main /></AppShell>,
     );
     const focused = renderToStaticMarkup(<AppShell minimal><main /></AppShell>);
+    const publicShell = renderToStaticMarkup(<AppShell><main /></AppShell>);
+    const resultsHub = renderToStaticMarkup(<AppShell currentPageLabel="All Results"><main /></AppShell>);
+    const focusedFlow = renderToStaticMarkup(<AppShell hideNavigation><main /></AppShell>);
     expect(signedIn).toContain("Circles / Lance");
     expect(signedIn).toContain('href="/circles"');
     expect(focused).toContain("Playing");
     expect(focused).not.toContain("/circles");
+    expect(publicShell).toContain('href="/results"');
+    expect(publicShell).toContain("All Results");
+    expect(resultsHub).toContain('aria-current="page"');
+    expect(resultsHub).not.toContain('href="/results"');
+    expect(focusedFlow).not.toContain("All Results");
   });
 
   it("renders every exact dilemma from both versioned modes with one placeholder contract", () => {

@@ -13,13 +13,9 @@ import { loadInvitationPreview } from "@/lib/invitations/data";
 import { featureEnabled } from "@/lib/operations/controls";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 import { consumeRateLimit } from "@/lib/security/rate-limit";
-import { normalizeVisibleText } from "@/lib/security/text";
-
-const relationships = ["Partner", "Family", "Close friend", "Friend", "Work", "School", "Other"] as const;
 const createSchema = z.object({
   setSlug: z.string(), channel: z.enum(["email", "claimable_link"]), token: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
   idempotencyKey: z.uuid(), disclosure: z.literal("accepted"), email: z.union([z.email().max(254), z.literal("")]),
-  recipientLabel: z.string().trim().max(40), relationship: z.union([z.enum(relationships), z.literal("")]),
 });
 
 async function verified() {
@@ -42,20 +38,17 @@ export async function createInvitationAction(formData: FormData): Promise<never>
   if (!parsed.success) redirect(`/invite/new/${encodeURIComponent(fallback)}?error=invalid`);
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === parsed.data.setSlug);
   if (!set) redirect("/results");
-  if (parsed.data.channel === "email" && (!parsed.data.email || !parsed.data.recipientLabel || !parsed.data.relationship))
+  if (parsed.data.channel === "email" && !parsed.data.email)
     redirect(`/invite/new/${set.slug}?error=email_fields`);
   if (parsed.data.channel === "email" && normalizeEmail(parsed.data.email) === normalizeEmail(user.email!))
     redirect(`/invite/new/${set.slug}?error=unavailable`);
   const service = createServiceClient();
   if (!await featureEnabled(service, "invitations")) redirect(`/invite/new/${set.slug}?error=unavailable`);
   const email = parsed.data.channel === "email" ? parsed.data.email : null;
-  const recipientLabel = normalizeVisibleText(parsed.data.recipientLabel, 40);
   const { data, error } = await service.rpc("create_invitation", {
     p_user_id: user.id, p_question_set_id: QUESTION_SET_DATABASE_IDS[set.mode], p_channel: parsed.data.channel,
     p_recipient_email_hash: email ? hashEmail(email) : null,
     p_recipient_email_encrypted: email ? encryptEmail(email) : null,
-    p_recipient_label: recipientLabel || null,
-    p_relationship_label: parsed.data.relationship || null,
     p_token_hash: hashInvitationToken(parsed.data.token), p_idempotency_key: parsed.data.idempotencyKey,
     p_disclosure_policy_version: "pair-mutual-v1",
   });
@@ -141,17 +134,6 @@ export async function sendReminderAction(formData: FormData): Promise<never> {
     await service.from("email_events").insert({ user_id: user.id, invitation_id: invitationId, message_type: "reminder", recipient_email_hash: invitation.recipient_email_hash, status: "failed", attempt: 1, failed_at: new Date().toISOString() });
   }
   redirect(`/circle/${encodeURIComponent(setSlug)}?reminder=1`);
-}
-
-export async function updateInvitationLabelAction(formData: FormData): Promise<never> {
-  await assertSameOrigin(); const user = await verified(); const invitationId = String(formData.get("invitationId") ?? "");
-  const setSlug = String(formData.get("setSlug") ?? ""); const label = normalizeVisibleText(String(formData.get("recipientLabel") ?? ""), 40);
-  const relationship = String(formData.get("relationship") ?? "");
-  if (label.length < 1 || label.length > 40 || !relationships.includes(relationship as typeof relationships[number]))
-    redirect(`/circle/${encodeURIComponent(setSlug)}?error=label`);
-  await createServiceClient().from("invitations").update({ recipient_label: label, relationship_label: relationship })
-    .eq("id", invitationId).eq("subject_user_id", user.id).eq("channel", "claimable_link").in("state", ["claimed", "started", "completed"]);
-  redirect(`/circle/${encodeURIComponent(setSlug)}?label=1`);
 }
 
 export async function startInvitedPlayAction(formData: FormData): Promise<never> {

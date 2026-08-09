@@ -40,7 +40,8 @@ export function WarmupFlow({
         return;
       }
       setAcknowledged(semanticOption);
-      window.setTimeout(() => router.refresh(), 350);
+      await new Promise((resolve) => window.setTimeout(resolve, 350));
+      router.refresh();
     });
   }
 

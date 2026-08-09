@@ -45,8 +45,6 @@ test("30-way local reference load preserves lock writes, invitation previews, an
     p_channel: "claimable_link",
     p_recipient_email_hash: null,
     p_recipient_email_encrypted: null,
-    p_recipient_label: "Load recipient",
-    p_relationship_label: "Friend",
     p_token_hash: tokenHash,
     p_idempotency_key: randomUUID(),
     p_disclosure_policy_version: "pair-mutual-v1",

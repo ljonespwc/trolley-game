@@ -45,9 +45,9 @@ insert into public.circle_memberships(circle_id,user_id,role,status) values
  ('e3000000-0000-4000-8000-000000000001','e1000000-0000-4000-8000-000000000001','owner','active'),
  ('e3000000-0000-4000-8000-000000000002','e1000000-0000-4000-8000-000000000007','owner','active');
 
-insert into public.invitations(id,circle_id,subject_user_id,inviter_user_id,channel,token_hash,state,accepted_user_id,acceptance_policy_version,relationship_label,expires_at,claimed_at,started_at,completed_at)
+insert into public.invitations(id,circle_id,subject_user_id,inviter_user_id,channel,token_hash,state,accepted_user_id,acceptance_policy_version,expires_at,claimed_at,started_at,completed_at)
 select ('e4000000-0000-4000-8000-'||lpad(n::text,12,'0'))::uuid,'e3000000-0000-4000-8000-000000000001','e1000000-0000-4000-8000-000000000001','e1000000-0000-4000-8000-000000000001','claimable_link',repeat(n::text,64),'completed',
- ('e1000000-0000-4000-8000-'||lpad((n+1)::text,12,'0'))::uuid,'pair-mutual-v1',case when n<=3 then 'Friend'::public.relationship_label else 'Other'::public.relationship_label end,
+ ('e1000000-0000-4000-8000-'||lpad((n+1)::text,12,'0'))::uuid,'pair-mutual-v1',
  now()+interval '1 day',now(),now(),now() from generate_series(1,5) n;
 insert into public.circle_memberships(circle_id,user_id,source_invitation_id,role,status)
 select 'e3000000-0000-4000-8000-000000000001',i.accepted_user_id,i.id,'predictor','active' from public.invitations i where i.circle_id='e3000000-0000-4000-8000-000000000001';

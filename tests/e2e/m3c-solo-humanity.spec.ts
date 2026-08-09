@@ -32,11 +32,11 @@ test("locked direct reveal survives refresh and unlocks only threshold-safe Huma
   test.skip(testInfo.project.name !== "desktop-chrome", "desktop reveal contract only");
   await reachFirstQuestion(page);
   await page.locator("[data-semantic-option]").first().click();
-  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeVisible();
+  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
   await page.getByRole("button", { name: "Lock it in" }).click();
   await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
   await expect(page.getByText("The AI couldn’t lock a prediction for this round.", { exact: true })).toBeVisible();
-  await expect(page.getByText("No eligible AI predictions so far.", { exact: true })).toBeVisible();
+  await expect(page.getByText(/eligible choices so far|No eligible AI predictions so far/)).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
   await page.getByRole("button", { name: "Next dilemma" }).click();

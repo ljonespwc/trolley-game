@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.3
+**Version:** 1.4
 **Date:** August 8, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.5](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.6](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---
@@ -46,7 +46,7 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 
 | Milestone | User-visible outcome | Depends on | Exit summary |
 |---|---|---|---|
-| M0A — Two-mode content contract | Both exact ten-question modes and the shared warm-up bank are buildable | None | Typed manifests match PRD v1.5 and placeholder rules |
+| M0A — Two-mode content contract | Both exact ten-question modes and the shared warm-up bank are buildable | None | Typed manifests match PRD v1.6 and placeholder rules |
 | M0B — Content and final-art release gate | Both modes have pilot base rates and twenty approved setup-only assets | M1C; may run alongside later build | Both pilots and the final art manifest pass release review |
 | M1A — Project and environment foundation | The product has a reproducible local environment and production-shaped provider boundaries | M0A | App, local database, checks, configuration, and live-AI/local-email boundaries run safely |
 | M1B — Data, authorization, and content foundation | Versioned content and protected records have a stable source of truth | M1A | Migrations, seed, indexes, RLS skeleton, and content validation pass |
@@ -85,7 +85,7 @@ The critical path is:
 
 **Required work:**
 
-- Encode the exact High Stakes and Social Stakes orders, IDs, scenarios, short labels, full labels, dimensions, and mode metadata from PRD v1.5.
+- Encode the exact High Stakes and Social Stakes orders, IDs, scenarios, short labels, full labels, dimensions, and mode metadata from PRD v1.6.
 - Encode the shared ten-question warm-up bank and its version separately from either question set.
 - Validate that each mode has exactly ten unique ordered dilemmas and that every choice has a stable semantic code plus both label levels.
 - Establish one coded 16:9 development placeholder contract for all twenty dilemmas.
@@ -359,6 +359,7 @@ The critical path is:
 **Required work:**
 
 - Create the mode-specific Personal Circle on first invite and support explicit email/link channel choice.
+- Keep invitation input minimal: email requires only the recipient address, while a claimable link requires no recipient identity metadata. Use the verified recipient display name only after claim.
 - Disclose the inherited mode before creation, bind it through the exact question-set version, repeat it on preview/acceptance, and prevent in-invitation switching.
 - Implement high-entropy hashed tokens, channel bindings, `created → claimed → started → completed` lifecycle, expiry, revocation, decline, reminder, and replacement rules.
 - Enforce email-address binding, atomic first eligible claim, self/duplicate prevention, three-live-link cap, and rolling invitation limits under concurrency.
@@ -599,7 +600,7 @@ Use this compact record after every milestone:
 ## Milestone handoff — [ID and name]
 
 - Status: Implemented / Verified / Blocked
-- PRD version: 1.5
+- PRD version: 1.6
 - Commit or build:
 - Environment:
 - User-visible outcome demonstrated:

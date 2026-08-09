@@ -23,7 +23,7 @@ export default async function ResultsPage() {
     : guest ? await requireData<Array<{ question_set_id: string; status: string; current_position: number }>>(query.eq("guest_session_id", guest.id)) : [];
   const bySet = new Map(runs.map((run) => [run.question_set_id, run]));
   return (
-    <AppShell accountControl={user ? { href: "/account", label: "Account" } : undefined}>
+    <AppShell currentPageLabel="All Results">
       <main className={styles.page}>
         <section className={styles.factualResult} aria-labelledby="results-title">
           <header className={styles.resultHeader}>

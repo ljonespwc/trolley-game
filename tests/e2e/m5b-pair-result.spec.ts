@@ -21,7 +21,8 @@ async function signIn(page: Page, email: string, name: string, next: string) {
   await page.getByRole("button", { name: "Send my code" }).click();
   const mail = await getMail(email, /Trolley sign-in code/);
   const code = `${mail.Text}${mail.HTML}`.match(/\b\d{6}\b/)![0];
-  await page.getByLabel("Verification code").fill(code);
+  await page.getByLabel("Digit 1 of 6").click();
+  await page.keyboard.type(code);
   await page.getByRole("button", { name: "Accept and continue" }).click();
   await expect(page).toHaveURL(new RegExp(`${next.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
 }
@@ -53,7 +54,7 @@ test("a completed Pair is private, symmetric, evidence-backed, and recursive", a
   await signIn(page, ownerEmail, "Alex", "/play/high-stakes-v1");
   await page.goto("/invite/new/high-stakes-v1");
   await page.getByRole("checkbox", { name: /I understand/ }).check();
-  await page.getByRole("button", { name: "Create private invitation" }).click();
+  await page.getByRole("button", { name: "Create Private Link" }).click();
   const invitePath = invitationPath(await page.locator('a[href^="mailto:"]').getAttribute("href") ?? "");
 
   const recipientContext = await browser.newContext();

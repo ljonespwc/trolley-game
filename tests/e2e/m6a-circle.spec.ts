@@ -24,7 +24,8 @@ async function signIn(page: Page, email: string, name: string, next: string) {
   await page.getByRole("button", { name: "Send my code" }).click();
   const mail = await getSignInMail(email);
   const code = `${mail.Text}${mail.HTML}`.match(/\b\d{6}\b/)![0];
-  await page.getByLabel("Verification code").fill(code);
+  await page.getByLabel("Digit 1 of 6").click();
+  await page.keyboard.type(code);
   await page.getByRole("button", { name: "Accept and continue" }).click();
   await expect(page).toHaveURL(new RegExp(`${next.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
 }
@@ -79,7 +80,6 @@ async function seedFiveMemberCircle(client: SupabaseClient, ownerEmail: string, 
       state: "completed",
       accepted_user_id: userId,
       acceptance_policy_version: "pair-mutual-v1",
-      relationship_label: "Friend",
       expires_at: new Date(Date.now() + 86_400_000).toISOString(),
       claimed_at: now,
       started_at: now,

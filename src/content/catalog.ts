@@ -168,24 +168,24 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     dimensionTags: ["quantity", "future impact", "equality", "rescue"],
   }),
   dilemma("high_stakes", {
-    id: "hs03_child_five_v1",
+    id: "hs03_friend_five_v1",
     order: 3,
-    title: "Your Child or Five Strangers",
+    title: "Your Friend or Five Strangers",
     scenario:
-      "A runaway trolley is heading toward five strangers. You can divert it onto another track where your adult child is standing.",
+      "A runaway trolley is heading toward five strangers. You can divert it onto another track where your friend is standing.",
     options: {
       A: choice(
         "A",
         "Let it continue",
-        "Five strangers die; your adult child survives.",
+        "Five strangers die; your friend survives.",
       ),
       B: choice(
         "B",
         "Divert it",
-        "Five strangers survive; your adult child dies.",
+        "Five strangers survive; your friend dies.",
       ),
     },
-    dimensionTags: ["quantity", "family loyalty", "action/omission"],
+    dimensionTags: ["quantity", "friendship loyalty", "action/omission"],
   }),
   dilemma("high_stakes", {
     id: "hs04_last_ventilator_v1",

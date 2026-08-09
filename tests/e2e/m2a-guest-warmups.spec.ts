@@ -38,12 +38,12 @@ test("guest completes one shared warm-up profile and reuses it across modes", as
   }
 
   await expect(page.getByText("Question 1 of 10", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Four clues saved", { exact: true })).toBeVisible();
+  await expect(page.getByText("Four clues saved", { exact: true })).toHaveCount(0);
   await page.goto("/play/social-stakes-v1");
   await expect(page.getByText("already saved in this browser")).toBeVisible();
   await expect(page.getByRole("checkbox")).toHaveCount(0);
   await page.getByRole("button", { name: "Start Social Stakes" }).click();
-  await expect(page.getByText("Shared warm-up profile reused", { exact: true })).toBeVisible();
+  await expect(page.getByText("Shared warm-up profile reused", { exact: true })).toHaveCount(0);
   await expect(page.getByText("Warm-up 1 of 4", { exact: true })).toHaveCount(0);
 });
 

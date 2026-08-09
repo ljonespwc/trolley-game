@@ -63,11 +63,6 @@ export default async function PlayPage({
     return (
       <AppShell minimal statusLabel={set.title}>
         <main className={styles.page}>
-          {state.current === 1 && (
-            <p className={styles.playProvenance}>
-              {state.profileReused ? "Shared warm-up profile reused" : "Four clues saved"}
-            </p>
-          )}
           <DirectDilemmaFlow
             current={state.current}
             dilemma={state.dilemma}
@@ -75,7 +70,6 @@ export default async function PlayPage({
             draftSequence={state.draftSequence}
             firstRenderedAt={state.firstRenderedAt}
             key={state.presentationId}
-            mode={set.mode}
             optionOrder={state.optionOrder}
             presentationId={state.presentationId}
           />
@@ -97,8 +91,6 @@ export default async function PlayPage({
             dilemma={state.dilemma}
             oddsFact={state.oddsFact}
             presentationId={state.presentationId}
-            runningAiCorrect={state.runningAiCorrect}
-            runningAiEligible={state.runningAiEligible}
           />
         </main>
       </AppShell>
@@ -109,7 +101,6 @@ export default async function PlayPage({
     <AppShell accountControl={user ? { href: "/account", label: "Account" } : undefined} statusLabel={set.title}>
       <main className={styles.page}>
         <FactualResult answers={state.answers} modeSlug={set.slug} modeTitle={set.title} score={state.score} verified={Boolean(user)} />
-        <OtherModeLink label={other.title} slug={other.slug} />
       </main>
     </AppShell>
   );

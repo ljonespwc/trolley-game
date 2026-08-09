@@ -29,7 +29,6 @@ export function CircleResult({ result }: { result: CircleResultData }) {
         </span></li>;
       })}</ol>
       {result.completedPredictors < 5 && <p>Question-level everyone / nobody / human-only / AI-only observations unlock at five completed predictors.</p>}
-      {result.relationshipGroups.length > 0 && <section><h3>Relationship-category aggregates</h3><ul>{result.relationshipGroups.map((group) => <li key={group.label}>{group.label}: {group.correct} of {group.predictions} predictions correct (n={group.n}).</li>)}</ul></section>}
     </>}
     {result.viewerRole === "predictor" && <div className={styles.resultActions}>
       <form action={setCircleNamedSharingAction}>

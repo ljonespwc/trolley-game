@@ -15,7 +15,7 @@ select 'c2000000-0000-4000-8000-000000000001','c1000000-0000-4000-8000-000000000
 insert into public.self_responses(play_run_id,user_id,dilemma_id,dilemma_version,source_context,initial_option,final_option,idempotency_key)
 select 'c2000000-0000-4000-8000-000000000003','c1000000-0000-4000-8000-000000000003',q.dilemma_id,q.dilemma_version,'direct','B','B',gen_random_uuid() from public.question_set_dilemmas q where q.question_set_id='10000000-0000-4000-8000-000000000001';
 
-create temporary table invite1 as select * from public.create_invitation('c1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,null,null,repeat('a',64),gen_random_uuid(),'pair-mutual-v1');
+create temporary table invite1 as select * from public.create_invitation('c1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,repeat('a',64),gen_random_uuid(),'pair-mutual-v1');
 select * from public.accept_invitation(repeat('a',64),'c1000000-0000-4000-8000-000000000002',repeat('p',64),'pair-mutual-v1');
 create temporary table prepared1 as select * from public.prepare_invited_play((select invitation_id from invite1),'c1000000-0000-4000-8000-000000000002');
 select is((select presentation_count from prepared1),10,'accepted play prepares exactly ten rounds');
@@ -53,7 +53,7 @@ select is((select count(*)::integer from public.self_responses where user_id='c1
 select is((select status::text from public.play_runs where id=(select play_run_id from prepared1)),'completed','recipient exact-set run completes');
 select is((select state::text from public.invitations where id=(select invitation_id from invite1)),'completed','invitation completes only with ten predictions and self answers');
 
-create temporary table invite2 as select * from public.create_invitation('c1000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000001','claimable_link',null,null,null,null,repeat('b',64),gen_random_uuid(),'pair-mutual-v1');
+create temporary table invite2 as select * from public.create_invitation('c1000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000001','claimable_link',null,null,repeat('b',64),gen_random_uuid(),'pair-mutual-v1');
 select * from public.accept_invitation(repeat('b',64),'c1000000-0000-4000-8000-000000000002',repeat('p',64),'pair-mutual-v1');
 create temporary table prepared2 as select * from public.prepare_invited_play((select invitation_id from invite2),'c1000000-0000-4000-8000-000000000002');
 select is((select reused_self_count from prepared2),10,'another Circle reuses all exact-version self answers');

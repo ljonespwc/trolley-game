@@ -4,6 +4,7 @@ import Link from "next/link";
 import { confirmPasswordlessAction } from "@/app/auth/actions";
 import { AppShell } from "@/components/trolley/app-shell";
 import styles from "@/components/trolley/trolley.module.css";
+import { VerificationCodeInput } from "@/components/trolley/verification-code-input";
 import { AUTH_ATTEMPT_COOKIE, maskEmail, verifyAuthAttempt } from "@/lib/auth/attempt";
 import { getServerEnvironment } from "@/lib/env/config";
 
@@ -15,19 +16,20 @@ export default async function ConfirmPage({ searchParams }: {
   const query = await searchParams;
   const environment = getServerEnvironment();
   const attempt = verifyAuthAttempt((await cookies()).get(AUTH_ATTEMPT_COOKIE)?.value, environment.SUPABASE_SERVICE_ROLE_KEY);
+  const invitationFlow = attempt?.nextPath.startsWith("/invite/new/") ?? false;
   return (
-    <AppShell>
+    <AppShell hideNavigation={invitationFlow}>
       <main className={styles.page}>
         <section className={styles.ageGate} aria-labelledby="confirm-title">
-          <p className={styles.eyebrow}>Scanner-safe confirmation</p>
-          <h1 id="confirm-title">Enter the six-digit code.</h1>
+          <p className={styles.eyebrow}>{invitationFlow ? "Invite a friend" : "Scanner-safe confirmation"}</p>
+          <h1 id="confirm-title">{invitationFlow ? "Check your email." : "Enter the six-digit code."}</h1>
           {attempt ? (
             <>
-              <p>We sent it to {maskEmail(attempt.email)}. Opening this page did not consume the code or create a session.</p>
+              <p>{invitationFlow
+                ? `Enter the six-digit code sent to ${maskEmail(attempt.email)}. Next, you’ll choose how to invite your friend.`
+                : `We sent it to ${maskEmail(attempt.email)}. Opening this page did not consume the code or create a session.`}</p>
               <form action={confirmPasswordlessAction}>
-                <label className={styles.fieldLabel}>Verification code
-                  <input autoComplete="one-time-code" inputMode="numeric" maxLength={6} minLength={6} name="code" pattern="[0-9]{6}" required />
-                </label>
+                <VerificationCodeInput />
                 {query.error && <p className={styles.formError} role="alert">That code is invalid or expired. Request a new one.</p>}
                 <button className={styles.primaryAction} type="submit">Accept and continue</button>
               </form>

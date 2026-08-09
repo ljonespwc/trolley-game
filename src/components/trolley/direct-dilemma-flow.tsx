@@ -26,7 +26,6 @@ export function DirectDilemmaFlow({
   draftOption,
   draftSequence,
   firstRenderedAt,
-  mode,
   optionOrder,
   presentationId,
 }: {
@@ -35,7 +34,6 @@ export function DirectDilemmaFlow({
   draftOption: SemanticOption | null;
   draftSequence: number;
   firstRenderedAt: string | null;
-  mode: "high_stakes" | "social_stakes";
   optionOrder: readonly [SemanticOption, SemanticOption];
   presentationId: string;
 }) {
@@ -48,6 +46,7 @@ export function DirectDilemmaFlow({
     ? "Provisional choice restored."
     : firstRenderedAt ? "Choose a card, then lock it in." : "Preparing the choices and timer…");
   const [isLocking, startLockTransition] = useTransition();
+  const showStatus = /could not|interrupted|did not save|did not lock/i.test(status);
   const sequenceRef = useRef(draftSequence);
   const renderNonceRef = useRef(crypto.randomUUID());
   const renderIdempotencyRef = useRef(crypto.randomUUID());
@@ -139,9 +138,6 @@ export function DirectDilemmaFlow({
         else setStatus("Your choice did not lock. It is safe to try again.");
         return;
       }
-      setElapsedMs(result.data.responseMs ?? displayedResponseMs);
-      setStatus("Choice locked.");
-      await new Promise((resolve) => window.setTimeout(resolve, 300));
       router.refresh();
     });
   }
@@ -149,26 +145,22 @@ export function DirectDilemmaFlow({
   return (
     <section className={styles.directPlayStage} aria-labelledby="dilemma-title">
       <Progress current={current} kind="Question" total={10} />
-      <article className={styles.dilemma} data-dilemma-id={dilemma.id}>
-        <ScenarioHeader asset={dilemma.asset} />
-        <div className={styles.dilemmaTopline}>
-          <span>Question {current} of 10</span>
-          <span>{mode === "high_stakes" ? "High Stakes" : "Social Stakes"}</span>
+      <article className={`${styles.dilemma} ${styles.directDilemma}`} data-dilemma-id={dilemma.id}>
+        <div className={styles.directScenarioMedia}>
+          <ScenarioHeader asset={dilemma.asset} />
+          <span className={`${styles.timer} ${styles.directTimer}`}>
+            <span>Thinking time</span>
+            <strong aria-hidden="true">{formatElapsed(elapsedMs)}</strong>
+            <span className={styles.srOnly}>Thinking time counts upward with no limit or penalty.</span>
+          </span>
         </div>
-        <div className={styles.decisionGrid}>
-          <div className={styles.scenarioCopy}>
+        <div className={styles.directDecisionGrid}>
+          <div className={styles.directScenarioCopy}>
             <h1 id="dilemma-title">{dilemma.title}</h1>
             <p>{dilemma.scenario}</p>
           </div>
-          <div className={styles.choicePanel}>
-            <div className={styles.promptRow}>
-              <h2>What do you do?</h2>
-              <span className={styles.timer}>
-                <span>Thinking time</span>
-                <strong aria-hidden="true">{formatElapsed(elapsedMs)}</strong>
-                <span className={styles.srOnly}>Thinking time counts upward with no limit or penalty.</span>
-              </span>
-            </div>
+          <div className={styles.directChoicePanel}>
+            <h2>What do you do?</h2>
             <ChoicePair
               disabled={isLocking || !canonicalStart}
               hidePreviewNote
@@ -177,7 +169,7 @@ export function DirectDilemmaFlow({
               options={dilemma.options}
               selected={selected}
             />
-            <p className={styles.draftStatus} aria-live="polite">{status}</p>
+            <p className={showStatus ? styles.draftStatus : styles.srOnly} aria-live="polite">{status}</p>
             <button
               className={styles.lockAction}
               disabled={!selected || !draftSaved || !canonicalStart || isLocking}

@@ -55,7 +55,6 @@ export async function loadCircleResult(circleId: string, userId: string) {
     completedPredictors: score.completed_predictors,
     summary: null,
     rows: [],
-    relationshipGroups: [],
   };
 
   const snapshotRow = await requireData<{ base_rate_manifest_id: string }>(client.from("result_score_snapshots")
@@ -80,16 +79,14 @@ export async function loadCircleResult(circleId: string, userId: string) {
       .eq("role", "predictor").eq("status", "active").eq("named_sharing_consent", true)),
     requireData<Array<{ user_id: string }>>(client.from("circle_memberships").select("user_id").eq("circle_id", circleId)
       .eq("role", "predictor").eq("status", "active")),
-    requireData<Array<{ id: string; accepted_user_id: string; relationship_label: string | null }>>(client.from("invitations")
-      .select("id,accepted_user_id,relationship_label").eq("circle_id", circleId).eq("state", "completed")),
+    requireData<Array<{ id: string; accepted_user_id: string }>>(client.from("invitations")
+      .select("id,accepted_user_id").eq("circle_id", circleId).eq("state", "completed")),
   ]);
   const consentedIds = consentedMemberships.map((membership) => membership.user_id);
-  const [consentedProfiles, namedPredictions, allPredictions] = await Promise.all([
+  const [consentedProfiles, namedPredictions] = await Promise.all([
     consentedIds.length ? requireData<Array<{ user_id: string; display_name: string }>>(client.from("profiles").select("user_id,display_name").in("user_id", consentedIds)) : Promise.resolve([]),
     consentedIds.length ? requireData<Array<{ predictor_user_id: string; dilemma_id: string; predicted_option: SemanticOption }>>(client.from("friend_predictions")
       .select("predictor_user_id,dilemma_id,predicted_option").eq("circle_id", circleId).in("predictor_user_id", consentedIds)) : Promise.resolve([]),
-    requireData<Array<{ predictor_user_id: string; dilemma_id: string; predicted_option: SemanticOption }>>(client.from("friend_predictions")
-      .select("predictor_user_id,dilemma_id,predicted_option").eq("circle_id", circleId)),
   ]);
   const activeIds = new Set(activeMemberships.map((membership) => membership.user_id));
   const activeCompletedIds = new Set(completedInvitations.map((invitation) => invitation.accepted_user_id).filter((id) => activeIds.has(id)));
@@ -106,17 +103,6 @@ export async function loadCircleResult(circleId: string, userId: string) {
         .map((prediction) => ({ userId: prediction.predictor_user_id, name: profileById.get(prediction.predictor_user_id)!, option: prediction.predicted_option })),
     };
   });
-  const invitationByUser = new Map(completedInvitations.map((invitation) => [invitation.accepted_user_id, invitation]));
-  const relationshipGroups = new Map<string, { members: Set<string>; correct: number; predictions: number }>();
-  for (const prediction of allPredictions) {
-    const invitation = invitationByUser.get(prediction.predictor_user_id);
-    if (!invitation?.relationship_label || !activeCompletedIds.has(prediction.predictor_user_id)) continue;
-    const group = relationshipGroups.get(invitation.relationship_label) ?? { members: new Set<string>(), correct: 0, predictions: 0 };
-    group.members.add(prediction.predictor_user_id);
-    group.predictions += 1;
-    if (prediction.predicted_option === componentByDilemma.get(prediction.dilemma_id)?.subject_actual_option) group.correct += 1;
-    relationshipGroups.set(invitation.relationship_label, group);
-  }
   const difficultRows = rows.filter((row) => row.difficulty !== "lopsided" && row.consensus_option !== null && row.ai_prediction !== null);
   return {
     circleId,
@@ -141,8 +127,6 @@ export async function loadCircleResult(circleId: string, userId: string) {
       difficultTotal: difficultRows.length,
     },
     rows,
-    relationshipGroups: [...relationshipGroups.entries()].filter(([, group]) => group.members.size >= 3)
-      .map(([label, group]) => ({ label, n: group.members.size, correct: group.correct, predictions: group.predictions })),
   };
 }
 

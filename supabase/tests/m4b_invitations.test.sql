@@ -1,8 +1,11 @@
 begin;
-select plan(34);
+select plan(37);
 
-select ok(not has_function_privilege('authenticated','public.create_invitation(uuid,uuid,public.invitation_channel,text,text,text,public.relationship_label,text,uuid,text)','EXECUTE'),'browser cannot create invitations directly');
+select ok(not has_function_privilege('authenticated','public.create_invitation(uuid,uuid,public.invitation_channel,text,text,text,uuid,text)','EXECUTE'),'browser cannot create invitations directly');
 select ok(has_function_privilege('service_role','public.accept_invitation(text,uuid,text,text)','EXECUTE'),'service mediates acceptance');
+select is((select count(*)::integer from information_schema.columns where table_schema='public' and table_name='invitations' and column_name='recipient_label'),0,'recipient label is absent from the invitation schema');
+select is((select count(*)::integer from information_schema.columns where table_schema='public' and table_name='invitations' and column_name='relationship_label'),0,'relationship label is absent from the invitation schema');
+select is((select count(*)::integer from pg_type t join pg_namespace n on n.oid=t.typnamespace where n.nspname='public' and t.typname='relationship_label'),0,'relationship label enum is removed');
 
 insert into auth.users(id,aud,role,email,email_confirmed_at,created_at,updated_at) values
  ('b1000000-0000-4000-8000-000000000001','authenticated','authenticated','subject@local',now(),now(),now()),
@@ -14,7 +17,7 @@ insert into public.play_runs(id,question_set_id,user_id,entry_type,status,curren
  ('b2000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','b1000000-0000-4000-8000-000000000001','direct','completed',10,now());
 
 create temporary table link_one as select * from public.create_invitation(
- 'b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,'First','Friend',repeat('1',64),'b3000000-0000-4000-8000-000000000001','pair-mutual-v1');
+ 'b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,repeat('1',64),'b3000000-0000-4000-8000-000000000001','pair-mutual-v1');
 select ok((select not already_created from link_one),'first link is newly created');
 select is((select count(*)::integer from public.circles),1,'first invitation creates exact-set Personal Circle');
 select is((select role::text from public.circle_memberships where user_id='b1000000-0000-4000-8000-000000000001'),'owner','subject gets owner membership');
@@ -24,13 +27,13 @@ select ok((select expires_at between now()+interval '6 days 23 hours' and now()+
 select is((select count(*)::integer from public.consent_events where invitation_id=(select invitation_id from link_one) and scope='pair_mutual_visibility' and value),1,'creation records subject mutual-visibility acceptance');
 
 create temporary table link_retry as select * from public.create_invitation(
- 'b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,'First','Friend',repeat('1',64),'b3000000-0000-4000-8000-000000000001','pair-mutual-v1');
+ 'b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,repeat('1',64),'b3000000-0000-4000-8000-000000000001','pair-mutual-v1');
 select ok((select already_created from link_retry),'creation idempotency returns original invitation');
 select is((select invitation_id from link_retry),(select invitation_id from link_one),'idempotent retry returns exact row');
 
-create temporary table link_two as select * from public.create_invitation('b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,null,null,repeat('2',64),'b3000000-0000-4000-8000-000000000002','pair-mutual-v1');
-create temporary table link_three as select * from public.create_invitation('b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,null,null,repeat('3',64),'b3000000-0000-4000-8000-000000000003','pair-mutual-v1');
-select throws_ok($$select * from public.create_invitation('b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,null,null,repeat('4',64),gen_random_uuid(),'pair-mutual-v1')$$,'54000','three live claimable links already exist','three-live unclaimed-link cap is transactional');
+create temporary table link_two as select * from public.create_invitation('b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,repeat('2',64),'b3000000-0000-4000-8000-000000000002','pair-mutual-v1');
+create temporary table link_three as select * from public.create_invitation('b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,repeat('3',64),'b3000000-0000-4000-8000-000000000003','pair-mutual-v1');
+select throws_ok($$select * from public.create_invitation('b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','claimable_link',null,null,repeat('4',64),gen_random_uuid(),'pair-mutual-v1')$$,'54000','three live claimable links already exist','three-live unclaimed-link cap is transactional');
 select throws_ok($$select * from public.accept_invitation(repeat('3',64),'b1000000-0000-4000-8000-000000000001',repeat('s',64),'pair-mutual-v1')$$,'42501','subject cannot claim own invitation','subject cannot claim own link');
 
 create temporary table accepted_link as select * from public.accept_invitation(repeat('1',64),'b1000000-0000-4000-8000-000000000002',repeat('f',64),'pair-mutual-v1');
@@ -45,7 +48,7 @@ select is((select state::text from public.invitations where id=(select invitatio
 select is((select count(*)::integer from public.invitation_share_actions where invitation_id=(select invitation_id from link_one)),1,'copy receipt stores only directly observed action');
 
 create temporary table email_one as select * from public.create_invitation(
- 'b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','email',repeat('e',64),'cipher.one','Second','Close friend',repeat('5',64),'b3000000-0000-4000-8000-000000000005','pair-mutual-v1');
+ 'b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','email',repeat('e',64),'cipher.one',repeat('5',64),'b3000000-0000-4000-8000-000000000005','pair-mutual-v1');
 select ok((select expires_at between now()+interval '29 days 23 hours' and now()+interval '30 days 1 hour' from public.invitations where id=(select invitation_id from email_one)),'email invitation expires in thirty days');
 select is((select status::text from public.email_events where invitation_id=(select invitation_id from email_one)),'queued','email delivery evidence begins separately queued');
 select throws_ok($$select * from public.accept_invitation(repeat('5',64),'b1000000-0000-4000-8000-000000000003',repeat('x',64),'pair-mutual-v1')$$,'42501','use the invited email address','forwarded email with wrong verified identity reveals no subject data');
@@ -65,9 +68,9 @@ select public.record_email_provider_event((select invitation_id from email_one),
 select is((select reason from public.email_suppressions where recipient_email_hash=repeat('e',64)),'bounced','permanent bounce suppresses later non-security sends');
 select is((select state::text from public.invitations where id=(select invitation_id from email_one)),'declined','delivery event never rewrites invitation lifecycle');
 
-insert into public.invitations(circle_id,subject_user_id,inviter_user_id,channel,recipient_email_hash,recipient_email_encrypted,recipient_label,relationship_label,token_hash,state,expires_at,creation_idempotency_key)
-select (select circle_id from link_one),'b1000000-0000-4000-8000-000000000001','b1000000-0000-4000-8000-000000000001','email',md5(n::text),'cipher.'||n,'Label '||n,'Friend',encode(extensions.digest(convert_to('rate'||n,'UTF8'),'sha256'),'hex'),'created',now()+interval '30 days',gen_random_uuid()
+insert into public.invitations(circle_id,subject_user_id,inviter_user_id,channel,recipient_email_hash,recipient_email_encrypted,token_hash,state,expires_at,creation_idempotency_key)
+select (select circle_id from link_one),'b1000000-0000-4000-8000-000000000001','b1000000-0000-4000-8000-000000000001','email',md5(n::text),'cipher.'||n,encode(extensions.digest(convert_to('rate'||n,'UTF8'),'sha256'),'hex'),'created',now()+interval '30 days',gen_random_uuid()
 from generate_series(1,17)n;
-select throws_ok($$select * from public.create_invitation('b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','email',repeat('z',64),'cipher.z','Rate','Friend',repeat('z',64),gen_random_uuid(),'pair-mutual-v1')$$,'54000','invitation rate limit reached','rolling 24-hour limit rejects invitation 21');
+select throws_ok($$select * from public.create_invitation('b1000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','email',repeat('z',64),'cipher.z',repeat('z',64),gen_random_uuid(),'pair-mutual-v1')$$,'54000','invitation rate limit reached','rolling 24-hour limit rejects invitation 21');
 
 select * from finish(); rollback;

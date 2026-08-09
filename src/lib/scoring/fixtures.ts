@@ -19,7 +19,7 @@ export const LOCAL_FIXTURE_BASE_RATES: Readonly<Record<TrolleyMode, readonly Fix
   high_stakes: [
     fixture("hs01_stranger_caused_v1", 44, 56),
     fixture("hs02_doctor_v1", 61, 39),
-    fixture("hs03_child_five_v1", 67, 33),
+    fixture("hs03_friend_five_v1", 67, 33),
     fixture("hs04_last_ventilator_v1", 38, 62),
     fixture("hs05_volunteer_withdraws_v1", 72, 28),
     fixture("hs06_ten_years_v1", 48, 52),

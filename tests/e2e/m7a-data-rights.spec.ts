@@ -23,7 +23,8 @@ async function signIn(page: Page, email: string) {
   await page.getByLabel("Display name").fill("Ａlex\u200b  Test");
   await page.getByLabel("Email").fill(email);
   await page.getByRole("button", { name: "Send my code" }).click();
-  await page.getByLabel("Verification code").fill(await codeFor(email));
+  await page.getByLabel("Digit 1 of 6").click();
+  await page.keyboard.type(await codeFor(email));
   await page.getByRole("button", { name: "Accept and continue" }).click();
   await expect(page).toHaveURL(/\/account$/);
 }
@@ -32,9 +33,9 @@ test("normalized identity, scoped export, report, and deletion request form one 
   const email = `m7a-${testInfo.project.name}-${Date.now()}@trolley.local`;
   await signIn(page, email);
   await expect(page.getByRole("heading", { name: "Hi, Alex Test." })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Support or report abuse" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Support", exact: true })).toBeVisible();
 
-  await page.getByRole("link", { name: "Support or report abuse" }).click();
+  await page.getByRole("link", { name: "Support", exact: true }).click();
   await page.getByLabel("What happened?").selectOption("privacy");
   await page.getByRole("button", { name: "Submit report" }).click();
   await expect(page.getByRole("status")).toContainText("Report recorded");
