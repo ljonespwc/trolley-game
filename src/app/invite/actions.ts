@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
+import { signInHref } from "@/lib/auth/attempt";
 import { assertSameOrigin, getVerifiedUser } from "@/lib/auth/server";
 import { createEmailProvider } from "@/lib/email/provider";
 import { decryptEmail, encryptEmail, hashEmail, hashInvitationToken, normalizeEmail } from "@/lib/invitations/secret";
@@ -18,9 +19,9 @@ const createSchema = z.object({
   idempotencyKey: z.uuid(), disclosure: z.literal("accepted"), email: z.union([z.email().max(254), z.literal("")]),
 });
 
-async function verified() {
+async function verified(nextPath = "/results") {
   const user = await getVerifiedUser();
-  if (!user?.email) redirect("/sign-in");
+  if (!user?.email) redirect(signInHref(nextPath));
   return user;
 }
 
@@ -32,9 +33,9 @@ async function appOrigin(): Promise<string> {
 }
 
 export async function createInvitationAction(formData: FormData): Promise<never> {
-  await assertSameOrigin(); const user = await verified();
-  const parsed = createSchema.safeParse(Object.fromEntries(formData));
   const fallback = String(formData.get("setSlug") ?? "");
+  await assertSameOrigin(); const user = await verified(`/invite/new/${encodeURIComponent(fallback)}`);
+  const parsed = createSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) redirect(`/invite/new/${encodeURIComponent(fallback)}?error=invalid`);
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === parsed.data.setSlug);
   if (!set) redirect("/results");

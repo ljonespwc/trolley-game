@@ -27,6 +27,10 @@ export function safeNextPath(value: string | null | undefined): string {
   }
 }
 
+export function signInHref(nextPath: string): string {
+  return `/sign-in?next=${encodeURIComponent(safeNextPath(nextPath))}`;
+}
+
 export function createAuthAttempt(
   input: Readonly<{ email: string; displayName: string; nextPath?: string }>,
   secret: string,

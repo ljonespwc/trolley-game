@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createAuthAttempt, maskEmail, safeNextPath, verifyAuthAttempt } from "./attempt";
+import { createAuthAttempt, maskEmail, safeNextPath, signInHref, verifyAuthAttempt } from "./attempt";
 
 const secret = "test-secret-that-is-long-enough";
 
@@ -18,6 +18,11 @@ describe("server-held passwordless attempt", () => {
     expect(verifyAuthAttempt(token, secret, 902_000)).toBeNull();
     expect(safeNextPath("//evil.test/path")).toBe("/results");
     expect(safeNextPath("/play/high-stakes-v1")).toBe("/play/high-stakes-v1");
+  });
+
+  it("preserves a safe destination in the sign-in URL", () => {
+    expect(signInHref("/invite/new/high-stakes-v1")).toBe("/sign-in?next=%2Finvite%2Fnew%2Fhigh-stakes-v1");
+    expect(signInHref("https://evil.test/path")).toBe("/sign-in?next=%2Fresults");
   });
 
   it("masks email without returning the complete address", () => {
