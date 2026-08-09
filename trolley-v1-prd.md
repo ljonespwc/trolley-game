@@ -398,6 +398,8 @@ There is no forced countdown in asynchronous V1. A timer counts upward, never cr
 
 In invited play, one shared timer measures total deliberation for the combined self-and-prediction round. It begins when both sections are stably displayed, including a reused read-only self answer when applicable, and stops only when **Lock both choices** or **Lock prediction** succeeds. It must never be described or analyzed as separate self-answer time or friend-prediction time. A persisted timer start and provisional draft survive refresh and continue as elapsed wall-clock time while the tab is backgrounded. Timing failure never blocks a lock and is stored as unavailable rather than `0`.
 
+The four warm-up prompts use a short prompt-then-choices entrance when advancing. Every direct scenario—including dilemma one after the first AI checkpoint and each later dilemma after its reveal—uses a distinct image-then-scenario-then-choices entrance. These transitions add no separate waiting state, are excluded from canonical decision timing, and remain fully understandable with motion disabled.
+
 ### 8.6 Round reveal
 
 In the reveal templates below, `[option]` means the exact versioned `shortLabel` for the stored semantic option. The corresponding `fullLabel` remains available from the question/evidence detail but is not repeated in every compact line.

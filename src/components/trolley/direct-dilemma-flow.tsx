@@ -15,6 +15,8 @@ import { Progress } from "./progress";
 import { ScenarioHeader } from "./scenario-header";
 import styles from "./trolley.module.css";
 
+const SCENARIO_ENTRANCE_SETTLE_MS = 650;
+
 function formatElapsed(milliseconds: number) {
   const seconds = Math.max(0, Math.floor(milliseconds / 1000));
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
@@ -55,27 +57,34 @@ export function DirectDilemmaFlow({
   useEffect(() => {
     if (canonicalStart) return;
     let cancelled = false;
+    let firstFrame = 0;
     let secondFrame = 0;
-    const firstFrame = requestAnimationFrame(() => {
-      secondFrame = requestAnimationFrame(async () => {
-        try {
-          const result = await markDilemmaVisibleAction({
-            presentationId,
-            renderNonce: renderNonceRef.current,
-            idempotencyKey: renderIdempotencyRef.current,
-          });
-          if (!cancelled && result.ok) {
-            setCanonicalStart(result.data.canonicalFirstRenderedAt);
-            setStatus("Choose a card, then lock it in.");
+    const entranceDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0
+      : SCENARIO_ENTRANCE_SETTLE_MS;
+    const entranceTimer = window.setTimeout(() => {
+      firstFrame = requestAnimationFrame(() => {
+        secondFrame = requestAnimationFrame(async () => {
+          try {
+            const result = await markDilemmaVisibleAction({
+              presentationId,
+              renderNonce: renderNonceRef.current,
+              idempotencyKey: renderIdempotencyRef.current,
+            });
+            if (!cancelled && result.ok) {
+              setCanonicalStart(result.data.canonicalFirstRenderedAt);
+              setStatus("Choose a card, then lock it in.");
+            }
+            if (!cancelled && !result.ok) setStatus("The timer could not be recovered. Refresh to retry without losing progress.");
+          } catch {
+            if (!cancelled) setStatus("The timer could not be recovered. Refresh to retry without losing progress.");
           }
-          if (!cancelled && !result.ok) setStatus("The timer could not be recovered. Refresh to retry without losing progress.");
-        } catch {
-          if (!cancelled) setStatus("The timer could not be recovered. Refresh to retry without losing progress.");
-        }
+        });
       });
-    });
+    }, entranceDelay);
     return () => {
       cancelled = true;
+      window.clearTimeout(entranceTimer);
       cancelAnimationFrame(firstFrame);
       cancelAnimationFrame(secondFrame);
     };
