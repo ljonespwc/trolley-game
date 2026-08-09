@@ -3,16 +3,23 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
-import { acknowledgeDirectRevealAction } from "@/app/play/actions";
+import { acknowledgeDirectRevealAction, preparePredictionCheckpointAction } from "@/app/play/actions";
 import type { DilemmaDefinition, SemanticOption } from "@/content/types";
 
 import { Progress } from "./progress";
+import {
+  AI_LOCK_COMPLETION_HOLD_MS,
+  AI_LOCK_MINIMUM_MS,
+  AI_LOCK_UNAVAILABLE_HOLD_MS,
+  AiPredictionLockOverlay,
+  type AiPredictionLockState,
+} from "./ai-prediction-lock-overlay";
 import { ScenarioHeader } from "./scenario-header";
 import styles from "./trolley.module.css";
 
 export function DirectRoundReveal({
   current, dilemma, chosenOption, aiPrediction, aiConfidence, aiCorrect, oddsFact,
-  presentationId,
+  presentationId, runId,
 }: {
   current: number;
   dilemma: DilemmaDefinition;
@@ -22,17 +29,36 @@ export function DirectRoundReveal({
   aiCorrect: boolean | null;
   oddsFact: "played_the_odds" | "against_crowd_right" | null;
   presentationId: string;
+  runId: string;
 }) {
   const router = useRouter();
   const [status, setStatus] = useState("");
   const [pending, startTransition] = useTransition();
+  const [aiLockState, setAiLockState] = useState<AiPredictionLockState | null>(null);
 
   function continuePlay() {
+    const isMidpointCheckpoint = current === 5;
+    const minimumLockingTime = isMidpointCheckpoint ? wait(AI_LOCK_MINIMUM_MS) : null;
+    if (isMidpointCheckpoint) setAiLockState("locking");
     startTransition(async () => {
       const result = await acknowledgeDirectRevealAction({ presentationId });
       if (!result.ok) {
+        setAiLockState(null);
         setStatus("The next screen did not open. Your locked answer is safe; try again.");
         return;
+      }
+      if (minimumLockingTime) {
+        const checkpointResult = await preparePredictionCheckpointAction({ runId, checkpoint: "B" })
+          .catch(() => ({ ok: false, code: "CHECKPOINT_FAILED" } as const));
+        await minimumLockingTime;
+        if (!checkpointResult.ok && checkpointResult.code === "SESSION_EXPIRED") {
+          setAiLockState(null);
+          setStatus("This guest session expired. Your locked answer is safe; start again.");
+          return;
+        }
+        const nextState = checkpointResult.ok && checkpointResult.status === "succeeded" ? "locked" : "unavailable";
+        setAiLockState(nextState);
+        await wait(nextState === "locked" ? AI_LOCK_COMPLETION_HOLD_MS : AI_LOCK_UNAVAILABLE_HOLD_MS);
       }
       router.refresh();
     });
@@ -87,6 +113,11 @@ export function DirectRoundReveal({
           </div>
         </div>
       </article>
+      {aiLockState ? <AiPredictionLockOverlay checkpoint="B" state={aiLockState} /> : null}
     </section>
   );
+}
+
+function wait(durationMs: number) {
+  return new Promise<void>((resolve) => window.setTimeout(resolve, durationMs));
 }

@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.4
+**Version:** 1.5
 **Date:** August 8, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.6](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.7](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---
@@ -46,7 +46,7 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 
 | Milestone | User-visible outcome | Depends on | Exit summary |
 |---|---|---|---|
-| M0A — Two-mode content contract | Both exact ten-question modes and the shared warm-up bank are buildable | None | Typed manifests match PRD v1.6 and placeholder rules |
+| M0A — Two-mode content contract | Both exact ten-question modes and the shared warm-up bank are buildable | None | Typed manifests match PRD v1.7 and placeholder rules |
 | M0B — Content and final-art release gate | Both modes have pilot base rates and twenty approved setup-only assets | M1C; may run alongside later build | Both pilots and the final art manifest pass release review |
 | M1A — Project and environment foundation | The product has a reproducible local environment and production-shaped provider boundaries | M0A | App, local database, checks, configuration, and live-AI/local-email boundaries run safely |
 | M1B — Data, authorization, and content foundation | Versioned content and protected records have a stable source of truth | M1A | Migrations, seed, indexes, RLS skeleton, and content validation pass |
@@ -85,7 +85,7 @@ The critical path is:
 
 **Required work:**
 
-- Encode the exact High Stakes and Social Stakes orders, IDs, scenarios, short labels, full labels, dimensions, and mode metadata from PRD v1.6.
+- Encode the exact High Stakes and Social Stakes orders, IDs, scenarios, short labels, full labels, dimensions, and mode metadata from PRD v1.7.
 - Encode the shared ten-question warm-up bank and its version separately from either question set.
 - Validate that each mode has exactly ten unique ordered dilemmas and that every choice has a stable semantic code plus both label levels.
 - Establish one coded 16:9 development placeholder contract for all twenty dilemmas.
@@ -266,6 +266,7 @@ The critical path is:
 **Required work:**
 
 - Make exactly two checkpoint prediction calls for each fresh eligible mode run.
+- At both checkpoint boundaries, show the compact translucent AI-locking interstitial concurrently with the real server request for at least the deliberate 3–4 second beat and until the batch actually resolves.
 - Supply the shared warm-up profile plus only earlier self answers from the active mode; prove that other-mode answers and results are excluded.
 - Validate strict structured output, model/prompt/content versions, confidence, payload hashes, timestamps, and eligibility.
 - Commit prediction records before the first covered dilemma becomes actionable.
@@ -600,7 +601,7 @@ Use this compact record after every milestone:
 ## Milestone handoff — [ID and name]
 
 - Status: Implemented / Verified / Blocked
-- PRD version: 1.6
+- PRD version: 1.7
 - Commit or build:
 - Environment:
 - User-visible outcome demonstrated:

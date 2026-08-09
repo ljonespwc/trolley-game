@@ -91,6 +91,7 @@ export default async function PlayPage({
             dilemma={state.dilemma}
             oddsFact={state.oddsFact}
             presentationId={state.presentationId}
+            runId={state.runId}
           />
         </main>
       </AppShell>

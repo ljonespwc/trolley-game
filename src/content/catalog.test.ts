@@ -92,7 +92,7 @@ describe("Trolley V1 content catalog", () => {
     }
   });
 
-  it("matches every player-facing content field to PRD v1.6", () => {
+  it("matches every player-facing content field to PRD v1.7", () => {
     const prd = readFileSync("trolley-v1-prd.md", "utf8").replaceAll("**", "");
 
     for (const question of CONTENT_CATALOG.warmupBank.questions) {

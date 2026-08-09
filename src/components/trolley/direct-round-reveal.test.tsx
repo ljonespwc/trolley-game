@@ -21,6 +21,7 @@ describe("direct progressive reveal", () => {
         dilemma={dilemma}
         oddsFact="against_crowd_right"
         presentationId="00000000-0000-4000-8000-000000000001"
+        runId="00000000-0000-4000-8000-000000000002"
       />,
     );
     expect(html).toContain("You chose");
@@ -51,6 +52,7 @@ describe("direct progressive reveal", () => {
         dilemma={dilemma}
         oddsFact={null}
         presentationId="00000000-0000-4000-8000-000000000001"
+        runId="00000000-0000-4000-8000-000000000002"
       />,
     );
     expect(html).toContain("The AI couldn’t lock a prediction for this round.");

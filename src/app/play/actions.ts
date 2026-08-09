@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
+import { ensurePredictionCheckpoint, type PredictionCheckpoint } from "@/lib/ai/predictions";
 import { assertSameOrigin } from "@/lib/auth/server";
 import { createGuestCredential, GUEST_COOKIE_NAME, GUEST_RETENTION_SECONDS } from "@/lib/guest/credential";
 import { resolveGuestCredential, startGuestRun } from "@/lib/guest/data";
@@ -42,6 +43,10 @@ const lockSchema = z.object({
   idempotencyKey: z.uuid(),
 });
 const revealSchema = z.object({ presentationId: z.uuid() });
+const predictionCheckpointSchema = z.object({
+  runId: z.uuid(),
+  checkpoint: z.enum(["A", "B"]),
+});
 
 export async function startGuestPlayAction(formData: FormData): Promise<never> {
   await assertSameOrigin();
@@ -153,6 +158,59 @@ async function requireGuestForMutation() {
   const cookieStore = await cookies();
   const guest = await resolveGuestCredential(cookieStore.get(GUEST_COOKIE_NAME)?.value, client);
   return guest ? { client, guest } : null;
+}
+
+export type PredictionCheckpointActionResult =
+  | { ok: true; status: "succeeded" | "failed" }
+  | { ok: false; code: "INVALID_INPUT" | "SESSION_EXPIRED" | "NOT_READY" | "CHECKPOINT_FAILED" };
+
+export async function preparePredictionCheckpointAction(input: unknown): Promise<PredictionCheckpointActionResult> {
+  await assertSameOrigin();
+  const parsed = predictionCheckpointSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
+  const context = await requireGuestForMutation();
+  if (!context) return { ok: false, code: "SESSION_EXPIRED" };
+
+  const runResult = await context.client.from("play_runs")
+    .select("question_set_id,status,current_position,entry_type")
+    .eq("id", parsed.data.runId)
+    .eq("guest_session_id", context.guest.id)
+    .maybeSingle();
+  if (runResult.error) return { ok: false, code: "CHECKPOINT_FAILED" };
+  const run = runResult.data as {
+    question_set_id: string;
+    status: string;
+    current_position: number;
+    entry_type: string;
+  } | null;
+  if (!run || run.entry_type !== "direct") return { ok: false, code: "NOT_READY" };
+
+  const set = CONTENT_CATALOG.questionSets.find(
+    (candidate) => QUESTION_SET_DATABASE_IDS[candidate.mode] === run.question_set_id,
+  );
+  if (!set || !checkpointIsReady(run, parsed.data.checkpoint)) return { ok: false, code: "NOT_READY" };
+
+  try {
+    const result = await ensurePredictionCheckpoint(
+      context.client,
+      context.guest.id,
+      parsed.data.runId,
+      set,
+      parsed.data.checkpoint,
+    );
+    return { ok: true, status: result.status };
+  } catch {
+    return { ok: false, code: "CHECKPOINT_FAILED" };
+  }
+}
+
+function checkpointIsReady(
+  run: { status: string; current_position: number },
+  checkpoint: PredictionCheckpoint,
+) {
+  return checkpoint === "A"
+    ? run.status === "checkpoint" && run.current_position === 0
+    : run.status === "playing" && run.current_position === 5;
 }
 
 export type DilemmaMutationResult<T> =

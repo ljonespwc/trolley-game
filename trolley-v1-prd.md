@@ -3,7 +3,7 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.6 (invitation metadata simplification incorporated)
+**Version:** 1.7 (visible AI checkpoint locking incorporated)
 **Date:** August 8, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
@@ -24,6 +24,8 @@ When an implementation detail is not specified, choose the smallest conventional
 Version 1.5 retains the two complete mode and content contract from Version 1.4 and replaces the prototype's first-tap/five-second answer mechanic with a deliberate same-screen commitment model. A player may freely revise a provisional selection while the question remains open; one visible timer continues until an explicit lock action. Invited play is one combined social round with both answer groups visible, one timer, and one atomic lock. This version also makes the solo AI contest complete without sharing, turns the final AI score into the invitation challenge, separates verifiable invitation progress from share/delivery signals, and reserves the real social payoff for a friend's completion. Builders must implement only an explicitly authorized milestone against this version.
 
 Version 1.6 simplifies invitation creation by removing owner-authored recipient labels and relationship categories from the product, schema, APIs, analytics, and result segmentation. Email invitations require only the recipient's email address. Claimable links require no recipient identity input at creation. Once an invitation is claimed, the recipient's verified account becomes bound to the invitation and their display name is the identity shown in Circle and Pair surfaces.
+
+Version 1.7 makes both AI checkpoint boundaries visible. Immediately after the fourth warm-up and after the fifth dilemma reveal, a compact translucent locking interstitial appears while the real server-side prediction batch runs. It remains visible for a short deliberate beat and, if the provider takes longer, until the batch succeeds or fails; it never claims that predictions are sealed before the server records that outcome.
 
 ---
 
@@ -246,9 +248,9 @@ These records must never be combined.
 2. Visitor chooses **High Stakes** or **Social Stakes**. There is no preselected or visually preferred mode.
 3. Visitor confirms age and receives a signed guest session.
 4. If the current warm-up-bank version has not been completed, the visitor answers four fast prediction-profile questions. If it has, Trolley reuses that profile and says so briefly.
-5. System requests and seals AI predictions for the selected mode's dilemmas 1–5 before dilemma 1 is rendered.
+5. A compact translucent progress interstitial appears while the system requests and seals AI predictions for the selected mode's dilemmas 1–5 before dilemma 1 is rendered.
 6. Visitor answers dilemmas 1–5. On each screen they may revise the selected card until pressing **Lock it in**; that action stops the timer and opens a brief reveal of the player’s answer and the already-sealed AI prediction. Global results remain hidden until the end.
-7. After dilemma 5, system requests and seals predictions for dilemmas 6–10 using the shared warm-up profile plus the first five self answers from this mode only. The transition screen masks ordinary model latency.
+7. After dilemma 5, the same progress interstitial appears while the system requests and seals predictions for dilemmas 6–10 using the shared warm-up profile plus the first five self answers from this mode only. The interstitial masks ordinary model latency without finishing before the real checkpoint resolves.
 8. Visitor answers dilemmas 6–10 with the same rhythm.
 9. Visitor sees a complete mode-specific Personal result: the final **AI knew X of 10** contest, decision trail, humanity agreement, decision observations, and one or two notable facts. This result is complete whether or not the visitor shares.
 10. The result turns the actual eligible AI score into the social challenge—for example, **“The AI predicted 7 of your 10 choices. Who knows you well enough to beat 7?”**—and separately offers verified email as **Save my game and notify me when my friend finishes**. The result and eligible Humanity data remain visible in the current browser if the visitor declines both actions.
@@ -1005,7 +1007,7 @@ Rules:
 - `AIR-001` Predictions are created server-side and never accepted from the client.
 - `AIR-002` Store player/run ID, dilemma version, predicted option, confidence, reason codes, model ID, prompt version, creation time, checkpoint, and a canonical payload hash.
 - `AIR-003` Once sealed, a prediction row cannot be updated. Corrections require a new prediction version that is not used for an already-started run.
-- `AIR-004` The app server must verify the prediction timestamp precedes the server timestamp recording first render of the relevant dilemma.
+- `AIR-004` The app server must verify the prediction timestamp precedes the server timestamp recording first render of the relevant dilemma. At checkpoints A and B, a compact translucent locking interstitial runs concurrently with the real server request, remains visible for approximately 3–4 seconds and longer when necessary, and advances only after the batch is sealed as succeeded or failed.
 - `AIR-005` A friend comparison always uses the subject’s original eligible sealed prediction.
 
 ### 14.6 Explanation generation

@@ -3,10 +3,17 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
-import { submitWarmupAction } from "@/app/play/actions";
+import { preparePredictionCheckpointAction, submitWarmupAction } from "@/app/play/actions";
 import type { SemanticOption, WarmupQuestion } from "@/content/types";
 
 import { Progress } from "./progress";
+import {
+  AI_LOCK_COMPLETION_HOLD_MS,
+  AI_LOCK_MINIMUM_MS,
+  AI_LOCK_UNAVAILABLE_HOLD_MS,
+  AiPredictionLockOverlay,
+  type AiPredictionLockState,
+} from "./ai-prediction-lock-overlay";
 import styles from "./trolley.module.css";
 
 export function WarmupFlow({
@@ -24,9 +31,13 @@ export function WarmupFlow({
   const [pending, startTransition] = useTransition();
   const [acknowledged, setAcknowledged] = useState<SemanticOption | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [aiLockState, setAiLockState] = useState<AiPredictionLockState | null>(null);
 
   function answer(semanticOption: SemanticOption) {
     setError(null);
+    const isFinalWarmup = current === 4;
+    const minimumLockingTime = isFinalWarmup ? wait(AI_LOCK_MINIMUM_MS) : null;
+    if (isFinalWarmup) setAiLockState("locking");
     startTransition(async () => {
       const result = await submitWarmupAction({
         runId,
@@ -36,11 +47,26 @@ export function WarmupFlow({
         idempotencyKey: crypto.randomUUID(),
       });
       if (!result.ok) {
+        setAiLockState(null);
         setError(result.code === "SESSION_EXPIRED" ? "This guest session expired. Start again." : "That answer was not saved. Try again.");
         return;
       }
       setAcknowledged(semanticOption);
-      await new Promise((resolve) => window.setTimeout(resolve, 350));
+      if (result.completed && minimumLockingTime) {
+        const checkpointResult = await preparePredictionCheckpointAction({ runId, checkpoint: "A" })
+          .catch(() => ({ ok: false, code: "CHECKPOINT_FAILED" } as const));
+        await minimumLockingTime;
+        if (!checkpointResult.ok && checkpointResult.code === "SESSION_EXPIRED") {
+          setAiLockState(null);
+          setError("This guest session expired. Start again.");
+          return;
+        }
+        const nextState = checkpointResult.ok && checkpointResult.status === "succeeded" ? "locked" : "unavailable";
+        setAiLockState(nextState);
+        await wait(nextState === "locked" ? AI_LOCK_COMPLETION_HOLD_MS : AI_LOCK_UNAVAILABLE_HOLD_MS);
+      } else {
+        await wait(350);
+      }
       router.refresh();
     });
   }
@@ -70,6 +96,11 @@ export function WarmupFlow({
       <p className={styles.previewNote} aria-live="polite">
         {error ?? (acknowledged ? "Saved." : pending ? "Saving…" : "Choose once. Submitted warm-ups stay locked.")}
       </p>
+      {aiLockState ? <AiPredictionLockOverlay checkpoint="A" state={aiLockState} /> : null}
     </section>
   );
+}
+
+function wait(durationMs: number) {
+  return new Promise<void>((resolve) => window.setTimeout(resolve, durationMs));
 }

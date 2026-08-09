@@ -1,7 +1,7 @@
 # Trolley V1 PRD Build Handoff
 
-**Status:** Current handoff method for PRD Version 1.6
-**Version:** 1.4
+**Status:** Current handoff method for PRD Version 1.7
+**Version:** 1.5
 **Date:** August 8, 2026
 **Purpose:** Define how the complete Trolley V1 PRD should be converted into bounded, verifiable implementation work for an AI agent or small engineering team.
 
@@ -349,7 +349,7 @@ The implementation must not quietly choose a more convenient product behavior.
 
 ## 10. Practical sequencing guidance
 
-- Keep both exact provisional text-only question sets synchronized with PRD v1.6 while gameplay review continues.
+- Keep both exact provisional text-only question sets synchronized with PRD v1.7 while gameplay review continues.
 - Establish and test the actual responsive placeholder slot and question-screen hierarchy before choosing or batch-producing final scenario art.
 - Do not wire the three archived Golden Three images into canonical gameplay; they are visual reference only.
 - Implement the complete local game with placeholders, then run the two mode pilots and final-art production as explicit release-evidence tracks.
