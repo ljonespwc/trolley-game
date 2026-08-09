@@ -12,6 +12,11 @@ import type { DilemmaDefinition, SemanticOption } from "@/content/types";
 
 import { ChoicePair } from "./choice-pair";
 import { Progress } from "./progress";
+import {
+  ScenarioEntrancePreview,
+  scenarioEntranceDurationMs,
+  scenarioEntranceVariant,
+} from "./scenario-entrance-preview";
 import { ScenarioHeader } from "./scenario-header";
 import styles from "./trolley.module.css";
 
@@ -53,6 +58,7 @@ export function DirectDilemmaFlow({
   const renderNonceRef = useRef(crypto.randomUUID());
   const renderIdempotencyRef = useRef(crypto.randomUUID());
   const lockIdempotencyRef = useRef(crypto.randomUUID());
+  const entranceVariant = firstRenderedAt ? null : scenarioEntranceVariant(current);
 
   useEffect(() => {
     if (canonicalStart) return;
@@ -61,7 +67,9 @@ export function DirectDilemmaFlow({
     let secondFrame = 0;
     const entranceDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 0
-      : SCENARIO_ENTRANCE_SETTLE_MS;
+      : entranceVariant
+        ? scenarioEntranceDurationMs(entranceVariant)
+        : SCENARIO_ENTRANCE_SETTLE_MS;
     const entranceTimer = window.setTimeout(() => {
       firstFrame = requestAnimationFrame(() => {
         secondFrame = requestAnimationFrame(async () => {
@@ -88,7 +96,7 @@ export function DirectDilemmaFlow({
       cancelAnimationFrame(firstFrame);
       cancelAnimationFrame(secondFrame);
     };
-  }, [canonicalStart, presentationId]);
+  }, [canonicalStart, entranceVariant, presentationId]);
 
   useEffect(() => {
     if (!canonicalStart) return;
@@ -154,7 +162,19 @@ export function DirectDilemmaFlow({
   return (
     <section className={styles.directPlayStage} aria-labelledby="dilemma-title">
       <Progress current={current} kind="Question" total={10} />
-      <article className={`${styles.dilemma} ${styles.directDilemma}`} data-dilemma-id={dilemma.id}>
+      <article
+        className={`${styles.dilemma} ${styles.directDilemma}`}
+        data-dilemma-id={dilemma.id}
+        data-entry-variant={entranceVariant ?? undefined}
+      >
+        {entranceVariant ? (
+          <ScenarioEntrancePreview
+            asset={dilemma.asset}
+            questionNumber={current}
+            title={dilemma.title}
+            variant={entranceVariant}
+          />
+        ) : null}
         <div className={styles.directScenarioMedia}>
           <ScenarioHeader asset={dilemma.asset} />
           <span className={`${styles.timer} ${styles.directTimer}`}>
