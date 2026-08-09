@@ -32,6 +32,7 @@ export function AppShell({
         )}
       </header>
       {children}
+      <footer className={styles.siteFooter}><Link href="/support">Support or report abuse</Link><span> · </span><Link href="/privacy">Privacy</Link><span> · </span><Link href="/terms">Terms</Link></footer>
     </div>
   );
 }

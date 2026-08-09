@@ -6,10 +6,12 @@ import { z } from "zod";
 
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
+import { assertSameOrigin } from "@/lib/auth/server";
 import { createGuestCredential, GUEST_COOKIE_NAME, GUEST_RETENTION_SECONDS } from "@/lib/guest/credential";
 import { resolveGuestCredential, startGuestRun } from "@/lib/guest/data";
 import { getServerEnvironment } from "@/lib/env/config";
 import { featureEnabled } from "@/lib/operations/controls";
+import { consumeRateLimit, requestFingerprint } from "@/lib/security/rate-limit";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 
 const startSchema = z.object({ setSlug: z.string().min(1) });
@@ -42,6 +44,7 @@ const lockSchema = z.object({
 const revealSchema = z.object({ presentationId: z.uuid() });
 
 export async function startGuestPlayAction(formData: FormData): Promise<never> {
+  await assertSameOrigin();
   const setSlug = String(formData.get("setSlug") ?? "");
   const parsed = startSchema.safeParse({ setSlug });
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
@@ -61,6 +64,7 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
 
   const ageWasConfirmed = !guest;
   if (!guest) {
+    try { await consumeRateLimit("guest_create", await requestFingerprint(), 20, 60 * 60, client); } catch { redirect(`/?unavailable=play`); }
     const environment = getServerEnvironment();
     const created = createGuestCredential(environment.SUPABASE_SERVICE_ROLE_KEY);
     const expiresAt = new Date(Date.now() + GUEST_RETENTION_SECONDS * 1000);
@@ -109,12 +113,14 @@ export type WarmupActionResult =
   | { ok: false; code: "INVALID_INPUT" | "SESSION_EXPIRED" | "CONFLICT" };
 
 export async function submitWarmupAction(input: unknown): Promise<WarmupActionResult> {
+  await assertSameOrigin();
   const parsed = answerSchema.safeParse(input);
   if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
   const client = createServiceClient();
   const cookieStore = await cookies();
   const guest = await resolveGuestCredential(cookieStore.get(GUEST_COOKIE_NAME)?.value, client);
   if (!guest) return { ok: false, code: "SESSION_EXPIRED" };
+  try { await consumeRateLimit("answer_write", `${guest.id}:${parsed.data.runId}`, 200, 60 * 60, client); } catch { return { ok: false, code: "INVALID_INPUT" }; }
 
   const { data, error } = await client.rpc("submit_guest_warmup", {
     p_guest_session_id: guest.id,
@@ -156,6 +162,7 @@ export type DilemmaMutationResult<T> =
 export async function markDilemmaVisibleAction(input: unknown): Promise<DilemmaMutationResult<{
   canonicalFirstRenderedAt: string;
 }>> {
+  await assertSameOrigin();
   const parsed = visibleSchema.safeParse(input);
   if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
   const context = await requireGuestForMutation();
@@ -178,10 +185,12 @@ export async function updateDilemmaDraftAction(input: unknown): Promise<DilemmaM
   draftSequence: number;
   selectionChangeCount: number;
 }>> {
+  await assertSameOrigin();
   const parsed = draftSchema.safeParse(input);
   if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
   const context = await requireGuestForMutation();
   if (!context) return { ok: false, code: "SESSION_EXPIRED" };
+  try { await consumeRateLimit("answer_write", `${context.guest.id}:${parsed.data.presentationId}`, 300, 60 * 60, context.client); } catch { return { ok: false, code: "INVALID_INPUT" }; }
   const { data, error } = await context.client.rpc("update_direct_answer_draft", {
     p_guest_session_id: context.guest.id,
     p_presentation_id: parsed.data.presentationId,
@@ -213,10 +222,12 @@ export async function lockDilemmaAction(input: unknown): Promise<DilemmaMutation
   runFinished: boolean;
   responseMs: number | null;
 }>> {
+  await assertSameOrigin();
   const parsed = lockSchema.safeParse(input);
   if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
   const context = await requireGuestForMutation();
   if (!context) return { ok: false, code: "SESSION_EXPIRED" };
+  try { await consumeRateLimit("answer_write", `${context.guest.id}:${parsed.data.presentationId}`, 300, 60 * 60, context.client); } catch { return { ok: false, code: "INVALID_INPUT" }; }
   const { data, error } = await context.client.rpc("lock_direct_self_answer", {
     p_guest_session_id: context.guest.id,
     p_presentation_id: parsed.data.presentationId,
@@ -237,6 +248,7 @@ export async function lockDilemmaAction(input: unknown): Promise<DilemmaMutation
 export async function acknowledgeDirectRevealAction(input: unknown): Promise<DilemmaMutationResult<{
   runFinished: boolean;
 }>> {
+  await assertSameOrigin();
   const parsed = revealSchema.safeParse(input);
   if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
   const context = await requireGuestForMutation();

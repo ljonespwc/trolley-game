@@ -26,7 +26,9 @@ export async function createAuthServerClient() {
 export async function getVerifiedUser() {
   const client = await createAuthServerClient();
   const { data, error } = await client.auth.getUser();
-  return error || !data.user?.email_confirmed_at ? null : data.user;
+  if (error || !data.user?.email_confirmed_at) return null;
+  const profile = await client.from("profiles").select("deleted_at").eq("user_id", data.user.id).maybeSingle();
+  return profile.error || profile.data?.deleted_at ? null : data.user;
 }
 
 export async function assertSameOrigin(): Promise<void> {

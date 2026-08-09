@@ -12,6 +12,8 @@ import { decryptEmail, encryptEmail, hashEmail, hashInvitationToken, normalizeEm
 import { loadInvitationPreview } from "@/lib/invitations/data";
 import { featureEnabled } from "@/lib/operations/controls";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { consumeRateLimit } from "@/lib/security/rate-limit";
+import { normalizeVisibleText } from "@/lib/security/text";
 
 const relationships = ["Partner", "Family", "Close friend", "Friend", "Work", "School", "Other"] as const;
 const createSchema = z.object({
@@ -47,11 +49,12 @@ export async function createInvitationAction(formData: FormData): Promise<never>
   const service = createServiceClient();
   if (!await featureEnabled(service, "invitations")) redirect(`/invite/new/${set.slug}?error=unavailable`);
   const email = parsed.data.channel === "email" ? parsed.data.email : null;
+  const recipientLabel = normalizeVisibleText(parsed.data.recipientLabel, 40);
   const { data, error } = await service.rpc("create_invitation", {
     p_user_id: user.id, p_question_set_id: QUESTION_SET_DATABASE_IDS[set.mode], p_channel: parsed.data.channel,
     p_recipient_email_hash: email ? hashEmail(email) : null,
     p_recipient_email_encrypted: email ? encryptEmail(email) : null,
-    p_recipient_label: parsed.data.recipientLabel || null,
+    p_recipient_label: recipientLabel || null,
     p_relationship_label: parsed.data.relationship || null,
     p_token_hash: hashInvitationToken(parsed.data.token), p_idempotency_key: parsed.data.idempotencyKey,
     p_disclosure_policy_version: "pair-mutual-v1",
@@ -89,6 +92,7 @@ export async function createInvitationAction(formData: FormData): Promise<never>
 export async function acceptInvitationAction(formData: FormData): Promise<never> {
   await assertSameOrigin(); const user = await verified(); const token = String(formData.get("token") ?? "");
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) redirect("/invite/unavailable");
+  try { await consumeRateLimit("invite_accept", `${user.id}:${hashInvitationToken(token)}`, 20, 60 * 60); } catch { redirect(`/invite/${token}?error=unavailable`); }
   const { error } = await createServiceClient().rpc("accept_invitation", {
     p_token_hash: hashInvitationToken(token), p_user_id: user.id, p_verified_email_hash: hashEmail(user.email!), p_policy_version: "pair-mutual-v1",
   });
@@ -141,7 +145,7 @@ export async function sendReminderAction(formData: FormData): Promise<never> {
 
 export async function updateInvitationLabelAction(formData: FormData): Promise<never> {
   await assertSameOrigin(); const user = await verified(); const invitationId = String(formData.get("invitationId") ?? "");
-  const setSlug = String(formData.get("setSlug") ?? ""); const label = String(formData.get("recipientLabel") ?? "").trim();
+  const setSlug = String(formData.get("setSlug") ?? ""); const label = normalizeVisibleText(String(formData.get("recipientLabel") ?? ""), 40);
   const relationship = String(formData.get("relationship") ?? "");
   if (label.length < 1 || label.length > 40 || !relationships.includes(relationship as typeof relationships[number]))
     redirect(`/circle/${encodeURIComponent(setSlug)}?error=label`);

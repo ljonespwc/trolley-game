@@ -6,6 +6,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { QuestionSetManifest, SemanticOption } from "@/content/types";
 import { requireData } from "@/lib/supabase/service";
 import { featureEnabled } from "@/lib/operations/controls";
+import { consumeRateLimit } from "@/lib/security/rate-limit";
 
 import {
   AiUnavailableError,
@@ -179,6 +180,7 @@ export async function ensurePredictionCheckpoint(
   if (existing.data) return { status: existing.data.status as "succeeded" | "failed", reused: true };
 
   const input = await buildPredictionInput(client, runId, set, checkpoint);
+  await consumeRateLimit("ai_checkpoint", `${runId}:${checkpoint}`, 3, 24 * 60 * 60, client);
   const run = await requireData<{ user_id: string | null; question_set_id: string; entry_type: "direct" | "invited" }>(
     client.from("play_runs").select("user_id,question_set_id,entry_type").eq("id", runId).single(),
   );

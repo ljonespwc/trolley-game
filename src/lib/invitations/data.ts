@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
+import { consumeRateLimit } from "@/lib/security/rate-limit";
 
 import { hashInvitationToken } from "./secret";
 
@@ -16,6 +17,7 @@ export type InvitationPreview = Readonly<{
 
 export async function loadInvitationPreview(rawToken: string, client: SupabaseClient = createServiceClient()): Promise<InvitationPreview | null> {
   if (!/^[A-Za-z0-9_-]{43}$/.test(rawToken)) return null;
+  try { await consumeRateLimit("invite_preview", rawToken, 120, 60 * 60, client); } catch { return null; }
   const invitation = await optionalData<{
     id: string; circle_id: string; channel: "email" | "claimable_link"; state: InvitationPreview["state"];
     expires_at: string; subject_user_id: string; accepted_user_id: string | null;

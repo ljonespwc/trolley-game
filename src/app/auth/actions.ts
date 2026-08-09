@@ -18,6 +18,8 @@ import { getServerEnvironment } from "@/lib/env/config";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
 import { resolveGuestCredential } from "@/lib/guest/data";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { consumeRateLimit } from "@/lib/security/rate-limit";
+import { normalizeVisibleText } from "@/lib/security/text";
 
 const requestSchema = z.object({
   email: z.email().max(254),
@@ -34,8 +36,12 @@ export async function requestPasswordlessAction(formData: FormData): Promise<nev
     nextPath: String(formData.get("nextPath") ?? ""),
   });
   if (!parsed.success) redirect(`/sign-in?error=invalid&next=${encodeURIComponent(safeNextPath(String(formData.get("nextPath") ?? "")))}`);
+  const normalizedName = normalizeVisibleText(parsed.data.displayName, 40);
+  if (!normalizedName) redirect(`/sign-in?error=invalid&next=${encodeURIComponent(safeNextPath(parsed.data.nextPath))}`);
+  try { await consumeRateLimit("auth_request", parsed.data.email.trim().toLowerCase(), 5, 15 * 60); }
+  catch { redirect(`/sign-in?error=send&next=${encodeURIComponent(safeNextPath(parsed.data.nextPath))}`); }
   const environment = getServerEnvironment();
-  const attempt = createAuthAttempt(parsed.data, environment.SUPABASE_SERVICE_ROLE_KEY);
+  const attempt = createAuthAttempt({ ...parsed.data, displayName: normalizedName }, environment.SUPABASE_SERVICE_ROLE_KEY);
   const cookieStore = await cookies();
   cookieStore.set(AUTH_ATTEMPT_COOKIE, attempt, {
     httpOnly: true, secure: true, sameSite: "strict", path: "/", maxAge: AUTH_ATTEMPT_TTL_SECONDS, priority: "high",
@@ -56,6 +62,7 @@ export async function confirmPasswordlessAction(formData: FormData): Promise<nev
   const environment = getServerEnvironment();
   const attempt = verifyAuthAttempt(cookieStore.get(AUTH_ATTEMPT_COOKIE)?.value, environment.SUPABASE_SERVICE_ROLE_KEY);
   if (!parsed.success || !attempt) redirect("/auth/confirm?error=expired");
+  try { await consumeRateLimit("auth_confirm", attempt.email, 10, 15 * 60); } catch { redirect("/auth/confirm?error=invalid"); }
   const auth = await createAuthServerClient();
   const { data, error } = await auth.auth.verifyOtp({ email: attempt.email, token: parsed.data.code, type: "email" });
   if (error || !data.user?.email_confirmed_at) redirect("/auth/confirm?error=invalid");
@@ -113,5 +120,8 @@ export async function requestDeletionAction(): Promise<never> {
   const existing = await service.from("account_deletion_jobs").select("id").eq("user_id", user.id)
     .in("status", ["requested", "processing"]).maybeSingle();
   if (!existing.data) await requireData(service.from("account_deletion_jobs").insert({ user_id: user.id }).select("id").single());
-  redirect("/account/data?deletion=requested");
+  await service.from("profiles").update({ deleted_at: new Date().toISOString(), transactional_result_emails: false }).eq("user_id", user.id);
+  const auth = await createAuthServerClient();
+  await auth.auth.signOut({ scope: "global" });
+  redirect("/support?deletion=requested");
 }

@@ -928,6 +928,15 @@
   to { transform: rotate(10deg) scale(1.06); }
 }
 
+.siteFooter {
+  width: min(100% - 2rem, 72rem);
+  margin: 2rem auto 0;
+  padding: 1.25rem 0 2rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 @media (max-width: 720px) {
   .modeGrid,
   .warmupGrid,
