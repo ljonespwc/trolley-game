@@ -5,6 +5,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { QuestionSetManifest, SemanticOption } from "@/content/types";
 import { requireData } from "@/lib/supabase/service";
+import { featureEnabled } from "@/lib/operations/controls";
 
 import {
   AiUnavailableError,
@@ -178,6 +179,21 @@ export async function ensurePredictionCheckpoint(
   if (existing.data) return { status: existing.data.status as "succeeded" | "failed", reused: true };
 
   const input = await buildPredictionInput(client, runId, set, checkpoint);
+  const run = await requireData<{ user_id: string | null; question_set_id: string; entry_type: "direct" | "invited" }>(
+    client.from("play_runs").select("user_id,question_set_id,entry_type").eq("id", runId).single(),
+  );
+  await client.rpc("record_product_event", {
+    p_event_name: "prediction_batch_requested",
+    p_user_id: run.user_id,
+    p_play_run_id: runId,
+    p_question_set_id: run.question_set_id,
+    p_entry_type: run.entry_type,
+    p_properties: { checkpoint, model_config_version: environment.AI_PROMPT_VERSION },
+  });
+  if (!await featureEnabled(client, "ai_calls")) {
+    await sealBatch(client, guestSessionId, runId, set, checkpoint, input, null, 1, "provider_disabled");
+    return { status: "failed" as const, reused: false };
+  }
   let lastError: unknown = new AiUnavailableError();
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {

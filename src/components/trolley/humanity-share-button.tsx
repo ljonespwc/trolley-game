@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { recordSurfaceEvent } from "./product-event";
+
 import styles from "./trolley.module.css";
 
 export function HumanityShareButton({ modeTitle, modeSlug, dilemmaId, outcome }: {
@@ -12,6 +14,7 @@ export function HumanityShareButton({ modeTitle, modeSlug, dilemmaId, outcome }:
 }) {
   const [status, setStatus] = useState("");
   async function share() {
+    recordSurfaceEvent("public_card_shared", modeSlug, { card_scope: dilemmaId ? "dilemma" : "global" });
     const path = dilemmaId ? `/humanity/${modeSlug}/dilemma/${dilemmaId}` : `/humanity/${modeSlug}`;
     const url = new URL(path, window.location.origin).toString();
     const data = { title: `AI vs Humanity · ${modeTitle}`, text: outcome ?? "Can AI predict our choices?", url };

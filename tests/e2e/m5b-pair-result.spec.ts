@@ -3,15 +3,15 @@ import { expect, test, type Page } from "@playwright/test";
 type MailList = { messages: Array<{ ID: string; To: Array<{ Address: string }>; Subject: string }> };
 type MailMessage = { Text: string; HTML: string };
 
-async function getSignInMail(email: string) {
+async function getMail(email: string, subject: RegExp) {
   const deadline = Date.now() + 10_000;
   while (Date.now() < deadline) {
     const list = await fetch("http://127.0.0.1:54324/api/v1/messages").then((response) => response.json() as Promise<MailList>);
-    const hit = list.messages.find((message) => message.To.some((recipient) => recipient.Address === email) && /Trolley sign-in code/.test(message.Subject));
+    const hit = list.messages.find((message) => message.To.some((recipient) => recipient.Address === email) && subject.test(message.Subject));
     if (hit) return fetch(`http://127.0.0.1:54324/api/v1/message/${hit.ID}`).then((response) => response.json() as Promise<MailMessage>);
     await new Promise((resolve) => setTimeout(resolve, 200));
   }
-  throw new Error("OTP absent");
+  throw new Error(`Expected email absent for ${email}`);
 }
 
 async function signIn(page: Page, email: string, name: string, next: string) {
@@ -19,7 +19,7 @@ async function signIn(page: Page, email: string, name: string, next: string) {
   await page.getByLabel("Display name").fill(name);
   await page.getByLabel("Email").fill(email);
   await page.getByRole("button", { name: "Send my code" }).click();
-  const mail = await getSignInMail(email);
+  const mail = await getMail(email, /Trolley sign-in code/);
   const code = `${mail.Text}${mail.HTML}`.match(/\b\d{6}\b/)![0];
   await page.getByLabel("Verification code").fill(code);
   await page.getByRole("button", { name: "Accept and continue" }).click();
@@ -48,8 +48,9 @@ function invitationPath(href: string) {
 test("a completed Pair is private, symmetric, evidence-backed, and recursive", async ({ browser, page }, testInfo) => {
   test.setTimeout(120_000);
   const stamp = `${testInfo.project.name}-${Date.now()}`;
+  const ownerEmail = `owner5b-${stamp}@trolley.local`;
   await finishSoloRun(page);
-  await signIn(page, `owner5b-${stamp}@trolley.local`, "Alex", "/play/high-stakes-v1");
+  await signIn(page, ownerEmail, "Alex", "/play/high-stakes-v1");
   await page.goto("/invite/new/high-stakes-v1");
   await page.getByRole("checkbox", { name: /I understand/ }).check();
   await page.getByRole("button", { name: "Create private invitation" }).click();
@@ -74,6 +75,11 @@ test("a completed Pair is private, symmetric, evidence-backed, and recursive", a
   await expect(recipient.getByText(/You made the same choice on \d+ of 10/)).toBeVisible();
   await expect(recipient.locator('ol[aria-label="Private Pair comparison"] > li')).toHaveCount(10);
   await expect(recipient.getByRole("heading", { name: "What happened between your answers" })).toBeVisible();
+  const readyMail = await getMail(ownerEmail, /finished your Trolley challenge/);
+  const readyCopy = `${readyMail.Text}\n${readyMail.HTML}`;
+  expect(readyCopy).toContain("private Friend vs AI result is ready");
+  expect(readyCopy).toContain("contains no answers, scores, or other Circle members");
+  expect(readyCopy).not.toMatch(/knew \d+ of 10|Surprise-weighted|You made the same choice/);
   const pairPath = new URL(recipient.url()).pathname;
 
   await page.goto(pairPath);
@@ -81,7 +87,12 @@ test("a completed Pair is private, symmetric, evidence-backed, and recursive", a
   await expect(page.getByText(/Jordan knew \d+ of 10/)).toBeVisible();
   await expect(page.locator('ol[aria-label="Private Pair comparison"] > li')).toHaveCount(10);
 
-  await recipient.getByRole("link", { name: "Challenge someone about you" }).click();
-  await expect(recipient).toHaveURL(/\/invite\/new\/high-stakes-v1$/);
+  await recipient.getByRole("checkbox", { name: /When you both finish/ }).check();
+  await recipient.getByRole("button", { name: "Challenge someone about you" }).click();
+  await expect(recipient).toHaveURL(/\/invite\/share\/[A-Za-z0-9_-]{43}$/);
+  await expect(recipient.getByRole("button", { name: "Share private challenge" })).toBeVisible();
+  await expect(recipient.getByRole("button", { name: "Copy private link" })).toBeVisible();
+  await expect(recipient.getByRole("link", { name: "Send by email" })).toBeVisible();
+  await expect(recipient.getByText(/proves only that local action/)).toBeVisible();
   await recipientContext.close();
 });

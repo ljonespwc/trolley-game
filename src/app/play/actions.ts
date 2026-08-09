@@ -5,9 +5,11 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { CONTENT_CATALOG } from "@/content/catalog";
+import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { createGuestCredential, GUEST_COOKIE_NAME, GUEST_RETENTION_SECONDS } from "@/lib/guest/credential";
 import { resolveGuestCredential, startGuestRun } from "@/lib/guest/data";
 import { getServerEnvironment } from "@/lib/env/config";
+import { featureEnabled } from "@/lib/operations/controls";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 
 const startSchema = z.object({ setSlug: z.string().min(1) });
@@ -47,6 +49,7 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
   if (!parsed.success) redirect("/");
 
   const client = createServiceClient();
+  if (!await featureEnabled(client, "new_play")) redirect(`/?unavailable=play`);
   const cookieStore = await cookies();
   const existingCredential = cookieStore.get(GUEST_COOKIE_NAME)?.value;
   let guest = await resolveGuestCredential(existingCredential, client);
@@ -56,6 +59,7 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
     redirect(`/play/${setSlug}?age=required`);
   }
 
+  const ageWasConfirmed = !guest;
   if (!guest) {
     const environment = getServerEnvironment();
     const created = createGuestCredential(environment.SUPABASE_SERVICE_ROLE_KEY);
@@ -72,7 +76,23 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
     credential = created.credential;
   }
 
-  await startGuestRun(client, guest.id, setSlug);
+  const run = await startGuestRun(client, guest.id, setSlug);
+  const eventBase = {
+    p_user_id: null,
+    p_play_run_id: run.runId,
+    p_question_set_id: QUESTION_SET_DATABASE_IDS[set.mode],
+    p_entry_type: "direct" as const,
+  };
+  await client.rpc("record_product_event", {
+    ...eventBase,
+    p_event_name: "mode_selected",
+    p_properties: { selected_mode: set.mode, journey: "direct", mode_order: run.profileReused ? "second" : "first" },
+  });
+  if (ageWasConfirmed) await client.rpc("record_product_event", {
+    ...eventBase,
+    p_event_name: "age_confirmed",
+    p_properties: { accepted: true },
+  });
   cookieStore.set(GUEST_COOKIE_NAME, credential!, {
     httpOnly: true,
     secure: true,
@@ -105,6 +125,19 @@ export async function submitWarmupAction(input: unknown): Promise<WarmupActionRe
     p_idempotency_key: parsed.data.idempotencyKey,
   });
   if (error) return { ok: false, code: error.code === "23505" ? "CONFLICT" : "INVALID_INPUT" };
+  const run = await client.from("play_runs").select("question_set_id,entry_type").eq("id", parsed.data.runId).single();
+  if (run.data) await client.rpc("record_product_event", {
+    p_event_name: "warmup_answered",
+    p_user_id: null,
+    p_play_run_id: parsed.data.runId,
+    p_question_set_id: run.data.question_set_id,
+    p_entry_type: run.data.entry_type,
+    p_properties: {
+      question_id: parsed.data.questionId,
+      question_version: parsed.data.questionVersion,
+      semantic_option: parsed.data.semanticOption,
+    },
+  });
   const row = (data as Array<{ profile_completed: boolean }> | null)?.[0];
   return { ok: true, completed: row?.profile_completed ?? false };
 }

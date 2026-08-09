@@ -3,6 +3,7 @@
 import { z } from "zod";
 
 import { getVerifiedUser } from "@/lib/auth/server";
+import { sendPairResultReadyEmail } from "@/lib/email/result-ready";
 import { createServiceClient } from "@/lib/supabase/service";
 
 type Result<T> = { ok:true;data:T } | { ok:false;code:"INVALID"|"UNAUTHORIZED"|"LOCKED"|"STALE" };
@@ -22,6 +23,7 @@ export async function acknowledgeInvitedRevealAction(input:unknown):Promise<Resu
     if(!presentation.data)return{ok:false,code:"INVALID"};
     const snapshot=await ctx.client.rpc("snapshot_pair_score",{p_invitation_id:presentation.data.invitation_id,p_user_id:ctx.user.id,p_calculation_version:"pair-score-v1"});
     if(snapshot.error)return{ok:false,code:"INVALID"};
+    try { await sendPairResultReadyEmail(presentation.data.invitation_id); } catch { /* Completion and Pair access remain valid if notification transport fails. */ }
   }
   return{ok:true,data:{completed:Boolean(data)}};
 }

@@ -1,8 +1,7 @@
-import Link from "next/link";
-
 import type { HumanityBoard as HumanityBoardData } from "@/lib/humanity/data";
 
 import { HumanityShareButton } from "./humanity-share-button";
+import { ProductEvent, ProductEventLink } from "./product-event";
 import styles from "./trolley.module.css";
 
 const outcomeCopy = {
@@ -14,6 +13,8 @@ const outcomeCopy = {
 export function HumanityBoard({ board }: { board: HumanityBoardData }) {
   return (
     <section className={styles.factualResult} aria-labelledby="humanity-title">
+      <ProductEvent eventName="humanity_board_viewed" setSlug={board.modeSlug} properties={{ scored_dilemma_count: board.scoredCount }} />
+      <ProductEvent eventName="result_tab_viewed" setSlug={board.modeSlug} properties={{ tab: "humanity" }} />
       <header className={styles.resultHeader}>
         <p className={styles.eyebrow}>AI vs Humanity · {board.modeTitle}</p>
         <h1 id="humanity-title">Can AI predict our choices?</h1>
@@ -69,7 +70,7 @@ export function HumanityBoard({ board }: { board: HumanityBoardData }) {
         ))}
       </ol>
       <div className={styles.resultActions}>
-        <Link className={styles.lockAction} href={`/play/${board.modeSlug}`}>Make your choices</Link>
+        <ProductEventLink className={styles.lockAction} eventName="humanity_board_play_clicked" href={`/play/${board.modeSlug}`} setSlug={board.modeSlug} properties={{ source: "global" }}>Make your choices</ProductEventLink>
         <HumanityShareButton modeTitle={board.modeTitle} modeSlug={board.modeSlug} />
       </div>
     </section>

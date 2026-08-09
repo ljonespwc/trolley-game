@@ -2,11 +2,13 @@ import { AppShell } from "@/components/trolley/app-shell";
 import { ModeSelector } from "@/components/trolley/mode-selector";
 import styles from "@/components/trolley/trolley.module.css";
 import { CONTENT_CATALOG } from "@/content/catalog";
+import { ProductEvent } from "@/components/trolley/product-event";
 
 export default function Home() {
   return (
     <AppShell>
       <main className={styles.page}>
+        <ProductEvent eventName="landing_viewed" />
         <section className={styles.hero}>
           <p className={styles.eyebrow}>Two modes. Twenty impossible choices.</p>
           <h1 className={styles.heroTitle}>Who knows your choices <em>better?</em></h1>

@@ -6,6 +6,7 @@ import type { PersonalScoreSummary } from "@/lib/scoring/personal";
 
 import styles from "./trolley.module.css";
 import { PersonalShareButton } from "./personal-share-button";
+import { ProductEvent, ProductEventLink } from "./product-event";
 
 type Answer = Readonly<{
   dilemma: DilemmaDefinition;
@@ -34,6 +35,8 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
 
   return (
     <section className={styles.factualResult} aria-labelledby="result-title">
+      <ProductEvent eventName="result_tab_viewed" setSlug={modeSlug} properties={{ tab: "personal" }} />
+      <ProductEvent eventName="other_mode_offered" setSlug={modeSlug} properties={{ completed_mode: modeSlug, destination_mode: modeSlug === "high-stakes-v1" ? "social-stakes-v1" : "high-stakes-v1", prior_completion_state: "completed" }} />
       <header className={styles.resultHeader}>
         <p className={styles.eyebrow}>{modeTitle} · Complete</p>
         <h1 id="result-title">Your ten decisions.</h1>
@@ -134,6 +137,7 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
       </div>
 
       <p className={styles.pendingActions}>This browser keeps the guest result for 30 days. No identity, invitation, email, link copy, or share action is required.</p>
+      <ProductEventLink eventName="other_mode_started" href={`/play/${modeSlug === "high-stakes-v1" ? "social-stakes-v1" : "high-stakes-v1"}`} setSlug={modeSlug} properties={{ completed_mode: modeSlug, destination_mode: modeSlug === "high-stakes-v1" ? "social-stakes-v1" : "high-stakes-v1", prior_completion_state: "completed" }}>Play the other mode independently</ProductEventLink>
     </section>
   );
 }

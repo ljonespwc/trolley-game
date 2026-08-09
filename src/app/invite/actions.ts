@@ -10,6 +10,7 @@ import { assertSameOrigin, getVerifiedUser } from "@/lib/auth/server";
 import { createEmailProvider } from "@/lib/email/provider";
 import { decryptEmail, encryptEmail, hashEmail, hashInvitationToken, normalizeEmail } from "@/lib/invitations/secret";
 import { loadInvitationPreview } from "@/lib/invitations/data";
+import { featureEnabled } from "@/lib/operations/controls";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 
 const relationships = ["Partner", "Family", "Close friend", "Friend", "Work", "School", "Other"] as const;
@@ -44,6 +45,7 @@ export async function createInvitationAction(formData: FormData): Promise<never>
   if (parsed.data.channel === "email" && normalizeEmail(parsed.data.email) === normalizeEmail(user.email!))
     redirect(`/invite/new/${set.slug}?error=unavailable`);
   const service = createServiceClient();
+  if (!await featureEnabled(service, "invitations")) redirect(`/invite/new/${set.slug}?error=unavailable`);
   const email = parsed.data.channel === "email" ? parsed.data.email : null;
   const { data, error } = await service.rpc("create_invitation", {
     p_user_id: user.id, p_question_set_id: QUESTION_SET_DATABASE_IDS[set.mode], p_channel: parsed.data.channel,
@@ -152,7 +154,9 @@ export async function startInvitedPlayAction(formData: FormData): Promise<never>
   await assertSameOrigin(); const user = await verified(); const token = String(formData.get("token") ?? "");
   const preview = await loadInvitationPreview(token);
   if (!preview || preview.acceptedUserId !== user.id) redirect(`/invite/${token}?error=unavailable`);
-  const { error } = await createServiceClient().rpc("prepare_invited_play", { p_invitation_id: preview.id, p_user_id: user.id });
+  const service = createServiceClient();
+  if (!await featureEnabled(service, "new_play")) redirect(`/invite/${token}?error=unavailable`);
+  const { error } = await service.rpc("prepare_invited_play", { p_invitation_id: preview.id, p_user_id: user.id });
   if (error) redirect(`/invite/${token}?error=unavailable`);
   redirect(`/invite/${token}/play`);
 }

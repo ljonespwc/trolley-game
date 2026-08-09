@@ -2,10 +2,12 @@ import { leaveCircleAction, setCircleNamedSharingAction } from "@/app/circle/act
 import type { CircleResultData } from "@/lib/circle/data";
 
 import styles from "./trolley.module.css";
+import { ProductEvent } from "./product-event";
 
 export function CircleResult({ result }: { result: CircleResultData }) {
   const remaining = Math.max(0, 3 - result.completedPredictors);
   return <section className={styles.factualResult} aria-labelledby="circle-result-title">
+    <ProductEvent eventName="result_tab_viewed" setSlug={result.set.slug} properties={{ tab: "circle" }} />
     <header className={styles.resultHeader}>
       <p className={styles.eyebrow}>{result.set.title} v{result.setVersion} · {result.ownerName}&apos;s private Circle</p>
       <h2 id="circle-result-title">{result.summary ? `Circle model · n=${result.completedPredictors}` : "The human model is still taking shape."}</h2>
