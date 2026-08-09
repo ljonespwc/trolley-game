@@ -1550,7 +1550,7 @@
   border-radius: inherit;
   background: var(--cyan-300);
   box-shadow: 0 0 1rem rgb(120 225 235 / 42%);
-  animation: ai-lock-fill 3.3s cubic-bezier(0.18, 0.72, 0.24, 1) forwards;
+  animation: ai-lock-fill 5.3s cubic-bezier(0.18, 0.72, 0.24, 1) forwards;
 }
 
 .aiLockBackdrop[data-state="locked"] .aiLockIcon {

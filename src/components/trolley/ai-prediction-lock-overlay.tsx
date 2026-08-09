@@ -6,7 +6,7 @@ import type { PredictionCheckpoint } from "@/lib/ai/predictions";
 
 import styles from "./trolley.module.css";
 
-export const AI_LOCK_MINIMUM_MS = 3_300;
+export const AI_LOCK_MINIMUM_MS = 5_300;
 export const AI_LOCK_COMPLETION_HOLD_MS = 300;
 export const AI_LOCK_UNAVAILABLE_HOLD_MS = 900;
 

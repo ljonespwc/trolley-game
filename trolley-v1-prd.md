@@ -1007,7 +1007,7 @@ Rules:
 - `AIR-001` Predictions are created server-side and never accepted from the client.
 - `AIR-002` Store player/run ID, dilemma version, predicted option, confidence, reason codes, model ID, prompt version, creation time, checkpoint, and a canonical payload hash.
 - `AIR-003` Once sealed, a prediction row cannot be updated. Corrections require a new prediction version that is not used for an already-started run.
-- `AIR-004` The app server must verify the prediction timestamp precedes the server timestamp recording first render of the relevant dilemma. At checkpoints A and B, a compact translucent locking interstitial runs concurrently with the real server request, remains visible for approximately 3–4 seconds and longer when necessary, and advances only after the batch is sealed as succeeded or failed.
+- `AIR-004` The app server must verify the prediction timestamp precedes the server timestamp recording first render of the relevant dilemma. At checkpoints A and B, a compact translucent locking interstitial runs concurrently with the real server request, remains visible for approximately 5–6 seconds and longer when necessary, and advances only after the batch is sealed as succeeded or failed.
 - `AIR-005` A friend comparison always uses the subject’s original eligible sealed prediction.
 
 ### 14.6 Explanation generation
