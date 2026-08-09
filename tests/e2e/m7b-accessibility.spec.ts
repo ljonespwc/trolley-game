@@ -1,0 +1,65 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+async function expectNoAxeViolations(page: Page) {
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(result.violations, result.violations.map((violation) => `${violation.id}: ${violation.help}`).join("\n")).toEqual([]);
+}
+
+test("public, authentication, legal, and safety surfaces pass automated WCAG checks", async ({ page }) => {
+  for (const route of ["/", "/sign-in", "/humanity", "/privacy", "/terms", "/support", "/invite/unavailable"]) {
+    await page.goto(route);
+    await expectNoAxeViolations(page);
+  }
+});
+
+test("core direct play is keyboard-operable, non-color-only, stable, quiet, and 320px safe", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /High Stakes/ })).toBeVisible();
+  await page.getByRole("link", { name: /High Stakes/ }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("checkbox", { name: "I am 16 or older." })).toBeVisible();
+  await page.getByRole("checkbox", { name: "I am 16 or older." }).focus();
+  await page.keyboard.press("Space");
+  await page.getByRole("button", { name: "Start High Stakes" }).focus();
+  await page.keyboard.press("Enter");
+
+  for (let index = 0; index < 4; index += 1) {
+    const first = page.locator('[aria-label^="Choices for"]').getByRole("button").first();
+    await first.focus();
+    await page.keyboard.press("Enter");
+    if (index < 3) await expect(page.getByRole("progressbar", { name: `Warm-up ${index + 2} of 4` })).toBeVisible();
+  }
+  const choice = page.locator("[data-semantic-option]").first();
+  await expect(choice).toBeEnabled();
+  const placeholder = page.locator('[data-asset-kind="placeholder"]');
+  await expect(placeholder).toHaveAttribute("aria-hidden", "true");
+  await expect(placeholder.locator("img")).toHaveCount(0);
+  const before = await placeholder.boundingBox();
+  await page.waitForTimeout(1_100);
+  const after = await placeholder.boundingBox();
+  expect(before).toEqual(after);
+  expect(await placeholder.locator("span").nth(1).evaluate((element) => getComputedStyle(element).animationName)).toBe("none");
+  await expectNoAxeViolations(page);
+
+  await choice.focus();
+  await page.keyboard.press("Space");
+  await expect(choice).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeVisible();
+  await page.getByRole("button", { name: "Lock it in" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Next dilemma" })).toBeVisible();
+
+  const targets = await page.locator("main button:visible, header a:visible, footer a:visible, main input:visible, main select:visible").evaluateAll((elements) => elements.map((element) => {
+    const box = element.getBoundingClientRect();
+    return { label: element.getAttribute("aria-label") ?? element.textContent?.trim(), width: box.width, height: box.height };
+  }));
+  expect(targets.filter((target) => target.width < 44 || target.height < 44), JSON.stringify(targets)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+
+  await page.setViewportSize({ width: 640, height: 900 });
+  await page.evaluate(() => { document.documentElement.style.zoom = "200%"; });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});

@@ -7,6 +7,11 @@
   color: var(--paper-50);
 }
 
+.shell :where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
 .siteHeader {
   display: flex;
   width: min(74rem, calc(100% - 2rem));
@@ -18,6 +23,9 @@
 }
 
 .wordmark {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
   color: var(--paper-50);
   font-family: var(--font-display);
   font-size: 1.25rem;
@@ -825,7 +833,8 @@
   font-weight: 700;
 }
 
-.fieldLabel input {
+.fieldLabel input,
+.fieldLabel select {
   width: 100%;
   min-height: 3rem;
   border: 1px solid var(--line-strong);
@@ -929,12 +938,22 @@
 }
 
 .siteFooter {
+  display: flex;
   width: min(100% - 2rem, 72rem);
   margin: 2rem auto 0;
   padding: 1.25rem 0 2rem;
+  align-items: center;
+  justify-content: center;
   color: var(--ink-muted);
   font-size: 0.9rem;
   text-align: center;
+}
+
+.siteFooter a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  align-items: center;
 }
 
 @media (max-width: 720px) {
