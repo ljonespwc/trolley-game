@@ -17,9 +17,10 @@ const SCENARIO_ENTRANCE_PREVIEW: Partial<Record<number, ScenarioEntranceVariant>
 };
 
 const ENTRANCE_DURATION_MS: Record<ScenarioEntranceVariant, number> = {
-  "split-stage": 1_250,
-  "projector-strike": 1_500,
-  "signal-shutters": 1_300,
+  // Temporary 2x comparison timing; restore 1_250 / 1_500 / 1_300 after review.
+  "split-stage": 2_500,
+  "projector-strike": 3_000,
+  "signal-shutters": 2_600,
 };
 
 export function scenarioEntranceVariant(questionNumber: number) {

@@ -1171,7 +1171,7 @@
 .scenarioEntranceSplit {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  animation: scenario-entrance-clear 1250ms both;
+  animation: scenario-entrance-clear 2500ms both;
 }
 
 .scenarioEntranceSplitLeft,
@@ -1188,7 +1188,7 @@
   color: #f5e8ca;
   background: #e64539;
   clip-path: polygon(0 0, 100% 0, calc(100% - 5rem) 100%, 0 100%);
-  animation: scenario-split-left 900ms 210ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation: scenario-split-left 1800ms 420ms cubic-bezier(0.76, 0, 0.24, 1) both;
 }
 
 .scenarioEntranceSplitLeft span {
@@ -1203,14 +1203,14 @@
   justify-self: end;
   background: #f5e8ca;
   clip-path: polygon(5rem 0, 100% 0, 100% 100%, 0 100%);
-  animation: scenario-split-right 900ms 210ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation: scenario-split-right 1800ms 420ms cubic-bezier(0.76, 0, 0.24, 1) both;
 }
 
 .scenarioEntranceProjector {
   display: grid;
   place-items: center;
   background: #030a14;
-  animation: scenario-entrance-clear 1500ms both;
+  animation: scenario-entrance-clear 3000ms both;
 }
 
 .scenarioEntranceProjectorFrame {
@@ -1222,7 +1222,7 @@
   border-block: 0.25rem solid var(--amber-300);
   background: #08192a;
   box-shadow: 0 0 4rem rgb(255 199 79 / 24%);
-  animation: scenario-projector-open 1120ms 90ms cubic-bezier(0.2, 0.82, 0.22, 1) both;
+  animation: scenario-projector-open 2240ms 180ms cubic-bezier(0.2, 0.82, 0.22, 1) both;
 }
 
 .scenarioEntranceProjectorFrame .scenarioHeader {
@@ -1261,12 +1261,12 @@
   letter-spacing: -0.075em;
   text-transform: uppercase;
   text-wrap: balance;
-  animation: scenario-projector-title 1050ms 240ms cubic-bezier(0.2, 0.82, 0.22, 1) both;
+  animation: scenario-projector-title 2100ms 480ms cubic-bezier(0.2, 0.82, 0.22, 1) both;
 }
 
 .scenarioEntranceShutters {
   background: #071729;
-  animation: scenario-entrance-clear 1300ms both;
+  animation: scenario-entrance-clear 2600ms both;
 }
 
 .scenarioEntranceShutterBands {
@@ -1279,7 +1279,7 @@
 .scenarioEntranceShutterBands span {
   width: 100%;
   background: #f5e8ca;
-  animation: scenario-shutter-left 940ms 230ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation: scenario-shutter-left 1880ms 460ms cubic-bezier(0.76, 0, 0.24, 1) both;
 }
 
 .scenarioEntranceShutterBands span:nth-child(2),
@@ -1304,7 +1304,7 @@
   line-height: 0.72;
   letter-spacing: -0.1em;
   transform: translate(-50%, -50%);
-  animation: scenario-shutter-number 1050ms 100ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation: scenario-shutter-number 2100ms 200ms cubic-bezier(0.76, 0, 0.24, 1) both;
 }
 
 .scenarioEntranceShutters > i {
@@ -1316,7 +1316,7 @@
   width: 0.2rem;
   background: #78e1eb;
   box-shadow: 0 0 1.5rem rgb(120 225 235 / 70%);
-  animation: scenario-registration-sweep 920ms 110ms cubic-bezier(0.45, 0, 0.55, 1) both;
+  animation: scenario-registration-sweep 1840ms 220ms cubic-bezier(0.45, 0, 0.55, 1) both;
 }
 
 .directScenarioMedia {
