@@ -1275,6 +1275,7 @@
   overflow: hidden;
   border-radius: 1.25rem;
   background: #082338;
+  animation: reveal-shell-in 240ms ease-out both;
 }
 
 .directRevealHero {
@@ -1290,6 +1291,7 @@
   padding: clamp(1.75rem, 3.5vw, 3rem);
   color: #122337;
   background: #f5e8ca;
+  animation: reveal-choice-in 420ms cubic-bezier(0.2, 0.78, 0.24, 1) both;
 }
 
 .directRevealChoice h1 {
@@ -1329,6 +1331,7 @@
   min-width: 0;
   overflow: hidden;
   background: #081a2a;
+  animation: reveal-media-in 480ms 90ms cubic-bezier(0.2, 0.78, 0.24, 1) both;
 }
 
 .directRevealMedia .scenarioHeader {
@@ -1361,6 +1364,7 @@
   display: grid;
   align-content: start;
   gap: 0.7rem;
+  animation: reveal-prediction-in 420ms 210ms cubic-bezier(0.2, 0.78, 0.24, 1) both;
 }
 
 .directRevealPredictionLabel {
@@ -1407,6 +1411,7 @@
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
+  animation: reveal-action-in 340ms 290ms ease-out both;
 }
 
 .directRevealAction {
@@ -1678,6 +1683,7 @@
   border-radius: 1.5rem;
   background: #071a2b;
   box-shadow: 0 2rem 6rem rgb(0 0 0 / 24%);
+  animation: result-shell-in 280ms ease-out both;
 }
 
 .personalResultHeader {
@@ -1686,6 +1692,7 @@
   align-items: center;
   padding: clamp(1.5rem, 4vw, 3rem) clamp(1.75rem, 5vw, 4.5rem);
   background: #f5e8ca;
+  animation: result-header-in 480ms cubic-bezier(0.2, 0.78, 0.24, 1) both;
 }
 
 .personalResultHeader h1 {
@@ -1716,6 +1723,7 @@
   background:
     radial-gradient(circle at 80% 18%, rgb(112 232 241 / 10%), transparent 22rem),
     #071a2b;
+  animation: result-summary-in 460ms 110ms cubic-bezier(0.2, 0.78, 0.24, 1) both;
 }
 
 .personalResultStats {
@@ -1814,6 +1822,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  animation: result-record-in 460ms 220ms ease-out both;
 }
 
 .personalDecisionCard {
@@ -1933,6 +1942,7 @@
   color: #fff9eb;
   background: linear-gradient(120deg, #d93f32, #e6533d);
   box-shadow: 0 1rem 3rem rgb(0 0 0 / 18%);
+  animation: result-next-steps-in 420ms 300ms ease-out both;
 }
 
 .personalChallenge h2,
@@ -1978,6 +1988,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   padding: 0 clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+  animation: result-next-steps-in 420ms 360ms ease-out both;
 }
 
 .personalResultActions > a {
@@ -2165,6 +2176,56 @@
 @keyframes ai-lock-fill {
   from { width: 0; }
   to { width: 92%; }
+}
+
+@keyframes reveal-shell-in {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@keyframes reveal-choice-in {
+  from { opacity: 0; transform: translateY(0.85rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-media-in {
+  from { opacity: 0; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes reveal-prediction-in {
+  from { opacity: 0; transform: translateY(0.7rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-action-in {
+  from { opacity: 0; transform: translateY(0.4rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes result-shell-in {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+@keyframes result-header-in {
+  from { opacity: 0; transform: translateY(-0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes result-summary-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes result-record-in {
+  from { opacity: 0; transform: translateY(0.6rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes result-next-steps-in {
+  from { opacity: 0; transform: translateY(0.45rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .siteFooter {
@@ -2382,5 +2443,19 @@
 
   .aiLockFill {
     width: 75%;
+  }
+
+  .directReveal,
+  .directRevealChoice,
+  .directRevealMedia,
+  .directRevealPrediction,
+  .directRevealContinue,
+  .personalResult,
+  .personalResultHeader,
+  .personalResultSummary,
+  .personalDecisionGrid,
+  .personalChallenge,
+  .personalResultActions {
+    animation: none;
   }
 }

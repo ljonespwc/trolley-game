@@ -410,6 +410,8 @@ Direct reveal order:
 4. Running raw AI count, e.g. **AI knows 3 of your 5 choices so far.**
 5. A visually prominent **Next dilemma** action; after dilemma ten, **See my results**.
 
+The direct reveal enters as one short visual sequence with no artificial wait: the committed choice arrives first, the reused scenario image follows, and the AI prediction and continuation action settle last. Completion into the Personal result uses a related but more conclusive sequence—result headline, score summary, then the complete decision record. Both transitions remain fully understandable with motion disabled.
+
 Invited reveal order:
 
 1. **Lance chose [option].**
