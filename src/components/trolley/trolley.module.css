@@ -1154,7 +1154,7 @@
   animation: scenario-shell-in 240ms ease-out both;
 }
 
-.scenarioEntrancePreview {
+.scenarioEntrance {
   position: absolute;
   z-index: 10;
   inset: 0;
@@ -1171,7 +1171,7 @@
 .scenarioEntranceSplit {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  animation: scenario-entrance-clear 2500ms both;
+  animation: scenario-entrance-clear 1875ms both;
 }
 
 .scenarioEntranceSplitLeft,
@@ -1188,7 +1188,7 @@
   color: #f5e8ca;
   background: #e64539;
   clip-path: polygon(0 0, 100% 0, calc(100% - 5rem) 100%, 0 100%);
-  animation: scenario-split-left 1800ms 420ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation: scenario-split-left 1350ms 315ms cubic-bezier(0.76, 0, 0.24, 1) both;
 }
 
 .scenarioEntranceSplitLeft span {
@@ -1203,120 +1203,7 @@
   justify-self: end;
   background: #f5e8ca;
   clip-path: polygon(5rem 0, 100% 0, 100% 100%, 0 100%);
-  animation: scenario-split-right 1800ms 420ms cubic-bezier(0.76, 0, 0.24, 1) both;
-}
-
-.scenarioEntranceProjector {
-  display: grid;
-  place-items: center;
-  background: #030a14;
-  animation: scenario-entrance-clear 3000ms both;
-}
-
-.scenarioEntranceProjectorFrame {
-  position: relative;
-  width: 100%;
-  height: min(68%, 34rem);
-  min-height: 18rem;
-  overflow: hidden;
-  border-block: 0.25rem solid var(--amber-300);
-  background: #08192a;
-  box-shadow: 0 0 4rem rgb(255 199 79 / 24%);
-  animation: scenario-projector-open 2240ms 180ms cubic-bezier(0.2, 0.82, 0.22, 1) both;
-}
-
-.scenarioEntranceProjectorFrame .scenarioHeader {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  border: 0;
-  border-radius: 0;
-}
-
-.scenarioEntranceProjectorFrame .scenarioImage {
-  height: 100%;
-  object-fit: cover;
-}
-
-.scenarioEntranceProjectorFrame .productionMarker {
-  display: none;
-}
-
-.scenarioEntranceProjectorShade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgb(3 10 20 / 84%), rgb(3 10 20 / 42%) 62%, rgb(3 10 20 / 74%));
-}
-
-.scenarioEntranceProjectorFrame strong {
-  position: absolute;
-  left: clamp(1.25rem, 5vw, 4.5rem);
-  right: clamp(1.25rem, 5vw, 4.5rem);
-  bottom: clamp(1.5rem, 5vw, 4rem);
-  color: #f5e8ca;
-  font-family: var(--font-display);
-  font-size: clamp(3.1rem, 8vw, 8rem);
-  font-weight: 950;
-  line-height: 0.82;
-  letter-spacing: -0.075em;
-  text-transform: uppercase;
-  text-wrap: balance;
-  animation: scenario-projector-title 2100ms 480ms cubic-bezier(0.2, 0.82, 0.22, 1) both;
-}
-
-.scenarioEntranceShutters {
-  background: #071729;
-  animation: scenario-entrance-clear 2600ms both;
-}
-
-.scenarioEntranceShutterBands {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-rows: repeat(5, 1fr);
-}
-
-.scenarioEntranceShutterBands span {
-  width: 100%;
-  background: #f5e8ca;
-  animation: scenario-shutter-left 1880ms 460ms cubic-bezier(0.76, 0, 0.24, 1) both;
-}
-
-.scenarioEntranceShutterBands span:nth-child(2),
-.scenarioEntranceShutterBands span:nth-child(4) {
-  background: #e64539;
-  animation-name: scenario-shutter-right;
-}
-
-.scenarioEntranceShutterBands span:nth-child(3) {
-  background: #0a2238;
-}
-
-.scenarioEntranceShutters > strong {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  color: #f5e8ca;
-  font-family: var(--font-display);
-  font-size: clamp(10rem, 30vw, 27rem);
-  font-weight: 950;
-  line-height: 0.72;
-  letter-spacing: -0.1em;
-  transform: translate(-50%, -50%);
-  animation: scenario-shutter-number 2100ms 200ms cubic-bezier(0.76, 0, 0.24, 1) both;
-}
-
-.scenarioEntranceShutters > i {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  bottom: 0;
-  left: -0.2rem;
-  width: 0.2rem;
-  background: #78e1eb;
-  box-shadow: 0 0 1.5rem rgb(120 225 235 / 70%);
-  animation: scenario-registration-sweep 1840ms 220ms cubic-bezier(0.45, 0, 0.55, 1) both;
+  animation: scenario-split-right 1350ms 315ms cubic-bezier(0.76, 0, 0.24, 1) both;
 }
 
 .directScenarioMedia {
@@ -2389,39 +2276,6 @@
   100% { transform: translateX(110%); }
 }
 
-@keyframes scenario-projector-open {
-  0% { opacity: 0.8; transform: scaleY(0.012); }
-  12% { opacity: 1; transform: scaleY(0.012); }
-  58%, 100% { opacity: 1; transform: scaleY(1); }
-}
-
-@keyframes scenario-projector-title {
-  0%, 24% { opacity: 0; transform: translateY(1.4rem); }
-  62%, 100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes scenario-shutter-left {
-  0%, 18% { transform: translateX(0); }
-  100% { transform: translateX(-110%); }
-}
-
-@keyframes scenario-shutter-right {
-  0%, 18% { transform: translateX(0); }
-  100% { transform: translateX(110%); }
-}
-
-@keyframes scenario-shutter-number {
-  0%, 22% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.14); }
-}
-
-@keyframes scenario-registration-sweep {
-  0% { opacity: 0; transform: translateX(0); }
-  12% { opacity: 1; }
-  82% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(calc(100vw + 0.4rem)); }
-}
-
 @keyframes scenario-shell-in {
   from { opacity: 0.45; }
   to { opacity: 1; }
@@ -2730,7 +2584,7 @@
     animation: none;
   }
 
-  .scenarioEntrancePreview {
+  .scenarioEntrance {
     display: none;
   }
 }

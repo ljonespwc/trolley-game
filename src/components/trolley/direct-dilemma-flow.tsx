@@ -13,14 +13,12 @@ import type { DilemmaDefinition, SemanticOption } from "@/content/types";
 import { ChoicePair } from "./choice-pair";
 import { Progress } from "./progress";
 import {
-  ScenarioEntrancePreview,
-  scenarioEntranceDurationMs,
-  scenarioEntranceVariant,
-} from "./scenario-entrance-preview";
+  SCENARIO_ENTRANCE_DURATION_MS,
+  SCENARIO_ENTRANCE_VARIANT,
+  ScenarioEntrance,
+} from "./scenario-entrance";
 import { ScenarioHeader } from "./scenario-header";
 import styles from "./trolley.module.css";
-
-const SCENARIO_ENTRANCE_SETTLE_MS = 650;
 
 function formatElapsed(milliseconds: number) {
   const seconds = Math.max(0, Math.floor(milliseconds / 1000));
@@ -58,7 +56,7 @@ export function DirectDilemmaFlow({
   const renderNonceRef = useRef(crypto.randomUUID());
   const renderIdempotencyRef = useRef(crypto.randomUUID());
   const lockIdempotencyRef = useRef(crypto.randomUUID());
-  const entranceVariant = firstRenderedAt ? null : scenarioEntranceVariant(current);
+  const entranceVariant = firstRenderedAt ? null : SCENARIO_ENTRANCE_VARIANT;
 
   useEffect(() => {
     if (canonicalStart) return;
@@ -67,9 +65,7 @@ export function DirectDilemmaFlow({
     let secondFrame = 0;
     const entranceDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 0
-      : entranceVariant
-        ? scenarioEntranceDurationMs(entranceVariant)
-        : SCENARIO_ENTRANCE_SETTLE_MS;
+      : SCENARIO_ENTRANCE_DURATION_MS;
     const entranceTimer = window.setTimeout(() => {
       firstFrame = requestAnimationFrame(() => {
         secondFrame = requestAnimationFrame(async () => {
@@ -168,12 +164,7 @@ export function DirectDilemmaFlow({
         data-entry-variant={entranceVariant ?? undefined}
       >
         {entranceVariant ? (
-          <ScenarioEntrancePreview
-            asset={dilemma.asset}
-            questionNumber={current}
-            title={dilemma.title}
-            variant={entranceVariant}
-          />
+          <ScenarioEntrance questionNumber={current} />
         ) : null}
         <div className={styles.directScenarioMedia}>
           <ScenarioHeader asset={dilemma.asset} />
