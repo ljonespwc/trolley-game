@@ -33,7 +33,7 @@ function actionCopy(progress: ModeProgress | null) {
 function progressCopy(progress: ModeProgress | null) {
   if (!progress) return null;
   if (progress.status === "completed" || progress.currentPosition === 10) return "Your game is complete.";
-  if (progress.currentPosition === 0) return "Your warm-up is in progress.";
+  if (progress.currentPosition === 0) return "Pick up where you left off.";
   return `${progress.currentPosition} of 10 choices made.`;
 }
 

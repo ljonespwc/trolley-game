@@ -2,7 +2,6 @@ import "server-only";
 
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
-import { loadCircleResult } from "@/lib/circle/data";
 import { decryptEmail } from "@/lib/invitations/secret";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 
@@ -23,19 +22,10 @@ export type CircleDashboardInvitation = Readonly<{
   reminderEligible: boolean;
 }>;
 
-type CircleDashboardResult = Readonly<{
-  completedPredictors: number;
-  summary: Readonly<{
-    rawHuman: number;
-    consensusCount: number;
-  }> | null;
-}>;
-
 export type CircleDashboardData = Readonly<{
   set: (typeof CONTENT_CATALOG.questionSets)[number];
   circleId: string | null;
   invitations: CircleDashboardInvitation[];
-  result: CircleDashboardResult | null;
 }>;
 
 function recipientEmail(channel: "email" | "claimable_link", encrypted: string | null): string | null {
@@ -55,7 +45,7 @@ export async function loadCircleDashboard(setSlug: string, userId: string): Prom
   const circle = await service.from("circles").select("id").eq("owner_user_id", userId)
     .eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode]).maybeSingle();
 
-  if (!circle.data) return { set, circleId: null, invitations: [], result: null };
+  if (!circle.data) return { set, circleId: null, invitations: [] };
 
   const invitations = await requireData<Array<{
     id: string;
@@ -116,19 +106,5 @@ export async function loadCircleDashboard(setSlug: string, userId: string): Prom
     };
   });
 
-  let result: CircleDashboardResult | null = null;
-  try {
-    const circleResult = await loadCircleResult(circle.data.id, userId);
-    result = {
-      completedPredictors: circleResult.completedPredictors,
-      summary: circleResult.summary ? {
-        rawHuman: circleResult.summary.rawHuman,
-        consensusCount: circleResult.summary.consensusCount,
-      } : null,
-    };
-  } catch {
-    // Invitation management should remain available if aggregate scoring is temporarily unavailable.
-  }
-
-  return { set, circleId: circle.data.id, invitations: rows, result };
+  return { set, circleId: circle.data.id, invitations: rows };
 }

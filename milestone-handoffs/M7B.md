@@ -1,11 +1,11 @@
 # Milestone handoff — M7B Reliability, accessibility, and operations
 
 - Status: Verified locally; hosted production operations remain blocked
-- PRD version: 1.5
+- PRD version: 1.13 current-state reconciliation of the original M7B evidence
 - Commit or build: M7B checkpoint commit containing this record
 - Accessibility: global visible focus, keyboard-only core direct play, explicit `aria-pressed` and live saved/locked status, labeled progress, one static accessible timer label, decorative coded placeholders, reduced-motion behavior, 44px targets, 200% zoom, and 320px no-overflow behavior are covered
 - Automated accessibility: Axe WCAG A/AA/2.2AA checks pass landing, sign-in, Humanity, Privacy, Terms, Support, unavailable invitation, and active direct play; the focused browser journey completes direct mode-card start, warm-ups, selection, and explicit lock by keyboard
-- Performance: the production-build mobile harness enforces local LCP ≤2.5s, p75 local selection feedback ≤200ms, direct lock acknowledgement p95 ≤500ms, stable zero-download placeholder geometry, ≤300 KB initial script transfer, and absence of Pair/Circle result copy from initial scripts
+- Performance: the production-build mobile harness enforces local LCP ≤2.5s, p75 local selection feedback ≤200ms, direct lock acknowledgement p95 ≤500ms, stable zero-download placeholder geometry, ≤300 KB initial script transfer, and absence of result/Your Circle copy from initial scripts
 - Load: 30 simultaneous direct lock writes plus 30 simultaneous landing/Humanity/valid-invitation-preview/aggregate reads pass against the local production build; this is 3× the documented local engineering reference peak of ten and is not a hosted traffic forecast
 - Recovery and faults: AI-disabled completion, explicit provider failure rows, draft/lock retry, duplicate-tab first-write behavior, email idempotency, invitation races, feature controls, retention/deletion, and isolated database restore remain covered by cumulative suites
 - Monitoring: `/api/health` is a no-store database health boundary; `pnpm monitor:local` checks health, landing, Humanity, Mailpit, feature controls, and aggregate AI telemetry without personal data or secrets

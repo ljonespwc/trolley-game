@@ -20,6 +20,11 @@ const modeImages = {
   social_stakes: "/assets/ui/social-stakes-card.png",
 } as const;
 
+const emptyModeDescriptions = {
+  high_stakes: "Face ten life-or-death dilemmas.",
+  social_stakes: "Put loyalty, money, and ambition on the line.",
+} as const;
+
 export default async function ResultsPage() {
   const client = createServiceClient();
   const cookieStore = await cookies();
@@ -55,9 +60,9 @@ export default async function ResultsPage() {
                 ? "See your decisions, the AI’s predictions, and how other players voted."
                 : run
                   ? run.current_position === 0
-                    ? "Your warm-up is saved and waiting for you."
+                    ? "Pick up where you left off."
                     : `${run.current_position} of 10 decisions complete. Your next dilemma is waiting.`
-                  : "Play ten dilemmas to create your first result.";
+                  : emptyModeDescriptions[set.mode];
               const action = completed ? "View Results" : run ? "Continue" : "Start";
               const cardClassName = `${styles.resultsModeCard} ${set.mode === "high_stakes" ? styles.resultsHighMode : styles.resultsSocialMode}`;
               const cardContents = (

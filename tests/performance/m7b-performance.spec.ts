@@ -27,7 +27,6 @@ test("mobile landing, initial code, local interaction, and lock acknowledgement 
   const initialScriptBytes = scripts.reduce((total, script) => total + script.transferSize, 0);
   expect(initialScriptBytes).toBeLessThanOrEqual(300_000);
   const initialSources = await page.evaluate(async (urls) => (await Promise.all(urls.map((url) => fetch(url).then((response) => response.text())))).join("\n"), scripts.map((script) => script.name));
-  expect(initialSources).not.toContain("Circle model knew");
   expect(initialSources).not.toContain("Wait—you chose that?");
 
   const transitionStart = performance.now();

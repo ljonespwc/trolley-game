@@ -12,7 +12,6 @@ export async function sendPairResultReadyEmail(invitationId: string) {
     notification_invitation_id: string;
     recipient_user_id: string;
     predictor_user_id: string;
-    milestone: number | null;
   }> | null)?.[0];
   if (!row) return { sent: false, deduplicatedOrDisabled: true };
 
@@ -38,14 +37,11 @@ export async function sendPairResultReadyEmail(invitationId: string) {
     });
     return { sent: false, deduplicatedOrDisabled: false };
   }
-  const milestoneLine = row.milestone === 3
-    ? "Your Circle’s human model is now ready."
-    : row.milestone === 5 ? "Your deeper Circle consensus is now ready." : null;
   try {
     const sent = await createEmailProvider().send({
       to: email,
       subject: `${predictor.display_name} finished your Trolley challenge`,
-      text: `${predictor.display_name} finished your private ${set.title} challenge. Your private Friend vs AI result is ready. See who knew your choices better.${milestoneLine ? `\n\n${milestoneLine}` : ""}\n\nOpen your authenticated result: ${process.env.APP_BASE_URL}/pair/${invitationId}\n\nThis message contains no answers, scores, or other Circle members. You can disable Pair-result emails in your Trolley account.`,
+      text: `${predictor.display_name} finished your private ${set.title} challenge. Your private Friend vs AI result is ready. See who knew your choices better.\n\nOpen your authenticated result: ${process.env.APP_BASE_URL}/pair/${invitationId}\n\nThis message contains no answers, scores, or other invited friends. You can disable Pair-result emails in your Trolley account.`,
     });
     const status = sent.status === "sent" ? "sent" : "failed";
     await client.rpc("complete_result_ready_notification", {

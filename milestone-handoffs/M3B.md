@@ -1,20 +1,20 @@
-# Milestone handoff — M3B Base rates, scoring, and deterministic results
+# Milestone handoff — M3B Base rates, Personal/Pair scoring, and deterministic results
 
 - Status: Verified
-- PRD version: 1.5
+- PRD version: 1.13 current-state reconciliation of the original M3B evidence
 - Commit or build: M3B checkpoint commit containing this record
 - Environment: local Next.js 16.3 application and local Supabase/Postgres at `/Users/lancejones/Desktop/Trolley Game`
 - Base-rate boundary: every Personal run freezes one exact ten-dilemma, mode-bound manifest before checkpoint A can render; each component independently selects production at 100 eligible exact-version answers, otherwise the newest approved exact-set pilot, otherwise a synthetic local fixture explicitly versioned `not-pilot`
 - M0B boundary: the twenty synthetic rates exist only to verify local scoring mechanics and are visibly disclosed as neither pilot nor population evidence; no release/pilot claim is made and final cold-start weighting remains blocked by M0B
 - Frozen-result behavior: manifests, components, score snapshots, and score components reject update/delete; same run/calculation retries return the original records, so later aggregate changes cannot rewrite a completed result
 - Scoring behavior: raw denominators remain explicit; correct predictions earn `1 - p(actual)` rounded to six decimals; friend/AI contests use shared eligible rows only; Coin flip and Split rows form the difficult subtotal; weighted differences below `0.05` tie without a raw-count tiebreaker
-- Circle behavior: three completed predictor guesses are required; a strict majority forms the human model, exact ties yield no consensus, and all approved dilemma-level labels are enumerated from locked counts plus the original AI prediction
-- Humanity behavior: exact-mode distinct-answer counts suppress all percentages below 20, show unscored gathering state at 20–99, and at 100 apply the frozen seven-percentage-point forecast-error rule; segment readiness additionally requires 100 total plus 20 in each displayed option cell
-- Result behavior: eligible Personal AI accuracy, weighted total, conditional odds/against-crowd labels, and a fixture disclaimer are factual; unavailable predictions remain excluded and no timing value enters any score
+- Player-comparison behavior: exact-mode distinct-answer counts suppress all percentages below 20 and show only the factual global choice split beside the player’s own Personal result
+- Result behavior: eligible Personal AI accuracy and Pair friend-versus-AI scoring remain factual; unavailable predictions are excluded and no timing value enters any score
 - Deterministic observations: the safe fallback emits at most four versioned literal stored-choice statements; every statement has an exact question/full-answer evidence record and a native **Why am I seeing this?** disclosure
 - Safety behavior: forbidden-copy tests reject player types, personality, morality, compatibility, unsupported psychology, and relationship diagnosis; there is no result-time LLM interpretation path
 - Automated checks and results: `pnpm test:m3b` passed 20 pgTAP assertions, 12 scoring/observation tests, and desktop plus 320px AI-disabled E2E; `pnpm db:verify`, `pnpm check`, dependency audit, client-secret scan, and repository-secret scan passed August 8, 2026
-- Manual evidence: hand-calculated clear win, weighted tie, majority-only/lopsided exclusion, unavailable-AI, Circle split, insufficient Humanity sample, and 99→100 per-dilemma transition were reconciled to stored outputs
+- Manual evidence: hand-calculated Pair clear win, weighted tie, unavailable-AI, and below/at-threshold player-comparison states were reconciled to stored outputs
+- Superseded behavior: PRD v1.13 removes Circle aggregate scoring, the human-model result, and all corresponding routes/storage; forward migration `20260810150000_remove_circle_aggregate_results.sql` performs that cleanup without changing Personal or Pair evidence
 - Ledger rows updated: M3B, CT-04, CT-05, CT-16, CR-001 through CR-004, RG-12, RG-13, RG-23
 - Deviations approved: none; real approved pilot inputs and final cold-start verification remain M0B external dependencies
 - Open blockers: none for M3B

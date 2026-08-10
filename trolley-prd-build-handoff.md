@@ -1,8 +1,8 @@
 # Trolley V1 PRD Build Handoff
 
-**Status:** Current handoff method for PRD Version 1.7
-**Version:** 1.5
-**Date:** August 8, 2026
+**Status:** Current handoff method for PRD Version 1.13
+**Version:** 1.6
+**Date:** August 10, 2026
 **Purpose:** Define how the complete Trolley V1 PRD should be converted into bounded, verifiable implementation work for an AI agent or small engineering team.
 
 ---
@@ -83,14 +83,14 @@ Architecture and sequencing must preserve the PRD’s hard parts rather than sim
 - Address-bound email acceptance.
 - Claimable-link first-claim behavior.
 - Canonical self-answer reuse.
-- Pair and Circle privacy boundaries.
+- Pair privacy and owner-only invitation-management boundaries.
 - Pilot and production base-rate manifests.
 - Surprise-weighted scoring.
 - Decision timing semantics.
 - Provisional-versus-committed answer state.
 - Atomic combined invited rounds.
 - Separation of invitation delivery/share evidence from claim/start/completion.
-- A complete solo AI/Humanity payoff before social conversion.
+- A complete solo AI payoff with threshold-safe player comparisons before social conversion.
 - Data deletion and authorization.
 
 ## 4. Recommended build phases
@@ -160,9 +160,8 @@ Includes:
 - Raw and surprise-weighted scoring.
 - Personal result and decision trail.
 - Final raw AI score and score-powered invitation challenge, with a safe no-score fallback.
-- Separate Humanity aggregates and minimum thresholds for both modes.
-- Personal and eligible Humanity access based on completed answers, never a share action.
-- Global launch forecast.
+- Exact-set player comparison aggregates with a 20-answer minimum.
+- Personal player-comparison access based on completed answers, never a share action.
 
 **Exit:** Predictions are demonstrably created before the relevant choice is displayed, failures do not block play, and every result statement is reproducible from stored evidence.
 
@@ -205,24 +204,22 @@ Includes:
 - Deterministic relational observations.
 - Pair-result-ready email.
 
-**Exit:** Both participants see the same authorized Pair evidence and result, unrelated users cannot access it, and the invited player can immediately begin a separate Circle.
+**Exit:** Both participants see the same authorized Pair evidence and result, unrelated users cannot access it, and the invited player can immediately begin a separate Your Circle invitation flow.
 
-### Phase 6 — Circles, Humanity, and functional sharing
+### Phase 6 — Your Circle, notifications, and functional sharing
 
-**Outcome:** Additional predictors deepen the result and the public AI-versus-Humanity contest functions safely.
+**Outcome:** Owners can manage independent one-person invitations and open each finished Pair result safely.
 
 Includes:
 
-- Circle roster and state management.
-- Three- and five-predictor unlocks.
-- Circle aggregation and consent rules.
-- Humanity Board and thresholds.
-- Public non-directional published-set results.
-- Full retired-set results.
-- Functional invitation and Humanity share templates.
-- Consolidated result and milestone notifications.
+- Owner-only invitation identity and lifecycle management.
+- Honest empty, pending, and completed activity states with no hard-coded denominator.
+- One private Pair-result link per finished invitation.
+- Non-transitive membership and cross-friend privacy boundaries.
+- Functional email and private-link invitation sharing.
+- One deduplicated Pair-result-ready notification per completion.
 
-**Exit:** Circle and Humanity surfaces display only data authorized for their scopes, unlock at the correct thresholds, and preserve non-directional public results while the set is active.
+**Exit:** Your Circle shows only real invitation activity, keeps each Pair independent, and exposes no aggregate Circle Insights or cross-friend data.
 
 ### Phase 7 — Hardening and release
 
@@ -354,8 +351,8 @@ The implementation must not quietly choose a more convenient product behavior.
 - Do not wire the three archived Golden Three images into canonical gameplay; they are visual reference only.
 - Implement the complete local game with placeholders, then run the two mode pilots and final-art production as explicit release-evidence tracks.
 - Stabilize the versioned content model before AI prompt and prediction work.
-- Stabilize canonical answer identity and guest claiming before building Circle aggregation.
-- Stabilize invitation acceptance and privacy boundaries before building rich Pair and Circle results.
+- Stabilize canonical answer identity and guest claiming before building invitation management.
+- Stabilize invitation acceptance and privacy boundaries before building Pair results and Your Circle controls.
 - Build deterministic result rules before polishing result prose.
 - Run authorization tests continuously rather than leaving privacy verification to the final phase.
 - Do not parallelize changes to shared schema or scoring contracts until those contracts are frozen.

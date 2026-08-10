@@ -1,6 +1,9 @@
 "use client";
 
-import { ArrowRight, EnvelopeSimple, LinkSimple, ShieldCheck } from "@phosphor-icons/react";
+import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight";
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/csr/EnvelopeSimple";
+import { LinkSimple } from "@phosphor-icons/react/dist/csr/LinkSimple";
+import { ShieldCheck } from "@phosphor-icons/react/dist/csr/ShieldCheck";
 import { useState } from "react";
 
 import { createInvitationAction } from "@/app/invite/actions";

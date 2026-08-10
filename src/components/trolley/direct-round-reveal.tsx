@@ -18,7 +18,7 @@ import { ScenarioHeader } from "./scenario-header";
 import styles from "./trolley.module.css";
 
 export function DirectRoundReveal({
-  current, dilemma, chosenOption, aiPrediction, aiConfidence, aiCorrect, oddsFact,
+  current, dilemma, chosenOption, aiPrediction, aiConfidence, aiCorrect,
   modeTitle, presentationId, runId,
 }: {
   current: number;
@@ -27,7 +27,6 @@ export function DirectRoundReveal({
   aiPrediction: SemanticOption | null;
   aiConfidence: "low" | "medium" | "high" | null;
   aiCorrect: boolean | null;
-  oddsFact: "played_the_odds" | "against_crowd_right" | null;
   modeTitle: string;
   presentationId: string;
   runId: string;
@@ -94,8 +93,6 @@ export function DirectRoundReveal({
                   <span>The AI was {aiConfidence} confidence.</span>
                   <strong>{aiCorrect ? "The AI was right." : "The AI was wrong."}</strong>
                 </div>
-                {oddsFact === "played_the_odds" && <p>The AI played the odds.</p>}
-                {oddsFact === "against_crowd_right" && <p>The AI went against the crowd—and got you right.</p>}
               </>
             ) : (
               <>

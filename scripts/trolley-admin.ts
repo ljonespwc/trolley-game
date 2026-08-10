@@ -26,13 +26,13 @@ if (command === "audit") {
   process.exit(0);
 }
 if (command === "health") {
-  const [ai, circle, trust] = await Promise.all([
+  const [ai, social, trust] = await Promise.all([
     client.from("analytics_ai_health").select("*"),
-    client.from("analytics_circle_depth").select("*"),
+    client.from("analytics_social_loop").select("*"),
     client.from("analytics_trust_safety").select("*"),
   ]);
-  if (ai.error || circle.error || trust.error) throw ai.error ?? circle.error ?? trust.error;
-  console.log(JSON.stringify({ ai: ai.data, circle: circle.data, trust: trust.data }, null, 2));
+  if (ai.error || social.error || trust.error) throw ai.error ?? social.error ?? trust.error;
+  console.log(JSON.stringify({ ai: ai.data, social: social.data, trust: trust.data }, null, 2));
   process.exit(0);
 }
 if (command === "abuse") {

@@ -34,7 +34,7 @@ pnpm admin refresh-aggregates "Reconcile after eligibility review"
 
 Re-enable a feature with the same `control ... on` form and an audit reason. Content publication is rejected until its exact ten approved pilot base rates and ten active global AI forecasts exist. Retirement is rejected while incomplete play or invitations exist.
 
-The `health` output contains only aggregate AI, Circle-depth, and trust/safety rows. Delivery, local share action, claim, start, and completion are separate evidence; no email-open tracking exists.
+The `health` output contains only aggregate AI, social-loop, and trust/safety rows. Delivery, local share action, claim, start, and completion are separate evidence; no email-open tracking exists.
 
 Deletion is deliberately two-phase: application data is removed/anonymized first, then the local auth user is soft-deleted, and only then is the job marked complete. A failed auth deletion leaves a visible failed job rather than claiming completion. Retention removes expired unclaimed guest data, 90-day declined/revoked/expired invitation records, and 90-day raw email events while writing both a retention record and an admin audit event.
 

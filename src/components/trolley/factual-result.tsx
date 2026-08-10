@@ -1,13 +1,11 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle,
-  Clock,
-  Fire,
-  FloppyDisk,
-  GameController,
-  XCircle,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { CheckCircle } from "@phosphor-icons/react/dist/ssr/CheckCircle";
+import { Clock } from "@phosphor-icons/react/dist/ssr/Clock";
+import { Fire } from "@phosphor-icons/react/dist/ssr/Fire";
+import { FloppyDisk } from "@phosphor-icons/react/dist/ssr/FloppyDisk";
+import { GameController } from "@phosphor-icons/react/dist/ssr/GameController";
+import { XCircle } from "@phosphor-icons/react/dist/ssr/XCircle";
 
 import { startGuestPlayAction } from "@/app/play/actions";
 import type { DilemmaDefinition, SemanticOption } from "@/content/types";

@@ -1,9 +1,9 @@
 # Trolley V1 Product Visual Assets
 
 **Status:** Current local-build visual boundary; final illustration direction deferred
-**Version:** 1.3
-**Date:** August 8, 2026
-**PRD authority:** [Trolley V1 PRD, Version 1.7](trolley-v1-prd.md)
+**Version:** 1.4
+**Date:** August 10, 2026
+**PRD authority:** [Trolley V1 PRD, Version 1.13](trolley-v1-prd.md)
 **Scope:** The playable product and its functional social loop. Marketing artwork and campaign assets are excluded.
 
 ---
@@ -80,7 +80,7 @@ The following are coded product systems and do not require an illustration-style
 | Choice states | Resting, hover, focus, provisional selection, freely revised selection, lock-ready, locked, unavailable, and revealed |
 | Commitment actions | Disabled/enabled/submitting/confirmed states for **Lock it in**, **Lock both choices**, and **Lock prediction**; reveal-to-**Next dilemma** transformation |
 | Timers | Calm visible count-up states with accessible static labels; one timer per direct dilemma or combined invited round |
-| Result visualizations | Personal trail, Friend-versus-AI, Circle consensus, Humanity comparison, unavailable/tied/below-threshold states |
+| Result visualizations | Personal trail, Friend-versus-AI, threshold-safe player comparisons, unavailable/tied/below-threshold states |
 | Utility icons | One polished existing icon family for email, link, share, lock, warning, settings, navigation, and close |
 | Motion | Framer Motion for staged reveals; CSS for small state changes and ambient effects |
 | System states | AI unavailable, insufficient data, empty Circle, created/claimed/started/completed invitation, channel-specific delivery/share action, terminal failure/expiry, recovery, and deletion confirmation |
@@ -107,9 +107,9 @@ The AI prediction is revealed as something genuinely committed before the player
 
 The head-to-head result updates with a concise theatrical beat without resembling gambling, a slot machine, or a moral score.
 
-### 4.5 A Circle deepens
+### 4.5 A finished comparison appears
 
-The third and fifth completed predictors visibly expand the human model and unlock the corresponding mode-specific Circle result.
+When a friend finishes, their invitation row clearly changes to **Finished** and exposes that one private Pair result. Your Circle never combines friends into a group score or threshold unlock.
 
 Framer Motion is preferred for coordinated layout, sequencing, interruption, and reveal states. CSS handles hover, press, focus, glow, and ambient effects. Every motion has an immediate reduced-motion equivalent and never delays continuation.
 
@@ -126,8 +126,7 @@ Build responsive components for:
 - Friend and AI both knew; Friend only; AI only; neither.
 - Raw prediction count and surprise-weighted result.
 - **The AI played the odds** and **The AI went against the crowd** states.
-- Circle consensus at three and five completed predictors.
-- Humanity percentages with visible sample size.
+- Player response percentages with visible sample size inside Personal results.
 - Fastest and slowest factual decision-time notes.
 - Locked, unavailable, tied, and below-threshold states.
 - Separate High Stakes and Social Stakes result cards with no combined score.
@@ -146,8 +145,8 @@ The local build should implement the responsive coded templates and privacy rule
 
 - Invitation preview.
 - Pair-result-ready notification.
-- Public Humanity Board share card.
-- Public per-dilemma Humanity result card.
+- Private invitation link and email states.
+- Private Pair-result navigation.
 - Transactional email header/footer treatment.
 
 These may use provisional product tokens and typography. They must not require bespoke illustrations and must not expose another player's answer, identity, Circle membership, or prohibited live-result direction.

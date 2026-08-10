@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.6
-**Date:** August 9, 2026
+**Version:** 1.7
+**Date:** August 10, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.9](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.13](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---
@@ -61,7 +61,7 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 | M4B — Invitations and token lifecycle | A verified player can invite one specific person safely with honest progress | M4A | Email/link creation, distinct delivery/share/lifecycle evidence, limits, races, and recovery pass |
 | M5A — Combined invited-round play | An invited player answers for self and predicts the subject without spoilers | M4B | Acceptance, reuse, one timer, atomic lock, confidence, and progressive reveals pass |
 | M5B — Mutual Pair result and recursive loop | Both people receive the same authorized contest result; the invitee can invite next | M5A | Pair scoring, mutual visibility, relational rules, and recursive invite pass |
-| M6A — Circle depth and consent | Three and five predictors deepen a subject's private Circle safely | M5B | Aggregate unlocks, roster states, consent, leave/remove, and privacy pass |
+| M6A — Circle invitation management | Owners manage independent one-person invitations and Pair results safely | M5B | Dashboard states, non-transitive membership, remove, and privacy pass |
 | M6B — Notifications, sharing, and measurement | Genuine new results create safe return and sharing loops that can be measured | M6A | Consolidated email, functional share paths, analytics, and admin controls pass |
 | M7A — Safety, security, and data rights | Abuse paths and personal-data controls are production-ready | M6B | Security, terms/privacy, export/deletion, retention, and abuse tests pass |
 | M7B — Reliability, accessibility, and operations | The complete game meets its non-functional contract | M7A | Browser, accessibility, performance, load, backup, monitoring, and rollback pass |
@@ -319,7 +319,7 @@ The critical path is:
 - Build a results hub that shows separate completion/navigation cards and the exact other-mode CTA without producing cross-mode interpretations.
 - Remove the standalone public aggregate boards, global AI forecasts, public result share cards, and warm-up segment comparisons.
 
-**Explicit exclusions:** Pair/Circle results, public personal-result URLs, and personalized generated images.
+**Explicit exclusions:** Pair results, Your Circle invitation management, public personal-result URLs, and personalized generated images.
 
 **Automated evidence:** Result-content snapshots; no-share solo completion; score-powered/fallback challenge copy; non-gating tests; exact threshold tests; removed-route checks; no-public-aggregate-surface tests.
 
@@ -391,7 +391,7 @@ The critical path is:
 - For reused self answers, show the self section read-only and use **Lock prediction** to atomically commit the new prediction, optional confidence, and combined duration.
 - Reveal the subject and original sealed AI prediction progressively only after both required choices lock.
 
-**Explicit exclusions:** Circle-wide named visibility and synchronous play.
+**Explicit exclusions:** Group results and synchronous play.
 
 **Automated evidence:** No-spoiler authorization tests; draft/final separation; atomic first-lock-wins behavior; same-version reuse; new-version behavior; one shared timer; exact-label pairing; confidence optionality; reveal-order E2E.
 
@@ -413,7 +413,7 @@ The critical path is:
 - Add pair-result-ready state and route.
 - Offer the invited player a clear action to create their own same-mode challenge and Personal Circle plus the independent other-mode play/view action.
 
-**Explicit exclusions:** Relationship ratings, compatibility scores, named Circle-wide sharing, and public pair URLs.
+**Explicit exclusions:** Relationship ratings, compatibility scores, group results, and public Pair URLs.
 
 **Automated evidence:** Pair result golden vectors; symmetric-access tests; unrelated-user denial; deterministic-observation tests; recursive-invite E2E.
 
@@ -421,28 +421,28 @@ The critical path is:
 
 **Exit:** Both people receive the intended “Wait—you chose that?” payoff, and the social loop can continue without broadening data visibility.
 
-### M6A — Circle depth, lifecycle, and consent
+### M6A — Circle invitation management and privacy
 
-**Goal:** Let multiple independent predictors deepen one subject's mode-specific model without becoming a public, transitive, or cross-mode group.
+**Goal:** Let an owner manage multiple independent one-person invitations without creating a public, transitive, cross-mode, or aggregate group result.
 
-**PRD authority:** Sections 7.4–7.5, 8.9, 9.6, 10.4, 11.3, 13; FR-080 through FR-090, FR-112; PR-011 through PR-016.
+**PRD authority:** Sections 7.4–7.5, 8.9, 9.6, 11.3, 13; FR-080 through FR-090, FR-112; PR-011 through PR-016.
 
 **Required work:**
 
-- Implement subject-centered, non-transitive, non-merging membership and private roster states separately for each mode/question-set version.
-- Unlock aggregate Circle results at three completed predictors and deeper consensus at five.
-- Compute weighted Circle-versus-AI results from eligible member predictions only.
-- Keep member identity and named answers hidden by default.
-- Implement explicit versioned per-Circle named-sharing opt-in, prospective revocation, disclosure, leave, and remove.
-- Preserve personal self answers in player totals after leave/remove unless the account is deleted.
+- Implement subject-centered, non-transitive, non-merging membership and owner-only invitation states separately for each mode/question-set version.
+- Show channel-aware invitation identity, lifecycle, expiry, recovery actions, and one completed Pair-result link per friend.
+- Derive the activity summary from actual invitation states without a hard-coded denominator or group threshold.
+- Keep every invited friend’s identity, answers, predictions, and result hidden from other invited friends.
+- Implement owner removal without affecting another independent Pair or de-identified player totals.
+- Remove aggregate Circle scoring, named-sharing consent, group thresholds, and Circle Insights routes.
 
-**Explicit exclusions:** Chat, presence, leaderboards, public Circle pages, and generic group/Trolley Car infrastructure.
+**Explicit exclusions:** Aggregate Circle results, chat, presence, leaderboards, public Circle pages, and generic group/Trolley Car infrastructure.
 
-**Automated evidence:** Threshold tests; non-transitivity; no-auto-merge; aggregate calculation; consent version/scope; revoke/leave/remove; cross-circle RLS matrix.
+**Automated evidence:** Empty/pending/completed dashboard states; non-transitivity; no-auto-merge; removed aggregate schema/route checks; owner removal; cross-circle RLS matrix.
 
-**Manual evidence:** One-, three-, and five-predictor Circles; two unrelated Circles sharing a member; consent on/off; leave/remove; no-members-yet state.
+**Manual evidence:** No-invitations, pending, and several completed-invitation states; two unrelated Circles sharing a member; owner removal.
 
-**Exit:** Circle results deepen at the correct thresholds, and every displayed datum is authorized for that exact viewer and scope.
+**Exit:** Your Circle reports only real invitation activity, opens each private Pair result independently, and exposes no aggregate insights or cross-friend data.
 
 ### M6B — Notifications, functional sharing, analytics, and administration
 
@@ -452,15 +452,15 @@ The critical path is:
 
 **Required work:**
 
-- Send one opt-out-able result-ready email when a predictor completes; consolidate the third/fifth-predictor milestone into that message.
+- Send one deduplicated opt-out-able Pair-result-ready email when a predictor completes.
 - Complete channel-specific invitation share templates with safe fallbacks and evidence-honest action receipts.
 - Instrument the required event taxonomy without raw invitation or authentication tokens and without email-open tracking.
-- Build core funnel, completion, AI, invitation-channel, Circle-depth, direct/combined timing-quality, and abuse dashboards/queries; keep delivery, share action, claim, start, and completion distinct.
+- Build core funnel, completion, AI, invitation-channel, social-loop, direct/combined timing-quality, and abuse dashboards/queries; keep delivery, share action, claim, start, and completion distinct.
 - Provide protected operational controls for content status, invitations, provider disablement, eligibility flags, audit review, and safe recovery.
 
 **Explicit exclusions:** Empty return nudges, automated marketing campaigns, public leaderboards, and address-book access.
 
-**Automated evidence:** Notification dedupe; milestone consolidation; analytics schema/privacy validation; static share-card test; admin authorization tests.
+**Automated evidence:** Notification dedupe; analytics schema/privacy validation; static share-card test; admin authorization tests.
 
 **Manual evidence:** Complete trigger/no-trigger matrix, share paths by device, dashboard reconciliation, and protected-admin review.
 
@@ -521,7 +521,7 @@ The critical path is:
 - Reconcile every `FR`, `CR`, `AIR`, `PR`, and `NFR` row in the ledger.
 - Reconcile every release gate in the current PRD and all mandatory non-ID contract rows.
 - Confirm final content, visual, prompt, model, scoring, base-rate, schema, migration, and deployment versions.
-- Run the single complete direct → invite → recipient → Pair → recursive invite → Circle journey.
+- Run the single complete direct → invite → recipient → Pair → recursive invite → Your Circle management journey.
 - Review unresolved blockers, deviations, security findings, provider readiness, and rollback decision.
 - Record the product owner's release decision and evidence snapshot.
 

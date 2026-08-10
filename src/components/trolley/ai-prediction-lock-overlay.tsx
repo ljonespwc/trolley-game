@@ -1,6 +1,7 @@
 "use client";
 
-import { LockKey, LockKeyOpen } from "@phosphor-icons/react";
+import { LockKey } from "@phosphor-icons/react/dist/csr/LockKey";
+import { LockKeyOpen } from "@phosphor-icons/react/dist/csr/LockKeyOpen";
 
 import type { PredictionCheckpoint } from "@/lib/ai/predictions";
 

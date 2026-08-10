@@ -77,6 +77,29 @@ export async function startGuestRun(
   return { runId: row.play_run_id, profileId: row.prediction_profile_id, profileReused: row.profile_reused };
 }
 
+export async function startGuestRunWithAccountProfile(
+  client: SupabaseClient,
+  guestSessionId: string,
+  userId: string,
+  setSlug: string,
+): Promise<{ runId: string; profileId: string; profileReused: true } | null> {
+  const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
+  if (!set) throw new Error("Unknown question set.");
+  const rows = await requireData<Array<{
+    play_run_id: string;
+    prediction_profile_id: string;
+    profile_reused: boolean;
+  }>>(client.rpc("start_guest_play_with_account_profile", {
+    p_guest_session_id: guestSessionId,
+    p_user_id: userId,
+    p_question_set_id: QUESTION_SET_DATABASE_IDS[set.mode],
+    p_warmup_bank_version: set.warmupBankVersion,
+  }));
+  const row = rows[0];
+  if (!row) return null;
+  return { runId: row.play_run_id, profileId: row.prediction_profile_id, profileReused: true };
+}
+
 export type GuestPlayState =
   | { kind: "none" }
   | { kind: "eligible" }
@@ -113,7 +136,6 @@ export type GuestPlayState =
       aiPrediction: SemanticOption | null;
       aiConfidence: "low" | "medium" | "high" | null;
       aiCorrect: boolean | null;
-      oddsFact: "played_the_odds" | "against_crowd_right" | null;
       runningAiCorrect: number;
       runningAiEligible: number;
     }
@@ -235,7 +257,7 @@ export async function loadGuestPlayState(
         .is("reveal_acknowledged_at", null)
         .maybeSingle());
       if (pending) {
-        const [response, prediction, allResponses, allPredictions, manifest] = await Promise.all([
+        const [response, prediction, allResponses, allPredictions] = await Promise.all([
           requireData<{ final_option: SemanticOption; response_ms: number | null }>(client.from("self_responses")
             .select("final_option,response_ms").eq("play_run_id", run.id)
             .eq("dilemma_id", pending.dilemma_id).eq("dilemma_version", pending.dilemma_version).single()),
@@ -247,12 +269,7 @@ export async function loadGuestPlayState(
             .select("dilemma_id,final_option").eq("play_run_id", run.id)),
           requireData<Array<{ dilemma_id: string; predicted_option: SemanticOption | null; eligible: boolean }>>(client.from("ai_predictions")
             .select("dilemma_id,predicted_option,eligible").eq("play_run_id", run.id)),
-          requireData<{ id: string }>(client.from("base_rate_manifests").select("id")
-            .eq("scope", "personal").eq("scope_id", run.id).single()),
         ]);
-        const rate = await requireData<{ majority_option: SemanticOption }>(client.from("base_rate_manifest_components")
-          .select("majority_option").eq("manifest_id", manifest.id)
-          .eq("dilemma_id", pending.dilemma_id).eq("dilemma_version", pending.dilemma_version).single());
         const eligiblePrediction = prediction?.eligible ? prediction.predicted_option : null;
         const actualById = new Map(allResponses.map((item) => [item.dilemma_id, item.final_option]));
         const eligibleSoFar = allPredictions.filter((item) => item.eligible && actualById.has(item.dilemma_id));
@@ -265,9 +282,6 @@ export async function loadGuestPlayState(
           aiPrediction: eligiblePrediction,
           aiConfidence: prediction?.eligible ? prediction.confidence : null,
           aiCorrect: eligiblePrediction ? eligiblePrediction === response.final_option : null,
-          oddsFact: eligiblePrediction === rate.majority_option
-            ? "played_the_odds"
-            : eligiblePrediction === response.final_option ? "against_crowd_right" : null,
           runningAiCorrect: correctSoFar,
           runningAiEligible: eligibleSoFar.length,
         };

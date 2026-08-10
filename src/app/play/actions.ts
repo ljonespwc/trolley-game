@@ -7,9 +7,9 @@ import { z } from "zod";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { ensurePredictionCheckpoint, type PredictionCheckpoint } from "@/lib/ai/predictions";
-import { assertSameOrigin } from "@/lib/auth/server";
+import { assertSameOrigin, getVerifiedUser } from "@/lib/auth/server";
 import { createGuestCredential, GUEST_COOKIE_NAME, GUEST_RETENTION_SECONDS } from "@/lib/guest/credential";
-import { resolveGuestCredential, startGuestRun } from "@/lib/guest/data";
+import { resolveGuestCredential, startGuestRun, startGuestRunWithAccountProfile } from "@/lib/guest/data";
 import { getServerEnvironment } from "@/lib/env/config";
 import { featureEnabled } from "@/lib/operations/controls";
 import { consumeRateLimit, requestFingerprint } from "@/lib/security/rate-limit";
@@ -57,6 +57,7 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
   if (!parsed.success) redirect("/");
 
   const client = createServiceClient();
+  const user = await getVerifiedUser();
   if (!await featureEnabled(client, "new_play")) redirect(`/?unavailable=play`);
   const cookieStore = await cookies();
   const existingCredential = cookieStore.get(GUEST_COOKIE_NAME)?.value;
@@ -79,9 +80,12 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
     credential = created.credential;
   }
 
-  const run = await startGuestRun(client, guest.id, setSlug);
+  const run = user
+    ? await startGuestRunWithAccountProfile(client, guest.id, user.id, setSlug)
+      ?? await startGuestRun(client, guest.id, setSlug)
+    : await startGuestRun(client, guest.id, setSlug);
   const eventBase = {
-    p_user_id: null,
+    p_user_id: user?.id ?? null,
     p_play_run_id: run.runId,
     p_question_set_id: QUESTION_SET_DATABASE_IDS[set.mode],
     p_entry_type: "direct" as const,

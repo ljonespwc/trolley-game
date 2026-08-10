@@ -1,4 +1,7 @@
-import { EnvelopeSimple, NumberCircleOne, NumberCircleThree, NumberCircleTwo } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
+import { NumberCircleOne } from "@phosphor-icons/react/dist/ssr/NumberCircleOne";
+import { NumberCircleThree } from "@phosphor-icons/react/dist/ssr/NumberCircleThree";
+import { NumberCircleTwo } from "@phosphor-icons/react/dist/ssr/NumberCircleTwo";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";

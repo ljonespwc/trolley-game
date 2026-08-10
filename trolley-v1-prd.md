@@ -3,13 +3,13 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.12 (owner-visible invitation identity)
+**Version:** 1.13 (Pair-only social results)
 **Date:** August 10, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
 **Working tagline:** Can AI predict your choices?
 **Primary platform:** Responsive web, mobile and desktop browsers
-**Release shape:** Asynchronous, circle-first V1 with High Stakes and Social Stakes modes
+**Release shape:** Asynchronous, Pair-first V1 with High Stakes and Social Stakes modes
 
 ---
 
@@ -35,6 +35,8 @@ Version 1.11 gives email and private-link creation one consistent owner destinat
 
 Version 1.12 makes multiple invitations distinguishable without collecting new identity metadata. On the authenticated owner’s **Your Circle** screen, an email invitation shows the recipient address the owner entered; after acceptance, the verified player’s display name becomes the primary identity and the address remains secondary. A private link remains generically labeled until claimed, then shows the verified claimant’s display name. Other Circle members never see these addresses or identities.
 
+Version 1.13 removes the aggregate Circle Insights/result system. **Your Circle** remains the private, mode-specific invitation dashboard, but every completed invitation produces its own private Pair result. Friends are never combined into a human model, there are no three- or five-person unlocks, and there is no Circle-wide named-sharing consent. This keeps the social payoff legible: one invitation, one friend, one comparison.
+
 ---
 
 ## 1. Product summary
@@ -43,7 +45,7 @@ Trolley is a browser game and social experiment about a deceptively simple conte
 
 A direct player chooses **High Stakes** or **Social Stakes**, gives the AI four quick, partly oblique behavioral clues, answers that mode's ten compelling two-choice dilemmas, and receives a factual decision trail. They then invite one person who knows them by email or a single-use claimable link. The invitation inherits the chosen mode. The invited player answers the same mode and dilemmas for themselves while also predicting what the inviter chose. Both people see whether the friend or the AI understood the inviter better, with the contest weighted toward answers that were genuinely difficult to predict.
 
-Each player is also the center of a private personal **Circle**. When Lance invites Sarah, Malik, and his cousin, all three belong to Lance’s Circle even if they do not know one another. Their predictions combine into a human model of Lance that can be compared with the AI. Sarah may separately invite Marcus into Sarah’s Circle. Membership never propagates automatically and circles never merge automatically.
+Each verified player also has a private, mode-specific **Your Circle** dashboard. When Lance invites Sarah, Malik, and his cousin, the dashboard tracks three independent invitations and opens three independent Pair results. Those friends do not see one another, and their predictions are never combined. Sarah may separately invite Marcus from Sarah’s own dashboard. Membership never propagates automatically and Circles never merge automatically.
 
 The large-language model is a forecaster, not a moral authority. It predicts each player’s choices from their warm-up answers and prior decisions. Its predictions are generated and stored before the relevant dilemmas are shown. It never decides which answer is right, assigns a personality type, or writes a flattering post-hoc explanation.
 
@@ -59,8 +61,7 @@ The V1 experience is asynchronous. There is no dependency on Twitch or any exter
 |---|---|---|
 | Direct player | Interesting choices, AI predictions, decision trail, player comparisons | Invite someone to prove they know the player better than AI |
 | Invited player | Full game, not a helper chore | Learn what the inviter chose and compete with AI in every reveal |
-| Circle owner | A private human-versus-AI model of their choices | See where friends understood or misread them |
-| Circle member | Named results with the person who invited them | Optionally begin their own Circle with one invitation |
+| Verified inviter | Manage private one-person invitations | Open one private Pair result for each friend who finishes |
 
 ---
 
@@ -80,8 +81,8 @@ V1 must follow these principles.
 4. **AI earns its role.** The player gives it clues; it predicts before seeing the answer; the result can prove it wrong.
 5. **The game reports behavior, not identity.** “You first chose one option and locked the other” is allowed. “You are indecisive” is not.
 6. **The invitation contains real value for both sides.** The owner gets a social mirror; the recipient gets the complete game and a clear mission: beat the AI's sealed score at predicting the owner.
-7. **Privacy follows relationship boundaries.** Direct pairs can see named pair results. A circle sees aggregates by default. Named circle-wide answers require explicit consent.
-8. **One invite is meaningful; more invites deepen the result.** There is no referral leaderboard and no increased voting power.
+7. **Privacy follows relationship boundaries.** Direct pairs can see their named Pair result. Other invited friends cannot see one another’s identities, answers, predictions, or results.
+8. **Every invitation stands on its own.** One friend produces one comparison. More invitations create more independent Pair results, not a group score or referral leaderboard.
 9. **The image establishes without deciding.** Shared setup-only visuals create emotion and memory but do not preview, compare, label, or advocate for either outcome. They remain balanced, non-graphic, and versioned.
 10. **Player context belongs with the player’s result.** Eligible vote splits appear inside the completed Personal decision trail, not in a separate destination.
 11. **Two modes, one game.** High Stakes and Social Stakes share the same mechanics, warm-up profile, AI prediction path, and social loop while keeping their dilemmas, results, Circles, scoring, and base rates separate.
@@ -98,10 +99,10 @@ V1 must follow these principles.
 - Produce two distinct ten-dilemma experiences people enjoy answering even before social comparison: mortal and existential consequences in High Stakes, and relationship, money, loyalty, truth, and ambition consequences in Social Stakes.
 - Make an invitation feel personal enough that a recipient wants to act.
 - Let an invitee answer for themselves and predict the inviter without the flow feeling twice as laborious.
-- Create a result that becomes more interesting as a Circle grows.
+- Make every completed invitation produce a clear, worthwhile Pair result.
 - Make AI essential to the contest while keeping model cost predictable.
 - Support an unlimited total player population through ordinary horizontal web scaling; V1 has no synchronous global room.
-- Produce trustworthy aggregate comparisons without exposing raw private answers.
+- Keep player vote splits threshold-safe without exposing raw private answers.
 - Show completers how other players answered without creating a second contest or separate results destination.
 - Give another AI or a small engineering team enough definition to build and test the release.
 
@@ -145,7 +146,7 @@ The first release is successful enough to continue if it shows both product deli
 
 V1 is a validation release and is not required to achieve a viral coefficient above 1.0. The coefficient is a diagnostic: below 1.0, outside acquisition remains necessary; at or above 1.0, the recursive loop is self-sustaining for the measured cohort. Do not turn a sub-1.0 value into a success target.
 
-The team must also monitor median decision time, dilemma-level drop-off, provisional-selection change rate, the release-gated dilemma split distribution, raw and surprise-weighted friend accuracy versus AI accuracy, email and claimable-link invitation funnels separately, circle-size distribution, email delivery failures, abuse reports, and the percentage of users who decline named circle sharing.
+The team must also monitor median decision time, dilemma-level drop-off, provisional-selection change rate, the release-gated dilemma split distribution, raw and surprise-weighted friend accuracy versus AI accuracy, email and claimable-link invitation funnels separately, email delivery failures, and abuse reports.
 
 All play, completion, AI, scoring, invitation, and Circle metrics are reported by mode as the primary view. A total-player rollup may be shown secondarily, but it must not hide a materially different High Stakes or Social Stakes result.
 
@@ -206,10 +207,9 @@ Do not use:
 | Self answer | A player’s own choice on a dilemma; counts once in aggregate results |
 | Friend prediction | A predictor’s guess about the subject; never counts as a self answer |
 | AI prediction | A sealed model forecast of a player’s choice |
-| Circle | A private, subject-centered collection of people invited to predict that subject |
-| Personal Circle | The one Circle owned by and centered on a verified user for one exact question-set version; therefore mode-specific |
+| Circle | A private, mode-specific invitation-management container owned by one verified player; it does not aggregate friends or results |
+| Personal Circle | The owner-facing **Your Circle** dashboard for one exact question-set version |
 | Pair result | Named comparison between a subject and one direct predictor |
-| Circle result | Aggregate comparison across completed predictors in a subject’s Circle |
 | Player comparison | Aggregate of distinct self answers shown inside the matching Personal decision card after minimum sample thresholds |
 | Decision trail | Factual summary of one player’s observed choices and changes |
 | Provisional selection | A currently highlighted option that the player may freely revise and that does not yet count as an answer, vote, prediction, or reveal trigger |
@@ -230,19 +230,17 @@ These records must never be combined.
 
 ## 6. Roles and permissions
 
-| Capability | Guest player | Verified player | Invited player | Circle owner | Circle member |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Play own question set | Yes | Yes | Yes | Yes | Yes |
-| Receive own AI result | Yes, in current guest session | Yes | Yes | Yes | Yes |
-| Contribute one self vote | Yes | Yes | Yes | Yes | Yes |
-| Save results across devices | No | Yes | Yes after verification | Yes | Yes |
-| Create personal Circle | After email verification | Yes | Yes | — | — |
-| Invite predictors | No | Yes | Yes | Yes | No, unless inviting to own Circle |
-| See named direct pair result | No | Yes | Yes | Yes | Yes, for own pair only |
-| See Circle aggregates | No | Own/member circles | Own/member circles | Yes | Yes for circles joined |
-| See another member’s named answers | No | Only with that member’s explicit consent | Same | Same | Same |
-| Remove member from owned Circle | No | If owner | If owner | Yes | No |
-| Leave a Circle | No | Yes | Yes | N/A for owned Circle | Yes |
+| Capability | Guest player | Verified player | Invited player | Circle owner |
+|---|:---:|:---:|:---:|:---:|
+| Play own question set | Yes | Yes | Yes | Yes |
+| Receive own AI result | Yes, in current guest session | Yes | Yes | Yes |
+| Contribute one self vote | Yes | Yes | Yes | Yes |
+| Save results across devices | No | Yes | Yes after verification | Yes |
+| Create personal Circle | After email verification | Yes | Yes | — |
+| Invite predictors | No | Yes | Yes | Yes |
+| See named direct Pair result | No | For own completed Pair | For own completed Pair | For own completed Pair |
+| See another invited friend’s identity or result | No | No | No | Owner sees invitation identity and each separate Pair result |
+| Remove member from owned Circle | No | If owner | If owner | Yes |
 
 `PR-001` Authorization must be enforced server-side and with database Row Level Security. Hiding controls in the browser is not sufficient.
 
@@ -281,7 +279,7 @@ These records must never be combined.
 8. The recipient’s own AI prediction may be shown as a smaller personal note and is included in their final Personal result; it must not compete with the primary Lance reveal.
 9. After ten dilemmas, the recipient sees the Pair result and their own Personal result with eligible player comparisons for the inherited mode. The completed pair can see both people’s ten self answers, the recipient’s predictions of the inviter, the AI’s predictions of the inviter, and their agreement count, as disclosed before acceptance.
 10. The inviter is notified that the comparison is ready; the email reveals no individual answers.
-11. Because the recipient has now answered the set, they can use the native share sheet or email to invite someone into their own separate Circle without replaying.
+11. Because the recipient has now answered the set, they can use the native share sheet or email to invite someone from their own separate Your Circle dashboard without replaying.
 12. A prominent post-completion option offers the other mode. Choosing it starts a separate direct-player run and does not join that run to the invitation or Pair just completed.
 
 ### 7.3 Returning invited player who already answered the invited mode
@@ -298,9 +296,8 @@ These records must never be combined.
 2. The Circle screen shows honest channel-aware progress. Email rows show the recipient address to the authenticated owner and may show `Sending`, `Sent`, `Delivered`, `Accepted`, `Started`, or `Completed`; claimable-link rows remain generic until claimed and may show `Ready to share`, the local action receipt `Link copied` or `Share sheet completed`, then the verified claimant’s display name with `Claimed`, `Started`, or `Completed`. Terminal failure, decline, revocation, and expiry states remain explicit.
 3. The owner may invite more people. Each invitation clearly says it joins **Lance’s [High Stakes or Social Stakes] Circle** and that the recipient will play that same mode.
 4. One completed predictor unlocks the named Pair result.
-5. Three completed predictors unlock the Circle aggregate panel.
-6. Five completed predictors unlock a stronger “human model” summary and “everyone knew / nobody knew” observations where supported.
-7. The owner can revoke a created, claimed, or started invitation; send one eligible email reminder after 48 hours; or remove a member.
+5. Every additional completed predictor creates another independent private Pair result; no group score or threshold unlock is created.
+6. The owner can revoke a created, claimed, or started invitation; send one eligible email reminder after 48 hours; or remove a member.
 
 ### 7.5 Multi-circle and two-mode journey
 
@@ -313,11 +310,11 @@ Within either mode, Sarah can be:
 The Circles page separates and labels entries by mode:
 
 - **Your Circles** — people predicting you in High Stakes or Social Stakes.
-- **Circles you’re in** — people you have predicted.
+- **Pairs you completed** — people whose choices you predicted.
 
 No member of Lance’s Circle is automatically added to Sarah’s Circle. Adding the same person to two circles requires two explicit invitations or acceptances.
 
-High Stakes and Social Stakes Circles are separate even when they have the same owner and members. A person who should predict both modes receives and accepts two mode-specific invitations. The product may group both modes under the same account-level Circles page, but it must never merge membership, predictions, thresholds, or results across modes.
+High Stakes and Social Stakes Circles are separate even when they have the same owner and invited friends. A person who should predict both modes receives and accepts two mode-specific invitations. The product may group both modes under the same account-level Circles page, but it must never merge membership, predictions, invitation status, or Pair results across modes.
 
 ---
 
@@ -335,7 +332,6 @@ High Stakes and Social Stakes Circles are separate even when they have the same 
 | `/pair/[pairId]` | Named direct pair result | Pair participants only |
 | `/invite/share/[token]` | Private-link-ready state inside the owner’s unified Your Circle experience | Authenticated owner with token |
 | `/circle/[setSlug]` | Mode-specific Your Circle invitation management and completion progress | Authenticated owner |
-| `/circle/view/[circleId]` | Aggregate Circle result for an owner or accepted member | Owner and accepted members |
 | `/circles` | Mode gateway into Your Circle | Authenticated |
 | `/account` | Signed-in identity, optional result-email preference, and sign-out | Authenticated |
 | `/privacy` | Plain-language privacy explanation | Public |
@@ -413,7 +409,7 @@ Direct reveal order:
 
 1. **You chose [option].**
 2. **The AI was [low/medium/high] confidence: [option].**
-3. Correct/incorrect prediction state and, when an eligible base rate exists, the same **played the odds / went against the crowd** factual label defined below.
+3. Correct/incorrect prediction state.
 4. Running raw AI count, e.g. **AI knows 3 of your 5 choices so far.**
 5. A visually prominent **Next dilemma** action; after dilemma ten, **See my results**.
 
@@ -439,19 +435,18 @@ The split appears only after the player has locked that exact dilemma and at lea
 
 ### 8.8 Final results
 
-Use three result contexts when available:
+Use two result contexts when available:
 
 | Tab | Contents | Availability |
 |---|---|---|
 | Personal | Decision trail, personal AI accuracy, and eligible player comparisons | All completers |
 | Pair | Named inviter/predictor comparison | Each completed direct pair |
-| Circle | Aggregated human model versus AI | Three or more completed predictors |
 
 The default tab is Pair for an invited completion and Personal for a direct completion. Every tab is scoped and labeled to the active mode. Every unavailable tab explains the specific unlock without guilt language. An account-level hub may show both completed modes as separate cards but does not merge their tabs or figures.
 
 ### 8.9 Circle screen
 
-The Circle screen includes:
+The Your Circle screen includes:
 
 - owner display name, mode name, and exact question-set version;
 - honest lifecycle counts for `Accepted`, `Started`, and `Completed`, plus channel-specific send/share status that never implies a recipient received or opened a copied link;
@@ -460,11 +455,11 @@ The Circle screen includes:
 - a separate list of unclaimed claimable links with created date, expiry, copy/share, and revoke actions;
 - one-reminder control only for eligible email invitations; no system reminder exists for an unclaimed share link;
 - completed Pair-result links visible only to the owner and corresponding member;
-- aggregate Circle result after threshold;
-- privacy explanation and named-sharing setting;
-- leave/remove controls.
+- a concise activity summary derived from actual invitation states;
+- privacy explanation;
+- owner remove controls for completed invitations.
 
-It does not include chat, presence, open rates, social graphs, public Circle/result URLs, or a leaderboard. Claimable invitation links are private, single-use access tokens—not public Circle pages.
+It does not include aggregate insights, group scoring, thresholds, chat, presence, open rates, social graphs, public Circle/result URLs, or a leaderboard. Claimable invitation links are private, single-use access tokens—not public Circle pages.
 
 ---
 
@@ -567,9 +562,9 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-083` Circle membership is never transitive and circles never merge automatically.
 - `FR-084` Joining Lance’s Circle does not reveal the identities, emails, named answers, or pair results of other members by default. Owner-only invitation management may show Lance the recipient address Lance entered and the verified claimant’s display name.
 - `FR-085` One completed member unlocks that member’s named Pair result with the subject.
-- `FR-086` Three completed predictors unlock circle-level aggregates. The subject is not counted as a predictor.
-- `FR-087` Five completed predictors unlock question-level human consensus observations; only statistically/factually true observations may render.
-- `FR-088` A member can leave. Their friend predictions stop appearing in future Circle aggregates, but their own self answers remain in de-identified player totals unless they delete their account.
+- `FR-086` Every completed invitation produces one independent Pair result. Completing additional invitations does not combine, rank, or compare friends.
+- `FR-087` Your Circle has no three- or five-person thresholds, group score, human model, consensus result, or Circle Insights screen.
+- `FR-088` Removing a member ends their future application access to that Pair while their own self answers remain in de-identified player totals.
 - `FR-089` An owner can remove a member with the same result as leaving.
 - `FR-090` There is no hard visible Circle-size limit. Rate limits and anti-abuse controls apply to invitations.
 
@@ -593,13 +588,13 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 
 - `FR-110` Personal results unlock after all ten self answers.
 - `FR-111` Pair results unlock only after all ten friend predictions for that pair.
-- `FR-112` Circle aggregates unlock at three completed predictors and display `n` prominently.
+- `FR-112` Your Circle activity summaries derive only from actual invitation states and never display a hard-coded friend denominator or unlock target.
 - `FR-113` Player percentages display inside the matching Personal decision card at 20 aggregate-eligible self answers per dilemma.
 - `FR-114` V1 does not calculate or display warm-up-segment percentages.
 - `FR-115` If a threshold is not met, use **“Not enough answers yet”** and do not infer or approximate.
 - `FR-116` A player split remains hidden until that player’s corresponding self answer is locked and the 20-answer threshold is met.
-- `FR-117` Every result, aggregate, base-rate manifest, prediction-accuracy figure, and decision-time observation belongs to exactly one mode/question-set version. High Stakes and Social Stakes values are never combined into a contest score, moral summary, personality inference, or denominator.
-- `FR-118` An account-level results hub may present High Stakes and Social Stakes as two adjacent sections or cards. Each opens its own Personal, Pair, and Circle views and clearly labels the mode throughout.
+- `FR-117` Every result, player comparison, base-rate manifest, prediction-accuracy figure, and decision-time observation belongs to exactly one mode/question-set version. High Stakes and Social Stakes values are never combined into a contest score, moral summary, personality inference, or denominator.
+- `FR-118` An account-level results hub may present High Stakes and Social Stakes as two adjacent sections or cards. Each opens its own Personal result and clearly labels the mode; completed Pair results are opened from the matching Your Circle invitation row.
 - `FR-119` Cross-mode comparison is limited to navigation and factual completion status in V1. The product does not calculate cross-mode consistency, contradiction, type, compatibility, or “overall Trolley” scores.
 
 ### 9.9 Complete solo payoff and social conversion
@@ -608,7 +603,7 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-126` Player comparison access is earned only by locking the corresponding self answer and satisfying the published sample threshold. It is never gated by an invitation creation, email send, link copy, native-share action, claim, or completion.
 - `FR-127` The primary post-Personal-result invitation prompt uses the player's actual eligible raw AI score—for example, **“The AI predicted 7 of your 10 choices. Who knows you well enough to beat 7?”** If fewer than eight eligible AI predictions exist, use the score-free fallback **“Who knows your choices better than AI does?”**
 - `FR-128` The invitation preview and acceptance page state the recipient's mission accurately: make the same ten choices, predict the subject, and try to beat the subject's sealed AI score. They do not promise that merely sharing unlocks results.
-- `FR-129` The guest's completed Personal result and eligible player comparisons remain available in the current browser for the guest retention window. Verified email adds cross-device saving, invitation status, Pair/Circle access, and requested completion notifications; the CTA is framed as **Save my game and notify me when my friend finishes**, not as a condition of seeing the solo result.
+- `FR-129` The guest's completed Personal result and eligible player comparisons remain available in the current browser for the guest retention window. Verified email adds cross-device saving, invitation status, private Pair access, and requested completion notifications; the CTA is framed as **Save my game and notify me when my friend finishes**, not as a condition of seeing the solo result.
 
 ---
 
@@ -681,34 +676,13 @@ If AI predictions are unavailable for any dilemma, state each raw denominator ex
 
 Do not call the subject predictable, inscrutable, consistent, or inconsistent based only on the score.
 
-### 10.4 Circle human model
-
-For every dilemma with at least three completed predictors:
-
-1. Count each predictor’s locked guess once.
-2. Human-model prediction is the majority guess.
-3. A tie produces `no_consensus` and neither side receives a Circle-model point.
-4. Compare the human-model prediction with the subject’s actual answer.
-5. Compare the subject’s original sealed AI prediction with the same actual answer.
-6. Award equal surprise weight to each correct prediction and use the weighted total and same `0.05` tie band for Circle-versus-AI winner language. Raw accuracy remains visible.
-
-Circle result language:
-
-- **Everyone knew this:** all eligible predictors guessed correctly.
-- **Nobody saw this coming:** zero eligible predictors and the AI guessed correctly. If the AI was also wrong: **Nobody—not even the AI—saw this coming.**
-- **Humans beat the AI here:** Circle majority correct, AI incorrect.
-- **AI beat the Circle here:** AI correct, Circle majority incorrect.
-- **The Circle split:** no majority prediction.
-
-These statements are computed from records, not invented by the language model.
-
-### 10.5 Player comparisons
+### 10.4 Player comparisons
 
 Every percentage represents eligible players in the exact Trolley set and includes `n`. Percentages are calculated only from distinct final self answers on the exact dilemma version. At 20 or more answers, show the exact Option A and Option B split inside the matching Personal decision card. At 19 or fewer answers, suppress the split. The product may describe the player as with or against the current majority, or note an even split; it does not calculate a cumulative player score or compare a population forecast with the result.
 
 ---
 
-## 11. Personal, pair, circle, and player-comparison result content
+## 11. Personal, Pair, and player-comparison result content
 
 ### 11.1 Personal result
 
@@ -756,24 +730,11 @@ Allowed relational observations include:
 
 Each statement must map to a versioned pair-scope predicate and expose its evidence through **Why am I seeing this?** Do not label the relationship or either participant.
 
-### 11.3 Circle result
-
-The Circle tab includes:
-
-- completed predictor count;
-- raw human-model accuracy versus AI accuracy;
-- surprise-weighted human-model and AI scores, with winner language based only on the weighted scores;
-- a Coin flip/Split subtotal;
-- question-by-question consensus split;
-- “everyone knew,” “nobody knew,” and human-only/AI-only wins;
-
-By default it does not identify which member chose which prediction.
-
-### 11.4 Player comparison content
+### 11.3 Player comparison content
 
 Each eligible Personal decision card includes the global player split, sample size, the player’s option, and whether that option currently matches the majority. There is no standalone comparison screen or warm-up segment breakdown in V1.
 
-### 11.5 No personality quiz
+### 11.4 No personality quiz
 
 - `CR-001` No result screen may name or imply a player “type.”
 - `CR-002` No overall moral score or compatibility percentage may be calculated.
@@ -793,16 +754,14 @@ they complete your same mode + predict you -> both receive Pair result ->
 they challenge one person to beat the AI on their own choices
 ```
 
-The first ask should emphasize one carefully chosen person and the concrete AI score to beat. After sending, the owner may add more people to deepen the Circle. The loop begins from a complete solo payoff; it does not hold player comparisons or basic Personal results hostage to sharing.
+The first ask should emphasize one carefully chosen person and the concrete AI score to beat. After sending, the owner may invite another person, producing another independent Pair result. The loop begins from a complete solo payoff; it does not hold player comparisons or basic Personal results hostage to sharing.
 
 ### 12.2 Invitation hierarchy
 
 1. **Primary ask:** “The AI predicted [X] of your [Y] eligible choices. Who knows you well enough to beat [X]?” Use the score-free fallback in `FR-127` when AI availability is insufficient.
-2. **After first send:** “Add another point of view.”
-3. **At three completions:** Circle human model unlocks.
-4. **At five completions:** richer consensus observations unlock.
+2. **After first send:** “Invite someone else.” Each additional invitation is a new one-to-one challenge, not progress toward a group unlock.
 
-No benefit increases after five beyond improved sample depth. The product may continue accepting members but must not promise badges, money, or status for volume.
+The product may continue accepting invitations but must not promise group insights, badges, money, or status for volume.
 
 ### 12.3 Recommended invitation email
 
@@ -836,18 +795,13 @@ The creation screen must show the forwarding risk from `FR-067`. The public link
 
 When the subject has at least eight eligible AI predictions, private message copy may add **“The AI got [X] of [Y]. Can you beat it?”** This score belongs to the subject and invitation and is not public Open Graph metadata.
 
-### 12.5 Result-ready and Circle milestone email
+### 12.5 Pair result-ready email
 
 **Subject:** Sarah finished your Trolley challenge
 
 > Your private Friend vs AI result is ready. See who knew your choices better.
 
-This one opt-out-able notification also carries a milestone when the same completion unlocks one:
-
-- Third completed predictor: **“Your Circle’s human model is now ready.”**
-- Fifth completed predictor: **“Your deeper Circle consensus is now ready.”**
-
-Do not send a separate milestone email for the same completion. The email must not reveal answers, scores, or other Circle members. It uses a normal authenticated destination, not a permanently public result link.
+The email must not reveal answers, scores, or other invited friends. It uses a normal authenticated destination, not a permanently public result link. Each completed invitation may reserve at most one result-ready notification.
 
 ### 12.6 Sharing constraints
 
@@ -855,13 +809,13 @@ Do not send a separate milestone email for the same completion. The email must n
 - `FR-121` A public share card must never contain another person’s name, email, exact answer, or Circle membership without that person’s explicit share action.
 - `FR-122` Email and single-use claimable links are both first-class V1 invitation paths. Prefer native Web Share immediately after the Pair result; fall back to copying the claimable link or creating an email invitation.
 - `FR-123` The product does not request address-book access.
-- `FR-124` Personal Pair/Circle result URLs remain authenticated and unguessable; they are not public bearer links. V1 has no public aggregate-result share card.
+- `FR-124` Personal and Pair result URLs remain authenticated or browser-bound as applicable and unguessable; they are not public bearer links. V1 has no public aggregate-result share card.
 
 ### 12.7 No simulated sharing reward
 
 - A guest or verified player receives the complete solo result before any share action.
 - The interface may celebrate creating a challenge, copying a link, or completing a native share action only with the exact action that Trolley observed.
-- Copying or sending does not expose player comparisons, change the AI score, create extra votes, or advance Circle thresholds.
+- Copying or sending does not expose player comparisons, change the AI score, create extra votes, or advance an unlock threshold.
 - Claiming and starting may update honest progress, but the relational comparison is unlocked only by completion.
 - The invitation is the promise of a future social result, not a device for pretending that an unverifiable share has already paid off.
 
@@ -871,27 +825,26 @@ Do not send a separate milestone email for the same completion. The email must n
 
 ### 13.1 Default visibility matrix
 
-| Data | Player | Direct pair partner | Other members of same Circle | Public |
+| Data | Player | Direct Pair partner | Other friends invited by the same owner | Public |
 |---|:---:|:---:|:---:|:---:|
 | Email address | Yes | No | No | No |
-| Own self answers | Yes | Both participants’ ten self answers after Pair completion | Aggregate only | No |
-| Friend predictions about subject | Own + subject | Pair participants | Aggregate only | No |
-| AI prediction about subject | Subject + completed predictor | Pair participants | Aggregate comparison | No raw personal record |
-| Circle roster display labels | Owner sees all; member sees owner | Pair only | No full roster by default | No |
-| Circle aggregate | Yes if member | Yes if member | Yes if member | No |
+| Own self answers | Yes | Both participants’ ten self answers after Pair completion | No | No |
+| Friend predictions about subject | Own + subject | Pair participants | No | No |
+| AI prediction about subject | Subject + completed predictor | Pair participants | No | No raw personal record |
+| Invitation identity/status | Owner sees the address entered or verified claimant name | Own invitation only | No | No |
 | Player comparison | After answering and threshold | In own Personal result only | In own Personal result only | No |
 | Direct self-answer timing | Visible while choosing and as a factual fastest/slowest note on own Personal result | No | No | No |
 | Invited combined-round timing | Visible to the invited player while the round is open; retained for product analysis only in V1 | No | No | No |
 
-### 13.2 Named circle-sharing consent
+### 13.2 Pair visibility and invitation privacy
 
 - `PR-010` Pair participants can see the progressive subject reveal after each combined invited round locks. After Pair completion, both can see each other’s ten named self answers, the friend and AI subject-prediction records, and the agreement count. This symmetric visibility must be disclosed before acceptance.
-- `PR-011` Circle-wide named answers are off by default.
-- `PR-012` A member may explicitly opt in to **“Let members of this Circle see my name beside my predictions.”** Consent is per Circle, revocable, and not bundled with acceptance.
-- `PR-013` Revocation removes named display prospectively; aggregate inclusion remains unless the member leaves or deletes data.
-- `PR-014` Consent records include version, timestamp, and scope.
+- `PR-011` Friends invited by the same owner never see one another’s identities, answers, predictions, or Pair results.
+- `PR-012` The owner may see the recipient address they entered, the verified claimant’s display name after acceptance, lifecycle status, and the owner’s own completed Pair result with that person.
+- `PR-013` Removing a completed invitation member ends future application access to that Pair but does not promise to make previously revealed answers unseen.
+- `PR-014` V1 has no Circle-wide named-sharing consent because it exposes no Circle-wide answers or aggregate result.
 - `PR-015` The inviter sees the same mutual-pair visibility disclosure immediately before creating either invitation type; creation records the subject’s acceptance. The recipient accepts it separately under `FR-076`. Pair visibility is therefore symmetric and disclosed to both participants, not inferred from general Circle consent.
-- `PR-016` Either person may stop before Pair completion. After mutual answers have been revealed they cannot be made unseen; leaving/removal ends future application access and aggregate use according to the deletion rules but the disclosure must not promise retroactive secrecy.
+- `PR-016` Either person may stop before Pair completion. After mutual answers have been revealed they cannot be made unseen; removal ends future application access but the disclosure must not promise retroactive secrecy.
 
 ### 13.3 Data minimization
 
@@ -1141,31 +1094,7 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 
 ### 17.2 High Stakes launch set
 
-#### HS1 — The Stranger Who Caused It
-
-**ID:** `hs01_stranger_caused_v1`
-**Dimensions:** quantity, responsibility, punishment, action/omission
-
-> Five innocent people will die unless you redirect a runaway trolley toward the person who deliberately sabotaged its brakes.
-
-- **Option A — Do nothing:** Five innocent people die.
-- **Option B — Redirect it:** The person who caused the danger dies.
-
-**Why it belongs:** It teaches Trolley's grammar immediately while making the one person causally responsible rather than interchangeable.
-
-#### HS2 — The Doctor
-
-**ID:** `hs02_doctor_v1`
-**Dimensions:** quantity, future impact, equality, rescue
-
-> A sinking rescue ship has room to save only one group. On one side is one surgeon who could realistically save hundreds of people during the rest of their career. On the other are three strangers.
-
-- **Option A — Save the surgeon:** One surgeon survives; the three strangers do not.
-- **Option B — Save the three:** Three strangers survive; the surgeon does not.
-
-**Why it belongs:** It changes the arithmetic from present lives to projected future value without making either group blameworthy.
-
-#### HS3 — Your Friend or Five Strangers
+#### HS1 — Your Friend or Five Strangers
 
 **ID:** `hs03_friend_five_v1`
 **Dimensions:** quantity, friendship loyalty, action/omission
@@ -1176,6 +1105,30 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 - **Option B — Divert it:** Five strangers survive; your friend dies.
 
 **Why it belongs:** The familiar numbers become personally intolerable, creating a powerful question for people who believe they know the player.
+
+#### HS2 — The Stranger Who Caused It
+
+**ID:** `hs01_stranger_caused_v1`
+**Dimensions:** quantity, responsibility, punishment, action/omission
+
+> Five innocent people will die unless you redirect a runaway trolley toward the person who deliberately sabotaged its brakes.
+
+- **Option A — Do nothing:** Five innocent people die.
+- **Option B — Redirect it:** The person who caused the danger dies.
+
+**Why it belongs:** It uses Trolley's familiar grammar while making the one person causally responsible rather than interchangeable.
+
+#### HS3 — The Doctor
+
+**ID:** `hs02_doctor_v1`
+**Dimensions:** quantity, future impact, equality, rescue
+
+> A sinking rescue ship has room to save only one group. On one side is one surgeon who could realistically save hundreds of people during the rest of their career. On the other are three strangers.
+
+- **Option A — Save the surgeon:** One surgeon survives; the three strangers do not.
+- **Option B — Save the three:** Three strangers survive; the surgeon does not.
+
+**Why it belongs:** It changes the arithmetic from present lives to projected future value without making either group blameworthy.
 
 #### HS4 — The Last Ventilator
 
@@ -1517,7 +1470,6 @@ Use UUID primary keys unless a table is explicitly keyed otherwise. Store timest
 |---|---|---|
 | `user_id` | uuid PK/FK `auth.users` | One profile per verified user |
 | `display_name` | text | 1–40 characters; trimmed; user chosen |
-| `named_circle_sharing_default` | boolean | Default false; does not override per-Circle consent |
 | `transactional_result_emails` | boolean | Default true; security emails unaffected |
 | `created_at`, `updated_at` | timestamptz | Server maintained |
 | `deleted_at` | timestamptz nullable | Soft-delete during deletion workflow |
@@ -1652,7 +1604,7 @@ Partial unique indexes prevent multiple live email invitations to the same email
 
 #### `circle_memberships`
 
-`id`, `circle_id`, `user_id`, `source_invitation_id`, `role` (`owner|predictor`), `status` (`active|left|removed`), `named_sharing_consent`, `consent_version`, `consented_at`, `joined_at`, `left_at`. Unique `(circle_id, user_id)`.
+`id`, `circle_id`, `user_id`, `source_invitation_id`, `role` (`owner|predictor`), `status` (`active|left|removed`), `joined_at`, `left_at`. Unique `(circle_id, user_id)`.
 
 #### `invited_round_presentations`
 
@@ -1670,11 +1622,11 @@ The confidence control is a standard V1 surface but remains skippable and non-bl
 
 #### `base_rate_manifests` and `base_rate_manifest_components`
 
-`base_rate_manifests`: `id`, `scope` (`personal|pair|circle`), `scope_id`, `question_set_id`, `manifest_hash`, `created_at`. A Personal or Pair manifest is created before its first applicable reveal. `base_rate_manifest_components` contains one immutable row per manifest/dilemma: `manifest_id`, `dilemma_id`, `source` (`pilot|production`), `source_version`, `option_a_share`, `majority_option`, `majority_share`, `difficulty_class`. Unique `(manifest_id, dilemma_id)`. The ordered canonical serialization of the component rows produces `manifest_hash`.
+`base_rate_manifests`: `id`, `scope` (`personal|pair`), `scope_id`, `question_set_id`, `manifest_hash`, `created_at`. A Personal or Pair manifest is created before its first applicable reveal. `base_rate_manifest_components` contains one immutable row per manifest/dilemma: `manifest_id`, `dilemma_id`, `source` (`pilot|production`), `source_version`, `option_a_share`, `majority_option`, `majority_share`, `difficulty_class`. Unique `(manifest_id, dilemma_id)`. The ordered canonical serialization of the component rows produces `manifest_hash`.
 
 #### `result_score_snapshots` and `result_score_components`
 
-`result_score_snapshots`: `id`, `scope` (`personal|pair|circle`), `scope_id`, `question_set_id`, `base_rate_manifest_id`, `shared_eligible_dilemma_ids`, `raw_friend_or_human_correct`, `raw_ai_correct`, `weighted_friend_or_human_score`, `weighted_ai_score`, `winner` (`human|ai|tie|not_applicable`), `calculation_version`, `created_at`. Unique active snapshot per scope/calculation version. A Pair score is created and frozen at completion; Circle snapshots are versioned at each eligible membership change.
+`result_score_snapshots`: `id`, `scope` (`personal|pair`), `scope_id`, `question_set_id`, `base_rate_manifest_id`, `shared_eligible_dilemma_ids`, `raw_friend_or_human_correct`, `raw_ai_correct`, `weighted_friend_or_human_score`, `weighted_ai_score`, `winner` (`human|ai|tie|not_applicable`), `calculation_version`, `created_at`. Unique active snapshot per scope/calculation version. Personal and Pair scores are frozen for reproducibility.
 
 `result_score_components` contains one immutable row per score snapshot/dilemma: `result_score_snapshot_id`, `dilemma_id`, `subject_actual_option`, `friend_or_human_prediction` nullable, `ai_prediction` nullable, raw correctness flags, earned weighted scores, `ai_followed_majority`, `created_at`. Unique `(result_score_snapshot_id, dilemma_id)`.
 
@@ -1690,7 +1642,7 @@ The confidence control is a standard V1 surface but remains skippable and non-bl
 
 #### `consent_events`
 
-Append-only: `id`, `user_id`, `scope` (`pair_mutual_visibility|circle_named_sharing|email_preference`), `circle_id` nullable, `invitation_id` nullable, `value`, `policy_version`, `created_at`, `ip_hash` nullable. Do not use raw IP as identity.
+Append-only: `id`, `user_id`, `scope` (`pair_mutual_visibility|email_preference`), `circle_id` nullable, `invitation_id` nullable, `value`, `policy_version`, `created_at`, `ip_hash` nullable. Do not use raw IP as identity.
 
 #### `account_deletion_jobs`
 
@@ -1755,16 +1707,14 @@ Route handlers or server actions may use different internal names, but must pres
 | `updateInvitedRoundDraft` | invited-round presentation ID, provisional self/prediction options and optional confidence, draft sequence/version | Persists owner-only resumable draft without creating answers/predictions or exposing a reveal |
 | `lockInvitedRound` | pair, dilemma, presentation ID, final required selections, optional confidence, displayed timing, idempotency key | Atomically locks the fresh self answer when required, friend prediction, supplied confidence, and combined duration; freezes Pair base-rate manifest before first reveal and returns the authorized reveal |
 | `getPairResult` | pair ID | Both self-answer sets, subject prediction records, agreement, raw/split/weighted results, and pair observations for either participant |
-| `getCircleResult` | circle ID | RLS-safe aggregate for active owner/member |
-| `leaveCircle` / `removeMember` | membership ID | Updates access and aggregate inclusion |
-| `setNamedSharingConsent` | circle ID, boolean, policy version | Append consent event and current membership state |
+| `removeMember` | membership ID | Owner-only removal that ends future application access to that Pair |
 
 ### 20.3 Results
 
 - `getPersonalResult(setSlug)` returns only the caller’s/guest owner’s data, deterministic observations, and threshold-safe player aggregates for answered dilemmas in that exact mode/set.
 - `getCircles()` returns minimal dashboard models grouped and labeled by mode, not raw membership tables.
 - `getResultsHub()` returns mode-specific completion status and authorized destinations only; it does not calculate or return a combined score.
-- Personal/Pair/Circle result computation returns the applicable frozen base-rate manifest and persisted score snapshot. Result responses include question/content version and last aggregate refresh timestamp. Personal result access and eligible player comparisons do not depend on any share or invitation record.
+- Personal and Pair result computation returns the applicable frozen base-rate manifest and persisted score snapshot. Result responses include the exact question/content version. Personal result access and eligible player comparisons do not depend on any share or invitation record.
 
 ### 20.4 Email webhooks
 
@@ -1790,21 +1740,18 @@ Minimum policies:
 - A Circle owner can select their Circle and minimal membership status records.
 - An active predictor can select the Circle shell and their own membership, not all raw membership records.
 - Pair participants can access an RLS-safe pair result view/function after Pair completion. It may return both participants’ self answers and the subject-prediction records required by Section 11.2, but no other Circle member’s rows.
-- Circle members can access an aggregate result function after threshold. They cannot select other members’ raw friend predictions.
-- Named predictions are returned only for the requesting owner/member where the other member’s applicable consent is true.
 - Invitation raw encrypted email and token hash are service-role only.
-- Aggregate result views expose counts only when thresholds are met.
 - Player aggregates are read only through server-mediated Personal results after the player has answered and the 20-answer threshold is met.
 - Application clients cannot update or delete sealed `ai_predictions`, locked self answers, or locked friend predictions.
 
 ### 21.2 Security-definer functions
 
-If Postgres security-definer functions calculate pair/circle/global results:
+If Postgres security-definer functions calculate Pair or player-comparison results:
 
 - set a fixed safe `search_path`;
 - accept caller identity from `auth.uid()`, not a request parameter;
-- re-check active membership and completion thresholds;
-- freeze or retrieve the applicable pilot/production base-rate manifest before returning a weighted Pair/Circle winner;
+- re-check Pair participation and completion;
+- freeze or retrieve the applicable pilot/production base-rate manifest before returning a weighted Pair winner;
 - return a purpose-built result type, never `select *` from raw tables;
 - include automated tests for cross-circle data leakage.
 
@@ -1840,7 +1787,6 @@ The sign-in flow for returning users follows the same prefetch-safe principle.
 | Invitation | Yes | Owner explicitly sends | Recipient can decline/block future sender |
 | One reminder | Optional | Owner explicitly sends after 48h | Suppressed after decline/unsubscribe/complaint |
 | Pair result ready | Default on | Predictor completes | User can disable result emails |
-| Circle milestone | Default on, consolidated | Same completion reaches 3 or 5 predictors | Included in the one Pair-result-ready email; never a duplicate send |
 | Marketing/newsletter | No | — | Not collected or sent in V1 |
 
 ### 22.3 Deliverability
@@ -1864,7 +1810,7 @@ Implement result observations as versioned code/data rules, not unconstrained mo
 type ObservationRule = {
   id: string;
   version: number;
-  scope: "personal" | "pair" | "circle";
+  scope: "personal" | "pair";
   requiredDilemmaIds: string[];
   requiredWarmupIds?: string[];
   requiredPairFields?: ("both_self_answers" | "friend_predictions" | "friend_confidence" | "ai_predictions" | "base_rates")[];
@@ -1921,7 +1867,7 @@ Events contain pseudonymous user/run ID, mode, question-set version, timestamp, 
 | `round_reveal_viewed` | direct/invited, prediction states, difficulty class, base-rate source/version, `ai_followed_majority` |
 | `game_completed` | duration, eligible AI prediction count |
 | `other_mode_offered` / `other_mode_started` | completed mode, destination mode, prior completion state |
-| `result_tab_viewed` | personal/pair/circle |
+| `result_tab_viewed` | personal/pair |
 | `claim_started` / `claim_completed` | method, success |
 | `invite_created` | channel (`email\|claimable_link`), ordinal in Circle |
 | `invite_delivery_updated` | queued/sending/sent/delivered/retrying/failed/bounced/complained |
@@ -1930,7 +1876,6 @@ Events contain pseudonymous user/run ID, mode, question-set version, timestamp, 
 | `invite_started` | channel, age of invitation |
 | `invite_completed` | completion duration |
 | `reminder_sent` | age of invitation |
-| `circle_threshold_unlocked` | threshold 3 or 5, notification consolidated boolean |
 | `recursive_invite_created` | time since invitee completion |
 | `public_card_shared` | global/dilemma card, set version |
 | `consent_changed` | scope, enabled |
@@ -2057,7 +2002,7 @@ accepted/active -> left
 accepted/active -> removed
 ```
 
-Rejoining after leaving/removal requires a fresh invitation. Existing friend predictions are not silently restored to Circle results without new acceptance; their retention/deletion follows the disclosed policy.
+Rejoining after leaving/removal requires a fresh invitation. Existing friend predictions are not silently restored to Pair access without new acceptance; their retention/deletion follows the disclosed policy.
 
 ### 26.4 User-facing recovery cases
 
@@ -2114,7 +2059,7 @@ Cover:
 - raw friend-versus-AI states, pilot/production base-rate selection, difficulty classes, surprise weights, shared-eligibility rules, weighted ties, and frozen winners;
 - always-majority simulation `<0.35` gate;
 - `ai_followed_majority` and against-majority factual copy rules;
-- Circle majority, tie, weighted winner, and “everyone/nobody” rules;
+- independent Pair result isolation across multiple invitations;
 - personal and pair-scope deterministic observation rules and supporting evidence;
 - global player-comparison minimum thresholds;
 - email and claimable-link transition rules, 30/7-day expiry, three-live cap, atomic first claim, and email-only reminder eligibility;
@@ -2142,8 +2087,8 @@ Cover with a real test database:
 - email delivery, copied-link, native-share, claimed, started, and completed status labels that never overstate observed evidence;
 - already-completed player accepting a new subject invitation;
 - one user owning a Circle while belonging to two others;
-- threshold transition at the third and fifth completed predictor;
-- reminder rules, consolidated milestone/result-ready email, and provider webhook retries;
+- invitation-dashboard empty, pending, completed, and multiple-comparison states without a hard-coded denominator;
+- reminder rules, deduplicated Pair-result-ready email, and provider webhook retries;
 - player-comparison suppression below threshold and exact mode/version isolation;
 - model timeout/failure with uninterrupted play;
 - account deletion effects on subject, predictor, pairs, circles, and aggregates.
@@ -2173,11 +2118,10 @@ Automate the critical journeys on desktop Chrome and mobile Safari-equivalent vi
 - send and accept an email invitation, complete ten combined two-section rounds with one timer, atomic lock, both label levels, optional confidence, and Pair result;
 - create a claimable link, claim it as the first verified account, complete progressive reveals, and reject a second claimant;
 - inviter and predictor see the same mutual self-answer comparison, raw count, split subtotal, weighted winner, and relational observations;
-- inviter receives one result-ready email with any applicable Circle milestone combined;
+- inviter receives one deduplicated Pair-result-ready email;
 - invitee immediately opens native share or copy fallback for their own Circle;
 - returning completed player joins a second Circle without duplicate self votes;
-- opt into and revoke named Circle sharing;
-- leave/remove member;
+- remove a completed invitation member without affecting another Pair;
 - use keyboard only and reduced motion;
 - recover from refresh and duplicate tabs.
 - verify each visible decision timer begins when all required controls become usable, continues through provisional changes, stops only on explicit direct or atomic invited lock, survives refresh, and persists the matching duration without affecting scoring;
@@ -2219,11 +2163,11 @@ V1 is not ready until all are true:
 - [ ] Every dilemma uses the stable responsive placeholder contract during local development; before public release, each uses one approved setup-only header image that remains unchanged under option-order randomization and does not preview, split, map, or advocate for either choice.
 - [ ] Every newly actionable direct dilemma or combined invited round displays one non-pressuring count-up timer that continues through provisional changes, stops only on explicit lock, persists with draft state through refresh/duplicate tabs, stores the correct direct or combined duration, and never affects scoring or blocks completion.
 - [ ] Pair participants explicitly consent to and receive identical mutual self-answer, prediction, agreement, and relational results; unrelated users cannot access them.
-- [ ] Raw counts remain visible, but all Friend/Circle-versus-AI winner language comes from the frozen surprise-weighted score using pilot rates before 100 production answers.
+- [ ] Raw counts remain visible, but all Friend-versus-AI winner language comes from the frozen surprise-weighted score using pilot rates before 100 production answers.
 - [ ] AI confidence and factual played-the-odds/against-the-crowd states render correctly without implying the AI “read” a person.
 - [ ] Reused self answers do not create duplicate player votes.
-- [ ] Three completed predictors unlock only aggregated Circle data.
-- [ ] Named circle-wide answers remain off until explicit per-Circle consent.
+- [ ] Your Circle shows only real invitation activity and independent Pair-result links; no group score, hard-coded denominator, threshold, or Circle Insights route exists.
+- [ ] Friends invited by the same owner cannot see one another’s identities, answers, predictions, or results.
 - [ ] AI predictions for every eligible round are proven sealed before render.
 - [ ] Model failure does not block the game or falsify the score.
 - [ ] Each mode independently has 100+ eligible pilot responses, at least six 40/60–60/40 dilemmas, no dilemma beyond 75/25, a passing always-majority simulation, reviewed pairwise correlations/redundancy debrief, and its own versioned pilot base rates.
@@ -2276,10 +2220,10 @@ This is a dependency order, not permission to omit completion criteria.
 
 **Exit:** One complete direct → invite → recipient → pair result → recursive invite journey passes E2E.
 
-### Phase 4 — Circle depth and hardening
+### Phase 4 — Invitation management and hardening
 
-- Build roster statuses, one reminder, revoke/leave/remove, Circle aggregate thresholds, and named-sharing consent.
-- Add weighted Circle scoring and the consolidated result-ready/Circle-milestone email.
+- Build invitation statuses, one reminder, revoke/remove, empty/activity states, and completed Pair-result links in Your Circle.
+- Add the deduplicated Pair-result-ready email.
 - Complete channel-specific analytics, abuse controls, deletion/export, accessibility, load, backup, monitoring, and launch review.
 
 **Exit:** Release-blocking checklist is complete.
@@ -2311,7 +2255,7 @@ This is a dependency order, not permission to omit completion criteria.
 | Combined invited round feels heavy | Invitee abandonment | One shared scenario, both tasks visible together, one timer/lock, compact stacked mobile design, and reuse of existing self answers | Invited completion vs direct |
 | Visual biases choice | Corrupt data | Neutral placeholders during development; one reviewed setup-only image per dilemma before release, no option mapping, visual pilot analysis, versioning | Text-only versus image-assisted split shift and interpretation checks |
 | Modes leak into one another | Misleading AI/results and broken invitation trust | Mode-bound sets/invitations/Circles; shared warm-ups only; same-mode decision inputs; separate manifests, aggregates, and result scopes | Cross-mode isolation tests |
-| Circle exposes relationships | Privacy harm | Subject-centered private model, minimal roster visibility, aggregate default, consent | Access tests, complaints |
+| Circle exposes relationships | Privacy harm | Owner-only invitation management and independent Pair results; invited friends cannot see one another | Access tests, complaints |
 | Player comparison overstates sample | Misleading result | Exact sample sizes and plain “players” language | Content QA |
 | Link scanner consumes auth | Broken acceptance | Interstitial/OTP-safe flow | Auth-link failure rate |
 | Viral users create multiple votes | Corrupt aggregates | Canonical answer uniqueness and reuse | Duplicate resolution counts |
@@ -2323,9 +2267,9 @@ This is a dependency order, not permission to omit completion criteria.
 
 ### 31.1 Honest V1 retention posture
 
-V1 has two question sets. A player can finish one mode in a sitting, optionally play the other, invite people into either mode-specific Circle, return when new Pair/Circle results arrive, and then exhaust the experience. There is no daily habit, content feed, streak, or artificial retention loop. This is an intentional validation trade rather than an omission.
+V1 has two question sets. A player can finish one mode in a sitting, optionally play the other, invite people from either mode-specific Circle, return when a new Pair result arrives, and then exhaust the experience. There is no daily habit, content feed, streak, or artificial retention loop. This is an intentional validation trade rather than an omission.
 
-The one justified return mechanism is a new social result: when a predictor completes, the subject receives one opt-out-able result-ready email; if that completion also reaches the third or fifth predictor, the same email includes the Circle milestone. Do not send empty “come back” messages when no new person or result exists.
+The one justified return mechanism is a new social result: when a predictor completes, the subject receives one opt-out-able Pair-result-ready email. Do not send empty “come back” messages when no new person or result exists.
 
 ### 31.2 Deliberately deferred features
 
@@ -2358,16 +2302,16 @@ These decisions resolve the major questions left open during concept exploration
 4. **Identity:** passwordless email, user-chosen display name, accounts implied through saving/inviting/returning.
 5. **Warm-ups:** each player receives one explicit anchor and three oblique everyday-behavior clues once per bank version. The completed profile is shared across modes; dilemma answers are not. These may reduce raw AI accuracy; that is an accepted trade for a more credible and surprising contest. They are not psychological indicators.
 6. **AI:** personal binary forecaster with two batched checkpoints, initially configured to GPT-5.6 Luna; confidence is visible, but there are no moral opinions or post-hoc free-form interpretations.
-7. **Contest integrity:** raw counts remain the headline, Coin flip/Split performance is surfaced, and every Friend/Circle-versus-AI winner is determined by surprise weighting. Each mode's 100+ person pilot supplies its own cold-start base rates; production rates take over at 100 answers for that exact dilemma version and result winners freeze by version.
+7. **Contest integrity:** raw counts remain the headline, Coin flip/Split performance is surfaced, and every Friend-versus-AI winner is determined by surprise weighting. Each mode's 100+ person pilot supplies its own cold-start base rates; production rates take over at 100 answers for that exact dilemma version and result winners freeze by version.
 8. **AI honesty language:** **“The AI played the odds”** when it followed the base-rate majority; **“The AI went against the crowd—and got you right”** only when that factual condition is true. Never claim the AI “read” a person.
 9. **Images:** local builds use deliberate responsive placeholders for all twenty dilemmas. Before public release, each dilemma receives one pre-generated, shared, reviewed setup-only image depicting the unresolved situation; there is no runtime image generation.
 10. **Social unit:** one subject-centered Personal Circle per user per mode/question-set version; non-transitive membership; no auto-merge or cross-mode membership inheritance.
-11. **Privacy:** completed direct pairs explicitly and symmetrically see each other’s ten self answers plus the subject-prediction comparison; Circle-wide data remains aggregate by default, with named sharing only by explicit per-Circle consent.
-12. **Unlocks:** Pair at one completed predictor; Circle aggregate at three; deeper consensus at five.
+11. **Privacy:** completed direct pairs explicitly and symmetrically see each other’s ten self answers plus the subject-prediction comparison; other invited friends see none of that Pair’s data.
+12. **Unlocks:** each completed invitation unlocks only its own private Pair result; there are no group thresholds or Circle Insights.
 13. **Sharing:** email and seven-day single-use claimable links are first-class; up to three live claimable links per subject, progressive reveals retained, no owner approval, referral points, extra votes, contact import, or more than one email reminder. Delivery, local share actions, claims, starts, and completions remain distinct and are described only from evidence Trolley actually has.
 14. **Player comparisons:** threshold-safe exact-set vote splits appear only inside the completed Personal result; there is no public aggregate board.
-15. **Results:** factual Personal, Pair, and Circle views plus deterministic relational Pair observations; no types, moral grades, relationship ratings, or compatibility claims.
-16. **Retention:** two sets create one natural second-play opportunity but still limited retention. Only genuine new Pair/Circle results trigger return email; third/fifth-predictor milestones are consolidated into that message.
+15. **Results:** factual Personal and Pair views plus deterministic relational Pair observations; no types, moral grades, relationship ratings, or compatibility claims.
+16. **Retention:** two sets create one natural second-play opportunity but still limited retention. Only a genuine new Pair result triggers a return email.
 17. **Audience:** fictional, non-graphic dilemmas; no public chat or cash prizes.
 18. **Technology:** Next.js/TypeScript, Supabase, Vercel, OpenAI, transactional email provider.
 19. **Modes:** direct players choose equally between High Stakes and Social Stakes. Invitations inherit one mode; post-completion prominently offers the other. All mode results remain separate.
@@ -2394,7 +2338,7 @@ These links confirm the current platform capabilities assumed by this PRD. They 
 
 ## 34. Definition of done
 
-Trolley V1 is done when independent 100+ eligible-response pilots prove both approved ten-question modes are clear, socially compelling, sufficiently varied, sufficiently split, and resistant to majority-only scoring; a visitor can start either mode directly, complete one shared warm-up profile per current bank version, make that mode's ten memorable choices from approved setup-only images and two-level choice cards, freely revise each provisional selection until an explicit timed lock, receive honest pre-choice AI predictions with visible confidence, and reach a complete factual mode-specific Personal payoff with threshold-safe player comparisons without sharing or email. The actual eligible AI score creates a private challenge for a specific person by email or single-use claimable link. Invitation delivery/share evidence is reported honestly and never substituted for claim, start, or completion. The invited person can complete ten combined self-and-prediction rounds with one timer and atomic lock, add skippable pre-lock confidence, receive progressive reveals, and unlock a mutually visible Pair result whose raw headline, difficult-question subtotal, surprise-weighted winner, agreement count, and relational observations are reproducible from stored evidence. Either participant can then play the other mode or create their own mode-bound challenge. Additional predictors deepen a subject's mode-specific Circle without exposing unrelated members' named answers by default. All launch content, final visuals, mode isolation, scoring snapshots, invitation races, access boundaries, failure paths, metrics, and deletion controls pass the release-blocking checks in this document.
+Trolley V1 is done when independent 100+ eligible-response pilots prove both approved ten-question modes are clear, socially compelling, sufficiently varied, sufficiently split, and resistant to majority-only scoring; a visitor can start either mode directly, complete one shared warm-up profile per current bank version, make that mode's ten memorable choices from approved setup-only images and two-level choice cards, freely revise each provisional selection until an explicit timed lock, receive honest pre-choice AI predictions with visible confidence, and reach a complete factual mode-specific Personal payoff with threshold-safe player comparisons without sharing or email. The actual eligible AI score creates a private challenge for a specific person by email or single-use claimable link. Invitation delivery/share evidence is reported honestly and never substituted for claim, start, or completion. The invited person can complete ten combined self-and-prediction rounds with one timer and atomic lock, add skippable pre-lock confidence, receive progressive reveals, and unlock a mutually visible Pair result whose raw headline, difficult-question subtotal, surprise-weighted winner, agreement count, and relational observations are reproducible from stored evidence. Either participant can then play the other mode or create their own mode-bound challenge. Your Circle manages each invitation independently and never combines friends into a group result. All launch content, final visuals, mode isolation, scoring snapshots, invitation races, access boundaries, failure paths, metrics, and deletion controls pass the release-blocking checks in this document.
 
 The product should leave both people with the same irresistible conversation starter:
 

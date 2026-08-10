@@ -87,10 +87,11 @@ describe("complete solo result content", () => {
       <FactualResult answers={timings} modeSlug={set.slug} modeTitle={set.title} score={score(10)} />,
     );
     const text = readableText(html);
+    const ignoredTiming = set.dilemmas[0];
 
     expect(text).not.toContain("799.1 sec");
     expect(text).toContain("Slowest decision 10 sec The Perfect Copy");
-    expect(text).toContain(`The Stranger Who Caused It ${set.dilemmas[0].scenario} You chose Do nothing AI prediction Right Timing unavailable`);
+    expect(text).toContain(`${ignoredTiming.title} ${ignoredTiming.scenario} You chose ${ignoredTiming.options.A.shortLabel} AI prediction Right Timing unavailable`);
   });
 
   it("formats legitimate minute-long decisions as minutes", () => {

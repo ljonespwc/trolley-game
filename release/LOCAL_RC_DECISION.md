@@ -14,7 +14,7 @@ The Version 1.7 code, schema migration, database contracts, and production build
 - Application: Next.js 16.3.0, React 19.2.8, TypeScript, local Supabase/Postgres/Auth/Storage/Mailpit
 - Database migrations: `20260808000000` through `20260808150000`, immutable and replayed from empty local state
 - PRD/content: v1.7; two draft exact ten-question sets and independent shared `trolley-warmups-v1` bank
-- Content manifest hashes: High Stakes `c4c0b72ea32f228070d7f3464d10ced68ef1254c7bba43ab1de74d79e4173a80`; Social Stakes `ef59a2f55fb92572429eec3dff7c0ea1d9ace002725dc5e5959e4109878ec1a8`; warm-ups `fed1ed68f3ad4a3b595bb1a58e9ae3cbc4be9c480878fbab9ae18140b53b0eb7`
+- Content manifest hashes: High Stakes `45a9220258e37705934d1dd06178e0b38481f2a19e5ee5b66864b3a31811688d`; Social Stakes `ef59a2f55fb92572429eec3dff7c0ea1d9ace002725dc5e5959e4109878ec1a8`; warm-ups `fed1ed68f3ad4a3b595bb1a58e9ae3cbc4be9c480878fbab9ae18140b53b0eb7`
 - Visuals: `trolley-scenario-placeholder-v1` coded 16:9 placeholder on all twenty dilemmas; no final-art claim
 - Live AI: Gemini `gemini-3.1-flash-lite`, prompt `prompt-v1`; real checkpoint and global-forecast acceptance passed. OpenAI remained configured but its account returned exhausted credits.
 - Scoring: `personal-score-v1`, `pair-score-v1`, versioned `circle-score-v1:*`; local base rates `local-fixture-v1-not-pilot`

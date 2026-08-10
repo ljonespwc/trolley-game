@@ -6,7 +6,6 @@ import {
   oddsLabel,
   populationThreshold,
   scorePredictions,
-  scoreCircleDilemma,
   surpriseWeight,
 } from "./core";
 
@@ -73,16 +72,6 @@ describe("frozen scoring contract", () => {
   it("applies the player comparison threshold exactly", () => {
     expect(populationThreshold(19)).toBe("not_enough_answers");
     expect(populationThreshold(20)).toBe("ready");
-  });
-
-  it("builds the Circle model only from three or more completed guesses", () => {
-    expect(scoreCircleDilemma("A", ["A", "A"], "B").humanModelPrediction).toBeNull();
-    expect(scoreCircleDilemma("A", ["A", "A", "B"], "B")).toMatchObject({
-      humanModelPrediction: "A", humanModelCorrect: true, aiCorrect: false, label: "humans_beat_ai",
-    });
-    expect(scoreCircleDilemma("B", ["A", "A", "B", "B"], "A").label).toBe("circle_split");
-    expect(scoreCircleDilemma("B", ["A", "A", "A"], "B").label).toBe("nobody_saw_this_coming");
-    expect(scoreCircleDilemma("B", ["A", "A", "A"], "A").label).toBe("nobody_including_ai");
   });
 
 });

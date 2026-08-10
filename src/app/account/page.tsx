@@ -1,4 +1,4 @@
-import { Bell } from "@phosphor-icons/react/dist/ssr";
+import { Bell } from "@phosphor-icons/react/dist/ssr/Bell";
 import { redirect } from "next/navigation";
 
 import { signOutAction } from "@/app/auth/actions";

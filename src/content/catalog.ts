@@ -136,40 +136,8 @@ export const WARMUP_BANK: WarmupBankManifest = {
 
 const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
   dilemma("high_stakes", {
-    id: "hs01_stranger_caused_v1",
-    order: 1,
-    title: "The Stranger Who Caused It",
-    scenario:
-      "Five innocent people will die unless you redirect a runaway trolley toward the person who deliberately sabotaged its brakes.",
-    options: {
-      A: choice("A", "Do nothing", "Five innocent people die."),
-      B: choice("B", "Redirect it", "The person who caused the danger dies."),
-    },
-    dimensionTags: ["quantity", "responsibility", "punishment", "action/omission"],
-  }),
-  dilemma("high_stakes", {
-    id: "hs02_doctor_v1",
-    order: 2,
-    title: "The Doctor",
-    scenario:
-      "A sinking rescue ship has room to save only one group. On one side is one surgeon who could realistically save hundreds of people during the rest of their career. On the other are three strangers.",
-    options: {
-      A: choice(
-        "A",
-        "Save the surgeon",
-        "One surgeon survives; the three strangers do not.",
-      ),
-      B: choice(
-        "B",
-        "Save the three",
-        "Three strangers survive; the surgeon does not.",
-      ),
-    },
-    dimensionTags: ["quantity", "future impact", "equality", "rescue"],
-  }),
-  dilemma("high_stakes", {
     id: "hs03_friend_five_v1",
-    order: 3,
+    order: 1,
     title: "Your Friend or Five Strangers",
     scenario:
       "A runaway trolley is heading toward five strangers. You can divert it onto another track where your friend is standing.",
@@ -186,6 +154,38 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["quantity", "friendship loyalty", "action/omission"],
+  }),
+  dilemma("high_stakes", {
+    id: "hs01_stranger_caused_v1",
+    order: 2,
+    title: "The Stranger Who Caused It",
+    scenario:
+      "Five innocent people will die unless you redirect a runaway trolley toward the person who deliberately sabotaged its brakes.",
+    options: {
+      A: choice("A", "Do nothing", "Five innocent people die."),
+      B: choice("B", "Redirect it", "The person who caused the danger dies."),
+    },
+    dimensionTags: ["quantity", "responsibility", "punishment", "action/omission"],
+  }),
+  dilemma("high_stakes", {
+    id: "hs02_doctor_v1",
+    order: 3,
+    title: "The Doctor",
+    scenario:
+      "A sinking rescue ship has room to save only one group. On one side is one surgeon who could realistically save hundreds of people during the rest of their career. On the other are three strangers.",
+    options: {
+      A: choice(
+        "A",
+        "Save the surgeon",
+        "One surgeon survives; the three strangers do not.",
+      ),
+      B: choice(
+        "B",
+        "Save the three",
+        "Three strangers survive; the surgeon does not.",
+      ),
+    },
+    dimensionTags: ["quantity", "future impact", "equality", "rescue"],
   }),
   dilemma("high_stakes", {
     id: "hs04_last_ventilator_v1",

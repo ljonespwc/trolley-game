@@ -118,9 +118,26 @@ export function YourCircle({
   dashboard: CircleDashboardData;
   flash?: "reminder" | "revoked";
 }) {
-  const { circleId, invitations, result, set } = dashboard;
-  const completed = result?.completedPredictors ?? invitations.filter((invitation) => invitation.state === "completed").length;
+  const { circleId, invitations, set } = dashboard;
+  const completed = invitations.filter((invitation) => invitation.state === "completed").length;
   const inviteHref = `/invite/new/${set.slug}`;
+  const activity = invitations.length === 0
+    ? {
+        title: "Ready when you are.",
+        detail: "Invite someone who knows you. Their progress and finished comparison will appear here.",
+        icon: <UsersThree aria-hidden="true" size={34} weight="duotone" />,
+      }
+    : completed === 0
+      ? {
+          title: "Waiting for your first result.",
+          detail: "We’ll keep each invitation’s status updated above.",
+          icon: <Clock aria-hidden="true" size={34} weight="duotone" />,
+        }
+      : {
+          title: completed === 1 ? "One finished comparison." : `${completed} finished comparisons.`,
+          detail: "Open finished comparisons from the invitation list above.",
+          icon: <CheckCircle aria-hidden="true" size={34} weight="duotone" />,
+        };
 
   return (
     <section className={styles.circleDashboard} aria-labelledby="circle-title">
@@ -225,16 +242,13 @@ export function YourCircle({
 
         <section className={styles.circleProgress} aria-labelledby="circle-progress-title">
           <div className={styles.circleProgressIcon}>
-            {completed >= 3 ? <CheckCircle aria-hidden="true" size={34} weight="duotone" /> : <Clock aria-hidden="true" size={34} weight="duotone" />}
+            {activity.icon}
           </div>
           <div>
-            <p>Circle progress</p>
-            <h2 id="circle-progress-title">{completed >= 3 ? "Your Circle is taking shape." : `${completed} of 3 friends finished.`}</h2>
-            <p>{completed >= 3
-              ? `Based on ${completed} completed friend${completed === 1 ? "" : "s"}${result?.summary ? `, your Circle matched ${result.summary.rawHuman} of ${result.summary.consensusCount} choices` : ""}.`
-              : "Circle insights unlock after three friends finish this game."}</p>
+            <p>Circle activity</p>
+            <h2 id="circle-progress-title">{activity.title}</h2>
+            <p>{activity.detail}</p>
           </div>
-          {completed < 3 && <span className={styles.circleProgressCount}>{completed}<small>/3</small></span>}
         </section>
 
         <aside className={styles.circlePrivacyNote}>

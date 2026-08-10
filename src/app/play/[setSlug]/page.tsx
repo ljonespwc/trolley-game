@@ -11,11 +11,12 @@ import { FactualResult } from "@/components/trolley/factual-result";
 import styles from "@/components/trolley/trolley.module.css";
 import { WarmupFlow } from "@/components/trolley/warmup-flow";
 import { CONTENT_CATALOG } from "@/content/catalog";
+import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
-import { loadGuestPlayState, loadLocalDemoResultState, loadVerifiedResultState, resolveGuestCredential } from "@/lib/guest/data";
+import { loadGuestPlayState, loadLocalDemoResultState, loadVerifiedResultState, resolveGuestCredential, startGuestRunWithAccountProfile } from "@/lib/guest/data";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { isPlayerResultsDemoRequest } from "@/lib/results/demo";
-import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
 
 export default async function PlayPage({
   params,
@@ -33,6 +34,18 @@ export default async function PlayPage({
   const credential = cookieStore.get(GUEST_COOKIE_NAME)?.value;
   const guest = await resolveGuestCredential(credential);
   const demoRequest = isPlayerResultsDemoRequest(demo, process.env.NODE_ENV);
+  if (!demoRequest && user && guest) {
+    const service = createServiceClient();
+    const existingRun = await optionalData<{ status: string } | null>(service.from("play_runs")
+      .select("status")
+      .eq("guest_session_id", guest.id)
+      .eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode])
+      .neq("status", "abandoned")
+      .maybeSingle());
+    if (existingRun?.status === "warmup") {
+      await startGuestRunWithAccountProfile(service, guest.id, user.id, setSlug);
+    }
+  }
   const guestState = !demoRequest && guest ? await loadGuestPlayState(credential, setSlug) : null;
   const usingGuestState = Boolean(guestState && guestState.kind !== "none" && guestState.kind !== "eligible");
   const state = demoRequest
@@ -118,7 +131,6 @@ export default async function PlayPage({
             current={state.current}
             dilemma={state.dilemma}
             modeTitle={set.title}
-            oddsFact={state.oddsFact}
             presentationId={state.presentationId}
             runId={state.runId}
           />

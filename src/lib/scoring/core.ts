@@ -132,36 +132,3 @@ export function oddsLabel(
 
 export const populationThreshold = (eligibleCount: number): "ready" | "not_enough_answers" =>
   eligibleCount >= 20 ? "ready" : "not_enough_answers";
-
-export type CircleDilemmaResult = Readonly<{
-  humanModelPrediction: SemanticOption | null;
-  humanModelCorrect: boolean | null;
-  aiCorrect: boolean | null;
-  predictorCount: number;
-  correctPredictorCount: number;
-  label: "everyone_knew_this" | "nobody_saw_this_coming" | "nobody_including_ai" |
-    "humans_beat_ai" | "ai_beat_circle" | "circle_split" | null;
-}>;
-
-export function scoreCircleDilemma(
-  actual: SemanticOption,
-  predictorGuesses: readonly SemanticOption[],
-  aiPrediction: SemanticOption | null,
-): CircleDilemmaResult {
-  const predictorCount = predictorGuesses.length;
-  const correctPredictorCount = predictorGuesses.filter((guess) => guess === actual).length;
-  const aCount = predictorGuesses.filter((guess) => guess === "A").length;
-  const bCount = predictorCount - aCount;
-  const humanModelPrediction = predictorCount < 3 || aCount === bCount ? null : aCount > bCount ? "A" : "B";
-  const humanModelCorrect = humanModelPrediction === null ? null : humanModelPrediction === actual;
-  const aiCorrect = aiPrediction === null ? null : aiPrediction === actual;
-  let label: CircleDilemmaResult["label"] = null;
-  if (predictorCount >= 3) {
-    if (aCount === bCount) label = "circle_split";
-    else if (correctPredictorCount === predictorCount) label = "everyone_knew_this";
-    else if (correctPredictorCount === 0) label = aiCorrect ? "nobody_saw_this_coming" : "nobody_including_ai";
-    else if (humanModelCorrect && aiCorrect === false) label = "humans_beat_ai";
-    else if (humanModelCorrect === false && aiCorrect) label = "ai_beat_circle";
-  }
-  return { humanModelPrediction, humanModelCorrect, aiCorrect, predictorCount, correctPredictorCount, label };
-}

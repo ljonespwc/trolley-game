@@ -10,7 +10,7 @@ import { DirectRoundReveal } from "./direct-round-reveal";
 const dilemma = CONTENT_CATALOG.questionSets[0].dilemmas[0];
 
 describe("direct progressive reveal", () => {
-  it("renders the committed choice, sealed prediction, confidence, correctness, and odds fact", () => {
+  it("renders the committed choice, sealed prediction, confidence, and correctness without crowd commentary", () => {
     const html = renderToStaticMarkup(
       <DirectRoundReveal
         aiConfidence="high"
@@ -20,7 +20,6 @@ describe("direct progressive reveal", () => {
         current={5}
         dilemma={dilemma}
         modeTitle="High Stakes"
-        oddsFact="against_crowd_right"
         presentationId="00000000-0000-4000-8000-000000000001"
         runId="00000000-0000-4000-8000-000000000002"
       />,
@@ -36,7 +35,8 @@ describe("direct progressive reveal", () => {
     }
     expect(html).toContain("The AI was high confidence.");
     expect(html).toContain("The AI was right.");
-    expect(html).toContain("The AI went against the crowd—and got you right.");
+    expect(html).not.toContain("The AI played the odds.");
+    expect(html).not.toContain("The AI went against the crowd");
     expect(html).not.toContain("eligible choices so far");
     expect(html).not.toContain("Choice locked");
     expect(html).toContain("Next dilemma");
@@ -52,7 +52,6 @@ describe("direct progressive reveal", () => {
         current={10}
         dilemma={dilemma}
         modeTitle="High Stakes"
-        oddsFact={null}
         presentationId="00000000-0000-4000-8000-000000000001"
         runId="00000000-0000-4000-8000-000000000002"
       />,

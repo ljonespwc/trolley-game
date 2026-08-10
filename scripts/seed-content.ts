@@ -123,7 +123,10 @@ for (const set of catalog.questionSets) {
     ),
   );
   await expectSuccess(
-    client.from("question_set_dilemmas").upsert(
+    client.from("question_set_dilemmas").delete().eq("question_set_id", questionSetId),
+  );
+  await expectSuccess(
+    client.from("question_set_dilemmas").insert(
       set.dilemmas.map((item) => ({
         question_set_id: questionSetId,
         dilemma_id: item.id,
@@ -133,7 +136,6 @@ for (const set of catalog.questionSets) {
         published_option_a_code: "A",
         published_option_b_code: "B",
       })),
-      { onConflict: "question_set_id,dilemma_id,dilemma_version" },
     ),
   );
 }
