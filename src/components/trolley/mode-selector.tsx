@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import type { QuestionSetManifest } from "@/content/types";
 
@@ -12,10 +13,12 @@ type ModeProgress = Readonly<{
 const homeCopy = {
   high_stakes: {
     description: "Life-and-death dilemmas in the spirit of the original Trolley problem. Decide who—or what—you’re willing to sacrifice when every outcome costs something.",
+    image: "/assets/ui/high-stakes-card.png",
     note: "Includes death, medical emergencies, and mortal danger.",
   },
   social_stakes: {
     description: "The same impossible logic, moved into everyday life. Choose between loyalty, privacy, money, ambition, and the people you care about.",
+    image: "/assets/ui/social-stakes-card.png",
     note: "No death. Still no easy answers.",
   },
 } as const;
@@ -52,6 +55,14 @@ export function ModeSelector({
             href={`/play/${set.slug}`}
             key={set.slug}
           >
+            <Image
+              alt=""
+              aria-hidden="true"
+              className={styles.homeModeImage}
+              fill
+              sizes="(max-width: 720px) calc(100vw - 2rem), 584px"
+              src={copy.image}
+            />
             <div>
               <h3>{set.title}</h3>
               <p className={styles.homeModeDescription}>{copy.description}</p>

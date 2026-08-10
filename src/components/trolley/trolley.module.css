@@ -402,20 +402,27 @@
   padding: clamp(1.5rem, 3vw, 2.4rem);
   color: var(--paper-50);
   text-decoration: none;
+  text-shadow: 0 2px 1rem rgb(0 0 0 / 72%);
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.homeModeCard::after {
+.homeModeCard::before {
   position: absolute;
-  right: -6rem;
-  bottom: -8rem;
-  width: 18rem;
-  height: 18rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
+  z-index: 1;
+  inset: 0;
   content: "";
-  opacity: 0.11;
   pointer-events: none;
+}
+
+.homeModeCard > div {
+  position: relative;
+  z-index: 2;
+}
+
+.homeModeImage {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
 }
 
 .homeModeCard:hover {
@@ -425,11 +432,23 @@
 }
 
 .homeHighMode {
-  background: linear-gradient(145deg, rgb(129 35 47 / 92%), rgb(44 24 42 / 96%));
+  background: #28121d;
+}
+
+.homeHighMode::before {
+  background:
+    linear-gradient(90deg, rgb(28 11 24 / 92%) 0%, rgb(28 11 24 / 77%) 54%, rgb(8 14 26 / 34%) 100%),
+    linear-gradient(0deg, rgb(8 12 22 / 64%) 0%, rgb(8 12 22 / 7%) 72%);
 }
 
 .homeSocialMode {
-  background: linear-gradient(145deg, rgb(10 105 121 / 90%), rgb(15 43 65 / 96%));
+  background: #0b3240;
+}
+
+.homeSocialMode::before {
+  background:
+    linear-gradient(90deg, rgb(5 28 38 / 92%) 0%, rgb(5 28 38 / 75%) 54%, rgb(5 19 30 / 32%) 100%),
+    linear-gradient(0deg, rgb(5 16 25 / 64%) 0%, rgb(5 16 25 / 7%) 72%);
 }
 
 .homeModeCard h3 {
@@ -460,7 +479,7 @@
 
 .homeModeFooter {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   gap: 0.65rem;
   margin-top: 2.5rem;
