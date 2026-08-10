@@ -29,7 +29,6 @@ export function Progress({
       {modeTitle ? <p className={styles.progressMode}>{modeTitle}</p> : null}
       <div className={styles.progressLine}>
         <span>{label}</span>
-        <span>{Math.round(value)}%</span>
       </div>
       <div className={styles.progressRail} style={progressStyle}>
         <div

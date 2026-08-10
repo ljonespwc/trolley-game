@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
+import { startGuestPlayAction } from "@/app/play/actions";
 import type { QuestionSetManifest } from "@/content/types";
 
 import styles from "./trolley.module.css";
@@ -49,12 +50,9 @@ export function ModeSelector({
         const progress = progressByMode[set.mode] ?? null;
         const copy = homeCopy[set.mode];
         const status = progressCopy(progress);
-        return (
-          <Link
-            className={`${styles.homeModeCard} ${set.mode === "high_stakes" ? styles.homeHighMode : styles.homeSocialMode}`}
-            href={`/play/${set.slug}`}
-            key={set.slug}
-          >
+        const cardClassName = `${styles.homeModeCard} ${set.mode === "high_stakes" ? styles.homeHighMode : styles.homeSocialMode}`;
+        const cardContents = (
+          <>
             <Image
               alt=""
               aria-hidden="true"
@@ -72,7 +70,19 @@ export function ModeSelector({
               {status && <small>{status}</small>}
               <strong>{actionCopy(progress)} <span aria-hidden="true">→</span></strong>
             </div>
+          </>
+        );
+        return progress ? (
+          <Link className={cardClassName} href={`/play/${set.slug}`} key={set.slug}>
+            {cardContents}
           </Link>
+        ) : (
+          <form action={startGuestPlayAction} className={styles.homeModeForm} key={set.slug}>
+            <input name="setSlug" type="hidden" value={set.slug} />
+            <button aria-label={`Start ${set.title}`} className={cardClassName} type="submit">
+              {cardContents}
+            </button>
+          </form>
         );
       })}
     </div>

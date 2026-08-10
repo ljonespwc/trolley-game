@@ -22,7 +22,7 @@ export default async function InvitationPage({ params, searchParams }: {
     <header className={styles.resultHeader}><p className={styles.eyebrow}>Private challenge · {preview.modeTitle}</p><h1 id="challenge-title">{preview.subjectName} picked you.</h1>
       <p>You’ll play the same ten {preview.modeTitle} dilemmas and predict what {preview.subjectName} chose. {preview.contentNote}</p></header>
     <div className={styles.unavailableNotice}><strong>What becomes mutual after completion</strong><span>When you both finish, you and {preview.subjectName} will be able to see each other’s ten answers, your prediction of {preview.subjectName}, the AI’s prediction of {preview.subjectName}, and your agreement count.</span></div>
-    <p>About 7 minutes. No right answers. Ages 16+. This preview contains no answers, score, recipient email, or Circle roster. The mode cannot be switched inside this invitation.</p>
+    <p>About 7 minutes. No right answers. This preview contains no answers, score, recipient email, or Circle roster. The mode cannot be switched inside this invitation.</p>
     {query.error === "wrong_email" && <p className={styles.formError} role="alert">Use the invited email address, or ask {preview.subjectName} for a new invitation. The invited address is not shown here.</p>}
     {isAccepted || query.accepted ? <>
       <div className={styles.unavailableNotice}><strong>Challenge claimed</strong><span>Your verified account is bound to this invitation. Reopening this link returns to the same pairing.</span></div>
@@ -37,5 +37,5 @@ export default async function InvitationPage({ params, searchParams }: {
 }
 
 function SafeUnavailable({ message, token }: { message: string; token: string }) {
-  return <AppShell hideNavigation><main className={styles.page}><section className={styles.ageGate}><p className={styles.eyebrow}>Private challenge</p><h1>{message}</h1><p>No subject answers or recipient identity are available here.</p><Link href="/">Go to Trolley</Link>{/^[A-Za-z0-9_-]{43}$/.test(token) && <ReportInvitationAbuse token={token} />}</section></main></AppShell>;
+  return <AppShell hideNavigation><main className={styles.page}><section className={styles.centeredPanel}><p className={styles.eyebrow}>Private challenge</p><h1>{message}</h1><p>No subject answers or recipient identity are available here.</p><Link href="/">Go to Trolley</Link>{/^[A-Za-z0-9_-]{43}$/.test(token) && <ReportInvitationAbuse token={token} />}</section></main></AppShell>;
 }

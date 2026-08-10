@@ -1,6 +1,6 @@
 begin;
 
-select plan(25);
+select plan(19);
 
 select has_table('public', 'ai_prediction_batches', 'prediction batch telemetry table exists');
 select ok((select relrowsecurity from pg_class where oid = 'public.ai_prediction_batches'::regclass), 'prediction batches use RLS');
@@ -94,34 +94,6 @@ select is((select count(*)::integer from public.ai_predictions where checkpoint 
 select is((select count(*)::integer from public.ai_predictions where checkpoint = 'B' and failure_code = 'provider_unavailable'), 5, 'unavailable outcomes retain the failure code');
 select is((select status from public.ai_prediction_batches where checkpoint = 'B'), 'failed', 'failed checkpoint telemetry remains distinct from predictions');
 select is((select count(*)::integer from public.ai_predictions), 10, 'exactly two bounded five-item checkpoints cover the mode');
-
-select ok(not has_function_privilege('anon', 'public.seal_global_ai_forecasts(uuid,text,text,text,text,jsonb)', 'EXECUTE'), 'browser roles cannot seal launch forecasts');
-create temporary table global_payload as
-select jsonb_agg(jsonb_build_object(
-  'dilemma_id', qsd.dilemma_id,
-  'dilemma_version', qsd.dilemma_version,
-  'predicted_a_share', 0.5,
-  'reason_codes', '[]'::jsonb
-) order by qsd.position) as payload
-from public.question_set_dilemmas qsd
-where qsd.question_set_id = '10000000-0000-4000-8000-000000000001';
-create temporary table global_seal as
-select * from public.seal_global_ai_forecasts(
-  '10000000-0000-4000-8000-000000000001', 'gemini-test', 'global-prompt-v1', 'global-request', repeat('f', 64),
-  (select payload from global_payload)
-);
-select is((select forecast_count from global_seal), 10, 'one independent launch forecast seals all ten dilemmas');
-select is((select count(*)::integer from public.global_ai_forecasts), 10, 'forecast rows are set-bound and complete');
-select ok((select bool_and(predicted_a_share = 0.5) from public.global_ai_forecasts), 'forecast shares retain exact sealed values');
-select throws_ok(
-  $$update public.global_ai_forecasts set predicted_a_share = 0.6$$,
-  '55000', 'locked response records are immutable', 'launch forecasts cannot be rewritten after sealing'
-);
-select * from public.seal_global_ai_forecasts(
-  '10000000-0000-4000-8000-000000000001', 'gemini-test', 'global-prompt-v1', 'global-request', repeat('f', 64),
-  (select payload from global_payload)
-);
-select is((select count(*)::integer from public.global_ai_forecasts), 10, 'forecast sealing retry is idempotent');
 
 select * from finish();
 rollback;

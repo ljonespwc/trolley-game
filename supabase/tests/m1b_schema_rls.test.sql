@@ -8,14 +8,14 @@ select is(
      'profiles','guest_sessions','question_sets','profile_questions','question_set_profile_questions',
      'dilemmas','question_set_dilemmas','image_assets','pilot_base_rates','prediction_profiles',
      'play_runs','profile_responses','dilemma_presentations','self_responses','ai_predictions',
-     'global_ai_forecasts','circles','invitations','circle_memberships','invited_round_presentations',
+     'circles','invitations','circle_memberships','invited_round_presentations',
      'friend_predictions','friend_prediction_confidence','base_rate_manifests',
      'base_rate_manifest_components','result_score_snapshots','result_score_components','email_events',
      'invitation_share_actions','consent_events','account_deletion_jobs','aggregate_dilemma_results',
-     'public_board_cards','admin_audit_events'
+     'admin_audit_events'
    )),
-  33,
-  'all 33 required M1B tables exist'
+  31,
+  'all 31 current foundation tables exist'
 );
 
 select is(

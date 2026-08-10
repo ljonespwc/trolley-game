@@ -38,10 +38,9 @@ export default async function ResultsPage() {
               return (
                 <article className={styles.modeCard} key={set.slug}>
                   <h2>{set.title}</h2>
-                  <p>{completed ? "Complete · Personal and earned Humanity results available" : run ? `${run.current_position} of 10 choices locked` : "Not started"}</p>
+                  <p>{completed ? "Complete · Personal results available" : run ? `${run.current_position} of 10 choices locked` : "Not started"}</p>
                   <div className={styles.resultActions}>
                     <Link className={styles.secondaryAction} href={`/play/${set.slug}`}>{completed ? "Open Personal" : run ? "Continue" : "Start"}</Link>
-                    <Link className={styles.secondaryAction} href={`/humanity/${set.slug}`}>Open Humanity</Link>
                   </div>
                 </article>
               );

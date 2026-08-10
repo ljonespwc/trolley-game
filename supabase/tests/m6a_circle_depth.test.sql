@@ -98,7 +98,7 @@ select is(public.leave_circle('e3000000-0000-4000-8000-000000000001','e1000000-0
 create temporary table four_score as select * from public.refresh_circle_score('e3000000-0000-4000-8000-000000000001','e1000000-0000-4000-8000-000000000001');
 select is((select completed_predictors from four_score),4,'left member disappears from future Circle aggregate');
 select is((select consensus_option::text from public.circle_score_components where result_score_snapshot_id=(select snapshot_id from four_score) and dilemma_id='hs10_perfect_copy_v1'),null,'four-person two-two split becomes no consensus');
-select is((select count(*)::integer from public.self_responses where user_id='e1000000-0000-4000-8000-000000000006' and aggregate_eligible),10,'leaving preserves de-identified Humanity answers');
+select is((select count(*)::integer from public.self_responses where user_id='e1000000-0000-4000-8000-000000000006' and aggregate_eligible),10,'leaving preserves de-identified player answers');
 select is(public.remove_circle_member('e3000000-0000-4000-8000-000000000001','e1000000-0000-4000-8000-000000000001','e1000000-0000-4000-8000-000000000002')::text,'removed','owner may remove an active predictor');
 create temporary table final_score as select * from public.refresh_circle_score('e3000000-0000-4000-8000-000000000001','e1000000-0000-4000-8000-000000000001');
 select is((select completed_predictors from final_score),3,'removed member disappears from future aggregate');

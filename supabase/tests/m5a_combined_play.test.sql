@@ -23,7 +23,7 @@ select is((select reused_self_count from prepared1),0,'first exact-set play has 
 select is((select state::text from public.invitations where id=(select invitation_id from invite1)),'started','ten prepared rounds make invitation actionable and started');
 select is((select entry_type::text from public.play_runs where id=(select play_run_id from prepared1)),'claimable_link','recipient run preserves invitation channel');
 select is((select count(*)::integer from public.friend_predictions),0,'preparation exposes and locks no predictions');
-select is((select count(*)::integer from public.self_responses where user_id='c1000000-0000-4000-8000-000000000002'),0,'preparation creates no Humanity vote');
+select is((select count(*)::integer from public.self_responses where user_id='c1000000-0000-4000-8000-000000000002'),0,'preparation creates no player vote');
 
 create temporary table first as select p.id,q.position from public.invited_round_presentations p join public.circles c on c.id=p.circle_id join public.question_set_dilemmas q on q.question_set_id=c.question_set_id and q.dilemma_id=p.dilemma_id where p.invitation_id=(select invitation_id from invite1) and q.position=1;
 select ok(public.mark_invited_round_visible((select id from first),'c1000000-0000-4000-8000-000000000002') is not null,'stable full round starts one canonical timer');
@@ -62,7 +62,7 @@ select * from public.mark_invited_round_visible((select id from reused_first),'c
 select throws_ok($$select * from public.update_invited_round_draft((select id from reused_first),'c1000000-0000-4000-8000-000000000002','A','B',null,1)$$,'55000','reused self answer is read only','reused self section cannot be revised');
 select * from public.update_invited_round_draft((select id from reused_first),'c1000000-0000-4000-8000-000000000002',null,'B','not_sure',1);
 select * from public.lock_invited_round((select id from reused_first),'c1000000-0000-4000-8000-000000000002',null,'B','not_sure',gen_random_uuid());
-select is((select count(*)::integer from public.self_responses where user_id='c1000000-0000-4000-8000-000000000002'),10,'reused lock creates no duplicate Humanity vote');
+select is((select count(*)::integer from public.self_responses where user_id='c1000000-0000-4000-8000-000000000002'),10,'reused lock creates no duplicate player vote');
 select is((select count(*)::integer from public.friend_predictions where invitation_id=(select invitation_id from invite2)),1,'reused self still requires a fresh subject prediction');
 
 select * from finish(); rollback;

@@ -31,8 +31,7 @@ async function signIn(page: Page, email: string, name: string, next: string) {
 }
 
 async function finishSoloRun(page: Page) {
-  await page.goto("/play/high-stakes-v1");
-  await page.getByRole("checkbox", { name: "I am 16 or older." }).check();
+  await page.goto("/");
   await page.getByRole("button", { name: "Start High Stakes" }).click();
   for (let index = 0; index < 4; index += 1) await page.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
   for (let question = 1; question <= 10; question += 1) {
@@ -67,7 +66,7 @@ async function seedFiveMemberCircle(client: SupabaseClient, ownerEmail: string, 
     const created = await client.auth.admin.createUser({ email, email_confirm: true, user_metadata: { display_name: `P${index}` } });
     if (created.error) throw created.error;
     const userId = created.data.user.id;
-    await client.from("profiles").insert({ user_id: userId, display_name: `P${index}`, age_16_confirmed_at: new Date().toISOString() });
+    await client.from("profiles").insert({ user_id: userId, display_name: `P${index}` });
     const invitationId = randomUUID();
     const now = new Date().toISOString();
     const invitation = await client.from("invitations").insert({

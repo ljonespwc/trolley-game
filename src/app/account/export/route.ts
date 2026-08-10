@@ -6,7 +6,7 @@ export async function GET() {
   if (!user) return Response.json({ error: "authentication_required" }, { status: 401 });
   const service = createServiceClient();
   const [profile, runs, answers, predictions, memberships, invitations, friendPredictions, consents, reports, deletionJobs] = await Promise.all([
-    requireData<{ display_name: string; age_16_confirmed_at: string | null; transactional_result_emails: boolean; created_at: string }>(service.from("profiles").select("display_name,age_16_confirmed_at,transactional_result_emails,created_at")
+    requireData<{ display_name: string; transactional_result_emails: boolean; created_at: string }>(service.from("profiles").select("display_name,transactional_result_emails,created_at")
       .eq("user_id", user.id).single()),
     requireData(service.from("play_runs").select("id,question_set_id,status,current_position,created_at,completed_at,aggregate_eligible")
       .eq("user_id", user.id)),

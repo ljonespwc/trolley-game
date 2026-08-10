@@ -63,11 +63,6 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
   let guest = await resolveGuestCredential(existingCredential, client);
   let credential = existingCredential;
 
-  if (!guest && formData.get("ageConfirmed") !== "yes") {
-    redirect(`/play/${setSlug}?age=required`);
-  }
-
-  const ageWasConfirmed = !guest;
   if (!guest) {
     try { await consumeRateLimit("guest_create", await requestFingerprint(), 20, 60 * 60, client); } catch { redirect(`/?unavailable=play`); }
     const environment = getServerEnvironment();
@@ -77,7 +72,6 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
       client.from("guest_sessions").insert({
         id: created.sessionId,
         cookie_hash: created.credentialHash,
-        age_16_confirmed_at: new Date().toISOString(),
         expires_at: expiresAt.toISOString(),
       }).select("id,cookie_hash,expires_at,claimed_by_user_id").single(),
     );
@@ -96,11 +90,6 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
     ...eventBase,
     p_event_name: "mode_selected",
     p_properties: { selected_mode: set.mode, journey: "direct", mode_order: run.profileReused ? "second" : "first" },
-  });
-  if (ageWasConfirmed) await client.rpc("record_product_event", {
-    ...eventBase,
-    p_event_name: "age_confirmed",
-    p_properties: { accepted: true },
   });
   cookieStore.set(GUEST_COOKIE_NAME, credential!, {
     httpOnly: true,

@@ -28,8 +28,7 @@ async function signIn(page: Page, email: string, name: string, next: string) {
 }
 
 async function finishSoloRun(page: Page) {
-  await page.goto("/play/high-stakes-v1");
-  await page.getByRole("checkbox", { name: "I am 16 or older." }).check();
+  await page.goto("/");
   await page.getByRole("button", { name: "Start High Stakes" }).click();
   for (let index = 0; index < 4; index += 1) await page.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
   for (let question = 1; question <= 10; question += 1) {

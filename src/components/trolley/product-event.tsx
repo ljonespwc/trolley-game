@@ -1,17 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 type SurfaceEvent =
   | "landing_viewed"
-  | "humanity_board_viewed"
-  | "humanity_board_play_clicked"
   | "result_tab_viewed"
   | "other_mode_offered"
-  | "other_mode_started"
-  | "public_card_shared";
+  | "other_mode_started";
 
 export function recordSurfaceEvent(eventName: SurfaceEvent, setSlug?: string, properties: Record<string, string | number | boolean> = {}) {
   void fetch("/api/events", {
@@ -35,13 +31,12 @@ export function ProductEvent({ eventName, setSlug, properties = {} }: {
   return null;
 }
 
-export function ProductEventLink({ children, className, eventName, href, setSlug, properties = {} }: {
+export function ProductEventSubmitButton({ children, className, eventName, setSlug, properties = {} }: {
   children: ReactNode;
   className?: string;
   eventName: SurfaceEvent;
-  href: string;
   setSlug?: string;
   properties?: Record<string, string | number | boolean>;
 }) {
-  return <Link className={className} href={href} onClick={() => recordSurfaceEvent(eventName, setSlug, properties)}>{children}</Link>;
+  return <button className={className} onClick={() => recordSurfaceEvent(eventName, setSlug, properties)} type="submit">{children}</button>;
 }

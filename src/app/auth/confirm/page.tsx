@@ -20,7 +20,7 @@ export default async function ConfirmPage({ searchParams }: {
   return (
     <AppShell currentSection="account" hideNavigation={invitationFlow}>
       <main className={styles.page}>
-        <section className={styles.ageGate} aria-labelledby="confirm-title">
+        <section className={styles.centeredPanel} aria-labelledby="confirm-title">
           <p className={styles.eyebrow}>{invitationFlow ? "Invite a friend" : "Scanner-safe confirmation"}</p>
           <h1 id="confirm-title">{invitationFlow ? "Check your email." : "Enter the six-digit code."}</h1>
           {attempt ? (

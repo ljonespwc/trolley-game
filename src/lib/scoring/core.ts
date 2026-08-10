@@ -133,13 +133,6 @@ export function oddsLabel(
 export const populationThreshold = (eligibleCount: number): "ready" | "not_enough_answers" =>
   eligibleCount >= 20 ? "ready" : "not_enough_answers";
 
-export const segmentThreshold = (
-  totalEligible: number,
-  optionACell: number,
-  optionBCell: number,
-): "ready" | "not_enough_answers" =>
-  totalEligible >= 100 && optionACell >= 20 && optionBCell >= 20 ? "ready" : "not_enough_answers";
-
 export type CircleDilemmaResult = Readonly<{
   humanModelPrediction: SemanticOption | null;
   humanModelCorrect: boolean | null;
@@ -171,36 +164,4 @@ export function scoreCircleDilemma(
     else if (humanModelCorrect === false && aiCorrect) label = "ai_beat_circle";
   }
   return { humanModelPrediction, humanModelCorrect, aiCorrect, predictorCount, correctPredictorCount, label };
-}
-
-export type HumanityForecastResult = Readonly<{
-  status: "not_enough_answers" | "still_gathering" | "scored";
-  eligibleCount: number;
-  actualOptionAShare: number | null;
-  forecastOptionAShare: number;
-  error: number | null;
-  winner: "ai" | "humanity" | null;
-}>;
-
-export function scoreHumanityForecast(
-  optionACount: number,
-  optionBCount: number,
-  forecastOptionAShare: number,
-): HumanityForecastResult {
-  const eligibleCount = optionACount + optionBCount;
-  if (optionACount < 0 || optionBCount < 0 || forecastOptionAShare < 0 || forecastOptionAShare > 1) {
-    throw new Error("Humanity forecast inputs are invalid.");
-  }
-  if (eligibleCount < 20) {
-    return { status: "not_enough_answers", eligibleCount, actualOptionAShare: null, forecastOptionAShare, error: null, winner: null };
-  }
-  const actualOptionAShare = round6(optionACount / eligibleCount);
-  const error = round6(Math.abs(forecastOptionAShare - actualOptionAShare));
-  if (eligibleCount < 100) {
-    return { status: "still_gathering", eligibleCount, actualOptionAShare, forecastOptionAShare, error, winner: null };
-  }
-  return {
-    status: "scored", eligibleCount, actualOptionAShare, forecastOptionAShare, error,
-    winner: error <= 0.07 ? "ai" : "humanity",
-  };
 }

@@ -7,8 +7,6 @@ import {
   populationThreshold,
   scorePredictions,
   scoreCircleDilemma,
-  scoreHumanityForecast,
-  segmentThreshold,
   surpriseWeight,
 } from "./core";
 
@@ -72,12 +70,9 @@ describe("frozen scoring contract", () => {
     expect(oddsLabel(null, "A", "A")).toBeNull();
   });
 
-  it("applies global and per-cell segment thresholds exactly", () => {
+  it("applies the player comparison threshold exactly", () => {
     expect(populationThreshold(19)).toBe("not_enough_answers");
     expect(populationThreshold(20)).toBe("ready");
-    expect(segmentThreshold(99, 49, 50)).toBe("not_enough_answers");
-    expect(segmentThreshold(100, 19, 81)).toBe("not_enough_answers");
-    expect(segmentThreshold(100, 20, 80)).toBe("ready");
   });
 
   it("builds the Circle model only from three or more completed guesses", () => {
@@ -90,10 +85,4 @@ describe("frozen scoring contract", () => {
     expect(scoreCircleDilemma("B", ["A", "A", "A"], "A").label).toBe("nobody_including_ai");
   });
 
-  it("scores sealed Humanity forecasts only at the exact threshold and frozen seven-point rule", () => {
-    expect(scoreHumanityForecast(10, 9, 0.5).status).toBe("not_enough_answers");
-    expect(scoreHumanityForecast(50, 49, 0.5)).toMatchObject({ status: "still_gathering", winner: null });
-    expect(scoreHumanityForecast(57, 43, 0.5)).toMatchObject({ status: "scored", error: 0.07, winner: "ai" });
-    expect(scoreHumanityForecast(58, 42, 0.5)).toMatchObject({ status: "scored", error: 0.08, winner: "humanity" });
-  });
 });

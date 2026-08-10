@@ -1,13 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-async function enterDirectPlay(page: Page, setSlug: string, title: string) {
-  await page.goto(`/play/${setSlug}`);
-  const start = page.getByRole("button", { name: `Start ${title}` });
-  if (await page.getByRole("checkbox", { name: "I am 16 or older." }).count()) {
-    await page.getByRole("checkbox", { name: "I am 16 or older." }).check();
-  }
-  await start.click();
+async function enterDirectPlay(page: Page, title: string) {
+  await page.goto("/");
+  await page.getByRole("button", { name: `Start ${title}` }).click();
   for (let current = 1; current <= 4; current += 1) {
     await expect(page.getByText(`Warm-up ${current} of 4`, { exact: true })).toBeVisible();
     await page.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
@@ -33,7 +29,7 @@ async function chooseAndLock(page: Page, question: number) {
 
 test("desktop guest revises, resumes, times, and locks all ten High Stakes choices", async ({ page, context }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-chrome", "desktop journey only");
-  await enterDirectPlay(page, "high-stakes-v1", "High Stakes");
+  await enterDirectPlay(page, "High Stakes");
 
   const lock = page.getByRole("button", { name: "Lock it in" });
   await expect(lock).toBeDisabled();
@@ -77,7 +73,7 @@ test("desktop guest revises, resumes, times, and locks all ten High Stakes choic
 
 test("320px guest completes all ten Social Stakes choices without urgency or overflow", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile-320", "mobile journey only");
-  await enterDirectPlay(page, "social-stakes-v1", "Social Stakes");
+  await enterDirectPlay(page, "Social Stakes");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await expect(page.getByText("Thinking time", { exact: true })).toBeVisible();
   await expect(page.getByText("Thinking time counts upward with no limit or penalty.", { exact: true })).toBeAttached();

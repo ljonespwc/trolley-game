@@ -56,7 +56,6 @@ test("30-way local reference load preserves lock writes, invitation previews, an
     const { error: guestError } = await service.from("guest_sessions").insert({
       id: guestId,
       cookie_hash: createHash("sha256").update(`load-${guestId}`).digest("hex"),
-      age_16_confirmed_at: new Date().toISOString(),
       expires_at: new Date(Date.now() + 86_400_000).toISOString(),
     });
     if (guestError) throw guestError;
@@ -120,7 +119,7 @@ test("30-way local reference load preserves lock writes, invitation previews, an
 
   const readTimes = await Promise.all(Array.from({ length: 30 }, async (_, index) => {
     const startedAt = performance.now();
-    const response = await request.get(index % 3 === 0 ? "/humanity" : index % 3 === 1 ? `/invite/${rawToken}` : "/");
+    const response = await request.get(index % 3 === 0 ? "/results" : index % 3 === 1 ? `/invite/${rawToken}` : "/");
     expect(response.ok()).toBe(true);
     const aggregate = await service.from(index % 2 === 0 ? "analytics_acquisition_funnel" : "analytics_timing_quality").select("*");
     if (aggregate.error) throw aggregate.error;

@@ -31,13 +31,9 @@ test("mobile landing, initial code, local interaction, and lock acknowledgement 
   expect(initialSources).not.toContain("Wait—you chose that?");
 
   const transitionStart = performance.now();
-  await page.getByRole("link", { name: /High Stakes/ }).click();
-  await expect(page.getByRole("button", { name: "Start High Stakes" })).toBeVisible();
-  expect(performance.now() - transitionStart).toBeLessThan(1_000);
-  const controlStart = performance.now();
-  await page.getByRole("checkbox", { name: "I am 16 or older." }).check();
-  expect(performance.now() - controlStart).toBeLessThanOrEqual(200);
   await page.getByRole("button", { name: "Start High Stakes" }).click();
+  await expect(page.getByText("Warm-up 1 of 4", { exact: true })).toBeVisible();
+  expect(performance.now() - transitionStart).toBeLessThan(1_000);
   for (let index = 0; index < 4; index += 1) await page.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
 
   const selectionTimes: number[] = [];

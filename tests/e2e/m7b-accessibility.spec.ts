@@ -7,7 +7,7 @@ async function expectNoAxeViolations(page: Page) {
 }
 
 test("public, authentication, legal, and safety surfaces pass automated WCAG checks", async ({ page }) => {
-  for (const route of ["/", "/sign-in", "/humanity", "/privacy", "/terms", "/support", "/invite/unavailable"]) {
+  for (const route of ["/", "/sign-in", "/results", "/privacy", "/terms", "/support", "/invite/unavailable"]) {
     await page.goto(route);
     await expectNoAxeViolations(page);
   }
@@ -17,12 +17,7 @@ test("core direct play is keyboard-operable, non-color-only, stable, quiet, and 
   await page.setViewportSize({ width: 320, height: 780 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByRole("link", { name: /High Stakes/ })).toBeVisible();
-  await page.getByRole("link", { name: /High Stakes/ }).focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("checkbox", { name: "I am 16 or older." })).toBeVisible();
-  await page.getByRole("checkbox", { name: "I am 16 or older." }).focus();
-  await page.keyboard.press("Space");
+  await expect(page.getByRole("button", { name: "Start High Stakes" })).toBeVisible();
   await page.getByRole("button", { name: "Start High Stakes" }).focus();
   await page.keyboard.press("Enter");
 

@@ -7,7 +7,12 @@ import type { PersonalScoreSummary } from "@/lib/scoring/personal";
 import { FactualResult } from "./factual-result";
 
 const set = CONTENT_CATALOG.questionSets[0];
-const answers = set.dilemmas.map((dilemma) => ({ dilemma, finalOption: "A" as const, responseMs: 1_000 }));
+const answers = set.dilemmas.map((dilemma) => ({
+  dilemma,
+  finalOption: "A" as const,
+  responseMs: 1_000,
+  playerComparison: { optionACount: 67, optionBCount: 53, eligibleCount: 120 },
+}));
 
 function readableText(html: string) {
   return html
@@ -41,14 +46,21 @@ function score(aiEligible: number): PersonalScoreSummary {
 describe("complete solo result content", () => {
   it("renders the visual result summary, shared scenario assets, challenge, and clear next steps", () => {
     const html = renderToStaticMarkup(<FactualResult answers={answers} modeSlug={set.slug} modeTitle={set.title} score={score(10)} />);
-    expect(readableText(html)).toContain("The AI predicted 7 of 10");
+    const text = readableText(html);
+    expect(text).toContain("High Stakes Your ten Trolley decisions.");
+    expect(text).toContain("The AI predicted 7 of 10");
     expect(html).toContain("Who knows you better than AI?");
     expect(html).toContain("try to beat the AI’s 7-of-10 score");
     expect(html).toContain("Invite a Friend");
-    expect(html).toContain("How Others Voted");
+    expect(text).toContain(set.dilemmas[0].scenario);
+    expect(text).toContain("Of 120 responses, 56% of players chose as you did.");
+    expect(text).not.toContain("With most players");
     expect(html).toContain("Save Your Results");
     expect(html).toContain("Play Social Stakes");
-    expect(html).toContain(`/humanity/${set.slug}`);
+    expect(html).toContain('name="setSlug"');
+    expect(html).toContain('value="social-stakes-v1"');
+    expect(html).not.toContain('href="/play/social-stakes-v1"');
+    expect(html).not.toContain("/humanity/");
     expect((html.match(/data-asset-kind="placeholder"/g) ?? [])).toHaveLength(10);
     expect(html).not.toContain("Question and full choices");
     expect(html).not.toContain("A few things you chose");
@@ -69,6 +81,7 @@ describe("complete solo result content", () => {
       dilemma,
       finalOption: "A" as const,
       responseMs: index === 0 ? 799_100 : (index + 1) * 1_000,
+      playerComparison: null,
     }));
     const html = renderToStaticMarkup(
       <FactualResult answers={timings} modeSlug={set.slug} modeTitle={set.title} score={score(10)} />,
@@ -77,7 +90,7 @@ describe("complete solo result content", () => {
 
     expect(text).not.toContain("799.1 sec");
     expect(text).toContain("Slowest decision 10 sec The Perfect Copy");
-    expect(text).toContain("The Stranger Who Caused It You chose Do nothing AI prediction Right Timing unavailable");
+    expect(text).toContain(`The Stranger Who Caused It ${set.dilemmas[0].scenario} You chose Do nothing AI prediction Right Timing unavailable`);
   });
 
   it("formats legitimate minute-long decisions as minutes", () => {
@@ -85,6 +98,7 @@ describe("complete solo result content", () => {
       dilemma,
       finalOption: "A" as const,
       responseMs: index === 9 ? 72_400 : (index + 1) * 1_000,
+      playerComparison: null,
     }));
     const html = renderToStaticMarkup(
       <FactualResult answers={timings} modeSlug={set.slug} modeTitle={set.title} score={score(10)} />,

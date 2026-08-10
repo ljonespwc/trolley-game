@@ -1,6 +1,6 @@
 begin;
 
-select plan(18);
+select plan(16);
 
 select ok(not has_function_privilege('anon', 'public.acknowledge_direct_reveal(uuid,uuid)', 'EXECUTE'), 'browser role cannot acknowledge a reveal directly');
 select ok(has_function_privilege('service_role', 'public.acknowledge_direct_reveal(uuid,uuid)', 'EXECUTE'), 'service role mediates reveal acknowledgement');
@@ -29,8 +29,6 @@ values ('83000000-0000-4000-8000-000000000001','81000000-0000-4000-8000-00000000
 
 select is((select eligible_count from public.aggregate_dilemma_results where question_set_id='10000000-0000-4000-8000-000000000001' and dilemma_id='hs01_stranger_caused_v1' and segment_key='global' and segment_value='all'),1,'canonical lock refreshes exact-mode aggregate');
 select ok((select suppressed from public.aggregate_dilemma_results where question_set_id='10000000-0000-4000-8000-000000000001' and dilemma_id='hs01_stranger_caused_v1' and segment_key='global' and segment_value='all'),'one-answer participant split stays suppressed');
-select is((select eligible_count from public.aggregate_dilemma_results where question_set_id='10000000-0000-4000-8000-000000000001' and dilemma_id='hs01_stranger_caused_v1' and segment_key='warm_rules_outcomes_v1' and segment_value='A'),1,'warm-up segment summary counts only matching profiles');
-select ok((select suppressed from public.aggregate_dilemma_results where question_set_id='10000000-0000-4000-8000-000000000001' and dilemma_id='hs01_stranger_caused_v1' and segment_key='warm_rules_outcomes_v1' and segment_value='A'),'segment remains suppressed below 100 total and 20 per option cell');
 create temporary table ack_one as select * from public.acknowledge_direct_reveal('81000000-0000-4000-8000-000000000001','84000000-0000-4000-8000-000000000001');
 select ok((select acknowledged_at is not null from ack_one),'post-lock reveal can be acknowledged');
 select is((select acknowledged_at from public.acknowledge_direct_reveal('81000000-0000-4000-8000-000000000001','84000000-0000-4000-8000-000000000001')),(select acknowledged_at from ack_one),'reveal acknowledgement is idempotent');

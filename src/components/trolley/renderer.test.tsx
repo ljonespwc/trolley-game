@@ -98,11 +98,13 @@ describe("Trolley content renderers", () => {
     const progress = renderToStaticMarkup(<Progress current={2} kind="Warm-up" modeTitle="Social Stakes" total={4} />);
     const questionProgress = renderToStaticMarkup(<Progress animateMarker current={2} kind="Question" modeTitle="Social Stakes" total={10} />);
     const result = renderToStaticMarkup(
-      <ResultShell mode="social_stakes" state="below_threshold" title="Humanity" />,
+      <ResultShell mode="social_stakes" state="below_threshold" title="Players" />,
     );
     expect(progress).toContain("Warm-up 2 of 4");
     expect(progress).toContain("Social Stakes");
+    expect(progress).not.toContain(">50%</span>");
     expect(progress).not.toContain('data-progress-marker="trolley"');
+    expect(questionProgress).not.toContain(">20%</span>");
     expect(questionProgress).toContain('data-progress-marker="trolley"');
     expect(questionProgress).toContain('aria-hidden="true"');
     expect(questionProgress).toContain('%2Fassets%2Fui%2Ftrolley-progress.png');

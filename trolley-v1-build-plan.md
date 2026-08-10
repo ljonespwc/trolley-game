@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.5
-**Date:** August 8, 2026
+**Version:** 1.6
+**Date:** August 9, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.7](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.9](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---
@@ -46,17 +46,17 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 
 | Milestone | User-visible outcome | Depends on | Exit summary |
 |---|---|---|---|
-| M0A — Two-mode content contract | Both exact ten-question modes and the shared warm-up bank are buildable | None | Typed manifests match PRD v1.7 and placeholder rules |
+| M0A — Two-mode content contract | Both exact ten-question modes and the shared warm-up bank are buildable | None | Typed manifests match PRD v1.9 and placeholder rules |
 | M0B — Content and final-art release gate | Both modes have pilot base rates and twenty approved setup-only assets | M1C; may run alongside later build | Both pilots and the final art manifest pass release review |
 | M1A — Project and environment foundation | The product has a reproducible local environment and production-shaped provider boundaries | M0A | App, local database, checks, configuration, and live-AI/local-email boundaries run safely |
 | M1B — Data, authorization, and content foundation | Versioned content and protected records have a stable source of truth | M1A | Migrations, seed, indexes, RLS skeleton, and content validation pass |
 | M1C — Responsive content renderer | Both modes and the shared warm-ups render accessibly from versioned content | M1B | All twenty dilemmas render with the placeholder contract at target sizes |
-| M2A — Mode entry and shared warm-ups | A 16+ visitor chooses a mode and completes or reuses four stable warm-ups | M1C | Mode binding, signed guest, age gate, profile assignment/reuse, autosave, and resume work |
+| M2A — Mode entry and shared warm-ups | A visitor starts a mode directly and completes or reuses four stable warm-ups | M1C | Mode binding, signed guest, direct card start, profile assignment/reuse, autosave, and resume work |
 | M2B — Direct dilemma play | A guest can make and deliberately commit ten timed choices in either mode | M2A | Provisional drafts, explicit lock, timing, idempotency, isolation, and progress work |
 | M2C — Recovery and AI-disabled completion | The direct game survives interruption and completes without AI | M2B | Refresh, duplicate-tab, failure, and no-email completion journeys pass |
 | M3A — Sealed AI predictions | Every eligible AI forecast is demonstrably made before the choice appears | M2C | Two checkpoints, hashes, immutability, cost controls, and failure path pass |
 | M3B — Scoring and deterministic results | Every outcome is reproducible from frozen evidence | M3A; M0A | Base rates, scoring, thresholds, and approved rule engine pass |
-| M3C — Personal and Humanity experience | A player receives a complete no-share AI payoff and safe public context | M3B | Solo AI result, Humanity access, score-powered invitation prompt, public sharing rules, and guest result pass |
+| M3C — Personal result and player comparisons | A player receives a complete no-share AI payoff with other-player context | M3B | Solo AI result, threshold-safe player splits, score-powered invitation prompt, and guest result pass |
 | M4A — Verified identity and guest claim | A guest can safely keep a run using passwordless email | M3C | Auth, claim, collision, cross-device, export identity, and privacy pass |
 | M4B — Invitations and token lifecycle | A verified player can invite one specific person safely with honest progress | M4A | Email/link creation, distinct delivery/share/lifecycle evidence, limits, races, and recovery pass |
 | M5A — Combined invited-round play | An invited player answers for self and predicts the subject without spoilers | M4B | Acceptance, reuse, one timer, atomic lock, confidence, and progressive reveals pass |
@@ -85,7 +85,7 @@ The critical path is:
 
 **Required work:**
 
-- Encode the exact High Stakes and Social Stakes orders, IDs, scenarios, short labels, full labels, dimensions, and mode metadata from PRD v1.7.
+- Encode the exact High Stakes and Social Stakes orders, IDs, scenarios, short labels, full labels, dimensions, and mode metadata from PRD v1.9.
 - Encode the shared ten-question warm-up bank and its version separately from either question set.
 - Validate that each mode has exactly ten unique ordered dilemmas and that every choice has a stable semantic code plus both label levels.
 - Establish one coded 16:9 development placeholder contract for all twenty dilemmas.
@@ -191,13 +191,13 @@ The critical path is:
 
 ### M2A — Mode entry and shared warm-ups
 
-**Goal:** Let an eligible visitor choose either mode without email and complete or reuse one stable four-question prediction profile.
+**Goal:** Let a visitor start either mode directly without email and complete or reuse one stable four-question prediction profile.
 
 **PRD authority:** Sections 4.2, 7.1, 8.3–8.4, 9.1–9.2, 16, 26.1; FR-001 through FR-003, FR-020 through FR-024, FR-030 through FR-034.
 
 **Required work:**
 
-- Implement equal High Stakes/Social Stakes selection, concise framing/content notes, exact-set binding, the 16+ self-attestation gate, and under-age rejection.
+- Implement equal High Stakes/Social Stakes selection with content notes, exact-set binding, and direct mode-card start without a blocking entry screen.
 - Create the cryptographically random signed guest identity and server record.
 - Assign exactly four warm-ups using the balance rules and persist one prediction-profile assignment/order/version independently from mode runs.
 - Reuse a completed profile for the second mode when `warmup_bank_version` matches, disclose the reuse briefly, and create no duplicate profile responses.
@@ -206,9 +206,9 @@ The critical path is:
 
 **Explicit exclusions:** Dilemma answers, AI calls, account creation, and invitations.
 
-**Automated evidence:** Mode-selection/binding tests; age-gate tests; cookie/security attributes; assignment invariants; cross-mode reuse/no-duplication; autosave/resume; 30-day expiry; verified-action gate.
+**Automated evidence:** Direct mode-selection/binding tests; cookie/security attributes; assignment invariants; cross-mode reuse/no-duplication; visible second-mode AI checkpoint; autosave/resume; 30-day expiry; verified-action gate.
 
-**Manual evidence:** First High Stakes run, first Social Stakes run, second-mode profile reuse, under-age, refresh, same-browser resume, and expired-guest journeys.
+**Manual evidence:** First High Stakes run, first Social Stakes run, second-mode profile reuse and AI lock, refresh, same-browser resume, and expired-guest journeys.
 
 **Exit:** An eligible guest can choose either mode, receives or reuses the correct immutable profile, resumes without drift, and reaches that mode's first dilemma.
 
@@ -286,13 +286,13 @@ The critical path is:
 
 **Goal:** Produce reproducible contest outcomes from frozen inputs without personality, morality, or compatibility claims.
 
-**PRD authority:** Sections 10, 14.6, 14.8, 23; CR-001 through CR-004; Release Gates RG-12, RG-13, and RG-23.
+**PRD authority:** Sections 10, 14.6, 23; CR-001 through CR-004; Release Gates RG-12, RG-13, and RG-23.
 
 **Required work:**
 
 - Implement independent per-mode base-rate manifests. Use explicit fixtures locally until M0B supplies approved pilot rates; after import, use only the exact set's pilot rates until each production dilemma reaches 100 eligible answers, then snapshot that dilemma's production-rate transition.
 - Implement raw accuracy, difficult-question subtotal, surprise weighting, ties, coin-flip/split comparison, and frozen winner calculation.
-- Implement global and segment thresholds and independent sealed global forecast handling.
+- Implement the exact-set 20-answer player-comparison threshold.
 - Build approved deterministic result rules with evidence fields and forbidden-inference tests.
 - Render factual played-the-odds and against-the-crowd states only when their conditions are true.
 
@@ -304,30 +304,28 @@ The critical path is:
 
 **Exit:** The same stored inputs always produce the same mode-specific result, explanation, and evidence across reruns; no cross-mode denominator or score is possible. Final verification of real cold-start weighting waits for M0B.
 
-### M3C — Personal result and Humanity experience
+### M3C — Personal result and player comparisons
 
-**Goal:** Give a guest a complete factual mode-specific AI contest and two separate public AI-versus-Humanity surfaces that cannot spoil active choices.
+**Goal:** Give a guest a complete factual mode-specific AI contest with clear other-player voting context inside the Personal result.
 
 **PRD authority:** Sections 8.6–8.8, 9.9, 10.1, 10.5, 11.1, 11.4, 12.6–12.7, 24; FR-110, FR-113 through FR-121, FR-124 through FR-129; NFR-006, NFR-007; Release Gate RG-31.
 
 **Required work:**
 
-- Build round reveals and the complete no-share Personal result, including decision trail, running/final eligible AI comparison, confidence, factual timing note, and approved share card.
-- Build `/humanity` as a mode index plus separate mode boards with sample sizes, participant-population disclaimer, and threshold behavior; never combine their scores.
-- Unlock eligible Humanity data through the player's committed answers alone; do not gate Personal or Humanity results behind identity, invitation creation, email delivery, link copy, native sharing, claim, or completion.
+- Build round reveals and the complete no-share Personal result, including decision trail, running/final eligible AI comparison, confidence, factual timing note, and threshold-safe player split per dilemma.
+- Join only exact-set `global/all` player aggregates after 20 eligible answers and only after the player's matching choice is locked.
+- Do not gate Personal results or eligible player comparisons behind identity, invitation creation, email delivery, link copy, native sharing, claim, or completion.
 - Turn the actual eligible AI raw score into the post-result one-person challenge, use the approved score-free fallback when availability is insufficient, and frame verified email accurately as saving the game plus completion notification.
 - Build a results hub that shows separate completion/navigation cards and the exact other-mode CTA without producing cross-mode interpretations.
-- While the set is active, expose only non-directional AI-right/wrong public outcomes; expose directions/full percentages only after retirement.
-- Produce static/cached, non-personal Humanity share cards and safe web-share fallbacks.
-- Keep all corresponding Humanity results hidden until the player's own answer locks.
+- Remove the standalone public aggregate boards, global AI forecasts, public result share cards, and warm-up segment comparisons.
 
 **Explicit exclusions:** Pair/Circle results, public personal-result URLs, and personalized generated images.
 
-**Automated evidence:** Result-content snapshots; no-share solo completion; score-powered/fallback challenge copy; non-gating tests; threshold tests; published/retired board tests; cache/static generation; no-personal-data share tests.
+**Automated evidence:** Result-content snapshots; no-share solo completion; score-powered/fallback challenge copy; non-gating tests; exact threshold tests; removed-route checks; no-public-aggregate-surface tests.
 
-**Manual evidence:** Guest result, active Humanity board before play, after partial play, after completion, and retired-set review.
+**Manual evidence:** Fully populated Personal result at desktop and mobile widths, plus below-threshold result behavior.
 
-**Exit:** A guest sees a useful honest result for either mode; mode-separated public surfaces attract without revealing active choice direction or personal data.
+**Exit:** A guest sees a useful honest Personal result for either mode with clear player context and no separate aggregate contest.
 
 ### M4A — Passwordless identity and atomic guest claim
 
@@ -349,7 +347,7 @@ The critical path is:
 
 **Manual evidence:** New account, existing account with no collision, existing account with collision, expired auth, and link-prefetch simulation.
 
-**Exit:** A guest result becomes one verified canonical run without lost answers, duplicate Humanity votes, or identity leakage.
+**Exit:** A guest result becomes one verified canonical run without lost answers, duplicate player votes, or identity leakage.
 
 ### M4B — Invitations and token lifecycle
 
@@ -399,7 +397,7 @@ The critical path is:
 
 **Manual evidence:** First-time invitee, returning invitee, partially completed invitee, uncertain prediction, and failed-AI comparison journeys.
 
-**Exit:** An invitee completes ten valid combined rounds with one lock each, no premature answer access, and no duplicate Humanity votes.
+**Exit:** An invitee completes ten valid combined rounds with one lock each, no premature answer access, and no duplicate player votes.
 
 ### M5B — Mutual Pair result and recursive invitation loop
 
@@ -436,7 +434,7 @@ The critical path is:
 - Compute weighted Circle-versus-AI results from eligible member predictions only.
 - Keep member identity and named answers hidden by default.
 - Implement explicit versioned per-Circle named-sharing opt-in, prospective revocation, disclosure, leave, and remove.
-- Preserve personal self answers in Humanity totals after leave/remove unless the account is deleted.
+- Preserve personal self answers in player totals after leave/remove unless the account is deleted.
 
 **Explicit exclusions:** Chat, presence, leaderboards, public Circle pages, and generic group/Trolley Car infrastructure.
 
@@ -455,7 +453,7 @@ The critical path is:
 **Required work:**
 
 - Send one opt-out-able result-ready email when a predictor completes; consolidate the third/fifth-predictor milestone into that message.
-- Complete channel-specific invitation and Humanity share templates with safe fallbacks and evidence-honest action receipts.
+- Complete channel-specific invitation share templates with safe fallbacks and evidence-honest action receipts.
 - Instrument the required event taxonomy without raw invitation or authentication tokens and without email-open tracking.
 - Build core funnel, completion, AI, invitation-channel, Circle-depth, direct/combined timing-quality, and abuse dashboards/queries; keep delivery, share action, claim, start, and completion distinct.
 - Provide protected operational controls for content status, invitations, provider disablement, eligibility flags, audit review, and safe recovery.
@@ -477,7 +475,7 @@ The critical path is:
 **Required work:**
 
 - Complete OWASP, CSRF, normalization/escaping, CSP, secrets, dependency, rate-limit, admin, and token-exclusion controls.
-- Publish terms and privacy information; document subprocessors, processing regions, 16+ posture, and legal-review sign-off.
+- Publish terms and privacy information; document subprocessors, processing regions, and legal-review sign-off.
 - Implement authenticated export and deletion, retention/anonymization, consent auditability, and operational deletion propagation.
 - Implement report, block, abuse review, and provider complaint/bounce handling.
 - Execute the complete subject/member/unrelated/admin authorization matrix.
@@ -499,7 +497,7 @@ The critical path is:
 **Required work:**
 
 - Complete keyboard, focus, screen-reader, zoom, contrast/non-color, alt-text, target-size, reduced-motion, and accessible-timer verification.
-- Meet Core Web Vitals, submission latency, image loading, JavaScript, aggregate-query, and static/cached Humanity targets.
+- Meet Core Web Vitals, submission latency, image loading, JavaScript, and Personal-result aggregate-query targets.
 - Run supported-browser and representative-device E2E suites.
 - Run launch-load tests for gameplay, invitations, claims, aggregates, email/webhooks, and AI controls.
 - Verify backup/PITR restore, provider failure, alerts, monitoring, feature-disable controls, rollback, production domain, sending domain, SPF, DKIM, and DMARC.

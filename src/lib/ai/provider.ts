@@ -47,26 +47,6 @@ export type AiPredictionBatch = Readonly<{
   outputTokens: number | null;
 }>;
 
-export type AiForecastInput = Readonly<{
-  mode: "high_stakes" | "social_stakes";
-  questionSetId: string;
-  questionSetVersion: number;
-  promptVersion: string;
-  targets: readonly {
-    dilemmaId: string;
-    scenario: string;
-    dimensions: readonly string[];
-    options: Readonly<Record<"A" | "B", { shortLabel: string; fullLabel: string }>>;
-  }[];
-}>;
-
-export type AiForecastBatch = Readonly<{
-  forecasts: readonly { dilemmaId: string; predictedAShare: number; reasonCodes: readonly (typeof AI_REASON_CODES)[number][] }[];
-  provider: "openai" | "gemini";
-  model: string;
-  requestId: string | null;
-}>;
-
 export class AiUnavailableError extends Error {
   constructor(message = "AI provider is unavailable.") {
     super(message);
@@ -91,29 +71,6 @@ const predictionJsonSchema = {
           dilemma_id: { type: "string" },
           predicted_option: { type: "string", enum: ["A", "B"] },
           confidence: { type: "string", enum: ["low", "medium", "high"] },
-          reason_codes: { type: "array", maxItems: 3, items: { type: "string", enum: AI_REASON_CODES } },
-        },
-      },
-    },
-  },
-} as const;
-
-const forecastJsonSchema = {
-  type: "object",
-  additionalProperties: false,
-  required: ["forecasts"],
-  properties: {
-    forecasts: {
-      type: "array",
-      minItems: 10,
-      maxItems: 10,
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["dilemma_id", "predicted_a_share", "reason_codes"],
-        properties: {
-          dilemma_id: { type: "string" },
-          predicted_a_share: { type: "number", minimum: 0, maximum: 1 },
           reason_codes: { type: "array", maxItems: 3, items: { type: "string", enum: AI_REASON_CODES } },
         },
       },
@@ -153,21 +110,6 @@ function parsePredictionOutput(text: string, input: AiPredictionInput) {
   });
 }
 
-function parseForecastOutput(text: string, input: AiForecastInput) {
-  const value = JSON.parse(text) as { forecasts?: Array<{ dilemma_id?: string; predicted_a_share?: number; reason_codes?: string[] }> };
-  if (!Array.isArray(value.forecasts) || value.forecasts.length !== input.targets.length) throw new Error("AI forecast has the wrong item count.");
-  const targets = new Set(input.targets.map((target) => target.dilemmaId));
-  const seen = new Set<string>();
-  return value.forecasts.map((forecast) => {
-    if (!forecast.dilemma_id || !targets.has(forecast.dilemma_id) || seen.has(forecast.dilemma_id)) throw new Error("AI forecast has an unknown or duplicate dilemma.");
-    seen.add(forecast.dilemma_id);
-    if (typeof forecast.predicted_a_share !== "number" || forecast.predicted_a_share < 0 || forecast.predicted_a_share > 1) throw new Error("Invalid AI forecast share.");
-    const reasonCodes = forecast.reason_codes ?? [];
-    if (reasonCodes.length > 3 || reasonCodes.some((code) => !AI_REASON_CODES.includes(code as (typeof AI_REASON_CODES)[number]))) throw new Error("Invalid AI forecast reason code.");
-    return { dilemmaId: forecast.dilemma_id, predictedAShare: forecast.predicted_a_share, reasonCodes: reasonCodes as (typeof AI_REASON_CODES)[number][] };
-  });
-}
-
 export type AiProviderHealth = Readonly<{
   provider: "openai" | "gemini";
   model: string;
@@ -179,7 +121,6 @@ export type AiProviderHealth = Readonly<{
 export interface AiProvider {
   healthcheck(): Promise<AiProviderHealth>;
   predictBatch(input: AiPredictionInput): Promise<AiPredictionBatch>;
-  forecastBatch(input: AiForecastInput): Promise<AiForecastBatch>;
 }
 
 type OpenAiClient = Pick<OpenAI, "responses">;
@@ -205,9 +146,6 @@ export class DisabledAiProvider implements AiProvider {
     throw new AiUnavailableError();
   }
 
-  async forecastBatch(): Promise<AiForecastBatch> {
-    throw new AiUnavailableError();
-  }
 }
 
 export class OpenAiProvider implements AiProvider {
@@ -263,15 +201,6 @@ export class OpenAiProvider implements AiProvider {
     };
   }
 
-  async forecastBatch(input: AiForecastInput): Promise<AiForecastBatch> {
-    const response = await this.client.responses.create({
-      model: this.model,
-      instructions: "Forecast the share choosing semantic Option A for each dilemma. Return only strict JSON, no prose. Do not assume any observed or pilot distribution.",
-      input: JSON.stringify(input), max_output_tokens: 1000, store: false,
-      text: { format: { type: "json_schema", name: "trolley_forecasts", strict: true, schema: forecastJsonSchema } },
-    }, { timeout: 30_000, maxRetries: 0 });
-    return { forecasts: parseForecastOutput(response.output_text, input), provider: "openai", model: this.model, requestId: response.id };
-  }
 }
 
 export class GeminiAiProvider implements AiProvider {
@@ -326,21 +255,6 @@ export class GeminiAiProvider implements AiProvider {
     };
   }
 
-  async forecastBatch(input: AiForecastInput): Promise<AiForecastBatch> {
-    const response = await this.client.models.generateContent({
-      model: this.model,
-      contents: JSON.stringify(input),
-      config: {
-        systemInstruction: "Forecast the share choosing semantic Option A for each dilemma. Return only strict JSON, no prose. Do not assume any observed or pilot distribution.",
-        temperature: 0,
-        maxOutputTokens: 1000,
-        responseMimeType: "application/json",
-        responseJsonSchema: forecastJsonSchema,
-      },
-    });
-    if (!response.text) throw new Error("Gemini returned no forecast output.");
-    return { forecasts: parseForecastOutput(response.text, input), provider: "gemini", model: this.model, requestId: response.responseId ?? null };
-  }
 }
 
 export function createAiProvider(

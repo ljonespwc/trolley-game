@@ -3,14 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test("guest completes one shared warm-up profile and reuses it across modes", async ({ page, context }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-chrome", "desktop journey only");
-  await page.goto("/play/high-stakes-v1");
-
-  await page.getByRole("button", { name: "Start High Stakes" }).click();
-  await expect(page).toHaveURL(/age=required/);
-  await expect(page.getByText("You must be 16 or older to play Trolley.", { exact: true })).toBeVisible();
-  expect((await context.cookies()).some((cookie) => cookie.name === "trolley_guest")).toBe(false);
-
-  await page.getByRole("checkbox", { name: "I am 16 or older." }).check();
+  await page.goto("/");
   await page.getByRole("button", { name: "Start High Stakes" }).click();
   await expect(page.getByText("Warm-up 1 of 4", { exact: true })).toBeVisible();
 
@@ -37,19 +30,20 @@ test("guest completes one shared warm-up profile and reuses it across modes", as
     }
   }
 
-  await expect(page.getByText("Question 1 of 10", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Question 1 of 10", { exact: true }).first()).toBeVisible({ timeout: 10_000 });
   await expect(page.getByText("Four clues saved", { exact: true })).toHaveCount(0);
-  await page.goto("/play/social-stakes-v1");
-  await expect(page.getByText("already saved in this browser")).toBeVisible();
-  await expect(page.getByRole("checkbox")).toHaveCount(0);
+  await page.goto("/");
   await page.getByRole("button", { name: "Start Social Stakes" }).click();
+  await expect(page.getByText("AI is locking in its predictions", { exact: true })).toBeVisible();
   await expect(page.getByText("Shared warm-up profile reused", { exact: true })).toHaveCount(0);
   await expect(page.getByText("Warm-up 1 of 4", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Question 1 of 10", { exact: true }).first()).toBeVisible({ timeout: 10_000 });
 });
 
-test("age gate remains accessible at 320px", async ({ page }, testInfo) => {
+test("direct mode start remains accessible at 320px", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile-320", "mobile project only");
-  await page.goto("/play/social-stakes-v1");
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Start Social Stakes" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   const accessibility = await new AxeBuilder({ page }).analyze();
   expect(accessibility.violations.filter((violation) => ["serious", "critical"].includes(violation.impact ?? ""))).toEqual([]);

@@ -77,9 +77,8 @@ export function WarmupFlow({
     <section className={styles.playStage} aria-labelledby="warmup-question">
       <Progress current={current} kind="Warm-up" modeTitle={modeTitle} total={4} />
       <div className={styles.warmupIntro}>
-        <p className={styles.eyebrow}>Give the AI four clues</p>
+        <p className={styles.eyebrow}>Four clues for the AI</p>
         <h1 id="warmup-question">{question.prompt}</h1>
-        <p>It will lock its predictions before you choose.</p>
       </div>
       <div className={styles.warmupActionList} aria-label={`Choices for ${question.prompt}`}>
         {optionOrder.map((option) => (
@@ -95,9 +94,7 @@ export function WarmupFlow({
           </button>
         ))}
       </div>
-      <p className={styles.previewNote} aria-live="polite">
-        {error ?? (acknowledged ? "Saved." : pending ? "Saving…" : "Choose once. Submitted warm-ups stay locked.")}
-      </p>
+      {error ? <p className={styles.previewNote} aria-live="polite">{error}</p> : null}
       {aiLockState ? <AiPredictionLockOverlay checkpoint="A" state={aiLockState} /> : null}
     </section>
   );

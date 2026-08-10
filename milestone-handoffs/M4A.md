@@ -12,7 +12,7 @@
 - Cross-device: a second independent browser can verify the same email, retain the existing display name, and open account-scoped results; a claimed completed direct result loads by verified user identity
 - Email privacy: public product tables have no email column; account UI states the boundary; the verified no-store JSON export is the only product response containing the account email
 - Data rights: `/account/data` offers private JSON export and records an idempotent account deletion request; full deletion propagation remains M7A
-- Policy: local Terms and Privacy pages cover locked-choice semantics, no advice/inference, private fields, local processors, 30-day guest retention, 16+ posture, and the unresolved jurisdictional legal review
+- Policy: local Terms and Privacy pages cover locked-choice semantics, no advice/inference, private fields, local processors, 30-day guest retention, and the unresolved jurisdictional legal review
 - Operational honesty: no production host, region, SMTP sender, or legal approval is claimed; OTP evidence uses local Mailpit only
 - Automated checks and results: `pnpm test:m4a` passed 20 pgTAP assertions, five auth unit tests, and two passwordless/account E2E tests; `pnpm db:verify` passed all 184 database assertions; `pnpm check` passed 62 tests with four explicit live-provider skips, 35-route production build, and both secret scans on August 8, 2026
 - Manual evidence: expired and valid confirmation, masked email, first-account profile, same-email second-browser sign-in without rename, account/export controls, privacy/terms, and anonymous denial were inspected in local Chrome

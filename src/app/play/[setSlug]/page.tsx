@@ -1,43 +1,46 @@
 import { cookies } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
-import { AgeGate } from "@/components/trolley/age-gate";
 import { AppShell } from "@/components/trolley/app-shell";
+import { DirectPredictionCheckpoint } from "@/components/trolley/direct-prediction-checkpoint";
 import { DirectDilemmaFlow } from "@/components/trolley/direct-dilemma-flow";
 import { DirectRoundReveal } from "@/components/trolley/direct-round-reveal";
 import { FactualResult } from "@/components/trolley/factual-result";
-import { OtherModeLink } from "@/components/trolley/result-shell";
 import styles from "@/components/trolley/trolley.module.css";
 import { WarmupFlow } from "@/components/trolley/warmup-flow";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
-import { loadGuestPlayState, loadVerifiedResultState } from "@/lib/guest/data";
+import { loadGuestPlayState, loadLocalDemoResultState, loadVerifiedResultState } from "@/lib/guest/data";
 import { getVerifiedUser } from "@/lib/auth/server";
+import { isPlayerResultsDemoRequest } from "@/lib/results/demo";
 
 export default async function PlayPage({
   params,
   searchParams,
 }: {
   params: Promise<{ setSlug: string }>;
-  searchParams: Promise<{ age?: string }>;
+  searchParams: Promise<{ demo?: string | string[] }>;
 }) {
   const { setSlug } = await params;
+  const { demo } = await searchParams;
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
   if (!set) notFound();
   const cookieStore = await cookies();
   const user = await getVerifiedUser();
-  const state = user
-    ? await loadVerifiedResultState(user.id, setSlug)
-    : await loadGuestPlayState(cookieStore.get(GUEST_COOKIE_NAME)?.value, setSlug);
-  const other = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug !== setSlug)!;
-
+  const state = isPlayerResultsDemoRequest(demo, process.env.NODE_ENV)
+    ? await loadLocalDemoResultState(setSlug)
+    : user
+      ? await loadVerifiedResultState(user.id, setSlug)
+      : await loadGuestPlayState(cookieStore.get(GUEST_COOKIE_NAME)?.value, setSlug);
   if (state.kind === "none" || state.kind === "eligible") {
-    const query = await searchParams;
+    redirect("/");
+  }
+
+  if (state.kind === "checkpoint") {
     return (
-      <AppShell currentSection="play">
+      <AppShell minimal>
         <main className={styles.page}>
-          <AgeGate ageAlreadyConfirmed={state.kind === "eligible"} set={set} showError={query.age === "required"} />
-          <OtherModeLink label={other.title} slug={other.slug} />
+          <DirectPredictionCheckpoint runId={state.runId} />
         </main>
       </AppShell>
     );

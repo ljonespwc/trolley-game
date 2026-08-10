@@ -8,8 +8,7 @@ import { createServiceClient } from "@/lib/supabase/service";
 
 const eventSchema = z.object({
   eventName: z.enum([
-    "landing_viewed", "humanity_board_viewed", "humanity_board_play_clicked", "result_tab_viewed",
-    "other_mode_offered", "other_mode_started", "public_card_shared",
+    "landing_viewed", "result_tab_viewed", "other_mode_offered", "other_mode_started",
   ]),
   setSlug: z.string().max(64).optional(),
   properties: z.record(z.string().max(40), z.union([z.string().max(80), z.number().finite(), z.boolean()])).default({}),
@@ -17,12 +16,9 @@ const eventSchema = z.object({
 
 const allowedProperties: Record<z.infer<typeof eventSchema>["eventName"], readonly string[]> = {
   landing_viewed: ["source_category", "device_class"],
-  humanity_board_viewed: ["referrer_category", "scored_dilemma_count"],
-  humanity_board_play_clicked: ["source"],
   result_tab_viewed: ["tab"],
   other_mode_offered: ["completed_mode", "destination_mode", "prior_completion_state"],
   other_mode_started: ["completed_mode", "destination_mode", "prior_completion_state"],
-  public_card_shared: ["card_scope"],
 };
 
 function category(request: NextRequest) {
@@ -45,7 +41,6 @@ export async function POST(request: NextRequest) {
     properties.source_category = category(request);
     properties.device_class = /Mobile|Android|iPhone/i.test(request.headers.get("user-agent") ?? "") ? "mobile" : "desktop";
   }
-  if (parsed.data.eventName === "humanity_board_viewed") properties.referrer_category = category(request);
   const anonymousId = request.cookies.get("trolley_analytics_id")?.value;
   const sessionId = z.uuid().safeParse(anonymousId).success ? anonymousId! : randomUUID();
   const { error } = await createServiceClient().from("analytics_events").insert({

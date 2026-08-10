@@ -6,14 +6,14 @@ import {
   Fire,
   FloppyDisk,
   GameController,
-  GlobeHemisphereWest,
   XCircle,
 } from "@phosphor-icons/react/dist/ssr";
 
+import { startGuestPlayAction } from "@/app/play/actions";
 import type { DilemmaDefinition, SemanticOption } from "@/content/types";
 import type { PersonalScoreSummary } from "@/lib/scoring/personal";
 
-import { ProductEvent, ProductEventLink } from "./product-event";
+import { ProductEvent, ProductEventSubmitButton } from "./product-event";
 import { ScenarioHeader } from "./scenario-header";
 import styles from "./trolley.module.css";
 
@@ -21,6 +21,11 @@ type Answer = Readonly<{
   dilemma: DilemmaDefinition;
   finalOption: SemanticOption;
   responseMs: number | null;
+  playerComparison: Readonly<{
+    optionACount: number;
+    optionBCount: number;
+    eligibleCount: number;
+  }> | null;
 }>;
 
 // Persisted timing includes time spent away from a still-open question. Keep that
@@ -53,6 +58,7 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
   const otherModeSlug = modeSlug === "high-stakes-v1" ? "social-stakes-v1" : "high-stakes-v1";
   const otherModeTitle = modeSlug === "high-stakes-v1" ? "Social Stakes" : "High Stakes";
   const saveHref = verified ? "/results" : `/sign-in?next=${encodeURIComponent(`/play/${modeSlug}`)}`;
+  const hasPlayerComparisons = answers.some((answer) => answer.playerComparison !== null);
 
   return (
     <section className={styles.personalResult} aria-labelledby="result-title">
@@ -60,6 +66,7 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
       <ProductEvent eventName="other_mode_offered" setSlug={modeSlug} properties={{ completed_mode: modeSlug, destination_mode: otherModeSlug, prior_completion_state: "completed" }} />
 
       <header className={styles.personalResultHeader}>
+        <p className={styles.personalResultEyebrow}>{modeTitle}</p>
         <h1 id="result-title">
           <span>Your ten Trolley</span>{" "}
           <span>decisions.</span>
@@ -102,17 +109,30 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
       </section>
 
       <ol className={styles.personalDecisionGrid} id="personal-result" aria-label={`${modeTitle} decision trail`}>
-        {answers.map(({ dilemma, finalOption, responseMs }) => {
+        {answers.map((answer) => {
+          const { dilemma, finalOption, responseMs, playerComparison } = answer;
           const component = scoreByDilemma.get(dilemma.id);
+          const optionAPercent = playerComparison
+            ? Math.round((playerComparison.optionACount / playerComparison.eligibleCount) * 100)
+            : null;
+          const chosenPercent = optionAPercent === null
+            ? null
+            : finalOption === "A" ? optionAPercent : 100 - optionAPercent;
           return (
             <li className={styles.personalDecisionCard} key={dilemma.id}>
               <div className={styles.personalDecisionMedia}>
                 {/* Result tiles intentionally reuse the scenario page asset; approved art will flow here automatically. */}
                 <ScenarioHeader asset={dilemma.asset} />
                 <span className={styles.personalDecisionNumber}>{dilemma.order}</span>
+                {playerComparison && chosenPercent !== null ? (
+                  <div className={styles.playerVoteComparison}>
+                    <p>Of {new Intl.NumberFormat("en-US").format(playerComparison.eligibleCount)} responses, <strong>{chosenPercent}%</strong> of players chose as you did.</p>
+                  </div>
+                ) : null}
               </div>
               <div className={styles.personalDecisionBody}>
                 <h2>{dilemma.title}</h2>
+                <p className={styles.personalDecisionScenario}>{dilemma.scenario}</p>
                 <div className={styles.personalDecisionLine}>
                   <span>You chose</span>
                   <strong className={styles.personalDecisionChoice}>{dilemma.options[finalOption].shortLabel}</strong>
@@ -137,6 +157,10 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
         })}
       </ol>
 
+      {!hasPlayerComparisons ? (
+        <p className={styles.playerVotePending}>Player comparisons will appear once enough people have finished this set.</p>
+      ) : null}
+
       <section className={styles.personalChallenge} aria-labelledby="challenge-title">
         <div>
           <h2 id="challenge-title">Who knows you better than AI?</h2>
@@ -148,13 +172,6 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
       </section>
 
       <nav className={styles.personalResultActions} aria-label="Next steps">
-        <Link href={`/humanity/${modeSlug}`}>
-          <GlobeHemisphereWest aria-hidden="true" size={42} weight="duotone" />
-          <span>
-            <strong>See How Others Voted</strong>
-            <small>Explore the results for all ten dilemmas.</small>
-          </span>
-        </Link>
         <Link href={saveHref}>
           <FloppyDisk aria-hidden="true" size={42} weight="duotone" />
           <span>
@@ -162,13 +179,16 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
             <small>{verified ? "Return to your saved results." : "Keep this game and open it on another device."}</small>
           </span>
         </Link>
-        <ProductEventLink eventName="other_mode_started" href={`/play/${otherModeSlug}`} setSlug={modeSlug} properties={{ completed_mode: modeSlug, destination_mode: otherModeSlug, prior_completion_state: "completed" }}>
-          <GameController aria-hidden="true" size={42} weight="duotone" />
-          <span>
-            <strong>Play {otherModeTitle}</strong>
-            <small>Try the other mode and compare your results.</small>
-          </span>
-        </ProductEventLink>
+        <form action={startGuestPlayAction}>
+          <input name="setSlug" type="hidden" value={otherModeSlug} />
+          <ProductEventSubmitButton eventName="other_mode_started" setSlug={modeSlug} properties={{ completed_mode: modeSlug, destination_mode: otherModeSlug, prior_completion_state: "completed" }}>
+            <GameController aria-hidden="true" size={42} weight="duotone" />
+            <span>
+              <strong>Play {otherModeTitle}</strong>
+              <small>Try the other mode and compare your results.</small>
+            </span>
+          </ProductEventSubmitButton>
+        </form>
       </nav>
     </section>
   );

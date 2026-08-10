@@ -9,11 +9,18 @@ import { getServerEnvironment } from "@/lib/env/config";
 import { ensurePredictionCheckpoint } from "@/lib/ai/predictions";
 import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
 import { ensurePersonalManifest, ensurePersonalScore, loadPersonalScore, type PersonalScoreSummary } from "@/lib/scoring/personal";
+import { PLAYER_RESULTS_DEMO_SET_SLUG, playerResultsDemoRunId } from "@/lib/results/demo";
 
 import { assignWarmups, hashWarmupAssignment, type WarmupAssignment } from "./assignment";
 import { verifyGuestCredential } from "./credential";
 
 type GuestSession = Readonly<{ id: string; cookie_hash: string; expires_at: string; claimed_by_user_id: string | null }>;
+
+export type PlayerComparison = Readonly<{
+  optionACount: number;
+  optionBCount: number;
+  eligibleCount: number;
+}>;
 
 export async function resolveGuestCredential(
   credential: string | undefined,
@@ -73,6 +80,7 @@ export async function startGuestRun(
 export type GuestPlayState =
   | { kind: "none" }
   | { kind: "eligible" }
+  | { kind: "checkpoint"; runId: string }
   | {
       kind: "warmup";
       runId: string;
@@ -116,9 +124,75 @@ export type GuestPlayState =
         dilemma: DilemmaDefinition;
         finalOption: SemanticOption;
         responseMs: number | null;
+        playerComparison: PlayerComparison | null;
       }[];
       score: PersonalScoreSummary;
     };
+
+async function loadPlayerComparisons(
+  client: SupabaseClient,
+  setSlug: string,
+): Promise<Map<string, PlayerComparison>> {
+  const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
+  if (!set) return new Map();
+  const rows = await requireData<Array<{
+    dilemma_id: string;
+    dilemma_version: number;
+    option_a_count: number;
+    option_b_count: number;
+    eligible_count: number;
+    suppressed: boolean;
+  }>>(client.from("aggregate_dilemma_results")
+    .select("dilemma_id,dilemma_version,option_a_count,option_b_count,eligible_count,suppressed")
+    .eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode])
+    .eq("segment_key", "global")
+    .eq("segment_value", "all"));
+  return new Map(rows.filter((row) => !row.suppressed && row.eligible_count >= 20).map((row) => [
+    `${row.dilemma_id}:${row.dilemma_version}`,
+    { optionACount: row.option_a_count, optionBCount: row.option_b_count, eligibleCount: row.eligible_count },
+  ]));
+}
+
+async function buildCompletedResult(
+  client: SupabaseClient,
+  setSlug: string,
+  runId: string,
+  score: PersonalScoreSummary,
+): Promise<GuestPlayState> {
+  const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
+  if (!set) return { kind: "none" };
+  const [responses, comparisons] = await Promise.all([
+    requireData<Array<{
+      dilemma_id: string;
+      dilemma_version: number;
+      final_option: SemanticOption;
+      response_ms: number | null;
+    }>>(client.from("self_responses")
+      .select("dilemma_id,dilemma_version,final_option,response_ms")
+      .eq("play_run_id", runId)),
+    loadPlayerComparisons(client, setSlug),
+  ]);
+  const byDilemma = new Map(responses.map((response) => [
+    `${response.dilemma_id}:${response.dilemma_version}`,
+    response,
+  ]));
+  return {
+    kind: "result",
+    runId,
+    score,
+    answers: set.dilemmas.map((dilemma) => {
+      const key = `${dilemma.id}:${dilemma.version}`;
+      const response = byDilemma.get(key);
+      if (!response) throw new Error("Completed run is missing a canonical answer.");
+      return {
+        dilemma,
+        finalOption: response.final_option,
+        responseMs: response.response_ms,
+        playerComparison: comparisons.get(key) ?? null,
+      };
+    }),
+  };
+}
 
 export async function loadGuestPlayState(
   credential: string | undefined,
@@ -205,28 +279,15 @@ export async function loadGuestPlayState(
         p_play_run_id: run.id,
       }));
       const score = await ensurePersonalScore(client, guest.id, run.id);
-      const responses = await requireData<Array<{
-        dilemma_id: string;
-        dilemma_version: number;
-        final_option: SemanticOption;
-        response_ms: number | null;
-      }>>(client.from("self_responses")
-        .select("dilemma_id,dilemma_version,final_option,response_ms")
-        .eq("play_run_id", run.id));
-      const byDilemma = new Map(responses.map((response) => [
-        `${response.dilemma_id}:${response.dilemma_version}`,
-        response,
-      ]));
-      const answers = set.dilemmas.map((dilemma) => {
-        const response = byDilemma.get(`${dilemma.id}:${dilemma.version}`);
-        if (!response) throw new Error("Completed run is missing a canonical answer.");
-        return { dilemma, finalOption: response.final_option, responseMs: response.response_ms };
-      });
-      return { kind: "result", runId: run.id, answers, score };
+      return buildCompletedResult(client, setSlug, run.id, score);
     }
     if (run.current_position === 0) {
       await ensurePersonalManifest(client, guest.id, run.id);
-      await ensurePredictionCheckpoint(client, guest.id, run.id, set, "A");
+      const checkpoint = await optionalData<{ status: "succeeded" | "failed" } | null>(
+        client.from("ai_prediction_batches").select("status")
+          .eq("play_run_id", run.id).eq("checkpoint", "A").maybeSingle(),
+      );
+      if (!checkpoint) return { kind: "checkpoint", runId: run.id };
     }
     if (run.current_position === 5) await ensurePredictionCheckpoint(client, guest.id, run.id, set, "B");
     await requireData(client.rpc("prepare_direct_play", {
@@ -306,21 +367,17 @@ export async function loadVerifiedResultState(
     .eq("user_id", userId).eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode])
     .eq("status", "completed").eq("aggregate_eligible", true).order("created_at").limit(1).maybeSingle());
   if (!run) return { kind: "none" };
-  const [score, responses] = await Promise.all([
-    loadPersonalScore(client, run.id),
-    requireData<Array<{ dilemma_id: string; dilemma_version: number; final_option: SemanticOption; response_ms: number | null }>>(
-      client.from("self_responses").select("dilemma_id,dilemma_version,final_option,response_ms").eq("play_run_id", run.id),
-    ),
-  ]);
-  const byDilemma = new Map(responses.map((response) => [`${response.dilemma_id}:${response.dilemma_version}`, response]));
-  return {
-    kind: "result",
-    runId: run.id,
-    score,
-    answers: set.dilemmas.map((dilemma) => {
-      const response = byDilemma.get(`${dilemma.id}:${dilemma.version}`);
-      if (!response) throw new Error("Completed account run is missing a canonical answer.");
-      return { dilemma, finalOption: response.final_option, responseMs: response.response_ms };
-    }),
-  };
+  return buildCompletedResult(client, setSlug, run.id, await loadPersonalScore(client, run.id));
+}
+
+export async function loadLocalDemoResultState(
+  setSlug: string,
+  client: SupabaseClient = createServiceClient(),
+): Promise<GuestPlayState> {
+  if (setSlug !== PLAYER_RESULTS_DEMO_SET_SLUG) return { kind: "none" };
+  const runId = playerResultsDemoRunId(0);
+  const run = await optionalData<{ id: string } | null>(client.from("play_runs").select("id")
+    .eq("id", runId).eq("status", "completed").eq("aggregate_eligible", true).maybeSingle());
+  if (!run) return { kind: "none" };
+  return buildCompletedResult(client, setSlug, run.id, await loadPersonalScore(client, run.id));
 }

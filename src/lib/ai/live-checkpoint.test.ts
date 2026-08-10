@@ -6,7 +6,6 @@ import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 
 import { ensurePredictionCheckpoint } from "./predictions";
-import { ensureGlobalForecasts } from "./forecasts";
 
 const runLiveCheckpoint = process.env.RUN_LIVE_AI_CHECKPOINT === "1";
 
@@ -17,7 +16,6 @@ describe.skipIf(!runLiveCheckpoint)("live two-checkpoint AI acceptance", () => {
     await requireData(client.from("guest_sessions").insert({
       id: guestId,
       cookie_hash: createHash("sha256").update(randomUUID()).digest("hex"),
-      age_16_confirmed_at: new Date().toISOString(),
       expires_at: new Date(Date.now() + 30 * 86_400_000).toISOString(),
     }).select("id").single());
     const assignments = [
@@ -73,16 +71,4 @@ describe.skipIf(!runLiveCheckpoint)("live two-checkpoint AI acceptance", () => {
     expect(predictions).toHaveLength(10);
     expect(predictions.every((prediction) => prediction.eligible)).toBe(true);
   }, 90_000);
-
-  it("seals independent real launch forecasts for both modes", async () => {
-    const client = createServiceClient();
-    await expect(ensureGlobalForecasts(client, CONTENT_CATALOG.questionSets[0])).resolves.toMatchObject({ count: 10 });
-    await expect(ensureGlobalForecasts(client, CONTENT_CATALOG.questionSets[1])).resolves.toMatchObject({ count: 10 });
-    const forecasts = await requireData<Array<{ question_set_id: string; predicted_a_share: number }>>(
-      client.from("global_ai_forecasts").select("question_set_id,predicted_a_share"),
-    );
-    expect(forecasts).toHaveLength(20);
-    expect(new Set(forecasts.map((forecast) => forecast.question_set_id)).size).toBe(2);
-    expect(forecasts.every((forecast) => forecast.predicted_a_share >= 0 && forecast.predicted_a_share <= 1)).toBe(true);
-  }, 120_000);
 });

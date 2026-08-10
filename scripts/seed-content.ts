@@ -101,7 +101,6 @@ await expectSuccess(
       content_note: set.contentNote,
       warmup_bank_version: set.warmupBankVersion,
       status: "draft",
-      public_board_enabled: false,
       content_hash:
         set.mode === "high_stakes" ? hashes.highStakes : hashes.socialStakes,
     })),

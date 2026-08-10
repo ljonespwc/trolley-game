@@ -3,17 +3,19 @@ import { expect, test } from "@playwright/test";
 
 test("landing presents two equal keyboard-accessible mode choices", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("The Trolley Problem. Now it’s your move.");
-  const modeLinks = page.getByLabel("Choose a Trolley mode").getByRole("link");
-  await expect(modeLinks).toHaveCount(2);
-  const heights = await modeLinks.evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
+  const title = page.getByRole("heading", { level: 1 });
+  await expect(title).toContainText("The Trolley Problem.");
+  await expect(title).toContainText("Now it’s your move.");
+  const modeActions = page.getByLabel("Choose a Trolley mode").getByRole("button");
+  await expect(modeActions).toHaveCount(2);
+  const heights = await modeActions.evaluateAll((actions) => actions.map((action) => action.getBoundingClientRect().height));
   expect(heights[0]).toBe(heights[1]);
   expect(heights[0]).toBeGreaterThanOrEqual(272);
-  await modeLinks.nth(0).focus();
-  await expect(modeLinks.nth(0)).toBeFocused();
+  await modeActions.nth(0).focus();
+  await expect(modeActions.nth(0)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/play\/high-stakes-v1$/);
-  await expect(page.getByRole("heading", { name: "Before you start" })).toBeVisible();
+  await expect(page.getByText("Warm-up 1 of 4", { exact: true })).toBeVisible();
 });
 
 test("public renderer surfaces are accessible without horizontal overflow", async ({ page }) => {
@@ -29,7 +31,7 @@ test("public renderer surfaces are accessible without horizontal overflow", asyn
 test("reduced motion removes ambient mode-card transitions", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const duration = await page.getByLabel("Choose a Trolley mode").getByRole("link").first().evaluate((element) =>
+  const duration = await page.getByLabel("Choose a Trolley mode").getByRole("button").first().evaluate((element) =>
     getComputedStyle(element).transitionDuration,
   );
   expect(Number.parseFloat(duration)).toBeLessThanOrEqual(0.00001);

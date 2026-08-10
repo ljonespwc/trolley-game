@@ -39,7 +39,7 @@ assertUnique(requirementRows, "Requirement");
 assert(requirementIds.length === 173, `Expected 173 PRD requirement IDs, found ${requirementIds.length}.`);
 assert(requirementRows.length === 173, `Expected 173 ledger requirement rows, found ${requirementRows.length}.`);
 const ledgerIds = requirementRows.map((row) => row.id).sort();
-assert(JSON.stringify(ledgerIds) === JSON.stringify(requirementIds), "Ledger requirement IDs do not exactly match PRD Version 1.7.");
+assert(JSON.stringify(ledgerIds) === JSON.stringify(requirementIds), "Ledger requirement IDs do not exactly match PRD Version 1.9.");
 for (const row of requirementRows) {
   const status = statusOf(row, 3);
   assert(status && !/^(Not started|Implemented)/.test(status), `${row.id} has an unreconciled status at line ${row.line}: ${status}.`);

@@ -12,17 +12,13 @@ select ok(not has_function_privilege('anon', 'public.start_guest_play(uuid,uuid,
 select ok(has_function_privilege('service_role', 'public.start_guest_play(uuid,uuid,text,text,jsonb)', 'EXECUTE'), 'service role can mediate guest starts');
 
 insert into public.guest_sessions
-  (id, cookie_hash, age_16_confirmed_at, expires_at)
+  (id, cookie_hash, expires_at)
 values
-  ('60000000-0000-4000-8000-000000000001', repeat('c', 64), now(), now() + interval '30 days'),
-  ('60000000-0000-4000-8000-000000000002', repeat('d', 64), null, now() + interval '30 days');
+  ('60000000-0000-4000-8000-000000000001', repeat('c', 64), now() + interval '30 days');
 
-select throws_ok(
-  $$select * from public.start_guest_play(
-    '60000000-0000-4000-8000-000000000002',
-    '10000000-0000-4000-8000-000000000001',
-    'trolley-warmups-v1', repeat('a', 64), '[]'::jsonb)$$,
-  '42501', 'guest session is not eligible', 'age confirmation is enforced server-side'
+select ok(
+  position('age_16_confirmed_at' in pg_get_functiondef('public.start_guest_play(uuid,uuid,text,text,jsonb)'::regprocedure)) = 0,
+  'guest start has no age eligibility predicate'
 );
 
 create temporary table first_start as
