@@ -159,7 +159,7 @@ export function DirectDilemmaFlow({
 
   return (
     <section className={styles.directPlayStage} aria-labelledby="dilemma-title">
-      <Progress current={current} kind="Question" modeTitle={modeTitle} total={10} />
+      <Progress animateMarker current={current} kind="Question" modeTitle={modeTitle} total={10} />
       <article
         className={`${styles.dilemma} ${styles.directDilemma}`}
         data-dilemma-id={dilemma.id}

@@ -61,7 +61,7 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
 
       <header className={styles.personalResultHeader}>
         <h1 id="result-title">
-          <span>Your ten</span>{" "}
+          <span>Your ten Trolley</span>{" "}
           <span>decisions.</span>
         </h1>
       </header>
