@@ -1,7 +1,6 @@
 "use client";
 
 import { CopySimple } from "@phosphor-icons/react/dist/csr/CopySimple";
-import { EnvelopeSimple } from "@phosphor-icons/react/dist/csr/EnvelopeSimple";
 import { ShareNetwork } from "@phosphor-icons/react/dist/csr/ShareNetwork";
 import { useState } from "react";
 
@@ -18,19 +17,23 @@ export function PrivateLinkShare({ invitationId, url, text }: { invitationId: st
   }
   async function share() {
     if (!navigator.share) return copy();
+    setStatus("");
     try {
-      await navigator.share({ title: "A private Trolley challenge", text, url });
+      await navigator.share({
+        title: "A private Trolley challenge",
+        text: `A private Trolley challenge\n\n${text}\n\n${url}`,
+      });
       await recordInvitationShareAction(invitationId, "native_share_completed", navigator.platform);
-      setStatus("Share sheet completed.");
-    } catch {
+    } catch (error) {
       // Closing the native share sheet should not turn the page into an error state.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setStatus("Sharing didn’t open. Copy the link instead.");
     }
   }
   return <div className={styles.circleShare}>
     <div className={styles.circleShareActions}>
       <button className={styles.circleSharePrimary} onClick={share} type="button"><ShareNetwork aria-hidden="true" size={19} weight="bold" />Share link</button>
       <button onClick={copy} type="button"><CopySimple aria-hidden="true" size={19} weight="bold" />Copy link</button>
-      <a href={`mailto:?subject=${encodeURIComponent("A private Trolley challenge")}&body=${encodeURIComponent(`${text}\n\n${url}`)}`}><EnvelopeSimple aria-hidden="true" size={19} weight="bold" />Email link</a>
     </div>
     {status && <p aria-live="polite" role="status">{status}</p>}
   </div>;

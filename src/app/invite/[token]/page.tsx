@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { acceptInvitationAction, declineInvitationAction, startInvitedPlayAction } from "@/app/invite/actions";
@@ -7,7 +8,31 @@ import styles from "@/components/trolley/trolley.module.css";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { loadInvitationPreview } from "@/lib/invitations/data";
 
-export const metadata = { title: "A private Trolley challenge", description: "A private, single-recipient Trolley challenge. About seven minutes. No answers are shown in this preview.", robots: { index: false, follow: false } };
+const challengeTitle = "A private Trolley challenge";
+const challengeDescription = "Make the same ten Trolley decisions, predict your friend’s choices, and see who knows them better than AI.";
+
+export const metadata: Metadata = {
+  title: challengeTitle,
+  description: challengeDescription,
+  robots: { index: false, follow: false },
+  openGraph: {
+    title: challengeTitle,
+    description: challengeDescription,
+    type: "website",
+    images: [{
+      url: "/assets/ui/trolley-reference.png",
+      width: 1672,
+      height: 941,
+      alt: "A red trolley climbing a steep hill toward a track switch.",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: challengeTitle,
+    description: challengeDescription,
+    images: ["/assets/ui/trolley-reference.png"],
+  },
+};
 
 export default async function InvitationPage({ params, searchParams }: {
   params: Promise<{ token: string }>; searchParams: Promise<{ accepted?: string; declined?: string; error?: string }>;

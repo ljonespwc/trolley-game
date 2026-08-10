@@ -6,6 +6,7 @@ import { CONTENT_CATALOG } from "@/content/catalog";
 import { AppShell } from "./app-shell";
 import { DilemmaRenderer } from "./dilemma-renderer";
 import { ModeSelector } from "./mode-selector";
+import { PrivateLinkShare } from "./private-link-share";
 import { Progress } from "./progress";
 import { ResultShell } from "./result-shell";
 import { ScenarioHeader } from "./scenario-header";
@@ -110,6 +111,18 @@ describe("Trolley content renderers", () => {
     expect(questionProgress).toContain('%2Fassets%2Fui%2Ftrolley-progress.png');
     expect(result).toContain("Social Stakes");
     expect(result).toContain("Not enough answers yet.");
+  });
+
+  it("keeps private-link sharing focused on native share and copy", () => {
+    const html = renderToStaticMarkup(
+      <PrivateLinkShare invitationId="invite-1" text="Come play Trolley." url="https://example.test/invite/example" />,
+    );
+
+    expect(html).toContain("Share link");
+    expect(html).toContain("Copy link");
+    expect(html).not.toContain("Email link");
+    expect(html).not.toContain("mailto:");
+    expect(html).not.toContain("Share sheet completed");
   });
 
   it("preserves the versioned approved-image replacement interface", () => {

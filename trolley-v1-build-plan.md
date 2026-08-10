@@ -362,8 +362,8 @@ The critical path is:
 - Disclose the inherited mode before creation, bind it through the exact question-set version, repeat it on preview/acceptance, and prevent in-invitation switching.
 - Implement high-entropy hashed tokens, channel bindings, `created → claimed → started → completed` lifecycle, expiry, revocation, decline, reminder, and replacement rules.
 - Enforce email-address binding, atomic first eligible claim, self/duplicate prevention, three-live-link cap, and rolling invitation limits under concurrency.
-- Provide safe previews, mandatory mutual-visibility disclosure, interstitial confirmation, native share sheet, and fallbacks.
-- Store native-share completion and link copy as local action receipts only. Model email `queued/sent/delivered/bounced/complained` events separately from invitation lifecycle; never infer receipt, reading, acceptance, or reward from a copy/share action.
+- Provide safe previews, mandatory mutual-visibility disclosure, interstitial confirmation, a native share sheet, and a clipboard fallback. Keep email as a separate invitation-creation path.
+- Store native-share completion and link copy as operational evidence only, without presenting either as invitation progress. Model email `queued/sent/delivered/bounced/complained` events separately from invitation lifecycle; never infer receipt, reading, acceptance, or reward from a copy/share action.
 - Advance `claimed` only on valid verified acceptance and `started` only when the first combined invited round becomes actionable. Build transactional invite/reminder delivery with retry safety, complaint/bounce handling, and no open tracking.
 
 **Explicit exclusions:** Contact import, owner approval for a claim, public Circle URLs, and more than one system reminder.
@@ -453,7 +453,7 @@ The critical path is:
 **Required work:**
 
 - Send one deduplicated opt-out-able Pair-result-ready email when a predictor completes.
-- Complete channel-specific invitation share templates with safe fallbacks and evidence-honest action receipts.
+- Complete channel-specific invitation share templates with a clipboard fallback and operational action evidence that does not appear as invitation progress.
 - Instrument the required event taxonomy without raw invitation or authentication tokens and without email-open tracking.
 - Build core funnel, completion, AI, invitation-channel, social-loop, direct/combined timing-quality, and abuse dashboards/queries; keep delivery, share action, claim, start, and completion distinct.
 - Provide protected operational controls for content status, invitations, provider disablement, eligibility flags, audit review, and safe recovery.

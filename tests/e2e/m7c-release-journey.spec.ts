@@ -57,7 +57,7 @@ test("one release-shaped journey reaches Pair, recursive sharing, and Your Circl
   await page.goto("/invite/new/high-stakes-v1");
   await page.getByRole("checkbox", { name: /I understand/ }).check();
   await page.getByRole("button", { name: "Create Private Link" }).click();
-  const invitePath = invitationPath(await page.locator('a[href^="mailto:"]').getAttribute("href") ?? "");
+  const invitePath = invitationPath(page.url().replace("/invite/share/", "/invite/"));
 
   const recipientContext = await browser.newContext();
   const recipient = await recipientContext.newPage();
@@ -76,7 +76,7 @@ test("one release-shaped journey reaches Pair, recursive sharing, and Your Circl
   await recipient.getByRole("checkbox", { name: /When you both finish/ }).check();
   await recipient.getByRole("button", { name: "Challenge someone about you" }).click();
   await expect(recipient).toHaveURL(/\/invite\/share\/[A-Za-z0-9_-]{43}$/);
-  await expect(recipient.getByRole("button", { name: "Share private challenge" })).toBeVisible();
+  await expect(recipient.getByRole("button", { name: "Share link" })).toBeVisible();
 
   await page.goto("/circle/high-stakes-v1");
   await expect(page.getByRole("heading", { name: "Your Circle." })).toBeVisible();

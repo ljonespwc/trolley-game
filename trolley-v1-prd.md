@@ -293,7 +293,7 @@ These records must never be combined.
 ### 7.4 Circle-owner journey
 
 1. The first sent invitation creates the user’s Personal Circle for the completed mode/question-set version if one does not already exist.
-2. The Circle screen shows honest channel-aware progress. Email rows show the recipient address to the authenticated owner and may show `Sending`, `Sent`, `Delivered`, `Accepted`, `Started`, or `Completed`; claimable-link rows remain generic until claimed and may show `Ready to share`, the local action receipt `Link copied` or `Share sheet completed`, then the verified claimant’s display name with `Claimed`, `Started`, or `Completed`. Terminal failure, decline, revocation, and expiry states remain explicit.
+2. The Circle screen shows honest channel-aware progress. Email rows show the recipient address to the authenticated owner and may show `Sending`, `Sent`, `Delivered`, `Accepted`, `Started`, or `Completed`; claimable-link rows remain generic until claimed and show a simple waiting state, then the verified claimant’s display name with `Claimed`, `Started`, or `Completed`. Copy and native-share actions may be retained as operational evidence but are not shown as invitation progress. Terminal failure, decline, revocation, and expiry states remain explicit.
 3. The owner may invite more people. Each invitation clearly says it joins **Lance’s [High Stakes or Social Stakes] Circle** and that the recipient will play that same mode.
 4. One completed predictor unlocks the named Pair result.
 5. Every additional completed predictor creates another independent private Pair result; no group score or threshold unlock is created.
@@ -451,7 +451,7 @@ The Your Circle screen includes:
 - owner display name, mode name, and exact question-set version;
 - honest lifecycle counts for `Accepted`, `Started`, and `Completed`, plus channel-specific send/share status that never implies a recipient received or opened a copied link;
 - member rows with the verified recipient display name after claim, status, sent date, and allowed action; unclaimed invitations use a channel-specific generic label;
-- primary button **Invite someone else**, followed by **Share private link** and **Send by email**;
+- primary button **Invite someone else**; a newly created private link offers **Share link** and **Copy link**, while email remains a separate invitation-creation path rather than a fallback beside the private link;
 - a separate list of unclaimed claimable links with created date, expiry, copy/share, and revoke actions;
 - one-reminder control only for eligible email invitations; no system reminder exists for an unclaimed share link;
 - completed Pair-result links visible only to the owner and corresponding member;
@@ -532,10 +532,10 @@ It does not include aggregate insights, group scoring, thresholds, chat, presenc
 - `FR-066` First successful verified acceptance wins a claimable-link race atomically. Later attempts see **“This challenge has already been claimed.”** and no subject data.
 - `FR-067` The claimable-link creation screen states: **“This link is for one person. The first person to accept it gets the invitation. It expires in 7 days and can be revoked until claimed.”**
 - `FR-068` Claimable-link acceptance does not require owner approval. Once claimed, the owner sees the verified user’s display name and can remove them under the ordinary Circle rules.
-- `FR-069` On supported devices, the primary post-result action for a claimable link opens the native share sheet; fallback actions are **Copy private link** and **Send by email**.
-- `FR-091` A copied link proves only that Trolley wrote a URL to the clipboard. A resolved native Web Share action proves only that the share sheet completed. Neither action permits copy such as **Delivered**, **Received**, **Accepted**, or **Your friend has it**.
+- `FR-069` On supported devices, the primary action for a newly created claimable link opens the native share sheet; **Copy link** is the only adjacent fallback. Email remains a separate invitation-creation path.
+- `FR-091` A copied link proves only that Trolley wrote a URL to the clipboard. A resolved native Web Share action may be retained as operational evidence, but neither action is shown as invitation progress or permits copy such as **Delivered**, **Received**, **Accepted**, or **Your friend has it**.
 - `FR-092` Email transport status is modeled separately as `queued`, `sending`, `sent`, `delivered`, `retrying`, `failed`, `bounced`, or `complained`. Delivery may be displayed when confirmed by the provider, but open/read status is neither tracked nor implied.
-- `FR-093` Email and claimable-link creation both land in one mode-specific **Your Circle** experience. It derives channel-aware labels from lifecycle, delivery, and share-action evidence; generic **Shared** is not used when the only evidence is **Link copied** or **Share sheet completed**.
+- `FR-093` Email and claimable-link creation both land in one mode-specific **Your Circle** experience. It derives channel-aware labels from lifecycle and delivery evidence; copy and native-share actions do not produce invitation-progress labels.
 - `FR-094` `claimed` means a verified eligible account accepted and became bound to the invitation. `started` means that account reached the first actionable invited round. Neither email delivery nor opening a safe preview advances either state.
 - `FR-095` The real social payoff unlocks only when the invited player completes the required ten friend predictions and canonical self run for the exact set. Creating, sending, copying, or opening an invitation unlocks no extra result, vote weight, point, badge, or artificial reward.
 - `FR-096` A claimable-link share action and an email delivery event are retained as honest operational/analytics evidence even when the recipient never claims the invitation; they do not change the canonical lifecycle.
@@ -807,14 +807,14 @@ The email must not reveal answers, scores, or other invited friends. It uses a n
 
 - `FR-120` Share actions may create result cards containing the player’s own chosen display name, aggregate score, and approved non-sensitive copy.
 - `FR-121` A public share card must never contain another person’s name, email, exact answer, or Circle membership without that person’s explicit share action.
-- `FR-122` Email and single-use claimable links are both first-class V1 invitation paths. Prefer native Web Share immediately after the Pair result; fall back to copying the claimable link or creating an email invitation.
+- `FR-122` Email and single-use claimable links are both first-class V1 invitation paths. Prefer native Web Share for a newly created claimable link and offer **Copy link** beside it. Creating an email invitation remains a separate path.
 - `FR-123` The product does not request address-book access.
 - `FR-124` Personal and Pair result URLs remain authenticated or browser-bound as applicable and unguessable; they are not public bearer links. V1 has no public aggregate-result share card.
 
 ### 12.7 No simulated sharing reward
 
 - A guest or verified player receives the complete solo result before any share action.
-- The interface may celebrate creating a challenge, copying a link, or completing a native share action only with the exact action that Trolley observed.
+- The interface may confirm creating a challenge or copying a link only with the exact action that Trolley observed. Native share completion is not surfaced as invitation progress.
 - Copying or sending does not expose player comparisons, change the AI score, create extra votes, or advance an unlock threshold.
 - Claiming and starting may update honest progress, but the relational comparison is unlocked only by completion.
 - The invitation is the promise of a future social result, not a device for pretending that an unverifiable share has already paid off.
@@ -2084,7 +2084,7 @@ Cover with a real test database:
 - exact scenario and both short/full labels rendered in direct play and in each actionable invited column, with short-only copy restricted to post-choice compact surfaces;
 - direct and invited decision timers with persisted starts, one direct or combined-round stop at explicit lock, stored durations, background elapsed time, and refresh recovery;
 - combined invited-round atomic lock, unrestricted provisional revision, standard skippable pre-lock Sure/Not sure input, and visible AI confidence;
-- email delivery, copied-link, native-share, claimed, started, and completed status labels that never overstate observed evidence;
+- email delivery, claimed, started, and completed status labels that never overstate observed evidence; copied-link and native-share evidence remains operational rather than user-facing progress;
 - already-completed player accepting a new subject invitation;
 - one user owning a Circle while belonging to two others;
 - invitation-dashboard empty, pending, completed, and multiple-comparison states without a hard-coded denominator;

@@ -171,7 +171,7 @@ export function YourCircle({
               <EnvelopeSimple aria-hidden="true" size={36} weight="duotone" />
               <div>
                 <h2 id="circle-email-title">Invitation sent.</h2>
-                <p>Your one-person invitation was sent. You’ll see their progress here.</p>
+                <p>Your invitation was sent. You’ll see their progress here.</p>
               </div>
             </section>
           </CircleFlashNotice>

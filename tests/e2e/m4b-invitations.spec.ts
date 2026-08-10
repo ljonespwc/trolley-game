@@ -12,7 +12,7 @@ test("claimable-link and email invitations keep evidence separate and accept saf
   test.setTimeout(90_000); const stamp=`${testInfo.project.name}-${Date.now()}`; await completeSolo(page);
   const subjectEmail=`subject-${stamp}@trolley.local`; await signIn(page,subjectEmail,"Morgan","/play/high-stakes-v1");
   await page.goto("/invite/new/high-stakes-v1"); await page.getByRole("checkbox",{name:/I understand/}).check(); await page.getByRole("button",{name:"Create Private Link"}).click();
-  await expect(page.getByRole("heading",{name:"Send it directly."})).toBeVisible(); const linkPath=invitePath(await page.locator('a[href^="mailto:"]').getAttribute("href")??"");
+  await expect(page.getByRole("heading",{name:"Your link is ready."})).toBeVisible(); const linkPath=invitePath(page.url().replace("/invite/share/","/invite/"));
   const recipientContext=await browser.newContext(); const recipient=await newContextPage(recipientContext); await recipient.goto(linkPath);
   await expect(recipient.getByText(/When you both finish/)).toBeVisible(); await expect(recipient.getByText(/No subject answers/)).toHaveCount(0);
   const recipientEmail=`recipient-${stamp}@trolley.local`; await signIn(recipient,recipientEmail,"Riley",linkPath); await recipient.getByRole("button",{name:"Accept and continue"}).click();
