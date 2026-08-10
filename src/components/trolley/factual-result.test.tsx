@@ -76,6 +76,29 @@ describe("complete solo result content", () => {
     expect(html).not.toContain("try to beat the AI’s");
   });
 
+  it("opens an already completed other game instead of offering to start it again", () => {
+    const html = renderToStaticMarkup(
+      <FactualResult answers={answers} modeSlug={set.slug} modeTitle={set.title} otherModeState="completed" score={score(10)} verified />,
+    );
+
+    expect(html).toContain("View Social Stakes Results");
+    expect(html).toContain("Revisit your other ten decisions.");
+    expect(html).toContain('href="/play/social-stakes-v1"');
+    expect(html).not.toContain('name="setSlug"');
+    expect(html).not.toContain("Play Social Stakes");
+  });
+
+  it("continues an unfinished other game without submitting a new start", () => {
+    const html = renderToStaticMarkup(
+      <FactualResult answers={answers} modeSlug={set.slug} modeTitle={set.title} otherModeState="in_progress" score={score(10)} verified />,
+    );
+
+    expect(html).toContain("Continue Social Stakes");
+    expect(html).toContain("Pick up where you left off.");
+    expect(html).toContain('href="/play/social-stakes-v1"');
+    expect(html).not.toContain('name="setSlug"');
+  });
+
   it("does not present time spent away from an open question as decision time", () => {
     const timings = set.dilemmas.map((dilemma, index) => ({
       dilemma,
@@ -91,7 +114,25 @@ describe("complete solo result content", () => {
 
     expect(text).not.toContain("799.1 sec");
     expect(text).toContain("Slowest decision 10 sec The Perfect Copy");
-    expect(text).toContain(`${ignoredTiming.title} ${ignoredTiming.scenario} You chose ${ignoredTiming.options.A.shortLabel} AI prediction Right Timing unavailable`);
+    expect(text).toContain(`${ignoredTiming.title} ${ignoredTiming.scenario} You chose ${ignoredTiming.options.A.shortLabel} AI prediction Right`);
+    expect(text).not.toContain("Timing unavailable");
+  });
+
+  it("rounds decision times to whole seconds throughout the result", () => {
+    const timings = set.dilemmas.map((dilemma, index) => ({
+      dilemma,
+      finalOption: "A" as const,
+      responseMs: index === 0 ? 13_900 : index === 9 ? 23_200 : (index + 1) * 1_000,
+      playerComparison: null,
+    }));
+    const html = renderToStaticMarkup(
+      <FactualResult answers={timings} modeSlug={set.slug} modeTitle={set.title} score={score(10)} />,
+    );
+    const text = readableText(html);
+
+    expect(text).toContain("14 sec");
+    expect(text).toContain("23 sec");
+    expect(text).not.toMatch(/\d+\.\d+ sec/);
   });
 
   it("formats legitimate minute-long decisions as minutes", () => {

@@ -9,9 +9,9 @@ import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
 import { resolveGuestCredential } from "@/lib/guest/data";
-import { discardUnrenderableCompletedRuns, type DirectRunSummary } from "@/lib/results/run-status";
+import { loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { getVerifiedUser } from "@/lib/auth/server";
-import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { createServiceClient } from "@/lib/supabase/service";
 
 export const metadata = { title: "Results" };
 
@@ -30,18 +30,10 @@ export default async function ResultsPage() {
   const cookieStore = await cookies();
   const user = await getVerifiedUser();
   const guest = await resolveGuestCredential(cookieStore.get(GUEST_COOKIE_NAME)?.value, client);
-  const query = client.from("play_runs").select("id,question_set_id,status,current_position").neq("status", "abandoned");
-  const [rawUserRuns, rawGuestRuns] = await Promise.all([
-    user ? requireData<DirectRunSummary[]>(query.eq("user_id", user.id).eq("aggregate_eligible", true)) : [],
-    guest ? requireData<DirectRunSummary[]>(client.from("play_runs").select("id,question_set_id,status,current_position")
-      .eq("guest_session_id", guest.id).neq("status", "abandoned")) : [],
-  ]);
-  const [userRuns, guestRuns] = await Promise.all([
-    discardUnrenderableCompletedRuns(client, rawUserRuns),
-    discardUnrenderableCompletedRuns(client, rawGuestRuns),
-  ]);
-  const runs = [...guestRuns, ...userRuns.filter((run) => run.status === "completed" || run.current_position === 10)];
-  const bySet = new Map(runs.map((run) => [run.question_set_id, run]));
+  const bySet = await loadPreferredDirectRuns(client, {
+    userId: user?.id,
+    guestSessionId: guest?.id,
+  });
   return (
     <AppShell currentSection="results">
       <main className={`${styles.page} ${styles.resultsPage}`}>

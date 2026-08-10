@@ -9,6 +9,7 @@ import { XCircle } from "@phosphor-icons/react/dist/ssr/XCircle";
 
 import { startGuestPlayAction } from "@/app/play/actions";
 import type { DilemmaDefinition, SemanticOption } from "@/content/types";
+import type { DirectModeState } from "@/lib/results/run-status";
 import type { PersonalScoreSummary } from "@/lib/scoring/personal";
 
 import { ProductEvent, ProductEventSubmitButton } from "./product-event";
@@ -35,16 +36,16 @@ function isDisplayableTiming(milliseconds: number | null): milliseconds is numbe
 }
 
 function formatDuration(milliseconds: number) {
-  const seconds = Math.round(milliseconds / 100) / 10;
+  const seconds = Math.round(milliseconds / 1_000);
   if (seconds >= 60) {
     const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = Math.round(seconds % 60);
+    const remainingSeconds = seconds % 60;
     return `${minutes}m ${remainingSeconds}s`;
   }
-  return `${seconds.toFixed(seconds % 1 === 0 ? 0 : 1)} sec`;
+  return `${seconds} sec`;
 }
 
-export function FactualResult({ answers, modeTitle, modeSlug, score, verified = false }: { answers: readonly Answer[]; modeTitle: string; modeSlug: string; score: PersonalScoreSummary; verified?: boolean }) {
+export function FactualResult({ answers, modeTitle, modeSlug, otherModeState = "not_started", score, verified = false }: { answers: readonly Answer[]; modeTitle: string; modeSlug: string; otherModeState?: DirectModeState; score: PersonalScoreSummary; verified?: boolean }) {
   const validTiming = answers.filter((answer): answer is Answer & { responseMs: number } => isDisplayableTiming(answer.responseMs));
   const fastest = validTiming.length >= 8
     ? validTiming.reduce((best, answer) => answer.responseMs < best.responseMs ? answer : best)
@@ -61,7 +62,7 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
   return (
     <section className={styles.personalResult} aria-labelledby="result-title">
       <ProductEvent eventName="result_tab_viewed" setSlug={modeSlug} properties={{ tab: "personal" }} />
-      <ProductEvent eventName="other_mode_offered" setSlug={modeSlug} properties={{ completed_mode: modeSlug, destination_mode: otherModeSlug, prior_completion_state: "completed" }} />
+      <ProductEvent eventName="other_mode_offered" setSlug={modeSlug} properties={{ completed_mode: modeSlug, destination_mode: otherModeSlug, prior_completion_state: otherModeState }} />
 
       <header className={styles.personalResultHeader}>
         <p className={styles.personalResultEyebrow}>{modeTitle}</p>
@@ -148,7 +149,9 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
                     <strong>Unavailable</strong>
                   )}
                 </div>
-                <span className={styles.personalDecisionTime}>{isDisplayableTiming(responseMs) ? formatDuration(responseMs) : "Timing unavailable"}</span>
+                {isDisplayableTiming(responseMs) ? (
+                  <span className={styles.personalDecisionTime}>{formatDuration(responseMs)}</span>
+                ) : null}
               </div>
             </li>
           );
@@ -177,16 +180,26 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
             <small>{verified ? "Return to your saved results." : "Keep this game and open it on another device."}</small>
           </span>
         </Link>
-        <form action={startGuestPlayAction}>
-          <input name="setSlug" type="hidden" value={otherModeSlug} />
-          <ProductEventSubmitButton eventName="other_mode_started" setSlug={modeSlug} properties={{ completed_mode: modeSlug, destination_mode: otherModeSlug, prior_completion_state: "completed" }}>
+        {otherModeState === "not_started" ? (
+          <form action={startGuestPlayAction}>
+            <input name="setSlug" type="hidden" value={otherModeSlug} />
+            <ProductEventSubmitButton eventName="other_mode_started" setSlug={modeSlug} properties={{ completed_mode: modeSlug, destination_mode: otherModeSlug, prior_completion_state: otherModeState }}>
+              <GameController aria-hidden="true" size={42} weight="duotone" />
+              <span>
+                <strong>Play {otherModeTitle}</strong>
+                <small>Try the other game and compare your results.</small>
+              </span>
+            </ProductEventSubmitButton>
+          </form>
+        ) : (
+          <Link href={`/play/${otherModeSlug}`}>
             <GameController aria-hidden="true" size={42} weight="duotone" />
             <span>
-              <strong>Play {otherModeTitle}</strong>
-              <small>Try the other mode and compare your results.</small>
+              <strong>{otherModeState === "completed" ? "View" : "Continue"} {otherModeTitle}{otherModeState === "completed" ? " Results" : ""}</strong>
+              <small>{otherModeState === "completed" ? "Revisit your other ten decisions." : "Pick up where you left off."}</small>
             </span>
-          </ProductEventSubmitButton>
-        </form>
+          </Link>
+        )}
       </nav>
     </section>
   );

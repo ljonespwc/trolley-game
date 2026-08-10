@@ -12,6 +12,59 @@ export type DirectRunSummary = Readonly<{
   current_position: number;
 }>;
 
+export type DirectModeState = "not_started" | "in_progress" | "completed";
+
+export function isCompletedDirectRun(run: DirectRunSummary): boolean {
+  return run.status === "completed" || run.current_position === 10;
+}
+
+export function preferredDirectRunsByQuestionSet(
+  runs: readonly DirectRunSummary[],
+): ReadonlyMap<string, DirectRunSummary> {
+  const byQuestionSet = new Map<string, DirectRunSummary>();
+  for (const run of runs) {
+    const current = byQuestionSet.get(run.question_set_id);
+    if (!current || isCompletedDirectRun(run) || !isCompletedDirectRun(current)) {
+      byQuestionSet.set(run.question_set_id, run);
+    }
+  }
+  return byQuestionSet;
+}
+
+export function directModeState(run: DirectRunSummary | undefined): DirectModeState {
+  if (!run) return "not_started";
+  return isCompletedDirectRun(run) ? "completed" : "in_progress";
+}
+
+export async function loadPreferredDirectRuns(
+  client: SupabaseClient,
+  identity: Readonly<{ userId?: string; guestSessionId?: string }>,
+): Promise<ReadonlyMap<string, DirectRunSummary>> {
+  const [rawUserRuns, rawGuestRuns] = await Promise.all([
+    identity.userId
+      ? requireData<DirectRunSummary[]>(client.from("play_runs")
+        .select("id,question_set_id,status,current_position")
+        .eq("user_id", identity.userId)
+        .eq("aggregate_eligible", true)
+        .neq("status", "abandoned"))
+      : [],
+    identity.guestSessionId
+      ? requireData<DirectRunSummary[]>(client.from("play_runs")
+        .select("id,question_set_id,status,current_position")
+        .eq("guest_session_id", identity.guestSessionId)
+        .neq("status", "abandoned"))
+      : [],
+  ]);
+  const [userRuns, guestRuns] = await Promise.all([
+    discardUnrenderableCompletedRuns(client, rawUserRuns),
+    discardUnrenderableCompletedRuns(client, rawGuestRuns),
+  ]);
+  return preferredDirectRunsByQuestionSet([
+    ...guestRuns,
+    ...userRuns.filter(isCompletedDirectRun),
+  ]);
+}
+
 export function hasRenderableCompletedResult(
   run: DirectRunSummary,
   scoredRunIds: ReadonlySet<string>,
@@ -25,7 +78,7 @@ export async function discardUnrenderableCompletedRuns(
   runs: readonly DirectRunSummary[],
 ): Promise<DirectRunSummary[]> {
   const completedRunIds = runs
-    .filter((run) => run.status === "completed" || run.current_position === 10)
+    .filter(isCompletedDirectRun)
     .map((run) => run.id);
   if (!completedRunIds.length) return [...runs];
 
@@ -43,7 +96,7 @@ export async function discardUnrenderableCompletedRuns(
   }
 
   return runs.filter((run) => {
-    const claimsCompletion = run.status === "completed" || run.current_position === 10;
+    const claimsCompletion = isCompletedDirectRun(run);
     if (!claimsCompletion) return true;
     return hasRenderableCompletedResult(run, scoredRunIds, responseCountByRun);
   });

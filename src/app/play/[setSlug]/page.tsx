@@ -16,6 +16,7 @@ import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
 import { loadGuestPlayState, loadLocalDemoResultState, loadVerifiedResultState, resolveGuestCredential, startGuestRunWithAccountProfile } from "@/lib/guest/data";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { isPlayerResultsDemoRequest } from "@/lib/results/demo";
+import { directModeState, loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
 
 export default async function PlayPage({
@@ -46,17 +47,23 @@ export default async function PlayPage({
       await startGuestRunWithAccountProfile(service, guest.id, user.id, setSlug);
     }
   }
-  const guestState = !demoRequest && guest ? await loadGuestPlayState(credential, setSlug) : null;
+  const [guestState, verifiedState] = await Promise.all([
+    !demoRequest && guest ? loadGuestPlayState(credential, setSlug) : null,
+    !demoRequest && user ? loadVerifiedResultState(user.id, setSlug) : null,
+  ]);
   const usingGuestState = Boolean(guestState && guestState.kind !== "none" && guestState.kind !== "eligible");
+  const usingVerifiedResult = verifiedState?.kind === "result";
   const state = demoRequest
     ? await loadLocalDemoResultState(setSlug)
-    : usingGuestState
+    : usingVerifiedResult
+      ? verifiedState
+      : usingGuestState
       ? guestState!
-      : user
-        ? await loadVerifiedResultState(user.id, setSlug)
+      : verifiedState
+        ? verifiedState
         : guestState ?? await loadGuestPlayState(credential, setSlug);
 
-  if (user && guest && usingGuestState && state.kind === "result") {
+  if (user && guest && !usingVerifiedResult && usingGuestState && state.kind === "result") {
     const service = createServiceClient();
     const profile = await requireData<{ display_name: string }>(service.from("profiles")
       .select("display_name").eq("user_id", user.id).single());
@@ -139,10 +146,17 @@ export default async function PlayPage({
     );
   }
 
+  const otherSet = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug !== set.slug)!;
+  const runsBySet = await loadPreferredDirectRuns(createServiceClient(), {
+    userId: user?.id,
+    guestSessionId: guest?.id,
+  });
+  const otherModeState = directModeState(runsBySet.get(QUESTION_SET_DATABASE_IDS[otherSet.mode]));
+
   return (
     <AppShell currentSection="results">
       <main className={styles.page}>
-        <FactualResult answers={state.answers} modeSlug={set.slug} modeTitle={set.title} score={state.score} verified={Boolean(user)} />
+        <FactualResult answers={state.answers} modeSlug={set.slug} modeTitle={set.title} otherModeState={otherModeState} score={state.score} verified={Boolean(user)} />
       </main>
     </AppShell>
   );

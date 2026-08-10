@@ -10,27 +10,20 @@ import { ProductEvent } from "@/components/trolley/product-event";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
 import { resolveGuestCredential } from "@/lib/guest/data";
-import { discardUnrenderableCompletedRuns, type DirectRunSummary } from "@/lib/results/run-status";
-import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { loadPreferredDirectRuns } from "@/lib/results/run-status";
+import { createServiceClient } from "@/lib/supabase/service";
 
 export default async function Home() {
   const client = createServiceClient();
   const cookieStore = await cookies();
   const user = await getVerifiedUser();
   const guest = await resolveGuestCredential(cookieStore.get(GUEST_COOKIE_NAME)?.value, client);
-  const query = client.from("play_runs").select("id,question_set_id,status,current_position").neq("status", "abandoned");
-  const [rawUserRuns, rawGuestRuns] = await Promise.all([
-    user ? requireData<DirectRunSummary[]>(query.eq("user_id", user.id).eq("aggregate_eligible", true)) : [],
-    guest ? requireData<DirectRunSummary[]>(client.from("play_runs").select("id,question_set_id,status,current_position")
-      .eq("guest_session_id", guest.id).neq("status", "abandoned")) : [],
-  ]);
-  const [userRuns, guestRuns] = await Promise.all([
-    discardUnrenderableCompletedRuns(client, rawUserRuns),
-    discardUnrenderableCompletedRuns(client, rawGuestRuns),
-  ]);
-  const runs = [...guestRuns, ...userRuns.filter((run) => run.status === "completed" || run.current_position === 10)];
+  const runs = await loadPreferredDirectRuns(client, {
+    userId: user?.id,
+    guestSessionId: guest?.id,
+  });
   const progressByMode = Object.fromEntries(CONTENT_CATALOG.questionSets.map((set) => {
-    const run = runs.find((candidate) => candidate.question_set_id === QUESTION_SET_DATABASE_IDS[set.mode]);
+    const run = runs.get(QUESTION_SET_DATABASE_IDS[set.mode]);
     return [set.mode, run ? { status: run.status, currentPosition: run.current_position } : null];
   }));
 

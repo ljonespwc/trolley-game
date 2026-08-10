@@ -13,7 +13,7 @@ import { resolveGuestCredential, startGuestRun, startGuestRunWithAccountProfile 
 import { getServerEnvironment } from "@/lib/env/config";
 import { featureEnabled } from "@/lib/operations/controls";
 import { consumeRateLimit, requestFingerprint } from "@/lib/security/rate-limit";
-import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
 
 const startSchema = z.object({ setSlug: z.string().min(1) });
 const answerSchema = z.object({
@@ -58,6 +58,17 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
 
   const client = createServiceClient();
   const user = await getVerifiedUser();
+  const accountRun = user
+    ? await optionalData<{ status: string; current_position: number } | null>(client.from("play_runs")
+      .select("status,current_position")
+      .eq("user_id", user.id)
+      .eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode])
+      .neq("status", "abandoned")
+      .maybeSingle())
+    : null;
+  if (accountRun && (accountRun.status === "completed" || accountRun.current_position === 10)) {
+    redirect(`/play/${setSlug}`);
+  }
   if (!await featureEnabled(client, "new_play")) redirect(`/?unavailable=play`);
   const cookieStore = await cookies();
   const existingCredential = cookieStore.get(GUEST_COOKIE_NAME)?.value;
