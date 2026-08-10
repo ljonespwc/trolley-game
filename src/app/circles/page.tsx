@@ -37,8 +37,10 @@ export default async function CirclesPage() {
                 <Image alt="" aria-hidden="true" className={styles.resultsModeImage} fill sizes="(max-width: 720px) calc(100vw - 2rem), 584px" src={modeImages[set.mode]} />
                 <span className={styles.resultsModeShade} aria-hidden="true" />
                 <div className={styles.resultsModeContent}>
-                  <h2>{set.title}</h2>
-                  <p>Manage invitations, see who’s playing, and open finished comparisons.</p>
+                  <div className={styles.resultsModeCopy}>
+                    <h2>{set.title}</h2>
+                    <p>Manage invitations, see who’s playing, and open finished comparisons.</p>
+                  </div>
                   <strong>Open Circle <span aria-hidden="true">→</span></strong>
                 </div>
               </Link>

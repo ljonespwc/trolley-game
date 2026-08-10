@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
@@ -10,9 +12,10 @@ import styles from "@/components/trolley/trolley.module.css";
 import { WarmupFlow } from "@/components/trolley/warmup-flow";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
-import { loadGuestPlayState, loadLocalDemoResultState, loadVerifiedResultState } from "@/lib/guest/data";
+import { loadGuestPlayState, loadLocalDemoResultState, loadVerifiedResultState, resolveGuestCredential } from "@/lib/guest/data";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { isPlayerResultsDemoRequest } from "@/lib/results/demo";
+import { createServiceClient, requireData } from "@/lib/supabase/service";
 
 export default async function PlayPage({
   params,
@@ -27,11 +30,31 @@ export default async function PlayPage({
   if (!set) notFound();
   const cookieStore = await cookies();
   const user = await getVerifiedUser();
-  const state = isPlayerResultsDemoRequest(demo, process.env.NODE_ENV)
+  const credential = cookieStore.get(GUEST_COOKIE_NAME)?.value;
+  const guest = await resolveGuestCredential(credential);
+  const demoRequest = isPlayerResultsDemoRequest(demo, process.env.NODE_ENV);
+  const guestState = !demoRequest && guest ? await loadGuestPlayState(credential, setSlug) : null;
+  const usingGuestState = Boolean(guestState && guestState.kind !== "none" && guestState.kind !== "eligible");
+  const state = demoRequest
     ? await loadLocalDemoResultState(setSlug)
-    : user
-      ? await loadVerifiedResultState(user.id, setSlug)
-      : await loadGuestPlayState(cookieStore.get(GUEST_COOKIE_NAME)?.value, setSlug);
+    : usingGuestState
+      ? guestState!
+      : user
+        ? await loadVerifiedResultState(user.id, setSlug)
+        : guestState ?? await loadGuestPlayState(credential, setSlug);
+
+  if (user && guest && usingGuestState && state.kind === "result") {
+    const service = createServiceClient();
+    const profile = await requireData<{ display_name: string }>(service.from("profiles")
+      .select("display_name").eq("user_id", user.id).single());
+    await requireData(service.rpc("claim_guest_session", {
+      p_guest_session_id: guest.id,
+      p_user_id: user.id,
+      p_display_name: profile.display_name,
+      p_idempotency_key: randomUUID(),
+    }));
+    redirect(`/play/${setSlug}`);
+  }
   if (state.kind === "none" || state.kind === "eligible") {
     redirect("/");
   }

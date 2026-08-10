@@ -8,7 +8,7 @@ import type { DilemmaDefinition, SemanticOption, WarmupQuestion } from "@/conten
 import { getServerEnvironment } from "@/lib/env/config";
 import { ensurePredictionCheckpoint } from "@/lib/ai/predictions";
 import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
-import { ensurePersonalManifest, ensurePersonalScore, loadPersonalScore, type PersonalScoreSummary } from "@/lib/scoring/personal";
+import { ensurePersonalManifest, ensurePersonalScore, loadPersonalScore, PERSONAL_SCORE_VERSION, type PersonalScoreSummary } from "@/lib/scoring/personal";
 import { PLAYER_RESULTS_DEMO_SET_SLUG, playerResultsDemoRunId } from "@/lib/results/demo";
 
 import { assignWarmups, hashWarmupAssignment, type WarmupAssignment } from "./assignment";
@@ -367,6 +367,13 @@ export async function loadVerifiedResultState(
     .eq("user_id", userId).eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode])
     .eq("status", "completed").eq("aggregate_eligible", true).order("created_at").limit(1).maybeSingle());
   if (!run) return { kind: "none" };
+  const [snapshot, responses] = await Promise.all([
+    optionalData<{ id: string } | null>(client.from("result_score_snapshots").select("id")
+      .eq("scope", "personal").eq("scope_id", run.id)
+      .eq("calculation_version", PERSONAL_SCORE_VERSION).maybeSingle()),
+    requireData<Array<{ id: string }>>(client.from("self_responses").select("id").eq("play_run_id", run.id)),
+  ]);
+  if (!snapshot || responses.length !== 10) return { kind: "none" };
   return buildCompletedResult(client, setSlug, run.id, await loadPersonalScore(client, run.id));
 }
 

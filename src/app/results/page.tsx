@@ -9,16 +9,11 @@ import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
 import { resolveGuestCredential } from "@/lib/guest/data";
+import { discardUnrenderableCompletedRuns, type DirectRunSummary } from "@/lib/results/run-status";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 
 export const metadata = { title: "Results" };
-
-type RunSummary = Readonly<{
-  question_set_id: string;
-  status: string;
-  current_position: number;
-}>;
 
 const modeImages = {
   high_stakes: "/assets/ui/high-stakes-card.png",
@@ -29,11 +24,18 @@ export default async function ResultsPage() {
   const client = createServiceClient();
   const cookieStore = await cookies();
   const user = await getVerifiedUser();
-  const guest = user ? null : await resolveGuestCredential(cookieStore.get(GUEST_COOKIE_NAME)?.value, client);
-  const query = client.from("play_runs").select("question_set_id,status,current_position").neq("status", "abandoned");
-  const runs = user
-    ? await requireData<RunSummary[]>(query.eq("user_id", user.id).eq("aggregate_eligible", true))
-    : guest ? await requireData<RunSummary[]>(query.eq("guest_session_id", guest.id)) : [];
+  const guest = await resolveGuestCredential(cookieStore.get(GUEST_COOKIE_NAME)?.value, client);
+  const query = client.from("play_runs").select("id,question_set_id,status,current_position").neq("status", "abandoned");
+  const [rawUserRuns, rawGuestRuns] = await Promise.all([
+    user ? requireData<DirectRunSummary[]>(query.eq("user_id", user.id).eq("aggregate_eligible", true)) : [],
+    guest ? requireData<DirectRunSummary[]>(client.from("play_runs").select("id,question_set_id,status,current_position")
+      .eq("guest_session_id", guest.id).neq("status", "abandoned")) : [],
+  ]);
+  const [userRuns, guestRuns] = await Promise.all([
+    discardUnrenderableCompletedRuns(client, rawUserRuns),
+    discardUnrenderableCompletedRuns(client, rawGuestRuns),
+  ]);
+  const runs = [...guestRuns, ...userRuns.filter((run) => run.status === "completed" || run.current_position === 10)];
   const bySet = new Map(runs.map((run) => [run.question_set_id, run]));
   return (
     <AppShell currentSection="results">
@@ -71,8 +73,10 @@ export default async function ResultsPage() {
                   <span className={styles.resultsModeShade} aria-hidden="true" />
                   <div className={styles.resultsModeContent}>
                     <span className={styles.resultsModeStatus} data-state={state}>{status}</span>
-                    <h2>{set.title}</h2>
-                    <p>{description}</p>
+                    <div className={styles.resultsModeCopy}>
+                      <h2>{set.title}</h2>
+                      <p>{description}</p>
+                    </div>
                     <strong>{action} <span aria-hidden="true">→</span></strong>
                   </div>
                 </>
