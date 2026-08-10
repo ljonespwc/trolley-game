@@ -23,17 +23,17 @@ export function InvitationForm({ error, idempotencyKey, setSlug, token }: {
       <input name="idempotencyKey" type="hidden" value={idempotencyKey} />
 
       <fieldset className={styles.invitationChannels}>
-        <legend>How should we invite them?</legend>
+        <legend>How should we invite this person?</legend>
         <div>
           <label>
             <input checked={channel === "claimable_link"} name="channel" onChange={() => setChannel("claimable_link")} type="radio" value="claimable_link" />
             <LinkSimple aria-hidden="true" size={34} weight="duotone" />
-            <span><strong>Private link</strong><small>Copy it and send it yourself.</small></span>
+            <span><strong>Private link</strong><small>Send it to one person yourself.</small></span>
           </label>
           <label>
             <input aria-label="Send by email" checked={emailInvite} name="channel" onChange={() => setChannel("email")} type="radio" value="email" />
             <EnvelopeSimple aria-hidden="true" size={34} weight="duotone" />
-            <span><strong>Email invite</strong><small>We’ll send it directly to them.</small></span>
+            <span><strong>Email invite</strong><small>We’ll send it to one person.</small></span>
           </label>
         </div>
       </fieldset>
@@ -41,7 +41,7 @@ export function InvitationForm({ error, idempotencyKey, setSlug, token }: {
       {emailInvite ? (
         <label className={styles.invitationField}>Their email
           <input autoComplete="email" maxLength={254} name="email" required type="email" />
-          <span>Private and used only to deliver this invitation.</span>
+          <span>This one-person invitation works only with this email address.</span>
         </label>
       ) : <input name="email" type="hidden" value="" />}
 
@@ -55,7 +55,7 @@ export function InvitationForm({ error, idempotencyKey, setSlug, token }: {
       </section>
 
       {!emailInvite && (
-        <p className={styles.invitationLinkNote}><strong>Send the link directly.</strong> Anyone with it can claim it. It expires in 7 days and can be revoked until claimed.</p>
+        <p className={styles.invitationLinkNote}><strong>This link is for one person.</strong> The first person to accept it gets the invitation. It expires in 7 days and can be revoked until claimed.</p>
       )}
 
       {error && <p className={styles.formError} role="alert">{error === "limit" ? "Invitation limit reached. Revoke or wait for an existing invitation." : "The invitation could not be created. Check the fields and try again."}</p>}

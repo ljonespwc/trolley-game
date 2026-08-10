@@ -3,8 +3,8 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.9 (player comparisons integrated into Personal results)
-**Date:** August 9, 2026
+**Version:** 1.12 (owner-visible invitation identity)
+**Date:** August 10, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
 **Working tagline:** Can AI predict your choices?
@@ -28,6 +28,12 @@ Version 1.6 simplifies invitation creation by removing owner-authored recipient 
 Version 1.7 makes both AI checkpoint boundaries visible. Immediately after the fourth warm-up and after the fifth dilemma reveal, a compact translucent locking interstitial appears while the real server-side prediction batch runs. It remains visible for a short deliberate beat and, if the provider takes longer, until the batch succeeds or fails; it never claims that predictions are sealed before the server records that outcome.
 
 Version 1.8 removes the age attestation and both blocking direct-mode entry screens. An unplayed mode card starts its bound run immediately. The current warm-up-bank version is completed once and reused across modes; when it is already complete, the selected mode opens on the visible AI-locking checkpoint and then proceeds to dilemma 1. Content warnings remain on the title-screen mode cards.
+
+Version 1.10 keeps the verified account surface deliberately small during early demand validation. Account shows the signed-in identity, the optional friend-result email preference, and sign-out. Self-service data export and account-deletion screens are deferred until a public-launch privacy and legal review establishes the required controls; dormant database deletion machinery is not a player-facing V1 feature.
+
+Version 1.11 gives email and private-link creation one consistent owner destination: **Your Circle**. The creation confirmation changes by channel, but both paths show the same mode-specific invitation list, plain-language lifecycle status, valid recovery actions, and Circle-completion progress. The private-link route remains tokenized so the link can be copied again without storing its raw token; that security detail does not create a second player-facing dashboard.
+
+Version 1.12 makes multiple invitations distinguishable without collecting new identity metadata. On the authenticated owner’s **Your Circle** screen, an email invitation shows the recipient address the owner entered; after acceptance, the verified player’s display name becomes the primary identity and the address remains secondary. A private link remains generically labeled until claimed, then shows the verified claimant’s display name. Other Circle members never see these addresses or identities.
 
 ---
 
@@ -289,7 +295,7 @@ These records must never be combined.
 ### 7.4 Circle-owner journey
 
 1. The first sent invitation creates the user’s Personal Circle for the completed mode/question-set version if one does not already exist.
-2. The Circle screen shows honest channel-aware progress. Email rows may show `Sending`, `Sent`, `Delivered`, `Accepted`, `Started`, or `Completed`; claimable-link rows may show `Ready to share`, the local action receipt `Link copied` or `Share sheet completed`, then `Claimed`, `Started`, or `Completed`. Terminal failure, decline, revocation, and expiry states remain explicit.
+2. The Circle screen shows honest channel-aware progress. Email rows show the recipient address to the authenticated owner and may show `Sending`, `Sent`, `Delivered`, `Accepted`, `Started`, or `Completed`; claimable-link rows remain generic until claimed and may show `Ready to share`, the local action receipt `Link copied` or `Share sheet completed`, then the verified claimant’s display name with `Claimed`, `Started`, or `Completed`. Terminal failure, decline, revocation, and expiry states remain explicit.
 3. The owner may invite more people. Each invitation clearly says it joins **Lance’s [High Stakes or Social Stakes] Circle** and that the recipient will play that same mode.
 4. One completed predictor unlocks the named Pair result.
 5. Three completed predictors unlock the Circle aggregate panel.
@@ -327,9 +333,11 @@ High Stakes and Social Stakes Circles are separate even when they have the same 
 | `/auth/confirm` | Prefetch-safe passwordless confirmation | Public |
 | `/results/[setSlug]` | Player’s Personal result and eligible player comparisons for one mode/question-set version | Guest owner or authenticated owner |
 | `/pair/[pairId]` | Named direct pair result | Pair participants only |
-| `/circle/[circleId]` | Circle roster/status and aggregate result | Owner and accepted members |
-| `/circles` | Your Circle and Circles you’re in | Authenticated |
-| `/settings` | Display name, sharing consent, email preferences, deletion | Authenticated |
+| `/invite/share/[token]` | Private-link-ready state inside the owner’s unified Your Circle experience | Authenticated owner with token |
+| `/circle/[setSlug]` | Mode-specific Your Circle invitation management and completion progress | Authenticated owner |
+| `/circle/view/[circleId]` | Aggregate Circle result for an owner or accepted member | Owner and accepted members |
+| `/circles` | Mode gateway into Your Circle | Authenticated |
+| `/account` | Signed-in identity, optional result-email preference, and sign-out | Authenticated |
 | `/privacy` | Plain-language privacy explanation | Public |
 | `/terms` | Terms and entertainment framing | Public |
 | `/unsubscribe/[token]` | Transactional optional-notice preference | Signed token |
@@ -523,16 +531,16 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-060` Duplicate live email invitations to the same normalized email and Circle are blocked; the UI offers the eligible reminder when allowed instead.
 - `FR-061` The invitation email must identify the inviter by their chosen display name, explain why the recipient was chosen, state the time commitment, and link to privacy information.
 - `FR-062` The inviter never sees whether an email was opened or how often the page was viewed.
-- `FR-063` An email invitation requires only the recipient email plus the inviter disclosure acceptance. Trolley does not collect an owner-authored recipient label or relationship category.
+- `FR-063` An email invitation requires only the recipient email plus the inviter disclosure acceptance. Trolley does not collect an owner-authored recipient label or relationship category. The authenticated Circle owner sees the address they entered on the invitation row; after acceptance, the verified display name is primary and the address remains secondary.
 - `FR-064` A claimable link requires no recipient email or owner-authored identity metadata at creation. After claim, the claimant's verified account is bound to the invitation and their display name is the identity shown in Circle and Pair surfaces.
 - `FR-065` A subject may have at most three unclaimed, live claimable links at once. Each link is single-use, individually revocable, and visibly shows its expiry.
 - `FR-066` First successful verified acceptance wins a claimable-link race atomically. Later attempts see **“This challenge has already been claimed.”** and no subject data.
-- `FR-067` The claimable-link creation screen states: **“Anyone with this link can claim it. Send it directly to the person you intend. It expires in 7 days and can be revoked until claimed.”**
+- `FR-067` The claimable-link creation screen states: **“This link is for one person. The first person to accept it gets the invitation. It expires in 7 days and can be revoked until claimed.”**
 - `FR-068` Claimable-link acceptance does not require owner approval. Once claimed, the owner sees the verified user’s display name and can remove them under the ordinary Circle rules.
 - `FR-069` On supported devices, the primary post-result action for a claimable link opens the native share sheet; fallback actions are **Copy private link** and **Send by email**.
 - `FR-091` A copied link proves only that Trolley wrote a URL to the clipboard. A resolved native Web Share action proves only that the share sheet completed. Neither action permits copy such as **Delivered**, **Received**, **Accepted**, or **Your friend has it**.
 - `FR-092` Email transport status is modeled separately as `queued`, `sending`, `sent`, `delivered`, `retrying`, `failed`, `bounced`, or `complained`. Delivery may be displayed when confirmed by the provider, but open/read status is neither tracked nor implied.
-- `FR-093` The invitation dashboard derives channel-aware labels from lifecycle, delivery, and share-action evidence. Generic **Shared** is not used when the only evidence is **Link copied** or **Share sheet completed**.
+- `FR-093` Email and claimable-link creation both land in one mode-specific **Your Circle** experience. It derives channel-aware labels from lifecycle, delivery, and share-action evidence; generic **Shared** is not used when the only evidence is **Link copied** or **Share sheet completed**.
 - `FR-094` `claimed` means a verified eligible account accepted and became bound to the invitation. `started` means that account reached the first actionable invited round. Neither email delivery nor opening a safe preview advances either state.
 - `FR-095` The real social payoff unlocks only when the invited player completes the required ten friend predictions and canonical self run for the exact set. Creating, sending, copying, or opening an invitation unlocks no extra result, vote weight, point, badge, or artificial reward.
 - `FR-096` A claimable-link share action and an email delivery event are retained as honest operational/analytics evidence even when the recipient never claims the invitation; they do not change the canonical lifecycle.
@@ -557,7 +565,7 @@ It does not include chat, presence, open rates, social graphs, public Circle/res
 - `FR-081` Only the owner can send invitations into their Personal Circle in V1.
 - `FR-082` A user may be a member of any number of other circles.
 - `FR-083` Circle membership is never transitive and circles never merge automatically.
-- `FR-084` Joining Lance’s Circle does not reveal the identities, emails, named answers, or pair results of other members by default.
+- `FR-084` Joining Lance’s Circle does not reveal the identities, emails, named answers, or pair results of other members by default. Owner-only invitation management may show Lance the recipient address Lance entered and the verified claimant’s display name.
 - `FR-085` One completed member unlocks that member’s named Pair result with the subject.
 - `FR-086` Three completed predictors unlock circle-level aggregates. The subject is not counted as a predictor.
 - `FR-087` Five completed predictors unlock question-level human consensus observations; only statistically/factually true observations may render.
@@ -895,15 +903,13 @@ Do not send a separate milestone email for the same completion. The email must n
 - Store dilemma timing and provisional-change evidence only as required by `FR-039` and `FR-046`–`FR-049`. Valid direct self-answer durations may support the player’s own factual Personal timing note. Combined invited-round durations and provisional changes are internal product-analysis data only in V1; they are not exposed to another player, a Circle, the public, or the AI prediction prompt.
 - Logs must redact email addresses, auth tokens, invite tokens, and raw answer payloads where not operationally necessary.
 
-### 13.4 Retention and deletion
+### 13.4 Retention
 
 - Pending/declined/revoked/expired invitation records and delivery metadata: delete or irreversibly anonymize 90 days after terminal state.
 - Unclaimed guest sessions and answers: delete after 30 days.
-- Verified gameplay and Circle data: retain until account deletion or product-wide retention policy change with notice.
+- Verified gameplay and Circle data: retain until a product-wide retention policy change with notice.
 - Raw transactional email events: retain 90 days; aggregate delivery counts may remain.
-- Account deletion: immediately revoke sessions and remove access; complete deletion/anonymization of personal and pair-linked data within 30 days.
-- When a subject deletes their account, their Circle and personal AI predictions are deleted; other users’ own self answers remain de-identified in aggregate.
-- When a predictor deletes their account, their friend predictions are removed from Pair and Circle results; their own self answers may remain only as de-identified aggregate rows if legally and technically appropriate and disclosed.
+- The local demand-validation build does not expose self-service export or account deletion. Required data-rights controls must be decided through qualified privacy/legal review before public launch.
 
 ### 13.5 Safety and reporting
 
@@ -2005,7 +2011,7 @@ and the stricter completed-player reproduction rate measured from invitation anc
 ### 25.5 Privacy and compliance readiness
 
 - `NFR-040` Publish plain-language Terms and Privacy pages before collecting production emails.
-- `NFR-041` Provide data export and deletion request paths.
+- `NFR-041` **Post-pilot:** provide any data export or deletion paths required by the approved public-launch privacy policy and operating jurisdictions.
 - `NFR-042` Document subprocessors and data regions before launch.
 - `NFR-043` Do not collect date of birth or an age attestation for gameplay eligibility.
 - `NFR-044` Complete a jurisdiction-appropriate privacy/legal review before public marketing; this PRD is product design, not legal advice.
@@ -2226,7 +2232,7 @@ V1 is not ready until all are true:
 - [ ] Result text comes only from approved deterministic rules.
 - [ ] Player comparisons respect the 20-answer threshold and exact mode/version scope.
 - [ ] One-reminder and invitation rate limits work under concurrency.
-- [ ] Age confirmation, privacy, terms, data export, deletion, and abuse paths exist.
+- [ ] Privacy, terms, and abuse paths exist; public-launch data-rights controls remain gated on qualified privacy/legal review.
 - [ ] RLS/authorization test matrix passes with no cross-circle leaks.
 - [ ] Core E2E, accessibility, browser, load, backup, and recovery checks pass.
 - [ ] Production domain, sending domain, SPF, DKIM, DMARC, monitoring, alerts, and rollback controls are verified.

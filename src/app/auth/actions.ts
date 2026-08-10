@@ -111,17 +111,3 @@ export async function signOutAction(): Promise<never> {
   await auth.auth.signOut({ scope: "local" });
   redirect("/");
 }
-
-export async function requestDeletionAction(): Promise<never> {
-  await assertSameOrigin();
-  const user = await getVerifiedUser();
-  if (!user) redirect("/sign-in");
-  const service = createServiceClient();
-  const existing = await service.from("account_deletion_jobs").select("id").eq("user_id", user.id)
-    .in("status", ["requested", "processing"]).maybeSingle();
-  if (!existing.data) await requireData(service.from("account_deletion_jobs").insert({ user_id: user.id }).select("id").single());
-  await service.from("profiles").update({ deleted_at: new Date().toISOString(), transactional_result_emails: false }).eq("user_id", user.id);
-  const auth = await createAuthServerClient();
-  await auth.auth.signOut({ scope: "global" });
-  redirect("/support?deletion=requested");
-}

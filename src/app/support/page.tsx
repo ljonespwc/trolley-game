@@ -4,12 +4,11 @@ import { reportAbuseAction } from "./actions";
 
 export const metadata = { title: "Support and abuse reporting" };
 
-export default async function SupportPage({ searchParams }: { searchParams: Promise<{ reported?: string; deletion?: string; error?: string }> }) {
+export default async function SupportPage({ searchParams }: { searchParams: Promise<{ reported?: string; error?: string }> }) {
   const query = await searchParams;
   return <AppShell><main className={styles.page}><section className={styles.factualResult} aria-labelledby="support-title">
     <header className={styles.resultHeader}><p className={styles.eyebrow}>Support and safety</p><h1 id="support-title">Report a problem without retelling private answers.</h1><p>Choose the closest category. Trolley does not ask for an open-text account of your choices or another player.</p></header>
     {query.reported && <p role="status">Report recorded for protected review.</p>}
-    {query.deletion && <p role="status">Deletion request recorded. Your sessions were revoked and protected processing is queued.</p>}
     {query.error && <p className={styles.formError} role="alert">The request could not be recorded. Try again from the invitation or while signed in.</p>}
     <form action={reportAbuseAction}>
       <input name="token" type="hidden" value="" />

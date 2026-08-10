@@ -19,15 +19,15 @@ function PasswordlessForm({ error, invitationFlow, nextPath }: {
 }) {
   return (
     <>
-      <form action={requestPasswordlessAction} className={invitationFlow ? styles.inviteAuthForm : undefined}>
+      <form action={requestPasswordlessAction} className={styles.inviteAuthForm}>
         <input name="nextPath" type="hidden" value={nextPath} />
         <label className={styles.fieldLabel}>Display name
           <input autoComplete="nickname" maxLength={40} minLength={1} name="displayName" required />
-          <span>{invitationFlow ? "What your friend will see. A real name isn’t required." : "1–40 characters. A real name is not required."}</span>
+          <span>{invitationFlow ? "What your friend will see. A real name isn’t required." : "What you’ll see in the game. A real name isn’t required."}</span>
         </label>
         <label className={styles.fieldLabel}>Email
           <input autoComplete="email" inputMode="email" maxLength={254} name="email" required type="email" />
-          <span>{invitationFlow ? "Private. Used for your code and invitation updates." : "Used for identity, security, requested notifications, and private invitations—not marketing."}</span>
+          <span>{invitationFlow ? "Private. Used for your code and invitation updates." : "Private. Used for your code, saved games, and invitation updates."}</span>
         </label>
         {error && <p className={styles.formError} role="alert">{error === "send" ? "The code could not be sent. Try again shortly." : "Check the name and email, then try again."}</p>}
         <button className={styles.primaryAction} type="submit">Send my code</button>
@@ -75,15 +75,30 @@ export default async function SignInPage({ searchParams }: {
   }
 
   return (
-    <AppShell currentSection="account">
+    <AppShell hideNavigation>
       <main className={styles.page}>
-        <section className={styles.centeredPanel} aria-labelledby="sign-in-title">
-          <p className={styles.eyebrow}>{hasGuest ? "Keep this game" : "Passwordless sign in"}</p>
-          <h1 id="sign-in-title">One code. No password.</h1>
-          <p>{hasGuest
-            ? "Verify an email to claim this browser’s game and open it on another device. Your earlier account answers win if the same set already exists."
-            : "We’ll send a six-digit code. The email link only opens a confirmation screen and cannot sign you in by itself."}</p>
-          <PasswordlessForm error={query.error} invitationFlow={false} nextPath={nextPath} />
+        <section className={styles.inviteAuth} aria-labelledby="sign-in-title">
+          <div className={styles.inviteAuthIntro}>
+            <h1 id="sign-in-title">{hasGuest ? <>Save your <em>game.</em></> : <>Let’s get you <em>in.</em></>}</h1>
+            <p>{hasGuest
+              ? "Keep your decisions, results, and invitations connected to you—even on another device."
+              : "Open your saved games, results, and private challenges with one email code."}</p>
+            <ol className={styles.inviteAuthSteps} aria-label="How saving your game works">
+              <li><NumberCircleOne aria-hidden="true" size={36} weight="duotone" /><span><strong>Get your code</strong><small>Six digits by email. No password.</small></span></li>
+              <li><NumberCircleTwo aria-hidden="true" size={36} weight="duotone" /><span><strong>{hasGuest ? "Keep this game" : "Open your games"}</strong><small>{hasGuest ? "Save the progress already in this browser." : "Return to your saved decisions and results."}</small></span></li>
+              <li><NumberCircleThree aria-hidden="true" size={36} weight="duotone" /><span><strong>Come back anywhere</strong><small>Use the same email on another device.</small></span></li>
+            </ol>
+          </div>
+          <div className={styles.inviteAuthPanel}>
+            <div className={styles.inviteAuthPanelHeading}>
+              <EnvelopeSimple aria-hidden="true" size={50} weight="duotone" />
+              <h2>Get your code.</h2>
+            </div>
+            <p>{hasGuest
+              ? "Enter your name and email. We’ll connect this browser’s game to your account."
+              : "Enter your name and email. We’ll send the code that opens your account."}</p>
+            <PasswordlessForm error={query.error} invitationFlow={false} nextPath={nextPath} />
+          </div>
         </section>
       </main>
     </AppShell>

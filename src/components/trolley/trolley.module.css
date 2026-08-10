@@ -524,6 +524,178 @@ button.homeModeCard {
   transform: translateX(0.3rem);
 }
 
+.resultsPage {
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.resultsGateway {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.resultsGatewayHeader {
+  display: grid;
+  max-width: 55rem;
+  gap: 1.2rem;
+}
+
+.resultsGatewayHeader h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 7.5vw, 6.8rem);
+  font-weight: 950;
+  letter-spacing: -0.075em;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+.resultsGatewayHeader h1 em {
+  color: var(--coral-400);
+  font-style: normal;
+}
+
+.resultsGatewayHeader p {
+  max-width: 43rem;
+  margin: 0;
+  color: var(--paper-200);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.resultsModeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.resultsModeForm {
+  display: contents;
+}
+
+.resultsModeCard {
+  position: relative;
+  display: grid;
+  min-height: clamp(24rem, 39vw, 29rem);
+  align-content: end;
+  overflow: hidden;
+  border: 1px solid rgb(255 249 235 / 22%);
+  border-radius: 1.5rem;
+  padding: 0;
+  color: var(--paper-50);
+  background: #071a2b;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.resultsModeImage {
+  z-index: -3;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 300ms ease;
+}
+
+.resultsModeShade {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgb(3 12 23 / 97%) 0%, rgb(3 12 23 / 78%) 44%, rgb(3 12 23 / 8%) 82%),
+    linear-gradient(90deg, rgb(3 12 23 / 42%), transparent 70%);
+}
+
+.resultsHighMode {
+  background: #28121d;
+}
+
+.resultsSocialMode {
+  background: #0b3240;
+}
+
+.resultsModeContent {
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  text-shadow: 0 2px 1rem rgb(0 0 0 / 72%);
+}
+
+.resultsModeStatus {
+  justify-self: start;
+  border: 1px solid rgb(255 249 235 / 28%);
+  border-radius: 999px;
+  padding: 0.4rem 0.65rem;
+  color: var(--paper-100);
+  background: rgb(3 12 23 / 44%);
+  font-size: 0.75rem;
+  font-weight: 850;
+}
+
+.resultsModeStatus[data-state="complete"] {
+  border-color: rgb(112 232 241 / 54%);
+  color: var(--cyan-300);
+}
+
+.resultsModeStatus[data-state="progress"] {
+  border-color: rgb(255 205 87 / 54%);
+  color: var(--amber-300);
+}
+
+.resultsModeCard h2 {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.3rem);
+  font-weight: 950;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.resultsModeCard p {
+  max-width: 32rem;
+  min-height: 3rem;
+  margin: 0;
+  color: var(--paper-100);
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.5;
+}
+
+.resultsModeCard strong {
+  display: inline-flex;
+  margin-top: 0.65rem;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  letter-spacing: -0.025em;
+}
+
+.resultsModeCard strong span {
+  color: var(--amber-300);
+  font-size: 1.55rem;
+  transition: transform 180ms ease;
+}
+
+.resultsModeCard:hover {
+  border-color: var(--paper-50);
+  box-shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 25%);
+  transform: translateY(-4px);
+}
+
+.resultsModeCard:hover .resultsModeImage {
+  transform: scale(1.025);
+}
+
+.resultsModeCard:hover strong span {
+  transform: translateX(0.3rem);
+}
+
+.resultsModeCard:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
 .homeSteps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1190,6 +1362,165 @@ button.homeModeCard {
   margin: 0.65rem 0 0;
 }
 
+.accountPage {
+  padding-top: clamp(2.5rem, 7vw, 5.5rem);
+}
+
+.accountSettings {
+  width: min(46rem, 100%);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line-subtle);
+  border-radius: 1.5rem;
+  background: #082338;
+  box-shadow: 0 2rem 6rem rgb(0 0 0 / 24%);
+}
+
+.accountSettingsHeader {
+  padding: clamp(2rem, 5vw, 3.25rem);
+  color: #122337;
+  background: #f5e8ca;
+}
+
+.accountSettingsHeader h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 950;
+  letter-spacing: -0.065em;
+  line-height: 0.92;
+}
+
+.accountSettingsHeader h1 em {
+  color: #e64539;
+  font-style: normal;
+}
+
+.accountSettingsHeader p {
+  margin: 0;
+  color: #425167;
+  line-height: 1.5;
+}
+
+.accountSettingsHeader strong {
+  color: #21344a;
+  overflow-wrap: anywhere;
+}
+
+.accountIdentityLine {
+  display: flex;
+  margin-top: 1rem;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.accountIdentityLine button {
+  border: 0;
+  padding: 0;
+  color: #a52e29;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 850;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2rem;
+}
+
+.accountIdentityLine button:hover {
+  color: #d24538;
+}
+
+.accountSettingsBody {
+  display: grid;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.accountNotificationForm {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  width: min(36rem, 100%);
+  margin: 0 auto;
+  column-gap: 0.8rem;
+  row-gap: 1.15rem;
+}
+
+.accountSettingHeading {
+  display: contents;
+}
+
+.accountSettingHeading > svg {
+  align-self: center;
+  color: var(--cyan-300);
+}
+
+.accountSettingHeading span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.accountSettingHeading strong {
+  font-size: 1rem;
+}
+
+.accountSettingHeading small {
+  color: var(--paper-300);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.accountCheckbox {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-column: 2;
+  gap: 0.65rem;
+  align-items: start;
+  color: var(--paper-100);
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.accountCheckbox input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0.13rem 0 0;
+  accent-color: var(--amber-300);
+}
+
+.accountPreferenceAction {
+  display: flex;
+  grid-column: 2;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.accountPreferenceAction button {
+  min-height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  color: var(--paper-50);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 850;
+}
+
+.accountPreferenceAction button:hover {
+  border-color: var(--paper-50);
+}
+
+.accountPreferenceAction p {
+  margin: 0;
+  color: var(--paper-300);
+  font-size: 0.82rem;
+}
+
 .verificationCodeFieldset {
   display: grid;
   gap: 0.65rem;
@@ -1284,31 +1615,6 @@ button.homeModeCard {
   color: #21344a;
   font-size: 1.1rem;
   line-height: 1.55;
-}
-
-.invitationContentNote {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.7rem;
-  margin-top: 2rem;
-  border-top: 1px solid rgb(18 35 55 / 18%);
-  padding-top: 1.25rem;
-  color: #425167;
-  font-size: 0.85rem;
-  line-height: 1.45;
-}
-
-.invitationContentNote svg {
-  color: #d24538;
-}
-
-.invitationContentNote span {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.invitationContentNote strong {
-  color: #122337;
 }
 
 .invitationComposerPanel {
@@ -1503,6 +1809,502 @@ button.homeModeCard {
   background: #ffe28f;
   box-shadow: 0 0.8rem 1.75rem rgb(244 201 93 / 18%);
   transform: translateY(-2px);
+}
+
+.circlePage {
+  padding-top: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.circleDashboard {
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line-subtle);
+  border-radius: 1.5rem;
+  background: #071a2b;
+  box-shadow: 0 2rem 6rem rgb(0 0 0 / 24%);
+}
+
+.circleHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+  min-height: 24rem;
+}
+
+.circleHeroCopy {
+  display: grid;
+  align-content: center;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  color: #122337;
+  background: #f5e8ca;
+}
+
+.circleHeroCopy > p:first-child {
+  margin: 0 0 1.1rem;
+  color: #d83931;
+  font-size: 0.76rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.circleHeroCopy h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 7vw, 6rem);
+  font-weight: 950;
+  letter-spacing: -0.07em;
+  line-height: 0.86;
+}
+
+.circleHeroCopy h1 em {
+  color: #e64539;
+  font-style: normal;
+}
+
+.circleHeroCopy > p:last-child {
+  max-width: 34rem;
+  margin: 1.4rem 0 0;
+  color: #294058;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.circleHeroMedia {
+  position: relative;
+  min-height: 22rem;
+  overflow: hidden;
+  background: #10283b;
+}
+
+.circleHeroMedia img {
+  object-fit: cover;
+  filter: brightness(0.72) saturate(0.82);
+  transform: scale(1.03);
+}
+
+.circleHeroMedia > span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(7 26 43 / 24%), rgb(7 26 43 / 2%) 50%, rgb(7 26 43 / 24%));
+}
+
+.circleDashboardBody {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background:
+    radial-gradient(circle at 86% 8%, rgb(112 232 241 / 8%), transparent 24rem),
+    #071a2b;
+}
+
+.circleCreated {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  border: 1px solid rgb(112 232 241 / 34%);
+  border-radius: 1.15rem;
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  background: rgb(112 232 241 / 7%);
+}
+
+.circleCreated > svg {
+  color: var(--cyan-300);
+}
+
+.circleCreatedEmail {
+  border-color: rgb(244 201 93 / 36%);
+  background: rgb(244 201 93 / 8%);
+}
+
+.circleCreatedEmail > svg {
+  color: var(--amber-300);
+}
+
+.circleCreated h2,
+.circleCreated p {
+  margin: 0;
+}
+
+.circleCreated h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.circleCreated > div > p {
+  margin-top: 0.45rem;
+  color: var(--paper-200);
+  line-height: 1.5;
+}
+
+.circleShare {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.circleShareActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.circleShareActions button,
+.circleShareActions a {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  color: var(--paper-50);
+  background: rgb(255 255 255 / 4%);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.circleShareActions .circleSharePrimary {
+  border-color: var(--amber-300);
+  color: var(--ink-950);
+  background: var(--amber-300);
+}
+
+.circleShareActions button:hover,
+.circleShareActions a:hover {
+  border-color: var(--paper-50);
+}
+
+.circleShareActions .circleSharePrimary:hover {
+  border-color: #ffe28f;
+  background: #ffe28f;
+}
+
+.circleShare > p {
+  margin: 0;
+  color: var(--cyan-300);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.circleFlash {
+  border-radius: 0.8rem;
+  padding: 0.8rem 1rem;
+  color: var(--ink-950);
+  background: var(--amber-300);
+  font-weight: 850;
+}
+
+.circleFlash p {
+  margin: 0;
+}
+
+.circleInvitations {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.circleSectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.circleSectionHeading h2,
+.circleSectionHeading p {
+  margin: 0;
+}
+
+.circleSectionHeading h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.circleSectionHeading p {
+  margin-top: 0.45rem;
+  color: var(--paper-300);
+  line-height: 1.45;
+}
+
+.circleInviteAction {
+  display: inline-flex;
+  min-height: 3rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  color: var(--ink-950);
+  background: var(--amber-300);
+  font-size: 0.88rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.circleInviteAction:hover {
+  background: #ffe28f;
+}
+
+.circleInvitationList {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.circleInvitationCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid var(--line-subtle);
+  border-radius: 1rem;
+  padding: 1rem;
+  background: rgb(255 255 255 / 2%);
+}
+
+.circleInvitationActive {
+  border-color: rgb(112 232 241 / 55%);
+  box-shadow: inset 0 0 0 1px rgb(112 232 241 / 16%);
+}
+
+.circleInvitationIcon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: 0.85rem;
+  color: var(--cyan-300);
+  background: rgb(112 232 241 / 9%);
+}
+
+.circleInvitationCopy {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.circleInvitationCopy > div {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.circleInvitationCopy h3,
+.circleInvitationCopy p {
+  margin: 0;
+}
+
+.circleInvitationCopy h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+
+.circleInvitationCopy p {
+  color: var(--paper-200);
+  line-height: 1.4;
+}
+
+.circleInvitationCopy .circleInvitationRecipient {
+  overflow-wrap: anywhere;
+  color: var(--paper-300);
+  font-size: 0.86rem;
+}
+
+.circleInvitationCopy small {
+  color: var(--paper-300);
+  font-size: 0.76rem;
+}
+
+.circleStatus {
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+  padding: 0.28rem 0.55rem;
+  color: var(--paper-200);
+  background: rgb(255 255 255 / 4%);
+  font-size: 0.68rem;
+  font-weight: 950;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.circleStatus[data-tone="ready"],
+.circleStatus[data-tone="active"] {
+  border-color: rgb(244 201 93 / 44%);
+  color: var(--amber-300);
+  background: rgb(244 201 93 / 7%);
+}
+
+.circleStatus[data-tone="complete"] {
+  border-color: rgb(112 232 241 / 44%);
+  color: var(--cyan-300);
+  background: rgb(112 232 241 / 7%);
+}
+
+.circleStatus[data-tone="warning"] {
+  border-color: rgb(255 106 78 / 45%);
+  color: #ff9b86;
+  background: rgb(255 106 78 / 7%);
+}
+
+.circleInvitationActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.circleInvitationActions a,
+.circleInvitationActions button {
+  min-height: 2.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  color: var(--paper-100);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.circleInvitationActions a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.circleInvitationActions a:hover,
+.circleInvitationActions button:hover {
+  border-color: var(--paper-50);
+  color: var(--paper-50);
+}
+
+.circleEmptyState {
+  display: grid;
+  min-height: 13rem;
+  place-items: center;
+  align-content: center;
+  border: 1px solid var(--line-subtle);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  color: var(--paper-300);
+  text-align: center;
+}
+
+.circleEmptyState svg {
+  color: var(--cyan-300);
+}
+
+.circleEmptyState h3,
+.circleEmptyState p {
+  margin: 0;
+}
+
+.circleEmptyState h3 {
+  margin-top: 0.65rem;
+  color: var(--paper-50);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.circleEmptyState p {
+  margin-top: 0.35rem;
+}
+
+.circleProgress {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  border-radius: 1.1rem;
+  padding: clamp(1.2rem, 3vw, 1.75rem);
+  color: #122337;
+  background: #f5e8ca;
+}
+
+.circleProgressIcon {
+  display: grid;
+  width: 3.4rem;
+  height: 3.4rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #d24538;
+  background: rgb(210 69 56 / 10%);
+}
+
+.circleProgress > div:nth-child(2) {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.circleProgress p,
+.circleProgress h2 {
+  margin: 0;
+}
+
+.circleProgress > div:nth-child(2) > p:first-child {
+  color: #a52e29;
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.circleProgress h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.circleProgress > div:nth-child(2) > p:last-child {
+  color: #425167;
+  line-height: 1.45;
+}
+
+.circleProgressCount {
+  color: #d24538;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 950;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.circleProgressCount small {
+  color: #6d7887;
+  font-size: 0.38em;
+  letter-spacing: 0;
+}
+
+.circlePrivacyNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--paper-300);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.circlePrivacyNote svg {
+  flex: 0 0 auto;
+  color: var(--cyan-300);
+}
+
+.circlePrivacyNote p {
+  margin: 0;
 }
 
 .playStage {
@@ -2482,6 +3284,11 @@ button.homeModeCard {
   color: var(--amber-300);
 }
 
+.playerVoteComparison span {
+  color: rgb(255 247 228 / 72%);
+  font-weight: 500;
+}
+
 .playerVotePending {
   margin: 0;
   border-top: 1px solid var(--line-subtle);
@@ -2914,12 +3721,21 @@ button.homeModeCard {
   }
 
   .homeModeGrid,
+  .resultsModeGrid,
   .homeSteps {
     grid-template-columns: 1fr;
   }
 
   .homeModeCard {
     min-height: 21rem;
+  }
+
+  .resultsGatewayHeader h1 {
+    font-size: clamp(3.25rem, 15vw, 5rem);
+  }
+
+  .resultsModeCard {
+    min-height: 23rem;
   }
 
   .homeSteps li {
@@ -2964,6 +3780,56 @@ button.homeModeCard {
   .invitationComposer,
   .invitationChannels > div {
     grid-template-columns: 1fr;
+  }
+
+  .circleHero {
+    grid-template-columns: 1fr;
+  }
+
+  .circleHeroMedia {
+    min-height: 13rem;
+    grid-row: 1;
+  }
+
+  .circleHeroMedia > span {
+    background: linear-gradient(0deg, rgb(7 26 43 / 18%), transparent 54%);
+  }
+
+  .circleHeroCopy {
+    grid-row: 2;
+    padding: 2rem 1.5rem;
+  }
+
+  .circleHeroCopy h1 {
+    font-size: clamp(3.25rem, 15vw, 5rem);
+  }
+
+  .circleSectionHeading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .circleInviteAction {
+    width: 100%;
+  }
+
+  .circleInvitationCard {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .circleInvitationActions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .circleProgress {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .circleProgressCount {
+    grid-column: 2;
   }
 
   .modeCard {
@@ -3078,6 +3944,38 @@ button.homeModeCard {
 }
 
 @media (max-width: 480px) {
+  .circleCreated {
+    grid-template-columns: 1fr;
+  }
+
+  .circleShareActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .circleShareActions > * {
+    width: 100%;
+  }
+
+  .circleInvitationCard {
+    grid-template-columns: 1fr;
+  }
+
+  .circleInvitationActions {
+    grid-column: 1;
+    justify-content: stretch;
+  }
+
+  .circleInvitationActions form,
+  .circleInvitationActions a,
+  .circleInvitationActions button {
+    width: 100%;
+  }
+
+  .circleInvitationActions a {
+    justify-content: center;
+  }
+
   .exitGameActions {
     align-items: stretch;
     flex-direction: column;

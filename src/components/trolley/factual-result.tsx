@@ -126,7 +126,7 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
                 <span className={styles.personalDecisionNumber}>{dilemma.order}</span>
                 {playerComparison && chosenPercent !== null ? (
                   <div className={styles.playerVoteComparison}>
-                    <p>Of {new Intl.NumberFormat("en-US").format(playerComparison.eligibleCount)} responses, <strong>{chosenPercent}%</strong> of players chose as you did.</p>
+                    <p><strong>{chosenPercent}%</strong> chose as you did <span>({new Intl.NumberFormat("en-US").format(playerComparison.eligibleCount)} responses)</span></p>
                   </div>
                 ) : null}
               </div>

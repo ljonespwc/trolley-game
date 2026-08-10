@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 
-import { WarningCircle } from "@phosphor-icons/react/dist/ssr";
 import { notFound, redirect } from "next/navigation";
 
 import { AppShell } from "@/components/trolley/app-shell";
@@ -27,7 +26,6 @@ export default async function NewInvitationPage({ params, searchParams }: {
     .eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode]).eq("status", "completed").eq("aggregate_eligible", true).maybeSingle();
   if (!completed.data) redirect(`/play/${set.slug}`);
   const query = await searchParams;
-  const contentNote = `${set.contentNote}${/[.!?]$/.test(set.contentNote) ? "" : "."}`;
 
   return (
     <AppShell hideNavigation>
@@ -36,10 +34,6 @@ export default async function NewInvitationPage({ params, searchParams }: {
           <header className={styles.invitationComposerIntro}>
             <h1 id="invite-title">Pick your <em>person.</em></h1>
             <p>They’ll play your exact {set.title} dilemmas, make their own choices, and try to predict yours.</p>
-            <div className={styles.invitationContentNote}>
-              <WarningCircle aria-hidden="true" size={25} weight="duotone" />
-              <span><strong>Content note</strong>{contentNote}</span>
-            </div>
           </header>
           <div className={styles.invitationComposerPanel}>
             <InvitationForm

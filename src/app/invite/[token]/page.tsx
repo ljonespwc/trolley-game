@@ -22,7 +22,7 @@ export default async function InvitationPage({ params, searchParams }: {
     <header className={styles.resultHeader}><p className={styles.eyebrow}>Private challenge · {preview.modeTitle}</p><h1 id="challenge-title">{preview.subjectName} picked you.</h1>
       <p>You’ll play the same ten {preview.modeTitle} dilemmas and predict what {preview.subjectName} chose. {preview.contentNote}</p></header>
     <div className={styles.unavailableNotice}><strong>What becomes mutual after completion</strong><span>When you both finish, you and {preview.subjectName} will be able to see each other’s ten answers, your prediction of {preview.subjectName}, the AI’s prediction of {preview.subjectName}, and your agreement count.</span></div>
-    <p>About 7 minutes. No right answers. This preview contains no answers, score, recipient email, or Circle roster. The mode cannot be switched inside this invitation.</p>
+    <p>{preview.channel === "email" ? "This invitation is for one person and can be accepted only with the invited email address." : "This link is for one person. The first person to accept it gets the invitation."} About 7 minutes. No right answers. This preview contains no answers, score, recipient email, or Circle roster. The mode cannot be switched inside this invitation.</p>
     {query.error === "wrong_email" && <p className={styles.formError} role="alert">Use the invited email address, or ask {preview.subjectName} for a new invitation. The invited address is not shown here.</p>}
     {isAccepted || query.accepted ? <>
       <div className={styles.unavailableNotice}><strong>Challenge claimed</strong><span>Your verified account is bound to this invitation. Reopening this link returns to the same pairing.</span></div>

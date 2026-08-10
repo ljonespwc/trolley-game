@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -6,7 +7,12 @@ import styles from "@/components/trolley/trolley.module.css";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { getVerifiedUser } from "@/lib/auth/server";
 
-export const metadata = { title: "Your Circles", robots: { index: false, follow: false } };
+export const metadata = { title: "Your Circle", robots: { index: false, follow: false } };
+
+const modeImages = {
+  high_stakes: "/assets/ui/high-stakes-card.png",
+  social_stakes: "/assets/ui/social-stakes-card.png",
+} as const;
 
 export default async function CirclesPage() {
   const user = await getVerifiedUser();
@@ -14,21 +20,28 @@ export default async function CirclesPage() {
 
   return (
     <AppShell currentSection="circle">
-      <main className={styles.page}>
-        <section className={styles.factualResult} aria-labelledby="circles-title">
-          <header className={styles.resultHeader}>
-            <h1 id="circles-title">Your Circles.</h1>
-            <p>Each mode keeps its invitations, completed pairs, and Circle result separate.</p>
+      <main className={`${styles.page} ${styles.resultsPage}`}>
+        <section className={styles.resultsGateway} aria-labelledby="circles-title">
+          <header className={styles.resultsGatewayHeader}>
+            <h1 id="circles-title">Your <em>Circle.</em></h1>
+            <p>Manage invitations and see who has finished each game.</p>
           </header>
-          <div className={styles.modeGrid}>
+          <div className={styles.resultsModeGrid}>
             {CONTENT_CATALOG.questionSets.map((set) => (
-              <article className={styles.modeCard} key={set.slug}>
-                <h2>{set.title}</h2>
-                <p>See invitation progress, completed Pair results, and your private Circle view for this mode.</p>
-                <Link className={styles.secondaryAction} href={`/circle/${set.slug}`}>
-                  Open {set.title} Circle
-                </Link>
-              </article>
+              <Link
+                aria-label={`Open ${set.title} Circle`}
+                className={`${styles.resultsModeCard} ${set.mode === "high_stakes" ? styles.resultsHighMode : styles.resultsSocialMode}`}
+                href={`/circle/${set.slug}`}
+                key={set.slug}
+              >
+                <Image alt="" aria-hidden="true" className={styles.resultsModeImage} fill sizes="(max-width: 720px) calc(100vw - 2rem), 584px" src={modeImages[set.mode]} />
+                <span className={styles.resultsModeShade} aria-hidden="true" />
+                <div className={styles.resultsModeContent}>
+                  <h2>{set.title}</h2>
+                  <p>Manage invitations, see who’s playing, and open finished comparisons.</p>
+                  <strong>Open Circle <span aria-hidden="true">→</span></strong>
+                </div>
+              </Link>
             ))}
           </div>
         </section>

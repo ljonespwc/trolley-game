@@ -53,7 +53,7 @@ describe("complete solo result content", () => {
     expect(html).toContain("try to beat the AI’s 7-of-10 score");
     expect(html).toContain("Invite a Friend");
     expect(text).toContain(set.dilemmas[0].scenario);
-    expect(text).toContain("Of 120 responses, 56% of players chose as you did.");
+    expect(text).toContain("56% chose as you did (120 responses)");
     expect(text).not.toContain("With most players");
     expect(html).toContain("Save Your Results");
     expect(html).toContain("Play Social Stakes");
