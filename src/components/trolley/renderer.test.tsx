@@ -11,22 +11,26 @@ import { ScenarioHeader } from "./scenario-header";
 
 describe("Trolley content renderers", () => {
   it("renders both the public and signed-in global-shell primitives", () => {
-    const signedIn = renderToStaticMarkup(
-      <AppShell accountControl={{ href: "/circles", label: "Circles / Lance" }}><main /></AppShell>,
-    );
+    const account = renderToStaticMarkup(<AppShell currentSection="account"><main /></AppShell>);
     const focused = renderToStaticMarkup(<AppShell minimal><main /></AppShell>);
-    const publicShell = renderToStaticMarkup(<AppShell><main /></AppShell>);
-    const resultsHub = renderToStaticMarkup(<AppShell currentPageLabel="All Results"><main /></AppShell>);
+    const publicShell = renderToStaticMarkup(<AppShell currentSection="play"><main /></AppShell>);
+    const resultsHub = renderToStaticMarkup(<AppShell currentSection="results"><main /></AppShell>);
     const focusedFlow = renderToStaticMarkup(<AppShell hideNavigation><main /></AppShell>);
-    expect(signedIn).toContain("Circles / Lance");
-    expect(signedIn).toContain('href="/circles"');
-    expect(focused).toContain("Playing");
-    expect(focused).not.toContain("/circles");
+    expect(account).toContain("Play");
+    expect(account).toContain("All Results");
+    expect(account).toContain("Circle");
+    expect(account).toContain("Account");
+    expect(account).toContain('href="/circles"');
+    expect(account).toContain('aria-current="page"');
+    expect(focused).toContain("Trolley Game");
+    expect(focused).toContain("Leave");
+    expect(focused).not.toContain("All Results");
+    expect(focused).not.toContain("Circle");
     expect(publicShell).toContain('href="/results"');
     expect(publicShell).toContain("All Results");
     expect(resultsHub).toContain('aria-current="page"');
-    expect(resultsHub).not.toContain('href="/results"');
     expect(focusedFlow).not.toContain("All Results");
+    expect(focusedFlow).not.toContain("Leave game");
   });
 
   it("renders every exact dilemma from both versioned modes with one placeholder contract", () => {
@@ -72,11 +76,12 @@ describe("Trolley content renderers", () => {
   });
 
   it("uses factual progress and mode-labeled result primitives", () => {
-    const progress = renderToStaticMarkup(<Progress current={2} kind="Warm-up" total={4} />);
+    const progress = renderToStaticMarkup(<Progress current={2} kind="Warm-up" modeTitle="Social Stakes" total={4} />);
     const result = renderToStaticMarkup(
       <ResultShell mode="social_stakes" state="below_threshold" title="Humanity" />,
     );
     expect(progress).toContain("Warm-up 2 of 4");
+    expect(progress).toContain("Social Stakes");
     expect(result).toContain("Social Stakes");
     expect(result).toContain("Not enough answers yet.");
   });

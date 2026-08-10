@@ -18,7 +18,7 @@ export default async function ConfirmPage({ searchParams }: {
   const attempt = verifyAuthAttempt((await cookies()).get(AUTH_ATTEMPT_COOKIE)?.value, environment.SUPABASE_SERVICE_ROLE_KEY);
   const invitationFlow = attempt?.nextPath.startsWith("/invite/new/") ?? false;
   return (
-    <AppShell hideNavigation={invitationFlow}>
+    <AppShell currentSection="account" hideNavigation={invitationFlow}>
       <main className={styles.page}>
         <section className={styles.ageGate} aria-labelledby="confirm-title">
           <p className={styles.eyebrow}>{invitationFlow ? "Invite a friend" : "Scanner-safe confirmation"}</p>

@@ -1,42 +1,64 @@
 import Link from "next/link";
 
+import { ExitGameLink } from "./exit-game-link";
 import styles from "./trolley.module.css";
+
+type NavigationSection = "play" | "results" | "circle" | "account";
+
+const NAVIGATION_ITEMS: ReadonlyArray<{
+  href: string;
+  label: string;
+  section: NavigationSection;
+}> = [
+  { href: "/", label: "Play", section: "play" },
+  { href: "/results", label: "All Results", section: "results" },
+  { href: "/circles", label: "Circle", section: "circle" },
+  { href: "/account", label: "Account", section: "account" },
+];
 
 export function AppShell({
   children,
   minimal = false,
-  statusLabel = "Playing",
-  accountControl,
-  currentPageLabel,
+  currentSection,
   hideNavigation = false,
 }: {
   children: React.ReactNode;
   minimal?: boolean;
-  statusLabel?: string;
-  accountControl?: { href: string; label: string };
-  currentPageLabel?: string;
+  currentSection?: NavigationSection;
   hideNavigation?: boolean;
 }) {
+  const wordmark = (
+    <>
+      Trolley Game<span className={styles.wordmarkMark}>.</span>
+    </>
+  );
+
   return (
     <div className={styles.shell}>
-      <header className={styles.siteHeader}>
-        <Link className={styles.wordmark} href="/" aria-label="Trolley home">
-          Trolley<span className={styles.wordmarkMark}>.</span>
-        </Link>
-        {hideNavigation ? null : minimal ? (
-          <span className={styles.accountControl} aria-label={`${statusLabel} has minimized navigation`}>
-            {statusLabel}
-          </span>
-        ) : currentPageLabel ? (
-          <span aria-current="page" className={styles.accountControl}>
-            {currentPageLabel}
-          </span>
-        ) : accountControl ? (
-          <Link className={styles.accountControl} href={accountControl.href}>
-            {accountControl.label}
-          </Link>
+      <header className={`${styles.siteHeader} ${minimal || hideNavigation ? styles.siteHeaderFocused : ""}`}>
+        {minimal || hideNavigation ? (
+          <span className={styles.wordmark}>{wordmark}</span>
         ) : (
-          <Link className={styles.accountControl} href="/results">All Results</Link>
+          <Link className={styles.wordmark} href="/" aria-label="Trolley Game home">
+            {wordmark}
+          </Link>
+        )}
+        {hideNavigation ? null : minimal ? <ExitGameLink /> : (
+          <nav aria-label="Primary navigation" className={styles.primaryNav}>
+            {NAVIGATION_ITEMS.map((item) => {
+              const isCurrent = item.section === currentSection;
+              return (
+                <Link
+                  aria-current={isCurrent ? "page" : undefined}
+                  className={`${styles.primaryNavLink} ${isCurrent ? styles.primaryNavCurrent : ""}`}
+                  href={item.href}
+                  key={item.section}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         )}
       </header>
       {children}

@@ -8,7 +8,7 @@ export const metadata = { title: "AI vs Humanity · Trolley" };
 
 export default function HumanityIndexPage() {
   return (
-    <AppShell>
+    <AppShell currentSection="results">
       <main className={styles.page}>
         <section className={styles.factualResult} aria-labelledby="humanity-index-title">
           <header className={styles.resultHeader}>

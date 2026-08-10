@@ -37,7 +37,6 @@
   color: var(--coral-400);
 }
 
-.accountControl,
 .quietLink {
   color: var(--paper-200);
   font-size: 0.875rem;
@@ -45,10 +44,105 @@
   text-decoration: none;
 }
 
-.accountControl {
+.primaryNav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 1.8rem);
+}
+
+.primaryNavLink,
+.exitGameLink {
+  position: relative;
+  color: var(--paper-300);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.primaryNavLink::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.5rem;
+  left: 0;
+  height: 2px;
+  background: var(--coral-400);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.55);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.primaryNavLink:hover,
+.primaryNavCurrent,
+.exitGameLink:hover {
+  color: var(--paper-50);
+}
+
+.primaryNavCurrent::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.exitGameLink {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--paper-200);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.exitGameDialog {
+  width: min(28rem, calc(100% - 2rem));
+  margin: auto;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 0.55rem 0.85rem;
+  border-radius: 1.25rem;
+  padding: clamp(1.4rem, 4vw, 2rem);
+  background: var(--surface-900);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 45%);
+  color: var(--paper-50);
+}
+
+.exitGameDialog::backdrop {
+  background: rgb(2 12 25 / 72%);
+  backdrop-filter: blur(5px);
+}
+
+.exitGameDialog h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.exitGameDialog p {
+  margin: 1rem 0 0;
+  color: var(--paper-200);
+  line-height: 1.5;
+}
+
+.exitGameActions {
+  display: flex;
+  margin-top: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.exitGameConfirm {
+  display: inline-flex;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  padding: 0.7rem 1rem;
+  align-items: center;
+  justify-content: center;
+  background: var(--coral-400);
+  color: var(--ink-950);
+  font-weight: 900;
+  text-decoration: none;
 }
 
 .page {
@@ -141,7 +235,8 @@
 
 .modeCard:focus-visible,
 .quietLink:focus-visible,
-.accountControl:focus-visible,
+.primaryNavLink:focus-visible,
+.exitGameLink:focus-visible,
 .choiceCard:focus-visible,
 .otherModeLink:focus-visible {
   outline: 3px solid var(--focus);
@@ -221,6 +316,16 @@
 .progress {
   display: grid;
   gap: 0.55rem;
+}
+
+.progressMode {
+  margin: 0;
+  color: var(--paper-200);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .progressLine {
@@ -1309,7 +1414,7 @@
 
 .directChoicePanel .choiceCard {
   min-height: 10rem;
-  align-content: center;
+  align-content: start;
   gap: 0.75rem;
   border-width: 2px;
   border-radius: 0.5rem;
@@ -1321,11 +1426,13 @@
 }
 
 .directChoicePanel .choiceShort {
+  min-height: 1.9em;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.25vw, 2rem);
+  font-size: clamp(1.35rem, 2.05vw, 1.85rem);
   font-weight: 950;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
   line-height: 0.95;
+  text-wrap: balance;
   text-transform: uppercase;
 }
 
@@ -2366,6 +2473,25 @@
 }
 
 @media (max-width: 720px) {
+  .siteHeader:not(.siteHeaderFocused) {
+    min-height: 6.5rem;
+    padding-block: 0.75rem;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .primaryNav {
+    width: 100%;
+    padding-bottom: 0.35rem;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .primaryNavLink {
+    font-size: 0.78rem;
+  }
+
   .modeGrid,
   .warmupGrid,
   .resultGrid,
@@ -2419,6 +2545,10 @@
 
   .directChoicePanel .choiceCard {
     min-height: 8.5rem;
+  }
+
+  .directChoicePanel .choiceShort {
+    min-height: 0;
   }
 
   .directRevealContinue {
@@ -2482,6 +2612,15 @@
 }
 
 @media (max-width: 480px) {
+  .exitGameActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .exitGameActions > * {
+    width: 100%;
+  }
+
   .personalDecisionCard {
     grid-template-columns: 1fr;
   }

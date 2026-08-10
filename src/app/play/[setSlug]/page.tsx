@@ -34,7 +34,7 @@ export default async function PlayPage({
   if (state.kind === "none" || state.kind === "eligible") {
     const query = await searchParams;
     return (
-      <AppShell>
+      <AppShell currentSection="play">
         <main className={styles.page}>
           <AgeGate ageAlreadyConfirmed={state.kind === "eligible"} set={set} showError={query.age === "required"} />
           <OtherModeLink label={other.title} slug={other.slug} />
@@ -45,11 +45,12 @@ export default async function PlayPage({
 
   if (state.kind === "warmup") {
     return (
-      <AppShell minimal statusLabel={set.title}>
+      <AppShell minimal>
         <main className={styles.page}>
           <WarmupFlow
             current={state.current}
             key={state.question.id}
+            modeTitle={set.title}
             optionOrder={state.optionOrder}
             question={state.question}
             runId={state.runId}
@@ -61,7 +62,7 @@ export default async function PlayPage({
 
   if (state.kind === "dilemma") {
     return (
-      <AppShell minimal statusLabel={set.title}>
+      <AppShell minimal>
         <main className={styles.page}>
           <DirectDilemmaFlow
             current={state.current}
@@ -70,6 +71,7 @@ export default async function PlayPage({
             draftSequence={state.draftSequence}
             firstRenderedAt={state.firstRenderedAt}
             key={state.presentationId}
+            modeTitle={set.title}
             optionOrder={state.optionOrder}
             presentationId={state.presentationId}
           />
@@ -80,7 +82,7 @@ export default async function PlayPage({
 
   if (state.kind === "reveal") {
     return (
-      <AppShell minimal statusLabel={set.title}>
+      <AppShell minimal>
         <main className={styles.page}>
           <DirectRoundReveal
             aiConfidence={state.aiConfidence}
@@ -89,6 +91,7 @@ export default async function PlayPage({
             chosenOption={state.chosenOption}
             current={state.current}
             dilemma={state.dilemma}
+            modeTitle={set.title}
             oddsFact={state.oddsFact}
             presentationId={state.presentationId}
             runId={state.runId}
@@ -99,7 +102,7 @@ export default async function PlayPage({
   }
 
   return (
-    <AppShell accountControl={user ? { href: "/account", label: "Account" } : undefined} statusLabel={set.title}>
+    <AppShell currentSection="results">
       <main className={styles.page}>
         <FactualResult answers={state.answers} modeSlug={set.slug} modeTitle={set.title} score={state.score} verified={Boolean(user)} />
       </main>

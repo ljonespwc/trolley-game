@@ -14,7 +14,7 @@ export default async function JoinedCirclePage({ params }: { params: Promise<{ c
   if (!user) redirect(`/sign-in?next=/circle/view/${encodeURIComponent(circleId)}`);
   let result: CircleResultData;
   try { result = await loadCircleResult(circleId, user.id); } catch { notFound(); }
-  return <AppShell accountControl={{ href: "/account", label: "Account" }}>
+  return <AppShell currentSection="circle">
     <main className={styles.page}><CircleResult result={result} /></main>
   </AppShell>;
 }

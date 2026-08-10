@@ -16,7 +16,7 @@ export default async function AccountDataPage({ searchParams }: { searchParams: 
     .eq("user_id", user.id).order("requested_at", { ascending: false }).limit(1).maybeSingle();
   const query = await searchParams;
   return (
-    <AppShell accountControl={{ href: "/account", label: "Account" }}>
+    <AppShell currentSection="account">
       <main className={styles.page}>
         <section className={styles.factualResult} aria-labelledby="data-title">
           <header className={styles.resultHeader}>

@@ -14,7 +14,7 @@ export default async function ShareInvitationPage({ params }: { params: Promise<
   const h = await headers(); const host = h.get("x-forwarded-host") ?? h.get("host") ?? "127.0.0.1:3000";
   const url = `${host.startsWith("localhost") || host.startsWith("127.0.0.1") ? "http" : "https"}://${host}/invite/${token}`;
   const text = `I picked you to prove you know me better than AI does. I played ${preview.modeTitle}, and that’s the mode you’ll play too. Make the same ten choices and predict mine. This private link works once and expires in 7 days.`;
-  return <AppShell accountControl={{ href: `/circle/${preview.setSlug}`, label: "Circle" }}><main className={styles.page}><section className={styles.factualResult}>
+  return <AppShell hideNavigation><main className={styles.page}><section className={styles.factualResult}>
     <header className={styles.resultHeader}><p className={styles.eyebrow}>{preview.modeTitle} · Link created</p><h1>Send it directly.</h1><p>Anyone with this link can claim it. It expires {new Date(preview.expiresAt).toLocaleString()} and can be revoked until claimed.</p></header>
     <PrivateLinkShare invitationId={preview.id} text={text} url={url} />
     <p className={styles.pendingActions}>Copy/share-sheet completion proves only that local action. Trolley will not label it delivered, received, read, claimed, or completed.</p>

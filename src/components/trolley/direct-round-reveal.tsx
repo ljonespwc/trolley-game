@@ -19,7 +19,7 @@ import styles from "./trolley.module.css";
 
 export function DirectRoundReveal({
   current, dilemma, chosenOption, aiPrediction, aiConfidence, aiCorrect, oddsFact,
-  presentationId, runId,
+  modeTitle, presentationId, runId,
 }: {
   current: number;
   dilemma: DilemmaDefinition;
@@ -28,6 +28,7 @@ export function DirectRoundReveal({
   aiConfidence: "low" | "medium" | "high" | null;
   aiCorrect: boolean | null;
   oddsFact: "played_the_odds" | "against_crowd_right" | null;
+  modeTitle: string;
   presentationId: string;
   runId: string;
 }) {
@@ -66,7 +67,7 @@ export function DirectRoundReveal({
 
   return (
     <section className={styles.directPlayStage} aria-labelledby="reveal-title">
-      <Progress current={current} kind="Question" total={10} />
+      <Progress current={current} kind="Question" modeTitle={modeTitle} total={10} />
       <article className={styles.directReveal}>
         <div className={styles.directRevealHero}>
           <header className={styles.directRevealChoice}>

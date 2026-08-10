@@ -27,7 +27,7 @@ export default async function CircleDashboardPage({ params, searchParams }: { pa
     acceptedIds.length ? requireData<Array<{ user_id:string;status:string }>>(service.from("circle_memberships").select("user_id,status").eq("circle_id", circle.data!.id).in("user_id", acceptedIds)) : Promise.resolve([]),
   ]) : [[], [], [], []]; const profileById = new Map(acceptedProfiles.map((profile) => [profile.user_id, profile.display_name])); const membershipById = new Map(memberships.map((membership) => [membership.user_id, membership.status])); const query = await searchParams;
   const circleResult = circle.data ? await loadCircleResult(circle.data.id, user.id) : null;
-  return <AppShell accountControl={{ href: "/account", label: "Account" }}><main className={styles.page}><section className={styles.factualResult}>
+  return <AppShell currentSection="circle"><main className={styles.page}><section className={styles.factualResult}>
     <header className={styles.resultHeader}><p className={styles.eyebrow}>{set.title} · Personal Circle</p><h1>Your private viewpoints.</h1><p>Delivery, local share actions, claim, start, and completion are separate facts. This dashboard never reports email opens.</p></header>
     <div className={styles.resultActions}><Link className={styles.primaryAction} href={`/invite/new/${set.slug}`}>{invites.length ? "Invite someone else" : "Create your first invitation"}</Link><Link className={styles.secondaryAction} href={`/invite/new/${set.slug}`}>Share private link</Link><Link className={styles.secondaryAction} href={`/invite/new/${set.slug}`}>Send by email</Link></div>
     {query.created === "email" && <p role="status">Email invitation created. Its transport status appears below.</p>}

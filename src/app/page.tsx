@@ -6,7 +6,7 @@ import { ProductEvent } from "@/components/trolley/product-event";
 
 export default function Home() {
   return (
-    <AppShell>
+    <AppShell currentSection="play">
       <main className={styles.page}>
         <ProductEvent eventName="landing_viewed" />
         <section className={styles.hero}>

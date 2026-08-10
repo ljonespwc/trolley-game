@@ -23,13 +23,26 @@ type Answer = Readonly<{
   responseMs: number | null;
 }>;
 
+// Persisted timing includes time spent away from a still-open question. Keep that
+// evidence intact, but do not present a long resume gap as active deliberation.
+const MAX_PERSONAL_RESULT_TIMING_MS = 5 * 60 * 1_000;
+
+function isDisplayableTiming(milliseconds: number | null): milliseconds is number {
+  return milliseconds !== null && milliseconds <= MAX_PERSONAL_RESULT_TIMING_MS;
+}
+
 function formatDuration(milliseconds: number) {
   const seconds = Math.round(milliseconds / 100) / 10;
+  if (seconds >= 60) {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.round(seconds % 60);
+    return `${minutes}m ${remainingSeconds}s`;
+  }
   return `${seconds.toFixed(seconds % 1 === 0 ? 0 : 1)} sec`;
 }
 
 export function FactualResult({ answers, modeTitle, modeSlug, score, verified = false }: { answers: readonly Answer[]; modeTitle: string; modeSlug: string; score: PersonalScoreSummary; verified?: boolean }) {
-  const validTiming = answers.filter((answer): answer is Answer & { responseMs: number } => answer.responseMs !== null);
+  const validTiming = answers.filter((answer): answer is Answer & { responseMs: number } => isDisplayableTiming(answer.responseMs));
   const fastest = validTiming.length >= 8
     ? validTiming.reduce((best, answer) => answer.responseMs < best.responseMs ? answer : best)
     : null;
@@ -117,7 +130,7 @@ export function FactualResult({ answers, modeTitle, modeSlug, score, verified = 
                     <strong>Unavailable</strong>
                   )}
                 </div>
-                <span className={styles.personalDecisionTime}>{responseMs === null ? "Timing unavailable" : formatDuration(responseMs)}</span>
+                <span className={styles.personalDecisionTime}>{isDisplayableTiming(responseMs) ? formatDuration(responseMs) : "Timing unavailable"}</span>
               </div>
             </li>
           );

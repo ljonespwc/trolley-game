@@ -18,11 +18,13 @@ import styles from "./trolley.module.css";
 
 export function WarmupFlow({
   current,
+  modeTitle,
   optionOrder,
   question,
   runId,
 }: {
   current: number;
+  modeTitle: string;
   optionOrder: readonly [SemanticOption, SemanticOption];
   question: WarmupQuestion;
   runId: string;
@@ -73,7 +75,7 @@ export function WarmupFlow({
 
   return (
     <section className={styles.playStage} aria-labelledby="warmup-question">
-      <Progress current={current} kind="Warm-up" total={4} />
+      <Progress current={current} kind="Warm-up" modeTitle={modeTitle} total={4} />
       <div className={styles.warmupIntro}>
         <p className={styles.eyebrow}>Give the AI four clues</p>
         <h1 id="warmup-question">{question.prompt}</h1>

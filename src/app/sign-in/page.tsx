@@ -75,7 +75,7 @@ export default async function SignInPage({ searchParams }: {
   }
 
   return (
-    <AppShell>
+    <AppShell currentSection="account">
       <main className={styles.page}>
         <section className={styles.ageGate} aria-labelledby="sign-in-title">
           <p className={styles.eyebrow}>{hasGuest ? "Keep this game" : "Passwordless sign in"}</p>

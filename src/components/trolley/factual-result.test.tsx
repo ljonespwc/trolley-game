@@ -63,4 +63,33 @@ describe("complete solo result content", () => {
     expect(html).toContain("see how well they really know you");
     expect(html).not.toContain("try to beat the AI’s");
   });
+
+  it("does not present time spent away from an open question as decision time", () => {
+    const timings = set.dilemmas.map((dilemma, index) => ({
+      dilemma,
+      finalOption: "A" as const,
+      responseMs: index === 0 ? 799_100 : (index + 1) * 1_000,
+    }));
+    const html = renderToStaticMarkup(
+      <FactualResult answers={timings} modeSlug={set.slug} modeTitle={set.title} score={score(10)} />,
+    );
+    const text = readableText(html);
+
+    expect(text).not.toContain("799.1 sec");
+    expect(text).toContain("Slowest decision 10 sec The Perfect Copy");
+    expect(text).toContain("The Stranger Who Caused It You chose Do nothing AI prediction Right Timing unavailable");
+  });
+
+  it("formats legitimate minute-long decisions as minutes", () => {
+    const timings = set.dilemmas.map((dilemma, index) => ({
+      dilemma,
+      finalOption: "A" as const,
+      responseMs: index === 9 ? 72_400 : (index + 1) * 1_000,
+    }));
+    const html = renderToStaticMarkup(
+      <FactualResult answers={timings} modeSlug={set.slug} modeTitle={set.title} score={score(10)} />,
+    );
+
+    expect(readableText(html)).toContain("Slowest decision 1m 12s The Perfect Copy");
+  });
 });

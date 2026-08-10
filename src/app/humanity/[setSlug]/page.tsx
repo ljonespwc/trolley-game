@@ -17,7 +17,7 @@ export default async function HumanityModePage({ params }: { params: Promise<{ s
   const board = await loadHumanityBoard(setSlug, cookieStore.get(GUEST_COOKIE_NAME)?.value);
   if (!board) notFound();
   return (
-    <AppShell statusLabel={board.modeTitle}>
+    <AppShell currentSection="results">
       <main className={styles.page}><HumanityBoard board={board} /></main>
     </AppShell>
   );

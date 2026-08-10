@@ -16,7 +16,7 @@ export default async function AccountPage() {
   const profile = await requireData<{ display_name: string; transactional_result_emails: boolean }>(createServiceClient().from("profiles")
     .select("display_name,transactional_result_emails").eq("user_id", user.id).single());
   return (
-    <AppShell accountControl={{ href: "/results", label: "All Results" }}>
+    <AppShell currentSection="account">
       <main className={styles.page}>
         <section className={styles.factualResult} aria-labelledby="account-title">
           <header className={styles.resultHeader}>

@@ -31,6 +31,7 @@ export function DirectDilemmaFlow({
   draftOption,
   draftSequence,
   firstRenderedAt,
+  modeTitle,
   optionOrder,
   presentationId,
 }: {
@@ -39,6 +40,7 @@ export function DirectDilemmaFlow({
   draftOption: SemanticOption | null;
   draftSequence: number;
   firstRenderedAt: string | null;
+  modeTitle: string;
   optionOrder: readonly [SemanticOption, SemanticOption];
   presentationId: string;
 }) {
@@ -157,7 +159,7 @@ export function DirectDilemmaFlow({
 
   return (
     <section className={styles.directPlayStage} aria-labelledby="dilemma-title">
-      <Progress current={current} kind="Question" total={10} />
+      <Progress current={current} kind="Question" modeTitle={modeTitle} total={10} />
       <article
         className={`${styles.dilemma} ${styles.directDilemma}`}
         data-dilemma-id={dilemma.id}

@@ -25,7 +25,7 @@ export default async function HumanityDilemmaPage({ params }: {
     : item.publicOutcome === "humanity_surprised" ? "Humanity surprised the AI"
       : "Still gathering answers";
   return (
-    <AppShell statusLabel={board.modeTitle}>
+    <AppShell currentSection="results">
       <main className={styles.page}>
         <section className={styles.factualResult} aria-labelledby="outcome-title">
           <header className={styles.resultHeader}>
