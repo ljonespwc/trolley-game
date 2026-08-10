@@ -17,7 +17,7 @@ const homeCopy = {
     note: "Includes death, medical emergencies, and mortal danger.",
   },
   social_stakes: {
-    description: "The same impossible logic, moved into everyday life. Choose between loyalty, privacy, money, ambition, and the people you care about.",
+    description: "The same impossible logic, moved into everyday life. Weigh loyalty, privacy, money, ambition, and the people you care about.",
     image: "/assets/ui/social-stakes-card.png",
     note: "No death. Still no easy answers.",
   },

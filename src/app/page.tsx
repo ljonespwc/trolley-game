@@ -49,24 +49,24 @@ export default async function Home() {
           <div className={styles.homeHeroCopy}>
             <p className={styles.homeKicker}>The classic thought experiment</p>
             <h1 id="home-title">The Trolley Problem.<br /><em>Now it’s your move.</em></h1>
-            <p>A runaway trolley. Two tracks. No clean answer. Make the impossible choices, then see what AI predicted you’d choose.</p>
+            <p>A runaway trolley. Two tracks. No clean answer. Face the impossible, then see what AI predicted you’d do.</p>
           </div>
         </section>
 
         <section className={styles.homeModes} aria-labelledby="choose-mode-title">
           <div className={styles.homeSectionHeading}>
-            <h2 id="choose-mode-title">How impossible do you want it?</h2>
+            <h2 id="choose-mode-title">Choose what’s at stake.</h2>
           </div>
           <ModeSelector progressByMode={progressByMode} sets={CONTENT_CATALOG.questionSets} />
         </section>
 
         <section className={styles.howItWorks} aria-labelledby="how-it-works-title">
           <div className={styles.homeSectionHeading}>
-            <h2 id="how-it-works-title">Your choices become the game.</h2>
+            <h2 id="how-it-works-title">Your decisions become the game.</h2>
           </div>
           <ol className={styles.homeSteps}>
             <li><span>01</span><strong>Face the problem.</strong><p>Read the scenario. Decide which track you’re willing to take.</p></li>
-            <li><span>02</span><strong>Lock your choices.</strong><p>The AI seals its predictions before you make your calls. Compare notes when you’re done.</p></li>
+            <li><span>02</span><strong>Lock it in.</strong><p>The AI seals its predictions before you commit. Compare notes when you’re done.</p></li>
             <li><span>03</span><strong>Test your friends.</strong><p>Invite one or more friends to make their own choices, and also try to predict yours.</p></li>
           </ol>
         </section>
