@@ -5,6 +5,7 @@ import { CONTENT_CATALOG } from "@/content/catalog";
 
 import { AppShell } from "./app-shell";
 import { DilemmaRenderer } from "./dilemma-renderer";
+import { ModeSelector } from "./mode-selector";
 import { Progress } from "./progress";
 import { ResultShell } from "./result-shell";
 import { ScenarioHeader } from "./scenario-header";
@@ -44,6 +45,24 @@ describe("Trolley content renderers", () => {
     expect(html.every((markup) => markup.includes('data-asset-kind="placeholder"'))).toBe(true);
     expect(html.every((markup) => markup.includes("Illustration in production"))).toBe(true);
     expect(html.some((markup) => markup.includes("/assets/scenarios/"))).toBe(false);
+  });
+
+  it("labels each home mode from the saved run in this browser or account", () => {
+    const html = renderToStaticMarkup(
+      <ModeSelector
+        progressByMode={{
+          high_stakes: { status: "playing", currentPosition: 4 },
+          social_stakes: { status: "completed", currentPosition: 10 },
+        }}
+        sets={CONTENT_CATALOG.questionSets}
+      />,
+    );
+
+    expect(html).toContain("Continue");
+    expect(html).toContain("4 of 10 choices made.");
+    expect(html).toContain("See Results");
+    expect(html).toContain("Your game is complete.");
+    expect(html).not.toContain("Review this mode");
   });
 
   it("keeps each semantic short/full label pair intact when display order changes", () => {

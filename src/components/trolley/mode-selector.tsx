@@ -4,24 +4,66 @@ import type { QuestionSetManifest } from "@/content/types";
 
 import styles from "./trolley.module.css";
 
-export function ModeSelector({ sets }: { sets: readonly QuestionSetManifest[] }) {
+type ModeProgress = Readonly<{
+  status: string;
+  currentPosition: number;
+}>;
+
+const homeCopy = {
+  high_stakes: {
+    description: "Life-and-death dilemmas in the spirit of the original Trolley problem. Decide who—or what—you’re willing to sacrifice when every outcome costs something.",
+    note: "Includes death, medical emergencies, and mortal danger.",
+  },
+  social_stakes: {
+    description: "The same impossible logic, moved into everyday life. Choose between loyalty, privacy, money, ambition, and the people you care about.",
+    note: "No death. Still no easy answers.",
+  },
+} as const;
+
+function actionCopy(progress: ModeProgress | null) {
+  if (!progress) return "Start";
+  if (progress.status === "completed" || progress.currentPosition === 10) return "See Results";
+  return "Continue";
+}
+
+function progressCopy(progress: ModeProgress | null) {
+  if (!progress) return null;
+  if (progress.status === "completed" || progress.currentPosition === 10) return "Your game is complete.";
+  if (progress.currentPosition === 0) return "Your warm-up is in progress.";
+  return `${progress.currentPosition} of 10 choices made.`;
+}
+
+export function ModeSelector({
+  progressByMode,
+  sets,
+}: {
+  progressByMode: Partial<Record<QuestionSetManifest["mode"], ModeProgress | null>>;
+  sets: readonly QuestionSetManifest[];
+}) {
   return (
-    <div className={styles.modeGrid} aria-label="Choose a Trolley mode">
-      {sets.map((set) => (
-        <Link
-          className={`${styles.modeCard} ${set.mode === "high_stakes" ? styles.highMode : styles.socialMode}`}
-          href={`/play/${set.slug}`}
-          key={set.slug}
-        >
-          <div>
-            <p className={styles.modeTag}>{set.mode === "high_stakes" ? "High Stakes" : "Social Stakes"}</p>
-            <h2>{set.title}</h2>
-            <p>{set.framing}</p>
-            <p>{set.contentNote}</p>
-          </div>
-          <span className={styles.modeAction}>Review this mode <span aria-hidden="true">→</span></span>
-        </Link>
-      ))}
+    <div className={styles.homeModeGrid} aria-label="Choose a Trolley mode">
+      {sets.map((set) => {
+        const progress = progressByMode[set.mode] ?? null;
+        const copy = homeCopy[set.mode];
+        const status = progressCopy(progress);
+        return (
+          <Link
+            className={`${styles.homeModeCard} ${set.mode === "high_stakes" ? styles.homeHighMode : styles.homeSocialMode}`}
+            href={`/play/${set.slug}`}
+            key={set.slug}
+          >
+            <div>
+              <h3>{set.title}</h3>
+              <p className={styles.homeModeDescription}>{copy.description}</p>
+              <p className={styles.homeModeNote}>{copy.note}</p>
+            </div>
+            <div className={styles.homeModeFooter}>
+              {status && <small>{status}</small>}
+              <strong>{actionCopy(progress)} <span aria-hidden="true">→</span></strong>
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 }

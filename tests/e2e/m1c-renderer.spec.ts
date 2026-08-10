@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test("landing presents two equal keyboard-accessible mode choices", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Who knows your choices better?");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("The Trolley Problem. Now it’s your move.");
   const modeLinks = page.getByLabel("Choose a Trolley mode").getByRole("link");
   await expect(modeLinks).toHaveCount(2);
   const heights = await modeLinks.evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
