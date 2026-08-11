@@ -1,6 +1,6 @@
 begin;
 
-select plan(30);
+select plan(34);
 
 select ok(not has_function_privilege('anon', 'public.prepare_direct_play(uuid,uuid)', 'EXECUTE'), 'anonymous clients cannot prepare direct play');
 select ok(has_function_privilege('service_role', 'public.lock_direct_self_answer(uuid,uuid,public.semantic_option,timestamptz,integer,uuid)', 'EXECUTE'), 'service role mediates direct locks');
@@ -27,8 +27,8 @@ select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001',
 select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_line_cut_v1', 1, 'B', '71000000-0000-4000-8000-000000000004');
 
 select is((select presentation_count from public.prepare_direct_play('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start))), 10, 'prepare creates ten presentations');
-select is((select count(distinct position)::integer from public.dilemma_presentations), 10, 'all ten positions are unique');
-select is((select count(*)::integer from public.dilemma_presentations where option_order_variant in ('AB', 'BA')), 10, 'every presentation pins a valid option order');
+select is((select count(distinct position)::integer from public.dilemma_presentations where play_run_id = (select play_run_id from m2b_start)), 10, 'all ten positions are unique');
+select is((select count(*)::integer from public.dilemma_presentations where play_run_id = (select play_run_id from m2b_start) and option_order_variant in ('AB', 'BA')), 10, 'every presentation pins a valid option order');
 select is((select status::text from public.play_runs where id = (select play_run_id from m2b_start)), 'playing', 'prepared run is playing');
 
 create temporary table first_presentation as
@@ -49,10 +49,32 @@ select * from public.mark_direct_dilemma_visible(
 select is((select canonical_first_rendered_at from visible_retry), (select canonical_first_rendered_at from first_visible), 'duplicate tab cannot reset the earliest timer');
 select ok((select already_marked from visible_retry), 'later visible mark reports canonical reuse');
 
+create temporary table paused_timer as
+select * from public.set_direct_dilemma_timer_visibility(
+  '61000000-0000-4000-8000-000000000001', (select id from first_presentation), false);
+select pg_sleep(0.1);
+create temporary table still_paused_timer as
+select * from public.set_direct_dilemma_timer_visibility(
+  '61000000-0000-4000-8000-000000000001', (select id from first_presentation), false);
+select ok(
+  abs((select active_elapsed_ms from still_paused_timer) - (select active_elapsed_ms from paused_timer)) < 25,
+  'active decision timing pauses while the document is hidden'
+);
+create temporary table resumed_timer as
+select * from public.set_direct_dilemma_timer_visibility(
+  '61000000-0000-4000-8000-000000000001', (select id from first_presentation), true);
+select ok((select timer_paused_ms >= 75 from public.dilemma_presentations where id = (select id from first_presentation)), 'hidden time is accumulated durably');
+select pg_sleep(0.1);
+create temporary table running_timer as
+select * from public.set_direct_dilemma_timer_visibility(
+  '61000000-0000-4000-8000-000000000001', (select id from first_presentation), true);
+select ok((select active_elapsed_ms from running_timer) > (select active_elapsed_ms from resumed_timer), 'active decision timing resumes when the document is visible');
+select ok((select timer_paused_at is null from public.dilemma_presentations where id = (select id from first_presentation)), 'resuming clears the open pause marker');
+
 select * from public.update_direct_answer_draft(
   '61000000-0000-4000-8000-000000000001', (select id from first_presentation),
   'A', 1, 'direct-draft-v1', '73000000-0000-4000-8000-000000000001');
-select is((select count(*)::integer from public.self_responses), 0, 'a provisional draft creates no canonical answer');
+select is((select count(*)::integer from public.self_responses where play_run_id = (select play_run_id from m2b_start)), 0, 'a provisional draft creates no canonical answer');
 
 create temporary table changed_draft as
 select * from public.update_direct_answer_draft(
@@ -73,17 +95,17 @@ select * from public.lock_direct_self_answer(
   '61000000-0000-4000-8000-000000000001', (select id from first_presentation), 'B',
   (select canonical_first_rendered_at from first_visible), 0,
   '74000000-0000-4000-8000-000000000001');
-select is((select count(*)::integer from public.self_responses), 1, 'explicit lock creates one canonical answer');
-select is((select initial_option::text from public.self_responses), 'A', 'first provisional option is preserved');
-select is((select final_option::text from public.self_responses), 'B', 'final locked option is preserved');
-select is((select selection_change_count from public.self_responses), 1, 'locked answer freezes change evidence');
+select is((select count(*)::integer from public.self_responses where play_run_id = (select play_run_id from m2b_start)), 1, 'explicit lock creates one canonical answer');
+select is((select initial_option::text from public.self_responses where play_run_id = (select play_run_id from m2b_start)), 'A', 'first provisional option is preserved');
+select is((select final_option::text from public.self_responses where play_run_id = (select play_run_id from m2b_start)), 'B', 'final locked option is preserved');
+select is((select selection_change_count from public.self_responses where play_run_id = (select play_run_id from m2b_start)), 1, 'locked answer freezes change evidence');
 select ok((select response_ms is not null from first_lock), 'valid displayed timing is stored from canonical server timestamps');
 
 select * from public.lock_direct_self_answer(
   '61000000-0000-4000-8000-000000000001', (select id from first_presentation), 'B',
   (select canonical_first_rendered_at from first_visible), 0,
   '74000000-0000-4000-8000-000000000001');
-select is((select count(*)::integer from public.self_responses), 1, 'idempotent lock retry creates no duplicate vote');
+select is((select count(*)::integer from public.self_responses where play_run_id = (select play_run_id from m2b_start)), 1, 'idempotent lock retry creates no duplicate vote');
 select throws_ok(
   $$select * from public.update_direct_answer_draft(
     '61000000-0000-4000-8000-000000000001', (select id from first_presentation),
@@ -128,7 +150,7 @@ select * from public.start_guest_play(
   'trolley-warmups-v1', repeat('b', 64), '[]'::jsonb
 );
 select * from public.prepare_direct_play('61000000-0000-4000-8000-000000000001', (select play_run_id from second_mode));
-select is((select count(distinct play_run_id)::integer from public.dilemma_presentations), 2, 'the other mode receives isolated presentations');
+select is((select count(distinct play_run_id)::integer from public.dilemma_presentations where play_run_id in ((select play_run_id from m2b_start),(select play_run_id from second_mode))), 2, 'the other mode receives isolated presentations');
 
 create temporary table other_visible as
 select * from public.mark_direct_dilemma_visible(
@@ -145,7 +167,7 @@ select * from public.lock_direct_self_answer(
   (select id from public.dilemma_presentations where play_run_id = (select play_run_id from second_mode) and position = 1),
   'B', now() - interval '1 day', 0, gen_random_uuid());
 select ok((select response_ms is null from invalid_timing_lock), 'invalid timing becomes null without blocking the answer');
-select is((select count(distinct play_run_id)::integer from public.self_responses), 2, 'answers never cross mode-bound runs');
+select is((select count(distinct play_run_id)::integer from public.self_responses where play_run_id in ((select play_run_id from m2b_start),(select play_run_id from second_mode))), 2, 'answers never cross mode-bound runs');
 
 select * from finish();
 rollback;

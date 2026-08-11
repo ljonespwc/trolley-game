@@ -1,9 +1,9 @@
 # Trolley V1 Product Visual Assets
 
 **Status:** Current local-build visual boundary; final illustration direction deferred
-**Version:** 1.4
-**Date:** August 10, 2026
-**PRD authority:** [Trolley V1 PRD, Version 1.13](trolley-v1-prd.md)
+**Version:** 1.5
+**Date:** August 11, 2026
+**PRD authority:** [Trolley V1 PRD, Version 1.18](trolley-v1-prd.md)
 **Scope:** The playable product and its functional social loop. Marketing artwork and campaign assets are excluded.
 
 ---
@@ -79,7 +79,7 @@ The following are coded product systems and do not require an illustration-style
 | Color and surfaces | Accessible provisional tokens that distinguish modes without implying that one is primary |
 | Choice states | Resting, hover, focus, provisional selection, freely revised selection, lock-ready, locked, unavailable, and revealed |
 | Commitment actions | Disabled/enabled/submitting/confirmed states for **Lock it in**; direct reveal-to-**Next dilemma** transformation |
-| Timers | Calm visible count-up states with accessible static labels; one timer per direct or invited dilemma |
+| Timers | One thirty-second countdown per direct or invited dilemma; yellow-to-red final-ten-second pressure, explicit overtime, hidden-tab pause, static accessible description, and reduced-motion treatment |
 | Result visualizations | Personal trail, threshold-safe player comparisons, private same/different Pair comparison, and unavailable/below-threshold states |
 | Utility icons | One polished existing icon family for email, link, share, lock, warning, settings, navigation, and close |
 | Motion | Framer Motion for staged reveals; CSS for small state changes and ambient effects |
@@ -93,11 +93,11 @@ Five moments should receive deliberate choreography even while placeholder art i
 
 ### 4.1 The question arrives
 
-The header region settles into view, the decision panel becomes actionable, and the thinking timer begins. Motion creates focus without manufacturing urgency.
+The header region settles into view, the decision panel becomes actionable, and the thirty-second clock begins. The final ten seconds intensify from yellow to red; reduced motion removes pulsing, and zero opens overtime without taking control from the player.
 
 ### 4.2 The choice locks
 
-Before commitment, the selected card gains tactile emphasis while remaining unmistakably provisional; moving to the other card should feel immediate and reversible. The enabled lock action becomes inviting through weight, contrast, and restrained motion without urgency. On successful lock, the chosen card gains physical permanence, the unselected card recedes neutrally, and the lock action becomes the reveal's prominent **Next dilemma** control. There is no change countdown or separate correction control.
+Before commitment, the selected card gains tactile emphasis while remaining unmistakably provisional; moving to the other card should feel immediate and reversible. The enabled lock action becomes inviting through weight and contrast while the clock supplies the tension. On successful lock, the chosen card gains physical permanence, the unselected card recedes neutrally, and the lock action becomes the reveal's prominent **Next dilemma** control. There is no separate correction window or control.
 
 ### 4.3 The sealed prediction opens
 
@@ -115,7 +115,7 @@ Framer Motion is preferred for coordinated layout, sequencing, interruption, and
 
 ### 4.6 The combined social round commits
 
-Invited play uses the same complete Personal visual sequence as direct play: warm-ups when needed, AI-lock checkpoints, one scenario, one **What would you do?** choice group, one calm **Thinking time** display, one **Lock it in** action, the invitee’s own AI reveal, and their Personal result. The inviter’s answers stay absent until the completed Pair comparison. Reused current-bank warm-ups and exact-version answers are not shown as extra read-only steps.
+Invited play uses the same complete Personal visual sequence as direct play: warm-ups when needed, AI-lock checkpoints, one scenario, one **What would you do?** choice group, one thirty-second countdown with overtime, one **Lock it in** action, the invitee’s own AI reveal, and their Personal result. The inviter’s answers stay absent until the completed Pair comparison. Reused current-bank warm-ups and exact-version answers are not shown as extra read-only steps.
 
 ## 5. Result visualization system
 

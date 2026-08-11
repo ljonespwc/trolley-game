@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.7
-**Date:** August 10, 2026
+**Version:** 1.8
+**Date:** August 11, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.13](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.18](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---
@@ -223,7 +223,7 @@ The critical path is:
 - Persist provisional direct selections as resumable draft state that never counts as an answer, vote, reveal trigger, or AI input.
 - Let the player switch freely between choice cards while the question remains open; store initial option, final option, selection-change count, optional first-selection timing, final `response_ms`, and validation state.
 - Enable a visually distinct **Lock it in** action only after selection; its first successful idempotent server operation commits the one canonical self answer and prevents later editing.
-- Start the count-up timer only at stable actionable render; keep it running through provisional changes and stop it only on successful explicit lock; never create urgency or affect scoring.
+- Start the thirty-second countdown only at stable actionable render; intensify it from yellow to red during the final ten seconds, enter labeled overtime at zero, keep active timing running through provisional changes, pause while the document is hidden, and stop only on successful explicit lock. Zero never selects, blocks, penalizes, or affects scoring.
 - Make earliest valid timer start and first valid lock win across retries and tabs.
 - Keep option-label pairs intact during randomization, count each canonical answer once within its set, and never reuse an answer across modes.
 
@@ -384,7 +384,7 @@ The critical path is:
 
 - Reuse the direct Personal state machine and components for the invitation's exact mode: current-bank warm-ups, checkpoint A, dilemmas and own-AI reveals, checkpoint B, and Personal result.
 - Persist one provisional self-choice as a resumable draft and allow unrestricted revision while open.
-- Run one visible **Thinking time** counter from stable display through the successful explicit lock.
+- Run the shared thirty-second countdown and overtime display from stable display through the successful explicit lock, preserving hidden-tab pauses and the canonical active duration.
 - Enable **Lock it in** only when a self-choice exists, then atomically commit the canonical answer and duration.
 - Keep the inviter's answers and all Pair evidence private throughout invited play. AI evidence shown during play belongs only to the invited player.
 - If the invited player already completed the exact question-set version, reuse all ten canonical self answers and open the Pair result immediately; never substitute another version or mode.

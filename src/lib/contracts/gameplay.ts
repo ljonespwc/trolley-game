@@ -43,7 +43,18 @@ export const markDilemmaVisibleInputSchema = z.object({
 export const markDilemmaVisibleSuccessSchema = mutationSuccess(z.object({
   presentationId: uuid,
   canonicalFirstRenderedAt: z.iso.datetime(),
+  activeElapsedMs: z.int().nonnegative(),
   alreadyMarked: z.boolean(),
+}).strict());
+
+export const setDilemmaTimerVisibilityInputSchema = z.object({
+  presentationId: uuid,
+  visible: z.boolean(),
+}).strict();
+
+export const setDilemmaTimerVisibilitySuccessSchema = mutationSuccess(z.object({
+  presentationId: uuid,
+  activeElapsedMs: z.int().nonnegative(),
 }).strict());
 
 export const updateSelfAnswerDraftInputSchema = z.object({
@@ -102,6 +113,10 @@ export const gameplayMutationContracts = {
   markDilemmaVisible: {
     input: markDilemmaVisibleInputSchema,
     success: markDilemmaVisibleSuccessSchema,
+  },
+  setDilemmaTimerVisibility: {
+    input: setDilemmaTimerVisibilityInputSchema,
+    success: setDilemmaTimerVisibilitySuccessSchema,
   },
   updateSelfAnswerDraft: {
     input: updateSelfAnswerDraftInputSchema,

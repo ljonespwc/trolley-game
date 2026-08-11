@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   lockSelfAnswerSuccessSchema,
   mutationErrorSchema,
+  setDilemmaTimerVisibilityInputSchema,
   updateSelfAnswerDraftInputSchema,
 } from "./gameplay";
 
@@ -54,5 +55,17 @@ describe("gameplay mutation contracts", () => {
       ok: false,
       error: { code: "CONFLICT", message: "The record changed.", retryable: true },
     }).error.code).toBe("CONFLICT");
+  });
+
+  it("accepts only an explicit timer visibility state", () => {
+    expect(setDilemmaTimerVisibilityInputSchema.parse({
+      presentationId: id,
+      visible: false,
+    }).visible).toBe(false);
+    expect(() => setDilemmaTimerVisibilityInputSchema.parse({
+      presentationId: id,
+      visible: false,
+      elapsedMs: 10,
+    })).toThrow();
   });
 });

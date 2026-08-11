@@ -1,6 +1,6 @@
 begin;
 
-select plan(24);
+select plan(26);
 
 select has_table('public', 'prediction_profile_assignments', 'warm-up assignment table exists');
 select ok(
@@ -49,6 +49,15 @@ select is((select count(*)::integer from public.prediction_profile_assignments p
   where pq.question_type = 'oblique'), 3, 'assignment contains three oblique questions');
 select is((select status::text from public.play_runs where id = (select play_run_id from first_start)), 'warmup', 'new run begins at warm-up');
 
+create temporary table waiting_second_start as
+select * from public.start_guest_play(
+  '60000000-0000-4000-8000-000000000001',
+  '10000000-0000-4000-8000-000000000002',
+  'trolley-warmups-v1', repeat('a', 64), '[]'::jsonb
+);
+
+select is((select status::text from public.play_runs where id = (select play_run_id from waiting_second_start)), 'warmup', 'a second mode selected before warm-up completion waits on the shared profile');
+
 create temporary table response_one as
 select * from public.submit_guest_warmup(
   '60000000-0000-4000-8000-000000000001', (select play_run_id from first_start),
@@ -66,6 +75,7 @@ select * from public.submit_guest_warmup('60000000-0000-4000-8000-000000000001',
 
 select is((select status::text from public.prediction_profiles where id = (select prediction_profile_id from first_start)), 'completed', 'four responses complete the shared profile');
 select is((select status::text from public.play_runs where id = (select play_run_id from first_start)), 'checkpoint', 'completed profile advances the bound run');
+select is((select status::text from public.play_runs where id = (select play_run_id from waiting_second_start)), 'checkpoint', 'completed shared profile advances every waiting mode');
 select throws_ok(
   $$update public.profile_responses set semantic_option = 'B' where id = (select response_id from response_one)$$,
   '55000', 'locked response records are immutable', 'submitted warm-ups cannot be changed'

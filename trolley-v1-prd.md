@@ -3,8 +3,8 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.17 (streamlined invitation start)
-**Date:** August 10, 2026
+**Version:** 1.18 (thirty-second decision countdown)
+**Date:** August 11, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
 **Working tagline:** Can AI predict your choices?
@@ -32,6 +32,8 @@ Version 1.8 removes the age attestation and both blocking direct-mode entry scre
 Version 1.10 keeps the verified account surface deliberately small during early demand validation. Account shows the signed-in identity, the optional friend-result email preference, and sign-out. Self-service data export and account-deletion screens are deferred until a public-launch privacy and legal review establishes the required controls; dormant database deletion machinery is not a player-facing V1 feature.
 
 Version 1.11 gives email and private-link creation one consistent owner destination: **Your Circle**. The creation confirmation changes by channel, but both paths show the same mode-specific invitation list, plain-language lifecycle status, valid recovery actions, and Circle-completion progress. The private-link route remains tokenized so the link can be copied again without storing its raw token; that security detail does not create a second player-facing dashboard.
+
+Version 1.18 replaces the calm count-up on every direct and invited dilemma with a thirty-second decision countdown. The final ten seconds intensify from yellow to red; reaching zero opens clearly labeled overtime and never selects, blocks, penalizes, or scores an answer. Canonical active decision time still begins at stable actionable render and ends only when **Lock it in** succeeds, excludes time while the document is hidden, survives refresh, and remains the duration shown in Personal results.
 
 Version 1.12 makes multiple invitations distinguishable without collecting new identity metadata. On the authenticated owner’s **Your Circle** screen, an email invitation shows the recipient address the owner entered; after acceptance, the verified player’s display name becomes the primary identity and the address remains secondary. A private link remains generically labeled until claimed, then shows the verified claimant’s display name. Other Circle members never see these addresses or identities.
 
@@ -279,7 +281,7 @@ These records must never be combined.
 3. An email recipient confirms the invited email using a prefetch-safe passwordless flow. A private-link recipient verifies an email/account. Back on the invitation page, the primary action is **Start [mode]**; that action atomically binds the verified recipient when needed and opens the correct Personal play state. There is no separate accept-or-decline screen and no owner approval is required.
 4. If the recipient has not completed the current warm-up-bank version, they answer four quick prediction-profile questions. If they have, Trolley reuses that profile without repeating the warm-ups.
 5. The same visible checkpoint-A interstitial requests and seals AI predictions about the recipient before dilemma 1 appears.
-6. The recipient answers the same ten exact-version dilemmas with the direct-player rhythm: freely revisable choice cards, visible **Thinking time**, explicit **Lock it in**, and a reveal of their own choice plus the AI’s already-sealed prediction. Checkpoint B runs after dilemma 5.
+6. The recipient answers the same ten exact-version dilemmas with the direct-player rhythm: freely revisable choice cards, the visible thirty-second decision countdown and overtime state, explicit **Lock it in**, and a reveal of their own choice plus the AI’s already-sealed prediction. Checkpoint B runs after dilemma 5.
 7. The inviter’s answers, the inviter’s AI predictions, aggregate vote splits, and Pair comparison state remain hidden throughout the recipient’s Personal play.
 8. After the tenth reveal, the recipient sees their own complete Personal result, including eligible AI accuracy and player comparisons. A prominent action then opens the private Pair result.
 9. Pair shows the two people’s choices for all ten dilemmas plus a ten-part same/different map. It contains no friend-prediction task, confidence input, AI-versus-friend score, weighted winner, or personality interpretation.
@@ -381,19 +383,21 @@ Direct layout:
 1. Question number and short dilemma title.
 2. One large 16:9 scenario-header region. During the local V1 build it contains a polished, stable placeholder derived from the scenario title/ID and marked as development-only; it does not pretend to be approved illustration. Once final art is approved, the same slot receives one setup-only image with authored alt text. The placeholder or final art never changes with option order.
 3. Beneath the image, a decision panel containing the exact player-facing scenario in no more than three short sentences.
-4. The prompt **What do you do?** beside or immediately above a compact visible count-up labeled **Thinking time**, starting at `0:00` when the actionable question is stably displayed.
+4. The prompt **What do you do?** beside or immediately above a compact visible thirty-second decision countdown, starting at `0:30` when the actionable question is stably displayed.
 5. Two large choice cards. Each card displays a prominent action-first `shortLabel` and a subordinate factual `fullLabel` that states the concrete consequence of that action. The entire card is the interactive control. Tapping a card gives it a clear provisional selected state; the player may switch between cards freely while the screen remains open.
-6. A distinct, visually prominent **Lock it in** action beneath the cards. It is disabled until a card is selected. Pressing it is the only action that commits the answer, stops the timer, and opens the reveal; there is no second countdown, limited change window, or separate change control.
+6. A distinct, visually prominent **Lock it in** action beneath the cards. It is disabled until a card is selected. Pressing it is the only action that commits the answer, stops active timing, and opens the reveal; there is no limited change window or separate change control.
 
 At desktop widths, the default direct-play decision panel places the scenario in a left region and **What do you do?**, the timer, and both choice cards in a right region beneath the shared image. At narrow widths, the scenario, prompt/timer, and choice cards stack in that order. Neither label may be hidden behind hover, tooltip, expansion, or a secondary confirmation screen. Randomizing display order moves the complete short-label/full-label pair; it never separates or rewrites them.
 
-Invited layout uses the same Personal game components as direct play: the same warm-ups when needed, AI-lock checkpoints, scenario, **What would you do?** choice group, **Thinking time**, **Lock it in**, own-choice/AI reveal, and Personal result. Invitation context changes authorization and the post-result destination; it does not create a reduced game. No inviter answer, inviter AI forecast, vote split, or Pair comparison state appears before the recipient completes their Personal result.
+Invited layout uses the same Personal game components as direct play: the same warm-ups when needed, AI-lock checkpoints, scenario, **What would you do?** choice group, thirty-second decision countdown, **Lock it in**, own-choice/AI reveal, and Personal result. Invitation context changes authorization and the post-result destination; it does not create a reduced game. No inviter answer, inviter AI forecast, vote split, or Pair comparison state appears before the recipient completes their Personal result.
 
 After a choice locks, compact reveals, comparisons, tables, charts, Circle summaries, and Personal result cards may use the short label alone—for example, **You chose Redirect it** or **Lance chose Keep it**—provided the full scenario and both complete choices were displayed before commitment and remain available from the result evidence view.
 
-There is no forced countdown in asynchronous V1. A timer counts upward, never creates a deadline, never changes to warning colors, and never adds sounds or urgency. A provisional selection does not stop, pause, or restart it. In direct play it begins when the choice group reaches first stable visible render and stops only when **Lock it in** succeeds. The stored decision duration therefore measures the complete period from actionable display to deliberate commitment. The system may also store the first selected option, time to first selection, final option, and number of provisional changes for factual product analysis, but these do not create a second visible timer or a gameplay feature.
+Every direct and invited dilemma begins with thirty seconds on the clock. The presentation is calm above ten seconds, shifts to yellow for seconds ten through six, and shifts to red for the final five seconds. At zero it changes to **Time’s up. Make the call.** and counts overtime upward from `+0:00` until the player locks. Zero never makes a choice, blocks the player, changes the available options, affects scoring, or adds a sound. A provisional selection does not stop, pause, or restart the clock.
 
-In invited play, the timer measures deliberation for the invited player’s own choice. It begins when the decision is actionable and stops only when **Lock it in** succeeds. A persisted timer start and provisional draft survive refresh and continue as elapsed wall-clock time while the tab is backgrounded. Timing failure never blocks a lock and is stored as unavailable rather than `0`.
+Canonical active decision time begins when the choice group reaches first stable visible render and stops only when **Lock it in** succeeds. It pauses while the document is hidden and resumes when the document becomes visible. The stored decision duration remains the full active period from actionable display to deliberate commitment, including overtime, and is the value used by factual Personal timing notes. The system may also store the first selected option, active time to first selection, final option, and number of provisional changes for factual product analysis; these do not create another visible timer or a gameplay feature.
+
+In invited play, the timer measures deliberation for the invited player’s own choice under the same countdown, overtime, visibility-pause, persistence, and lock rules. A persisted timer start, accumulated hidden time, and provisional draft survive refresh. Timing failure never blocks a lock and is stored as unavailable rather than `0`.
 
 The four warm-up prompts use a short prompt-then-choices entrance when advancing. Every direct scenario—including dilemma one after the first AI checkpoint and each later dilemma after its reveal—uses a distinct image-then-scenario-then-choices entrance. These transitions add no separate waiting state, are excluded from canonical decision timing, and remain fully understandable with motion disabled.
 
@@ -490,10 +494,10 @@ It does not include aggregate insights, group scoring, thresholds, chat, presenc
 
 ### 9.3A Decision timing
 
-- `FR-046` Every newly actionable direct or invited dilemma displays one count-up timer beginning at `0:00` and labeled **Thinking time**. It updates at least once per second but is not a countdown and imposes no limit or penalty.
+- `FR-046` Every newly actionable direct or invited dilemma displays one thirty-second countdown beginning at `0:30`. It updates at least once per second, shifts from yellow to red during the final ten seconds, and changes at zero to **Time’s up. Make the call.** with a visible upward overtime count.
 - `FR-047` Direct and invited timing begins only after the scenario, both short/full label pairs, and enabled choice-card controls reach first stable visible render. AI latency, authentication work, image loading needed to prevent layout shift, and pre-action transition time are excluded.
-- `FR-048` A visible timer continues through every provisional selection and stops only on the first successful explicit lock. `response_ms` records first stable render to final self-answer lock. Valid first-selection timing may be stored separately for internal product analysis.
-- `FR-049` Timer starts, draft updates, and locks are idempotent and persisted. Refresh, navigation recovery, or a duplicate tab must not reset a timer or turn draft state into a final answer; the earliest valid start and first valid lock win. Elapsed wall-clock time continues while the tab is backgrounded. The client submits the displayed elapsed duration and the server validates it against persisted start and lock times. If timing cannot be recovered or validated, the committed answer remains valid and timing is stored as `null`, never fabricated as zero. Decision timing and provisional changes are not used in V1 scoring, AI accuracy, moral language, personality labels, or friend/Circle comparisons; only valid direct self-answer timing may support the factual Personal timing note in Section 11.1.
+- `FR-048` The visible timer continues through every provisional selection and through overtime, pauses only while the document is hidden, and stops only on the first successful explicit lock. `response_ms` records active time from first stable render to final self-answer lock. Valid active first-selection timing may be stored separately for internal product analysis.
+- `FR-049` Timer starts, visibility pauses, draft updates, and locks are idempotent and persisted. Refresh, navigation recovery, or a duplicate tab must not reset a timer or turn draft state into a final answer; the earliest valid start and first valid lock win. Active decision time pauses while the document is hidden and resumes when visible. The client submits the displayed active elapsed duration and the server validates it against persisted start, accumulated hidden time, and lock time. If timing cannot be recovered or validated, the committed answer remains valid and timing is stored as `null`, never fabricated as zero. Decision timing, overtime, and provisional changes are not used in V1 scoring, AI accuracy, moral language, personality labels, or friend/Circle comparisons; only valid direct self-answer timing may support the factual Personal timing note in Section 11.1.
 
 ### 9.4 Invitations
 
@@ -812,7 +816,7 @@ The email must not reveal answers, scores, or other invited friends. It uses a n
 - Block further invitations from a specified account/email relationship after a recipient reports abuse.
 - A claimable link can be forwarded. Creation and acceptance copy state this clearly; the risk is bounded through single-use claim, verified identity, three-live-link cap, seven-day expiry, revocation, progressive two-choice locks, and owner removal—not owner pre-approval.
 - Never reveal whether an email address has an existing Trolley account.
-- Do not use dark patterns, public shame, countdown expiry pressure, or repeated reminder emails.
+- Do not use dark patterns, public shame, countdown expiry penalties, or repeated reminder emails. The decision countdown may create tension visually, but zero must never choose, block, score, shame, or remove control from the player.
 
 ---
 
@@ -1865,7 +1869,7 @@ and the stricter completed-player reproduction rate measured from invitation anc
 - `NFR-024` A screen reader announces question progress, provisional selection, successful lock state, and reveal result without announcing the timer every second or re-reading the whole page.
 - `NFR-025` Respect `prefers-reduced-motion`; reveal suspense uses sequencing, not required motion.
 - `NFR-026` Minimum 44 × 44 CSS pixel targets, readable type at 200% zoom, and no horizontal scrolling at 320 CSS pixels.
-- `NFR-027` There is no forced countdown. The one visible count-up for a direct or invited dilemma has a static accessible label, is not announced every second by assistive technology, uses no urgency color/sound, continues through provisional changes, stops only on successful explicit lock, and never blocks or penalizes someone who needs more time.
+- `NFR-027` The one visible thirty-second countdown for a direct or invited dilemma has a static accessible description and is not announced every second by assistive technology. Its final ten seconds intensify from yellow to red without sound. At zero it enters labeled overtime, continues until successful explicit lock, and never auto-selects, blocks, penalizes, or affects the result. Reduced-motion preferences remove pulsing while preserving color, text, and state.
 
 ### 25.4 Security
 
@@ -2008,7 +2012,7 @@ Cover with a real test database:
 - single-use claimable-link creation, native share fallback model, atomic race between two claimants, revocation, and expiry;
 - invited own-choice play with no mutual answers revealed before completion;
 - exact scenario and both short/full labels rendered in direct and invited play, with short-only copy restricted to post-choice compact surfaces;
-- direct and invited decision timers with persisted starts, stop at explicit lock, stored durations, background elapsed time, and refresh recovery;
+- direct and invited thirty-second decision countdowns with persisted starts and hidden-time pauses, overtime until explicit lock, stored active durations, and refresh recovery;
 - invited Personal warm-up/AI/result flow, unrestricted provisional revision, exact-set answer reuse, and immediate comparison for an already-completed player;
 - email delivery, claimed, started, and completed status labels that never overstate observed evidence; copied-link and native-share evidence remains operational rather than user-facing progress;
 - already-completed player accepting a new subject invitation;
@@ -2087,7 +2091,7 @@ V1 is not ready until all are true:
 - [ ] The recipient completes or reuses the full Personal warm-up, sealed-AI, and exact-version dilemma flow for their own choices before Pair; prior exact-set answers are reused without replay or duplicate votes.
 - [ ] Every initial direct and invited choice card shows its action-first short label plus its balanced factual consequence line; compact post-choice surfaces use the short label only and retain access to the complete evidence.
 - [ ] Every dilemma uses the stable responsive placeholder contract during local development; before public release, each uses one approved setup-only header image that remains unchanged under option-order randomization and does not preview, split, map, or advocate for either choice.
-- [ ] Every newly actionable direct or invited dilemma displays one non-pressuring count-up timer that continues through provisional changes, stops only on explicit lock, persists with draft state through refresh/duplicate tabs, stores the correct duration, and never affects scoring or blocks completion.
+- [ ] Every newly actionable direct or invited dilemma displays one thirty-second countdown that intensifies during the final ten seconds, enters overtime at zero, continues through provisional changes, stops only on explicit lock, pauses while hidden, persists with draft state through refresh/duplicate tabs, stores the correct active duration, and never selects, affects scoring, or blocks completion.
 - [ ] Pair participants explicitly consent to and receive identical mutual self-answer and same/different results; unrelated users cannot access them.
 - [ ] Pair surfaces contain no Friend-versus-AI score, prediction confidence, weighted winner, or relational interpretation.
 - [ ] Reused self answers do not create duplicate player votes.
@@ -2241,7 +2245,7 @@ These decisions resolve the major questions left open during concept exploration
 18. **Technology:** Next.js/TypeScript, Supabase, Vercel, OpenAI, transactional email provider.
 19. **Modes:** direct players choose equally between High Stakes and Social Stakes. Invitations inherit one mode; post-completion prominently offers the other. All mode results remain separate.
 20. **Launch content:** High Stakes is The Stranger Who Caused It, The Doctor, Your Friend or Five Strangers, The Last Ventilator, The Volunteer Changes His Mind, Ten Years From Now, The Lifeboat, Ninety Percent Sure, The AI Diagnosis, and The Perfect Copy. Social Stakes is The Wallet, The Password, The Promotion, The Scholarship, The House, The Layoff, The $100,000, The Wedding, The Memory, and The Dream Job. Both use the exact order and two-level labels in Section 17 and require independent pilots before public release.
-21. **Commitment:** choice-card taps are freely revisable provisional selections. One explicit same-screen lock stops the timer and commits the answer; there is no five-second change window, separate change control, or second countdown.
+21. **Commitment:** choice-card taps are freely revisable provisional selections. One explicit same-screen lock stops active timing and commits the answer; the thirty-second decision countdown enters overtime at zero and never creates a five-second change window or separate change control.
 22. **Invited play:** the invited player receives the complete Personal warm-up, sealed-AI, dilemma, reveal, and result experience for their own choices. Matching current-bank profiles and exact-version answers are reused; if the exact set is already complete, acceptance opens the Pair comparison immediately.
 23. **Solo and social payoff:** the Personal AI contest and eligible player comparisons are complete without sharing. The final AI score creates the invitation challenge; the relational payoff unlocks only when a claimed friend completes.
 

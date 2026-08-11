@@ -2643,7 +2643,7 @@ button.homeModeCard {
   position: absolute;
   right: clamp(1rem, 2.5vw, 1.75rem);
   bottom: clamp(1rem, 2.5vw, 1.75rem);
-  min-width: 10.5rem;
+  min-width: 14.25rem;
   justify-items: start;
   border: 1px solid rgb(255 255 255 / 24%);
   border-left: 4px solid var(--amber-300);
@@ -2655,6 +2655,12 @@ button.homeModeCard {
   backdrop-filter: blur(10px);
   font-size: 0.78rem;
   letter-spacing: 0.1em;
+  white-space: nowrap;
+  transition:
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
 }
 
 .directTimer strong {
@@ -2663,6 +2669,37 @@ button.homeModeCard {
   font-size: 1.6rem;
   font-weight: 900;
   line-height: 1;
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.directTimer[data-tone="urgent"] {
+  border-color: rgb(255 204 74 / 52%);
+  border-left-color: #ffcc4a;
+  background: rgb(37 27 7 / 84%);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 26%), 0 0 1.4rem rgb(255 204 74 / 12%);
+  color: #ffe29a;
+  animation: decision-timer-urgent 1s ease-in-out infinite;
+}
+
+.directTimer[data-tone="urgent"] strong {
+  color: #ffcc4a;
+}
+
+.directTimer[data-tone="critical"],
+.directTimer[data-tone="overtime"] {
+  border-color: rgb(239 64 54 / 62%);
+  border-left-color: var(--coral-400);
+  background: rgb(52 13 17 / 88%);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 30%), 0 0 1.8rem rgb(239 64 54 / 18%);
+  color: #ffc0b7;
+  animation: decision-timer-critical 580ms ease-in-out infinite;
+}
+
+.directTimer[data-tone="critical"] strong,
+.directTimer[data-tone="overtime"] strong {
+  color: var(--coral-400);
+  transform: scale(1.04);
+  transform-origin: left center;
 }
 
 .directDecisionGrid {
@@ -4009,6 +4046,16 @@ button.homeModeCard {
   }
 }
 
+@keyframes decision-timer-urgent {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+
+@keyframes decision-timer-critical {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
 @keyframes warmup-choices-in {
   from { opacity: 0; transform: translateY(0.4rem); }
   to { opacity: 1; transform: translateY(0); }
@@ -4513,7 +4560,7 @@ button.homeModeCard {
   .directTimer {
     right: 0.75rem;
     bottom: 0.75rem;
-    min-width: 9.5rem;
+    min-width: 13.25rem;
     padding: 0.65rem 0.8rem;
   }
 }
@@ -4521,6 +4568,10 @@ button.homeModeCard {
 @media (prefers-reduced-motion: reduce) {
   .placeholderSignal {
     animation: none;
+  }
+
+  .directTimer {
+    animation: none !important;
   }
 
   .modeCard,

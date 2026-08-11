@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
 import {
   lockDilemmaAction,
   markDilemmaVisibleAction,
+  setDilemmaTimerVisibilityAction,
   updateDilemmaDraftAction,
 } from "@/app/play/actions";
 import type { DilemmaDefinition, SemanticOption } from "@/content/types";
@@ -20,9 +21,31 @@ import {
 import { ScenarioHeader } from "./scenario-header";
 import styles from "./trolley.module.css";
 
-function formatElapsed(milliseconds: number) {
-  const seconds = Math.max(0, Math.floor(milliseconds / 1000));
+export const DECISION_COUNTDOWN_MS = 30_000;
+
+function formatClockSeconds(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+export function getDecisionTimerDisplay(milliseconds: number) {
+  const elapsed = Math.max(0, milliseconds);
+  if (elapsed < DECISION_COUNTDOWN_MS) {
+    const remainingSeconds = Math.ceil((DECISION_COUNTDOWN_MS - elapsed) / 1000);
+    return {
+      label: "Time to decide",
+      value: formatClockSeconds(remainingSeconds),
+      tone: remainingSeconds <= 5 ? "critical" : remainingSeconds <= 10 ? "urgent" : "steady",
+      overtime: false,
+    } as const;
+  }
+
+  const overtimeSeconds = Math.ceil((elapsed - DECISION_COUNTDOWN_MS) / 1000);
+  return {
+    label: "Time’s up. Make the call.",
+    value: `+${formatClockSeconds(overtimeSeconds)}`,
+    tone: "overtime",
+    overtime: true,
+  } as const;
 }
 
 export function DirectDilemmaFlow({
@@ -49,6 +72,7 @@ export function DirectDilemmaFlow({
   const [draftSaved, setDraftSaved] = useState(Boolean(draftOption));
   const [canonicalStart, setCanonicalStart] = useState(firstRenderedAt);
   const [elapsedMs, setElapsedMs] = useState(0);
+  const [timerReady, setTimerReady] = useState(false);
   const [status, setStatus] = useState(draftOption
     ? "Provisional choice restored."
     : firstRenderedAt ? "Choose a card, then lock it in." : "Preparing the choices and timer…");
@@ -58,14 +82,31 @@ export function DirectDilemmaFlow({
   const renderNonceRef = useRef(crypto.randomUUID());
   const renderIdempotencyRef = useRef(crypto.randomUUID());
   const lockIdempotencyRef = useRef(crypto.randomUUID());
+  const activeBaseMsRef = useRef(0);
+  const activeBaseTimeRef = useRef(0);
+  const timerRunningRef = useRef(false);
+  const visibilitySyncRef = useRef<Promise<number | null>>(Promise.resolve(null));
   const entranceVariant = firstRenderedAt ? null : SCENARIO_ENTRANCE_VARIANT;
 
+  const readActiveElapsed = useCallback(() => {
+    return activeBaseMsRef.current + (timerRunningRef.current
+      ? Math.max(0, performance.now() - activeBaseTimeRef.current)
+      : 0);
+  }, []);
+
+  const applyAuthoritativeTimer = useCallback((activeElapsedMs: number, running: boolean) => {
+    activeBaseMsRef.current = Math.max(0, activeElapsedMs);
+    activeBaseTimeRef.current = performance.now();
+    timerRunningRef.current = running;
+    setElapsedMs(activeBaseMsRef.current);
+    setTimerReady(true);
+  }, []);
+
   useEffect(() => {
-    if (canonicalStart) return;
     let cancelled = false;
     let firstFrame = 0;
     let secondFrame = 0;
-    const entranceDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const entranceDelay = !entranceVariant || window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 0
       : SCENARIO_ENTRANCE_DURATION_MS;
     const entranceTimer = window.setTimeout(() => {
@@ -79,6 +120,10 @@ export function DirectDilemmaFlow({
             });
             if (!cancelled && result.ok) {
               setCanonicalStart(result.data.canonicalFirstRenderedAt);
+              applyAuthoritativeTimer(result.data.activeElapsedMs, document.visibilityState === "visible");
+              if (document.visibilityState !== "visible") {
+                void setDilemmaTimerVisibilityAction({ presentationId, visible: false });
+              }
               setStatus("Choose a card, then lock it in.");
             }
             if (!cancelled && !result.ok) setStatus("The timer could not be recovered. Refresh to retry without losing progress.");
@@ -94,15 +139,47 @@ export function DirectDilemmaFlow({
       cancelAnimationFrame(firstFrame);
       cancelAnimationFrame(secondFrame);
     };
-  }, [canonicalStart, entranceVariant, presentationId]);
+  }, [applyAuthoritativeTimer, entranceVariant, presentationId]);
 
   useEffect(() => {
-    if (!canonicalStart) return;
-    const update = () => setElapsedMs(Math.max(0, Date.now() - Date.parse(canonicalStart)));
+    if (!timerReady) return;
+    const update = () => setElapsedMs(readActiveElapsed());
     update();
-    const interval = window.setInterval(update, 1000);
+    const interval = window.setInterval(update, 250);
     return () => window.clearInterval(interval);
-  }, [canonicalStart]);
+  }, [readActiveElapsed, timerReady]);
+
+  useEffect(() => {
+    if (!timerReady) return;
+
+    const syncVisibility = (visible: boolean) => {
+      const localElapsed = readActiveElapsed();
+      applyAuthoritativeTimer(localElapsed, false);
+      const request = setDilemmaTimerVisibilityAction({ presentationId, visible })
+        .then((result) => {
+          if (!result.ok) return null;
+          applyAuthoritativeTimer(result.data.activeElapsedMs, visible && document.visibilityState === "visible");
+          return result.data.activeElapsedMs;
+        })
+        .catch(() => null);
+      visibilitySyncRef.current = request;
+      return request;
+    };
+
+    const onVisibilityChange = () => {
+      void syncVisibility(document.visibilityState === "visible");
+    };
+    const onPageHide = () => {
+      if (document.visibilityState !== "hidden") void syncVisibility(false);
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, [applyAuthoritativeTimer, presentationId, readActiveElapsed, timerReady]);
 
   function selectOption(option: SemanticOption) {
     setSelected(option);
@@ -131,10 +208,11 @@ export function DirectDilemmaFlow({
   }
 
   function lockChoice() {
-    if (!selected || !canonicalStart) return;
-    const displayedResponseMs = Math.max(0, Date.now() - Date.parse(canonicalStart));
+    if (!selected || !canonicalStart || !timerReady) return;
     startLockTransition(async () => {
       setStatus("Locking your choice…");
+      await visibilitySyncRef.current;
+      const displayedResponseMs = Math.round(readActiveElapsed());
       let result: Awaited<ReturnType<typeof lockDilemmaAction>>;
       try {
         result = await lockDilemmaAction({
@@ -157,6 +235,8 @@ export function DirectDilemmaFlow({
     });
   }
 
+  const timerDisplay = getDecisionTimerDisplay(elapsedMs);
+
   return (
     <section className={styles.directPlayStage} aria-labelledby="dilemma-title">
       <Progress animateMarker current={current} kind="Question" modeTitle={modeTitle} total={10} />
@@ -170,10 +250,10 @@ export function DirectDilemmaFlow({
         ) : null}
         <div className={styles.directScenarioMedia}>
           <ScenarioHeader asset={dilemma.asset} />
-          <span className={`${styles.timer} ${styles.directTimer}`}>
-            <span>Thinking time</span>
-            <strong aria-hidden="true">{formatElapsed(elapsedMs)}</strong>
-            <span className={styles.srOnly}>Thinking time counts upward with no limit or penalty.</span>
+          <span className={`${styles.timer} ${styles.directTimer}`} data-tone={timerDisplay.tone}>
+            <span>{timerDisplay.label}</span>
+            <strong aria-hidden="true">{timerReady ? timerDisplay.value : "0:30"}</strong>
+            <span className={styles.srOnly}>You have 30 seconds before overtime begins. Overtime never chooses for you or affects your result.</span>
           </span>
         </div>
         <div className={styles.directDecisionGrid}>
@@ -184,7 +264,7 @@ export function DirectDilemmaFlow({
           <div className={styles.directChoicePanel}>
             <h2>What do you do?</h2>
             <ChoicePair
-              disabled={isLocking || !canonicalStart}
+              disabled={isLocking || !canonicalStart || !timerReady}
               hidePreviewNote
               onSelect={selectOption}
               optionOrder={optionOrder}
@@ -194,7 +274,7 @@ export function DirectDilemmaFlow({
             <p className={showStatus ? styles.draftStatus : styles.srOnly} aria-live="polite">{status}</p>
             <button
               className={styles.lockAction}
-              disabled={!selected || !draftSaved || !canonicalStart || isLocking}
+              disabled={!selected || !draftSaved || !canonicalStart || !timerReady || isLocking}
               onClick={lockChoice}
               type="button"
             >

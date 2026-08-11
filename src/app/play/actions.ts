@@ -30,6 +30,10 @@ const visibleSchema = z.object({
   renderNonce: z.uuid(),
   idempotencyKey: z.uuid(),
 });
+const timerVisibilitySchema = z.object({
+  presentationId: z.uuid(),
+  visible: z.boolean(),
+});
 const draftSchema = z.object({
   presentationId: z.uuid(),
   provisionalOption: z.enum(["A", "B"]),
@@ -227,6 +231,7 @@ export type DilemmaMutationResult<T> =
 
 export async function markDilemmaVisibleAction(input: unknown): Promise<DilemmaMutationResult<{
   canonicalFirstRenderedAt: string;
+  activeElapsedMs: number;
 }>> {
   await assertSameOrigin();
   const parsed = visibleSchema.safeParse(input);
@@ -240,9 +245,32 @@ export async function markDilemmaVisibleAction(input: unknown): Promise<DilemmaM
     p_idempotency_key: parsed.data.idempotencyKey,
   });
   if (error) return { ok: false, code: "INVALID_INPUT" };
-  const row = (data as Array<{ canonical_first_rendered_at: string }> | null)?.[0];
+  const row = (data as Array<{ canonical_first_rendered_at: string; active_elapsed_ms: number }> | null)?.[0];
   return row
-    ? { ok: true, data: { canonicalFirstRenderedAt: row.canonical_first_rendered_at } }
+    ? { ok: true, data: {
+      canonicalFirstRenderedAt: row.canonical_first_rendered_at,
+      activeElapsedMs: row.active_elapsed_ms,
+    } }
+    : { ok: false, code: "INVALID_INPUT" };
+}
+
+export async function setDilemmaTimerVisibilityAction(input: unknown): Promise<DilemmaMutationResult<{
+  activeElapsedMs: number;
+}>> {
+  await assertSameOrigin();
+  const parsed = timerVisibilitySchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
+  const context = await requireGuestForMutation();
+  if (!context) return { ok: false, code: "SESSION_EXPIRED" };
+  const { data, error } = await context.client.rpc("set_direct_dilemma_timer_visibility", {
+    p_guest_session_id: context.guest.id,
+    p_presentation_id: parsed.data.presentationId,
+    p_visible: parsed.data.visible,
+  });
+  if (error) return { ok: false, code: "INVALID_INPUT" };
+  const row = (data as Array<{ active_elapsed_ms: number }> | null)?.[0];
+  return row
+    ? { ok: true, data: { activeElapsedMs: row.active_elapsed_ms } }
     : { ok: false, code: "INVALID_INPUT" };
 }
 

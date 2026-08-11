@@ -1,8 +1,8 @@
 # Trolley V1 PRD Build Handoff
 
-**Status:** Current handoff method for PRD Version 1.13
-**Version:** 1.6
-**Date:** August 10, 2026
+**Status:** Current handoff method for PRD Version 1.18
+**Version:** 1.7
+**Date:** August 11, 2026
 **Purpose:** Define how the complete Trolley V1 PRD should be converted into bounded, verifiable implementation work for an AI agent or small engineering team.
 
 ---
@@ -195,7 +195,7 @@ Includes:
 - Shared current-bank warm-ups, AI checkpoints, and Personal result.
 - The normal one-player scenario and own-AI reveal sequence.
 - Reuse of existing canonical self answers.
-- One **Thinking time** counter and one **Lock it in** action per dilemma.
+- One thirty-second decision countdown with overtime and one **Lock it in** action per dilemma.
 - Resumable Personal choice drafts through the shared mutation path.
 - Exact-version reused self answers skip replay and duplicate votes.
 - No friend-prediction or friend-confidence input.
