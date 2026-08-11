@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { ExitGameLink } from "./exit-game-link";
+import { SoundToggle } from "./sound-controller";
 import styles from "./trolley.module.css";
 
 type NavigationSection = "play" | "results" | "circle" | "account";
@@ -21,11 +22,13 @@ export function AppShell({
   minimal = false,
   currentSection,
   hideNavigation = false,
+  soundControl = false,
 }: {
   children: React.ReactNode;
   minimal?: boolean;
   currentSection?: NavigationSection;
   hideNavigation?: boolean;
+  soundControl?: boolean;
 }) {
   const wordmark = (
     <>
@@ -43,7 +46,12 @@ export function AppShell({
             {wordmark}
           </Link>
         )}
-        {hideNavigation ? null : minimal ? <ExitGameLink /> : (
+        {hideNavigation ? null : minimal ? (
+          <div className={styles.focusedNavigation}>
+            {soundControl ? <SoundToggle /> : null}
+            <ExitGameLink />
+          </div>
+        ) : (
           <nav aria-label="Primary navigation" className={styles.primaryNav}>
             {NAVIGATION_ITEMS.map((item) => {
               const isCurrent = item.section === currentSection;

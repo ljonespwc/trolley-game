@@ -14,11 +14,13 @@ import type { DilemmaDefinition, SemanticOption } from "@/content/types";
 import { ChoicePair } from "./choice-pair";
 import { Progress } from "./progress";
 import {
+  SCENARIO_ENTRANCE_DOOR_SOUND_DELAY_MS,
   SCENARIO_ENTRANCE_DURATION_MS,
   SCENARIO_ENTRANCE_VARIANT,
   ScenarioEntrance,
 } from "./scenario-entrance";
 import { ScenarioHeader } from "./scenario-header";
+import { useTrolleySound } from "./sound-controller";
 import styles from "./trolley.module.css";
 
 export const DECISION_COUNTDOWN_MS = 30_000;
@@ -68,6 +70,7 @@ export function DirectDilemmaFlow({
   presentationId: string;
 }) {
   const router = useRouter();
+  const { playSound } = useTrolleySound();
   const [selected, setSelected] = useState<SemanticOption | null>(draftOption);
   const [draftSaved, setDraftSaved] = useState(Boolean(draftOption));
   const [canonicalStart, setCanonicalStart] = useState(firstRenderedAt);
@@ -86,7 +89,17 @@ export function DirectDilemmaFlow({
   const activeBaseTimeRef = useRef(0);
   const timerRunningRef = useRef(false);
   const visibilitySyncRef = useRef<Promise<number | null>>(Promise.resolve(null));
+  const lastTickSecondRef = useRef<number | null>(null);
   const entranceVariant = firstRenderedAt ? null : SCENARIO_ENTRANCE_VARIANT;
+
+  useEffect(() => {
+    if (!entranceVariant) return;
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0
+      : SCENARIO_ENTRANCE_DOOR_SOUND_DELAY_MS;
+    const timer = window.setTimeout(() => playSound("scenario-door"), delay);
+    return () => window.clearTimeout(timer);
+  }, [entranceVariant, playSound]);
 
   const readActiveElapsed = useCallback(() => {
     return activeBaseMsRef.current + (timerRunningRef.current
@@ -149,6 +162,14 @@ export function DirectDilemmaFlow({
     return () => window.clearInterval(interval);
   }, [readActiveElapsed, timerReady]);
 
+  const remainingSeconds = Math.max(0, Math.ceil((DECISION_COUNTDOWN_MS - elapsedMs) / 1000));
+  useEffect(() => {
+    if (!timerReady || isLocking || remainingSeconds === 0 || document.visibilityState !== "visible") return;
+    if (lastTickSecondRef.current === remainingSeconds) return;
+    lastTickSecondRef.current = remainingSeconds;
+    playSound("timer-tick");
+  }, [isLocking, playSound, remainingSeconds, timerReady]);
+
   useEffect(() => {
     if (!timerReady) return;
 
@@ -182,6 +203,7 @@ export function DirectDilemmaFlow({
   }, [applyAuthoritativeTimer, presentationId, readActiveElapsed, timerReady]);
 
   function selectOption(option: SemanticOption) {
+    playSound("option-selected");
     setSelected(option);
     setDraftSaved(false);
     setStatus(`${dilemma.options[option].shortLabel} is selected provisionally. Saving…`);
@@ -231,6 +253,7 @@ export function DirectDilemmaFlow({
         else setStatus("Your choice did not lock. It is safe to try again.");
         return;
       }
+      playSound("choice-locked");
       router.refresh();
     });
   }

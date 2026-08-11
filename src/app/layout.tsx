@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+import { SoundControllerProvider } from "@/components/trolley/sound-controller";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><SoundControllerProvider>{children}</SoundControllerProvider></body>
     </html>
   );
 }

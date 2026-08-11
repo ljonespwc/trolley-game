@@ -48,10 +48,10 @@ export default async function InvitedPlayPage({ params }: { params: Promise<{ to
   if (state.kind === "none" || state.kind === "eligible") redirect(`/invite/${token}`);
 
   if (state.kind === "checkpoint") {
-    return <AppShell minimal><main className={styles.page}><DirectPredictionCheckpoint runId={state.runId} /></main></AppShell>;
+    return <AppShell minimal soundControl><main className={styles.page}><DirectPredictionCheckpoint runId={state.runId} /></main></AppShell>;
   }
   if (state.kind === "warmup") {
-    return <AppShell minimal><main className={styles.page}><WarmupFlow
+    return <AppShell minimal soundControl><main className={styles.page}><WarmupFlow
       current={state.current}
       key={state.question.id}
       modeTitle={set.title}
@@ -61,7 +61,7 @@ export default async function InvitedPlayPage({ params }: { params: Promise<{ to
     /></main></AppShell>;
   }
   if (state.kind === "dilemma") {
-    return <AppShell minimal><main className={styles.page}><DirectDilemmaFlow
+    return <AppShell minimal soundControl><main className={styles.page}><DirectDilemmaFlow
       current={state.current}
       dilemma={state.dilemma}
       draftOption={state.draftOption}
@@ -74,7 +74,7 @@ export default async function InvitedPlayPage({ params }: { params: Promise<{ to
     /></main></AppShell>;
   }
   if (state.kind === "reveal") {
-    return <AppShell minimal><main className={styles.page}><DirectRoundReveal
+    return <AppShell minimal soundControl><main className={styles.page}><DirectRoundReveal
       aiConfidence={state.aiConfidence}
       aiCorrect={state.aiCorrect}
       aiPrediction={state.aiPrediction}

@@ -15,6 +15,7 @@ import {
   type AiPredictionLockState,
 } from "./ai-prediction-lock-overlay";
 import { ScenarioHeader } from "./scenario-header";
+import { useTrolleySound } from "./sound-controller";
 import styles from "./trolley.module.css";
 
 export function DirectRoundReveal({
@@ -32,6 +33,7 @@ export function DirectRoundReveal({
   runId: string;
 }) {
   const router = useRouter();
+  const { playSound } = useTrolleySound();
   const [status, setStatus] = useState("");
   const [pending, startTransition] = useTransition();
   const [aiLockState, setAiLockState] = useState<AiPredictionLockState | null>(null);
@@ -47,6 +49,7 @@ export function DirectRoundReveal({
         setStatus("The next screen did not open. Your locked answer is safe; try again.");
         return;
       }
+      if (current < 10) playSound("next-dilemma");
       if (minimumLockingTime) {
         const checkpointResult = await preparePredictionCheckpointAction({ runId, checkpoint: "B" })
           .catch(() => ({ ok: false, code: "CHECKPOINT_FAILED" } as const));

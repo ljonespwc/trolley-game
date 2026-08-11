@@ -266,6 +266,20 @@ Generate and test these first. They establish whether sound materially improves 
 
 **Phase 1 exit:** The full ten-dilemma rhythm feels more focused and consequential with sound enabled, remains understandable when muted, and does not become tiring after one complete game.
 
+#### Approved first integration slice — August 11, 2026
+
+The first browser test uses the five selected candidates below. This is an integration and fatigue-test slice, not the complete Phase 1 exit: the urgent tick, overtime threshold, selection-changed variation, reveal arrival, and AI checkpoint loop remain in the next generation batch.
+
+| Event | Approved candidate | In-game trigger |
+|---|---|---|
+| Scenario doors opening | SND-001 version 2 | A newly actionable scenario entrance begins |
+| Standard timer tick | SND-002 version 1 | Each visible countdown second above zero |
+| Option selected | SND-005 version 3 | A provisional dilemma choice is selected or changed during this first test |
+| Choice locked | SND-007 version 2 | The server accepts the explicit lock |
+| Next-dilemma trolley bell | SND-009 version 1 | A reveal advances to another dilemma |
+
+Approved source and browser-delivery paths are recorded in `assets/audio/APPROVED.md`. The controller defaults to sound on, waits for a deliberate interaction before creating browser audio, remembers the browser preference, and leaves every interaction fully understandable when muted.
+
 ### Phase 2 — Stage identity and payoff
 
 Add these only after Phase 1 effects are approved in context.

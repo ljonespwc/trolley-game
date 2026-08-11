@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { CONTENT_CATALOG } from "@/content/catalog";
 
 import {
+  SCENARIO_ENTRANCE_DOOR_SOUND_DELAY_MS,
   SCENARIO_ENTRANCE_DURATION_MS,
   SCENARIO_ENTRANCE_VARIANT,
   ScenarioEntrance,
@@ -23,5 +24,6 @@ describe("global scenario entrance", () => {
 
   it("uses the selected midpoint timing", () => {
     expect(SCENARIO_ENTRANCE_DURATION_MS).toBe(1_875);
+    expect(SCENARIO_ENTRANCE_DOOR_SOUND_DELAY_MS).toBe(560);
   });
 });

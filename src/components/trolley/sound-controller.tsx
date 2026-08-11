@@ -1,0 +1,198 @@
+"use client";
+
+import { SpeakerHigh } from "@phosphor-icons/react/dist/csr/SpeakerHigh";
+import { SpeakerSlash } from "@phosphor-icons/react/dist/csr/SpeakerSlash";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+} from "react";
+
+import styles from "./trolley.module.css";
+
+export const SOUND_PREFERENCE_KEY = "trolley-sound-enabled-v1";
+const SOUND_PREFERENCE_EVENT = "trolley:sound-preference";
+let volatileSoundPreference: boolean | null = null;
+
+export type TrolleySoundEvent =
+  | "scenario-door"
+  | "timer-tick"
+  | "option-selected"
+  | "choice-locked"
+  | "next-dilemma";
+
+const SOUND_ASSETS: Record<TrolleySoundEvent, { gain: number; src: string }> = {
+  "scenario-door": {
+    gain: 0.62,
+    src: "/assets/audio/sfx/trolley-snd-001-scenario-door-open.mp3",
+  },
+  "timer-tick": {
+    gain: 0.18,
+    src: "/assets/audio/sfx/trolley-snd-002-standard-timer-tick.mp3",
+  },
+  "option-selected": {
+    gain: 0.3,
+    src: "/assets/audio/sfx/trolley-snd-005-option-selected.mp3",
+  },
+  "choice-locked": {
+    gain: 0.56,
+    src: "/assets/audio/sfx/trolley-snd-007-choice-locked.mp3",
+  },
+  "next-dilemma": {
+    gain: 0.46,
+    src: "/assets/audio/sfx/trolley-snd-009-next-dilemma-trolley-bell.mp3",
+  },
+};
+
+type SoundControllerValue = {
+  enabled: boolean;
+  playSound: (event: TrolleySoundEvent) => void;
+  toggleSound: () => void;
+};
+
+const silentController: SoundControllerValue = {
+  enabled: true,
+  playSound: () => undefined,
+  toggleSound: () => undefined,
+};
+
+const SoundControllerContext = createContext<SoundControllerValue>(silentController);
+
+function subscribeToSoundPreference(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(SOUND_PREFERENCE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(SOUND_PREFERENCE_EVENT, onStoreChange);
+  };
+}
+
+function readSoundPreference() {
+  try {
+    return window.localStorage.getItem(SOUND_PREFERENCE_KEY) !== "false";
+  } catch {
+    return volatileSoundPreference ?? true;
+  }
+}
+
+export function SoundControllerProvider({ children }: { children: React.ReactNode }) {
+  const enabled = useSyncExternalStore(subscribeToSoundPreference, readSoundPreference, () => true);
+  const enabledRef = useRef(true);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const bufferCacheRef = useRef(new Map<string, Promise<AudioBuffer>>());
+  const activeSourcesRef = useRef(new Set<AudioBufferSourceNode>());
+
+  useEffect(() => {
+    enabledRef.current = enabled;
+  }, [enabled]);
+
+  const stopActiveSounds = useCallback(() => {
+    for (const source of activeSourcesRef.current) {
+      try {
+        source.stop();
+      } catch {
+        // A source that has already ended needs no further cleanup.
+      }
+    }
+    activeSourcesRef.current.clear();
+  }, []);
+
+  const unlockAudio = useCallback(() => {
+    if (!enabledRef.current) return;
+    try {
+      const context = audioContextRef.current ?? new AudioContext();
+      audioContextRef.current = context;
+      if (context.state !== "running" && context.state !== "closed") void context.resume();
+    } catch {
+      // Sound is enhancement only; gameplay must remain available when audio initialization fails.
+    }
+  }, []);
+
+  useEffect(() => {
+    const unlockFromPointer = () => unlockAudio();
+    const unlockFromKeyboard = (event: KeyboardEvent) => {
+      if (event.key === "Enter" || event.key === " ") unlockAudio();
+    };
+    document.addEventListener("pointerdown", unlockFromPointer, { capture: true });
+    document.addEventListener("keydown", unlockFromKeyboard, { capture: true });
+    return () => {
+      document.removeEventListener("pointerdown", unlockFromPointer, { capture: true });
+      document.removeEventListener("keydown", unlockFromKeyboard, { capture: true });
+      stopActiveSounds();
+      void audioContextRef.current?.close();
+    };
+  }, [stopActiveSounds, unlockAudio]);
+
+  const playSound = useCallback((event: TrolleySoundEvent) => {
+    if (!enabledRef.current || document.visibilityState !== "visible") return;
+    const context = audioContextRef.current;
+    if (!context || context.state !== "running") return;
+
+    const asset = SOUND_ASSETS[event];
+    let bufferPromise = bufferCacheRef.current.get(asset.src);
+    if (!bufferPromise) {
+      bufferPromise = fetch(asset.src)
+        .then((response) => {
+          if (!response.ok) throw new Error(`Audio request failed: ${response.status}`);
+          return response.arrayBuffer();
+        })
+        .then((data) => context.decodeAudioData(data));
+      bufferCacheRef.current.set(asset.src, bufferPromise);
+    }
+
+    void bufferPromise.then((buffer) => {
+      if (!enabledRef.current || document.visibilityState !== "visible" || context.state !== "running") return;
+      const source = context.createBufferSource();
+      const gain = context.createGain();
+      gain.gain.value = asset.gain;
+      source.buffer = buffer;
+      source.connect(gain).connect(context.destination);
+      activeSourcesRef.current.add(source);
+      source.addEventListener("ended", () => activeSourcesRef.current.delete(source), { once: true });
+      source.start();
+    }).catch(() => {
+      bufferCacheRef.current.delete(asset.src);
+    });
+  }, []);
+
+  const toggleSound = useCallback(() => {
+    const nextEnabled = !enabledRef.current;
+    enabledRef.current = nextEnabled;
+    volatileSoundPreference = nextEnabled;
+    try {
+      window.localStorage.setItem(SOUND_PREFERENCE_KEY, String(nextEnabled));
+    } catch {
+      // The in-memory preference still applies when browser storage is unavailable.
+    }
+    window.dispatchEvent(new Event(SOUND_PREFERENCE_EVENT));
+    if (nextEnabled) unlockAudio();
+    else stopActiveSounds();
+  }, [stopActiveSounds, unlockAudio]);
+
+  const value = useMemo(() => ({ enabled, playSound, toggleSound }), [enabled, playSound, toggleSound]);
+  return <SoundControllerContext.Provider value={value}>{children}</SoundControllerContext.Provider>;
+}
+
+export function useTrolleySound() {
+  return useContext(SoundControllerContext);
+}
+
+export function SoundToggle() {
+  const { enabled, toggleSound } = useTrolleySound();
+  return (
+    <button
+      aria-label={enabled ? "Turn sound off" : "Turn sound on"}
+      aria-pressed={enabled}
+      className={styles.soundToggle}
+      onClick={toggleSound}
+      type="button"
+    >
+      {enabled ? <SpeakerHigh aria-hidden="true" size={17} weight="fill" /> : <SpeakerSlash aria-hidden="true" size={17} weight="fill" />}
+      <span>Sound {enabled ? "on" : "off"}</span>
+    </button>
+  );
+}

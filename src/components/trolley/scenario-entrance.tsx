@@ -2,6 +2,8 @@ import styles from "./trolley.module.css";
 
 export const SCENARIO_ENTRANCE_VARIANT = "split-stage" as const;
 export const SCENARIO_ENTRANCE_DURATION_MS = 1_875;
+// The panels hold for 315ms, then remain still through the first 18% of their 1,350ms animation.
+export const SCENARIO_ENTRANCE_DOOR_SOUND_DELAY_MS = 560;
 
 function scenarioNumber(questionNumber: number) {
   return String(questionNumber).padStart(2, "0");

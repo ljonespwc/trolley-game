@@ -83,7 +83,7 @@ export default async function PlayPage({
 
   if (state.kind === "checkpoint") {
     return (
-      <AppShell minimal>
+      <AppShell minimal soundControl>
         <main className={styles.page}>
           <DirectPredictionCheckpoint runId={state.runId} />
         </main>
@@ -93,7 +93,7 @@ export default async function PlayPage({
 
   if (state.kind === "warmup") {
     return (
-      <AppShell minimal>
+      <AppShell minimal soundControl>
         <main className={styles.page}>
           <WarmupFlow
             current={state.current}
@@ -110,7 +110,7 @@ export default async function PlayPage({
 
   if (state.kind === "dilemma") {
     return (
-      <AppShell minimal>
+      <AppShell minimal soundControl>
         <main className={styles.page}>
           <DirectDilemmaFlow
             current={state.current}
@@ -130,7 +130,7 @@ export default async function PlayPage({
 
   if (state.kind === "reveal") {
     return (
-      <AppShell minimal>
+      <AppShell minimal soundControl>
         <main className={styles.page}>
           <DirectRoundReveal
             aiConfidence={state.aiConfidence}
