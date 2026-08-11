@@ -3,7 +3,7 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.18 (thirty-second decision countdown)
+**Version:** 1.19 (direct support email)
 **Date:** August 11, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
@@ -34,6 +34,8 @@ Version 1.10 keeps the verified account surface deliberately small during early 
 Version 1.11 gives email and private-link creation one consistent owner destination: **Your Circle**. The creation confirmation changes by channel, but both paths show the same mode-specific invitation list, plain-language lifecycle status, valid recovery actions, and Circle-completion progress. The private-link route remains tokenized so the link can be copied again without storing its raw token; that security detail does not create a second player-facing dashboard.
 
 Version 1.18 replaces the calm count-up on every direct and invited dilemma with a thirty-second decision countdown. The final ten seconds intensify from yellow to red; reaching zero opens clearly labeled overtime and never selects, blocks, penalizes, or scores an answer. Canonical active decision time still begins at stable actionable render and ends only when **Lock it in** succeeds, excludes time while the document is hidden, survives refresh, and remains the duration shown in Personal results.
+
+Version 1.19 replaces the fixed-category support/report submission with a direct, friendly support form. A player chooses one of six support reasons and may add an optional message of up to 2,000 characters. Submission sends a plain-text email to a server-only configured support recipient; the recipient address is never rendered or bundled for the browser, and the message is not stored with gameplay data or sent to the AI provider.
 
 Version 1.12 makes multiple invitations distinguishable without collecting new identity metadata. On the authenticated owner’s **Your Circle** screen, an email invitation shows the recipient address the owner entered; after acceptance, the verified player’s display name becomes the primary identity and the address remains secondary. A private link remains generically labeled until claimed, then shows the verified claimant’s display name. Other Circle members never see these addresses or identities.
 
@@ -728,7 +730,7 @@ The product may continue accepting invitations but must not promise group insigh
 >
 > **Accept Lance’s invitation**
 
-Footer: who sent it, why the recipient received it, expiry date, privacy link, decline link, and Trolley support address.
+Footer: who sent it, why the recipient received it, expiry date, privacy link, and Trolley support route.
 
 ### 12.4 Recommended claimable-link share copy
 
@@ -797,7 +799,7 @@ The email must not reveal answers, scores, or other invited friends. It uses a n
 - Collect email only for identity, invitations, security, and requested notifications.
 - A claimable link stores no recipient email before acceptance; the accepting verified account supplies identity at claim time.
 - Collect a user-chosen display name; real name is not required.
-- Do not collect date of birth, contacts, precise location, political affiliation, religion, health data, or open-text explanations.
+- Do not collect date of birth, contacts, precise location, political affiliation, religion, health data, or open-text explanations of gameplay choices. The Support page may collect one optional support message of up to 2,000 characters; it is emailed to the server-configured support recipient and is not stored with gameplay data or sent to the AI provider.
 - Do not send email, names, invitation labels, IP addresses, or user-agent strings to the AI provider.
 - Store dilemma timing and provisional-change evidence only as required by `FR-039` and `FR-046`–`FR-049`. Valid direct self-answer durations may support the player’s own factual Personal timing note. Invited decision durations and provisional changes are internal product-analysis data only in V1; they are not exposed to another player, a Circle, the public, or the AI prediction prompt.
 - Logs must redact email addresses, auth tokens, invite tokens, and raw answer payloads where not operationally necessary.
@@ -812,8 +814,9 @@ The email must not reveal answers, scores, or other invited friends. It uses a n
 
 ### 13.5 Safety and reporting
 
-- Every invitation and authenticated page provides a support/report-abuse route.
-- Block further invitations from a specified account/email relationship after a recipient reports abuse.
+- Every public, invitation, and authenticated page provides a Support route.
+- Support offers six fixed reasons—playing the game, account or sign-in, invitations or Your Circle, results or comparisons, privacy or safety, and something else—plus one optional message. The server rate-limits submissions and emails them to a monitored, server-only recipient.
+- Privacy or safety concerns may be reviewed through the monitored support workflow. Existing service-only sender-block and abuse controls remain available for a confirmed case; the public form does not expose internal enforcement controls.
 - A claimable link can be forwarded. Creation and acceptance copy state this clearly; the risk is bounded through single-use claim, verified identity, three-live-link cap, seven-day expiry, revocation, progressive two-choice locks, and owner removal—not owner pre-approval.
 - Never reveal whether an email address has an existing Trolley account.
 - Do not use dark patterns, public shame, countdown expiry penalties, or repeated reminder emails. The decision countdown may create tension visually, but zero must never choose, block, score, shame, or remove control from the player.
@@ -1721,6 +1724,7 @@ The sign-in flow for returning users follows the same prefetch-safe principle. O
 | Invitation | Yes | Owner explicitly sends | Recipient can decline/block future sender |
 | One reminder | Optional | Owner explicitly sends after 48h | Suppressed after decline/unsubscribe/complaint |
 | Pair result ready | Default on | Invited friend completes | User can disable result emails |
+| Support request | Yes | Player explicitly submits the Support form | User-initiated; no subscription or opt-out |
 | Marketing/newsletter | No | — | Not collected or sent in V1 |
 
 ### 22.3 Deliverability

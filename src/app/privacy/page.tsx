@@ -4,14 +4,45 @@ import styles from "@/components/trolley/trolley.module.css";
 export const metadata = { title: "Privacy" };
 
 export default function PrivacyPage() {
-  return <AppShell><main className={styles.page}><article className={styles.legalCopy}>
-    <h1>Privacy notice</h1>
-    <p>Local V1 notice · August 8, 2026. This is product information, not a substitute for the jurisdiction-appropriate legal review required before public marketing.</p>
-    <h2>What Trolley keeps</h2><p>A guest identifier, versioned choices, prediction inputs and outputs, timing validity, and provisional-change counts. A verified account adds email identity and a chosen display name. Invitations later add only the fields disclosed at creation.</p>
-    <h2>What stays private</h2><p>Email, raw authentication tokens, private invitation tokens, and personal answers are not public. Other players receive named data only under the completed Pair and consent rules shown before acceptance.</p>
-    <h2>Processors and regions</h2><p>Local development uses Supabase-compatible local services, local Mailpit email capture, and the explicitly configured AI provider for prediction calls. No production region or final subprocessor list is claimed until hosting is authorized and documented.</p>
-    <h2>Retention</h2><p>Unclaimed guest sessions and raw answers expire after 30 days. Declined, revoked, or expired invitation records and raw transactional email events are removed after 90 days. Verified gameplay and Circle data remain until a notified retention-policy change.</p>
-    <h2>Safety</h2><p>Every page links to support and abuse reporting. Invitation reports can block direct invitations from the reported sender/account relationship. Reports use fixed categories rather than asking you to repeat private answers in open text.</p>
-    <h2>Review status</h2><p>This local notice is not approved for public marketing. Product ownership must select the operating jurisdictions, document the final hosting/email/AI subprocessors and processing regions, and obtain qualified legal sign-off before production collection or promotion.</p>
-  </article></main></AppShell>;
+  return (
+    <AppShell>
+      <main className={`${styles.page} ${styles.legalPage}`}>
+        <article className={styles.legalDocument}>
+          <header className={styles.legalHero}>
+            <h1>Privacy <em>notice</em></h1>
+            <div className={styles.legalIntroduction}>
+              <p className={styles.legalMeta}>August 8, 2026</p>
+              <p className={styles.legalLead}>Trolley keeps the information it needs to save your game, show your results, and connect you with people you invite.</p>
+            </div>
+          </header>
+          <div className={styles.legalSections}>
+            <section className={styles.legalSection}>
+              <h2>What Trolley keeps</h2>
+              <p>Trolley saves a browser identifier, your choices, timing, and the predictions made for your game. If you create an account, we also save your email address and display name. Invitations include the details needed to create and manage them.</p>
+            </section>
+            <section className={styles.legalSection}>
+              <h2>What stays private</h2>
+              <p>Your email address, sign-in codes, private invitation links, and personal answers are not public. People you invite can see only the information needed for your shared comparison after both of you finish.</p>
+            </section>
+            <section className={styles.legalSection}>
+              <h2>Services we use</h2>
+              <p>Trolley uses service providers to run the game, send email codes and invitations, store your progress, and generate AI predictions. These providers handle information only as needed to deliver those features.</p>
+            </section>
+            <section className={styles.legalSection}>
+              <h2>Retention</h2>
+              <p>Guest game data may be removed after 30 days. Invitation records may be removed after they are declined, revoked, expired, or no longer needed. If you create an account, your saved game and Circle information remain available so you can return to them.</p>
+            </section>
+            <section className={styles.legalSection}>
+              <h2>Getting help</h2>
+              <p>If you need help or have a concern about an invitation or another player, use Support. We may review reports and limit access when needed to keep Trolley safe and enjoyable.</p>
+            </section>
+            <section className={styles.legalSection}>
+              <h2>Updates to this notice</h2>
+              <p>We may update this notice as Trolley changes. The latest version and its date will always appear on this page.</p>
+            </section>
+          </div>
+        </article>
+      </main>
+    </AppShell>
+  );
 }

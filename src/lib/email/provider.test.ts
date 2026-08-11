@@ -19,6 +19,7 @@ describe("email provider boundary", () => {
         SUPABASE_SERVICE_ROLE_KEY: "service",
         EMAIL_PROVIDER: "disabled",
         EMAIL_FROM: "trolley@localhost",
+        SUPPORT_EMAIL: "support@example.com",
         LOCAL_SMTP_HOST: "127.0.0.1",
         LOCAL_SMTP_PORT: 54325,
       }),

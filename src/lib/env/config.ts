@@ -10,6 +10,7 @@ const serverEnvironmentSchema = publicEnvironmentSchema.extend({
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
   EMAIL_PROVIDER: z.enum(["local", "disabled"]).default("local"),
   EMAIL_FROM: z.string().min(1),
+  SUPPORT_EMAIL: z.string().email(),
   LOCAL_SMTP_HOST: z.string().min(1).default("127.0.0.1"),
   LOCAL_SMTP_PORT: z.coerce.number().int().positive().default(54325),
 });

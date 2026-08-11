@@ -32,6 +32,7 @@ const protectedKeys = [
   "INVITE_TOKEN_PEPPER",
   "UNSUBSCRIBE_TOKEN_SECRET",
   "CRON_SECRET",
+  "SUPPORT_EMAIL",
 ];
 const bundles = filesUnder(".next/static");
 const leaks = [];

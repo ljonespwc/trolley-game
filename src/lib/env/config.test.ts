@@ -9,6 +9,7 @@ const validEnvironment = {
   SUPABASE_SERVICE_ROLE_KEY: "test-service-key",
   EMAIL_PROVIDER: "local",
   EMAIL_FROM: "trolley@localhost",
+  SUPPORT_EMAIL: "support@example.com",
 };
 
 describe("environment boundaries", () => {
@@ -24,6 +25,7 @@ describe("environment boundaries", () => {
     expect(parseServerEnvironment(validEnvironment)).toMatchObject({
       SUPABASE_SERVICE_ROLE_KEY: "test-service-key",
       EMAIL_PROVIDER: "local",
+      SUPPORT_EMAIL: "support@example.com",
       LOCAL_SMTP_HOST: "127.0.0.1",
       LOCAL_SMTP_PORT: 54325,
     });
@@ -36,5 +38,10 @@ describe("environment boundaries", () => {
         SUPABASE_SERVICE_ROLE_KEY: "",
       }),
     ).toThrow(/SUPABASE_SERVICE_ROLE_KEY/);
+  });
+
+  it("keeps the support recipient out of public configuration", () => {
+    expect(parsePublicEnvironment(validEnvironment)).not.toHaveProperty("SUPPORT_EMAIL");
+    expect(() => parseServerEnvironment({ ...validEnvironment, SUPPORT_EMAIL: "not-an-email" })).toThrow(/SUPPORT_EMAIL/);
   });
 });

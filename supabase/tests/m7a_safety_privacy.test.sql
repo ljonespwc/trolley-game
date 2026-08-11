@@ -1,5 +1,5 @@
 begin;
-select plan(31);
+select plan(32);
 
 select ok(not has_table_privilege('anon','public.abuse_reports','SELECT'),'anonymous visitors cannot read abuse reports');
 select ok(not has_table_privilege('authenticated','public.sender_blocks','SELECT'),'browser roles cannot enumerate blocks');
@@ -51,6 +51,7 @@ select is(public.consume_rate_limit('auth_request',repeat('a',64),2,900),1,'rate
 select is(public.consume_rate_limit('auth_request',repeat('a',64),2,900),2,'rate counter accepts boundary attempt');
 select throws_ok($$select public.consume_rate_limit('auth_request',repeat('a',64),2,900)$$,'54000','rate limit reached','rate counter rejects excess attempt');
 select is((select count(*)::integer from public.rate_limit_counters where subject_hash=repeat('a',64)),1,'only a keyed hash and count are retained');
+select is(public.consume_rate_limit('support_request',repeat('s',64),5,3600),1,'support requests use the service-only rate limiter');
 
 insert into public.guest_sessions(id,cookie_hash,age_16_confirmed_at,expires_at) values('a9000000-0000-4000-8000-000000000001',repeat('g',64),now()-interval '31 days',now()-interval '1 day');
 insert into public.play_runs(id,question_set_id,guest_session_id,entry_type,status,current_position,completed_at) values
