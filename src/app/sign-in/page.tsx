@@ -11,28 +11,40 @@ import { AppShell } from "@/components/trolley/app-shell";
 import styles from "@/components/trolley/trolley.module.css";
 import { safeNextPath } from "@/lib/auth/attempt";
 import { getVerifiedUser } from "@/lib/auth/server";
+import { hasReturningPlayerMarker, RETURNING_PLAYER_COOKIE } from "@/lib/auth/session-recovery";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
+import { resolveGuestCredentialHint } from "@/lib/guest/data";
 
 export const metadata = { title: "Sign in" };
 
-function PasswordlessForm({ error, invitationFlow, nextPath }: {
+function PasswordlessForm({ error, invitationFlow, nextPath, recoveryFlow = false }: {
   error?: string;
   invitationFlow: boolean;
   nextPath: string;
+  recoveryFlow?: boolean;
 }) {
   return (
     <>
       <form action={requestPasswordlessAction} className={styles.inviteAuthForm}>
+        <input name="authMode" type="hidden" value={recoveryFlow ? "recovery" : "standard"} />
         <input name="nextPath" type="hidden" value={nextPath} />
-        <label className={styles.fieldLabel}>Display name
-          <input autoComplete="nickname" maxLength={40} minLength={1} name="displayName" required />
-          <span>{invitationFlow ? "What your friend will see. A real name isn’t required." : "What you’ll see in the game. A real name isn’t required."}</span>
-        </label>
+        {recoveryFlow ? null : (
+          <label className={styles.fieldLabel}>Display name
+            <input autoComplete="nickname" maxLength={40} minLength={1} name="displayName" required />
+            <span>{invitationFlow ? "What your friend will see. A real name isn’t required." : "What you’ll see in the game. A real name isn’t required."}</span>
+          </label>
+        )}
         <label className={styles.fieldLabel}>Email
           <input autoComplete="email" inputMode="email" maxLength={254} name="email" required type="email" />
-          <span>{invitationFlow ? "Private. Used for your code and invitation updates." : "Private. Used for your code, saved games, and invitation updates."}</span>
+          <span>{recoveryFlow
+            ? "Use the email connected to your saved game."
+            : invitationFlow
+              ? "Private. Used for your code and invitation updates."
+              : "Private. Used for your code, saved games, and invitation updates."}</span>
         </label>
-        {error && <p className={styles.formError} role="alert">{error === "send" ? "The code could not be sent. Try again shortly." : "Check the name and email, then try again."}</p>}
+        {error ? <p className={styles.formError} role="alert">{error === "send"
+          ? "The code could not be sent. Check the email and try again shortly."
+          : recoveryFlow ? "Check the email, then try again." : "Check the name and email, then try again."}</p> : null}
         <button className={styles.primaryAction} type="submit">Send my code</button>
       </form>
       <p className={styles.trustCopy}>By continuing, you agree to the <Link href="/terms">Terms</Link> and acknowledge the <Link href="/privacy">Privacy notice</Link>.</p>
@@ -41,13 +53,21 @@ function PasswordlessForm({ error, invitationFlow, nextPath }: {
 }
 
 export default async function SignInPage({ searchParams }: {
-  searchParams: Promise<{ error?: string; next?: string }>;
+  searchParams: Promise<{ error?: string; next?: string; reason?: string }>;
 }) {
-  if (await getVerifiedUser()) redirect("/results");
-  const query = await searchParams;
+  const cookieStore = await cookies();
+  const guestCredential = cookieStore.get(GUEST_COOKIE_NAME)?.value;
+  const [user, query, guestHint] = await Promise.all([
+    getVerifiedUser(),
+    searchParams,
+    resolveGuestCredentialHint(guestCredential),
+  ]);
+  if (user) redirect("/results");
   const nextPath = safeNextPath(query.next);
-  const invitationFlow = nextPath.startsWith("/invite/new/");
-  const hasGuest = Boolean((await cookies()).get(GUEST_COOKIE_NAME));
+  const hasReturningMarker = hasReturningPlayerMarker(cookieStore.get(RETURNING_PLAYER_COOKIE)?.value);
+  const legacyReturningPlayer = !hasReturningMarker && guestHint === "returning_account";
+  const recoveryFlow = query.reason === "session-expired" || hasReturningMarker || legacyReturningPlayer;
+  const invitationFlow = !recoveryFlow && nextPath.startsWith("/invite/new/");
 
   if (invitationFlow) {
     return (
@@ -76,6 +96,36 @@ export default async function SignInPage({ searchParams }: {
       </AppShell>
     );
   }
+
+  if (recoveryFlow) {
+    return (
+      <AppShell hideNavigation>
+        <main className={styles.page}>
+          <section className={styles.inviteAuth} aria-labelledby="sign-in-title">
+            <div className={styles.inviteAuthIntro}>
+              <h1 id="sign-in-title">Let’s get you <em>back in.</em></h1>
+              <p>Your saved decisions, results, and invitations are still connected to your account.</p>
+              <ol className={styles.inviteAuthSteps} aria-label="How account recovery works">
+                <li><NumberCircleOne aria-hidden="true" size={36} weight="duotone" /><span><strong>Get your code</strong><small>Six digits by email. No password.</small></span></li>
+                <li><NumberCircleTwo aria-hidden="true" size={36} weight="duotone" /><span><strong>Open your saved game</strong><small>Your results and invitations will be waiting.</small></span></li>
+                <li><NumberCircleThree aria-hidden="true" size={36} weight="duotone" /><span><strong>Pick up where you left off</strong><small>We’ll return you to the page you wanted.</small></span></li>
+              </ol>
+            </div>
+            <div className={styles.inviteAuthPanel}>
+              <div className={styles.inviteAuthPanelHeading}>
+                <EnvelopeSimple aria-hidden="true" size={50} weight="duotone" />
+                <h2>Get your code.</h2>
+              </div>
+              <p>Enter the email you used before. We’ll send a code that opens your saved game.</p>
+              <PasswordlessForm error={query.error} invitationFlow={false} nextPath={nextPath} recoveryFlow />
+            </div>
+          </section>
+        </main>
+      </AppShell>
+    );
+  }
+
+  const hasGuest = guestHint === "active_guest";
 
   return (
     <AppShell hideNavigation>

@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import Image from "next/image";
+import { redirect } from "next/navigation";
 
 import { AppShell } from "@/components/trolley/app-shell";
 import { ModeSelector } from "@/components/trolley/mode-selector";
@@ -8,16 +9,29 @@ import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { ProductEvent } from "@/components/trolley/product-event";
 import { getVerifiedUser } from "@/lib/auth/server";
+import { hasReturningPlayerMarker, RETURNING_PLAYER_COOKIE } from "@/lib/auth/session-recovery";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
-import { resolveGuestCredential } from "@/lib/guest/data";
+import { resolveGuestCredential, resolveGuestCredentialHint } from "@/lib/guest/data";
 import { loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { createServiceClient } from "@/lib/supabase/service";
 
 export default async function Home() {
   const client = createServiceClient();
   const cookieStore = await cookies();
-  const user = await getVerifiedUser();
-  const guest = await resolveGuestCredential(cookieStore.get(GUEST_COOKIE_NAME)?.value, client);
+  const guestCredential = cookieStore.get(GUEST_COOKIE_NAME)?.value;
+  const [user, guestHint] = await Promise.all([
+    getVerifiedUser(),
+    resolveGuestCredentialHint(guestCredential, client),
+  ]);
+  if (!user && (
+    hasReturningPlayerMarker(cookieStore.get(RETURNING_PLAYER_COOKIE)?.value)
+    || guestHint === "returning_account"
+  )) {
+    redirect("/sign-in?reason=session-expired&next=/");
+  }
+  const guest = guestHint === "active_guest"
+    ? await resolveGuestCredential(guestCredential, client)
+    : null;
   const runs = await loadPreferredDirectRuns(client, {
     userId: user?.id,
     guestSessionId: guest?.id,

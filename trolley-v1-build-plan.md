@@ -335,7 +335,7 @@ The critical path is:
 
 **Required work:**
 
-- Implement prefetch-safe passwordless verification and account/session handling.
+- Implement prefetch-safe passwordless verification, centralized pre-render session refresh, and email-only returning-player recovery that preserves the requested destination. Distinguish a current anonymous run from a known returning account using only a non-identifying marker or a signed account-linked guest shell, and clear those signals on explicit sign-out.
 - Atomically and idempotently claim one guest run to one verified account.
 - Preserve the account's earlier canonical answers on same-version collisions and mark the duplicate guest run non-counting.
 - Keep email addresses private and enforce verified-only Circle, invitation, cross-device, and email behavior.

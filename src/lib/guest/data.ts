@@ -13,8 +13,59 @@ import { PLAYER_RESULTS_DEMO_SET_SLUG, playerResultsDemoRunId } from "@/lib/resu
 
 import { assignWarmups, hashWarmupAssignment, type WarmupAssignment } from "./assignment";
 import { verifyGuestCredential } from "./credential";
+import { classifyGuestCredentialHint, type GuestCredentialHint } from "./recovery-hint";
 
 type GuestSession = Readonly<{ id: string; cookie_hash: string; expires_at: string; claimed_by_user_id: string | null }>;
+
+export async function resolveGuestCredentialHint(
+  credential: string | undefined,
+  client: SupabaseClient = createServiceClient(),
+): Promise<GuestCredentialHint> {
+  if (!credential) return "inactive";
+  const verified = verifyGuestCredential(credential, getServerEnvironment().SUPABASE_SERVICE_ROLE_KEY);
+  if (!verified) return "inactive";
+  const guestResult = await client
+    .from("guest_sessions")
+    .select("id,cookie_hash,expires_at,claimed_by_user_id")
+    .eq("id", verified.sessionId)
+    .eq("cookie_hash", verified.credentialHash)
+    .maybeSingle();
+  const guest = guestResult.data as GuestSession | null;
+  if (guestResult.error || !guest) return "inactive";
+  if (guest.claimed_by_user_id) {
+    return classifyGuestCredentialHint({
+      claimedByUserId: guest.claimed_by_user_id,
+      expiresAt: guest.expires_at,
+    }, false);
+  }
+
+  const runResult = await client
+    .from("play_runs")
+    .select("prediction_profile_id")
+    .eq("guest_session_id", guest.id);
+  if (runResult.error) return "inactive";
+  const profileIds = [...new Set((runResult.data ?? []).map((run) => run.prediction_profile_id).filter(Boolean))];
+  if (profileIds.length) {
+    const accountProfile = await client
+      .from("prediction_profiles")
+      .select("id")
+      .in("id", profileIds)
+      .not("user_id", "is", null)
+      .limit(1)
+      .maybeSingle();
+    if (!accountProfile.error && accountProfile.data) {
+      return classifyGuestCredentialHint({
+        claimedByUserId: null,
+        expiresAt: guest.expires_at,
+      }, true);
+    }
+  }
+
+  return classifyGuestCredentialHint({
+    claimedByUserId: null,
+    expiresAt: guest.expires_at,
+  }, false);
+}
 
 export type PlayerComparison = Readonly<{
   optionACount: number;

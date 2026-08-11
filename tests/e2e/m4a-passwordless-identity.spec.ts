@@ -38,6 +38,7 @@ test("GET confirmation is inert and one-time code creates a private cross-device
 
   const email = `m4a-${testInfo.project.name}-${Date.now()}@trolley.local`;
   await signIn(page, email, "Private Player");
+  expect((await page.context().cookies()).some((cookie) => cookie.name === "trolley_returning_player" && cookie.value === "1")).toBe(true);
   await expect(page.getByRole("heading", { name: "Hi, Private Player." })).toBeVisible();
   await expect(page.getByText("Your email remains private.")).toBeVisible();
   const exportResponse = await page.request.get("/account/export");
@@ -56,4 +57,30 @@ test("account and export reject an unverified browser", async ({ page }) => {
   await expect(page).toHaveURL(/\/sign-in\?next=(?:%2F|\/)account$/);
   const response = await page.request.get("/account/export", { maxRedirects: 0 });
   expect(response.status()).toBe(401);
+});
+
+test("returning-player recovery asks only for the account email", async ({ page }) => {
+  await page.goto("/sign-in?reason=session-expired&next=/circles");
+
+  await expect(page.getByRole("heading", { name: "Let’s get you back in." })).toBeVisible();
+  await expect(page.getByText("Your saved decisions, results, and invitations are still connected to your account.")).toBeVisible();
+  await expect(page.getByLabel("Display name")).toHaveCount(0);
+  await expect(page.getByLabel("Email")).toBeVisible();
+  await expect(page.locator('input[name="nextPath"]')).toHaveValue("/circles");
+});
+
+test("a returning-player marker recovers a missing auth session", async ({ context, page }) => {
+  await context.addCookies([{
+    name: "trolley_returning_player",
+    value: "1",
+    url: "http://127.0.0.1:3000",
+    httpOnly: true,
+    sameSite: "Lax",
+  }]);
+
+  await page.goto("/results");
+
+  await expect(page).toHaveURL(/\/sign-in\?reason=session-expired&next=(?:%2F|\/)results$/);
+  await expect(page.getByRole("heading", { name: "Let’s get you back in." })).toBeVisible();
+  await expect(page.getByLabel("Display name")).toHaveCount(0);
 });

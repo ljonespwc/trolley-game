@@ -17,16 +17,19 @@ export default async function ConfirmPage({ searchParams }: {
   const environment = getServerEnvironment();
   const attempt = verifyAuthAttempt((await cookies()).get(AUTH_ATTEMPT_COOKIE)?.value, environment.SUPABASE_SERVICE_ROLE_KEY);
   const invitationFlow = attempt?.nextPath.startsWith("/invite/new/") ?? false;
+  const recoveryFlow = attempt?.mode === "recovery";
   return (
     <AppShell currentSection="account" hideNavigation={invitationFlow}>
       <main className={styles.page}>
         <section className={styles.centeredPanel} aria-labelledby="confirm-title">
-          <p className={styles.eyebrow}>{invitationFlow ? "Invite a friend" : "Scanner-safe confirmation"}</p>
+          <p className={styles.eyebrow}>{invitationFlow ? "Invite a friend" : recoveryFlow ? "Welcome back" : "Scanner-safe confirmation"}</p>
           <h1 id="confirm-title">{invitationFlow ? "Check your email." : "Enter the six-digit code."}</h1>
           {attempt ? (
             <>
               <p>{invitationFlow
                 ? `Enter the six-digit code sent to ${maskEmail(attempt.email)}. Next, you’ll choose how to invite your friend.`
+                : recoveryFlow
+                  ? `We sent it to ${maskEmail(attempt.email)}. Once it’s verified, we’ll take you back to your saved game.`
                 : `We sent it to ${maskEmail(attempt.email)}. Opening this page did not consume the code or create a session.`}</p>
               <form action={confirmPasswordlessAction}>
                 <VerificationCodeInput />

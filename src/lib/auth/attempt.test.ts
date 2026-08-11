@@ -8,7 +8,14 @@ describe("server-held passwordless attempt", () => {
   it("normalizes and verifies a signed short-lived attempt", () => {
     const token = createAuthAttempt({ email: " USER@Example.COM ", displayName: " Lance ", nextPath: "/results?from=save" }, secret, 1_000);
     expect(verifyAuthAttempt(token, secret, 2_000)).toEqual({
-      email: "user@example.com", displayName: "Lance", nextPath: "/results?from=save", expiresAt: 901_000,
+      email: "user@example.com", displayName: "Lance", mode: "standard", nextPath: "/results?from=save", expiresAt: 901_000,
+    });
+  });
+
+  it("supports an email-only returning-player recovery attempt", () => {
+    const token = createAuthAttempt({ email: " USER@Example.COM ", mode: "recovery", nextPath: "/circles" }, secret, 1_000);
+    expect(verifyAuthAttempt(token, secret, 2_000)).toEqual({
+      email: "user@example.com", displayName: null, mode: "recovery", nextPath: "/circles", expiresAt: 901_000,
     });
   });
 

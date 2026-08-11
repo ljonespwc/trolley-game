@@ -5,9 +5,12 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 export const AUTH_ATTEMPT_COOKIE = "trolley_auth_attempt";
 export const AUTH_ATTEMPT_TTL_SECONDS = 15 * 60;
 
+export type AuthMode = "standard" | "recovery";
+
 export type AuthAttempt = Readonly<{
   email: string;
-  displayName: string;
+  displayName: string | null;
+  mode: AuthMode;
   nextPath: string;
   expiresAt: number;
 }>;
@@ -32,13 +35,15 @@ export function signInHref(nextPath: string): string {
 }
 
 export function createAuthAttempt(
-  input: Readonly<{ email: string; displayName: string; nextPath?: string }>,
+  input: Readonly<{ email: string; displayName?: string | null; mode?: AuthMode; nextPath?: string }>,
   secret: string,
   now = Date.now(),
 ): string {
+  const mode = input.mode ?? "standard";
   const attempt: AuthAttempt = {
     email: input.email.trim().toLowerCase(),
-    displayName: input.displayName.trim(),
+    displayName: input.displayName?.trim() || null,
+    mode,
     nextPath: safeNextPath(input.nextPath),
     expiresAt: now + AUTH_ATTEMPT_TTL_SECONDS * 1_000,
   };
@@ -55,9 +60,17 @@ export function verifyAuthAttempt(token: string | undefined, secret: string, now
   const b = Buffer.from(expected);
   if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
   try {
-    const parsed = JSON.parse(decode(payload)) as AuthAttempt;
-    if (!parsed.email || !parsed.displayName || parsed.expiresAt <= now) return null;
-    return { ...parsed, nextPath: safeNextPath(parsed.nextPath) };
+    const parsed = JSON.parse(decode(payload)) as Partial<AuthAttempt> & { displayName?: string };
+    const mode: AuthMode = parsed.mode === "recovery" ? "recovery" : "standard";
+    if (!parsed.email || parsed.expiresAt === undefined || parsed.expiresAt <= now) return null;
+    if (mode === "standard" && !parsed.displayName) return null;
+    return {
+      email: parsed.email,
+      displayName: parsed.displayName ?? null,
+      mode,
+      nextPath: safeNextPath(parsed.nextPath),
+      expiresAt: parsed.expiresAt,
+    };
   } catch {
     return null;
   }

@@ -473,8 +473,11 @@ button.homeModeCard {
   line-height: 0.9;
 }
 
+.homeModeCopy {
+  width: min(68%, 22rem);
+}
+
 .homeModeDescription {
-  max-width: 35rem;
   margin: 1.25rem 0 0;
   color: var(--paper-50);
   font-size: clamp(1rem, 1.5vw, 1.12rem);
@@ -482,7 +485,6 @@ button.homeModeCard {
 }
 
 .homeModeNote {
-  max-width: 34rem;
   margin: 1.2rem 0 0;
   color: var(--amber-300);
   font-size: 0.86rem;
@@ -3939,6 +3941,10 @@ button.homeModeCard {
 }
 
 @media (max-width: 480px) {
+  .homeModeCopy {
+    width: 100%;
+  }
+
   .circleCreated {
     grid-template-columns: 1fr;
   }

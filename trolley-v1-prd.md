@@ -3,7 +3,7 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.15 (full Personal AI play for invitees)
+**Version:** 1.16 (durable account-session recovery)
 **Date:** August 10, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
@@ -40,6 +40,8 @@ Version 1.13 removes the aggregate Circle Insights/result system. **Your Circle*
 Version 1.14 removes friend prediction from the product. An invited player makes only their own ten choices. Neither person’s answers are shown during invited play; after the invitee finishes, the private Pair result compares the two completed answer sets. If the invitee already completed that exact set, acceptance reuses those answers and opens the comparison immediately. Pair results contain no Friend-versus-AI contest, confidence input, progressive subject reveal, prediction score, weighted winner, or relational interpretation.
 
 Version 1.15 restores the complete Personal AI experience for invited players without restoring friend prediction. A first-time invitee completes or reuses the current four-question warm-up profile, receives sealed AI predictions and their own per-question reveals, and reaches their own Personal result before opening the private Pair comparison. The AI predicts only the invitee’s choices. The inviter’s answers remain hidden until Pair unlocks, and Pair itself remains a direct same/different comparison with no AI contest.
+
+Version 1.16 makes verified sessions durable across ordinary navigation and refresh. Supabase session refresh happens before page rendering so rotated credentials can be written back to the browser. If an existing session is rejected or disappears while a non-identifying returning-player marker or account-linked guest shell remains, Trolley shows a recovery state: **Let’s get you back in.** A genuinely active anonymous run still shows **Save your game**; a stale or account-linked guest shell never does. The player enters only the email already connected to the account, confirms a six-digit code, and returns to the page they originally requested. Recovery never asks the player to recreate a display name or implies that saved game data was deleted. Explicit sign-out clears the local returning-player signals.
 
 ---
 
@@ -1704,7 +1706,7 @@ The implementation may use Supabase magic-link or email OTP primitives, but must
 4. For an email invitation, the server confirms authenticated email matches the recipient hash. For a claimable link, the server confirms the account is eligible and atomically binds the first successful claimant.
 5. Server accepts the invitation and creates membership in the same transaction. No separate owner approval step is introduced.
 
-The sign-in flow for returning users follows the same prefetch-safe principle.
+The sign-in flow for returning users follows the same prefetch-safe principle. Ordinary valid-session refresh is silent and runs before page rendering so any rotated session cookies reach the browser. When a browser presents an existing session that Supabase rejects—or has lost that session while retaining Trolley’s non-identifying returning-player marker or a signed guest shell already linked to an account—the application clears invalid session state, preserves the requested in-app destination, and shows **Let’s get you back in.** Only a current anonymous run receives **Save your game**. Recovery asks only for the account email and a six-digit code, does not create a new account or request another display name, and returns the verified player to the preserved destination. Explicit sign-out clears the marker and local guest credential.
 
 ### 22.2 Email types
 
@@ -1942,6 +1944,7 @@ Rejoining after leaving/removal requires a fresh invitation. Existing self answe
 | Subject deletes account mid-invite | Revoke invite and show “This challenge is no longer available” |
 | Owner removes member during invited play | Block further invited play and Pair access; preserve the member’s own self answers |
 | Duplicate browser tabs | First valid direct or invited lock wins; the second tab discards stale draft state and reconciles to the committed server result |
+| Expired or rejected verified session | Refresh silently before page rendering when possible. If the existing session is rejected, clear its invalid cookies, preserve the requested in-app destination, show **Let’s get you back in**, request only the account email and six-digit code, then return the verified player to that destination without implying their saved data was lost |
 | Aggregate below threshold | Show suppression message, not zero percent |
 
 ---

@@ -61,7 +61,7 @@ export function ModeSelector({
               sizes="(max-width: 720px) calc(100vw - 2rem), 584px"
               src={copy.image}
             />
-            <div>
+            <div className={styles.homeModeCopy}>
               <h3>{set.title}</h3>
               <p className={styles.homeModeDescription}>{copy.description}</p>
               <p className={styles.homeModeNote}>{copy.note}</p>
