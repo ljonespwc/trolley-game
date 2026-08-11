@@ -10,10 +10,12 @@ import { XCircle } from "@phosphor-icons/react/dist/ssr/XCircle";
 
 import { startGuestPlayAction } from "@/app/play/actions";
 import type { DilemmaDefinition, SemanticOption } from "@/content/types";
+import type { ResultCommentary } from "@/lib/ai/result-commentary";
 import type { DirectModeState } from "@/lib/results/run-status";
 import type { PersonalScoreSummary } from "@/lib/scoring/personal";
 
 import { ProductEvent, ProductEventSubmitButton } from "./product-event";
+import { ResultCommentaryPanel } from "./result-commentary";
 import { ScenarioHeader } from "./scenario-header";
 import styles from "./trolley.module.css";
 
@@ -46,7 +48,7 @@ function formatDuration(milliseconds: number) {
   return `${seconds} sec`;
 }
 
-export function FactualResult({ answers, modeTitle, modeSlug, otherModeState = "not_started", pairResult, score, verified = false }: { answers: readonly Answer[]; modeTitle: string; modeSlug: string; otherModeState?: DirectModeState; pairResult?: { href: string; friendName: string }; score: PersonalScoreSummary; verified?: boolean }) {
+export function FactualResult({ answers, commentaryEnabled = true, initialCommentary = null, modeTitle, modeSlug, otherModeState = "not_started", pairResult, runId, score, verified = false }: { answers: readonly Answer[]; commentaryEnabled?: boolean; initialCommentary?: ResultCommentary | null; modeTitle: string; modeSlug: string; otherModeState?: DirectModeState; pairResult?: { href: string; friendName: string }; runId?: string; score: PersonalScoreSummary; verified?: boolean }) {
   const validTiming = answers.filter((answer): answer is Answer & { responseMs: number } => isDisplayableTiming(answer.responseMs));
   const fastest = validTiming.length >= 8
     ? validTiming.reduce((best, answer) => answer.responseMs < best.responseMs ? answer : best)
@@ -107,6 +109,10 @@ export function FactualResult({ answers, modeTitle, modeSlug, otherModeState = "
           </>)}
         </div>
       </section>
+
+      {commentaryEnabled && runId ? (
+        <ResultCommentaryPanel initialCommentary={initialCommentary} runId={runId} />
+      ) : null}
 
       <ol className={styles.personalDecisionGrid} id="personal-result" aria-label={`${modeTitle} decision trail`}>
         {answers.map((answer) => {

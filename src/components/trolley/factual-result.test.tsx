@@ -76,6 +76,30 @@ describe("complete solo result content", () => {
     expect(html).not.toContain("try to beat the AI’s");
   });
 
+  it("places saved Gemini commentary before the ten-decision trail", () => {
+    const html = renderToStaticMarkup(<FactualResult
+      answers={answers}
+      initialCommentary={{
+        headline: "Rules met a moving target",
+        opening: "This round changed its mind about what fair meant more than once.",
+        callouts: [
+          { title: "Rules had limits", commentary: "The outcome won a few arguments." },
+          { title: "People mattered", commentary: "Existing ties carried weight." },
+          { title: "Uncertainty stayed", commentary: "A few risks were left alone." },
+        ],
+        parting_shot: "The rulebook survived, but it has notes in the margins.",
+      }}
+      modeSlug={set.slug}
+      modeTitle={set.title}
+      runId="completed-run"
+      score={score(10)}
+    />);
+
+    expect(html).toContain("AI comments on your choices");
+    expect(html).toContain("Rules met a moving target");
+    expect(html.indexOf("Rules met a moving target")).toBeLessThan(html.indexOf('id="personal-result"'));
+  });
+
   it("leads an invited player from their Personal result into the completed Pair comparison", () => {
     const html = renderToStaticMarkup(<FactualResult
       answers={answers}

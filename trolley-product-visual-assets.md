@@ -3,7 +3,7 @@
 **Status:** Current local-build visual boundary; final illustration direction deferred
 **Version:** 1.5
 **Date:** August 11, 2026
-**PRD authority:** [Trolley V1 PRD, Version 1.18](trolley-v1-prd.md)
+**PRD authority:** [Trolley V1 PRD, Version 1.20](trolley-v1-prd.md)
 **Scope:** The playable product and its functional social loop. Marketing artwork and campaign assets are excluded.
 
 ---

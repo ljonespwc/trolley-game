@@ -7,7 +7,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getServerEnvironment } from "@/lib/env/config";
 import { createServiceClient } from "@/lib/supabase/service";
 
-type RateAction = "guest_create" | "auth_request" | "auth_confirm" | "invite_preview" | "invite_accept" | "answer_write" | "ai_checkpoint" | "support_request";
+type RateAction = "guest_create" | "auth_request" | "auth_confirm" | "invite_preview" | "invite_accept" | "answer_write" | "ai_checkpoint" | "support_request" | "result_commentary";
 
 function subjectHash(subject: string) {
   return createHmac("sha256", getServerEnvironment().SUPABASE_SERVICE_ROLE_KEY).update(subject.normalize("NFKC")).digest("hex");

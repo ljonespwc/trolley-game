@@ -59,6 +59,7 @@
     "db:test:m3a": "supabase test db supabase/tests/m3a_sealed_predictions.test.sql",
     "db:test:m3b": "supabase test db supabase/tests/m3b_scoring.test.sql",
     "db:test:m3c": "supabase test db supabase/tests/m3c_solo_player_results.test.sql",
+    "db:test:commentary": "supabase test db supabase/tests/result_commentary.test.sql",
     "db:test:m4a": "supabase test db supabase/tests/m4a_identity_claim.test.sql",
     "db:test:m4b": "supabase test db supabase/tests/m4b_invitations.test.sql",
     "db:test:m5a": "supabase test db supabase/tests/m5a_invited_choice_play.test.sql",
@@ -66,7 +67,7 @@
     "db:test:m6a": "supabase test db supabase/tests/m6a_circle_management.test.sql",
     "db:test:m6b": "supabase test db supabase/tests/m6b_operations.test.sql",
     "db:test:m7a": "supabase test db supabase/tests/m7a_safety_privacy.test.sql",
-    "db:test": "pnpm db:test:m1b && pnpm db:test:m2a && pnpm db:test:m2b && pnpm db:test:m2c && pnpm db:test:m3a && pnpm db:test:m3b && pnpm db:test:m3c && pnpm db:test:m4a && pnpm db:test:m4b && pnpm db:test:m5a && pnpm db:test:m5b && pnpm db:test:m6a && pnpm db:test:m6b && pnpm db:test:m7a",
+    "db:test": "pnpm db:test:m1b && pnpm db:test:m2a && pnpm db:test:m2b && pnpm db:test:m2c && pnpm db:test:m3a && pnpm db:test:m3b && pnpm db:test:m3c && pnpm db:test:commentary && pnpm db:test:m4a && pnpm db:test:m4b && pnpm db:test:m5a && pnpm db:test:m5b && pnpm db:test:m6a && pnpm db:test:m6b && pnpm db:test:m7a",
     "db:verify": "pnpm db:smoke && pnpm db:test",
     "db:status": "supabase status"
   },

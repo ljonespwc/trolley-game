@@ -1,9 +1,9 @@
 # Trolley V1 Build Ledger
 
 **Status:** Live traceability tracker
-**Version:** 1.11
+**Version:** 1.12
 **Date:** August 11, 2026
-**Product authority:** [Trolley V1 PRD, Version 1.18](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.20](trolley-v1-prd.md)
 **Execution authority:** [Trolley V1 Build Plan](trolley-v1-build-plan.md)
 
 ---
@@ -201,6 +201,7 @@ These rows do not duplicate the labeled requirements. They ensure that mandatory
 | FR-127 | § 9.9 Complete solo payoff | The post-result invitation prompt uses the actual eligible raw AI score, with the specified score-free fallback below eight eligible predictions. | `Verified` | `FactualResult` derives challenge from immutable snapshot `aiCorrect/aiEligible`; `<8` uses exact fallback | Both result snapshots | AI-disabled completion shows fallback | — |
 | FR-128 | § 9.9 Complete solo payoff | Invitation surfaces accurately state the recipient's mission to make the same ten choices and compare after completion without promising a share unlock. | `Verified` | Challenge card and invitation preview state the direct comparison mission | Result-content snapshot and invitation E2E | Prompt inspected | — |
 | FR-129 | § 9.9 Complete solo payoff | Guest results persist in-browser; verified email adds cross-device saving, social status/results, and requested completion notification under accurate CTA framing. | `Verified` | Result retains 30-day guest statement and exact **Save my game and notify me when my friend finishes** framing after all solo content | Reload recovery E2E | Result reload and non-gating copy inspected | Actual verified claim/email begins M4A/M4B |
+| FR-130 | § 9.9 Complete solo payoff | One optional structured Gemini commentary is saved per completed run/prompt version from fixed warm-up and same-mode choice inputs only; timing and identity are excluded and failure is non-blocking. | `Verified` | Migration `20260811190000_result_commentary.sql`; `result-commentary.ts`; `commentary-actions.ts`; `ResultCommentaryPanel` | `pnpm check` (101 tests plus production build and scans); `pnpm db:test:commentary` (4/4); focused input/schema/component tests | Manual completed-run generation verified for High Stakes and Social Stakes; refresh immediately reused the saved High Stakes commentary | Approved by Lance August 11, 2026; PRD v1.20 |
 
 ### M4A — Verified identity and guest claim
 
@@ -380,7 +381,7 @@ These are the 32 checks in PRD Section 28.7. A gate is `Verified` only when its 
 | RG-20 | Each mode independently passes its 100+ response pilot and freezes its own base rates. | M0B | `Pending content/visual validation` | Per-mode fixture/pilot/production manifest machinery and exact 100-answer transition are verified locally; fixtures remain visibly non-pilot | Recruiting and running two independent 100+ eligible-response pilots requires product-owner-led external work |
 | RG-21 | Both exact ordered ten-question sets pass content review and all twenty final images pass the later visual gate. | M0B | `Pending content/visual validation` | Provisional exact sets are hash-pinned to PRD v1.7 and all local screens use the coded placeholder | Owner content approval and the final twenty-image evidence manifest require the external M0B track |
 | RG-22 | One current-bank warm-up profile is reused across modes while all dilemma inputs/results remain isolated. | M3A | `Verified` | M2A profile reuse plus M3A active-set input construction and disjoint forecast/runtime tests prove the shared-profile/mode-isolation boundary | — |
-| RG-23 | Result text comes only from approved deterministic rules. | M3B | `Verified` | Versioned literal-choice rules and fixed factual scoring labels are the only result interpretation paths; no result-time LLM call exists | Deterministic replay, rule/evidence, and forbidden-copy tests | — |
+| RG-23 | Factual scores, timing, player comparisons, and evidence come only from approved deterministic rules; optional commentary stays separate, structured, saved once, minimized, and non-blocking. | M3B/M3C | `Verified` | Existing deterministic engine remains unchanged; migration `20260811190000_result_commentary.sql` and the server-only Gemini commentary boundary add the approved PRD v1.20 exception | `pnpm check` (101 tests plus production build and scans); `pnpm db:test:commentary` (4/4); focused input/schema/component tests | Manual High Stakes and Social Stakes completed-run generation; saved-commentary refresh confirmed |
 | RG-24 | Player comparisons respect the exact-mode 20-answer minimum sample size. | M3C | `Verified` | `global/all` aggregate suppresses 19 and unlocks 20; no segment aggregate remains | — |
 | RG-25 | Public aggregate boards/share cards are not part of V1. | M3C | `N/A — approved` | Routes, components, cards, safe view, and database table removed under PRD v1.9 | PRD v1.9, August 9, 2026 |
 | RG-26 | One-reminder and invitation limits work under concurrency. | M4B | `Verified` | Advisory/row-locked caps and unique reminder reservation; M4B pgTAP |

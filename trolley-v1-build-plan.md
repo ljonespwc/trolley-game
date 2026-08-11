@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.8
+**Version:** 1.9
 **Date:** August 11, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.18](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.20](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---
@@ -56,7 +56,7 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 | M2C — Recovery and AI-disabled completion | The direct game survives interruption and completes without AI | M2B | Refresh, duplicate-tab, failure, and no-email completion journeys pass |
 | M3A — Sealed AI predictions | Every eligible AI forecast is demonstrably made before the choice appears | M2C | Two checkpoints, hashes, immutability, cost controls, and failure path pass |
 | M3B — Scoring and deterministic results | Every outcome is reproducible from frozen evidence | M3A; M0A | Base rates, scoring, thresholds, and approved rule engine pass |
-| M3C — Personal result and player comparisons | A player receives a complete no-share AI payoff with other-player context | M3B | Solo AI result, threshold-safe player splits, score-powered invitation prompt, and guest result pass |
+| M3C — Personal result and player comparisons | A player receives a complete no-share AI payoff with other-player context | M3B | Solo AI result, optional saved Gemini recap, threshold-safe player splits, invitation prompt, and guest result pass |
 | M4A — Verified identity and guest claim | A guest can safely keep a run using passwordless email | M3C | Auth, claim, collision, cross-device, export identity, and privacy pass |
 | M4B — Invitations and token lifecycle | A verified player can invite one specific person safely with honest progress | M4A | Email/link creation, distinct delivery/share/lifecycle evidence, limits, races, and recovery pass |
 | M5A — Invited Personal AI play | An invited player gets the full Personal game for their own choices without inviter spoilers | M4B | Acceptance, warm-up reuse, AI checkpoints, exact-set reuse, Personal result, privacy, and completion pass |
@@ -306,13 +306,14 @@ The critical path is:
 
 ### M3C — Personal result and player comparisons
 
-**Goal:** Give a guest a complete factual mode-specific AI contest with clear other-player voting context inside the Personal result.
+**Goal:** Give a guest a complete mode-specific AI contest with a factual result, optional saved Gemini recap, and clear other-player voting context.
 
 **PRD authority:** Sections 8.6–8.8, 9.9, 10.1, 10.5, 11.1, 11.4, 12.6–12.7, 24; FR-110, FR-113 through FR-121, FR-124 through FR-129; NFR-006, NFR-007; Release Gate RG-31.
 
 **Required work:**
 
 - Build round reveals and the complete no-share Personal result, including decision trail, running/final eligible AI comparison, confidence, factual timing note, and threshold-safe player split per dilemma.
+- Add one structured Gemini commentary per completed run and prompt version after the score summary, using no identity or timing data and leaving the factual result complete when unavailable.
 - Join only exact-set `global/all` player aggregates after 20 eligible answers and only after the player's matching choice is locked.
 - Do not gate Personal results or eligible player comparisons behind identity, invitation creation, email delivery, link copy, native sharing, claim, or completion.
 - Turn the actual eligible AI raw score into the post-result one-person challenge, use the approved score-free fallback when availability is insufficient, and frame verified email accurately as saving the game plus completion notification.
@@ -325,7 +326,7 @@ The critical path is:
 
 **Manual evidence:** Fully populated Personal result at desktop and mobile widths, plus below-threshold result behavior.
 
-**Exit:** A guest sees a useful honest Personal result for either mode with clear player context and no separate aggregate contest.
+**Exit:** A guest sees a useful honest Personal result for either mode with clear player context, a saved conversational recap when available, and no separate aggregate contest.
 
 ### M4A — Passwordless identity and atomic guest claim
 

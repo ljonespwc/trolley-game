@@ -13,6 +13,7 @@ import styles from "@/components/trolley/trolley.module.css";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { getVerifiedUser } from "@/lib/auth/server";
+import { loadStoredResultCommentary } from "@/lib/ai/result-commentary";
 import { sendPairResultReadyEmail } from "@/lib/email/result-ready";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
 import { loadGuestPlayState, loadVerifiedResultState, resolveGuestCredential } from "@/lib/guest/data";
@@ -108,14 +109,19 @@ export default async function InvitedPlayPage({ params }: { params: Promise<{ to
   }
 
   const otherSet = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug !== set.slug)!;
-  const runsBySet = await loadPreferredDirectRuns(service, { userId: user.id, guestSessionId: guest?.id });
+  const [runsBySet, commentary] = await Promise.all([
+    loadPreferredDirectRuns(service, { userId: user.id, guestSessionId: guest?.id }),
+    loadStoredResultCommentary(service, state.runId),
+  ]);
   const otherModeState = directModeState(runsBySet.get(QUESTION_SET_DATABASE_IDS[otherSet.mode]));
   return <AppShell currentSection="results"><main className={styles.page}><FactualResult
     answers={state.answers}
+    initialCommentary={commentary}
     modeSlug={set.slug}
     modeTitle={set.title}
     otherModeState={otherModeState}
     pairResult={{ href: `/pair/${preview.id}`, friendName: preview.subjectName }}
+    runId={state.runId}
     score={state.score}
     verified
   /></main></AppShell>;

@@ -3,7 +3,7 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.19 (direct support email)
+**Version:** 1.20 (saved post-game commentary)
 **Date:** August 11, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
@@ -37,6 +37,8 @@ Version 1.18 replaces the calm count-up on every direct and invited dilemma with
 
 Version 1.19 replaces the fixed-category support/report submission with a direct, friendly support form. A player chooses one of six support reasons and may add an optional message of up to 2,000 characters. Submission sends a plain-text email to a server-only configured support recipient; the recipient address is never rendered or bundled for the browser, and the message is not stored with gameplay data or sent to the AI provider.
 
+Version 1.20 adds one optional Gemini-written recap to each completed Personal result. After the factual score is available, the result briefly shows **AI comments on your choices**, generates one structured commentary from the current warm-up answers and ten selected choices, and saves it by completed run and prompt version. The prompt receives no name, email, identifiers, invitation data, decision timing, IP address, or user agent. It may lightly discuss the moral shape of choices made in this round, but it may not diagnose, assign a personality type or moral grade, or claim a fixed truth about the player. Failure never blocks or weakens the factual result.
+
 Version 1.12 makes multiple invitations distinguishable without collecting new identity metadata. On the authenticated owner’s **Your Circle** screen, an email invitation shows the recipient address the owner entered; after acceptance, the verified player’s display name becomes the primary identity and the address remains secondary. A private link remains generically labeled until claimed, then shows the verified claimant’s display name. Other Circle members never see these addresses or identities.
 
 Version 1.13 removes the aggregate Circle Insights/result system. **Your Circle** remains the private, mode-specific invitation dashboard, but every completed invitation produces its own private Pair result. Friends are never combined into a human model, there are no three- or five-person unlocks, and there is no Circle-wide named-sharing consent. This keeps the social payoff legible: one invitation, one friend, one comparison.
@@ -59,7 +61,7 @@ A player chooses **High Stakes** or **Social Stakes**, gives the AI four quick, 
 
 Each verified player also has a private, game-specific **Your Circle** dashboard. When Lance invites Sarah, Malik, and his cousin, the dashboard tracks three independent invitations and opens three independent Pair results. Those friends do not see one another, and their comparisons are never combined. Sarah may separately invite Marcus from Sarah’s own dashboard. Membership never propagates automatically and Circles never merge automatically.
 
-The large-language model is a forecaster, not a moral authority. It predicts each player’s choices from their warm-up answers and prior decisions. Its predictions are generated and stored before the relevant dilemmas are shown. It never decides which answer is right, assigns a personality type, or writes a flattering post-hoc explanation.
+The large-language model is a forecaster and a light post-game commentator, not a moral authority. Its predictions are generated and stored before the relevant dilemmas are shown. After completion, a separate bounded Gemini call may recap patterns in that finished round from fixed game inputs. Neither path decides which answer is right, assigns a personality type or moral grade, or claims a fixed truth about the player.
 
 The V1 experience is asynchronous. There is no dependency on Twitch or any external streaming platform, and no live-event mode. The interaction should still feel watchable and theatrical through a large stable scenario-header region, deliberate commitments, and a strong completed comparison. During the local build, the header region uses deliberate placeholders; final illustrations are a later visual-production gate, not a dependency for implementing the complete game.
 
@@ -269,7 +271,7 @@ These records must never be combined.
 6. Visitor answers dilemmas 1–5. On each screen they may revise the selected card until pressing **Lock it in**; that action stops the timer and opens a brief reveal of the player’s answer and the already-sealed AI prediction. Global results remain hidden until the end.
 7. After dilemma 5, the same progress interstitial appears while the system requests and seals predictions for dilemmas 6–10 using the shared warm-up profile plus the first five self answers from this mode only. The interstitial masks ordinary model latency without finishing before the real checkpoint resolves.
 8. Visitor answers dilemmas 6–10 with the same rhythm.
-9. Visitor sees a complete mode-specific Personal result: the final **AI knew X of 10** contest, decision trail, eligible player vote splits, decision observations, and one or two notable facts. This result is complete whether or not the visitor shares.
+9. Visitor sees a complete mode-specific Personal result: the final **AI knew X of 10** contest, one saved post-game commentary when available, decision trail, eligible player vote splits, decision observations, and one or two notable facts. A brief **AI comments on your choices** treatment covers the commentary request. This result is complete whether or not commentary succeeds or the visitor shares.
 10. The result offers a simple social invitation: **“Compare choices with a friend.”** Verified email is offered separately to save the game and receive a notification when the friend finishes. The result and eligible player comparisons remain visible in the current browser if the visitor declines both actions.
 11. After passwordless verification, the guest run is atomically claimed by the verified account.
 12. Player chooses **Send by email** or **Share a private challenge link**, supplies a recipient email only for the email channel, sees that the recipient will enter the same mode, and creates one invitation.
@@ -436,6 +438,8 @@ Use two result contexts when available:
 
 The default tab is Pair for an invited completion and Personal for a direct completion. Every tab is scoped and labeled to the active mode. Every unavailable tab explains the specific unlock without guilt language. An account-level hub may show both completed modes as separate cards but does not merge their tabs or figures.
 
+The Personal result places the saved post-game commentary after the score/timing summary and before the ten-decision trail. The commentary is generated once per completed run and prompt version, so refresh displays the same saved copy rather than spending on another request. While it is first generated, the page uses the compact AI progress language **AI comments on your choices**. If generation is unavailable, the progress treatment disappears and the complete factual result remains unchanged.
+
 ### 8.9 Circle screen
 
 The Your Circle screen includes:
@@ -596,6 +600,7 @@ It does not include aggregate insights, group scoring, thresholds, chat, presenc
 - `FR-127` The primary post-Personal-result invitation prompt is **“Compare choices with a friend.”** It does not turn the Personal AI score into a task for the friend.
 - `FR-128` The invitation preview and acceptance page state the recipient's mission accurately: make the same ten choices, then compare after completion. They do not promise that merely sharing unlocks results.
 - `FR-129` The guest's completed Personal result and eligible player comparisons remain available in the current browser for the guest retention window. Verified email adds cross-device saving, invitation status, private Pair access, and requested completion notifications; the CTA is framed as **Save my game and notify me when my friend finishes**, not as a condition of seeing the solo result.
+- `FR-130` A completed direct or invited Personal run may generate exactly one Gemini commentary per prompt version. It uses only the four selected warm-up answers and the current mode's ten scenarios, selected choices, and unselected choices; excludes timing and all player/account/network identifiers; persists the structured result; is rate limited; and never blocks the factual result when unavailable.
 
 ---
 
@@ -654,13 +659,14 @@ Every percentage represents eligible players in the exact Trolley set and includ
 The Personal tab includes:
 
 1. **AI accuracy:** `7 of 10 choices predicted` plus eligible count and a secondary surprise-weighted total.
-2. **Player comparison:** per-dilemma player split, sample size, and majority alignment when eligible.
-3. **Decision trail:** the ten locked choices in order.
-4. **Paired changes:** factual differences across pre-authored paired dilemmas.
-5. **Action/omission count:** only for dilemmas explicitly coded with that dimension.
-6. **Most unusual choice:** only if global threshold is met and the player’s option is at or below 20%; otherwise omit.
-7. **Decision-time note:** fastest/slowest question and elapsed time only, using timing-valid self answers made in direct-play timing context; omit if fewer than eight dilemmas have valid direct timing. Never equate speed with confidence, conflict, conviction, personality, or morality.
-8. **Friend comparison invitation:** after the complete solo result, the clear invitation prompt from `FR-127`, plus the accurate save/notification action from `FR-129`. Neither action obscures or conditions access to the result.
+2. **Post-game commentary:** one saved conversational Gemini recap when available, shown after the score/timing summary and before the ten locked decisions. It contains one headline, opening, three short callouts, and one parting shot.
+3. **Player comparison:** per-dilemma player split, sample size, and majority alignment when eligible.
+4. **Decision trail:** the ten locked choices in order.
+5. **Paired changes:** factual differences across pre-authored paired dilemmas.
+6. **Action/omission count:** only for dilemmas explicitly coded with that dimension.
+7. **Most unusual choice:** only if global threshold is met and the player’s option is at or below 20%; otherwise omit.
+8. **Decision-time note:** fastest/slowest question and elapsed time only, using timing-valid self answers made in direct-play timing context; omit if fewer than eight dilemmas have valid direct timing. Never equate speed with confidence, conflict, conviction, personality, or morality, and never send timing to the commentary model.
+9. **Friend comparison invitation:** after the complete solo result, the clear invitation prompt from `FR-127`, plus the accurate save/notification action from `FR-129`. Neither action obscures or conditions access to the result.
 
 Example allowed observations:
 
@@ -801,6 +807,7 @@ The email must not reveal answers, scores, or other invited friends. It uses a n
 - Collect a user-chosen display name; real name is not required.
 - Do not collect date of birth, contacts, precise location, political affiliation, religion, health data, or open-text explanations of gameplay choices. The Support page may collect one optional support message of up to 2,000 characters; it is emailed to the server-configured support recipient and is not stored with gameplay data or sent to the AI provider.
 - Do not send email, names, invitation labels, IP addresses, or user-agent strings to the AI provider.
+- Post-game commentary sends only the selected warm-up answer text and current mode's ten scenario titles, scenario text, selected choice text, and unselected choice text. The server uses a one-way request fingerprint only for a coarse hourly rate limit; that fingerprint is not sent to Gemini or stored with the commentary.
 - Store dilemma timing and provisional-change evidence only as required by `FR-039` and `FR-046`–`FR-049`. Valid direct self-answer durations may support the player’s own factual Personal timing note. Invited decision durations and provisional changes are internal product-analysis data only in V1; they are not exposed to another player, a Circle, the public, or the AI prediction prompt.
 - Logs must redact email addresses, auth tokens, invite tokens, and raw answer payloads where not operationally necessary.
 
@@ -843,7 +850,7 @@ To bound cost and preserve honest prediction:
 1. **Checkpoint A:** once the four-response prediction profile is complete or validly reused, generate predictions for the active mode's dilemmas 1–5 in one request.
 2. **Checkpoint B:** after dilemma 5 locks, generate predictions for dilemmas 6–10 in one request using warm-ups and final self answers 1–5 from the active mode only.
 
-Each batch is stored before the first included dilemma is sent to the client. There is no model call for each round or for invited play and Pair comparison.
+Each prediction batch is stored before the first included dilemma is sent to the client. There is no prediction call for each round or for Pair comparison. A separate optional Gemini commentary call may run once after a direct or invited Personal run is complete; it is not a prediction and never changes scoring.
 
 ### 14.3 Prediction input
 
@@ -1738,9 +1745,19 @@ The sign-in flow for returning users follows the same prefetch-safe principle. O
 
 ---
 
-## 23. Deterministic result engine
+## 23. Deterministic factual result engine and optional commentary
 
-Implement result observations as versioned code/data rules, not unconstrained model output.
+Implement all scores, timing summaries, player comparisons, evidence, and factual result observations as versioned code/data rules. The optional post-game commentary is visually and structurally separate, saved by prompt version, and never becomes scoring evidence.
+
+### 23.0 Post-game commentary boundary
+
+- Generate only after an exact-ten run is complete and authorized for the current guest or verified player.
+- Use Gemini with a strict JSON schema: `headline`, `opening`, exactly three `{title, commentary}` callouts, and `parting_shot`.
+- Write conversationally at roughly a Grade 7 reading level with understated dry wit and little or no exclamation-mark hype.
+- Light discussion of who was protected, what looked fair, or where rules mattered is allowed only as a pattern in this round.
+- Do not diagnose, assign personality or morality types, rank the player, infer feelings or certainty, or use decision timing.
+- Persist one result for each `play_run_id + prompt_version`; refresh reuses it. Apply a coarse hourly request-fingerprint backstop in addition to this per-run uniqueness.
+- On provider, schema, timeout, or rate-limit failure, mark commentary unavailable and continue showing the complete deterministic result without an error wall or retry control.
 
 ### 23.1 Rule format
 
@@ -1999,6 +2016,7 @@ Cover:
 - email and claimable-link transition rules, 30/7-day expiry, three-live cap, atomic first claim, and email-only reminder eligibility;
 - separation of canonical invitation lifecycle from email delivery and claimable-link share-action evidence, including truthful user-facing labels;
 - complete solo result/player-comparison access before sharing and clear comparison invitation behavior;
+- one-per-run post-game commentary input minimization, structured-output validation, persistence/idempotency, rate limit, and non-blocking provider failure;
 - guest claim collision handling;
 - deletion/anonymization transformations;
 - email suppression after bounce, complaint, decline, or block.
@@ -2106,7 +2124,7 @@ V1 is not ready until all are true:
 - [ ] Each mode independently has 100+ eligible pilot responses, at least six 40/60–60/40 dilemmas, no dilemma beyond 75/25, a passing always-majority simulation, reviewed pairwise correlations/redundancy debrief, and its own versioned pilot base rates.
 - [ ] The finalized High Stakes and Social Stakes sets contain the exact twenty dilemmas and ordered two-level labels in Section 17, and all twenty pass content review. Final setup-only images pass the later visual gate before public release.
 - [ ] One completed warm-up profile is reused across both modes for the same bank version; other-mode dilemma answers never enter AI prediction or result calculations, and all result scopes remain mode-separated.
-- [ ] Result text comes only from approved deterministic rules.
+- [ ] All factual scores, timing, player comparisons, and evidence come only from approved deterministic rules; any post-game commentary stays clearly separate, structured, saved once, input-minimized, and non-blocking.
 - [ ] Player comparisons respect the 20-answer threshold and exact mode/version scope.
 - [ ] One-reminder and invitation rate limits work under concurrency.
 - [ ] Privacy, terms, and abuse paths exist; public-launch data-rights controls remain gated on qualified privacy/legal review.
@@ -2140,7 +2158,7 @@ This is a dependency order, not permission to omit completion criteria.
 ### Phase 2 — AI and personal result
 
 - Add two checkpoint prediction calls, strict schema, sealing, hashes, failure path, and cost telemetry.
-- Implement raw and surprise-weighted scoring, pilot/production base-rate transition, deterministic result rules, and player aggregate thresholds.
+- Implement raw and surprise-weighted scoring, pilot/production base-rate transition, deterministic factual result rules, player aggregate thresholds, and the optional saved post-game commentary boundary.
 - Build the complete no-share Personal payoff with per-dilemma player comparisons, friend-comparison invitation, and guest claim flow.
 
 **Exit:** Predictions are demonstrably pre-choice, failures are safe, and result claims are factual.
@@ -2192,7 +2210,7 @@ This is a dependency order, not permission to omit completion criteria.
 | Player comparison overstates sample | Misleading result | Exact sample sizes and plain “players” language | Content QA |
 | Link scanner consumes auth | Broken acceptance | Interstitial/OTP-safe flow | Auth-link failure rate |
 | Viral users create multiple votes | Corrupt aggregates | Canonical answer uniqueness and reuse | Duplicate resolution counts |
-| Provider cost spikes | Operational risk | Two calls/fresh player, no calls for friend compare/results, model env config, alerts | Cost/completer |
+| Provider cost spikes | Operational risk | Two prediction calls plus at most one saved commentary call per fresh completed run, prompt-version uniqueness, coarse hourly backstop, model env config, alerts | Cost/completer |
 
 ---
 
@@ -2234,7 +2252,7 @@ These decisions resolve the major questions left open during concept exploration
 3. **Entry:** direct players play as guests before email. Email invitees verify the bound address; a single-use claimable link binds the first eligible verified account without owner approval.
 4. **Identity:** passwordless email, user-chosen display name, accounts implied through saving/inviting/returning.
 5. **Warm-ups:** each player receives one explicit anchor and three oblique everyday-behavior clues once per bank version. The completed profile is shared across modes; dilemma answers are not. These may reduce raw AI accuracy; that is an accepted trade for a more credible and surprising contest. They are not psychological indicators.
-6. **AI:** personal binary forecaster with two batched checkpoints, initially configured to GPT-5.6 Luna; confidence is visible, but there are no moral opinions or post-hoc free-form interpretations.
+6. **AI:** personal binary forecaster with two batched checkpoints, initially configured to GPT-5.6 Luna, plus one optional structured Gemini recap after completion. Confidence is visible for predictions; commentary may discuss only the apparent moral shape of this round and never supplies a type, grade, diagnosis, or score.
 7. **Personal AI integrity:** personal AI accuracy remains factual and frozen by version. Each game’s 100+ person pilot supplies its own cold-start base rates; production rates take over at 100 answers for that exact dilemma version.
 8. **AI honesty language:** **“The AI played the odds”** when it followed the base-rate majority; **“The AI went against the crowd—and got you right”** only when that factual condition is true. Never claim the AI “read” a person.
 9. **Images:** local builds use deliberate responsive placeholders for all twenty dilemmas. Before public release, each dilemma receives one pre-generated, shared, reviewed setup-only image depicting the unresolved situation; there is no runtime image generation.
@@ -2243,7 +2261,7 @@ These decisions resolve the major questions left open during concept exploration
 12. **Unlocks:** each completed invitation unlocks only its own private Pair result; there are no group thresholds or Circle Insights.
 13. **Sharing:** email and seven-day single-use claimable links are first-class; up to three live claimable links per subject, no owner approval, referral points, extra votes, contact import, or more than one email reminder. Delivery, local share actions, claims, starts, and completions remain distinct and are described only from evidence Trolley actually has.
 14. **Player comparisons:** threshold-safe exact-set vote splits appear only inside the completed Personal result; there is no public aggregate board.
-15. **Results:** factual Personal results and a literal same/different Pair comparison; no types, moral grades, relationship ratings, compatibility claims, or Pair interpretation engine.
+15. **Results:** factual Personal results, one optional saved conversational commentary, and a literal same/different Pair comparison; no types, moral grades, relationship ratings, compatibility claims, or Pair interpretation engine.
 16. **Retention:** two sets create one natural second-play opportunity but still limited retention. Only a genuine new Pair result triggers a return email.
 17. **Audience:** fictional, non-graphic dilemmas; no public chat or cash prizes.
 18. **Technology:** Next.js/TypeScript, Supabase, Vercel, OpenAI, transactional email provider.

@@ -18,6 +18,7 @@ import { getVerifiedUser } from "@/lib/auth/server";
 import { isPlayerResultsDemoRequest } from "@/lib/results/demo";
 import { directModeState, loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { loadInviteePairResultLink } from "@/lib/pair/data";
+import { loadStoredResultCommentary } from "@/lib/ai/result-commentary";
 import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
 
 export default async function PlayPage({
@@ -149,7 +150,7 @@ export default async function PlayPage({
 
   const otherSet = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug !== set.slug)!;
   const service = createServiceClient();
-  const [runsBySet, pairResult] = await Promise.all([
+  const [runsBySet, pairResult, commentary] = await Promise.all([
     loadPreferredDirectRuns(service, {
       userId: user?.id,
       guestSessionId: guest?.id,
@@ -157,13 +158,14 @@ export default async function PlayPage({
     user
       ? loadInviteePairResultLink(user.id, QUESTION_SET_DATABASE_IDS[set.mode], service)
       : Promise.resolve(null),
+    demoRequest ? Promise.resolve(null) : loadStoredResultCommentary(service, state.runId),
   ]);
   const otherModeState = directModeState(runsBySet.get(QUESTION_SET_DATABASE_IDS[otherSet.mode]));
 
   return (
     <AppShell currentSection="results">
       <main className={styles.page}>
-        <FactualResult answers={state.answers} modeSlug={set.slug} modeTitle={set.title} otherModeState={otherModeState} pairResult={pairResult ?? undefined} score={state.score} verified={Boolean(user)} />
+        <FactualResult answers={state.answers} commentaryEnabled={!demoRequest} initialCommentary={commentary} modeSlug={set.slug} modeTitle={set.title} otherModeState={otherModeState} pairResult={pairResult ?? undefined} runId={state.runId} score={state.score} verified={Boolean(user)} />
       </main>
     </AppShell>
   );

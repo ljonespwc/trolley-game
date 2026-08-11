@@ -26,7 +26,7 @@ export default function PrivacyPage() {
             </section>
             <section className={styles.legalSection}>
               <h2>Services we use</h2>
-              <p>Trolley uses service providers to run the game, send email codes and invitations, store your progress, and generate AI predictions. These providers handle information only as needed to deliver those features.</p>
+              <p>Trolley uses service providers to run the game, send email codes and invitations, store your progress, generate AI predictions, and create an optional post-game recap. These providers handle information only as needed to deliver those features.</p>
             </section>
             <section className={styles.legalSection}>
               <h2>Retention</h2>

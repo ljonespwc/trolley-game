@@ -1,7 +1,7 @@
 # Trolley V1 PRD Build Handoff
 
-**Status:** Current handoff method for PRD Version 1.18
-**Version:** 1.7
+**Status:** Current handoff method for PRD Version 1.20
+**Version:** 1.8
 **Date:** August 11, 2026
 **Purpose:** Define how the complete Trolley V1 PRD should be converted into bounded, verifiable implementation work for an AI agent or small engineering team.
 
@@ -159,6 +159,7 @@ Includes:
 - Independent per-mode base-rate manifest interface, using explicit fixtures until the pilots are approved.
 - Raw and surprise-weighted scoring.
 - Personal result and decision trail.
+- Optional one-per-run structured Gemini commentary after completion, with minimized inputs and a non-blocking failure path.
 - Final raw AI score and score-powered invitation challenge, with a safe no-score fallback.
 - Exact-set player comparison aggregates with a 20-answer minimum.
 - Personal player-comparison access based on completed answers, never a share action.

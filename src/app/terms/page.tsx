@@ -26,7 +26,7 @@ export default function TermsPage() {
             </section>
             <section className={styles.legalSection}>
               <h2>Availability</h2>
-              <p>We may update, change, or temporarily interrupt Trolley as we improve the game. Some features, including AI predictions, may occasionally be unavailable. When possible, you can still finish your game.</p>
+              <p>We may update, change, or temporarily interrupt Trolley as we improve the game. Some features, including AI predictions or the post-game recap, may occasionally be unavailable. When possible, you can still finish your game.</p>
             </section>
             <section className={styles.legalSection}>
               <h2>Support and fair play</h2>

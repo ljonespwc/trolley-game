@@ -3356,6 +3356,180 @@ button.homeModeCard {
   color: var(--amber-300);
 }
 
+.resultCommentaryLoading,
+.resultCommentary {
+  margin: 0 clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1.25rem;
+}
+
+.resultCommentaryLoading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgb(112 232 241 / 34%);
+  color: var(--paper-50);
+  background:
+    radial-gradient(circle at 88% 20%, rgb(112 232 241 / 12%), transparent 18rem),
+    #10283b;
+  box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 18%);
+}
+
+.resultCommentaryIcon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 0.9rem;
+  color: #071a2b;
+  background: var(--cyan-300);
+}
+
+.resultCommentaryIcon svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.resultCommentaryLoading > div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.resultCommentaryLoading h2,
+.resultCommentaryLoading p {
+  margin: 0;
+}
+
+.resultCommentaryLoading h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.resultCommentaryLoading p {
+  color: var(--paper-200);
+}
+
+.resultCommentaryTrack {
+  height: 0.38rem;
+  margin-top: 0.55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(245 232 202 / 16%);
+}
+
+.resultCommentaryTrack > span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cyan-300);
+  animation: result-commentary-progress 1.35s ease-in-out infinite;
+}
+
+@keyframes result-commentary-progress {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(345%); }
+}
+
+.resultCommentary {
+  overflow: hidden;
+  color: #122337;
+  background: #f5e8ca;
+  box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 20%);
+  animation: result-summary-in 420ms cubic-bezier(0.2, 0.78, 0.24, 1) both;
+}
+
+.resultCommentary > header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.resultCommentary > header > div {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.resultCommentary > header p,
+.resultCommentary > header h2,
+.resultCommentaryOpening,
+.resultCommentaryCallouts h3,
+.resultCommentaryCallouts p,
+.resultCommentaryParting {
+  margin: 0;
+}
+
+.resultCommentary > header p {
+  color: #d83931;
+  font-size: 0.76rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.resultCommentary > header h2 {
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 5vw, 4.25rem);
+  font-weight: 950;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.resultCommentaryOpening {
+  max-width: 68ch;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.resultCommentaryCallouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: rgb(18 35 55 / 16%);
+}
+
+.resultCommentaryCallouts article {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  min-height: 11rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #fff5dc;
+}
+
+.resultCommentaryCallouts article:nth-child(1) h3 { color: #d83931; }
+.resultCommentaryCallouts article:nth-child(2) h3 { color: #087f8c; }
+.resultCommentaryCallouts article:nth-child(3) h3 { color: #9a6500; }
+
+.resultCommentaryCallouts h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.resultCommentaryCallouts p {
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.resultCommentaryParting {
+  padding: 1.15rem clamp(1.5rem, 4vw, 2.75rem);
+  color: var(--paper-50);
+  background: #d83931;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
 .personalDecisionGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -4767,6 +4941,7 @@ button.homeModeCard {
 
   .personalResultStats,
   .pairResultSummary,
+  .resultCommentaryCallouts,
   .personalDecisionGrid,
   .personalChallenge,
   .personalResultActions {
@@ -4779,6 +4954,15 @@ button.homeModeCard {
 
   .personalResultStats {
     gap: 1.75rem;
+  }
+
+  .resultCommentary > header,
+  .resultCommentaryLoading {
+    grid-template-columns: 1fr;
+  }
+
+  .resultCommentaryCallouts article {
+    min-height: 0;
   }
 
 .personalTimingCard {
@@ -4969,6 +5153,12 @@ button.homeModeCard {
   .aiLockIcon,
   .aiLockFill {
     animation: none;
+  }
+
+  .resultCommentaryTrack > span {
+    width: 100%;
+    animation: none;
+    transform: none;
   }
 
   .aiLockFill {
