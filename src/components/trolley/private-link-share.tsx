@@ -20,6 +20,7 @@ export function PrivateLinkShare({
   text: string;
 }) {
   const [status, setStatus] = useState("");
+  const linkCopied = status === "Link copied.";
   async function copy() {
     await navigator.clipboard.writeText(url);
     await recordInvitationShareAction(invitationId, "link_copied", navigator.platform);
@@ -43,8 +44,8 @@ export function PrivateLinkShare({
   return <div className={`${styles.circleShare} ${compact ? styles.circleShareCompact : ""}`}>
     <div className={styles.circleShareActions}>
       <button className={styles.circleSharePrimary} onClick={share} type="button"><ShareNetwork aria-hidden="true" size={19} weight="bold" />Share link</button>
-      <button onClick={copy} type="button"><CopySimple aria-hidden="true" size={19} weight="bold" />Copy link</button>
+      <button onClick={copy} type="button"><CopySimple aria-hidden="true" size={19} weight="bold" />{compact && linkCopied ? "Copied!" : "Copy link"}</button>
     </div>
-    {status && <p aria-live="polite" role="status">{status}</p>}
+    {status && <p className={compact && linkCopied ? styles.srOnly : undefined} aria-live="polite" role="status">{status}</p>}
   </div>;
 }

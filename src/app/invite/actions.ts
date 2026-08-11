@@ -44,6 +44,7 @@ async function ensureInvitationPersonalRun(
 ) {
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
   if (!set) throw new Error("Unknown invitation game.");
+  const entryType = channel === "email" ? "email_invitation" : "claimable_link";
   const questionSetId = QUESTION_SET_DATABASE_IDS[set.mode];
   const cookieStore = await cookies();
   let credential = cookieStore.get(GUEST_COOKIE_NAME)?.value;
@@ -94,7 +95,7 @@ async function ensureInvitationPersonalRun(
     await requireData(service.from("play_runs").update({
       guest_session_id: guest.id,
       source_invitation_id: invitationId,
-      entry_type: channel,
+      entry_type: entryType,
     }).eq("id", accountRun.id).select("id").single());
     runId = accountRun.id;
 
@@ -128,7 +129,7 @@ async function ensureInvitationPersonalRun(
     await requireData(service.from("play_runs").update({
       user_id: userId,
       source_invitation_id: invitationId,
-      entry_type: channel,
+      entry_type: entryType,
     }).eq("id", runId).select("id").single());
   }
 
