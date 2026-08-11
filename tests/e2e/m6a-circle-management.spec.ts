@@ -20,7 +20,7 @@ async function signIn(page: Page, email: string) {
   expect(code).toBeTruthy();
   await page.getByLabel("Digit 1 of 6").click();
   await page.keyboard.type(code!);
-  await page.getByRole("button", { name: "Accept and continue" }).click();
+  await page.getByRole("button", { name: "Verify code" }).click();
 }
 
 test("Your Circle stays an invitation dashboard without aggregate insights", async ({ page }, testInfo) => {

@@ -27,7 +27,7 @@ async function signIn(page: Page, email: string, displayName: string) {
   expect(page.url()).not.toContain("token");
   await page.getByLabel("Digit 1 of 6").click();
   await page.keyboard.type(await codeFor(email));
-  await page.getByRole("button", { name: "Accept and continue" }).click();
+  await page.getByRole("button", { name: "Verify code" }).click();
   await expect(page).toHaveURL(/\/account$/);
 }
 

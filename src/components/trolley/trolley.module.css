@@ -1370,6 +1370,165 @@ button.homeModeCard {
   margin: 0.65rem 0 0;
 }
 
+.challengePage {
+  display: grid;
+  align-items: center;
+}
+
+.challengeLanding {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line-subtle);
+  border-radius: 1.5rem;
+  background: #082338;
+  box-shadow: 0 2rem 6rem rgb(0 0 0 / 24%);
+}
+
+.challengeLandingIntro,
+.challengeLandingPanel {
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.challengeLandingIntro {
+  display: grid;
+  align-content: center;
+  color: #122337;
+  background: #f5e8ca;
+}
+
+.challengeEyebrow {
+  margin: 0 0 1rem;
+  color: #d83931;
+  font-size: 0.75rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.challengeLandingIntro h1,
+.challengeLandingPanel h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 950;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.challengeLandingIntro h1 {
+  font-size: clamp(3.25rem, 6vw, 5.45rem);
+}
+
+.challengeLandingIntro h1 em {
+  color: #e64539;
+  font-style: normal;
+}
+
+.challengeLandingIntro > p:not(.challengeEyebrow) {
+  margin: 1.25rem 0 0;
+  color: #21344a;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.challengeSteps {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.challengeSteps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.challengeSteps svg {
+  color: #d24538;
+}
+
+.challengeSteps span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.challengeSteps strong {
+  font-size: 0.95rem;
+}
+
+.challengeSteps small {
+  color: #425167;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.challengeLandingPanel {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+}
+
+.challengeActionHeading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.challengeActionHeading > svg {
+  color: var(--cyan-300);
+}
+
+.challengeActionHeading > div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.challengeActionHeading p {
+  margin: 0;
+  color: var(--amber-300);
+  font-size: 0.7rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.challengeLandingPanel h2 {
+  font-size: clamp(2.35rem, 4vw, 3.65rem);
+}
+
+.challengeActionCopy {
+  margin: 0;
+  color: var(--paper-200);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.challengeLandingPanel > .primaryAction,
+.challengeActionForm .primaryAction {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.25rem;
+  padding: 0.85rem 1.2rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.challengeLandingPanel > .primaryAction {
+  font-size: 1.05rem;
+}
+
+.challengeActionForm {
+  display: grid;
+}
+
 .accountPage {
   padding-top: clamp(2.5rem, 7vw, 5.5rem);
 }
@@ -3812,9 +3971,18 @@ button.homeModeCard {
   .resultGrid,
   .decisionGrid,
   .inviteAuth,
+  .challengeLanding,
   .invitationComposer,
   .invitationChannels > div {
     grid-template-columns: 1fr;
+  }
+
+  .challengePage {
+    align-items: start;
+  }
+
+  .challengeLandingIntro h1 {
+    font-size: clamp(3rem, 15vw, 4.8rem);
   }
 
   .circleHero {

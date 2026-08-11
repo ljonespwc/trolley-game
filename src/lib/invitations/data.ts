@@ -12,7 +12,7 @@ export type InvitationPreview = Readonly<{
   id: string; circleId: string; channel: "email" | "claimable_link";
   state: "created" | "claimed" | "started" | "completed" | "declined" | "revoked" | "expired";
   expiresAt: string; subjectUserId: string; acceptedUserId: string | null;
-  subjectName: string; setSlug: string; modeTitle: string; contentNote: string;
+  subjectName: string; setSlug: string; modeTitle: string;
 }>;
 
 export async function loadInvitationPreview(rawToken: string, client: SupabaseClient = createServiceClient()): Promise<InvitationPreview | null> {
@@ -35,6 +35,6 @@ export async function loadInvitationPreview(rawToken: string, client: SupabaseCl
     id: invitation.id, circleId: invitation.circle_id, channel: invitation.channel,
     state: new Date(invitation.expires_at) <= new Date() && ["created", "claimed", "started"].includes(invitation.state) ? "expired" : invitation.state,
     expiresAt: invitation.expires_at, subjectUserId: invitation.subject_user_id, acceptedUserId: invitation.accepted_user_id,
-    subjectName: profile.display_name, setSlug: set.slug, modeTitle: set.title, contentNote: set.contentNote,
+    subjectName: profile.display_name, setSlug: set.slug, modeTitle: set.title,
   };
 }

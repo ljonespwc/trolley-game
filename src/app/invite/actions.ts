@@ -214,15 +214,6 @@ export async function acceptInvitationAction(formData: FormData): Promise<never>
   redirect(`/invite/${token}/play`);
 }
 
-export async function declineInvitationAction(formData: FormData): Promise<never> {
-  await assertSameOrigin(); const user = await verified(); const token = String(formData.get("token") ?? "");
-  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) redirect("/invite/unavailable");
-  const { error } = await createServiceClient().rpc("decline_invitation", {
-    p_token_hash: hashInvitationToken(token), p_user_id: user.id, p_verified_email_hash: hashEmail(user.email!),
-  });
-  redirect(error ? `/invite/${token}?error=decline` : `/invite/${token}?declined=1`);
-}
-
 export async function revokeInvitationAction(formData: FormData): Promise<never> {
   await assertSameOrigin(); const user = await verified(); const id = String(formData.get("invitationId") ?? "");
   const setSlug = String(formData.get("setSlug") ?? "");

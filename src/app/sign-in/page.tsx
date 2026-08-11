@@ -17,10 +17,11 @@ import { resolveGuestCredentialHint } from "@/lib/guest/data";
 
 export const metadata = { title: "Sign in" };
 
-function PasswordlessForm({ error, invitationFlow, nextPath, recoveryFlow = false }: {
+function PasswordlessForm({ error, incomingChallenge = false, invitationFlow, nextPath, recoveryFlow = false }: {
   error?: string;
   invitationFlow: boolean;
   nextPath: string;
+  incomingChallenge?: boolean;
   recoveryFlow?: boolean;
 }) {
   return (
@@ -31,14 +32,20 @@ function PasswordlessForm({ error, invitationFlow, nextPath, recoveryFlow = fals
         {recoveryFlow ? null : (
           <label className={styles.fieldLabel}>Display name
             <input autoComplete="nickname" maxLength={40} minLength={1} name="displayName" required />
-            <span>{invitationFlow ? "What your friend will see. A real name isn’t required." : "What you’ll see in the game. A real name isn’t required."}</span>
+            <span>{incomingChallenge
+              ? "What the other player will see. A real name isn’t required."
+              : invitationFlow
+                ? "What your friend will see. A real name isn’t required."
+                : "What you’ll see in the game. A real name isn’t required."}</span>
           </label>
         )}
         <label className={styles.fieldLabel}>Email
           <input autoComplete="email" inputMode="email" maxLength={254} name="email" required type="email" />
           <span>{recoveryFlow
             ? "Use the email connected to your saved game."
-            : invitationFlow
+            : incomingChallenge
+              ? "Private. Used for your code and challenge updates."
+              : invitationFlow
               ? "Private. Used for your code and invitation updates."
               : "Private. Used for your code, saved games, and invitation updates."}</span>
         </label>
@@ -68,6 +75,7 @@ export default async function SignInPage({ searchParams }: {
   const legacyReturningPlayer = !hasReturningMarker && guestHint === "returning_account";
   const recoveryFlow = query.reason === "session-expired" || hasReturningMarker || legacyReturningPlayer;
   const invitationFlow = !recoveryFlow && nextPath.startsWith("/invite/new/");
+  const incomingChallenge = !recoveryFlow && /^\/invite\/[A-Za-z0-9_-]{43}$/.test(nextPath);
 
   if (invitationFlow) {
     return (
@@ -118,6 +126,34 @@ export default async function SignInPage({ searchParams }: {
               </div>
               <p>Enter the email you used before. We’ll send a code that opens your saved game.</p>
               <PasswordlessForm error={query.error} invitationFlow={false} nextPath={nextPath} recoveryFlow />
+            </div>
+          </section>
+        </main>
+      </AppShell>
+    );
+  }
+
+  if (incomingChallenge) {
+    return (
+      <AppShell hideNavigation>
+        <main className={styles.page}>
+          <section className={styles.inviteAuth} aria-labelledby="sign-in-title">
+            <div className={styles.inviteAuthIntro}>
+              <h1 id="sign-in-title">Verify your <em>email.</em></h1>
+              <p>We’ll send a six-digit code, then return you to the private challenge.</p>
+              <ol className={styles.inviteAuthSteps} aria-label="How challenge verification works">
+                <li><NumberCircleOne aria-hidden="true" size={36} weight="duotone" /><span><strong>Get your code</strong><small>Six digits by email. No password.</small></span></li>
+                <li><NumberCircleTwo aria-hidden="true" size={36} weight="duotone" /><span><strong>Return to the challenge</strong><small>The invitation stays waiting while you verify.</small></span></li>
+                <li><NumberCircleThree aria-hidden="true" size={36} weight="duotone" /><span><strong>Start when you’re ready</strong><small>Your answers stay private until you finish.</small></span></li>
+              </ol>
+            </div>
+            <div className={styles.inviteAuthPanel}>
+              <div className={styles.inviteAuthPanelHeading}>
+                <EnvelopeSimple aria-hidden="true" size={50} weight="duotone" />
+                <h2>Get your code.</h2>
+              </div>
+              <p>Enter your name and email. We’ll bring you straight back to the challenge.</p>
+              <PasswordlessForm error={query.error} incomingChallenge invitationFlow={false} nextPath={nextPath} />
             </div>
           </section>
         </main>

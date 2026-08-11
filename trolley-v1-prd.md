@@ -3,7 +3,7 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.16 (durable account-session recovery)
+**Version:** 1.17 (streamlined invitation start)
 **Date:** August 10, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
@@ -42,6 +42,8 @@ Version 1.14 removes friend prediction from the product. An invited player makes
 Version 1.15 restores the complete Personal AI experience for invited players without restoring friend prediction. A first-time invitee completes or reuses the current four-question warm-up profile, receives sealed AI predictions and their own per-question reveals, and reaches their own Personal result before opening the private Pair comparison. The AI predicts only the invitee’s choices. The inviter’s answers remain hidden until Pair unlocks, and Pair itself remains a direct same/different comparison with no AI contest.
 
 Version 1.16 makes verified sessions durable across ordinary navigation and refresh. Supabase session refresh happens before page rendering so rotated credentials can be written back to the browser. If an existing session is rejected or disappears while a non-identifying returning-player marker or account-linked guest shell remains, Trolley shows a recovery state: **Let’s get you back in.** A genuinely active anonymous run still shows **Save your game**; a stale or account-linked guest shell never does. The player enters only the email already connected to the account, confirms a six-digit code, and returns to the page they originally requested. Recovery never asks the player to recreate a display name or implies that saved game data was deleted. Explicit sign-out clears the local returning-player signals.
+
+Version 1.17 removes the separate invitation acceptance decision from the invited-player experience. Verification returns the recipient to one clear challenge page whose primary action is **Start [mode]**, **Continue [mode]** only after play has genuinely begun, or **See your comparison** after completion. Starting performs the necessary claim atomically. The page offers no decline, report, or block control; leaving before start changes nothing, while owner revocation and ordinary expiry remain available.
 
 ---
 
@@ -274,7 +276,7 @@ These records must never be combined.
 
 1. Recipient gets an email—**“Lance invited you to compare Trolley choices”**—or receives a single-use private link directly from Lance.
 2. Recipient opens an invitation landing page showing the inviter’s chosen display name, the inherited game, the task, duration, privacy summary, and mutual-answer disclosure. No answers are exposed and the game cannot be changed inside the invitation.
-3. An email recipient confirms the invited email using a prefetch-safe passwordless flow. A private-link recipient verifies an email/account and becomes the link’s bound friend on the first successful acceptance. No owner approval is required.
+3. An email recipient confirms the invited email using a prefetch-safe passwordless flow. A private-link recipient verifies an email/account. Back on the invitation page, the primary action is **Start [mode]**; that action atomically binds the verified recipient when needed and opens the correct Personal play state. There is no separate accept-or-decline screen and no owner approval is required.
 4. If the recipient has not completed the current warm-up-bank version, they answer four quick prediction-profile questions. If they have, Trolley reuses that profile without repeating the warm-ups.
 5. The same visible checkpoint-A interstitial requests and seals AI predictions about the recipient before dilemma 1 appears.
 6. The recipient answers the same ten exact-version dilemmas with the direct-player rhythm: freely revisable choice cards, visible **Thinking time**, explicit **Lock it in**, and a reveal of their own choice plus the AI’s already-sealed prediction. Checkpoint B runs after dilemma 5.
@@ -289,7 +291,7 @@ These records must never be combined.
 
 1. User signs in from the invitation.
 2. Trolley reuses all matching exact-version self answers without creating duplicate player votes.
-3. If all ten answers already exist, acceptance opens the completed Pair comparison immediately; no replay or additional task is required.
+3. If all ten answers already exist, starting from the invitation opens the completed Pair comparison immediately; no replay or additional task is required.
 4. If only part of the Personal run exists, it resumes from its canonical warm-up, AI-checkpoint, dilemma, or reveal state. Completed exact-version answers are never duplicated.
 
 ### 7.4 Circle-owner journey
@@ -499,7 +501,7 @@ It does not include aggregate insights, group scoring, thresholds, chat, presenc
 - `FR-051` Sending the first invitation creates the inviter’s Personal Circle for this question set if absent.
 - `FR-052` Each invitation has a random high-entropy token; only its hash is stored.
 - `FR-053` Every token is bound to circle, subject, mode, question-set version, and channel. An email token is also bound to normalized recipient email; a claimable link is bound to the first verified account that successfully accepts it.
-- `FR-053A` Immediately before either invitation is created, the inviter is told **“They’ll play [mode], the same mode you chose.”** The invitation preview and acceptance page repeat the inherited mode and its content note.
+- `FR-053A` Immediately before either invitation is created, the inviter is told **“They’ll play [mode], the same mode you chose.”** The invitation page repeats the inherited mode. Content notes stay on the title-screen game cards and are not repeated beneath invitation actions.
 - `FR-053B` A completed player who wants the same person to play the other mode must create a separate invitation for that mode. Membership, completion, and prediction records never satisfy both invitations.
 - `FR-054` Canonical invitation lifecycle states are `created`, `claimed`, `started`, `completed`, `declined`, `revoked`, or `expired`. Email delivery events and claimable-link share actions are separate records and never masquerade as lifecycle progress.
 - `FR-055` Email invitations expire after 30 days. Claimable links expire after 7 days. An expired invitation may be replaced by a new one.
@@ -525,16 +527,16 @@ It does not include aggregate insights, group scoring, thresholds, chat, presenc
 - `FR-096` A claimable-link share action and an email delivery event are retained as honest operational/analytics evidence even when the recipient never claims the invitation; they do not change the canonical lifecycle.
 - `FR-097` User-facing invitation progress always exposes terminal send failure, bounce, decline, revocation, or expiry when applicable and offers only the recovery action allowed by the underlying state.
 
-### 9.5 Invitation acceptance and passwordless authentication
+### 9.5 Invitation start and passwordless authentication
 
 - `FR-070` Email links must land on an interstitial confirmation page rather than directly consuming a single-use sign-in token.
-- `FR-071` The user explicitly taps **Accept and continue** to exchange the server-held token/OTP and establish a session. This avoids automated email-security scanners consuming the link.
-- `FR-072` Accepting creates or signs into the account, records circle membership, and redirects to the correct play state.
-- `FR-073` Acceptance is idempotent; reopening the link while signed in goes to the active or completed pairing.
+- `FR-071` The user explicitly enters the six-digit code and taps **Verify code** to establish a session. Email-security scanners cannot consume the invitation or start play.
+- `FR-072` Verification returns the user to the invitation page. Its state-based primary action is **Start [mode]**, **Continue [mode]** only after play has genuinely started, or **See your comparison** after completion. **Start [mode]** atomically binds the verified recipient when needed and redirects to the correct Personal play state.
+- `FR-073` Starting is idempotent; reopening the link while signed in returns to the accurate start, active-play, or completed-comparison state.
 - `FR-074` If a link is expired or used on another account, show a safe recovery path without exposing the invited email in full.
-- `FR-075` A bound email recipient or verified claimant can decline without creating a public status; the inviter sees only `Declined`. An anonymous visitor to an unclaimed link cannot put it into a terminal state—the owner must revoke it.
-- `FR-076` Before acceptance, both channels state: **“When you both finish, you and [name] will be able to see each other’s ten choices and where you agreed.”**
-- `FR-077` Email acceptance verifies that the authenticated email matches the invitation. Claimable-link acceptance permits any eligible verified account and binds the invitation to that account in the same transaction.
+- `FR-075` The recipient page offers no decline control. Leaving before **Start [mode]** makes no lifecycle change; the owner may revoke the invitation and ordinary expiry still applies.
+- `FR-076` Before start, both channels state that the recipient will make the same ten choices and compare every answer with the inviter after completion.
+- `FR-077` Starting an email challenge verifies that the authenticated email matches the invitation. Starting a claimable-link challenge permits any eligible verified account and binds the invitation to that account in the same transaction.
 - `FR-078` A verified user cannot claim their own link or create a second membership in the same Circle.
 - `FR-079` A claimable link must not reveal more safe preview data than an email invitation before acceptance; neither channel exposes either player’s answers until the invited player completes all ten.
 

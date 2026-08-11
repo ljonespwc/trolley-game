@@ -24,7 +24,7 @@ async function signIn(page: Page, email: string, name: string, next: string) {
   expect(code).toBeTruthy();
   await page.getByLabel("Digit 1 of 6").click();
   await page.keyboard.type(code!);
-  await page.getByRole("button", { name: "Accept and continue" }).click();
+  await page.getByRole("button", { name: "Verify code" }).click();
   await expect(page).toHaveURL(new RegExp(`${next.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
 }
 
@@ -63,7 +63,7 @@ test("one release-shaped journey reaches Pair, recursive sharing, and Your Circl
   const recipientContext = await browser.newContext();
   const recipient = await recipientContext.newPage();
   await signIn(recipient, recipientEmail, "Jordan", invitePath);
-  await recipient.getByRole("button", { name: "Accept and continue" }).click();
+  await recipient.getByRole("button", { name: "Start High Stakes" }).click();
   for (let index = 0; index < 4; index += 1) {
     await recipient.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
   }

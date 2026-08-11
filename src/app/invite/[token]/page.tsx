@@ -1,12 +1,18 @@
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { CheckCircle } from "@phosphor-icons/react/dist/ssr/CheckCircle";
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
+import { NumberCircleOne } from "@phosphor-icons/react/dist/ssr/NumberCircleOne";
+import { NumberCircleThree } from "@phosphor-icons/react/dist/ssr/NumberCircleThree";
+import { NumberCircleTwo } from "@phosphor-icons/react/dist/ssr/NumberCircleTwo";
+import { Play } from "@phosphor-icons/react/dist/ssr/Play";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { acceptInvitationAction, declineInvitationAction, startInvitedPlayAction } from "@/app/invite/actions";
+import { acceptInvitationAction, startInvitedPlayAction } from "@/app/invite/actions";
 import { AppShell } from "@/components/trolley/app-shell";
-import { ReportInvitationAbuse } from "@/components/trolley/report-invitation-abuse";
 import styles from "@/components/trolley/trolley.module.css";
 import { getVerifiedUser } from "@/lib/auth/server";
-import { loadInvitationPreview } from "@/lib/invitations/data";
+import { loadInvitationPreview, type InvitationPreview } from "@/lib/invitations/data";
 
 const challengeTitle = "A private Trolley challenge";
 const challengeDescription = "Play the full Trolley game, see what AI predicts about you, then compare your choices with a friend.";
@@ -34,33 +40,123 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function InvitationPage({ params, searchParams }: {
-  params: Promise<{ token: string }>; searchParams: Promise<{ accepted?: string; declined?: string; error?: string }>;
-}) {
-  const { token } = await params; const query = await searchParams; const [preview, user] = await Promise.all([loadInvitationPreview(token), getVerifiedUser()]);
-  if (!preview) return <SafeUnavailable message="This challenge is unavailable." token={token} />;
-  const terminal = ["expired", "revoked", "declined"].includes(preview.state);
-  const claimedByOther = preview.acceptedUserId && preview.acceptedUserId !== user?.id;
-  if (terminal || claimedByOther || query.error === "claimed") return <SafeUnavailable message={preview.state === "expired" ? `This challenge expired. Ask ${preview.subjectName} for a new invitation.` : claimedByOther || query.error === "claimed" ? "This challenge has already been claimed." : "This challenge is no longer available."} token={token} />;
-  const isAccepted = preview.acceptedUserId === user?.id && ["claimed", "started", "completed"].includes(preview.state);
-  return <AppShell hideNavigation><main className={styles.page}><section className={styles.factualResult} aria-labelledby="challenge-title">
-    <header className={styles.resultHeader}><p className={styles.eyebrow}>Private challenge · {preview.modeTitle}</p><h1 id="challenge-title">{preview.subjectName} picked you.</h1>
-      <p>You’ll get the full {preview.modeTitle} game—including warm-ups and AI predictions about your own choices. When you finish, you and {preview.subjectName} can compare all ten decisions.</p></header>
-    <div className={styles.unavailableNotice}><strong>Your choices first. The comparison after.</strong><span>When you finish, you and {preview.subjectName} will see each other’s ten answers and exactly where you agreed.</span></div>
-    <p>{preview.channel === "email" ? "This invitation is for one person and can be accepted only with the invited email address." : "This link is for one person. The first person to accept it gets the invitation."} About 7 minutes. No right answers. This preview contains no answers, score, recipient email, or Circle roster. The mode cannot be switched inside this invitation.</p>
-    {query.error === "wrong_email" && <p className={styles.formError} role="alert">Use the invited email address, or ask {preview.subjectName} for a new invitation. The invited address is not shown here.</p>}
-    {isAccepted || query.accepted ? <>
-      <div className={styles.unavailableNotice}><strong>Invitation accepted</strong><span>Reopening this link returns to the same private comparison.</span></div>
-      <form action={startInvitedPlayAction}><input name="token" type="hidden" value={token}/><button className={styles.primaryAction} type="submit">{preview.state === "completed" ? "See comparison" : preview.state === "started" ? "Continue" : `Start ${preview.modeTitle}`}</button></form>
-    </> : user ? <div className={styles.resultActions}>
-      <form action={acceptInvitationAction}><input name="token" type="hidden" value={token} /><button className={styles.primaryAction} type="submit">Accept and continue</button></form>
-      {preview.channel === "email" && <form action={declineInvitationAction}><input name="token" type="hidden" value={token} /><button className={styles.secondaryAction} type="submit">Decline</button></form>}
-    </div> : <Link className={styles.primaryAction} href={`/sign-in?next=${encodeURIComponent(`/invite/${token}`)}`}>Verify email to accept</Link>}
-    <Link href={`/play/${preview.setSlug}`}>Play {preview.modeTitle} independently instead</Link>
-    <ReportInvitationAbuse token={token} />
-  </section></main></AppShell>;
+type ChallengeActionState = "verify" | "start" | "continue" | "completed";
+
+function actionState(preview: InvitationPreview, acceptedByUser: boolean, signedIn: boolean): ChallengeActionState {
+  if (!signedIn) return "verify";
+  if (!acceptedByUser || preview.state === "created" || preview.state === "claimed") return "start";
+  if (preview.state === "started") return "continue";
+  return "completed";
 }
 
-function SafeUnavailable({ message, token }: { message: string; token: string }) {
-  return <AppShell hideNavigation><main className={styles.page}><section className={styles.centeredPanel}><p className={styles.eyebrow}>Private challenge</p><h1>{message}</h1><p>No subject answers or recipient identity are available here.</p><Link href="/">Go to Trolley</Link>{/^[A-Za-z0-9_-]{43}$/.test(token) && <ReportInvitationAbuse token={token} />}</section></main></AppShell>;
+function ActionIcon({ state }: { state: ChallengeActionState }) {
+  if (state === "verify") return <EnvelopeSimple aria-hidden="true" size={52} weight="duotone" />;
+  if (state === "start") return <Play aria-hidden="true" size={52} weight="duotone" />;
+  if (state === "continue") return <ArrowRight aria-hidden="true" size={52} weight="duotone" />;
+  return <CheckCircle aria-hidden="true" size={52} weight="duotone" />;
+}
+
+export default async function InvitationPage({ params, searchParams }: {
+  params: Promise<{ token: string }>;
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const { token } = await params;
+  const query = await searchParams;
+  const [preview, user] = await Promise.all([loadInvitationPreview(token), getVerifiedUser()]);
+  if (!preview) return <SafeUnavailable message="This challenge is unavailable." />;
+
+  const terminal = ["expired", "revoked", "declined"].includes(preview.state);
+  const claimedByOther = preview.acceptedUserId && preview.acceptedUserId !== user?.id;
+  if (terminal || claimedByOther || query.error === "claimed") {
+    const message = preview.state === "expired"
+      ? `This challenge expired. Ask ${preview.subjectName} for a new invitation.`
+      : claimedByOther || query.error === "claimed"
+        ? "This challenge has already been claimed."
+        : "This challenge is no longer available.";
+    return <SafeUnavailable message={message} />;
+  }
+
+  const acceptedByUser = preview.acceptedUserId === user?.id
+    && ["claimed", "started", "completed"].includes(preview.state);
+  const state = actionState(preview, acceptedByUser, Boolean(user));
+  const actionHeading = state === "verify"
+    ? "Verify your email."
+    : state === "start"
+      ? "Ready when you are."
+      : state === "continue"
+        ? "Pick up where you left off."
+        : "Your comparison is ready.";
+  const actionCopy = state === "verify"
+    ? preview.channel === "email"
+      ? "Use the email address that received this invitation. We’ll send a six-digit code."
+      : "Use an email you can access. We’ll send a six-digit code."
+    : state === "start"
+      ? `Start with four quick warm-ups, then face the ten ${preview.modeTitle} dilemmas.`
+      : state === "continue"
+        ? "We’ll take you back to the next unfinished step."
+        : `See where you and ${preview.subjectName} made the same call—and where you split.`;
+
+  return (
+    <AppShell hideNavigation>
+      <main className={`${styles.page} ${styles.challengePage}`}>
+        <section className={styles.challengeLanding} aria-labelledby="challenge-title">
+          <div className={styles.challengeLandingIntro}>
+            <p className={styles.challengeEyebrow}>Private challenge · {preview.modeTitle}</p>
+            <h1 id="challenge-title">{preview.subjectName} <em>picked you.</em></h1>
+            <p>Face the same ten dilemmas. The AI will predict your choices, then you and {preview.subjectName} can compare every answer.</p>
+            <ol className={styles.challengeSteps} aria-label="How this private challenge works">
+              <li><NumberCircleOne aria-hidden="true" size={36} weight="duotone" /><span><strong>Give the AI four clues</strong><small>Quick warm-ups shape its predictions.</small></span></li>
+              <li><NumberCircleTwo aria-hidden="true" size={36} weight="duotone" /><span><strong>Make ten decisions</strong><small>Your answers stay private while you play.</small></span></li>
+              <li><NumberCircleThree aria-hidden="true" size={36} weight="duotone" /><span><strong>Compare with {preview.subjectName}</strong><small>See every match and every split.</small></span></li>
+            </ol>
+          </div>
+
+          <div className={styles.challengeLandingPanel}>
+            <div className={styles.challengeActionHeading}>
+              <ActionIcon state={state} />
+              <div>
+                <p>{preview.modeTitle}</p>
+                <h2>{actionHeading}</h2>
+              </div>
+            </div>
+            <p className={styles.challengeActionCopy}>{actionCopy}</p>
+
+            {query.error === "wrong_email" ? (
+              <p className={styles.formError} role="alert">Use the email address that received this invitation, or ask {preview.subjectName} for a new one.</p>
+            ) : null}
+            {query.error === "unavailable" ? (
+              <p className={styles.formError} role="alert">This challenge could not be opened. Please try again.</p>
+            ) : null}
+
+            {state === "verify" ? (
+              <Link className={styles.primaryAction} href={`/sign-in?next=${encodeURIComponent(`/invite/${token}`)}`}>Verify email</Link>
+            ) : (
+              <form className={styles.challengeActionForm} action={state === "start" && !acceptedByUser ? acceptInvitationAction : startInvitedPlayAction}>
+                <input name="token" type="hidden" value={token} />
+                <button className={styles.primaryAction} type="submit">
+                  {state === "start" ? `Start ${preview.modeTitle}` : state === "continue" ? `Continue ${preview.modeTitle}` : "See your comparison"}
+                </button>
+              </form>
+            )}
+
+          </div>
+        </section>
+      </main>
+    </AppShell>
+  );
+}
+
+function SafeUnavailable({ message }: { message: string }) {
+  return (
+    <AppShell hideNavigation>
+      <main className={styles.page}>
+        <section className={styles.centeredPanel}>
+          <p className={styles.eyebrow}>Private challenge</p>
+          <h1>{message}</h1>
+          <p>No answers or private identity details are available here.</p>
+          <Link href="/">Go to Trolley</Link>
+        </section>
+      </main>
+    </AppShell>
+  );
 }

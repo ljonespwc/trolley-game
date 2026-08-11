@@ -16,25 +16,29 @@ export default async function ConfirmPage({ searchParams }: {
   const query = await searchParams;
   const environment = getServerEnvironment();
   const attempt = verifyAuthAttempt((await cookies()).get(AUTH_ATTEMPT_COOKIE)?.value, environment.SUPABASE_SERVICE_ROLE_KEY);
-  const invitationFlow = attempt?.nextPath.startsWith("/invite/new/") ?? false;
+  const inviteComposerFlow = attempt?.nextPath.startsWith("/invite/new/") ?? false;
+  const invitedChallengeFlow = /^\/invite\/[A-Za-z0-9_-]{43}$/.test(attempt?.nextPath ?? "");
+  const invitationFlow = inviteComposerFlow || invitedChallengeFlow;
   const recoveryFlow = attempt?.mode === "recovery";
   return (
     <AppShell currentSection="account" hideNavigation={invitationFlow}>
       <main className={styles.page}>
         <section className={styles.centeredPanel} aria-labelledby="confirm-title">
-          <p className={styles.eyebrow}>{invitationFlow ? "Invite a friend" : recoveryFlow ? "Welcome back" : "Scanner-safe confirmation"}</p>
-          <h1 id="confirm-title">{invitationFlow ? "Check your email." : "Enter the six-digit code."}</h1>
+          <p className={styles.eyebrow}>{inviteComposerFlow ? "Invite a friend" : invitedChallengeFlow ? "Private challenge" : recoveryFlow ? "Welcome back" : "Email verification"}</p>
+          <h1 id="confirm-title">{inviteComposerFlow ? "Check your email." : invitedChallengeFlow ? "Verify your email." : "Enter the six-digit code."}</h1>
           {attempt ? (
             <>
-              <p>{invitationFlow
+              <p>{inviteComposerFlow
                 ? `Enter the six-digit code sent to ${maskEmail(attempt.email)}. Next, you’ll choose how to invite your friend.`
+                : invitedChallengeFlow
+                  ? `Enter the six-digit code sent to ${maskEmail(attempt.email)}. Then we’ll take you back to the challenge.`
                 : recoveryFlow
                   ? `We sent it to ${maskEmail(attempt.email)}. Once it’s verified, we’ll take you back to your saved game.`
                 : `We sent it to ${maskEmail(attempt.email)}. Opening this page did not consume the code or create a session.`}</p>
               <form action={confirmPasswordlessAction}>
                 <VerificationCodeInput />
                 {query.error && <p className={styles.formError} role="alert">That code is invalid or expired. Request a new one.</p>}
-                <button className={styles.primaryAction} type="submit">Accept and continue</button>
+                <button className={styles.primaryAction} type="submit">Verify code</button>
               </form>
             </>
           ) : (
