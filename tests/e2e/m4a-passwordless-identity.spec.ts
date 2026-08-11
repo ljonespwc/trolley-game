@@ -84,3 +84,21 @@ test("a returning-player marker recovers a missing auth session", async ({ conte
   await expect(page.getByRole("heading", { name: "Let’s get you back in." })).toBeVisible();
   await expect(page.getByLabel("Display name")).toHaveCount(0);
 });
+
+test("a stale returning-player marker can be cleared to start again", async ({ context, page }) => {
+  await context.addCookies([{
+    name: "trolley_returning_player",
+    value: "1",
+    url: "http://127.0.0.1:3000",
+    httpOnly: true,
+    sameSite: "Lax",
+  }]);
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Let’s get you back in." })).toBeVisible();
+  await page.getByRole("button", { name: "Start a new game instead" }).click();
+
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("heading", { name: /The Trolley Problem/ })).toBeVisible();
+  expect((await context.cookies()).some((cookie) => cookie.name === "trolley_returning_player")).toBe(false);
+});

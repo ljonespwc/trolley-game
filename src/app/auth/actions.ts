@@ -15,6 +15,7 @@ import {
 } from "@/lib/auth/attempt";
 import { assertSameOrigin, createAuthServerClient, getVerifiedUser } from "@/lib/auth/server";
 import {
+  isSupabaseAuthCookie,
   RETURNING_PLAYER_COOKIE,
   RETURNING_PLAYER_COOKIE_VALUE,
   RETURNING_PLAYER_TTL_SECONDS,
@@ -158,6 +159,22 @@ export async function signOutAction(): Promise<never> {
   const auth = await createAuthServerClient();
   await auth.auth.signOut({ scope: "local" });
   const cookieStore = await cookies();
+  cookieStore.delete(RETURNING_PLAYER_COOKIE);
+  cookieStore.delete(GUEST_COOKIE_NAME);
+  redirect("/");
+}
+
+export async function startFreshAction(): Promise<never> {
+  await assertSameOrigin();
+  const cookieStore = await cookies();
+  const environment = getServerEnvironment();
+
+  for (const cookie of cookieStore.getAll()) {
+    if (isSupabaseAuthCookie(cookie.name, environment.NEXT_PUBLIC_SUPABASE_URL)) {
+      cookieStore.delete(cookie.name);
+    }
+  }
+  cookieStore.delete(AUTH_ATTEMPT_COOKIE);
   cookieStore.delete(RETURNING_PLAYER_COOKIE);
   cookieStore.delete(GUEST_COOKIE_NAME);
   redirect("/");

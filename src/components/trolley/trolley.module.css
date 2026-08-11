@@ -1400,6 +1400,12 @@ button.homeModeCard {
   margin: 0.65rem 0 0;
 }
 
+.recoveryReset {
+  display: grid;
+  justify-items: center;
+  margin-top: 2rem;
+}
+
 .challengePage {
   display: grid;
   align-items: center;

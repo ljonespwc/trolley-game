@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { requestPasswordlessAction } from "@/app/auth/actions";
+import { requestPasswordlessAction, startFreshAction } from "@/app/auth/actions";
 import { AppShell } from "@/components/trolley/app-shell";
 import styles from "@/components/trolley/trolley.module.css";
 import { safeNextPath } from "@/lib/auth/attempt";
@@ -126,6 +126,11 @@ export default async function SignInPage({ searchParams }: {
               </div>
               <p>Enter the email you used before. We’ll send a code that opens your saved game.</p>
               <PasswordlessForm error={query.error} invitationFlow={false} nextPath={nextPath} recoveryFlow />
+              <div className={styles.recoveryReset}>
+                <form action={startFreshAction}>
+                  <button className={styles.secondaryAction} type="submit">Start a new game instead</button>
+                </form>
+              </div>
             </div>
           </section>
         </main>
