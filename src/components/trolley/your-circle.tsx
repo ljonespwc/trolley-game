@@ -13,6 +13,7 @@ import { revokeInvitationAction, sendReminderAction } from "@/app/invite/actions
 import type { CircleDashboardData, CircleDashboardInvitation } from "@/lib/circle/dashboard";
 
 import { CircleFlashNotice } from "./circle-flash-notice";
+import { CircleInvitationCard } from "./circle-invitation-card";
 import { PrivateLinkShare } from "./private-link-share";
 import styles from "./trolley.module.css";
 
@@ -28,7 +29,6 @@ export type CircleCreatedState = Readonly<{
   invitationId: string;
   url: string;
   text: string;
-  expiresAt: string;
 }> | null;
 
 type InvitationPresentation = Readonly<{
@@ -108,15 +108,13 @@ function formatExpiry(value: string) {
 }
 
 export function YourCircle({
-  activeInvitationId,
   created,
   dashboard,
   flash,
 }: {
-  activeInvitationId?: string;
   created?: CircleCreatedState;
   dashboard: CircleDashboardData;
-  flash?: "reminder" | "revoked";
+  flash?: "reminder" | "revoked" | "revoke-error";
 }) {
   const { circleId, invitations, set } = dashboard;
   const completed = invitations.filter((invitation) => invitation.state === "completed").length;
@@ -124,7 +122,7 @@ export function YourCircle({
   const activity = invitations.length === 0
     ? {
         title: "Ready when you are.",
-        detail: "Invite someone who knows you. Their progress and finished comparison will appear here.",
+        detail: "Invite someone who knows you. Their progress and comparison to your results will appear here.",
         icon: <UsersThree aria-hidden="true" size={34} weight="duotone" />,
       }
     : completed === 0
@@ -154,17 +152,6 @@ export function YourCircle({
       </header>
 
       <div className={styles.circleDashboardBody}>
-        {created?.kind === "link" && (
-          <section className={`${styles.circleCreated} ${styles.circleCreatedLink}`} aria-labelledby="circle-link-title">
-            <LinkSimple aria-hidden="true" size={36} weight="duotone" />
-            <div>
-              <h2 id="circle-link-title">Your link is ready.</h2>
-              <p>Send it directly to one person. The first person to accept gets the invitation. It expires {formatExpiry(created.expiresAt)}.</p>
-              <PrivateLinkShare invitationId={created.invitationId} text={created.text} url={created.url} />
-            </div>
-          </section>
-        )}
-
         {created?.kind === "email" && (
           <CircleFlashNotice parameter="created">
             <section className={`${styles.circleCreated} ${styles.circleCreatedEmail}`} aria-labelledby="circle-email-title" aria-live="polite">
@@ -179,12 +166,12 @@ export function YourCircle({
 
         {flash === "reminder" && <CircleFlashNotice parameter="reminder"><div className={styles.circleFlash}><p aria-live="polite">Reminder sent.</p></div></CircleFlashNotice>}
         {flash === "revoked" && <CircleFlashNotice parameter="revoked"><div className={styles.circleFlash}><p aria-live="polite">Invitation revoked.</p></div></CircleFlashNotice>}
+        {flash === "revoke-error" && <CircleFlashNotice parameter="error"><div className={`${styles.circleFlash} ${styles.circleFlashError}`}><p aria-live="assertive">The invitation could not be revoked. Refresh and try again.</p></div></CircleFlashNotice>}
 
         <section className={styles.circleInvitations} aria-labelledby="circle-invitations-title">
           <div className={styles.circleSectionHeading}>
             <div>
               <h2 id="circle-invitations-title">Invitations</h2>
-              <p>{invitations.length ? "Everyone you’ve invited to this game, in one place." : "Invite someone who knows you well."}</p>
             </div>
             <Link className={styles.circleInviteAction} href={inviteHref}><Plus aria-hidden="true" size={18} weight="bold" />{invitations.length ? "Invite someone else" : "Invite someone"}</Link>
           </div>
@@ -192,10 +179,18 @@ export function YourCircle({
           {invitations.length ? (
             <div className={styles.circleInvitationList}>
               {invitations.map((invitation) => {
-                const presentation = presentInvitation(invitation);
+                const justCreated = created?.kind === "link" && created.invitationId === invitation.id;
+                const presentation = justCreated
+                  ? { ...presentInvitation(invitation), status: "Ready to share", detail: "Send it directly to one person." }
+                  : presentInvitation(invitation);
                 const pending = ["created", "claimed", "started"].includes(invitation.state);
                 return (
-                  <article className={`${styles.circleInvitationCard} ${activeInvitationId === invitation.id ? styles.circleInvitationActive : ""}`} key={invitation.id}>
+                  <CircleInvitationCard
+                    className={`${styles.circleInvitationCard} ${justCreated ? styles.circleInvitationActive : ""}`}
+                    clearCreatedHref={`/circle/${set.slug}`}
+                    justCreated={justCreated}
+                    key={invitation.id}
+                  >
                     <span className={styles.circleInvitationIcon}><InvitationIcon invitation={invitation} /></span>
                     <div className={styles.circleInvitationCopy}>
                       <div>
@@ -208,6 +203,7 @@ export function YourCircle({
                     </div>
                     <div className={styles.circleInvitationActions}>
                       {invitation.state === "completed" && <Link href={`/pair/${invitation.id}`}>View result</Link>}
+                      {justCreated && <PrivateLinkShare compact invitationId={created.invitationId} text={created.text} url={created.url} />}
                       {invitation.reminderEligible && <form action={sendReminderAction}>
                         <input name="invitationId" type="hidden" value={invitation.id} />
                         <input name="setSlug" type="hidden" value={set.slug} />
@@ -227,7 +223,7 @@ export function YourCircle({
                         </form>
                       )}
                     </div>
-                  </article>
+                  </CircleInvitationCard>
                 );
               })}
             </div>
@@ -235,7 +231,6 @@ export function YourCircle({
             <div className={styles.circleEmptyState}>
               <UsersThree aria-hidden="true" size={42} weight="duotone" />
               <h3>No invitations yet.</h3>
-              <p>Start with one person whose answers might surprise you.</p>
             </div>
           )}
         </section>

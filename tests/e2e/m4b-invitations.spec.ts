@@ -11,8 +11,9 @@ async function newContextPage(context:BrowserContext){ const page=await context.
 test("claimable-link and email invitations keep evidence separate and accept safely",async({browser,page},testInfo)=>{
   test.setTimeout(90_000); const stamp=`${testInfo.project.name}-${Date.now()}`; await completeSolo(page);
   const subjectEmail=`subject-${stamp}@trolley.local`; await signIn(page,subjectEmail,"Morgan","/play/high-stakes-v1");
-  await page.goto("/invite/new/high-stakes-v1"); await page.getByRole("checkbox",{name:/I understand/}).check(); await page.getByRole("button",{name:"Create Private Link"}).click();
-  await expect(page.getByRole("heading",{name:"Your link is ready."})).toBeVisible(); const linkPath=invitePath(page.url().replace("/invite/share/","/invite/"));
+  await page.goto("/invite/new/high-stakes-v1"); const privateToken=await page.locator('input[name="token"]').inputValue(); await page.getByRole("checkbox",{name:/I understand/}).check(); await page.getByRole("button",{name:"Create Private Link"}).click();
+  await expect(page).toHaveURL(/\/circle\/high-stakes-v1$/); const createdCard=page.locator('[data-created-invitation="true"]'); await expect(createdCard).toBeFocused(); await expect(createdCard.getByRole("button",{name:"Share link"})).toBeVisible(); await expect(createdCard.getByRole("button",{name:"Copy link"})).toBeVisible(); await expect(createdCard.getByRole("button",{name:"Revoke"})).toBeVisible(); const linkPath=invitePath(`/invite/${privateToken}`);
+  await page.reload(); await expect(page.locator('[data-created-invitation="true"]')).toHaveCount(0); await expect(page.getByRole("button",{name:"Share link"})).toHaveCount(0); await expect(page.getByRole("button",{name:"Copy link"})).toHaveCount(0); await expect(page.getByRole("button",{name:"Revoke"})).toBeVisible();
   const recipientContext=await browser.newContext(); const recipient=await newContextPage(recipientContext); await recipient.goto(linkPath);
   await expect(recipient.getByText(/When you both finish/)).toBeVisible(); await expect(recipient.getByText(/No subject answers/)).toHaveCount(0);
   const recipientEmail=`recipient-${stamp}@trolley.local`; await signIn(recipient,recipientEmail,"Riley",linkPath); await recipient.getByRole("button",{name:"Accept and continue"}).click();

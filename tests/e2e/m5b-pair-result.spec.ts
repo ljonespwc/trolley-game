@@ -52,9 +52,10 @@ test("a completed Pair is private, symmetric, evidence-backed, and recursive", a
   await finishSoloRun(page);
   await signIn(page, ownerEmail, "Alex", "/play/high-stakes-v1");
   await page.goto("/invite/new/high-stakes-v1");
+  const privateToken = await page.locator('input[name="token"]').inputValue();
   await page.getByRole("checkbox", { name: /I understand/ }).check();
   await page.getByRole("button", { name: "Create Private Link" }).click();
-  const invitePath = invitationPath(page.url().replace("/invite/share/", "/invite/"));
+  const invitePath = invitationPath(`/invite/${privateToken}`);
 
   const recipientContext = await browser.newContext();
   const recipient = await recipientContext.newPage();

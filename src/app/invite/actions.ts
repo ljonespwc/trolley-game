@@ -225,8 +225,8 @@ export async function declineInvitationAction(formData: FormData): Promise<never
 export async function revokeInvitationAction(formData: FormData): Promise<never> {
   await assertSameOrigin(); const user = await verified(); const id = String(formData.get("invitationId") ?? "");
   const setSlug = String(formData.get("setSlug") ?? "");
-  await createServiceClient().rpc("revoke_invitation", { p_invitation_id: id, p_user_id: user.id });
-  redirect(`/circle/${encodeURIComponent(setSlug)}?revoked=1`);
+  const { error } = await createServiceClient().rpc("revoke_invitation", { p_invitation_id: id, p_user_id: user.id });
+  redirect(`/circle/${encodeURIComponent(setSlug)}?${error ? "error=revoke" : "revoked=1"}`);
 }
 
 export async function recordInvitationShareAction(invitationId: string, action: "native_share_completed" | "link_copied", platform: string): Promise<void> {

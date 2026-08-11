@@ -10,7 +10,7 @@ export const metadata = { title: "Your Circle", robots: { index: false, follow: 
 
 export default async function CircleDashboardPage({ params, searchParams }: {
   params: Promise<{ setSlug: string }>;
-  searchParams: Promise<{ created?: string; reminder?: string; revoked?: string }>;
+  searchParams: Promise<{ created?: string; error?: string; reminder?: string; revoked?: string }>;
 }) {
   const { setSlug } = await params;
   const user = await getVerifiedUser();
@@ -19,7 +19,13 @@ export default async function CircleDashboardPage({ params, searchParams }: {
   const dashboard = await loadCircleDashboard(setSlug, user.id);
   if (!dashboard) notFound();
   const query = await searchParams;
-  const flash = query.reminder === "1" ? "reminder" : query.revoked === "1" ? "revoked" : undefined;
+  const flash = query.reminder === "1"
+    ? "reminder"
+    : query.revoked === "1"
+      ? "revoked"
+      : query.error === "revoke"
+        ? "revoke-error"
+        : undefined;
 
   return (
     <AppShell currentSection="circle">

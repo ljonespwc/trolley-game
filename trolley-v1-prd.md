@@ -332,7 +332,7 @@ High Stakes and Social Stakes Circles are separate even when they have the same 
 | `/auth/confirm` | Prefetch-safe passwordless confirmation | Public |
 | `/results/[setSlug]` | Player’s Personal result and eligible player comparisons for one mode/question-set version | Guest owner or authenticated owner |
 | `/pair/[pairId]` | Named direct pair result | Pair participants only |
-| `/invite/share/[token]` | Private-link-ready state inside the owner’s unified Your Circle experience | Authenticated owner with token |
+| `/invite/share/[token]` | Transient private-link handoff that renders the new invitation inside Your Circle, then replaces its address with `/circle/[setSlug]` | Authenticated owner with token |
 | `/circle/[setSlug]` | Mode-specific Your Circle invitation management and completion progress | Authenticated owner |
 | `/circles` | Mode gateway into Your Circle | Authenticated |
 | `/account` | Signed-in identity, optional result-email preference, and sign-out | Authenticated |
@@ -435,8 +435,8 @@ The Your Circle screen includes:
 - owner display name, mode name, and exact question-set version;
 - honest lifecycle counts for `Accepted`, `Started`, and `Completed`, plus channel-specific send/share status that never implies a recipient received or opened a copied link;
 - member rows with the verified recipient display name after claim, status, sent date, and allowed action; unclaimed invitations use a channel-specific generic label;
-- primary button **Invite someone else**; a newly created private link offers **Share link** and **Copy link**, while email remains a separate invitation-creation path rather than a fallback beside the private link;
-- a separate list of unclaimed claimable links with created date, expiry, copy/share, and revoke actions;
+- primary button **Invite someone else**; a newly created private link is highlighted in its ordinary invitation row with **Share link**, **Copy link**, and **Revoke**, while email remains a separate invitation-creation path rather than a fallback beside the private link;
+- one invitation list with channel-specific labels, created date, expiry, and state-valid actions; there is no separate **Your link is ready** panel. Because only the token hash is stored, Share and Copy disappear after the transient creation handoff while Revoke remains available for an unclaimed link;
 - one-reminder control only for eligible email invitations; no system reminder exists for an unclaimed share link;
 - completed Pair-result links visible only to the owner and corresponding member;
 - a concise activity summary derived from actual invitation states;
@@ -519,7 +519,7 @@ It does not include aggregate insights, group scoring, thresholds, chat, presenc
 - `FR-069` On supported devices, the primary action for a newly created claimable link opens the native share sheet; **Copy link** is the only adjacent fallback. Email remains a separate invitation-creation path.
 - `FR-091` A copied link proves only that Trolley wrote a URL to the clipboard. A resolved native Web Share action may be retained as operational evidence, but neither action is shown as invitation progress or permits copy such as **Delivered**, **Received**, **Accepted**, or **Your friend has it**.
 - `FR-092` Email transport status is modeled separately as `queued`, `sending`, `sent`, `delivered`, `retrying`, `failed`, `bounced`, or `complained`. Delivery may be displayed when confirmed by the provider, but open/read status is neither tracked nor implied.
-- `FR-093` Email and claimable-link creation both land in one mode-specific **Your Circle** experience. It derives channel-aware labels from lifecycle and delivery evidence; copy and native-share actions do not produce invitation-progress labels.
+- `FR-093` Email and claimable-link creation both land in one mode-specific **Your Circle** experience. A newly created private link is highlighted and focused in its ordinary invitation row, which temporarily owns Share, Copy, and Revoke; the creation URL is immediately replaced with the normal Circle URL so refresh restores the ordinary row. The screen derives channel-aware labels from lifecycle and delivery evidence; copy and native-share actions do not produce invitation-progress labels.
 - `FR-094` `claimed` means a verified eligible account accepted and became bound to the invitation. `started` means that account reached the first actionable invited round. Neither email delivery nor opening a safe preview advances either state.
 - `FR-095` The real social payoff unlocks only when both participants have canonical self answers for all ten exact-version dilemmas. Creating, sending, copying, or opening an invitation unlocks no extra result, vote weight, point, badge, or artificial reward.
 - `FR-096` A claimable-link share action and an email delivery event are retained as honest operational/analytics evidence even when the recipient never claims the invitation; they do not change the canonical lifecycle.

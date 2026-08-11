@@ -30,8 +30,7 @@ export default async function ShareInvitationPage({ params }: { params: Promise<
     <AppShell currentSection="circle">
       <main className={`${styles.page} ${styles.circlePage}`}>
         <YourCircle
-          activeInvitationId={preview.id}
-          created={{ kind: "link", invitationId: preview.id, url, text, expiresAt: preview.expiresAt }}
+          created={{ kind: "link", invitationId: preview.id, url, text }}
           dashboard={dashboard}
         />
       </main>

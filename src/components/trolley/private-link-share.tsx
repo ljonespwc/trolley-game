@@ -8,7 +8,17 @@ import { recordInvitationShareAction } from "@/app/invite/actions";
 
 import styles from "./trolley.module.css";
 
-export function PrivateLinkShare({ invitationId, url, text }: { invitationId: string; url: string; text: string }) {
+export function PrivateLinkShare({
+  compact = false,
+  invitationId,
+  url,
+  text,
+}: {
+  compact?: boolean;
+  invitationId: string;
+  url: string;
+  text: string;
+}) {
   const [status, setStatus] = useState("");
   async function copy() {
     await navigator.clipboard.writeText(url);
@@ -30,7 +40,7 @@ export function PrivateLinkShare({ invitationId, url, text }: { invitationId: st
       setStatus("Sharing didn’t open. Copy the link instead.");
     }
   }
-  return <div className={styles.circleShare}>
+  return <div className={`${styles.circleShare} ${compact ? styles.circleShareCompact : ""}`}>
     <div className={styles.circleShareActions}>
       <button className={styles.circleSharePrimary} onClick={share} type="button"><ShareNetwork aria-hidden="true" size={19} weight="bold" />Share link</button>
       <button onClick={copy} type="button"><CopySimple aria-hidden="true" size={19} weight="bold" />Copy link</button>

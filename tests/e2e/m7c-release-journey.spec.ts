@@ -55,9 +55,10 @@ test("one release-shaped journey reaches Pair, recursive sharing, and Your Circl
   await finishSoloRun(page);
   await signIn(page, ownerEmail, "Alex", "/play/high-stakes-v1");
   await page.goto("/invite/new/high-stakes-v1");
+  const privateToken = await page.locator('input[name="token"]').inputValue();
   await page.getByRole("checkbox", { name: /I understand/ }).check();
   await page.getByRole("button", { name: "Create Private Link" }).click();
-  const invitePath = invitationPath(page.url().replace("/invite/share/", "/invite/"));
+  const invitePath = invitationPath(`/invite/${privateToken}`);
 
   const recipientContext = await browser.newContext();
   const recipient = await recipientContext.newPage();
@@ -77,7 +78,7 @@ test("one release-shaped journey reaches Pair, recursive sharing, and Your Circl
   await expect(recipient.locator('ol[aria-label="Private answer comparison"] > li')).toHaveCount(10);
   await recipient.getByRole("checkbox", { name: /When you both finish/ }).check();
   await recipient.getByRole("button", { name: "Compare with someone else" }).click();
-  await expect(recipient).toHaveURL(/\/invite\/share\/[A-Za-z0-9_-]{43}$/);
+  await expect(recipient).toHaveURL(/\/circle\/high-stakes-v1$/);
   await expect(recipient.getByRole("button", { name: "Share link" })).toBeVisible();
 
   await page.goto("/circle/high-stakes-v1");
