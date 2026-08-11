@@ -12,7 +12,7 @@ const soundEffectsUrl = "https://api.elevenlabs.io/v1/sound-generation";
 const requestedFormats = ["pcm_48000", "mp3_44100_192", "mp3_44100_128"];
 const variationsPerAsset = 3;
 
-const assets = [
+const firstBatchAssets = [
   {
     id: "SND-001",
     slug: "scenario-door-open",
@@ -64,6 +64,73 @@ const assets = [
     avoid: "No bicycle, school, ship, church, or sleigh bell; no repeated ring or long echo.",
   },
 ];
+
+const completionBatchAssets = [
+  {
+    id: "SND-003",
+    slug: "urgent-timer-tick",
+    apiDurationSeconds: 0.5,
+    finalDurationSeconds: 0.13,
+    promptInfluence: 0.85,
+    outputChannels: 1,
+    loop: false,
+    prompt: "One sharper urgent variation of a polished brass mechanical timer relay. Tight metallic click, brighter transient, faint spring tension, short controlled body, premium game-interface detail. The event ends within 0.13 seconds, followed by silence for the rest of the 0.5-second mono file. One event only; urgent but not alarming.",
+    avoid: "No siren, beep, heartbeat, ticking bomb, voice, distortion, reverb, or multiple clicks.",
+  },
+  {
+    id: "SND-004",
+    slug: "overtime-threshold",
+    apiDurationSeconds: 0.9,
+    finalDurationSeconds: 0.9,
+    promptInfluence: 0.75,
+    outputChannels: "preserve",
+    loop: false,
+    prompt: "A restrained mechanical timer reaches zero in a retro-futurist trolley control room. One low brass relay drops, a glass indicator warms from yellow to red, and a soft electrical tone settles underneath. Firm and tense, not a failure. Exact 0.9 seconds, narrow stereo, clean ending.",
+    avoid: "No buzzer, game-over sting, alarm, explosion, comedy, voice, or horror.",
+  },
+  {
+    id: "SND-006",
+    slug: "selection-changed",
+    apiDurationSeconds: 0.5,
+    finalDurationSeconds: 0.22,
+    promptInfluence: 0.85,
+    outputChannels: 1,
+    loop: false,
+    prompt: "A polished mechanical selector glides out of one notch and seats into the neighboring notch. Two-part tactile movement, brushed metal and brass, slight spring return, compact premium game-interface detail. The movement ends within 0.22 seconds, followed by silence for the rest of the 0.5-second mono file. Neutral and reversible.",
+    avoid: "No error beep, wrong-answer cue, comedy, coin, long scrape, or heavy impact.",
+  },
+  {
+    id: "SND-008",
+    slug: "reveal-arrival",
+    apiDurationSeconds: 0.8,
+    finalDurationSeconds: 0.8,
+    promptInfluence: 0.7,
+    outputChannels: "preserve",
+    loop: false,
+    prompt: "A tense mechanical trolley system releases into an unexpectedly gentle reveal: a short pressure exhale, one soft brass-and-glass shimmer, and a clean warm landing. Elegant retro-futurist game transition with dry contrast, not comedy. Exact 0.8 seconds, stereo, short clean tail.",
+    avoid: "No fanfare, applause, magical sparkle, choir, error sound, cartoon sting, or long reverb.",
+  },
+  {
+    id: "SND-010",
+    slug: "ai-checkpoint-processing",
+    apiDurationSeconds: 5,
+    finalDurationSeconds: 5,
+    promptInfluence: 0.6,
+    outputChannels: "preserve",
+    loop: true,
+    prompt: "Warm analog-electronic calculation inside a retro-futurist trolley console: soft glass pulses, low relays, subtle tape synth movement, patient forward motion, intelligent and slightly uncanny but friendly. Exact seamless 5-second stereo loop. Matching start and end; no intro, cadence, fade, final accent, or crossing reverb tail.",
+    avoid: "No computer beeps, modem, typing, robot voice, cyberpunk alarm, riser, melody, or obvious reset.",
+  },
+];
+
+const batchArgument = process.argv.find((argument) => argument.startsWith("--batch="));
+const batchName = batchArgument?.slice("--batch=".length) ?? "first";
+const batches = {
+  first: firstBatchAssets,
+  completion: completionBatchAssets,
+};
+const assets = batches[batchName];
+if (!assets) throw new Error(`Unknown batch: ${batchName}. Use --batch=first or --batch=completion.`);
 
 function safeError(responseText, status) {
   try {
@@ -124,7 +191,7 @@ async function requestSound(asset, variation) {
     model_id: "eleven_text_to_sound_v2",
     duration_seconds: asset.apiDurationSeconds,
     prompt_influence: asset.promptInfluence,
-    loop: false,
+    loop: asset.loop ?? false,
   };
 
   let lastError = "No supported output format was accepted.";
@@ -170,7 +237,7 @@ if (process.argv.includes("--dry-run")) {
   }
   process.exit(0);
 }
-const runId = `${runTimestamp.replaceAll(":", "-").replace(".", "-")}-phase1`;
+const runId = `${runTimestamp.replaceAll(":", "-").replace(".", "-")}-phase1-${batchName}`;
 const runDirectory = path.resolve(".sound-production", "runs", runId);
 const rawDirectory = path.join(runDirectory, "raw");
 const workingDirectory = path.join(runDirectory, "working-wav");
@@ -184,6 +251,7 @@ const manifest = {
   endpoint: soundEffectsUrl,
   requestedFormats,
   variationsPerAsset,
+  batchName,
   outputs: [],
 };
 
@@ -213,7 +281,7 @@ for (const asset of assets) {
       apiDurationSeconds: asset.apiDurationSeconds,
       finalDurationSeconds: asset.finalDurationSeconds,
       promptInfluence: asset.promptInfluence,
-      loop: false,
+      loop: asset.loop ?? false,
       requestedOutputFormat: generated.outputFormat,
       returnedContentType: generated.contentType,
       sourceChannels: sourceChannels ?? "encoded-in-source",
@@ -244,7 +312,7 @@ const reviewMarkdown = assets.map((asset) => {
     .join("\n");
   return `## ${asset.id} — ${asset.slug}\n\n${candidates}`;
 }).join("\n\n");
-await writeFile(path.join(runDirectory, "review.md"), `# Trolley Phase 1 sound review\n\n${reviewMarkdown}\n`);
+await writeFile(path.join(runDirectory, "review.md"), `# Trolley Phase 1 ${batchName} batch sound review\n\n${reviewMarkdown}\n`);
 
 console.log(`Generated ${manifest.outputs.length} candidates.`);
 console.log(`Review directory: ${runDirectory}`);

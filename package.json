@@ -40,6 +40,7 @@
     "demo:results:status": "pnpm db:seed:player-results status",
     "demo:results:cleanup": "pnpm db:seed:player-results cleanup",
     "sounds:generate:phase1": "node --env-file=.env.local scripts/generate-trolley-sounds.mjs",
+    "sounds:generate:phase1-completion": "node --env-file=.env.local scripts/generate-trolley-sounds.mjs --batch=completion",
     "backup:verify": "sh scripts/verify-local-backup.sh",
     "test:live:ai": "RUN_LIVE_AI_SMOKE=1 node --env-file=.env.local node_modules/vitest/vitest.mjs run src/lib/ai/live-smoke.test.ts --reporter=verbose",
     "test:live:ai:checkpoints": "RUN_LIVE_AI_CHECKPOINT=1 node --env-file=.env.local node_modules/vitest/vitest.mjs run src/lib/ai/live-checkpoint.test.ts --reporter=verbose",

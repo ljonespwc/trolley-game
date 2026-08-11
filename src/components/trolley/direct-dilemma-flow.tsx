@@ -20,7 +20,7 @@ import {
   ScenarioEntrance,
 } from "./scenario-entrance";
 import { ScenarioHeader } from "./scenario-header";
-import { useTrolleySound } from "./sound-controller";
+import { type TrolleySoundEvent, useTrolleySound } from "./sound-controller";
 import styles from "./trolley.module.css";
 
 export const DECISION_COUNTDOWN_MS = 30_000;
@@ -48,6 +48,17 @@ export function getDecisionTimerDisplay(milliseconds: number) {
     tone: "overtime",
     overtime: true,
   } as const;
+}
+
+export function getDecisionTimerSoundEvent(
+  remainingSeconds: number,
+  previousSeconds: number | null,
+): TrolleySoundEvent | null {
+  if (remainingSeconds === previousSeconds) return null;
+  if (remainingSeconds === 0) return previousSeconds !== null && previousSeconds > 0
+    ? "overtime-threshold"
+    : null;
+  return remainingSeconds <= 10 ? "urgent-timer-tick" : "timer-tick";
 }
 
 export function DirectDilemmaFlow({
@@ -164,10 +175,10 @@ export function DirectDilemmaFlow({
 
   const remainingSeconds = Math.max(0, Math.ceil((DECISION_COUNTDOWN_MS - elapsedMs) / 1000));
   useEffect(() => {
-    if (!timerReady || isLocking || remainingSeconds === 0 || document.visibilityState !== "visible") return;
-    if (lastTickSecondRef.current === remainingSeconds) return;
+    if (!timerReady || isLocking || document.visibilityState !== "visible") return;
+    const soundEvent = getDecisionTimerSoundEvent(remainingSeconds, lastTickSecondRef.current);
     lastTickSecondRef.current = remainingSeconds;
-    playSound("timer-tick");
+    if (soundEvent) playSound(soundEvent);
   }, [isLocking, playSound, remainingSeconds, timerReady]);
 
   useEffect(() => {
@@ -203,7 +214,8 @@ export function DirectDilemmaFlow({
   }, [applyAuthoritativeTimer, presentationId, readActiveElapsed, timerReady]);
 
   function selectOption(option: SemanticOption) {
-    playSound("option-selected");
+    if (selected === option) return;
+    playSound(selected ? "selection-changed" : "option-selected");
     setSelected(option);
     setDraftSaved(false);
     setStatus(`${dilemma.options[option].shortLabel} is selected provisionally. Saving…`);

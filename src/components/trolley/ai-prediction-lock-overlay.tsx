@@ -2,9 +2,11 @@
 
 import { LockKey } from "@phosphor-icons/react/dist/csr/LockKey";
 import { LockKeyOpen } from "@phosphor-icons/react/dist/csr/LockKeyOpen";
+import { useEffect } from "react";
 
 import type { PredictionCheckpoint } from "@/lib/ai/predictions";
 
+import { useTrolleySound } from "./sound-controller";
 import styles from "./trolley.module.css";
 
 export const AI_LOCK_MINIMUM_MS = 5_300;
@@ -20,6 +22,7 @@ export function AiPredictionLockOverlay({
   checkpoint: PredictionCheckpoint;
   state: AiPredictionLockState;
 }) {
+  const { startLoop, stopLoop } = useTrolleySound();
   const range = checkpoint === "A" ? "Questions 1–5" : "Questions 6–10";
   const heading = state === "locking"
     ? "AI is locking in its predictions"
@@ -29,6 +32,12 @@ export function AiPredictionLockOverlay({
     : checkpoint === "A"
       ? "Sealing its first five answers before your first dilemma."
       : "Using your first five decisions to seal its final answers.";
+
+  useEffect(() => {
+    if (state === "locking") startLoop("ai-checkpoint");
+    else stopLoop("ai-checkpoint");
+    return () => stopLoop("ai-checkpoint");
+  }, [startLoop, state, stopLoop]);
 
   return (
     <div className={styles.aiLockBackdrop} data-state={state} role="status" aria-live="polite">

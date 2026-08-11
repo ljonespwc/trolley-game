@@ -21,9 +21,16 @@ let volatileSoundPreference: boolean | null = null;
 export type TrolleySoundEvent =
   | "scenario-door"
   | "timer-tick"
+  | "urgent-timer-tick"
+  | "overtime-threshold"
   | "option-selected"
+  | "warmup-answer"
+  | "selection-changed"
   | "choice-locked"
+  | "reveal-arrival"
   | "next-dilemma";
+
+export type TrolleySoundLoop = "ai-checkpoint";
 
 const SOUND_ASSETS: Record<TrolleySoundEvent, { gain: number; src: string }> = {
   "scenario-door": {
@@ -34,13 +41,33 @@ const SOUND_ASSETS: Record<TrolleySoundEvent, { gain: number; src: string }> = {
     gain: 0.18,
     src: "/assets/audio/sfx/trolley-snd-002-standard-timer-tick.mp3",
   },
+  "urgent-timer-tick": {
+    gain: 0.14,
+    src: "/assets/audio/sfx/trolley-snd-003-urgent-timer-tick.mp3",
+  },
+  "overtime-threshold": {
+    gain: 0.25,
+    src: "/assets/audio/sfx/trolley-snd-004-overtime-threshold.mp3",
+  },
   "option-selected": {
     gain: 0.3,
     src: "/assets/audio/sfx/trolley-snd-005-option-selected.mp3",
   },
+  "warmup-answer": {
+    gain: 0.18,
+    src: "/assets/audio/sfx/trolley-snd-005-option-selected.mp3",
+  },
+  "selection-changed": {
+    gain: 0.25,
+    src: "/assets/audio/sfx/trolley-snd-006-selection-changed.mp3",
+  },
   "choice-locked": {
     gain: 0.56,
     src: "/assets/audio/sfx/trolley-snd-007-choice-locked.mp3",
+  },
+  "reveal-arrival": {
+    gain: 0.3,
+    src: "/assets/audio/sfx/trolley-snd-008-reveal-arrival.mp3",
   },
   "next-dilemma": {
     gain: 0.46,
@@ -48,15 +75,26 @@ const SOUND_ASSETS: Record<TrolleySoundEvent, { gain: number; src: string }> = {
   },
 };
 
+const SOUND_LOOPS: Record<TrolleySoundLoop, { gain: number; src: string }> = {
+  "ai-checkpoint": {
+    gain: 0.14,
+    src: "/assets/audio/sfx/trolley-snd-010-ai-checkpoint-processing.mp3",
+  },
+};
+
 type SoundControllerValue = {
   enabled: boolean;
   playSound: (event: TrolleySoundEvent) => void;
+  startLoop: (loop: TrolleySoundLoop) => void;
+  stopLoop: (loop?: TrolleySoundLoop) => void;
   toggleSound: () => void;
 };
 
 const silentController: SoundControllerValue = {
   enabled: true,
   playSound: () => undefined,
+  startLoop: () => undefined,
+  stopLoop: () => undefined,
   toggleSound: () => undefined,
 };
 
@@ -85,10 +123,23 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
   const audioContextRef = useRef<AudioContext | null>(null);
   const bufferCacheRef = useRef(new Map<string, Promise<AudioBuffer>>());
   const activeSourcesRef = useRef(new Set<AudioBufferSourceNode>());
+  const activeLoopRef = useRef<{ loop: TrolleySoundLoop; source: AudioBufferSourceNode } | null>(null);
+  const desiredLoopRef = useRef<TrolleySoundLoop | null>(null);
 
   useEffect(() => {
     enabledRef.current = enabled;
   }, [enabled]);
+
+  const stopActiveLoop = useCallback(() => {
+    const activeLoop = activeLoopRef.current;
+    if (!activeLoop) return;
+    activeLoopRef.current = null;
+    try {
+      activeLoop.source.stop();
+    } catch {
+      // A loop that has already stopped needs no further cleanup.
+    }
+  }, []);
 
   const stopActiveSounds = useCallback(() => {
     for (const source of activeSourcesRef.current) {
@@ -99,6 +150,21 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
       }
     }
     activeSourcesRef.current.clear();
+    stopActiveLoop();
+  }, [stopActiveLoop]);
+
+  const loadBuffer = useCallback((context: AudioContext, src: string) => {
+    let bufferPromise = bufferCacheRef.current.get(src);
+    if (!bufferPromise) {
+      bufferPromise = fetch(src)
+        .then((response) => {
+          if (!response.ok) throw new Error(`Audio request failed: ${response.status}`);
+          return response.arrayBuffer();
+        })
+        .then((data) => context.decodeAudioData(data));
+      bufferCacheRef.current.set(src, bufferPromise);
+    }
+    return bufferPromise;
   }, []);
 
   const unlockAudio = useCallback(() => {
@@ -122,6 +188,7 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
     return () => {
       document.removeEventListener("pointerdown", unlockFromPointer, { capture: true });
       document.removeEventListener("keydown", unlockFromKeyboard, { capture: true });
+      desiredLoopRef.current = null;
       stopActiveSounds();
       void audioContextRef.current?.close();
     };
@@ -133,16 +200,7 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
     if (!context || context.state !== "running") return;
 
     const asset = SOUND_ASSETS[event];
-    let bufferPromise = bufferCacheRef.current.get(asset.src);
-    if (!bufferPromise) {
-      bufferPromise = fetch(asset.src)
-        .then((response) => {
-          if (!response.ok) throw new Error(`Audio request failed: ${response.status}`);
-          return response.arrayBuffer();
-        })
-        .then((data) => context.decodeAudioData(data));
-      bufferCacheRef.current.set(asset.src, bufferPromise);
-    }
+    const bufferPromise = loadBuffer(context, asset.src);
 
     void bufferPromise.then((buffer) => {
       if (!enabledRef.current || document.visibilityState !== "visible" || context.state !== "running") return;
@@ -157,7 +215,60 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
     }).catch(() => {
       bufferCacheRef.current.delete(asset.src);
     });
-  }, []);
+  }, [loadBuffer]);
+
+  const startLoop = useCallback((loop: TrolleySoundLoop) => {
+    desiredLoopRef.current = loop;
+    if (!enabledRef.current || document.visibilityState !== "visible") return;
+    const context = audioContextRef.current;
+    if (!context || context.state === "closed" || activeLoopRef.current?.loop === loop) return;
+
+    const asset = SOUND_LOOPS[loop];
+    void (async () => {
+      if (context.state !== "running") await context.resume();
+      const buffer = await loadBuffer(context, asset.src);
+      if (
+        desiredLoopRef.current !== loop
+        || !enabledRef.current
+        || document.visibilityState !== "visible"
+        || context.state !== "running"
+        || activeLoopRef.current?.loop === loop
+      ) return;
+      stopActiveLoop();
+      const source = context.createBufferSource();
+      const gain = context.createGain();
+      gain.gain.value = asset.gain;
+      source.buffer = buffer;
+      source.loop = true;
+      source.connect(gain).connect(context.destination);
+      activeLoopRef.current = { loop, source };
+      source.addEventListener("ended", () => {
+        if (activeLoopRef.current?.source === source) activeLoopRef.current = null;
+      }, { once: true });
+      source.start();
+    })().catch(() => {
+      bufferCacheRef.current.delete(asset.src);
+    });
+  }, [loadBuffer, stopActiveLoop]);
+
+  const stopLoop = useCallback((loop?: TrolleySoundLoop) => {
+    if (loop && desiredLoopRef.current !== loop) return;
+    desiredLoopRef.current = null;
+    if (!loop || activeLoopRef.current?.loop === loop) stopActiveLoop();
+  }, [stopActiveLoop]);
+
+  useEffect(() => {
+    const syncLoopToVisibility = () => {
+      if (document.visibilityState !== "visible") {
+        stopActiveSounds();
+        return;
+      }
+      const desiredLoop = desiredLoopRef.current;
+      if (desiredLoop) startLoop(desiredLoop);
+    };
+    document.addEventListener("visibilitychange", syncLoopToVisibility);
+    return () => document.removeEventListener("visibilitychange", syncLoopToVisibility);
+  }, [startLoop, stopActiveSounds]);
 
   const toggleSound = useCallback(() => {
     const nextEnabled = !enabledRef.current;
@@ -169,11 +280,17 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
       // The in-memory preference still applies when browser storage is unavailable.
     }
     window.dispatchEvent(new Event(SOUND_PREFERENCE_EVENT));
-    if (nextEnabled) unlockAudio();
-    else stopActiveSounds();
-  }, [stopActiveSounds, unlockAudio]);
+    if (nextEnabled) {
+      unlockAudio();
+      const desiredLoop = desiredLoopRef.current;
+      if (desiredLoop) window.setTimeout(() => startLoop(desiredLoop), 0);
+    } else stopActiveSounds();
+  }, [startLoop, stopActiveSounds, unlockAudio]);
 
-  const value = useMemo(() => ({ enabled, playSound, toggleSound }), [enabled, playSound, toggleSound]);
+  const value = useMemo(
+    () => ({ enabled, playSound, startLoop, stopLoop, toggleSound }),
+    [enabled, playSound, startLoop, stopLoop, toggleSound],
+  );
   return <SoundControllerContext.Provider value={value}>{children}</SoundControllerContext.Provider>;
 }
 

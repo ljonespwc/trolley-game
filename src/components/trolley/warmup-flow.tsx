@@ -14,6 +14,7 @@ import {
   AiPredictionLockOverlay,
   type AiPredictionLockState,
 } from "./ai-prediction-lock-overlay";
+import { useTrolleySound } from "./sound-controller";
 import styles from "./trolley.module.css";
 
 export function WarmupFlow({
@@ -30,12 +31,14 @@ export function WarmupFlow({
   runId: string;
 }) {
   const router = useRouter();
+  const { playSound } = useTrolleySound();
   const [pending, startTransition] = useTransition();
   const [acknowledged, setAcknowledged] = useState<SemanticOption | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [aiLockState, setAiLockState] = useState<AiPredictionLockState | null>(null);
 
   function answer(semanticOption: SemanticOption) {
+    playSound("warmup-answer");
     setError(null);
     const isFinalWarmup = current === 4;
     const minimumLockingTime = isFinalWarmup ? wait(AI_LOCK_MINIMUM_MS) : null;

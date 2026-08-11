@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
 import { acknowledgeDirectRevealAction, preparePredictionCheckpointAction } from "@/app/play/actions";
@@ -37,6 +37,11 @@ export function DirectRoundReveal({
   const [status, setStatus] = useState("");
   const [pending, startTransition] = useTransition();
   const [aiLockState, setAiLockState] = useState<AiPredictionLockState | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => playSound("reveal-arrival"), 320);
+    return () => window.clearTimeout(timer);
+  }, [playSound, presentationId]);
 
   function continuePlay() {
     const isMidpointCheckpoint = current === 5;

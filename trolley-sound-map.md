@@ -46,10 +46,13 @@ Sound supports the interaction. It must never communicate essential information 
 - Hiding the browser tab pauses active loops. Returning resumes the correct current-stage loop without restarting the decision timer.
 - Timer clicks are fired by the coded countdown, not baked into an ambience file.
 - No hover sounds in V1.
+- Each warm-up answer uses the approved SND-005 option-selection sound at a lower browser gain. Warm-ups use no timer, door, lock, ambience, or separate transition cue; the fourth answer hands directly into the SND-010 AI checkpoint loop.
 - No sound is required on Account, Support, Privacy, Terms, or ordinary text navigation.
 - Reduced-motion settings do not automatically mute sound; the explicit sound preference controls audio.
 
 ### Stage sequence
+
+Before the dilemmas, each warm-up answer receives the quieter SND-005 acknowledgment. No other warm-up sound plays.
 
 1. Scenario panels open with the large door sound.
 2. The scenario tension bed begins after the door attack settles.
@@ -268,7 +271,7 @@ Generate and test these first. They establish whether sound materially improves 
 
 #### Approved first integration slice — August 11, 2026
 
-The first browser test uses the five selected candidates below. This is an integration and fatigue-test slice, not the complete Phase 1 exit: the urgent tick, overtime threshold, selection-changed variation, reveal arrival, and AI checkpoint loop remain in the next generation batch.
+The first browser test established the five selected candidates below before completing the remaining Phase One library.
 
 | Event | Approved candidate | In-game trigger |
 |---|---|---|
@@ -279,6 +282,18 @@ The first browser test uses the five selected candidates below. This is an integ
 | Next-dilemma trolley bell | SND-009 version 1 | A reveal advances to another dilemma |
 
 Approved source and browser-delivery paths are recorded in `assets/audio/APPROVED.md`. The controller defaults to sound on, waits for a deliberate interaction before creating browser audio, remembers the browser preference, and leaves every interaction fully understandable when muted.
+
+#### Approved Phase One completion — August 11, 2026
+
+| Event | Approved candidate | In-game trigger |
+|---|---|---|
+| Urgent timer tick | SND-003 version 3 | Each visible countdown second from ten through one |
+| Overtime threshold | SND-004 version 2 | The visible countdown crosses from one to zero |
+| Selection changed | SND-006 version 1 | A player switches from one provisional choice to the other |
+| Reveal arrival | SND-008 version 1 | The locked-choice reveal settles on screen |
+| AI checkpoint processing | SND-010 version 2 | A visible AI prediction checkpoint remains in its locking state |
+
+Warm-up answers reuse SND-005 version 3 at a lower browser gain. All ten Phase One masters are peak-normalized consistently, while the controller keeps the urgent tick and continuous AI loop notably quieter than the transient interaction cues.
 
 ### Phase 2 — Stage identity and payoff
 
@@ -626,3 +641,17 @@ Produce three variations of each, choose the strongest candidates, and test them
 This first session is 15 Sound Effects API calls. SND-002 and SND-005 each generate a 0.5-second source and are trimmed to their final interface length after generation. Stop after these 15 calls until the candidates have been reviewed in the game.
 
 Do not generate the waiting-room music or long ambience beds until this first mechanical language is approved in the game.
+
+### Phase 1 completion generation session
+
+After the first five effects are approved in gameplay, generate the remaining Phase 1 set:
+
+1. SND-003 Urgent timer tick
+2. SND-004 Overtime threshold
+3. SND-006 Selection changed
+4. SND-008 Reveal arrival
+5. SND-010 AI checkpoint processing
+
+Produce three variations of each for another 15 successful Sound Effects generations. SND-003 and SND-006 each use a 0.5-second API source and are trimmed to their final interface length. SND-010 uses the native `loop: true` request and must be auditioned across at least five consecutive repetitions before approval.
+
+Approved completion selections: SND-003 version 3, SND-004 version 2, SND-006 version 1, SND-008 version 1, and SND-010 version 2.
