@@ -33,15 +33,15 @@ export function DirectRoundReveal({
   runId: string;
 }) {
   const router = useRouter();
-  const { playSound } = useTrolleySound();
+  const { playSound, startLoop, stopLoop } = useTrolleySound();
   const [status, setStatus] = useState("");
   const [pending, startTransition] = useTransition();
   const [aiLockState, setAiLockState] = useState<AiPredictionLockState | null>(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => playSound("reveal-arrival"), 320);
-    return () => window.clearTimeout(timer);
-  }, [playSound, presentationId]);
+    startLoop("reveal-music");
+    return () => stopLoop("reveal-music");
+  }, [startLoop, stopLoop]);
 
   function continuePlay() {
     const isMidpointCheckpoint = current === 5;

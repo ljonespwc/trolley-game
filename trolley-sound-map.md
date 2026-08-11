@@ -1,8 +1,8 @@
 # Trolley Game Sound Map
 
-**Status:** API-generation-ready creative and production specification
+**Status:** Phase Two selected and integrated
 
-**Version:** 1.1
+**Version:** 1.2
 
 **Date:** August 11, 2026
 **Purpose:** Define the sound language, staged production plan, exact asset prompts, technical delivery requirements, and acceptance criteria for Trolley Game.
@@ -37,7 +37,7 @@ Sound supports the interaction. It must never communicate essential information 
 
 ## 2. Product behavior
 
-- Sound is enabled for a new player, but nothing plays automatically on page load.
+- Sound is enabled for a new player, but nothing plays automatically on page load. The title-screen bell plays at most once per tab session after the first deliberate interaction.
 - The first audio may begin only after a deliberate user interaction such as **Start**, **Continue**, or selecting an answer.
 - A visible **Sound on/off** control appears throughout gameplay and remembers its state in the browser.
 - Muting stops loops immediately and suppresses new one-shots. Unmuting does not replay missed sounds.
@@ -59,10 +59,10 @@ Before the dilemmas, each warm-up answer receives the quieter SND-005 acknowledg
 3. The timer sends one click per visible second. The final ten seconds use the urgent tick variation.
 4. Selecting or changing an option plays a short tactile response.
 5. Locking the answer stops the ticks and scenario bed, then plays the lock sound.
-6. The reveal arrives with a short cue and begins the light waiting-room loop.
+6. The reveal begins the light waiting-room loop.
 7. Advancing plays the trolley bell, stops the reveal music, and opens the next scenario.
 8. AI checkpoint screens use their own analog-electronic loop and no scenario ticks.
-9. After dilemma ten, the results page appears immediately. The results cue plays once; optional AI commentary continues loading without blocking the page.
+9. After dilemma ten, the results page appears immediately. Optional AI commentary continues loading without blocking the page and receives a restrained arrival cue only when it becomes ready.
 
 ---
 
@@ -201,20 +201,15 @@ The Music endpoint does not provide the Sound Effects `loop` parameter. For SND-
 | SND-005 | Sound Effects | 0.5 s | 0.18 s after trim | No | 0.85 | `pcm_48000` |
 | SND-006 | Sound Effects | 0.5 s | 0.22 s after trim | No | 0.85 | `pcm_48000` |
 | SND-007 | Sound Effects | 0.58 s | 0.58 s | No | 0.80 | `pcm_48000` |
-| SND-008 | Sound Effects | 0.8 s | 0.8 s | No | 0.70 | `pcm_48000` |
 | SND-009 | Sound Effects | 0.85 s | 0.85 s | No | 0.80 | `pcm_48000` |
 | SND-010 | Sound Effects | 5 s | 5 s | Yes | 0.60 | `pcm_48000` |
 | SND-011 | Sound Effects | 30 s | 30 s | Yes | 0.45 | `pcm_48000` |
 | SND-012 | Music | 12,000 ms | 12 s edited loop | Local edit | N/A | `pcm_48000` or best available |
-| SND-013 | Sound Effects | 2.2 s | 2.2 s | No | 0.65 | `pcm_48000` |
 | SND-014 | Sound Effects | 0.78 s | 0.78 s | No | 0.75 | `pcm_48000` |
 | SND-015 | Sound Effects | 0.62 s | 0.62 s | No | 0.75 | `pcm_48000` |
 | SND-016 | Sound Effects | 1.25 s | 1.25 s | No | 0.70 | `pcm_48000` |
-| SND-017 | Sound Effects | 30 s | 30 s | Yes | 0.50 | `pcm_48000` |
-| SND-018 | Sound Effects | 30 s | 30 s | Yes | 0.50 | `pcm_48000` |
-| SND-019 | Sound Effects | 1.6 s | 1.6 s | No | 0.70 | `pcm_48000` |
-| SND-020 | Sound Effects | 0.8 s | 0.8 s | No | 0.80 | `pcm_48000` |
-| SND-021 | Sound Effects | 30 s | 30 s | Yes | 0.45 | `pcm_48000` |
+| SND-018 | Music | 18 s | 17 s edited loop | Local edit | N/A | `pcm_48000` |
+| SND-022 | Sound Effects | 2.6 s | 2.6 s | No | 0.95 | `pcm_48000` |
 
 ### Run manifest and review output
 
@@ -263,7 +258,6 @@ Generate and test these first. They establish whether sound materially improves 
 | SND-005 | Option selected | 0.14–0.22 s | One-shot, mono | Sound Effects |
 | SND-006 | Selection changed | 0.16–0.26 s | One-shot, mono | Sound Effects |
 | SND-007 | Choice locked | 0.45–0.70 s | One-shot, narrow stereo | Sound Effects |
-| SND-008 | Reveal arrival | 0.65–0.95 s | One-shot, stereo | Sound Effects |
 | SND-009 | Next-dilemma trolley bell | 0.70–1.0 s | One-shot, narrow stereo | Sound Effects |
 | SND-010 | AI checkpoint processing | 4–6 s | Seamless loop, stereo | Sound Effects |
 
@@ -290,10 +284,9 @@ Approved source and browser-delivery paths are recorded in `assets/audio/APPROVE
 | Urgent timer tick | SND-003 version 3 | Each visible countdown second from ten through one |
 | Overtime threshold | SND-004 version 2 | The visible countdown crosses from one to zero |
 | Selection changed | SND-006 version 1 | A player switches from one provisional choice to the other |
-| Reveal arrival | SND-008 version 1 | The locked-choice reveal settles on screen |
 | AI checkpoint processing | SND-010 version 2 | A visible AI prediction checkpoint remains in its locking state |
 
-Warm-up answers reuse SND-005 version 3 at a lower browser gain. All ten Phase One masters are peak-normalized consistently, while the controller keeps the urgent tick and continuous AI loop notably quieter than the transient interaction cues.
+Warm-up answers reuse SND-005 version 3 at a lower browser gain. All nine active Phase One masters are peak-normalized consistently, while the controller keeps the urgent tick and continuous AI loop notably quieter than the transient interaction cues.
 
 ### Phase 2 — Stage identity and payoff
 
@@ -303,12 +296,23 @@ Add these only after Phase 1 effects are approved in context.
 |---|---|---:|---|---|
 | SND-011 | Scenario tension bed | 24–30 s | Seamless loop, stereo | Sound Effects |
 | SND-012 | Reveal waiting-room music | 10–14 s | Seamless loop, stereo | Eleven Music |
-| SND-013 | Results arrival | 1.8–2.5 s | One-shot, stereo | Sound Effects |
 | SND-014 | AI commentary arrival | 0.60–1.0 s | One-shot, narrow stereo | Sound Effects |
 | SND-015 | Invitation sent | 0.45–0.75 s | One-shot, mono/narrow stereo | Sound Effects |
 | SND-016 | Comparison ready | 1.0–1.5 s | One-shot, stereo | Sound Effects |
 
 **Phase 2 exit:** Scenario, reveal, AI, and results stages are recognizable by sound alone, but none of the loops compete with reading or overstay their welcome.
+
+#### Approved Phase Two integration — August 11, 2026
+
+| Event | Approved candidate | In-game trigger |
+|---|---|---|
+| High Stakes tension bed | SND-011 version 5 | A High Stakes dilemma becomes actionable and its visible decision timer begins |
+| Reveal waiting-room music | SND-012 version 4 | The reveal screen becomes active |
+| AI commentary arrival | SND-014 version 2 | Newly generated commentary replaces its loading treatment |
+| Invitation sent | SND-015 version 2 | A successful email invitation or private-link creation returns to Your Friends |
+| Comparison ready | SND-016 version 3 | A completed private comparison page arrives |
+
+The two continuous selections were locally rebuilt as seamless tail-to-head crossfades before peak normalization. Runtime gains are intentionally conservative: scenario tension is audible beneath the timer but stays behind the copy, while the lighter reveal music sits lower still. All controller-managed loops fade in over 350 milliseconds and fade out over 180 milliseconds so stages change without hard audio edges.
 
 ### Phase 3 — Variation and polish
 
@@ -316,13 +320,21 @@ These are optional until real playtesting shows repetition or a missing identity
 
 | ID | Asset | Duration | Behavior | Tool |
 |---|---|---:|---|---|
-| SND-017 | High Stakes tension bed | 24–30 s | Seamless loop, stereo | Sound Effects |
 | SND-018 | Social Stakes tension bed | 24–30 s | Seamless loop, stereo | Sound Effects |
-| SND-019 | Alternate door opening | 1.4–1.8 s | One-shot, stereo | Sound Effects |
-| SND-020 | Alternate trolley bell | 0.70–1.0 s | One-shot, narrow stereo | Sound Effects |
-| SND-021 | Title-screen atmosphere | 24–30 s | Seamless loop, stereo | Sound Effects |
+| SND-022 | Title-screen trolley bells | 2.6 s | One-shot, stereo | Sound Effects |
 
-**Phase 3 exit:** Variations reduce repetition without weakening the single recognizable Trolley sound language.
+The approved SND-011 version 5 becomes the High Stakes bed. Alternate door and trolley-bell variations are intentionally out of scope because the existing sounds already work well.
+
+#### Approved mode split — August 11, 2026
+
+| Event | Approved candidate | In-game trigger |
+|---|---|---|
+| Social Stakes tension bed | SND-018 version 11 | A Social Stakes dilemma becomes actionable and its visible decision timer begins |
+| Title-screen trolley bells | SND-022 version 9 | The first deliberate title-screen interaction unlocks browser audio |
+
+The Social Stakes selection is a sparse acoustic film underscore rather than a generated room-noise bed. It contains no trolley, machinery, beat, pulse, ticking, synth drone, electrical buzz, hiss, or high strings. Its 18-second music source is locally rebuilt as a 17-second loop with a one-second equal-power tail-to-head crossfade. Its lower controller gain keeps the separate countdown tick clear.
+
+**Phase 3 exit:** High Stakes and Social Stakes have distinct but related decision atmospheres, and the optional title cue introduces the trolley without becoming a persistent background layer.
 
 ---
 
@@ -412,18 +424,6 @@ These are optional until real playtesting shows repetition or a missing identity
 - **Avoid:** Gun cocking, vault door, explosion, game-show buzzer, triumphant chord, horror, or oversized bass hit.
 - **Accept when:** It is the most satisfying recurring interaction sound and unmistakably more final than selecting an option.
 
-### SND-008 — Reveal arrival
-
-- **Trigger:** The locked-choice reveal screen appears.
-- **Purpose:** Release scenario tension and prepare the tonal contrast.
-- **Duration:** 0.65–0.95 seconds.
-- **Prompt:**
-
-> A tense mechanical trolley system releases into an unexpectedly gentle reveal. A short pressure exhale, one soft brass-and-glass shimmer, and a clean warm landing. Elegant retro-futurist game transition, dry wit in the contrast, no comedy sting. Exact duration 0.8 seconds. Stereo, clean short tail.
-
-- **Avoid:** Victory fanfare, applause, magical sparkle cliché, angel choir, error sound, cartoon reveal, or long reverb.
-- **Accept when:** It bridges naturally from the lock effect into light waiting-room music.
-
 ### SND-009 — Next-dilemma trolley bell
 
 - **Trigger:** The trolley progress advances to the next dilemma.
@@ -452,7 +452,7 @@ These are optional until real playtesting shows repetition or a missing identity
 
 - **Trigger:** A dilemma is fully visible and the timer is active.
 - **Purpose:** Maintain low tension beneath reading and deciding.
-- **Duration:** 24–30 seconds.
+- **Duration:** 18-second source; 17-second edited loop.
 - **Prompt:**
 
 > Low restrained mechanical ambience inside a moving retro trolley control chamber. Distant cable tension, muted rail vibration, soft air pressure, deep wooden carriage resonance, occasional subtle brass movement, and a barely tonal navy-dark atmosphere. Suspenseful but calm enough to read over. No timer ticking inside the recording. Exact duration 30 seconds. Stereo. Create an exact seamless loop. The beginning and ending must match in texture, rhythm, ambience, and level. No introductory hit, no ending cadence, no final accent, no fade-out, and no reverb tail that crosses the loop boundary.
@@ -471,18 +471,6 @@ These are optional until real playtesting shows repetition or a missing identity
 
 - **Avoid:** Famous tune resemblance, jazz solo, comedy music, elevator parody, bossa nova cliché, vocals, whistling, dramatic strings, game-show music, or triumphant ending.
 - **Accept when:** It is genuinely pleasant, immediately contrasts with the scenario, and can stop at any moment without sounding cut off.
-
-### SND-013 — Results arrival
-
-- **Trigger:** The completed Personal results page appears after dilemma ten.
-- **Purpose:** Give the player an earned sense of arrival without declaring victory.
-- **Duration:** 1.8–2.5 seconds.
-- **Prompt:**
-
-> A refined retro trolley journey reaches its results. Soft rail motion resolves, a brass mechanism settles, warm glass tones open upward, and one restrained harmonic glow remains. Cinematic and satisfying but observational rather than victorious. Exact duration 2.2 seconds. Stereo, clean natural ending.
-
-- **Avoid:** Victory fanfare, applause, trophy music, game-show reveal, emotional orchestra, choir, confetti sound, or giant impact.
-- **Accept when:** It rewards completion regardless of the player's AI score.
 
 ### SND-014 — AI commentary arrival
 
@@ -520,60 +508,31 @@ These are optional until real playtesting shows repetition or a missing identity
 - **Avoid:** Compatibility score, romance cue, versus-game sting, winner sound, applause, heartbeat, dramatic rivalry, or sentimental music.
 - **Accept when:** It communicates “both are here” without implying that agreement is better than disagreement.
 
-### SND-017 — High Stakes tension bed
-
-- **Trigger:** Optional replacement for SND-011 during High Stakes dilemmas.
-- **Duration:** 24–30 seconds.
-- **Prompt:**
-
-> Restrained high-stakes mechanical ambience inside a retro trolley control chamber. Deep cable strain, low rail resonance, muted hydraulic pressure, dark wooden carriage vibration, and occasional distant brass stress. Serious and consequential but non-graphic, never frightening, and quiet enough for reading. No timer ticking inside the recording. Exact duration 30 seconds. Stereo. Create an exact seamless loop. The beginning and ending must match in texture, rhythm, ambience, and level. No introductory hit, no ending cadence, no final accent, no fade-out, and no reverb tail that crosses the loop boundary.
-
-- **Avoid:** Horror, screams, heartbeat, sirens, crash, cinematic boom, melody, ticking, or sudden impact.
-- **Accept when:** It is darker than the general bed without emotionally forcing a choice.
-
 ### SND-018 — Social Stakes tension bed
 
-- **Trigger:** Optional replacement for SND-011 during Social Stakes dilemmas.
+- **Trigger:** Social Stakes dilemmas after the doors open and the timer starts.
 - **Duration:** 24–30 seconds.
 - **Prompt:**
 
-> Restrained social-pressure ambience in an elegant retro-modern room connected to a trolley control system. Subtle room tone, faint clockwork without audible ticking, low glass resonance, soft wooden creaks, distant city hush, and quiet brass mechanisms. Uncomfortable and watchful but not dangerous or playful. Exact duration 30 seconds. Stereo. Create an exact seamless loop. The beginning and ending must match in texture, rhythm, ambience, and level. No introductory hit, no ending cadence, no final accent, no fade-out, and no reverb tail that crosses the loop boundary.
+> An entirely original low acoustic film underscore for a private conversation where something feels slightly wrong. Sparse felt-piano bass resonances and a very soft bowed contrabass, with slow irregular movement and open quiet space. Deep-pitched, smooth, thoughtful, and socially tense without horror or threat. No synth pad, continuous drone, electrical tone, buzz, hiss, white noise, screech, high notes, percussion, pulse, beat, ticking, melody, rise, hit, or final chord. Exactly 18 seconds, stereo, stable texture and level suitable for a seamless local loop edit.
 
-- **Avoid:** Party ambience, restaurant chatter, laughter, office noise, melody, horror drone, clock ticking, comedy, or sudden sound events.
-- **Accept when:** It feels socially uncomfortable rather than physically threatening.
+- **Avoid:** Synth pads, continuous drones, electrical buzz, hiss, white noise, screech, high strings, percussion, pulse, beat, ticking, melody, horror, or sudden sound events.
+- **Direction refinement:** Social Stakes uses a sparse acoustic cinematic underscore with felt-piano bass resonance, bowed contrabass, open space, and slow irregular movement. It contains no trolley or room-noise effects and never creates a second beat beneath the timer.
+- **Loop edit:** Crossfade the final source second into the first with equal-power curves, then place that seam after the untouched middle to create a 17-second continuous loop.
+- **Accept when:** It feels socially uncomfortable rather than physically threatening, and never creates a second beat beneath the timer.
 
-### SND-019 — Alternate door opening
+### SND-022 — Title-screen trolley bells
 
-- **Trigger:** Optional variation after repeated-play testing.
-- **Duration:** 1.4–1.8 seconds.
+- **Trigger:** Once, at the first deliberate title-screen interaction that unlocks browser audio.
+- **Duration:** 2.6 seconds.
 - **Prompt:**
 
-> Alternate version of a massive retro-futurist trolley chamber opening. Heavy segmented painted-metal shutters retract through polished brass tracks, controlled pneumatic pressure releases, cables tighten, and one precise final latch lands. Cinematic scale, elegant mechanics, premium late-1990s game sound. Exact duration 1.6 seconds. Stereo.
+> Exactly three compact strikes of a heavy polished-brass trolley bell: a measured pair, brief pause, then one final ring. Authentic streetcar clapper, full lower brass tone, dry silent recording. Bell only. Exact duration 2.6 seconds. Narrow stereo.
 
-- **Avoid:** Alarm, gun, explosion, horror, Transformer movement, long scrape, or more than one final impact.
-- **Accept when:** It belongs to the same world as SND-001 but is distinct enough to reduce repetition.
-
-### SND-020 — Alternate trolley bell
-
-- **Trigger:** Optional variation for later dilemmas or a second game.
-- **Duration:** 0.70–1.0 seconds.
-- **Prompt:**
-
-> One alternate vintage trolley bell strike from a slightly smaller polished brass bell. Warm focused attack, shorter metallic bloom, restrained historic character, premium cinematic recording. Exact duration 0.8 seconds. Narrow stereo. One strike only.
-
-- **Avoid:** Bicycle bell, school bell, ship bell, church bell, sleigh bell, repeated ringing, comedy ding, or long echo.
-- **Accept when:** It is recognizably related to SND-009 without sounding like a duplicate render.
-
-### SND-021 — Title-screen atmosphere
-
-- **Trigger:** Optional title-screen treatment after the first deliberate sound-enabling interaction.
-- **Duration:** 24–30 seconds.
-- **Prompt:**
-
-> Expansive atmospheric sound around a red cable car climbing a steep cinematic city hill. Distant cable machinery, soft hilltop wind, restrained rail hum, warm city air, polished brass resonance, and a subtle sense that a consequential journey is about to begin. Nostalgic premium late-1990s game-box mood, no melody and no active danger. Exact duration 30 seconds. Stereo. Create an exact seamless loop. The beginning and ending must match in texture, rhythm, ambience, and level. No introductory hit, no ending cadence, no final accent, no fade-out, and no reverb tail that crosses the loop boundary.
-
-- **Avoid:** Traffic, crowd chatter, horn, siren, obvious birds, music, ticking, trolley bell, crash, or dramatic trailer sound.
-- **Accept when:** It adds atmosphere without making a silent landing page feel broken or forcing the player to find mute immediately.
+- **Avoid:** Vehicle or trolley movement, carriage, wheels, rail, track, screech, motor, wind, room tone, ambience, white noise, hiss, crowd, traffic, music, horn, voice, or any fourth sound.
+- **Accept when:** There are exactly three authentic trolley-bell rings against clean silence and nothing else is audible.
+- **Session behavior:** After the first successful title interaction requests the cue, remember it in browser session storage so returning to the title screen in the same tab does not ring again.
+- **Tone refinement:** Use a large, weighty brass streetcar bell with a firm mechanical clapper and lower metallic body. Reject thin sleigh-bell, jingle-bell, bicycle-bell, desk-bell, or sparkling tones.
 
 ---
 
@@ -649,9 +608,22 @@ After the first five effects are approved in gameplay, generate the remaining Ph
 1. SND-003 Urgent timer tick
 2. SND-004 Overtime threshold
 3. SND-006 Selection changed
-4. SND-008 Reveal arrival
-5. SND-010 AI checkpoint processing
+4. SND-010 AI checkpoint processing
 
-Produce three variations of each for another 15 successful Sound Effects generations. SND-003 and SND-006 each use a 0.5-second API source and are trimmed to their final interface length. SND-010 uses the native `loop: true` request and must be auditioned across at least five consecutive repetitions before approval.
+Produce three variations of each for another 12 successful Sound Effects generations. SND-003 and SND-006 each use a 0.5-second API source and are trimmed to their final interface length. SND-010 uses the native `loop: true` request and must be auditioned across at least five consecutive repetitions before approval.
 
-Approved completion selections: SND-003 version 3, SND-004 version 2, SND-006 version 1, SND-008 version 1, and SND-010 version 2.
+Approved completion selections: SND-003 version 3, SND-004 version 2, SND-006 version 1, and SND-010 version 2.
+
+### Phase 2 generation session
+
+Generate the five active Phase 2 assets after the Phase 1 gameplay mix is approved:
+
+1. SND-011 Scenario tension bed
+2. SND-012 Reveal waiting-room music
+3. SND-014 AI commentary arrival
+4. SND-015 Invitation sent
+5. SND-016 Comparison ready
+
+Produce three variations of each: 12 Sound Effects calls and three Eleven Music calls. SND-011 uses the native Sound Effects `loop: true` request. SND-012 is generated as a 12-second instrumental through Eleven Music, then auditioned and edited locally at a complete musical bar boundary before approval. Do not generate a separate reveal-arrival or results-arrival one-shot.
+
+If the first loop directions are too restrained or musically busy, the `phase2-alt` batch produces versions 4–6 only for SND-011 and SND-012. The alternative scenario beds deliberately step from slightly ominous to the darkest non-horror treatment. Each alternative reveal-music prompt permits only two instruments and targets a sparse, airy, charmingly cheesy 1950s/60s commercial “time passing while someone waits” cue.

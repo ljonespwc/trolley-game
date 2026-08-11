@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { generateResultCommentaryAction } from "@/app/results/commentary-actions";
 import type { ResultCommentary } from "@/lib/ai/result-commentary";
 
+import { useTrolleySound } from "./sound-controller";
 import styles from "./trolley.module.css";
 
 export function ResultCommentaryPanel({
@@ -15,6 +16,7 @@ export function ResultCommentaryPanel({
   initialCommentary: ResultCommentary | null;
   runId: string;
 }) {
+  const { playSound } = useTrolleySound();
   const [commentary, setCommentary] = useState(initialCommentary);
   const [state, setState] = useState<"loading" | "ready" | "hidden">(initialCommentary ? "ready" : "loading");
 
@@ -30,6 +32,7 @@ export function ResultCommentaryPanel({
         const result = await generateResultCommentaryAction(runId);
         if (!active) return;
         if (result.status === "ready") {
+          playSound("ai-commentary-arrival");
           setCommentary(result.commentary);
           setState("ready");
           return;
@@ -50,7 +53,7 @@ export function ResultCommentaryPanel({
       active = false;
       if (retryTimer !== undefined) window.clearTimeout(retryTimer);
     };
-  }, [initialCommentary, runId]);
+  }, [initialCommentary, playSound, runId]);
 
   if (state === "hidden") return null;
   if (state === "loading" || !commentary) {

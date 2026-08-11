@@ -8,6 +8,7 @@ import styles from "@/components/trolley/trolley.module.css";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { ProductEvent } from "@/components/trolley/product-event";
+import { TitleSoundTrigger } from "@/components/trolley/title-sound-trigger";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { hasReturningPlayerMarker, RETURNING_PLAYER_COOKIE } from "@/lib/auth/session-recovery";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
@@ -45,6 +46,7 @@ export default async function Home() {
     <AppShell currentSection="play">
       <main className={`${styles.page} ${styles.homePage}`}>
         <ProductEvent eventName="landing_viewed" />
+        <TitleSoundTrigger />
         <section className={styles.homeHero} aria-labelledby="home-title">
           <Image
             alt="An illustrated red cable car racing uphill toward a track switch in San Francisco."

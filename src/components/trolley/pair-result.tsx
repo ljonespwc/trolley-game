@@ -9,11 +9,13 @@ import type { AwaitedReturn } from "@/lib/pair/types";
 
 import { ProductEvent } from "./product-event";
 import { ScenarioHeader } from "./scenario-header";
+import { SoundArrival } from "./sound-arrival";
 import styles from "./trolley.module.css";
 
 export function PairResult({ result }: { result: AwaitedReturn }) {
   return (
     <section className={styles.pairResultPage} aria-labelledby="pair-title">
+      <SoundArrival event="comparison-ready" />
       <ProductEvent eventName="result_tab_viewed" setSlug={result.set.slug} properties={{ tab: "pair" }} />
       <div className={`${styles.personalResult} ${styles.pairResult}`}>
 

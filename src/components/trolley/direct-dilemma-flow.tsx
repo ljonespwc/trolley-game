@@ -9,7 +9,7 @@ import {
   setDilemmaTimerVisibilityAction,
   updateDilemmaDraftAction,
 } from "@/app/play/actions";
-import type { DilemmaDefinition, SemanticOption } from "@/content/types";
+import type { DilemmaDefinition, SemanticOption, TrolleyMode } from "@/content/types";
 
 import { ChoicePair } from "./choice-pair";
 import { Progress } from "./progress";
@@ -67,6 +67,7 @@ export function DirectDilemmaFlow({
   draftOption,
   draftSequence,
   firstRenderedAt,
+  mode,
   modeTitle,
   optionOrder,
   presentationId,
@@ -76,12 +77,13 @@ export function DirectDilemmaFlow({
   draftOption: SemanticOption | null;
   draftSequence: number;
   firstRenderedAt: string | null;
+  mode: TrolleyMode;
   modeTitle: string;
   optionOrder: readonly [SemanticOption, SemanticOption];
   presentationId: string;
 }) {
   const router = useRouter();
-  const { playSound } = useTrolleySound();
+  const { playSound, startLoop, stopLoop } = useTrolleySound();
   const [selected, setSelected] = useState<SemanticOption | null>(draftOption);
   const [draftSaved, setDraftSaved] = useState(Boolean(draftOption));
   const [canonicalStart, setCanonicalStart] = useState(firstRenderedAt);
@@ -172,6 +174,15 @@ export function DirectDilemmaFlow({
     const interval = window.setInterval(update, 250);
     return () => window.clearInterval(interval);
   }, [readActiveElapsed, timerReady]);
+
+  useEffect(() => {
+    if (!timerReady || isLocking) return;
+    const tensionLoop = mode === "social_stakes"
+      ? "scenario-tension-social"
+      : "scenario-tension-high";
+    startLoop(tensionLoop);
+    return () => stopLoop(tensionLoop);
+  }, [isLocking, mode, startLoop, stopLoop, timerReady]);
 
   const remainingSeconds = Math.max(0, Math.ceil((DECISION_COUNTDOWN_MS - elapsedMs) / 1000));
   useEffect(() => {

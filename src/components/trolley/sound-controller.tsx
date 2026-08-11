@@ -27,10 +27,17 @@ export type TrolleySoundEvent =
   | "warmup-answer"
   | "selection-changed"
   | "choice-locked"
-  | "reveal-arrival"
-  | "next-dilemma";
+  | "next-dilemma"
+  | "ai-commentary-arrival"
+  | "invitation-sent"
+  | "comparison-ready"
+  | "title-trolley-bells";
 
-export type TrolleySoundLoop = "ai-checkpoint";
+export type TrolleySoundLoop =
+  | "ai-checkpoint"
+  | "scenario-tension-high"
+  | "scenario-tension-social"
+  | "reveal-music";
 
 const SOUND_ASSETS: Record<TrolleySoundEvent, { gain: number; src: string }> = {
   "scenario-door": {
@@ -65,13 +72,25 @@ const SOUND_ASSETS: Record<TrolleySoundEvent, { gain: number; src: string }> = {
     gain: 0.56,
     src: "/assets/audio/sfx/trolley-snd-007-choice-locked.mp3",
   },
-  "reveal-arrival": {
-    gain: 0.3,
-    src: "/assets/audio/sfx/trolley-snd-008-reveal-arrival.mp3",
-  },
   "next-dilemma": {
     gain: 0.46,
     src: "/assets/audio/sfx/trolley-snd-009-next-dilemma-trolley-bell.mp3",
+  },
+  "ai-commentary-arrival": {
+    gain: 0.24,
+    src: "/assets/audio/sfx/trolley-snd-014-ai-commentary-arrival.mp3",
+  },
+  "invitation-sent": {
+    gain: 0.38,
+    src: "/assets/audio/sfx/trolley-snd-015-invitation-sent.mp3",
+  },
+  "comparison-ready": {
+    gain: 0.32,
+    src: "/assets/audio/sfx/trolley-snd-016-comparison-ready.mp3",
+  },
+  "title-trolley-bells": {
+    gain: 0.38,
+    src: "/assets/audio/sfx/trolley-snd-022-title-trolley-bells.mp3",
   },
 };
 
@@ -79,6 +98,18 @@ const SOUND_LOOPS: Record<TrolleySoundLoop, { gain: number; src: string }> = {
   "ai-checkpoint": {
     gain: 0.14,
     src: "/assets/audio/sfx/trolley-snd-010-ai-checkpoint-processing.mp3",
+  },
+  "scenario-tension-high": {
+    gain: 0.11,
+    src: "/assets/audio/sfx/trolley-snd-011-scenario-tension-bed.mp3",
+  },
+  "scenario-tension-social": {
+    gain: 0.14,
+    src: "/assets/audio/sfx/trolley-snd-018-social-stakes-tension-bed.mp3",
+  },
+  "reveal-music": {
+    gain: 0.08,
+    src: "/assets/audio/sfx/trolley-snd-012-reveal-waiting-room-music.mp3",
   },
 };
 
@@ -123,8 +154,13 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
   const audioContextRef = useRef<AudioContext | null>(null);
   const bufferCacheRef = useRef(new Map<string, Promise<AudioBuffer>>());
   const activeSourcesRef = useRef(new Set<AudioBufferSourceNode>());
-  const activeLoopRef = useRef<{ loop: TrolleySoundLoop; source: AudioBufferSourceNode } | null>(null);
+  const activeLoopRef = useRef<{
+    gain: GainNode;
+    loop: TrolleySoundLoop;
+    source: AudioBufferSourceNode;
+  } | null>(null);
   const desiredLoopRef = useRef<TrolleySoundLoop | null>(null);
+  const startLoopRef = useRef<(loop: TrolleySoundLoop) => void>(() => undefined);
 
   useEffect(() => {
     enabledRef.current = enabled;
@@ -135,7 +171,11 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
     if (!activeLoop) return;
     activeLoopRef.current = null;
     try {
-      activeLoop.source.stop();
+      const now = activeLoop.gain.context.currentTime;
+      activeLoop.gain.gain.cancelScheduledValues(now);
+      activeLoop.gain.gain.setValueAtTime(activeLoop.gain.gain.value, now);
+      activeLoop.gain.gain.linearRampToValueAtTime(0, now + 0.18);
+      activeLoop.source.stop(now + 0.2);
     } catch {
       // A loop that has already stopped needs no further cleanup.
     }
@@ -172,7 +212,12 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
     try {
       const context = audioContextRef.current ?? new AudioContext();
       audioContextRef.current = context;
-      if (context.state !== "running" && context.state !== "closed") void context.resume();
+      if (context.state === "closed") return;
+      void (async () => {
+        if (context.state !== "running") await context.resume();
+        const desiredLoop = desiredLoopRef.current;
+        if (desiredLoop) startLoopRef.current(desiredLoop);
+      })().catch(() => undefined);
     } catch {
       // Sound is enhancement only; gameplay must remain available when audio initialization fails.
     }
@@ -237,11 +282,13 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
       stopActiveLoop();
       const source = context.createBufferSource();
       const gain = context.createGain();
-      gain.gain.value = asset.gain;
+      const now = context.currentTime;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(asset.gain, now + 0.35);
       source.buffer = buffer;
       source.loop = true;
       source.connect(gain).connect(context.destination);
-      activeLoopRef.current = { loop, source };
+      activeLoopRef.current = { gain, loop, source };
       source.addEventListener("ended", () => {
         if (activeLoopRef.current?.source === source) activeLoopRef.current = null;
       }, { once: true });
@@ -256,6 +303,10 @@ export function SoundControllerProvider({ children }: { children: React.ReactNod
     desiredLoopRef.current = null;
     if (!loop || activeLoopRef.current?.loop === loop) stopActiveLoop();
   }, [stopActiveLoop]);
+
+  useEffect(() => {
+    startLoopRef.current = startLoop;
+  }, [startLoop]);
 
   useEffect(() => {
     const syncLoopToVisibility = () => {

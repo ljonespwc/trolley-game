@@ -119,6 +119,7 @@ export default async function PlayPage({
             draftSequence={state.draftSequence}
             firstRenderedAt={state.firstRenderedAt}
             key={state.presentationId}
+            mode={set.mode}
             modeTitle={set.title}
             optionOrder={state.optionOrder}
             presentationId={state.presentationId}

@@ -15,6 +15,7 @@ import type { CircleDashboardData, CircleDashboardInvitation } from "@/lib/circl
 import { CircleFlashNotice } from "./circle-flash-notice";
 import { CircleInvitationCard } from "./circle-invitation-card";
 import { PrivateLinkShare } from "./private-link-share";
+import { SoundArrival } from "./sound-arrival";
 import styles from "./trolley.module.css";
 
 const modeImages = {
@@ -152,6 +153,7 @@ export function YourCircle({
       </header>
 
       <div className={styles.circleDashboardBody}>
+        {created ? <SoundArrival event="invitation-sent" /> : null}
         {created?.kind === "email" && (
           <CircleFlashNotice parameter="created">
             <section className={`${styles.circleCreated} ${styles.circleCreatedEmail}`} aria-labelledby="circle-email-title" aria-live="polite">
