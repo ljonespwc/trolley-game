@@ -4193,6 +4193,11 @@ button.homeModeCard {
   padding: 0.8rem 2.75rem 0.8rem 1rem;
 }
 
+.supportField select option {
+  background: var(--paper-50);
+  color: var(--ink-950);
+}
+
 .supportField textarea {
   min-height: 9rem;
   padding: 1rem;
