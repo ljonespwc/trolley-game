@@ -174,8 +174,8 @@ export async function createInvitationAction(formData: FormData): Promise<never>
     const url = `${await appOrigin()}/invite/${parsed.data.token}`;
     try {
       const sent = await createEmailProvider().send({
-        to: email, subject: `${profile.display_name} invited you to compare Trolley choices`,
-        text: `${profile.display_name} invited you to play the same ten ${set.title} dilemmas they did.\n\nThis invitation is for one person and works only with this email address.\n\nYou’ll get the full game, including warm-ups and AI predictions about your own choices. Your answers stay private until you finish, then you and ${profile.display_name} can compare all ten.\n\nAbout 7 minutes. No right answers.\n\nAccept the invitation: ${url}\n\nExpires in 30 days. Privacy: ${await appOrigin()}/privacy. No open tracking.`,
+        to: email, subject: `${profile.display_name} picked you for a Trolley Game challenge`,
+        text: `${profile.display_name} picked you to face the same ten ${set.title} dilemmas they did.\n\nMake your own calls first. When you’re done, you’ll see exactly where you and ${profile.display_name} matched—and where your decisions split.\n\nYou’ll get the full game, including warm-ups and AI predictions about your own choices.\n\nAbout 7 minutes. No right answers.\n\nStart the challenge: ${url}`,
       });
       await service.rpc("record_email_provider_event", { p_invitation_id: created.invitation_id, p_provider_message_id: sent.messageId, p_status: sent.status === "sent" ? "sent" : "failed", p_attempt: 1 });
       if (sent.status === "sent") await service.from("invitations").update({ sent_at: new Date().toISOString() }).eq("id", created.invitation_id);
@@ -236,7 +236,7 @@ export async function sendReminderAction(formData: FormData): Promise<never> {
   const invitation = await requireData<{ recipient_email_encrypted: string; recipient_email_hash: string; token_hash: string }>(service.from("invitations")
     .select("recipient_email_encrypted,recipient_email_hash,token_hash").eq("id", invitationId).single());
   try {
-    const sent = await createEmailProvider().send({ to: decryptEmail(invitation.recipient_email_encrypted), subject: "Your Trolley challenge is waiting", text: "A private Trolley challenge is still waiting. Open the original invitation email to continue. This is the only reminder." });
+    const sent = await createEmailProvider().send({ to: decryptEmail(invitation.recipient_email_encrypted), subject: "Your Trolley Game challenge is waiting", text: "Ten impossible choices are still waiting for you. Open the original invitation from Trolley to make your calls—and see where your decisions split." });
     await service.from("email_events").insert({ user_id: user.id, invitation_id: invitationId, message_type: "reminder", provider_message_id: sent.messageId, recipient_email_hash: invitation.recipient_email_hash, status: sent.status === "sent" ? "sent" : "failed", attempt: 1, sent_at: sent.status === "sent" ? new Date().toISOString() : null, failed_at: sent.status === "disabled" ? new Date().toISOString() : null });
     if (sent.status === "sent") await service.from("invitations").update({ reminder_sent_at: new Date().toISOString() }).eq("id", invitationId);
   } catch {

@@ -40,8 +40,8 @@ export async function sendPairResultReadyEmail(invitationId: string) {
   try {
     const sent = await createEmailProvider().send({
       to: email,
-      subject: `${friend.display_name} finished your Trolley challenge`,
-      text: `${friend.display_name} finished your private ${set.title} invitation. Your comparison is ready. See where your ten choices matched—and where they did not.\n\nOpen your private comparison: ${process.env.APP_BASE_URL}/pair/${invitationId}\n\nThis message contains no answers or other invited friends. You can disable result emails in your Trolley account.`,
+      subject: `${friend.display_name} finished your Trolley Game challenge`,
+      text: `${friend.display_name} made all ten calls in ${set.title}. Now comes the fun part: see where your decisions matched—and where you took completely different tracks.\n\nSee your private comparison: ${process.env.APP_BASE_URL}/pair/${invitationId}`,
     });
     const status = sent.status === "sent" ? "sent" : "failed";
     await client.rpc("complete_result_ready_notification", {
