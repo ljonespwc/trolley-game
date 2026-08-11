@@ -130,11 +130,6 @@ export function FactualResult({ answers, commentaryEnabled = true, initialCommen
                 {/* Result tiles intentionally reuse the scenario page asset; approved art will flow here automatically. */}
                 <ScenarioHeader asset={dilemma.asset} />
                 <span className={styles.personalDecisionNumber}>{dilemma.order}</span>
-                {playerComparison && chosenPercent !== null ? (
-                  <div className={styles.playerVoteComparison}>
-                    <p><strong>{chosenPercent}%</strong> chose as you did <span>({new Intl.NumberFormat("en-US").format(playerComparison.eligibleCount)} responses)</span></p>
-                  </div>
-                ) : null}
               </div>
               <div className={styles.personalDecisionBody}>
                 <h2>{dilemma.title}</h2>
@@ -143,6 +138,13 @@ export function FactualResult({ answers, commentaryEnabled = true, initialCommen
                   <span>You chose</span>
                   <strong className={styles.personalDecisionChoice}>{dilemma.options[finalOption].shortLabel}</strong>
                 </div>
+                {playerComparison && chosenPercent !== null ? (
+                  <div className={`${styles.personalDecisionLine} ${styles.personalPlayerComparisonLine}`}>
+                    <strong className={styles.personalPlayerComparisonPercent}>{chosenPercent}%</strong>
+                    <span>chose as you did</span>
+                    <span className={styles.personalPlayerComparisonCount}>({new Intl.NumberFormat("en-US").format(playerComparison.eligibleCount)} responses)</span>
+                  </div>
+                ) : null}
                 <div className={styles.personalDecisionLine}>
                   <span>AI prediction</span>
                   {component?.aiPrediction ? (

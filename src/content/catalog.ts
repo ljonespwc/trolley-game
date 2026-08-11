@@ -59,6 +59,118 @@ export const HIGH_STAKES_DOCTOR_REVIEW_ASSET: ApprovedScenarioAsset = {
   sha256: "d3cf786171ae3a44b35dae54849b1c3bfb5044f93e9f5cbce9a68a7d0208451d",
 };
 
+export const HIGH_STAKES_LAST_VENTILATOR_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-hs04-last-ventilator-4a-v1",
+  src: "/assets/scenarios/review/hs04-last-ventilator-4a-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "An older patient uses a ventilator in a glass-fronted ICU room while five patients receive manual breathing support in the adjacent triage ward.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 80, y: 0, width: 941, height: 941 },
+  },
+  sha256: "dd89075320f43cd30b36674796bf2e0aaa98c6a05080899c1f1f248bf3166908",
+};
+
+export const HIGH_STAKES_VOLUNTEER_WITHDRAWS_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-hs05-volunteer-withdraws-5b-v1",
+  src: "/assets/scenarios/review/hs05-volunteer-withdraws-5b-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A panicked volunteer stands in a counterweight harness above five people trapped in a cliffside lift while rescue workers pause at the release controls.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 200, y: 0, width: 941, height: 941 },
+  },
+  sha256: "d9a6461d715b4b938c01502c34d957eb2765ceaa1d357144a0bc859c3453ac75",
+};
+
+export const HIGH_STAKES_TEN_YEARS_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-hs06-ten-years-6b-v1",
+  src: "/assets/scenarios/review/hs06-ten-years-6b-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "Five endangered people appear on live screens below a brass clockwork mechanism marked April 18, 2026 and April 18, 2036, with an unlettered red button at the center.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "7fcec72a45bb011488cb8a7675a5dfb05d977eba2a3802b5db8aa1ab4e61e0de",
+};
+
+export const HIGH_STAKES_LIFEBOAT_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-hs07-lifeboat-7b-v1",
+  src: "/assets/scenarios/review/hs07-lifeboat-7b-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "Six adults crowd into a five-person lifeboat on the open ocean beneath moonlight, with a sinking ship far behind them.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "73829ac09f28a107eedfa8f4a08fed18efa080583cd1ae4f4f84b342b30566ee",
+};
+
+export const HIGH_STAKES_NINETY_PERCENT_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-hs08-ninety-percent-8a-v1",
+  src: "/assets/scenarios/review/hs08-ninety-percent-8a-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "Intelligence analysts study an ordinary man's surveillance image beside a 90% threat assessment and a projected toll of 30 people in a nighttime San Francisco operations room.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "7f738163eec27501f5349561fa2ddf822adb7a91390b13f4893fd0592d0215af",
+};
+
+export const HIGH_STAKES_AI_DIAGNOSIS_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-hs09-ai-diagnosis-9c-v1",
+  src: "/assets/scenarios/review/hs09-ai-diagnosis-9c-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "Public-health leaders examine a citywide medical network whose central display shows strong overall survival alongside a persistent disparity affecting Black patients.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "f3b295f46e4c4e68d451458dad20975f745bcf53fa913eaa94ebf149c41204d4",
+};
+
+export const HIGH_STAKES_PERFECT_COPY_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-hs10-perfect-copy-10c-v1",
+  src: "/assets/scenarios/review/hs10-perfect-copy-10c-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "Critically ill patients surround paired primary and replica chambers while one person waits beside an archive of their memories, relationships, and life experiences.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "943752c12b8718306b8f72206cde9bd25b20791e00bd4be1170a4b274c8b5098",
+};
+
 const choice = (
   semanticOption: "A" | "B",
   shortLabel: string,
@@ -256,7 +368,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["quantity", "possession", "medical triage", "action"],
-  }),
+  }, HIGH_STAKES_LAST_VENTILATOR_REVIEW_ASSET),
   dilemma("high_stakes", {
     id: "hs05_volunteer_withdraws_v1",
     order: 5,
@@ -276,7 +388,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["consent", "quantity", "commitment", "irreversibility"],
-  }),
+  }, HIGH_STAKES_VOLUNTEER_WITHDRAWS_REVIEW_ASSET),
   dilemma("high_stakes", {
     id: "hs06_ten_years_v1",
     order: 6,
@@ -296,7 +408,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["quantity", "time", "causation", "certainty"],
-  }),
+  }, HIGH_STAKES_TEN_YEARS_REVIEW_ASSET),
   dilemma("high_stakes", {
     id: "hs07_lifeboat_v1",
     order: 7,
@@ -316,7 +428,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["collective survival", "selection", "omission", "sacrifice"],
-  }),
+  }, HIGH_STAKES_LIFEBOAT_REVIEW_ASSET),
   dilemma("high_stakes", {
     id: "hs08_ninety_percent_v1",
     order: 8,
@@ -336,7 +448,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["prediction", "uncertainty", "liberty", "prevention"],
-  }),
+  }, HIGH_STAKES_NINETY_PERCENT_REVIEW_ASSET),
   dilemma("high_stakes", {
     id: "hs09_ai_diagnosis_v1",
     order: 9,
@@ -356,7 +468,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["AI harm", "aggregate benefit", "fairness", "transition cost"],
-  }),
+  }, HIGH_STAKES_AI_DIAGNOSIS_REVIEW_ASSET),
   dilemma("high_stakes", {
     id: "hs10_perfect_copy_v1",
     order: 10,
@@ -372,7 +484,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["identity", "self-sacrifice", "continuity", "quantity"],
-  }),
+  }, HIGH_STAKES_PERFECT_COPY_REVIEW_ASSET),
 ];
 
 const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [

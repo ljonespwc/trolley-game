@@ -1,6 +1,6 @@
 # Trolley High Stakes Scenario Image Prompts
 
-**Status:** Review prompt production; HS1 1A, revised HS2 2B, and revised HS3 3A are selected for local integration
+**Status:** Review prompt production; all ten High Stakes images are selected for local integration: HS1 1A, revised HS2 2B, revised HS3 3A, HS4 4A, HS5 5B, revised HS6 6B, HS7 7B, HS8 8A, HS9 9C, and HS10 10C
 **Date:** August 11, 2026
 **Content source:** `src/content/catalog.ts`
 **Scope:** Three candidate scene prompts for each of the ten High Stakes dilemmas
@@ -67,7 +67,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > One 72-year-old patient is already using the hospital's final ventilator and has a 75% chance of recovery. Five newly arrived patients could probably be saved if it were reassigned.
 
-### Prompt 4A — The modern intensive-care unit
+### Prompt 4A — The modern intensive-care unit (selected)
 
 > A San Francisco hospital intensive-care unit during a citywide emergency. A 72-year-old patient lies awake in a glass-fronted room connected to the final ventilator, with a bedside display showing a 75% recovery estimate. Through the adjacent triage doors, five newly arrived patients receive manual respiratory support from clinicians. Doctors and nurses stand at the central equipment station between the two areas, surrounded by cyan monitors, crimson emergency indicators, amber task lighting, polished metal, tubing, handwritten notes, and realistic hospital signage.
 
@@ -87,7 +87,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > Deep inside an earthquake-damaged transit tunnel beneath the bay, five trapped workers wait inside a failing pressure chamber. A male volunteer who had entered the connected rescue apparatus now recoils in panic, one hand raised toward the operators as the final locking sequence approaches. Rescue engineers pause around heavy brass controls, pressure gauges, consent paperwork, red valve wheels, cyan-lit water pipes, and a large mechanical countdown. The entire life-size chamber glows with wet reflections and urgent amber light.
 
-### Prompt 5B — The cliffside counterweight rescue
+### Prompt 5B — The cliffside counterweight rescue (selected)
 
 > On a storm-battered rescue platform built into a Pacific cliff, five people are trapped in a disabled lift below. A male volunteer stands secured inside the counterweight harness that can raise them, visibly panicked as the crew reaches the final release mechanism. Wind lashes rain across painted steel, crimson winches, brass gears, leather straps, numbered controls, and amber work lamps. Far below, surf explodes against the rocks while the rescue team freezes at the moment of decision.
 
@@ -103,7 +103,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > Beneath San Francisco City Hall, an emergency command room overlooks five people trapped inside a collapsing transit structure through a reinforced observation window. At the center is a single substantial button housed in brass and red enamel, ready to trigger their rescue. Beside it, an elaborate mechanical calendar and chronometer point exactly ten years forward, accompanied by one ordinary unidentified person's file photograph. Operators and the decision-maker stand in amber and cyan light amid maps, clocks, cables, and civic markings.
 
-### Prompt 6B — The hilltop chronometer
+### Prompt 6B — The hilltop chronometer (selected revision)
 
 > Inside a dramatic hilltop observatory above fog-covered San Francisco, five endangered people appear on a live rescue feed from the city below. A large illuminated button rests on the central control desk. Behind it rises a magnificent analog time mechanism with two clearly marked dates separated by ten years and a single future life indicator. Brass clockwork, glass lenses, red lacquered controls, cyan projections, amber lamps, and the city's lights beneath the fog give the abstract choice physical grandeur.
 
@@ -119,7 +119,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > Six adults occupy a wooden lifeboat designed for five beneath the Golden Gate Bridge during a hard evening swell. The boat rides visibly low in the water, with a painted capacity plate reading five and supplies crowded beneath the benches. Every passenger has a distinct, natural face and equal visual presence as they look toward one another in the suspended moment of decision. Crimson life jackets, varnished wood, brass fittings, cyan water, amber storm light, and rolling fog create a sweeping maritime image.
 
-### Prompt 7B — The open-ocean night
+### Prompt 7B — The open-ocean night (selected)
 
 > A small enclosed rescue boat carrying six adults drifts on a vast moonlit ocean after a distant ship disaster. Its capacity markings specify five, and the hull sits dangerously close to the waterline. The six passengers occupy the same continuous space among oars, emergency tins, ropes, a brass compass, a red signal lantern, and soaked blankets. Cyan moonlight, deep blue waves, amber interior lamps, and hand-painted cloud forms create dramatic game-box intensity.
 
@@ -131,7 +131,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > Intelligence analysts say there is a 90% chance a man will commit an attack tomorrow that kills 30 people. He has committed no crime yet.
 
-### Prompt 8A — The intelligence operations room
+### Prompt 8A — The intelligence operations room (selected)
 
 > A high-level intelligence operations room overlooking nighttime San Francisco. Analysts have assembled highly credible evidence that an otherwise ordinary man may attack a crowded public location tomorrow. His live image occupies the central surveillance screen beside a calibrated 90% risk assessment, a city map, the date for tomorrow, and thirty potential casualties represented in the case materials. The man remains in an everyday public setting while officials study the evidence amid brass consoles, cyan screens, crimson alerts, paper dossiers, and amber light.
 
@@ -155,7 +155,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > A crowded emergency department relies on a vast AI diagnostic wall to route treatment across dozens of active cases. The system's recommendations have visibly improved survival throughout the hospital, while a clinician at the central station discovers a recurring disparity affecting one minority population in the comparison data. Real patients and staff occupy the surrounding rooms as cyan diagnostic light, crimson priority markers, brass-framed displays, handwritten notes, equipment labels, and warm practical lighting create a dense human environment.
 
-### Prompt 9C — The public-health control center
+### Prompt 9C — The public-health control center (selected)
 
 > High above San Francisco Bay, a public-health control center tracks thousands of annual medical cases through an extraordinary diagnostic network. A central model display shows strong overall survival performance alongside a smaller but persistent disparity for one minority population. Physicians, statisticians, and hospital leaders gather at the discovery point, surrounded by case files, population charts, glowing cyan pathways, red and brass machinery, amber desk lamps, glass partitions, and the illuminated city beyond.
 
@@ -171,6 +171,6 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > A remote medical facility on an island in San Francisco Bay houses five critically ill patients around a monumental transfer apparatus. At its center, one person faces a body-dissolution chamber while an adjacent reconstruction chamber holds the emerging outline of their physically perfect duplicate. Banks of memory reels, personal photographs, biometric records, mirrors, and matching facial scans establish complete continuity of personality and relationships. Brass controls, red enamel housings, cyan glass, amber lamps, dark water, and fogbound city lights give the scene mythic scale.
 
-### Prompt 10C — The reconstruction theatre
+### Prompt 10C — The reconstruction theatre (selected)
 
 > A retro-futuristic hospital theatre contains five occupied life-support beds arranged around a towering medical machine. One healthy person sits inside the primary conversion cradle, facing a second cradle prepared to produce their exact physical and psychological copy. A ring of memory displays shows the same face across childhood photographs, adult relationships, handwritten letters, and recorded experiences. Deep crimson equipment, luminous cyan channels, brass instruments, warm surgical lamps, polished floors, and grand full-scale architecture create a climactic final-image setting.
