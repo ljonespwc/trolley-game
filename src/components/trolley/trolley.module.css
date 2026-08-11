@@ -3599,6 +3599,238 @@ button.homeModeCard {
   line-height: 1.45;
 }
 
+.pairResultPage {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.pairResultHeader {
+  gap: 1rem;
+}
+
+.pairResultHeader > p {
+  max-width: 48rem;
+  margin: 0;
+  color: #425167;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.pairResultSummary {
+  grid-template-columns: minmax(0, 43rem);
+  justify-content: center;
+  place-items: center;
+}
+
+.pairAgreementVisual {
+  display: grid;
+  width: 100%;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.pairAgreementMap {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(5, minmax(2.75rem, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pairAgreementMap li {
+  display: grid;
+  min-height: 4.2rem;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.pairAgreementMap .pairAgreementSame {
+  border-color: rgb(112 232 241 / 55%);
+  color: var(--cyan-300);
+  background: rgb(112 232 241 / 12%);
+}
+
+.pairAgreementMap .pairAgreementDifferent {
+  border-color: rgb(230 69 57 / 55%);
+  color: #ff7869;
+  background: rgb(230 69 57 / 13%);
+}
+
+.pairAgreementLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.3rem;
+  justify-content: center;
+  color: var(--paper-200);
+  font-size: 0.88rem;
+}
+
+.pairAgreementLegend span {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.pairAgreementLegend i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+}
+
+.pairSameKey {
+  background: var(--cyan-300);
+}
+
+.pairDifferentKey {
+  background: #ff6658;
+}
+
+.pairDecisionGrid {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: result-record-in 460ms 220ms ease-out both;
+}
+
+.pairDecisionCard {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.92fr) minmax(0, 1.08fr);
+  min-height: 21rem;
+  border-top: 1px solid var(--line-subtle);
+  background: #071a2b;
+}
+
+.pairDecisionMedia {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #10283b;
+}
+
+.pairDecisionMedia::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(3 10 20 / 4%) 15%, rgb(3 10 20 / 28%) 50%, rgb(3 10 20 / 91%) 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.pairDecisionMedia .scenarioHeader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  filter: brightness(0.78) saturate(0.82);
+}
+
+.pairDecisionMedia .scenarioImage {
+  transform: scale(1.04);
+}
+
+.pairDecisionMedia .productionMarker,
+.pairDecisionMedia .placeholderNumber {
+  display: none;
+}
+
+.pairDecisionBody {
+  display: grid;
+  align-content: center;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.pairDecisionBody h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.pairChoiceComparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: stretch;
+  margin-top: 0.35rem;
+}
+
+.pairPlayerChoice {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: rgb(255 255 255 / 4%);
+}
+
+.pairPlayerChoice span {
+  overflow: hidden;
+  color: var(--amber-300);
+  font-size: 0.75rem;
+  font-weight: 850;
+  letter-spacing: 0.07em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pairPlayerChoice strong {
+  color: var(--paper-50);
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.pairChoiceRelation {
+  display: grid;
+  width: 2.3rem;
+  height: 2.3rem;
+  place-items: center;
+  align-self: center;
+  border-radius: 50%;
+  background: #10283b;
+}
+
+.pairRelationSame {
+  color: var(--cyan-300);
+}
+
+.pairRelationDifferent {
+  color: #ff7869;
+}
+
+.pairResultActions {
+  padding: 0;
+}
+
+.personalResultActions > .pairPrimaryAction {
+  border-color: rgb(230 69 57 / 80%);
+  background: linear-gradient(120deg, rgb(217 63 50 / 88%), rgb(230 83 61 / 88%));
+}
+
+.personalResultActions > .pairPrimaryAction > svg,
+.personalResultActions > .pairPrimaryAction small {
+  color: #fff2dc;
+}
+
+.personalResultActions > .pairPrimaryAction:hover {
+  border-color: #ff806f;
+  background: linear-gradient(120deg, #d93f32, #e6533d);
+}
+
 .resultHeader {
   display: grid;
   max-width: 48rem;
@@ -4107,6 +4339,7 @@ button.homeModeCard {
   }
 
   .personalResultStats,
+  .pairResultSummary,
   .personalDecisionGrid,
   .personalChallenge,
   .personalResultActions {
@@ -4192,12 +4425,30 @@ button.homeModeCard {
     grid-template-columns: 1fr;
   }
 
-  .personalDecisionMedia {
+  .pairDecisionCard {
+    grid-template-columns: 1fr;
+  }
+
+  .personalDecisionMedia,
+  .pairDecisionMedia {
     min-height: 12rem;
   }
 
   .personalDecisionBody {
     min-height: 19rem;
+  }
+
+  .pairDecisionBody {
+    min-height: 18rem;
+  }
+
+  .pairChoiceComparison {
+    grid-template-columns: 1fr;
+  }
+
+  .pairChoiceRelation {
+    margin-block: -0.2rem;
+    justify-self: center;
   }
 
 }

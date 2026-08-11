@@ -175,7 +175,7 @@ The product is intended for people who enjoy social games, thought experiments, 
 - `FR-005` Selecting a mode binds the new play run to that mode's exact current question-set version before warm-up reuse or assignment and before any AI prediction is requested.
 - `FR-006` A player may complete both modes. Starting the other mode creates a separate run, answer set, result, and mode-specific Circle; it does not alter the completed mode.
 - `FR-007` An invitation recipient cannot change modes inside the invitation. Choosing the other-mode CTA starts an independent direct-player run and does not satisfy, modify, or join the invitation.
-- `FR-008` Every completed Personal or Pair experience prominently offers the other mode. If it is unplayed, the action is **Play [mode]**; if completed, it is **View my [mode] results**.
+- `FR-008` Every completed Personal experience prominently offers the other mode. If it is unplayed, the action is **Play [mode]**; if completed, it is **View my [mode] results**. Pair results keep their closing actions focused on another invitation, Your Circle, and Your Results.
 - `FR-009` Account-level navigation may show both modes, but it must label them explicitly and preserve separate Personal, Pair, Circle, player-comparison, AI-accuracy, decision-time, and scoring contexts.
 
 ### 4.3 Language rules
@@ -282,7 +282,7 @@ These records must never be combined.
 6. The recipient answers the same ten exact-version dilemmas with the direct-player rhythm: freely revisable choice cards, visible **Thinking time**, explicit **Lock it in**, and a reveal of their own choice plus the AI’s already-sealed prediction. Checkpoint B runs after dilemma 5.
 7. The inviter’s answers, the inviter’s AI predictions, aggregate vote splits, and Pair comparison state remain hidden throughout the recipient’s Personal play.
 8. After the tenth reveal, the recipient sees their own complete Personal result, including eligible AI accuracy and player comparisons. A prominent action then opens the private Pair result.
-9. Pair shows the two people’s choices for all ten dilemmas plus same/different counts. It contains no friend-prediction task, confidence input, AI-versus-friend score, weighted winner, or personality interpretation.
+9. Pair shows the two people’s choices for all ten dilemmas plus a ten-part same/different map. It contains no friend-prediction task, confidence input, AI-versus-friend score, weighted winner, or personality interpretation.
 10. The inviter is notified that the comparison is ready; the email reveals no individual answers.
 11. Because the recipient has now answered the set, they can invite someone from their own separate Your Circle dashboard without replaying.
 12. A prominent post-completion option offers the other game. Choosing it starts a separate Personal run and does not join that run to the invitation or Pair just completed.
@@ -426,7 +426,7 @@ Use two result contexts when available:
 | Tab | Contents | Availability |
 |---|---|---|
 | Personal | Decision trail, personal AI accuracy, and eligible player comparisons | All completers |
-| Pair | Named inviter/friend answer comparison with same/different counts | Each completed invitation |
+| Pair | Named inviter/friend answer comparison with a ten-part same/different map | Each completed invitation |
 
 The default tab is Pair for an invited completion and Personal for a direct completion. Every tab is scoped and labeled to the active mode. Every unavailable tab explains the specific unlock without guilt language. An account-level hub may show both completed modes as separate cards but does not merge their tabs or figures.
 
@@ -667,10 +667,9 @@ Example allowed observations:
 
 The Pair tab includes:
 
-- a same-choice count and different-choice count totaling ten;
-- one row per dilemma with the scenario title, both people’s chosen labels, and **Same choice** or **Different choices**;
-- a concise reminder that agreement is not a compatibility or relationship score;
-- a primary option to compare with someone else and navigation to Your Results or the other game.
+- a centered ten-part visual map showing which dilemmas produced the same or different choices, with a simple color legend;
+- one image-led row per dilemma with the scenario title and setup, both people’s chosen labels, and **Same choice** or **Different choices**;
+- a primary **Invite a Friend** action plus quieter navigation to the account-level **Your Circle** and **Your Results** chooser pages, positioned outside the ten-row comparison card.
 
 The inviter and friend see the same factual result after completion. This mutual visibility is part of explicit invitation acceptance: each sees the other person’s ten self answers. It does not expose answers to other Circle members. The Pair result contains no AI comparison, prediction accuracy, confidence, weighted scoring, personality reading, relationship rating, or generated interpretation.
 
@@ -781,7 +780,7 @@ The email must not reveal answers, scores, or other invited friends. It uses a n
 
 ### 13.2 Pair visibility and invitation privacy
 
-- `PR-010` Pair participants see no mutual answers during invited play. After Pair completion, both can see each other’s ten named self answers plus same/different counts. This symmetric visibility must be disclosed before acceptance.
+- `PR-010` Pair participants see no mutual answers during invited play. After Pair completion, both can see each other’s ten named self answers plus each dilemma’s same/different state. This symmetric visibility must be disclosed before acceptance.
 - `PR-011` Friends invited by the same owner never see one another’s identities, answers, or Pair results.
 - `PR-012` The owner may see the recipient address they entered, the verified claimant’s display name after acceptance, lifecycle status, and the owner’s own completed Pair result with that person.
 - `PR-013` Removing a completed invitation member ends future application access to that Pair but does not promise to make previously revealed answers unseen.
@@ -2044,7 +2043,7 @@ Automate the critical journeys on desktop Chrome and mobile Safari-equivalent vi
 - complete all twenty exact launch dilemmas with the development placeholder contract and two-level choice cards;
 - send and accept an email invitation, complete ten own-choice dilemmas with one timer and lock each, and open the Pair result;
 - create a claimable link, claim it as the first verified account, keep both answer sets private until completion, and reject a second claimant;
-- inviter and friend see the same ten-row answer comparison and same/different counts;
+- inviter and friend see the same ten-row answer comparison and ten-part same/different map;
 - inviter receives one deduplicated Pair-result-ready email;
 - invitee immediately opens native share or copy fallback for their own Circle;
 - returning completed player joins a second Circle without duplicate self votes;
@@ -2264,8 +2263,8 @@ These links confirm the current platform capabilities assumed by this PRD. They 
 
 ## 34. Definition of done
 
-Trolley V1 is done when independent 100+ eligible-response pilots prove both approved ten-question games are clear, socially compelling, sufficiently varied, and sufficiently split; a visitor can start either game directly, complete one shared warm-up profile per current bank version, make that game’s ten memorable choices from approved setup-only images and two-level choice cards, freely revise each provisional selection until an explicit timed lock, receive honest pre-choice AI predictions with visible confidence, and reach a complete factual Personal payoff with threshold-safe player comparisons without sharing or email. The player can invite one specific friend by email or single-use private link. Invitation delivery/share evidence is reported honestly and never substituted for claim, start, or completion. The invited friend receives the same Personal warm-up, sealed-AI, reveal, and result experience for their own choices, sees no inviter answers before finishing, reuses any matching current-bank profile and exact-version answers without duplicate votes, and then unlocks a mutually visible ten-row Pair comparison with same/different counts and no friend-prediction contest. Either participant can then play the other game or create their own game-bound invitation. Your Circle manages each invitation independently and never combines friends into a group result. All launch content, final visuals, game isolation, Personal scoring snapshots, invitation races, access boundaries, failure paths, metrics, and deletion controls pass the release-blocking checks in this document.
+Trolley V1 is done when independent 100+ eligible-response pilots prove both approved ten-question games are clear, socially compelling, sufficiently varied, and sufficiently split; a visitor can start either game directly, complete one shared warm-up profile per current bank version, make that game’s ten memorable choices from approved setup-only images and two-level choice cards, freely revise each provisional selection until an explicit timed lock, receive honest pre-choice AI predictions with visible confidence, and reach a complete factual Personal payoff with threshold-safe player comparisons without sharing or email. The player can invite one specific friend by email or single-use private link. Invitation delivery/share evidence is reported honestly and never substituted for claim, start, or completion. The invited friend receives the same Personal warm-up, sealed-AI, reveal, and result experience for their own choices, sees no inviter answers before finishing, reuses any matching current-bank profile and exact-version answers without duplicate votes, and then unlocks a mutually visible ten-row Pair comparison with a same/different map and no friend-prediction contest. Either participant can then create their own game-bound invitation or return to their Circle or results. Your Circle manages each invitation independently and never combines friends into a group result. All launch content, final visuals, game isolation, Personal scoring snapshots, invitation races, access boundaries, failure paths, metrics, and deletion controls pass the release-blocking checks in this document.
 
-The product should leave both people with the same irresistible conversation starter:
+The product should leave both people with a clear, visual comparison they can talk about:
 
-> **“Wait—you chose that?”**
+> **“Your choices, side by side.”**

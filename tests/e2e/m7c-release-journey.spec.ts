@@ -76,8 +76,10 @@ test("one release-shaped journey reaches Pair, recursive sharing, and Your Circl
   await recipient.getByRole("link", { name: /See Your Comparison/ }).click();
   await expect(recipient).toHaveURL(/\/pair\/[0-9a-f-]{36}$/);
   await expect(recipient.locator('ol[aria-label="Private answer comparison"] > li')).toHaveCount(10);
-  await recipient.getByRole("checkbox", { name: /When you both finish/ }).check();
-  await recipient.getByRole("button", { name: "Compare with someone else" }).click();
+  await recipient.getByRole("link", { name: /Invite a Friend/ }).click();
+  await expect(recipient).toHaveURL(/\/invite\/new\/high-stakes-v1$/);
+  await recipient.getByRole("checkbox", { name: /I understand/ }).check();
+  await recipient.getByRole("button", { name: "Create Private Link" }).click();
   await expect(recipient).toHaveURL(/\/circle\/high-stakes-v1$/);
   await expect(recipient.getByRole("button", { name: "Share link" })).toBeVisible();
 

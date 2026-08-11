@@ -73,9 +73,10 @@ test("a completed Pair is private, symmetric, evidence-backed, and recursive", a
   await recipient.getByRole("link", { name: /See Your Comparison/ }).click();
 
   await expect(recipient).toHaveURL(/\/pair\/[0-9a-f-]{36}$/);
-  await expect(recipient.getByRole("heading", { name: "Wait—you chose that?" })).toBeVisible();
-  await expect(recipient.getByText(/Same choice on \d+ of 10/)).toBeVisible();
+  await expect(recipient.getByRole("heading", { name: "Your choices, side by side." })).toBeVisible();
+  await expect(recipient.getByRole("list", { name: /same choices and \d+ different choices/ })).toBeVisible();
   await expect(recipient.locator('ol[aria-label="Private answer comparison"] > li')).toHaveCount(10);
+  await expect(recipient.getByRole("link", { name: /Your Circle/ })).toHaveAttribute("href", "/circles");
   await expect(recipient.getByText(/AI knew|predicted Alex|weighted contest/)).toHaveCount(0);
   const readyMail = await getMail(ownerEmail, /finished your Trolley challenge/);
   const readyCopy = `${readyMail.Text}\n${readyMail.HTML}`;
@@ -85,13 +86,15 @@ test("a completed Pair is private, symmetric, evidence-backed, and recursive", a
   const pairPath = new URL(recipient.url()).pathname;
 
   await page.goto(pairPath);
-  await expect(page.getByRole("heading", { name: "Wait—you chose that?" })).toBeVisible();
-  await expect(page.getByText(/Same choice on \d+ of 10/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your choices, side by side." })).toBeVisible();
+  await expect(page.getByRole("list", { name: /same choices and \d+ different choices/ })).toBeVisible();
   await expect(page.locator('ol[aria-label="Private answer comparison"] > li')).toHaveCount(10);
 
-  await recipient.getByRole("checkbox", { name: /When you both finish/ }).check();
-  await recipient.getByRole("button", { name: "Compare with someone else" }).click();
-  await expect(recipient).toHaveURL(/\/invite\/share\/[A-Za-z0-9_-]{43}$/);
+  await recipient.getByRole("link", { name: /Invite a Friend/ }).click();
+  await expect(recipient).toHaveURL(/\/invite\/new\/high-stakes-v1$/);
+  await recipient.getByRole("checkbox", { name: /I understand/ }).check();
+  await recipient.getByRole("button", { name: "Create Private Link" }).click();
+  await expect(recipient).toHaveURL(/\/circle\/high-stakes-v1$/);
   await expect(recipient.getByRole("button", { name: "Share link" })).toBeVisible();
   await expect(recipient.getByRole("button", { name: "Copy link" })).toBeVisible();
   await expect(recipient.getByRole("link", { name: "Email link" })).toHaveCount(0);

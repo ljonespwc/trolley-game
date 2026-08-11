@@ -406,7 +406,7 @@ The critical path is:
 
 **Required work:**
 
-- Compute and display the same-choice count, different-choice count, and both named choices for every dilemma.
+- Compute each dilemma’s same-or-different state and display it in a ten-part visual map alongside both named choices for every dilemma.
 - Give the direct pair identical access to each other's ten self answers only after invitation completion.
 - Enforce pair-only authorization and stopping/unsee boundaries.
 - Add pair-result-ready state and route.
@@ -418,7 +418,7 @@ The critical path is:
 
 **Manual evidence:** Both participants compare identical evidence; removed/left member boundary; invitee starts a new outbound challenge.
 
-**Exit:** Both people receive the intended “Wait—you chose that?” payoff, and the social loop can continue without broadening data visibility.
+**Exit:** Both people receive the same visual, ten-decision comparison, and the social loop can continue without broadening data visibility.
 
 ### M6A — Circle invitation management and privacy
 
