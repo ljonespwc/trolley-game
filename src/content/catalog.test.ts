@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   CONTENT_CATALOG,
+  HIGH_STAKES_FRIEND_FIVE_REVIEW_ASSET,
   PLACEHOLDER_VERSION,
   WARMUP_BANK_VERSION,
 } from "./catalog";
@@ -66,22 +67,31 @@ describe("Trolley V1 content catalog", () => {
     );
   });
 
-  it("keeps the warm-up bank shared and every scenario on one draft placeholder contract", () => {
+  it("keeps the warm-up bank shared while one review image replaces its draft placeholder", () => {
     expect(CONTENT_CATALOG.warmupBank.id).toBe(WARMUP_BANK_VERSION);
+
+    const assets = CONTENT_CATALOG.questionSets.flatMap((set) =>
+      set.dilemmas.map(({ asset }) => asset),
+    );
+    expect(assets.filter(({ kind }) => kind === "approved_image")).toEqual([
+      HIGH_STAKES_FRIEND_FIVE_REVIEW_ASSET,
+    ]);
+    expect(assets.filter(({ kind }) => kind === "placeholder")).toHaveLength(19);
 
     for (const set of CONTENT_CATALOG.questionSets) {
       expect(set.status).toBe("draft");
       expect(set.warmupBankVersion).toBe(WARMUP_BANK_VERSION);
 
       for (const item of set.dilemmas) {
-        expect(item.asset).toMatchObject({
-          kind: "placeholder",
-          mode: set.mode,
-          dilemmaId: item.id,
-          questionNumber: item.order,
-          title: item.title,
-          placeholderVersion: PLACEHOLDER_VERSION,
-        });
+        if (item.asset.kind === "placeholder") {
+          expect(item.asset).toMatchObject({
+            mode: set.mode,
+            dilemmaId: item.id,
+            questionNumber: item.order,
+            title: item.title,
+            placeholderVersion: PLACEHOLDER_VERSION,
+          });
+        }
         expect(item.options.A.semanticOption).toBe("A");
         expect(item.options.B.semanticOption).toBe("B");
         expect(item.options.A.shortLabel).not.toHaveLength(0);
@@ -128,7 +138,7 @@ describe("Trolley V1 content catalog", () => {
       warmupBank:
         "fed1ed68f3ad4a3b595bb1a58e9ae3cbc4be9c480878fbab9ae18140b53b0eb7",
       highStakes:
-        "45a9220258e37705934d1dd06178e0b38481f2a19e5ee5b66864b3a31811688d",
+        "c38e5550c9f4ea353221e047c092cbfda97c69dc6ba7f4afb39da596f411fc78",
       socialStakes:
         "3f43a387122e310af02e2d4d55e7250fb808e8f7c4a5ac1c61879a513169d967",
     });

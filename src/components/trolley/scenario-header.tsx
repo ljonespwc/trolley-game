@@ -1,17 +1,44 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
-import type { ScenarioHeaderAsset } from "@/content/types";
+import type {
+  ApprovedScenarioAsset,
+  ScenarioCrop,
+  ScenarioHeaderAsset,
+} from "@/content/types";
 
 import styles from "./trolley.module.css";
 
+function cropPosition(asset: ApprovedScenarioAsset, crop: ScenarioCrop) {
+  const horizontalOverflow = asset.width - crop.width;
+  const verticalOverflow = asset.height - crop.height;
+  const x = horizontalOverflow > 0 ? (crop.x / horizontalOverflow) * 100 : 50;
+  const y = verticalOverflow > 0 ? (crop.y / verticalOverflow) * 100 : 50;
+  return `${x.toFixed(2)}% ${y.toFixed(2)}%`;
+}
+
 export function ScenarioHeader({ asset }: { asset: ScenarioHeaderAsset }) {
   if (asset.kind === "approved_image") {
+    const cropStyles = {
+      "--scenario-crop-16-9": cropPosition(asset, asset.safeCrops["16:9"]),
+      "--scenario-crop-4-3": cropPosition(asset, asset.safeCrops["4:3"]),
+      "--scenario-crop-1-1": cropPosition(asset, asset.safeCrops["1:1"]),
+    } as CSSProperties;
+
     return (
-      <div className={styles.scenarioHeader} role="img" aria-label={asset.altText}>
+      <div
+        aria-label={asset.altText}
+        className={styles.scenarioHeader}
+        data-asset-id={asset.assetId}
+        data-asset-kind="approved_image"
+        role="img"
+        style={cropStyles}
+      >
         <Image
           alt=""
           className={styles.scenarioImage}
           height={asset.height}
+          loading="lazy"
           sizes="(max-width: 720px) calc(100vw - 2rem), 74rem"
           src={asset.src}
           width={asset.width}

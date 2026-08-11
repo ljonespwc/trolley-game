@@ -35,7 +35,7 @@ describe("Trolley content renderers", () => {
     expect(focusedFlow).not.toContain("Leave game");
   });
 
-  it("renders every exact dilemma from both versioned modes with one placeholder contract", () => {
+  it("renders the HS1 review image and keeps the other nineteen placeholders", () => {
     const html = CONTENT_CATALOG.questionSets.flatMap((set) =>
       set.dilemmas.map((dilemma) => renderToStaticMarkup(
         <DilemmaRenderer dilemma={dilemma} mode={set.mode} />,
@@ -43,9 +43,10 @@ describe("Trolley content renderers", () => {
     );
 
     expect(html).toHaveLength(20);
-    expect(html.every((markup) => markup.includes('data-asset-kind="placeholder"'))).toBe(true);
-    expect(html.every((markup) => markup.includes("Illustration in production"))).toBe(true);
-    expect(html.some((markup) => markup.includes("/assets/scenarios/"))).toBe(false);
+    expect(html.filter((markup) => markup.includes('data-asset-kind="placeholder"'))).toHaveLength(19);
+    expect(html.filter((markup) => markup.includes("Illustration in production"))).toHaveLength(19);
+    expect(html.filter((markup) => markup.includes('data-asset-kind="approved_image"'))).toHaveLength(1);
+    expect(html[0]).toContain("hs03-friend-five-1a-v1.png");
   });
 
   it("labels each home mode from the saved run in this browser or account", () => {
@@ -139,6 +140,10 @@ describe("Trolley content renderers", () => {
     }} />);
     expect(html).toContain('role="img"');
     expect(html).toContain('aria-label="A neutral setup-only scene."');
+    expect(html).toContain('data-asset-kind="approved_image"');
+    expect(html).toContain("--scenario-crop-16-9");
+    expect(html).toContain("--scenario-crop-4-3");
+    expect(html).toContain("--scenario-crop-1-1");
     expect(html).toContain("approved-hs01-v1.webp");
   });
 });

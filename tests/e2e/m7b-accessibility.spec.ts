@@ -29,14 +29,14 @@ test("core direct play is keyboard-operable, non-color-only, stable, quiet, and 
   }
   const choice = page.locator("[data-semantic-option]").first();
   await expect(choice).toBeEnabled();
-  const placeholder = page.locator('[data-asset-kind="placeholder"]');
-  await expect(placeholder).toHaveAttribute("aria-hidden", "true");
-  await expect(placeholder.locator("img")).toHaveCount(0);
-  const before = await placeholder.boundingBox();
+  const scenarioImage = page.locator('[data-asset-kind="approved_image"]');
+  await expect(scenarioImage).toHaveAttribute("role", "img");
+  await expect(scenarioImage).toHaveAttribute("aria-label", /Five people stand on one branch/);
+  await expect(scenarioImage.locator("img")).toHaveCount(1);
+  const before = await scenarioImage.boundingBox();
   await page.waitForTimeout(1_100);
-  const after = await placeholder.boundingBox();
+  const after = await scenarioImage.boundingBox();
   expect(before).toEqual(after);
-  expect(await placeholder.locator("span").nth(1).evaluate((element) => getComputedStyle(element).animationName)).toBe("none");
   await expectNoAxeViolations(page);
 
   await choice.focus();

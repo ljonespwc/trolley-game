@@ -105,3 +105,18 @@ the pgTAP schema and owner/member/unrelated-user RLS matrix:
 ```bash
 pnpm db:verify
 ```
+
+For visual and results review, this command resets the local database, seeds the
+versioned content, and stores 25 durable synthetic High Stakes respondents (250
+locked answers):
+
+```bash
+pnpm db:reset:review
+```
+
+The 25 respondents are a reproducible local review baseline derived from the
+explicitly non-pilot fixture rates. They unlock the 20-answer comparison UI but
+must not be described as pilot, production, or population evidence. Ordinary
+milestone tests continue to use `pnpm db:reset:seeded`, which intentionally
+starts without player responses; rerun `pnpm db:reset:review` afterward when a
+test reset replaces the review database.

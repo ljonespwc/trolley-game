@@ -3,10 +3,12 @@ import { createHash } from "node:crypto";
 import type { SemanticOption } from "@/content/types";
 
 export const PLAYER_RESULTS_DEMO_SET_SLUG = "high-stakes-v1";
-export const PLAYER_RESULTS_DEMO_PLAYER_COUNT = 120;
+export const PLAYER_RESULTS_DEMO_PLAYER_COUNT = 25;
 export const PLAYER_RESULTS_DEMO_COOKIE_PREFIX = "trolley-player-results-demo-high-stakes-v1-";
 
-const TARGET_OPTION_A_COUNTS = [67, 52, 74, 58, 42, 85, 62, 47, 78, 55] as const;
+// Rounded from the explicitly synthetic local fixture rates in catalog order.
+// These rows make threshold-safe UI review possible; they are not pilot evidence.
+const TARGET_OPTION_A_COUNTS = [17, 11, 15, 10, 18, 12, 15, 8, 13, 19] as const;
 
 function indexedUuid(prefix: string, index: number): string {
   if (!Number.isInteger(index) || index < 1 || index > 999_999_999_999) {

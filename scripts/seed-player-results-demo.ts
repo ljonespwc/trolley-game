@@ -20,7 +20,7 @@ type Command = "seed" | "status" | "cleanup";
 
 function required(name: string): string {
   const value = process.env[name];
-  if (!value) throw new Error(`${name} is required for the local Personal results demo.`);
+  if (!value) throw new Error(`${name} is required for the local Personal results review seed.`);
   return value;
 }
 
@@ -164,7 +164,7 @@ async function seed(): Promise<void> {
   await setDemoEligibility(client, true, runs.map((run) => run.id));
   await seedPersonalPredictions(client);
 
-  console.log(`Seeded ${PLAYER_RESULTS_DEMO_PLAYER_COUNT} local High Stakes players and ${responses.length} locked answers.`);
+  console.log(`Seeded ${PLAYER_RESULTS_DEMO_PLAYER_COUNT} durable synthetic High Stakes review players and ${responses.length} locked answers.`);
   await status();
   console.log(`Open http://127.0.0.1:3000/play/${PLAYER_RESULTS_DEMO_SET_SLUG}?demo=1`);
 }
@@ -178,17 +178,26 @@ async function status(): Promise<void> {
     if (result.error) throw new Error(result.error.message);
     eligibleResponses += result.count ?? 0;
   }
-  const aggregates = await expectSuccess<Array<{ eligible_count: number }>>(client.from("aggregate_dilemma_results")
-    .select("eligible_count").eq("question_set_id", questionSetId)
+  const aggregates = await expectSuccess<Array<{
+    dilemma_id: string;
+    eligible_count: number;
+    option_a_count: number;
+    option_b_count: number;
+  }>>(client.from("aggregate_dilemma_results")
+    .select("dilemma_id,eligible_count,option_a_count,option_b_count").eq("question_set_id", questionSetId)
     .eq("segment_key", "global").eq("segment_value", "all"));
-  console.log(`Demo status: ${runIds.length} runs and ${eligibleResponses} eligible demo answers.`);
-  console.log(`High Stakes eligible counts: ${(aggregates ?? []).map((row) => row.eligible_count).join(", ") || "none"}.`);
+  const aggregateByDilemma = new Map((aggregates ?? []).map((row) => [row.dilemma_id, row]));
+  const orderedAggregates = highStakesSet.dilemmas.map((dilemma) => aggregateByDilemma.get(dilemma.id));
+  console.log(`Review seed status: ${runIds.length} runs and ${eligibleResponses} eligible synthetic answers.`);
+  console.log(`High Stakes eligible counts: ${orderedAggregates.map((row) => row?.eligible_count ?? 0).join(", ")}.`);
+  console.log(`High Stakes A/B splits: ${orderedAggregates.map((row) =>
+    row ? `${row.option_a_count}/${row.option_b_count}` : "missing").join(", ")}.`);
 }
 
 async function cleanup(): Promise<void> {
   const runIds = await existingDemoRunIds(client);
   await setDemoEligibility(client, false, runIds);
-  console.log(`Removed ${runIds.length} synthetic runs from player comparisons. Immutable demo records remain locally and can be reactivated.`);
+  console.log(`Removed ${runIds.length} synthetic review runs from player comparisons. Immutable rows remain locally and can be reactivated.`);
   await status();
 }
 

@@ -1,4 +1,5 @@
 import type {
+  ApprovedScenarioAsset,
   ChoiceDefinition,
   ContentCatalog,
   DilemmaDefinition,
@@ -10,6 +11,22 @@ import type {
 export const WARMUP_BANK_VERSION = "trolley-warmups-v1";
 export const PLACEHOLDER_VERSION = "trolley-scenario-placeholder-v1";
 
+export const HIGH_STAKES_FRIEND_FIVE_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-hs03-friend-five-1a-v1",
+  src: "/assets/scenarios/review/hs03-friend-five-1a-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "Five people stand on one branch of a San Francisco rail line while one man stands on the other, with a cable car approaching in the distance.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 335, y: 0, width: 941, height: 941 },
+  },
+  sha256: "2b6bcf88ab90e5cef31a1f24dc96025ad976682a65a2c6f16ed60d5d0e689a68",
+};
+
 const choice = (
   semanticOption: "A" | "B",
   shortLabel: string,
@@ -19,11 +36,12 @@ const choice = (
 const dilemma = (
   mode: TrolleyMode,
   input: Omit<DilemmaDefinition, "version" | "asset" | "observationRuleIds">,
+  asset?: ApprovedScenarioAsset,
 ): DilemmaDefinition => ({
   ...input,
   version: 1,
   observationRuleIds: [],
-  asset: {
+  asset: asset ?? {
     kind: "placeholder",
     mode,
     dilemmaId: input.id,
@@ -154,7 +172,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["quantity", "friendship loyalty", "action/omission"],
-  }),
+  }, HIGH_STAKES_FRIEND_FIVE_REVIEW_ASSET),
   dilemma("high_stakes", {
     id: "hs01_stranger_caused_v1",
     order: 2,

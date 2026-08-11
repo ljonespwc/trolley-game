@@ -14,6 +14,38 @@ const choiceSchema = z.object({
   fullLabel: nonEmpty,
 });
 
+const cropSchema = z.object({
+  x: z.number().int().nonnegative(),
+  y: z.number().int().nonnegative(),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+
+const scenarioAssetSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("placeholder"),
+    mode: z.enum(["high_stakes", "social_stakes"]),
+    dilemmaId: nonEmpty,
+    questionNumber: z.number().int().min(1).max(10),
+    title: nonEmpty,
+    placeholderVersion: z.literal(PLACEHOLDER_VERSION),
+  }),
+  z.object({
+    kind: z.literal("approved_image"),
+    assetId: nonEmpty,
+    src: z.string().startsWith("/assets/scenarios/"),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    altText: nonEmpty,
+    safeCrops: z.object({
+      "16:9": cropSchema,
+      "4:3": cropSchema,
+      "1:1": cropSchema,
+    }),
+    sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  }),
+]);
+
 const dilemmaSchema = z.object({
   id: nonEmpty,
   version: z.number().int().positive(),
@@ -26,14 +58,7 @@ const dilemmaSchema = z.object({
   }),
   dimensionTags: z.array(nonEmpty).min(1),
   observationRuleIds: z.array(nonEmpty),
-  asset: z.object({
-    kind: z.literal("placeholder"),
-    mode: z.enum(["high_stakes", "social_stakes"]),
-    dilemmaId: nonEmpty,
-    questionNumber: z.number().int().min(1).max(10),
-    title: nonEmpty,
-    placeholderVersion: z.literal(PLACEHOLDER_VERSION),
-  }),
+  asset: scenarioAssetSchema,
 });
 
 const questionSetSchema = z.object({
@@ -124,16 +149,30 @@ const catalogSchema = z
           });
         }
 
-        if (
-          item.asset.mode !== set.mode ||
-          item.asset.dilemmaId !== item.id ||
-          item.asset.questionNumber !== item.order ||
-          item.asset.title !== item.title
-        ) {
-          context.addIssue({
-            code: "custom",
-            message: `${item.id} has a mismatched placeholder mapping.`,
-          });
+        if (item.asset.kind === "placeholder") {
+          if (
+            item.asset.mode !== set.mode ||
+            item.asset.dilemmaId !== item.id ||
+            item.asset.questionNumber !== item.order ||
+            item.asset.title !== item.title
+          ) {
+            context.addIssue({
+              code: "custom",
+              message: `${item.id} has a mismatched placeholder mapping.`,
+            });
+          }
+        } else {
+          for (const [cropName, crop] of Object.entries(item.asset.safeCrops)) {
+            if (
+              crop.x + crop.width > item.asset.width ||
+              crop.y + crop.height > item.asset.height
+            ) {
+              context.addIssue({
+                code: "custom",
+                message: `${item.id} has an out-of-bounds ${cropName} crop.`,
+              });
+            }
+          }
         }
       }
     }
