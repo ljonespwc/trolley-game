@@ -7,7 +7,7 @@ import styles from "@/components/trolley/trolley.module.css";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { getVerifiedUser } from "@/lib/auth/server";
 
-export const metadata = { title: "Your Circle", robots: { index: false, follow: false } };
+export const metadata = { title: "Your Friends", robots: { index: false, follow: false } };
 
 const modeImages = {
   high_stakes: "/assets/ui/high-stakes-card.png",
@@ -23,13 +23,13 @@ export default async function CirclesPage() {
       <main className={`${styles.page} ${styles.resultsPage}`}>
         <section className={styles.resultsGateway} aria-labelledby="circles-title">
           <header className={styles.resultsGatewayHeader}>
-            <h1 id="circles-title">Your <em>Circle.</em></h1>
+            <h1 id="circles-title">Your <em>Friends.</em></h1>
             <p>Manage invitations and see who has finished each game.</p>
           </header>
           <div className={styles.resultsModeGrid}>
             {CONTENT_CATALOG.questionSets.map((set) => (
               <Link
-                aria-label={`Open ${set.title} Circle`}
+                aria-label={`Open ${set.title} friends`}
                 className={`${styles.resultsModeCard} ${set.mode === "high_stakes" ? styles.resultsHighMode : styles.resultsSocialMode}`}
                 href={`/circle/${set.slug}`}
                 key={set.slug}
@@ -41,7 +41,7 @@ export default async function CirclesPage() {
                     <h2>{set.title}</h2>
                     <p>Manage invitations, see who’s playing, and open finished comparisons.</p>
                   </div>
-                  <strong>Open Circle <span aria-hidden="true">→</span></strong>
+                  <strong>Open <span aria-hidden="true">→</span></strong>
                 </div>
               </Link>
             ))}

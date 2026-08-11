@@ -88,7 +88,7 @@ export function PairResult({ result }: { result: AwaitedReturn }) {
         <Link href="/circles">
           <CirclesThree aria-hidden="true" size={42} weight="duotone" />
           <span>
-            <strong>Your Circle</strong>
+            <strong>Your Friends</strong>
             <small>Manage invitations and finished comparisons.</small>
           </span>
         </Link>

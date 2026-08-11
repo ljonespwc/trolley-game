@@ -30,7 +30,7 @@ export default function PrivacyPage() {
             </section>
             <section className={styles.legalSection}>
               <h2>Retention</h2>
-              <p>Guest game data may be removed after 30 days. Invitation records may be removed after they are declined, revoked, expired, or no longer needed. If you create an account, your saved game and Circle information remain available so you can return to them.</p>
+              <p>Guest game data may be removed after 30 days. Invitation records may be removed after they are declined, revoked, expired, or no longer needed. If you create an account, your saved game and friend invitation information remain available so you can return to them.</p>
             </section>
             <section className={styles.legalSection}>
               <h2>Getting help</h2>

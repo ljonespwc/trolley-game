@@ -8,7 +8,7 @@ import { getVerifiedUser } from "@/lib/auth/server";
 import { loadCircleDashboard } from "@/lib/circle/dashboard";
 import { loadInvitationPreview } from "@/lib/invitations/data";
 
-export const metadata = { title: "Your Circle", robots: { index: false, follow: false } };
+export const metadata = { title: "Your Friends", robots: { index: false, follow: false } };
 
 export default async function ShareInvitationPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;

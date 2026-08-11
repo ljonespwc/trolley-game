@@ -14,7 +14,7 @@ export type SupportReason = (typeof supportReasons)[number];
 export const supportReasonLabels: Record<SupportReason, string> = {
   gameplay: "Playing the game",
   account: "Account or sign-in",
-  invitations: "Invitations or Your Circle",
+  invitations: "Invitations or Your Friends",
   results: "Results or comparisons",
   privacy_safety: "Privacy or safety",
   other: "Something else",

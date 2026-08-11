@@ -76,7 +76,7 @@ export default async function SupportPage({
                   </option>
                   <option value="gameplay">Playing the game</option>
                   <option value="account">Account or sign-in</option>
-                  <option value="invitations">Invitations or Your Circle</option>
+                  <option value="invitations">Invitations or Your Friends</option>
                   <option value="results">Results or comparisons</option>
                   <option value="privacy_safety">Privacy or safety</option>
                   <option value="other">Something else</option>

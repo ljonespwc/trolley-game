@@ -3,7 +3,7 @@
 **Status:** Current local-build visual boundary; final illustration direction deferred
 **Version:** 1.5
 **Date:** August 11, 2026
-**PRD authority:** [Trolley V1 PRD, Version 1.20](trolley-v1-prd.md)
+**PRD authority:** [Trolley V1 PRD, Version 1.21](trolley-v1-prd.md)
 **Scope:** The playable product and its functional social loop. Marketing artwork and campaign assets are excluded.
 
 ---
@@ -109,7 +109,7 @@ After the friend’s tenth choice, the completed Pair result opens with a concis
 
 ### 4.5 A finished comparison appears
 
-When a friend finishes, their invitation row clearly changes to **Finished** and exposes that one private Pair result. Your Circle never combines friends into a group score or threshold unlock.
+When a friend finishes, their invitation row clearly changes to **Finished** and exposes that one private Pair result. Your Friends never combines friends into a group score or threshold unlock.
 
 Framer Motion is preferred for coordinated layout, sequencing, interruption, and reveal states. CSS handles hover, press, focus, glow, and ambient effects. Every motion has an immediate reduced-motion equivalent and never delays continuation.
 

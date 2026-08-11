@@ -6,7 +6,7 @@ import { YourCircle } from "@/components/trolley/your-circle";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { loadCircleDashboard } from "@/lib/circle/dashboard";
 
-export const metadata = { title: "Your Circle", robots: { index: false, follow: false } };
+export const metadata = { title: "Your Friends", robots: { index: false, follow: false } };
 
 export default async function CircleDashboardPage({ params, searchParams }: {
   params: Promise<{ setSlug: string }>;

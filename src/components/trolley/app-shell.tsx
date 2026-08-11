@@ -12,7 +12,7 @@ const NAVIGATION_ITEMS: ReadonlyArray<{
 }> = [
   { href: "/", label: "Play", section: "play" },
   { href: "/results", label: "Your Results", section: "results" },
-  { href: "/circles", label: "Your Circle", section: "circle" },
+  { href: "/circles", label: "Your Friends", section: "circle" },
   { href: "/account", label: "Account", section: "account" },
 ];
 

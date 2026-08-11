@@ -1,7 +1,7 @@
 # Trolley V1 PRD Build Handoff
 
-**Status:** Current handoff method for PRD Version 1.20
-**Version:** 1.8
+**Status:** Current handoff method for PRD Version 1.21
+**Version:** 1.9
 **Date:** August 11, 2026
 **Purpose:** Define how the complete Trolley V1 PRD should be converted into bounded, verifiable implementation work for an AI agent or small engineering team.
 
@@ -205,9 +205,9 @@ Includes:
 - Mutual ten-answer Pair result.
 - Pair-result-ready email.
 
-**Exit:** Both participants see the same authorized Pair evidence and result, unrelated users cannot access it, and the invited player can immediately begin a separate Your Circle invitation flow.
+**Exit:** Both participants see the same authorized Pair evidence and result, unrelated users cannot access it, and the invited player can immediately begin a separate Your Friends invitation flow.
 
-### Phase 6 — Your Circle, notifications, and functional sharing
+### Phase 6 — Your Friends, notifications, and functional sharing
 
 **Outcome:** Owners can manage independent one-person invitations and open each finished Pair result safely.
 
@@ -220,7 +220,7 @@ Includes:
 - Functional email and private-link invitation sharing.
 - One deduplicated Pair-result-ready notification per completion.
 
-**Exit:** Your Circle shows only real invitation activity, keeps each Pair independent, and exposes no aggregate Circle Insights or cross-friend data.
+**Exit:** Your Friends shows only real invitation activity, keeps each Pair independent, and exposes no aggregate Circle Insights or cross-friend data.
 
 ### Phase 7 — Hardening and release
 
@@ -353,7 +353,7 @@ The implementation must not quietly choose a more convenient product behavior.
 - Implement the complete local game with placeholders, then run the two mode pilots and final-art production as explicit release-evidence tracks.
 - Stabilize the versioned content model before AI prompt and prediction work.
 - Stabilize canonical answer identity and guest claiming before building invitation management.
-- Stabilize invitation acceptance and privacy boundaries before building Pair results and Your Circle controls.
+- Stabilize invitation acceptance and privacy boundaries before building Pair results and Your Friends controls.
 - Build deterministic result rules before polishing result prose.
 - Run authorization tests continuously rather than leaving privacy verification to the final phase.
 - Do not parallelize changes to shared schema or scoring contracts until those contracts are frozen.

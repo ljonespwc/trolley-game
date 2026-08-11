@@ -20,14 +20,14 @@ describe("Trolley content renderers", () => {
     const focusedFlow = renderToStaticMarkup(<AppShell hideNavigation><main /></AppShell>);
     expect(account).toContain("Play");
     expect(account).toContain("Your Results");
-    expect(account).toContain("Circle");
+    expect(account).toContain("Your Friends");
     expect(account).toContain("Account");
     expect(account).toContain('href="/circles"');
     expect(account).toContain('aria-current="page"');
     expect(focused).toContain("Trolley Game");
     expect(focused).toContain("Leave");
     expect(focused).not.toContain("Your Results");
-    expect(focused).not.toContain("Circle");
+    expect(focused).not.toContain("Your Friends");
     expect(publicShell).toContain('href="/results"');
     expect(publicShell).toContain("Your Results");
     expect(resultsHub).toContain('aria-current="page"');

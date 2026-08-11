@@ -142,7 +142,7 @@ export function YourCircle({
       <header className={styles.circleHero}>
         <div className={styles.circleHeroCopy}>
           <p>{set.title}</p>
-          <h1 id="circle-title">Your <em>Circle.</em></h1>
+          <h1 id="circle-title">Your <em>Friends.</em></h1>
           <p>Invite people who know you, see who’s playing, and open each comparison when they finish.</p>
         </div>
         <div className={styles.circleHeroMedia}>
@@ -240,7 +240,7 @@ export function YourCircle({
             {activity.icon}
           </div>
           <div>
-            <p>Circle activity</p>
+            <p>Friend activity</p>
             <h2 id="circle-progress-title">{activity.title}</h2>
             <p>{activity.detail}</p>
           </div>
@@ -248,7 +248,7 @@ export function YourCircle({
 
         <aside className={styles.circlePrivacyNote}>
           <WarningCircle aria-hidden="true" size={22} weight="duotone" />
-          <p>Your Circle is private. Each friend sees only their direct comparison with you after both of you finish.</p>
+          <p>Your invitations are private. Each friend sees only their direct comparison with you after both of you finish.</p>
         </aside>
       </div>
     </section>

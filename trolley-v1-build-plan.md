@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.9
+**Version:** 1.10
 **Date:** August 11, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.20](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.21](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---
@@ -61,7 +61,7 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 | M4B — Invitations and token lifecycle | A verified player can invite one specific person safely with honest progress | M4A | Email/link creation, distinct delivery/share/lifecycle evidence, limits, races, and recovery pass |
 | M5A — Invited Personal AI play | An invited player gets the full Personal game for their own choices without inviter spoilers | M4B | Acceptance, warm-up reuse, AI checkpoints, exact-set reuse, Personal result, privacy, and completion pass |
 | M5B — Mutual Pair result and recursive loop | Both people receive the same private choice comparison; the invitee can invite next | M5A | Same/different comparison, mutual visibility, authorization, and recursive invite pass |
-| M6A — Circle invitation management | Owners manage independent one-person invitations and Pair results safely | M5B | Dashboard states, non-transitive membership, remove, and privacy pass |
+| M6A — Your Friends invitation management | Owners manage independent one-person invitations and Pair results safely | M5B | Dashboard states, non-transitive membership, remove, and privacy pass |
 | M6B — Notifications, sharing, and measurement | Genuine new results create safe return and sharing loops that can be measured | M6A | Consolidated email, functional share paths, analytics, and admin controls pass |
 | M7A — Safety, security, and data rights | Abuse paths and personal-data controls are production-ready | M6B | Security, terms/privacy, export/deletion, retention, and abuse tests pass |
 | M7B — Reliability, accessibility, and operations | The complete game meets its non-functional contract | M7A | Browser, accessibility, performance, load, backup, monitoring, and rollback pass |
@@ -320,7 +320,7 @@ The critical path is:
 - Build a results hub that shows separate completion/navigation cards and the exact other-mode CTA without producing cross-mode interpretations.
 - Remove the standalone public aggregate boards, global AI forecasts, public result share cards, and warm-up segment comparisons.
 
-**Explicit exclusions:** Pair results, Your Circle invitation management, public personal-result URLs, and personalized generated images.
+**Explicit exclusions:** Pair results, Your Friends invitation management, public personal-result URLs, and personalized generated images.
 
 **Automated evidence:** Result-content snapshots; no-share solo completion; score-powered/fallback challenge copy; non-gating tests; exact threshold tests; removed-route checks; no-public-aggregate-surface tests.
 
@@ -421,7 +421,7 @@ The critical path is:
 
 **Exit:** Both people receive the same visual, ten-decision comparison, and the social loop can continue without broadening data visibility.
 
-### M6A — Circle invitation management and privacy
+### M6A — Your Friends invitation management and privacy
 
 **Goal:** Let an owner manage multiple independent one-person invitations without creating a public, transitive, cross-mode, or aggregate group result.
 
@@ -442,7 +442,7 @@ The critical path is:
 
 **Manual evidence:** No-invitations, pending, and several completed-invitation states; two unrelated Circles sharing a member; owner removal.
 
-**Exit:** Your Circle reports only real invitation activity, opens each private Pair result independently, and exposes no aggregate insights or cross-friend data.
+**Exit:** Your Friends reports only real invitation activity, opens each private Pair result independently, and exposes no aggregate insights or cross-friend data.
 
 ### M6B — Notifications, functional sharing, analytics, and administration
 
@@ -521,7 +521,7 @@ The critical path is:
 - Reconcile every `FR`, `CR`, `AIR`, `PR`, and `NFR` row in the ledger.
 - Reconcile every release gate in the current PRD and all mandatory non-ID contract rows.
 - Confirm final content, visual, prompt, model, scoring, base-rate, schema, migration, and deployment versions.
-- Run the single complete direct → invite → recipient → Pair → recursive invite → Your Circle management journey.
+- Run the single complete direct → invite → recipient → Pair → recursive invite → Your Friends management journey.
 - Review unresolved blockers, deviations, security findings, provider readiness, and rollback decision.
 - Record the product owner's release decision and evidence snapshot.
 
