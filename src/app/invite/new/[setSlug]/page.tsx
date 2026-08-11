@@ -33,7 +33,7 @@ export default async function NewInvitationPage({ params, searchParams }: {
         <section className={styles.invitationComposer} aria-labelledby="invite-title">
           <header className={styles.invitationComposerIntro}>
             <h1 id="invite-title">Pick your <em>person.</em></h1>
-            <p>They’ll play your exact {set.title} dilemmas, make their own choices, and try to predict yours.</p>
+            <p>They’ll get the full {set.title} game, including AI predictions about their own choices. When they finish, you can compare all ten.</p>
           </header>
           <div className={styles.invitationComposerPanel}>
             <InvitationForm

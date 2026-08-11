@@ -12,7 +12,7 @@
 - Current manual journey: Chrome starts from the selected mode card without an interstitial, completes all four warm-ups with Saved acknowledgements, resumes the same canonical next prompt after reload or duplicate-tab use, reaches the first AI checkpoint, and starts the other mode at its visible AI-locking checkpoint with no repeated warm-ups
 - React review: the interactive boundary is limited to `WarmupFlow`; eligibility, session resolution, assignment, persistence, and route-state selection remain server-side, and question IDs key the client component so local provisional state cannot bleed into the next assignment
 - Scope boundary: M2A stops before any provisional dilemma selection, locked self answer, AI prediction, or result; the ready screen states that choices unlock in M2B rather than simulating gameplay in browser state
-- Traceability correction: FR-023 moved from M2A to M2C because guest result access cannot exist before direct completion; FR-033 moved from M2A to M5A because exact invited-set self-answer reuse is exercised only by combined invited play
+- Traceability correction: FR-023 moved from M2A to M2C because guest result access cannot exist before direct completion; FR-033 moved from M2A to M5A because invited Personal entry must prove current-bank profile and exact-set answer reuse
 - Ledger rows updated: M2A, FR-001, FR-002, FR-003, FR-005, FR-006, FR-020, FR-021, FR-022, FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-038; FR-023 and FR-033 ownership corrected without changing product behavior
 - Deviations approved: none
 - Open blockers: none for M2A

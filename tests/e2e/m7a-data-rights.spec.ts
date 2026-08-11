@@ -47,7 +47,7 @@ test("normalized identity, scoped export, report, and deletion request form one 
   expect(exported.account.display_name).toBe("Alex Test");
   expect(exported).toEqual(expect.objectContaining({
     runs: expect.any(Array), answers: expect.any(Array), predictions: expect.any(Array), memberships: expect.any(Array),
-    invitations: expect.any(Array), friendPredictions: expect.any(Array), consents: expect.any(Array), reports: expect.any(Array), deletionJobs: expect.any(Array),
+    invitations: expect.any(Array), consents: expect.any(Array), reports: expect.any(Array), deletionJobs: expect.any(Array),
   }));
   expect(exported.reports).toHaveLength(1);
   expect(JSON.stringify(exported)).not.toContain("recipient_email_encrypted");

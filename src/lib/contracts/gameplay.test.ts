@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  lockInvitedRoundInputSchema,
   lockSelfAnswerSuccessSchema,
   mutationErrorSchema,
-  updateInvitedRoundDraftInputSchema,
   updateSelfAnswerDraftInputSchema,
 } from "./gameplay";
 
@@ -30,28 +28,6 @@ describe("gameplay mutation contracts", () => {
       idempotencyKey: id,
       hiddenResult: "B",
     })).toThrow();
-  });
-
-  it("requires an invited draft to contain a real provisional change", () => {
-    expect(() => updateInvitedRoundDraftInputSchema.parse({
-      presentationId: id,
-      draftSequence: 0,
-      draftVersion: "invited-draft-v1",
-      idempotencyKey: id,
-    })).toThrow("At least one draft field is required");
-  });
-
-  it("keeps invited confidence optional and the combined lock atomic", () => {
-    const parsed = lockInvitedRoundInputSchema.parse({
-      circleId: id,
-      dilemmaId: "hs01_stranger_caused_v1",
-      dilemmaVersion: 1,
-      presentationId: id,
-      finalPredictionOption: "B",
-      displayedTiming: { canonicalFirstRenderedAt: timestamp, responseMs: 4200 },
-      idempotencyKey: id,
-    });
-    expect(parsed.confidence).toBeUndefined();
   });
 
   it("fails closed when an eligible AI reveal is not sealed and complete", () => {

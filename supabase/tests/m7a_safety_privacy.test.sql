@@ -78,13 +78,13 @@ insert into public.circles(id,question_set_id,owner_user_id,subject_user_id,titl
 insert into public.circle_memberships(circle_id,user_id,role,status) values
  ('a3000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000005','owner','active');
 insert into public.invitations(id,circle_id,subject_user_id,inviter_user_id,channel,token_hash,state,accepted_user_id,acceptance_policy_version,expires_at,claimed_at,started_at)
-values('a4000000-0000-4000-8000-000000000005','a3000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000005','claimable_link',repeat('y',64),'started','a1000000-0000-4000-8000-000000000004','pair-mutual-v1',now()+interval '1 day',now(),now());
+values('a4000000-0000-4000-8000-000000000005','a3000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000005','claimable_link',repeat('y',64),'started','a1000000-0000-4000-8000-000000000004','pair-choices-v1',now()+interval '1 day',now(),now());
 insert into public.circle_memberships(circle_id,user_id,source_invitation_id,role,status) values
  ('a3000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000004','a4000000-0000-4000-8000-000000000005','predictor','active');
 insert into public.play_runs(id,question_set_id,user_id,entry_type,source_invitation_id,status,current_position) values
  ('a2000000-0000-4000-8000-000000000004','10000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000004','claimable_link','a4000000-0000-4000-8000-000000000005','playing',1);
 insert into public.self_responses(play_run_id,user_id,dilemma_id,dilemma_version,source_context,initial_option,final_option,idempotency_key)
-values('a2000000-0000-4000-8000-000000000004','a1000000-0000-4000-8000-000000000004','hs01_stranger_caused_v1',1,'invited_combined','A','A','a5000000-0000-4000-8000-000000000004');
+values('a2000000-0000-4000-8000-000000000004','a1000000-0000-4000-8000-000000000004','hs01_stranger_caused_v1',1,'invited','A','A','a5000000-0000-4000-8000-000000000004');
 insert into public.account_deletion_jobs(id,user_id) values('a7000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000005');
 select lives_ok($$select public.prepare_account_deletion('a1000000-0000-4000-8000-000000000001','a7000000-0000-4000-8000-000000000005','verified subject request')$$,'subject application data can be removed');
 select ok((select deleted_at is not null and display_name='Deleted player' from public.profiles where user_id='a1000000-0000-4000-8000-000000000005'),'profile is immediately inaccessible and anonymized');

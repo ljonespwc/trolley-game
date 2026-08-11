@@ -1,4 +1,4 @@
-# Milestone handoff — M3B Base rates, Personal/Pair scoring, and deterministic results
+# Milestone handoff — M3B Base rates, Personal scoring, and deterministic results
 
 - Status: Verified
 - PRD version: 1.13 current-state reconciliation of the original M3B evidence
@@ -7,14 +7,14 @@
 - Base-rate boundary: every Personal run freezes one exact ten-dilemma, mode-bound manifest before checkpoint A can render; each component independently selects production at 100 eligible exact-version answers, otherwise the newest approved exact-set pilot, otherwise a synthetic local fixture explicitly versioned `not-pilot`
 - M0B boundary: the twenty synthetic rates exist only to verify local scoring mechanics and are visibly disclosed as neither pilot nor population evidence; no release/pilot claim is made and final cold-start weighting remains blocked by M0B
 - Frozen-result behavior: manifests, components, score snapshots, and score components reject update/delete; same run/calculation retries return the original records, so later aggregate changes cannot rewrite a completed result
-- Scoring behavior: raw denominators remain explicit; correct predictions earn `1 - p(actual)` rounded to six decimals; friend/AI contests use shared eligible rows only; Coin flip and Split rows form the difficult subtotal; weighted differences below `0.05` tie without a raw-count tiebreaker
+- Scoring behavior: raw Personal AI denominators remain explicit; correct predictions earn `1 - p(actual)` rounded to six decimals; Coin flip and Split rows form the difficult subtotal
 - Player-comparison behavior: exact-mode distinct-answer counts suppress all percentages below 20 and show only the factual global choice split beside the player’s own Personal result
-- Result behavior: eligible Personal AI accuracy and Pair friend-versus-AI scoring remain factual; unavailable predictions are excluded and no timing value enters any score
+- Result behavior: eligible Personal AI accuracy remains factual; unavailable predictions are excluded and no timing value enters any score. Pair results use direct same/different answer comparison only.
 - Deterministic observations: the safe fallback emits at most four versioned literal stored-choice statements; every statement has an exact question/full-answer evidence record and a native **Why am I seeing this?** disclosure
 - Safety behavior: forbidden-copy tests reject player types, personality, morality, compatibility, unsupported psychology, and relationship diagnosis; there is no result-time LLM interpretation path
 - Automated checks and results: `pnpm test:m3b` passed 20 pgTAP assertions, 12 scoring/observation tests, and desktop plus 320px AI-disabled E2E; `pnpm db:verify`, `pnpm check`, dependency audit, client-secret scan, and repository-secret scan passed August 8, 2026
-- Manual evidence: hand-calculated Pair clear win, weighted tie, unavailable-AI, and below/at-threshold player-comparison states were reconciled to stored outputs
-- Superseded behavior: PRD v1.13 removes Circle aggregate scoring, the human-model result, and all corresponding routes/storage; forward migration `20260810150000_remove_circle_aggregate_results.sql` performs that cleanup without changing Personal or Pair evidence
+- Manual evidence: unavailable-AI and below/at-threshold player-comparison states were reconciled to stored outputs
+- Superseded behavior: PRD v1.13 removes Circle aggregate scoring and the human-model result. PRD v1.14 also removes Pair prediction scoring and its storage; forward migration `20260810180000_remove_friend_prediction_flow.sql` preserves Personal scoring and canonical self answers.
 - Ledger rows updated: M3B, CT-04, CT-05, CT-16, CR-001 through CR-004, RG-12, RG-13, RG-23
 - Deviations approved: none; real approved pilot inputs and final cold-start verification remain M0B external dependencies
 - Open blockers: none for M3B

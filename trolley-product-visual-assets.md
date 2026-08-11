@@ -78,9 +78,9 @@ The following are coded product systems and do not require an illustration-style
 | Typography | A legible provisional product type scale with clear action/consequence hierarchy |
 | Color and surfaces | Accessible provisional tokens that distinguish modes without implying that one is primary |
 | Choice states | Resting, hover, focus, provisional selection, freely revised selection, lock-ready, locked, unavailable, and revealed |
-| Commitment actions | Disabled/enabled/submitting/confirmed states for **Lock it in**, **Lock both choices**, and **Lock prediction**; reveal-to-**Next dilemma** transformation |
-| Timers | Calm visible count-up states with accessible static labels; one timer per direct dilemma or combined invited round |
-| Result visualizations | Personal trail, Friend-versus-AI, threshold-safe player comparisons, unavailable/tied/below-threshold states |
+| Commitment actions | Disabled/enabled/submitting/confirmed states for **Lock it in**; direct reveal-to-**Next dilemma** transformation |
+| Timers | Calm visible count-up states with accessible static labels; one timer per direct or invited dilemma |
+| Result visualizations | Personal trail, threshold-safe player comparisons, private same/different Pair comparison, and unavailable/below-threshold states |
 | Utility icons | One polished existing icon family for email, link, share, lock, warning, settings, navigation, and close |
 | Motion | Framer Motion for staged reveals; CSS for small state changes and ambient effects |
 | System states | AI unavailable, insufficient data, empty Circle, created/claimed/started/completed invitation, channel-specific delivery/share action, terminal failure/expiry, recovery, and deletion confirmation |
@@ -103,9 +103,9 @@ Before commitment, the selected card gains tactile emphasis while remaining unmi
 
 The AI prediction is revealed as something genuinely committed before the player chose. This is a trust moment, not decorative spectacle.
 
-### 4.4 Friend versus AI updates
+### 4.4 The private comparison opens
 
-The head-to-head result updates with a concise theatrical beat without resembling gambling, a slot machine, or a moral score.
+After the friend’s tenth choice, the completed Pair result opens with a concise transition. It should feel rewarding without turning agreement into a score, rank, or judgment.
 
 ### 4.5 A finished comparison appears
 
@@ -115,16 +115,16 @@ Framer Motion is preferred for coordinated layout, sequencing, interruption, and
 
 ### 4.6 The combined social round commits
 
-The `YOU` and `[NAME]` sections should read as one shared decision stage rather than two consecutive forms. Provisional changes remain fluid in either section. When both required selections exist, **Lock both choices** becomes the visual focal action; one coordinated beat confirms both locks before the Friend-versus-AI reveal. A reused self answer is visibly settled and shifts emphasis to **Lock prediction**. The single **Thinking time** display remains calm and continuous until the atomic lock succeeds.
+Invited play uses the same complete Personal visual sequence as direct play: warm-ups when needed, AI-lock checkpoints, one scenario, one **What would you do?** choice group, one calm **Thinking time** display, one **Lock it in** action, the invitee’s own AI reveal, and their Personal result. The inviter’s answers stay absent until the completed Pair comparison. Reused current-bank warm-ups and exact-version answers are not shown as extra read-only steps.
 
 ## 5. Result visualization system
 
 Build responsive components for:
 
-- The ten-question Personal decision trail for one mode.
-- `You / Friend / AI` comparison.
-- Friend and AI both knew; Friend only; AI only; neither.
-- Raw prediction count and surprise-weighted result.
+- The ten-question Personal decision trail for one game.
+- Personal `You / AI` prediction evidence.
+- A private `You / Friend` Pair comparison with same/different counts.
+- Raw personal AI prediction count and surprise-weighted result.
 - **The AI played the odds** and **The AI went against the crowd** states.
 - Player response percentages with visible sample size inside Personal results.
 - Fastest and slowest factual decision-time notes.

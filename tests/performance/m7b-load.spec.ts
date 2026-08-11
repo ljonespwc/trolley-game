@@ -47,7 +47,7 @@ test("30-way local reference load preserves lock writes, invitation previews, an
     p_recipient_email_encrypted: null,
     p_token_hash: tokenHash,
     p_idempotency_key: randomUUID(),
-    p_disclosure_policy_version: "pair-mutual-v1",
+    p_disclosure_policy_version: "pair-choices-v1",
   });
   expect(invitationError).toBeNull();
 

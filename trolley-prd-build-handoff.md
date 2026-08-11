@@ -88,7 +88,7 @@ Architecture and sequencing must preserve the PRD’s hard parts rather than sim
 - Surprise-weighted scoring.
 - Decision timing semantics.
 - Provisional-versus-committed answer state.
-- Atomic combined invited rounds.
+- Shared idempotent Personal choice locks with invitation-bound exact-answer reuse.
 - Separation of invitation delivery/share evidence from claim/start/completion.
 - A complete solo AI payoff with threshold-safe player comparisons before social conversion.
 - Data deletion and authorization.
@@ -187,21 +187,21 @@ Includes:
 
 ### Phase 5 — Invited and Pair experience
 
-**Outcome:** Someone who knows the subject can compete with AI through ten combined social rounds.
+**Outcome:** An invited player gets the complete Personal AI game for themselves, then both people receive a direct choice comparison.
 
 Includes:
 
 - Invitation acceptance and disclosure.
-- One scenario with `YOU` and `[NAME]` sections together.
+- Shared current-bank warm-ups, AI checkpoints, and Personal result.
+- The normal one-player scenario and own-AI reveal sequence.
 - Reuse of existing canonical self answers.
-- One shared **Thinking time** counter per round.
-- Resumable provisional self/prediction choices and one atomic **Lock both choices** action.
-- Read-only reused self answer plus **Lock prediction** when applicable.
-- Optional pre-lock friend confidence input.
-- Progressive subject and AI reveals.
-- Raw and surprise-weighted Friend-versus-AI comparison.
+- One **Thinking time** counter and one **Lock it in** action per dilemma.
+- Resumable Personal choice drafts through the shared mutation path.
+- Exact-version reused self answers skip replay and duplicate votes.
+- No friend-prediction or friend-confidence input.
+- No inviter answer or inviter AI reveal before Pair.
+- Private ten-row same/different Pair comparison.
 - Mutual ten-answer Pair result.
-- Deterministic relational observations.
 - Pair-result-ready email.
 
 **Exit:** Both participants see the same authorized Pair evidence and result, unrelated users cannot access it, and the invited player can immediately begin a separate Your Circle invitation flow.

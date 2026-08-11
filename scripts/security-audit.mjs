@@ -24,7 +24,7 @@ for (const path of sourceFiles) {
 
 const mutationFiles = [
   "src/app/account/actions.ts", "src/app/auth/actions.ts", "src/app/circle/actions.ts", "src/app/invite/actions.ts",
-  "src/app/invite/play-actions.ts", "src/app/play/actions.ts", "src/app/support/actions.ts",
+  "src/app/play/actions.ts", "src/app/support/actions.ts",
 ];
 for (const path of mutationFiles) {
   if (!readFileSync(path, "utf8").includes("assertSameOrigin")) failures.push(`${path}: missing same-origin boundary`);

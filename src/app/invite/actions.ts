@@ -1,6 +1,6 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -11,8 +11,11 @@ import { assertSameOrigin, getVerifiedUser } from "@/lib/auth/server";
 import { createEmailProvider } from "@/lib/email/provider";
 import { decryptEmail, encryptEmail, hashEmail, hashInvitationToken, normalizeEmail } from "@/lib/invitations/secret";
 import { loadInvitationPreview } from "@/lib/invitations/data";
+import { createGuestCredential, GUEST_COOKIE_NAME, GUEST_RETENTION_SECONDS } from "@/lib/guest/credential";
+import { resolveGuestCredential, startGuestRun, startGuestRunWithAccountProfile } from "@/lib/guest/data";
+import { getServerEnvironment } from "@/lib/env/config";
 import { featureEnabled } from "@/lib/operations/controls";
-import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
 import { consumeRateLimit } from "@/lib/security/rate-limit";
 const createSchema = z.object({
   setSlug: z.string(), channel: z.enum(["email", "claimable_link"]), token: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
@@ -30,6 +33,114 @@ async function appOrigin(): Promise<string> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "127.0.0.1:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("127.0.0.1") || host.startsWith("localhost") ? "http" : "https");
   return `${protocol}://${host}`;
+}
+
+async function ensureInvitationPersonalRun(
+  service: ReturnType<typeof createServiceClient>,
+  userId: string,
+  invitationId: string,
+  setSlug: string,
+  channel: "email" | "claimable_link",
+) {
+  const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
+  if (!set) throw new Error("Unknown invitation game.");
+  const questionSetId = QUESTION_SET_DATABASE_IDS[set.mode];
+  const cookieStore = await cookies();
+  let credential = cookieStore.get(GUEST_COOKIE_NAME)?.value;
+  let guest = await resolveGuestCredential(credential, service);
+  const accountRun = await optionalData<{
+    id: string;
+    prediction_profile_id: string | null;
+    status: string;
+    current_position: number;
+  } | null>(service.from("play_runs")
+    .select("id,prediction_profile_id,status,current_position")
+    .eq("user_id", userId)
+    .eq("question_set_id", questionSetId)
+    .neq("status", "abandoned")
+    .maybeSingle());
+
+  if (accountRun && guest) {
+    const conflictingGuestRun = await optionalData<{ id: string } | null>(service.from("play_runs")
+      .select("id")
+      .eq("guest_session_id", guest.id)
+      .eq("question_set_id", questionSetId)
+      .neq("status", "abandoned")
+      .neq("id", accountRun.id)
+      .maybeSingle());
+    if (conflictingGuestRun) guest = null;
+  }
+
+  if (!guest) {
+    const environment = getServerEnvironment();
+    const created = createGuestCredential(environment.SUPABASE_SERVICE_ROLE_KEY);
+    const expiresAt = new Date(Date.now() + GUEST_RETENTION_SECONDS * 1000);
+    await requireData(service.from("guest_sessions").insert({
+      id: created.sessionId,
+      cookie_hash: created.credentialHash,
+      expires_at: expiresAt.toISOString(),
+    }).select("id,cookie_hash,expires_at,claimed_by_user_id").single());
+    guest = {
+      id: created.sessionId,
+      cookie_hash: created.credentialHash,
+      expires_at: expiresAt.toISOString(),
+      claimed_by_user_id: null,
+    };
+    credential = created.credential;
+  }
+
+  let runId: string;
+  if (accountRun) {
+    await requireData(service.from("play_runs").update({
+      guest_session_id: guest.id,
+      source_invitation_id: invitationId,
+      entry_type: channel,
+    }).eq("id", accountRun.id).select("id").single());
+    runId = accountRun.id;
+
+    if (!accountRun.prediction_profile_id) {
+      const completedProfile = await optionalData<{ id: string } | null>(service.from("prediction_profiles")
+        .select("id")
+        .eq("user_id", userId)
+        .eq("warmup_bank_version", set.warmupBankVersion)
+        .eq("status", "completed")
+        .maybeSingle());
+      if (completedProfile) {
+        await requireData(service.from("play_runs").update({
+          prediction_profile_id: completedProfile.id,
+          status: accountRun.current_position === 0 ? "checkpoint" : accountRun.status,
+        }).eq("id", accountRun.id).select("id").single());
+      } else {
+        const started = await startGuestRun(service, guest.id, setSlug);
+        const profile = await requireData<{ status: string }>(service.from("prediction_profiles")
+          .select("status").eq("id", started.profileId).single());
+        await requireData(service.from("play_runs").update({
+          status: accountRun.current_position === 0
+            ? profile.status === "completed" ? "checkpoint" : "warmup"
+            : accountRun.status,
+        }).eq("id", accountRun.id).select("id").single());
+      }
+    }
+  } else {
+    const started = await startGuestRunWithAccountProfile(service, guest.id, userId, setSlug)
+      ?? await startGuestRun(service, guest.id, setSlug);
+    runId = started.runId;
+    await requireData(service.from("play_runs").update({
+      user_id: userId,
+      source_invitation_id: invitationId,
+      entry_type: channel,
+    }).eq("id", runId).select("id").single());
+  }
+
+  cookieStore.set(GUEST_COOKIE_NAME, credential!, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: GUEST_RETENTION_SECONDS,
+    priority: "high",
+  });
+  return runId;
 }
 
 export async function createInvitationAction(formData: FormData): Promise<never> {
@@ -51,28 +162,19 @@ export async function createInvitationAction(formData: FormData): Promise<never>
     p_recipient_email_hash: email ? hashEmail(email) : null,
     p_recipient_email_encrypted: email ? encryptEmail(email) : null,
     p_token_hash: hashInvitationToken(parsed.data.token), p_idempotency_key: parsed.data.idempotencyKey,
-    p_disclosure_policy_version: "pair-mutual-v1",
+    p_disclosure_policy_version: "pair-choices-v1",
   });
   if (error || !data?.[0]) redirect(`/invite/new/${set.slug}?error=${error?.code === "54000" ? "limit" : "unavailable"}`);
   const created = data[0] as { invitation_id: string; circle_id: string; already_created: boolean };
   if (parsed.data.channel === "claimable_link") redirect(`/invite/share/${parsed.data.token}`);
 
   if (!created.already_created && email) {
-    const [profile, snapshot] = await Promise.all([
-      requireData<{ display_name: string }>(service.from("profiles").select("display_name").eq("user_id", user.id).single()),
-      service.from("result_score_snapshots").select("raw_ai_correct,id").eq("scope", "personal")
-        .eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode]).order("created_at", { ascending: false }).limit(1).maybeSingle(),
-    ]);
-    const eligible = snapshot.data ? await service.from("result_score_components").select("dilemma_id", { count: "exact", head: true })
-      .eq("result_score_snapshot_id", snapshot.data.id).not("ai_prediction", "is", null) : { count: 0 };
-    const scoreLine = (eligible.count ?? 0) >= 8
-      ? `The AI predicted ${snapshot.data?.raw_ai_correct ?? 0} of ${eligible.count} eligible choices. Can you beat it?`
-      : "Can you predict their choices better than AI can?";
+    const profile = await requireData<{ display_name: string }>(service.from("profiles").select("display_name").eq("user_id", user.id).single());
     const url = `${await appOrigin()}/invite/${parsed.data.token}`;
     try {
       const sent = await createEmailProvider().send({
-        to: email, subject: `${profile.display_name} thinks you know them better than AI does`,
-        text: `${profile.display_name} picked you to predict the choices they made in Trolley.\n\nThis invitation is for one person and works only with this email address.\n\nThey played ${set.title}, and that is the mode you’ll play too. ${set.contentNote}\n\n${scoreLine}\n\nYou’ll make the same ten choices for yourself and predict ${profile.display_name}. When you both finish, you can see each other’s ten answers, your predictions, the AI predictions, and your agreement count.\n\nAbout 7 minutes. No right answers.\n\nAccept the challenge: ${url}\n\nExpires in 30 days. Privacy: ${await appOrigin()}/privacy. No open tracking.`,
+        to: email, subject: `${profile.display_name} invited you to compare Trolley choices`,
+        text: `${profile.display_name} invited you to play the same ten ${set.title} dilemmas they did.\n\nThis invitation is for one person and works only with this email address.\n\nYou’ll get the full game, including warm-ups and AI predictions about your own choices. Your answers stay private until you finish, then you and ${profile.display_name} can compare all ten.\n\nAbout 7 minutes. No right answers.\n\nAccept the invitation: ${url}\n\nExpires in 30 days. Privacy: ${await appOrigin()}/privacy. No open tracking.`,
       });
       await service.rpc("record_email_provider_event", { p_invitation_id: created.invitation_id, p_provider_message_id: sent.messageId, p_status: sent.status === "sent" ? "sent" : "failed", p_attempt: 1 });
       if (sent.status === "sent") await service.from("invitations").update({ sent_at: new Date().toISOString() }).eq("id", created.invitation_id);
@@ -87,14 +189,28 @@ export async function acceptInvitationAction(formData: FormData): Promise<never>
   await assertSameOrigin(); const user = await verified(); const token = String(formData.get("token") ?? "");
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) redirect("/invite/unavailable");
   try { await consumeRateLimit("invite_accept", `${user.id}:${hashInvitationToken(token)}`, 20, 60 * 60); } catch { redirect(`/invite/${token}?error=unavailable`); }
-  const { error } = await createServiceClient().rpc("accept_invitation", {
-    p_token_hash: hashInvitationToken(token), p_user_id: user.id, p_verified_email_hash: hashEmail(user.email!), p_policy_version: "pair-mutual-v1",
+  const service = createServiceClient();
+  const { data, error } = await service.rpc("accept_invitation", {
+    p_token_hash: hashInvitationToken(token), p_user_id: user.id, p_verified_email_hash: hashEmail(user.email!), p_policy_version: "pair-choices-v1",
   });
   if (error) {
     const reason = error.message.includes("already claimed") ? "claimed" : error.message.includes("invited email") ? "wrong_email" : "unavailable";
     redirect(`/invite/${token}?error=${reason}`);
   }
-  redirect(`/invite/${token}?accepted=1`);
+  const invitationId = (data as Array<{ invitation_id: string }> | null)?.[0]?.invitation_id;
+  if (!invitationId) redirect(`/invite/${token}?error=unavailable`);
+  const preview = await loadInvitationPreview(token, service);
+  if (!preview || !await featureEnabled(service, "new_play")) redirect(`/invite/${token}?error=unavailable`);
+  const existing = await service.rpc("prepare_invited_play", { p_invitation_id: invitationId, p_user_id: user.id });
+  if (existing.error) redirect(`/invite/${token}?error=unavailable`);
+  const alreadyCompleted = Boolean((existing.data as Array<{ invitation_completed: boolean }> | null)?.[0]?.invitation_completed);
+  if (alreadyCompleted) redirect(`/pair/${invitationId}`);
+  await ensureInvitationPersonalRun(service, user.id, invitationId, preview.setSlug, preview.channel);
+  const prepared = await service.rpc("prepare_invited_play", { p_invitation_id: invitationId, p_user_id: user.id });
+  if (prepared.error) redirect(`/invite/${token}?error=unavailable`);
+  const completed = Boolean((prepared.data as Array<{ invitation_completed: boolean }> | null)?.[0]?.invitation_completed);
+  if (completed) redirect(`/pair/${invitationId}`);
+  redirect(`/invite/${token}/play`);
 }
 
 export async function declineInvitationAction(formData: FormData): Promise<never> {
@@ -143,7 +259,13 @@ export async function startInvitedPlayAction(formData: FormData): Promise<never>
   if (!preview || preview.acceptedUserId !== user.id) redirect(`/invite/${token}?error=unavailable`);
   const service = createServiceClient();
   if (!await featureEnabled(service, "new_play")) redirect(`/invite/${token}?error=unavailable`);
-  const { error } = await service.rpc("prepare_invited_play", { p_invitation_id: preview.id, p_user_id: user.id });
-  if (error) redirect(`/invite/${token}?error=unavailable`);
+  const existing = await service.rpc("prepare_invited_play", { p_invitation_id: preview.id, p_user_id: user.id });
+  if (existing.error) redirect(`/invite/${token}?error=unavailable`);
+  if (Boolean((existing.data as Array<{ invitation_completed: boolean }> | null)?.[0]?.invitation_completed)) {
+    redirect(`/pair/${preview.id}`);
+  }
+  await ensureInvitationPersonalRun(service, user.id, preview.id, preview.setSlug, preview.channel);
+  const prepared = await service.rpc("prepare_invited_play", { p_invitation_id: preview.id, p_user_id: user.id });
+  if (prepared.error) redirect(`/invite/${token}?error=unavailable`);
   redirect(`/invite/${token}/play`);
 }

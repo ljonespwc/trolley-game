@@ -24,7 +24,7 @@ export default async function ShareInvitationPage({ params }: { params: Promise<
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "127.0.0.1:3000";
   const protocol = host.startsWith("localhost") || host.startsWith("127.0.0.1") ? "http" : "https";
   const url = `${protocol}://${host}/invite/${token}`;
-  const text = `I picked you to prove you know me better than AI does. I played ${preview.modeTitle}, and that’s the game you’ll play too. Make the same ten choices and predict mine. This link is for one person—the first person to accept it gets the invitation. It expires in 7 days.`;
+  const text = `I played ten ${preview.modeTitle} dilemmas. Play the full game, see what AI predicts about you, then let’s compare our choices. This link is for one person—the first person to accept it gets the invitation. It expires in 7 days.`;
 
   return (
     <AppShell currentSection="circle">

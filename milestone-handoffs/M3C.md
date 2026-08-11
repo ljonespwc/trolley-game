@@ -1,24 +1,16 @@
-# Milestone handoff — M3C Complete solo Personal and Humanity experience
+# Milestone handoff — M3C Complete Personal result with player comparisons
 
-- Status: Verified
-- PRD version: 1.5
-- Commit or build: M3C checkpoint commit containing this record
-- Environment: local Next.js 16.3 application and local Supabase/Postgres at `/Users/lancejones/Desktop/Trolley Game`
-- Direct reveal: each successful lock creates a server-persistent, guest-scoped reveal checkpoint; refresh and duplicate tabs cannot expose it before lock or skip an unacknowledged reveal; acknowledgment is idempotent and the final action is **See my results**
-- Healthy reveal content: exact committed short label, sealed AI option, low/medium/high confidence, correctness, conditional odds/against-crowd fact, and running raw eligible denominator; unavailable prediction uses the approved exclusion message and never invents accuracy
-- Personal result: final immutable raw eligible AI score, surprise-weighted total, ten-row choice/prediction/confidence/correctness trail, full-label evidence, factual timing only when at least eight direct timings are valid, at most four evidence-linked observations, fixture disclosure, and separate Humanity tab
-- Solo boundary: identity, email, invitation creation, link copy, native share, and completion notification are not predicates for reveal, Personal, or Humanity access; a browser guest retains the result for 30 days
-- Conversion boundary: eight or more eligible predictions produce the actual snapshot-backed score challenge; fewer than eight use **Who knows your choices better than AI does?**; the mission says the friend makes the same choices, predicts the subject, and tries to beat the sealed AI score
-- Save framing: verified email is described only as adding cross-device saving, invitation status, Pair/Circle access, and requested notifications under **Save my game and notify me when my friend finishes**
-- Humanity surfaces: `/humanity` gives two equal, never-combined mode boards; `/results` shows only separate completion/navigation cards; each board shows exact scenarios, `n`, non-directional outcome, and running score
-- Thresholds: global detail appears at 20 exact-version eligible answers; forecast winner starts at 100; eligible warm-up segments require 100 total plus at least 20 in each displayed option cell; every insufficient state uses **Not enough answers yet**
-- Privacy: before the player locks the corresponding answer, active sets expose no split/forecast/direction detail; active public pages/cards never expose choice direction or personal data; retired status alone enables public global directions and percentages
-- Summary performance: answer writes refresh exact-mode global and matching warm-up segment summary rows; all Humanity page views read summaries and sealed forecasts rather than scanning raw answers
-- Sharing: native Web Share with clipboard fallback exists for Personal challenge text, mode boards, and each dilemma; the strict public card payload permits only brand, mode, dilemma title, non-directional outcome, running score, and CTA
-- Rendering/cache: `/humanity` index is static; twenty dilemma outcome pages are prerendered and revalidate every 300 seconds; mode and per-dilemma Open Graph images use cached `ImageResponse` routes with no runtime artwork or personal data
-- Automated checks and results: `pnpm test:m3c` passed 18 pgTAP assertions, 17 scoring/result/reveal/share tests, desktop board/reveal/recovery E2E, and 320px complete-result E2E; `pnpm db:verify`, `pnpm check`, dependency audit, client-secret scan, and repository-secret scan passed August 8, 2026
-- Manual evidence: public board before play, first-answer earned gate, refresh-persistent reveal, complete AI-disabled result, separate results hub, native-share fallback, 320px layout, and generated Open Graph routes were inspected
+- Status: Verified locally; reconciled through PRD v1.15
+- Commit or build: M3C checkpoint plus current result-surface reconciliation
+- Direct and invited Personal reveal: each successful lock creates a server-persistent reveal checkpoint; refresh and duplicate tabs cannot expose it before lock or skip an unacknowledged reveal
+- Healthy reveal content: exact committed short label, sealed AI option, low/medium/high confidence, and correctness; unavailable prediction never invents accuracy
+- Personal result: immutable eligible AI score, ten-decision trail, full scenario and choice evidence, factual timing when sufficient, deterministic observations, and exact-set player comparisons at the 20-answer threshold
+- Complete payoff: identity, email, invitation creation, and sharing are not predicates for a browser guest’s Personal result
+- Social conversion: the result invites one friend to play the full Personal game for themselves and then compare all ten choices; it does not ask the friend to predict the player
+- Current result boundary: standalone Humanity/AI-versus-population boards, forecasts, scores, routes, public cards, and warm-up segments have been removed. Eligible player splits now live only on the matching Personal decision card
+- Privacy: a player split is unavailable before the player locks that exact answer and before 20 aggregate-eligible exact-version responses exist
+- Save framing: verified email adds cross-device saving, invitation status, Pair/Circle access, and requested notifications; it is not a condition of seeing the Personal result
+- Automated evidence: current result unit tests, threshold pgTAP, source/route scans, `pnpm check`, and the release ledger validate the reconciled surface
 - Ledger rows updated: M3C, FR-008, FR-009, FR-110, FR-113 through FR-121, FR-124 through FR-129, NFR-006, NFR-007, RG-02, RG-24, RG-25, RG-31
-- Deviations approved: none; Pair/Circle tabs and verified invitation actions remain hidden until their later owning milestones
-- Open blockers: none for M3C
-- Next milestone authorized: M4A under the complete local-build kickoff
+- Deviations approved: none
+- Open blockers: final launch art and external public-release evidence remain outside this local milestone

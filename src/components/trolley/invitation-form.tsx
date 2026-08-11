@@ -52,7 +52,7 @@ export function InvitationForm({ error, idempotencyKey, setSlug, token }: {
         <ShieldCheck aria-hidden="true" size={38} weight="duotone" />
         <div>
           <h3 id="visibility-title">What you’ll both see</h3>
-          <p>After you both finish, you’ll each see the other’s ten choices, their prediction of you, the AI prediction, and your agreement count.</p>
+          <p>After you both finish, you’ll each see the other person’s ten choices and where you agreed.</p>
           <label><input name="disclosure" required type="checkbox" value="accepted" /> I understand what we’ll both be able to see.</label>
         </div>
       </section>

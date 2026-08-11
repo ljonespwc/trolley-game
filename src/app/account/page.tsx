@@ -34,7 +34,7 @@ export default async function AccountPage({ searchParams }: {
             <form action={updateResultEmailPreferenceAction} className={styles.accountNotificationForm}>
               <div className={styles.accountSettingHeading}>
                 <Bell aria-hidden="true" size={30} weight="duotone" />
-                <span><strong>Result notifications</strong><small>Get one email when a friend finishes predicting your choices.</small></span>
+                <span><strong>Result notifications</strong><small>Get one email when a friend finishes making their choices.</small></span>
               </div>
               <label className={styles.accountCheckbox}><input defaultChecked={profile.transactional_result_emails} name="resultEmails" type="checkbox" /> <span>Email me when a friend’s result is ready.</span></label>
               <div className={styles.accountPreferenceAction}>

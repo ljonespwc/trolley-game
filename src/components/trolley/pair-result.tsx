@@ -1,4 +1,52 @@
-import{randomUUID}from"node:crypto";import Link from"next/link";import{createInvitationAction}from"@/app/invite/actions";import{createInvitationToken}from"@/lib/invitations/secret";import type{AwaitedReturn}from"@/lib/pair/types";import{CopyPairLink}from"./copy-pair-link";import{ProductEvent}from"./product-event";import styles from"./trolley.module.css";
-export function PairResult({result}:{result:AwaitedReturn}){const winner=result.summary.winner==="human"?`${result.predictorName} won the weighted contest.`:result.summary.winner==="ai"?"The AI won the weighted contest.":result.summary.winner==="tie"?"The weighted contest was a tie.":"Not enough eligible AI predictions for a weighted winner.";return <section className={styles.factualResult} aria-labelledby="pair-title"><ProductEvent eventName="result_tab_viewed" setSlug={result.set.slug} properties={{tab:"pair"}}/><header className={styles.resultHeader}><p className={styles.eyebrow}>{result.set.title} · Private Pair</p><h1 id="pair-title">Wait—you chose that?</h1><p>This same completed evidence is available only to {result.subjectName} and {result.predictorName} while their Pair access remains active.</p></header><div className={styles.resultGrid}><div className={styles.unavailableNotice}><strong>{result.predictorName} knew {result.summary.friendCorrect} of 10</strong><span>AI knew {result.summary.aiCorrect} of {result.summary.aiEligible} eligible choices.</span></div><div className={styles.unavailableNotice}><strong>{winner}</strong><span>Surprise-weighted: {result.predictorName} {result.summary.weightedFriend.toFixed(2)} · AI {result.summary.weightedAi.toFixed(2)}.</span></div><div className={styles.unavailableNotice}><strong>Coin flip / Split subtotal</strong><span>{result.predictorName} {result.difficult.friend} · AI {result.difficult.ai} across {result.difficult.total} shared eligible questions.</span></div><div className={styles.unavailableNotice}><strong>You made the same choice on {result.agreement} of 10</strong><span>Agreement is a count, not compatibility or a relationship rating.</span></div></div>
-<ol className={styles.decisionTrail} aria-label="Private Pair comparison">{result.rows.map((row,index)=>{const state=row.friendCorrect?row.aiCorrect?"Both knew":`${result.predictorName} knew`:row.aiCorrect?"AI knew":"Neither knew";return <li key={row.dilemmaId}><span className={styles.decisionNumber}>{String(index+1).padStart(2,"0")}</span><span className={styles.decisionCopy}><strong>{row.title} · {state}</strong><span>{result.subjectName}: {result.set.dilemmas[index]!.options[row.subjectOption].shortLabel}. {result.predictorName}: {result.set.dilemmas[index]!.options[row.predictorSelfOption].shortLabel}.</span><span>{result.predictorName} predicted {result.set.dilemmas[index]!.options[row.friendPrediction].shortLabel}{row.confidence?` · ${row.confidence==="sure"?"Sure":"Not sure"}`:""}. AI: {row.aiPrediction?`${result.set.dilemmas[index]!.options[row.aiPrediction].shortLabel}${row.aiConfidence?` · ${row.aiConfidence} confidence`:""}`:"unavailable"}.</span><span>{row.difficulty.replace("_"," ")}. {row.aiPrediction&&row.aiFollowedMajority?"The AI played the odds.":row.aiPrediction&&row.aiCorrect&&!row.aiFollowedMajority?"The AI went against the crowd—and got it right.":""}</span></span></li>})}</ol>
-<section><h2>What happened between your answers</h2><ul className={styles.decisionTrail}>{result.observations.map(o=><li key={o.ruleId}><span className={styles.decisionCopy}><strong>{o.text}</strong><details><summary>Why am I seeing this?</summary>{o.evidence.map(e=><span key={e}>{e}</span>)}</details></span></li>)}</ul></section><form action={createInvitationAction} className={styles.unavailableNotice}><input name="setSlug" type="hidden" value={result.set.slug}/><input name="channel" type="hidden" value="claimable_link"/><input name="token" type="hidden" value={createInvitationToken()}/><input name="idempotencyKey" type="hidden" value={randomUUID()}/><input name="email" type="hidden" value=""/><label><input name="disclosure" required type="checkbox" value="accepted"/> When you both finish, you and the person who claims this link can see each other’s ten answers, their prediction of you, the AI’s prediction of you, and your agreement count.</label><button className={styles.primaryAction}>Challenge someone about you</button></form><div className={styles.resultActions}><Link className={styles.secondaryAction} href={`/invite/new/${result.set.slug}`}>Send a challenge by email</Link><CopyPairLink/><Link className={styles.secondaryAction} href={`/play/${result.set.slug}`}>View my Personal result</Link><Link className={styles.secondaryAction} href={`/play/${result.set.slug==="high-stakes-v1"?"social-stakes-v1":"high-stakes-v1"}`}>Open the other game</Link></div><p className={styles.pendingActions}>Either participant may stop before completion. Answers already revealed cannot be made unseen; leaving or removal ends future application access.</p></section>}
+import { randomUUID } from "node:crypto";
+import Link from "next/link";
+
+import { createInvitationAction } from "@/app/invite/actions";
+import { createInvitationToken } from "@/lib/invitations/secret";
+import type { AwaitedReturn } from "@/lib/pair/types";
+
+import { ProductEvent } from "./product-event";
+import styles from "./trolley.module.css";
+
+export function PairResult({ result }: { result: AwaitedReturn }) {
+  return <section className={styles.factualResult} aria-labelledby="pair-title">
+    <ProductEvent eventName="result_tab_viewed" setSlug={result.set.slug} properties={{ tab: "pair" }} />
+    <header className={styles.resultHeader}>
+      <p className={styles.eyebrow}>{result.set.title} · Private comparison</p>
+      <h1 id="pair-title">Wait—you chose that?</h1>
+      <p>{result.subjectName} and {result.friendName} faced the same ten dilemmas. Now you can see exactly where your decisions matched—and where they did not.</p>
+    </header>
+
+    <div className={styles.resultGrid}>
+      <div className={styles.unavailableNotice}><strong>Same choice on {result.agreement} of 10</strong><span>Agreement is a count, not a compatibility score.</span></div>
+      <div className={styles.unavailableNotice}><strong>Different choice on {result.differences} of 10</strong><span>The interesting part is seeing which dilemmas split you.</span></div>
+    </div>
+
+    <ol className={styles.decisionTrail} aria-label="Private answer comparison">
+      {result.rows.map((row, index) => <li key={row.dilemmaId}>
+        <span className={styles.decisionNumber}>{String(index + 1).padStart(2, "0")}</span>
+        <span className={styles.decisionCopy}>
+          <strong>{row.title} · {row.agreed ? "Same choice" : "Different choices"}</strong>
+          <span>{result.subjectName}: {result.set.dilemmas[index]!.options[row.subjectOption].shortLabel}</span>
+          <span>{result.friendName}: {result.set.dilemmas[index]!.options[row.friendOption].shortLabel}</span>
+        </span>
+      </li>)}
+    </ol>
+
+    <form action={createInvitationAction} className={styles.unavailableNotice}>
+      <input name="setSlug" type="hidden" value={result.set.slug} />
+      <input name="channel" type="hidden" value="claimable_link" />
+      <input name="token" type="hidden" value={createInvitationToken()} />
+      <input name="idempotencyKey" type="hidden" value={randomUUID()} />
+      <input name="email" type="hidden" value="" />
+      <label><input name="disclosure" required type="checkbox" value="accepted" /> After you both finish, you’ll each see the other person’s ten choices and where you agreed.</label>
+      <button className={styles.primaryAction}>Compare with someone else</button>
+    </form>
+    <div className={styles.resultActions}>
+      <Link className={styles.secondaryAction} href={`/invite/new/${result.set.slug}`}>Invite someone by email</Link>
+      <Link className={styles.secondaryAction} href="/results">Your Results</Link>
+      <Link className={styles.secondaryAction} href={`/play/${result.set.slug === "high-stakes-v1" ? "social-stakes-v1" : "high-stakes-v1"}`}>Open the other game</Link>
+    </div>
+    <p className={styles.pendingActions}>This comparison is private to the two people who played it. Leaving or removal ends future access.</p>
+  </section>;
+}

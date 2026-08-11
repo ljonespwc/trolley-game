@@ -8,14 +8,13 @@ select is(
      'profiles','guest_sessions','question_sets','profile_questions','question_set_profile_questions',
      'dilemmas','question_set_dilemmas','image_assets','pilot_base_rates','prediction_profiles',
      'play_runs','profile_responses','dilemma_presentations','self_responses','ai_predictions',
-     'circles','invitations','circle_memberships','invited_round_presentations',
-     'friend_predictions','friend_prediction_confidence','base_rate_manifests',
+     'circles','invitations','circle_memberships','invited_round_presentations','base_rate_manifests',
      'base_rate_manifest_components','result_score_snapshots','result_score_components','email_events',
      'invitation_share_actions','consent_events','account_deletion_jobs','aggregate_dilemma_results',
      'admin_audit_events'
    )),
-  31,
-  'all 31 current foundation tables exist'
+  29,
+  'all 29 current foundation tables exist'
 );
 
 select is(
@@ -36,7 +35,7 @@ select is((select count(*)::integer from public.question_sets where status = 'dr
 select is((select content_hash from public.question_sets where slug = 'high-stakes-v1'),
   '45a9220258e37705934d1dd06178e0b38481f2a19e5ee5b66864b3a31811688d', 'High Stakes hash matches M0A');
 select is((select content_hash from public.question_sets where slug = 'social-stakes-v1'),
-  'ef59a2f55fb92572429eec3dff7c0ea1d9ace002725dc5e5959e4109878ec1a8', 'Social Stakes hash matches M0A');
+  '3f43a387122e310af02e2d4d55e7250fb808e8f7c4a5ac1c61879a513169d967', 'Social Stakes hash matches v1.14 comparison copy');
 select is((select count(*)::integer from public.question_set_dilemmas where checkpoint = 'A'), 10, 'each mode has five checkpoint A dilemmas');
 
 select ok(

@@ -45,7 +45,7 @@ function formatDuration(milliseconds: number) {
   return `${seconds} sec`;
 }
 
-export function FactualResult({ answers, modeTitle, modeSlug, otherModeState = "not_started", score, verified = false }: { answers: readonly Answer[]; modeTitle: string; modeSlug: string; otherModeState?: DirectModeState; score: PersonalScoreSummary; verified?: boolean }) {
+export function FactualResult({ answers, modeTitle, modeSlug, otherModeState = "not_started", pairResult, score, verified = false }: { answers: readonly Answer[]; modeTitle: string; modeSlug: string; otherModeState?: DirectModeState; pairResult?: { href: string; friendName: string }; score: PersonalScoreSummary; verified?: boolean }) {
   const validTiming = answers.filter((answer): answer is Answer & { responseMs: number } => isDisplayableTiming(answer.responseMs));
   const fastest = validTiming.length >= 8
     ? validTiming.reduce((best, answer) => answer.responseMs < best.responseMs ? answer : best)
@@ -164,12 +164,12 @@ export function FactualResult({ answers, modeTitle, modeSlug, otherModeState = "
 
       <section className={styles.personalChallenge} aria-labelledby="challenge-title">
         <div>
-          <h2 id="challenge-title">Who knows you better than AI?</h2>
-          <p>{score.aiEligible >= 8
-            ? `Invite a friend to make their own ten choices, predict yours, and try to beat the AI’s ${score.aiCorrect}-of-${score.aiEligible} score.`
-            : "Invite a friend to make their own ten choices, predict yours, and see how well they really know you."}</p>
+          <h2 id="challenge-title">{pairResult ? `Now compare with ${pairResult.friendName}.` : "Compare choices with a friend."}</h2>
+          <p>{pairResult
+            ? "You both finished the same ten dilemmas. See exactly where your decisions matched—and where they did not."
+            : "They’ll face the same ten dilemmas. When they finish, you can see exactly where your decisions matched."}</p>
         </div>
-        <Link href={`/invite/new/${modeSlug}`}>Invite a Friend <ArrowRight aria-hidden="true" size={20} weight="bold" /></Link>
+        <Link href={pairResult?.href ?? `/invite/new/${modeSlug}`}>{pairResult ? "See Your Comparison" : "Invite a Friend"} <ArrowRight aria-hidden="true" size={20} weight="bold" /></Link>
       </section>
 
       <nav className={styles.personalResultActions} aria-label="Next steps">

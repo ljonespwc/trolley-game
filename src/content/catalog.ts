@@ -538,7 +538,7 @@ export const SOCIAL_STAKES_SET: QuestionSetManifest = {
   mode: "social_stakes",
   title: "Social Stakes",
   framing:
-    "Relationships are on the line. Secrets, loyalty, money, ambition—and ten choices friends will swear they can predict.",
+    "Relationships are on the line. Secrets, loyalty, money, ambition—and ten choices worth comparing afterward.",
   contentNote: "No death. Still impossible.",
   warmupBankVersion: WARMUP_BANK_VERSION,
   dilemmas: SOCIAL_STAKES_DILEMMAS,

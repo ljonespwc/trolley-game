@@ -63,18 +63,20 @@ test("one release-shaped journey reaches Pair, recursive sharing, and Your Circl
   const recipient = await recipientContext.newPage();
   await signIn(recipient, recipientEmail, "Jordan", invitePath);
   await recipient.getByRole("button", { name: "Accept and continue" }).click();
-  await recipient.getByRole("button", { name: "Start High Stakes" }).click();
-  for (let question = 1; question <= 10; question += 1) {
-    await recipient.locator('section[aria-labelledby="you-choice"] [data-semantic-option]').first().click();
-    await recipient.locator('section[aria-labelledby="subject-choice"] [data-semantic-option]').nth(question <= 7 ? 0 : 1).click();
-    if (question === 1) await recipient.getByRole("radio", { name: "Sure", exact: true }).check();
-    await recipient.getByRole("button", { name: "Lock both choices" }).click();
-    await recipient.getByRole("button", { name: question < 10 ? "Next combined round" : "See Pair result" }).click();
+  for (let index = 0; index < 4; index += 1) {
+    await recipient.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
   }
+  for (let question = 1; question <= 10; question += 1) {
+    await recipient.locator("[data-semantic-option]").first().click();
+    await recipient.getByRole("button", { name: "Lock it in" }).click();
+    await recipient.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" }).click();
+  }
+  await expect(recipient.getByRole("heading", { name: "Your ten decisions." })).toBeVisible();
+  await recipient.getByRole("link", { name: /See Your Comparison/ }).click();
   await expect(recipient).toHaveURL(/\/pair\/[0-9a-f-]{36}$/);
-  await expect(recipient.locator('ol[aria-label="Private Pair comparison"] > li')).toHaveCount(10);
+  await expect(recipient.locator('ol[aria-label="Private answer comparison"] > li')).toHaveCount(10);
   await recipient.getByRole("checkbox", { name: /When you both finish/ }).check();
-  await recipient.getByRole("button", { name: "Challenge someone about you" }).click();
+  await recipient.getByRole("button", { name: "Compare with someone else" }).click();
   await expect(recipient).toHaveURL(/\/invite\/share\/[A-Za-z0-9_-]{43}$/);
   await expect(recipient.getByRole("button", { name: "Share link" })).toBeVisible();
 

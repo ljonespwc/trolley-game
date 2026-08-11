@@ -11,13 +11,13 @@ export async function sendPairResultReadyEmail(invitationId: string) {
   const row = (reservation.data as Array<{
     notification_invitation_id: string;
     recipient_user_id: string;
-    predictor_user_id: string;
+    friend_user_id: string;
   }> | null)?.[0];
   if (!row) return { sent: false, deduplicatedOrDisabled: true };
 
-  const [recipient, predictor, invitation] = await Promise.all([
+  const [recipient, friend, invitation] = await Promise.all([
     client.auth.admin.getUserById(row.recipient_user_id),
-    requireData<{ display_name: string }>(client.from("profiles").select("display_name").eq("user_id", row.predictor_user_id).single()),
+    requireData<{ display_name: string }>(client.from("profiles").select("display_name").eq("user_id", row.friend_user_id).single()),
     requireData<{ circles: { question_sets: { title: string; slug: string } | null } | null }>(client.from("invitations")
       .select("circles(question_sets(title,slug))").eq("id", invitationId).single()),
   ]);
@@ -40,8 +40,8 @@ export async function sendPairResultReadyEmail(invitationId: string) {
   try {
     const sent = await createEmailProvider().send({
       to: email,
-      subject: `${predictor.display_name} finished your Trolley challenge`,
-      text: `${predictor.display_name} finished your private ${set.title} challenge. Your private Friend vs AI result is ready. See who knew your choices better.\n\nOpen your authenticated result: ${process.env.APP_BASE_URL}/pair/${invitationId}\n\nThis message contains no answers, scores, or other invited friends. You can disable Pair-result emails in your Trolley account.`,
+      subject: `${friend.display_name} finished your Trolley challenge`,
+      text: `${friend.display_name} finished your private ${set.title} invitation. Your comparison is ready. See where your ten choices matched—and where they did not.\n\nOpen your private comparison: ${process.env.APP_BASE_URL}/pair/${invitationId}\n\nThis message contains no answers or other invited friends. You can disable result emails in your Trolley account.`,
     });
     const status = sent.status === "sent" ? "sent" : "failed";
     await client.rpc("complete_result_ready_notification", {

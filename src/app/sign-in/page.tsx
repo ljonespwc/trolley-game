@@ -56,11 +56,11 @@ export default async function SignInPage({ searchParams }: {
           <section className={styles.inviteAuth} aria-labelledby="sign-in-title">
             <div className={styles.inviteAuthIntro}>
               <h1 id="sign-in-title">Invite a <em>friend.</em></h1>
-              <p>They’ll make their own ten choices, predict yours, and see whether they know you better than the AI did.</p>
+              <p>They’ll get the full game and AI predictions about their own choices. When they finish, you can compare every decision.</p>
               <ol className={styles.inviteAuthSteps} aria-label="How inviting a friend works">
                 <li><NumberCircleOne aria-hidden="true" size={36} weight="duotone" /><span><strong>Save your place</strong><small>Use a six-digit email code. No password.</small></span></li>
                 <li><NumberCircleTwo aria-hidden="true" size={36} weight="duotone" /><span><strong>Choose your invite</strong><small>Send a private link or an email.</small></span></li>
-                <li><NumberCircleThree aria-hidden="true" size={36} weight="duotone" /><span><strong>Compare when they finish</strong><small>See their choices and how well they predicted you.</small></span></li>
+                <li><NumberCircleThree aria-hidden="true" size={36} weight="duotone" /><span><strong>Compare when they finish</strong><small>See their choices and where your decisions matched.</small></span></li>
               </ol>
             </div>
             <div className={styles.inviteAuthPanel}>

@@ -62,7 +62,7 @@ export default async function Home() {
           <ol className={styles.homeSteps}>
             <li><span>01</span><strong>Face the problem.</strong><p>Read the scenario. Decide which track you’re willing to take.</p></li>
             <li><span>02</span><strong>Lock it in.</strong><p>The AI seals its predictions before you commit. Compare notes when you’re done.</p></li>
-            <li><span>03</span><strong>Test your friends.</strong><p>Invite one or more friends to make their own choices, and also try to predict yours.</p></li>
+            <li><span>03</span><strong>Compare with friends.</strong><p>Invite a friend to face the same ten dilemmas, then see where your decisions split.</p></li>
           </ol>
         </section>
       </main>

@@ -130,7 +130,7 @@ describe("Trolley V1 content catalog", () => {
       highStakes:
         "45a9220258e37705934d1dd06178e0b38481f2a19e5ee5b66864b3a31811688d",
       socialStakes:
-        "ef59a2f55fb92572429eec3dff7c0ea1d9ace002725dc5e5959e4109878ec1a8",
+        "3f43a387122e310af02e2d4d55e7250fb808e8f7c4a5ac1c61879a513169d967",
     });
   });
 });

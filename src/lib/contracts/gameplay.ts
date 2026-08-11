@@ -98,48 +98,6 @@ export const lockSelfAnswerSuccessSchema = mutationSuccess(z.object({
   aiReveal: sealedAiRevealSchema,
 }).strict());
 
-export const updateInvitedRoundDraftInputSchema = z.object({
-  presentationId: uuid,
-  provisionalSelfOption: semanticOption.optional(),
-  provisionalPredictionOption: semanticOption.optional(),
-  confidence: z.enum(["sure", "not_sure"]).nullable().optional(),
-  draftSequence: z.int().nonnegative(),
-  draftVersion,
-  idempotencyKey,
-}).strict().refine(
-  (value) => value.provisionalSelfOption !== undefined
-    || value.provisionalPredictionOption !== undefined
-    || value.confidence !== undefined,
-  "At least one draft field is required.",
-);
-
-export const updateInvitedRoundDraftSuccessSchema = mutationSuccess(z.object({
-  presentationId: uuid,
-  draftSequence: z.int().nonnegative(),
-  selfSelectionChangeCount: z.int().nonnegative(),
-  predictionSelectionChangeCount: z.int().nonnegative(),
-  draftUpdatedAt: z.iso.datetime(),
-}).strict());
-
-export const lockInvitedRoundInputSchema = z.object({
-  circleId: uuid,
-  dilemmaId: z.string().trim().min(1).max(96),
-  dilemmaVersion: z.int().positive(),
-  presentationId: uuid,
-  finalSelfOption: semanticOption.optional(),
-  finalPredictionOption: semanticOption,
-  confidence: z.enum(["sure", "not_sure"]).optional(),
-  displayedTiming: displayedTimingSchema,
-  idempotencyKey,
-}).strict();
-
-export const lockInvitedRoundSuccessSchema = mutationSuccess(z.object({
-  selfResponseId: uuid.nullable(),
-  friendPredictionId: uuid,
-  lockedAt: z.iso.datetime(),
-  progressiveRevealReady: z.literal(true),
-}).strict());
-
 export const gameplayMutationContracts = {
   markDilemmaVisible: {
     input: markDilemmaVisibleInputSchema,
@@ -152,14 +110,6 @@ export const gameplayMutationContracts = {
   lockSelfAnswer: {
     input: lockSelfAnswerInputSchema,
     success: lockSelfAnswerSuccessSchema,
-  },
-  updateInvitedRoundDraft: {
-    input: updateInvitedRoundDraftInputSchema,
-    success: updateInvitedRoundDraftSuccessSchema,
-  },
-  lockInvitedRound: {
-    input: lockInvitedRoundInputSchema,
-    success: lockInvitedRoundSuccessSchema,
   },
 } as const;
 

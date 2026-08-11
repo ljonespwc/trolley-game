@@ -60,35 +60,36 @@ test("a completed Pair is private, symmetric, evidence-backed, and recursive", a
   const recipient = await recipientContext.newPage();
   await signIn(recipient, `player5b-${stamp}@trolley.local`, "Jordan", invitePath);
   await recipient.getByRole("button", { name: "Accept and continue" }).click();
-  await recipient.getByRole("button", { name: "Start High Stakes" }).click();
-  for (let question = 1; question <= 10; question += 1) {
-    await recipient.locator('section[aria-labelledby="you-choice"] [data-semantic-option]').first().click();
-    await recipient.locator('section[aria-labelledby="subject-choice"] [data-semantic-option]').nth(question <= 7 ? 0 : 1).click();
-    if (question === 1) await recipient.getByRole("radio", { name: "Sure", exact: true }).check();
-    await recipient.getByRole("button", { name: "Lock both choices" }).click();
-    await recipient.getByRole("button", { name: question < 10 ? "Next combined round" : "See Pair result" }).click();
+  for (let index = 0; index < 4; index += 1) {
+    await recipient.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
   }
+  for (let question = 1; question <= 10; question += 1) {
+    await recipient.locator("[data-semantic-option]").first().click();
+    await recipient.getByRole("button", { name: "Lock it in" }).click();
+    await recipient.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" }).click();
+  }
+  await expect(recipient.getByRole("heading", { name: "Your ten decisions." })).toBeVisible();
+  await recipient.getByRole("link", { name: /See Your Comparison/ }).click();
 
   await expect(recipient).toHaveURL(/\/pair\/[0-9a-f-]{36}$/);
   await expect(recipient.getByRole("heading", { name: "Wait—you chose that?" })).toBeVisible();
-  await expect(recipient.getByText(/Jordan knew \d+ of 10/)).toBeVisible();
-  await expect(recipient.getByText(/You made the same choice on \d+ of 10/)).toBeVisible();
-  await expect(recipient.locator('ol[aria-label="Private Pair comparison"] > li')).toHaveCount(10);
-  await expect(recipient.getByRole("heading", { name: "What happened between your answers" })).toBeVisible();
+  await expect(recipient.getByText(/Same choice on \d+ of 10/)).toBeVisible();
+  await expect(recipient.locator('ol[aria-label="Private answer comparison"] > li')).toHaveCount(10);
+  await expect(recipient.getByText(/AI knew|predicted Alex|weighted contest/)).toHaveCount(0);
   const readyMail = await getMail(ownerEmail, /finished your Trolley challenge/);
   const readyCopy = `${readyMail.Text}\n${readyMail.HTML}`;
-  expect(readyCopy).toContain("private Friend vs AI result is ready");
-  expect(readyCopy).toContain("contains no answers, scores, or other Circle members");
-  expect(readyCopy).not.toMatch(/knew \d+ of 10|Surprise-weighted|You made the same choice/);
+  expect(readyCopy).toContain("Your comparison is ready");
+  expect(readyCopy).toContain("contains no answers or other invited friends");
+  expect(readyCopy).not.toMatch(/Friend vs AI|knew \d+ of 10|Surprise-weighted/);
   const pairPath = new URL(recipient.url()).pathname;
 
   await page.goto(pairPath);
   await expect(page.getByRole("heading", { name: "Wait—you chose that?" })).toBeVisible();
-  await expect(page.getByText(/Jordan knew \d+ of 10/)).toBeVisible();
-  await expect(page.locator('ol[aria-label="Private Pair comparison"] > li')).toHaveCount(10);
+  await expect(page.getByText(/Same choice on \d+ of 10/)).toBeVisible();
+  await expect(page.locator('ol[aria-label="Private answer comparison"] > li')).toHaveCount(10);
 
   await recipient.getByRole("checkbox", { name: /When you both finish/ }).check();
-  await recipient.getByRole("button", { name: "Challenge someone about you" }).click();
+  await recipient.getByRole("button", { name: "Compare with someone else" }).click();
   await expect(recipient).toHaveURL(/\/invite\/share\/[A-Za-z0-9_-]{43}$/);
   await expect(recipient.getByRole("button", { name: "Share link" })).toBeVisible();
   await expect(recipient.getByRole("button", { name: "Copy link" })).toBeVisible();

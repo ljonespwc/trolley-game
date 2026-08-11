@@ -59,8 +59,8 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 | M3C — Personal result and player comparisons | A player receives a complete no-share AI payoff with other-player context | M3B | Solo AI result, threshold-safe player splits, score-powered invitation prompt, and guest result pass |
 | M4A — Verified identity and guest claim | A guest can safely keep a run using passwordless email | M3C | Auth, claim, collision, cross-device, export identity, and privacy pass |
 | M4B — Invitations and token lifecycle | A verified player can invite one specific person safely with honest progress | M4A | Email/link creation, distinct delivery/share/lifecycle evidence, limits, races, and recovery pass |
-| M5A — Combined invited-round play | An invited player answers for self and predicts the subject without spoilers | M4B | Acceptance, reuse, one timer, atomic lock, confidence, and progressive reveals pass |
-| M5B — Mutual Pair result and recursive loop | Both people receive the same authorized contest result; the invitee can invite next | M5A | Pair scoring, mutual visibility, relational rules, and recursive invite pass |
+| M5A — Invited Personal AI play | An invited player gets the full Personal game for their own choices without inviter spoilers | M4B | Acceptance, warm-up reuse, AI checkpoints, exact-set reuse, Personal result, privacy, and completion pass |
+| M5B — Mutual Pair result and recursive loop | Both people receive the same private choice comparison; the invitee can invite next | M5A | Same/different comparison, mutual visibility, authorization, and recursive invite pass |
 | M6A — Circle invitation management | Owners manage independent one-person invitations and Pair results safely | M5B | Dashboard states, non-transitive membership, remove, and privacy pass |
 | M6B — Notifications, sharing, and measurement | Genuine new results create safe return and sharing loops that can be measured | M6A | Consolidated email, functional share paths, analytics, and admin controls pass |
 | M7A — Safety, security, and data rights | Abuse paths and personal-data controls are production-ready | M6B | Security, terms/privacy, export/deletion, retention, and abuse tests pass |
@@ -227,7 +227,7 @@ The critical path is:
 - Make earliest valid timer start and first valid lock win across retries and tabs.
 - Keep option-label pairs intact during randomization, count each canonical answer once within its set, and never reuse an answer across modes.
 
-**Explicit exclusions:** AI scoring, invited combined-round timing, and final result claims.
+**Explicit exclusions:** AI scoring, invitation routing, and final result claims.
 
 **Automated evidence:** Draft/final separation; unrestricted pre-lock revision; explicit-lock idempotency and concurrency; timer boundary tests; canonical-vote uniqueness; submission latency check.
 
@@ -274,7 +274,7 @@ The critical path is:
 - Implement timeout, invalid-output, partial-checkpoint, and provider-unavailable behavior without falsifying scores.
 - Add cost/completion telemetry and configurable model/provider controls.
 
-**Explicit exclusions:** Friend prediction scoring and free-form personality interpretation.
+**Explicit exclusions:** Pair scoring and free-form personality interpretation.
 
 **Automated evidence:** Schema validation; sealed-before-render proof; immutable-row test; replay/hash verification; cross-mode prompt-isolation test; provider failure matrix; call-count/cost test.
 
@@ -364,7 +364,7 @@ The critical path is:
 - Enforce email-address binding, atomic first eligible claim, self/duplicate prevention, three-live-link cap, and rolling invitation limits under concurrency.
 - Provide safe previews, mandatory mutual-visibility disclosure, interstitial confirmation, a native share sheet, and a clipboard fallback. Keep email as a separate invitation-creation path.
 - Store native-share completion and link copy as operational evidence only, without presenting either as invitation progress. Model email `queued/sent/delivered/bounced/complained` events separately from invitation lifecycle; never infer receipt, reading, acceptance, or reward from a copy/share action.
-- Advance `claimed` only on valid verified acceptance and `started` only when the first combined invited round becomes actionable. Build transactional invite/reminder delivery with retry safety, complaint/bounce handling, and no open tracking.
+- Advance `claimed` only on valid verified acceptance and `started` only when the first invited dilemma becomes actionable. Build transactional invite/reminder delivery with retry safety, complaint/bounce handling, and no open tracking.
 
 **Explicit exclusions:** Contact import, owner approval for a claim, public Circle URLs, and more than one system reminder.
 
@@ -374,50 +374,49 @@ The critical path is:
 
 **Exit:** Both invitation channels work safely and reveal no subject answer before the required choices lock.
 
-### M5A — Combined invited-round play
+### M5A — Invited Personal AI play
 
-**Goal:** Let an accepted member answer for self and predict the subject in ten clear, combined, spoiler-free rounds.
+**Goal:** Give an accepted member the complete Personal warm-up, AI-prediction, dilemma, reveal, and result experience for their own choices before Pair.
 
 **PRD authority:** Sections 7.2–7.3, 8.5–8.6, 9.7–9.7A, 10.3; FR-100 through FR-109; AIR-005; PR-010; Release Gates RG-07, RG-10, and RG-14.
 
 **Required work:**
 
-- Render one scenario once with `YOU` and `[NAME]` sections using the invitation's exact mode, content order, and versioned label pairs; use columns on desktop and stacked sections on mobile.
-- Persist both provisional selections as one resumable round draft. Allow either order and unrestricted revision while open.
-- Run one visible **Thinking time** counter from stable display of the complete round through the successful atomic lock; never label the duration as separate self or prediction time.
-- Enable **Lock both choices** only when both selections exist, then atomically commit the fresh canonical self answer, friend prediction, supplied optional confidence, and combined duration before revealing subject or AI evidence.
-- Offer skippable `Sure`/`Not sure` after a provisional prediction and before lock without adding a screen, timer, or blocking requirement.
-- Reuse prior same-version self answers with disclosure while always collecting fresh subject predictions; reuse no self answer from the other mode.
-- For reused self answers, show the self section read-only and use **Lock prediction** to atomically commit the new prediction, optional confidence, and combined duration.
-- Reveal the subject and original sealed AI prediction progressively only after both required choices lock.
+- Reuse the direct Personal state machine and components for the invitation's exact mode: current-bank warm-ups, checkpoint A, dilemmas and own-AI reveals, checkpoint B, and Personal result.
+- Persist one provisional self-choice as a resumable draft and allow unrestricted revision while open.
+- Run one visible **Thinking time** counter from stable display through the successful explicit lock.
+- Enable **Lock it in** only when a self-choice exists, then atomically commit the canonical answer and duration.
+- Keep the inviter's answers and all Pair evidence private throughout invited play. AI evidence shown during play belongs only to the invited player.
+- If the invited player already completed the exact question-set version, reuse all ten canonical self answers and open the Pair result immediately; never substitute another version or mode.
+- Reuse a completed current-bank warm-up profile; otherwise collect the four warm-ups once. Ensure invitation entry produces a normal Personal result and then offers the Pair result.
 
 **Explicit exclusions:** Group results and synchronous play.
 
-**Automated evidence:** No-spoiler authorization tests; draft/final separation; atomic first-lock-wins behavior; same-version reuse; new-version behavior; one shared timer; exact-label pairing; confidence optionality; reveal-order E2E.
+**Automated evidence:** No-spoiler authorization tests; shared warm-up/profile reuse; two sealed AI checkpoints; draft/final separation; atomic first-lock-wins behavior; exact-version reuse and immediate completion; one timer; exact-label pairing; invited Personal-result creation; full-game E2E.
 
-**Manual evidence:** First-time invitee, returning invitee, partially completed invitee, uncertain prediction, and failed-AI comparison journeys.
+**Manual evidence:** First-time invitee, returning invitee, partially completed invitee, and exact-set reuse journeys.
 
-**Exit:** An invitee completes ten valid combined rounds with one lock each, no premature answer access, and no duplicate player votes.
+**Exit:** An invitee completes or reuses the normal Personal AI experience, reaches their own result, and can open Pair with no premature inviter-answer access or duplicate player votes.
 
 ### M5B — Mutual Pair result and recursive invitation loop
 
-**Goal:** Give both participants the identical authorized Pair payoff and let the invited player immediately become a new subject.
+**Goal:** Give both participants the same authorized choice comparison and let the invited player immediately become a new subject.
 
 **PRD authority:** Sections 10.3, 11.2, 12.1, 13.1; FR-085, FR-111, FR-120 through FR-123; CR-001 through CR-004; PR-010, PR-015, PR-016.
 
 **Required work:**
 
-- Compute and display raw friend/AI counts, difficult-question subtotal, surprise-weighted winner, agreement count, confidence evidence, and deterministic relational observations.
-- Give the direct pair identical access to each other's ten self answers and the subject-prediction comparison after completion.
+- Compute and display the same-choice count, different-choice count, and both named choices for every dilemma.
+- Give the direct pair identical access to each other's ten self answers only after invitation completion.
 - Enforce pair-only authorization and stopping/unsee boundaries.
 - Add pair-result-ready state and route.
 - Offer the invited player a clear action to create their own same-mode challenge and Personal Circle plus the independent other-mode play/view action.
 
 **Explicit exclusions:** Relationship ratings, compatibility scores, group results, and public Pair URLs.
 
-**Automated evidence:** Pair result golden vectors; symmetric-access tests; unrelated-user denial; deterministic-observation tests; recursive-invite E2E.
+**Automated evidence:** Exact-set same/different assertions; symmetric-access tests; unrelated-user denial; recursive-invite E2E.
 
-**Manual evidence:** Subject and predictor compare identical evidence; removed/left member boundary; invitee starts a new outbound challenge.
+**Manual evidence:** Both participants compare identical evidence; removed/left member boundary; invitee starts a new outbound challenge.
 
 **Exit:** Both people receive the intended “Wait—you chose that?” payoff, and the social loop can continue without broadening data visibility.
 
@@ -432,7 +431,7 @@ The critical path is:
 - Implement subject-centered, non-transitive, non-merging membership and owner-only invitation states separately for each mode/question-set version.
 - Show channel-aware invitation identity, lifecycle, expiry, recovery actions, and one completed Pair-result link per friend.
 - Derive the activity summary from actual invitation states without a hard-coded denominator or group threshold.
-- Keep every invited friend’s identity, answers, predictions, and result hidden from other invited friends.
+- Keep every invited friend’s identity, answers, and result hidden from other invited friends.
 - Implement owner removal without affecting another independent Pair or de-identified player totals.
 - Remove aggregate Circle scoring, named-sharing consent, group thresholds, and Circle Insights routes.
 
@@ -452,7 +451,7 @@ The critical path is:
 
 **Required work:**
 
-- Send one deduplicated opt-out-able Pair-result-ready email when a predictor completes.
+- Send one deduplicated opt-out-able Pair-result-ready email when the invited friend completes.
 - Complete channel-specific invitation share templates with a clipboard fallback and operational action evidence that does not appear as invitation progress.
 - Instrument the required event taxonomy without raw invitation or authentication tokens and without email-open tracking.
 - Build core funnel, completion, AI, invitation-channel, social-loop, direct/combined timing-quality, and abuse dashboards/queries; keep delivery, share action, claim, start, and completion distinct.

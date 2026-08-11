@@ -19,8 +19,8 @@ Ledger.
 - Completed gameplay decision set incorporated in PRD v1.5:
   - Freely revisable provisional selections and one explicit same-screen lock.
   - One Thinking time counter that continues until commitment; no second timer or five-second change window.
-  - One combined invited round with both sections visible, one timer, and one atomic lock; reused self answers remain read-only.
-  - Optional Sure/Not sure confidence appears before the combined lock and never blocks it.
+  - Superseded by PRD v1.15: invited play keeps only the friend’s own choices, but uses the complete Personal warm-up, AI checkpoint, reveal, and result experience before Pair.
+  - Exact-version prior answers are reused automatically; ten matching answers open the Pair comparison immediately.
   - Complete single-player AI/Personal/Humanity payoff without sharing.
   - The actual AI score creates the friend challenge, with a score-free availability fallback.
   - Honest invitation progress separates email delivery and link-share actions from claimed, started, and completed lifecycle states.
@@ -37,7 +37,7 @@ Ledger.
 - Added the placeholder-only local-build boundary and deferred final art.
 - Replaced the prototype's first-selection/five-second mechanic across UI,
   timing, persistence, schema, recovery, and tests.
-- Added the combined invited-round contract, complete solo payoff,
+- Added the invited Personal AI contract, complete solo payoff,
   score-powered invitation, and evidence-honest invitation lifecycle.
 - Rechecked requirement coverage, terminology, journeys, data boundaries,
   tests, and release gates.

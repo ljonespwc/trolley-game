@@ -49,8 +49,8 @@ describe("complete solo result content", () => {
     const text = readableText(html);
     expect(text).toContain("High Stakes Your ten Trolley decisions.");
     expect(text).toContain("The AI predicted 7 of 10");
-    expect(html).toContain("Who knows you better than AI?");
-    expect(html).toContain("try to beat the AI’s 7-of-10 score");
+    expect(html).toContain("Compare choices with a friend.");
+    expect(html).toContain("When they finish, you can see exactly where your decisions matched.");
     expect(html).toContain("Invite a Friend");
     expect(text).toContain(set.dilemmas[0].scenario);
     expect(text).toContain("56% chose as you did (120 responses)");
@@ -69,11 +69,27 @@ describe("complete solo result content", () => {
     expect(html).not.toContain("href=\"#personal-result\"");
   });
 
-  it("uses score-free challenge copy when fewer than eight predictions are eligible", () => {
+  it("keeps the friend invitation focused on comparing choices when AI is unavailable", () => {
     const html = renderToStaticMarkup(<FactualResult answers={answers} modeSlug={set.slug} modeTitle={set.title} score={score(0)} />);
     expect(html).toContain("No eligible AI predictions were created for this run.");
-    expect(html).toContain("see how well they really know you");
+    expect(html).toContain("When they finish, you can see exactly where your decisions matched.");
     expect(html).not.toContain("try to beat the AI’s");
+  });
+
+  it("leads an invited player from their Personal result into the completed Pair comparison", () => {
+    const html = renderToStaticMarkup(<FactualResult
+      answers={answers}
+      modeSlug={set.slug}
+      modeTitle={set.title}
+      pairResult={{ href: "/pair/invitation-id", friendName: "Alex" }}
+      score={score(10)}
+      verified
+    />);
+
+    expect(html).toContain("Now compare with Alex.");
+    expect(html).toContain("See Your Comparison");
+    expect(html).toContain('href="/pair/invitation-id"');
+    expect(html).not.toContain("Invite a Friend");
   });
 
   it("opens an already completed other game instead of offering to start it again", () => {

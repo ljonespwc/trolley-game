@@ -1,5 +1,6 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -11,6 +12,7 @@ import { assertSameOrigin, getVerifiedUser } from "@/lib/auth/server";
 import { createGuestCredential, GUEST_COOKIE_NAME, GUEST_RETENTION_SECONDS } from "@/lib/guest/credential";
 import { resolveGuestCredential, startGuestRun, startGuestRunWithAccountProfile } from "@/lib/guest/data";
 import { getServerEnvironment } from "@/lib/env/config";
+import { sendPairResultReadyEmail } from "@/lib/email/result-ready";
 import { featureEnabled } from "@/lib/operations/controls";
 import { consumeRateLimit, requestFingerprint } from "@/lib/security/rate-limit";
 import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
@@ -187,7 +189,9 @@ export async function preparePredictionCheckpointAction(input: unknown): Promise
     current_position: number;
     entry_type: string;
   } | null;
-  if (!run || run.entry_type !== "direct") return { ok: false, code: "NOT_READY" };
+  if (!run || !["direct", "email_invitation", "claimable_link"].includes(run.entry_type)) {
+    return { ok: false, code: "NOT_READY" };
+  }
 
   const set = CONTENT_CATALOG.questionSets.find(
     (candidate) => QUESTION_SET_DATABASE_IDS[candidate.mode] === run.question_set_id,
@@ -321,5 +325,34 @@ export async function acknowledgeDirectRevealAction(input: unknown): Promise<Dil
   });
   if (error) return { ok: false, code: "INVALID_INPUT" };
   const row = (data as Array<{ run_finished: boolean }> | null)?.[0];
+  if (row?.run_finished) {
+    const presentation = await context.client.from("dilemma_presentations")
+      .select("play_run_id").eq("id", parsed.data.presentationId).single();
+    const run = presentation.data
+      ? await context.client.from("play_runs").select("source_invitation_id")
+        .eq("id", presentation.data.play_run_id).maybeSingle()
+      : null;
+    const invitationId = run?.data?.source_invitation_id as string | null | undefined;
+    const user = invitationId ? await getVerifiedUser() : null;
+    if (invitationId && user) {
+      try {
+        const profile = await requireData<{ display_name: string }>(context.client.from("profiles")
+          .select("display_name").eq("user_id", user.id).single());
+        await requireData(context.client.rpc("claim_guest_session", {
+          p_guest_session_id: context.guest.id,
+          p_user_id: user.id,
+          p_display_name: profile.display_name,
+          p_idempotency_key: randomUUID(),
+        }));
+        const prepared = await requireData<Array<{ invitation_completed: boolean }>>(context.client.rpc("prepare_invited_play", {
+          p_invitation_id: invitationId,
+          p_user_id: user.id,
+        }));
+        if (prepared[0]?.invitation_completed) await sendPairResultReadyEmail(invitationId);
+      } catch {
+        // The completed Personal result remains recoverable; the invitation page retries finalization.
+      }
+    }
+  }
   return row ? { ok: true, data: { runFinished: row.run_finished } } : { ok: false, code: "INVALID_INPUT" };
 }

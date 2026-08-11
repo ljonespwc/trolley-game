@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     default: "Trolley",
     template: "%s · Trolley",
   },
-  description: "Can someone who knows you predict you better than AI?",
+  description: "Make ten impossible Trolley decisions, then compare your choices with AI and friends.",
 };
 
 export default function RootLayout({

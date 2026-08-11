@@ -22,8 +22,8 @@ automatically to the next authorized milestone while its dependencies are satisf
 The goal is the complete product described by the PRD, not another Golden Three,
 gallery, thin prototype, or three-scenario approximation. Both High Stakes and
 Social Stakes must be implemented with their exact ten scenarios and shared warm-up
-contract. The complete direct, AI, Personal, Humanity, identity, invitation,
-combined invited-round, Pair, recursive invitation, Circle, consent, recovery, and
+contract. The complete direct, AI, Personal, player-comparison, identity, invitation,
+invited Personal AI play, Pair, recursive invitation, Circle, consent, recovery, and
 data-rights journeys must work locally.
 
 Before changing anything, verify that your working directory is:
