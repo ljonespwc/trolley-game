@@ -5,6 +5,7 @@ import { Clock } from "@phosphor-icons/react/dist/ssr/Clock";
 import { Fire } from "@phosphor-icons/react/dist/ssr/Fire";
 import { FloppyDisk } from "@phosphor-icons/react/dist/ssr/FloppyDisk";
 import { GameController } from "@phosphor-icons/react/dist/ssr/GameController";
+import { UsersThree } from "@phosphor-icons/react/dist/ssr/UsersThree";
 import { XCircle } from "@phosphor-icons/react/dist/ssr/XCircle";
 
 import { startGuestPlayAction } from "@/app/play/actions";
@@ -172,7 +173,7 @@ export function FactualResult({ answers, modeTitle, modeSlug, otherModeState = "
         <Link href={pairResult?.href ?? `/invite/new/${modeSlug}`}>{pairResult ? "See Your Comparison" : "Invite a Friend"} <ArrowRight aria-hidden="true" size={20} weight="bold" /></Link>
       </section>
 
-      <nav className={styles.personalResultActions} aria-label="Next steps">
+      <nav className={`${styles.personalResultActions} ${pairResult ? styles.personalResultActionsThree : ""}`} aria-label="Next steps">
         <Link href={saveHref}>
           <FloppyDisk aria-hidden="true" size={42} weight="duotone" />
           <span>
@@ -200,6 +201,15 @@ export function FactualResult({ answers, modeTitle, modeSlug, otherModeState = "
             </span>
           </Link>
         )}
+        {pairResult ? (
+          <Link href={`/invite/new/${modeSlug}`}>
+            <UsersThree aria-hidden="true" size={42} weight="duotone" />
+            <span>
+              <strong>Invite a Friend</strong>
+              <small>Start your own private comparison.</small>
+            </span>
+          </Link>
+        ) : null}
       </nav>
     </section>
   );

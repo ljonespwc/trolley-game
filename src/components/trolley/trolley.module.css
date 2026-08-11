@@ -3384,6 +3384,10 @@ button.homeModeCard {
   animation: result-next-steps-in 420ms 360ms ease-out both;
 }
 
+.personalResultActionsThree {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .personalResultActions > form {
   margin: 0;
 }

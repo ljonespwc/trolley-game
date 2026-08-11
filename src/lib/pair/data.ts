@@ -1,5 +1,7 @@
 import "server-only";
 
+import type { SupabaseClient } from "@supabase/supabase-js";
+
 import { CONTENT_CATALOG } from "@/content/catalog";
 import type { SemanticOption } from "@/content/types";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
@@ -11,6 +13,40 @@ export type PairRow = Readonly<{
   friendOption: SemanticOption;
   agreed: boolean;
 }>;
+
+export async function loadInviteePairResultLink(
+  userId: string,
+  questionSetId: string,
+  client: SupabaseClient = createServiceClient(),
+): Promise<{ href: string; friendName: string } | null> {
+  const invitations = await requireData<Array<{
+    id: string;
+    circle_id: string;
+    subject_user_id: string;
+  }>>(client.from("invitations")
+    .select("id,circle_id,subject_user_id,circles!inner(question_set_id)")
+    .eq("accepted_user_id", userId)
+    .eq("state", "completed")
+    .eq("circles.question_set_id", questionSetId)
+    .order("completed_at", { ascending: false })
+    .limit(20));
+  if (!invitations.length) return null;
+
+  const memberships = await requireData<Array<{ circle_id: string }>>(client.from("circle_memberships")
+    .select("circle_id")
+    .eq("user_id", userId)
+    .eq("status", "active")
+    .in("circle_id", invitations.map((invitation) => invitation.circle_id)));
+  const activeCircleIds = new Set(memberships.map((membership) => membership.circle_id));
+  const invitation = invitations.find((candidate) => activeCircleIds.has(candidate.circle_id));
+  if (!invitation) return null;
+
+  const profile = await requireData<{ display_name: string }>(client.from("profiles")
+    .select("display_name")
+    .eq("user_id", invitation.subject_user_id)
+    .single());
+  return { href: `/pair/${invitation.id}`, friendName: profile.display_name };
+}
 
 export async function loadPairResult(invitationId: string, userId: string) {
   const client = createServiceClient();

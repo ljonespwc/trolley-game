@@ -89,7 +89,9 @@ describe("complete solo result content", () => {
     expect(html).toContain("Now compare with Alex.");
     expect(html).toContain("See Your Comparison");
     expect(html).toContain('href="/pair/invitation-id"');
-    expect(html).not.toContain("Invite a Friend");
+    expect(html).toContain("Invite a Friend");
+    expect(html).toContain("Start your own private comparison.");
+    expect(html).toContain(`href="/invite/new/${set.slug}"`);
   });
 
   it("opens an already completed other game instead of offering to start it again", () => {

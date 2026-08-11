@@ -428,17 +428,38 @@ export async function loadVerifiedResultState(
 ): Promise<GuestPlayState> {
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
   if (!set) return { kind: "none" };
-  const run = await optionalData<{ id: string } | null>(client.from("play_runs").select("id")
+  const run = await optionalData<{
+    id: string;
+    status: string;
+    guest_session_id: string | null;
+  } | null>(client.from("play_runs").select("id,status,guest_session_id")
     .eq("user_id", userId).eq("question_set_id", QUESTION_SET_DATABASE_IDS[set.mode])
-    .eq("status", "completed").eq("aggregate_eligible", true).order("created_at").limit(1).maybeSingle());
+    .eq("current_position", 10).neq("status", "abandoned")
+    .eq("aggregate_eligible", true).order("created_at").limit(1).maybeSingle());
   if (!run) return { kind: "none" };
-  const [snapshot, responses] = await Promise.all([
-    optionalData<{ id: string } | null>(client.from("result_score_snapshots").select("id")
-      .eq("scope", "personal").eq("scope_id", run.id)
-      .eq("calculation_version", PERSONAL_SCORE_VERSION).maybeSingle()),
-    requireData<Array<{ id: string }>>(client.from("self_responses").select("id").eq("play_run_id", run.id)),
-  ]);
-  if (!snapshot || responses.length !== 10) return { kind: "none" };
+  const responses = await requireData<Array<{ id: string }>>(client.from("self_responses")
+    .select("id").eq("play_run_id", run.id));
+  if (responses.length !== 10) return { kind: "none" };
+
+  if (run.guest_session_id) {
+    if (run.status !== "completed") {
+      await requireData(client.rpc("complete_direct_run_without_ai", {
+        p_guest_session_id: run.guest_session_id,
+        p_play_run_id: run.id,
+      }));
+    }
+    await ensurePersonalManifest(client, run.guest_session_id, run.id);
+    return buildCompletedResult(client, setSlug, run.id, await ensurePersonalScore(
+      client,
+      run.guest_session_id,
+      run.id,
+    ));
+  }
+
+  const snapshot = await optionalData<{ id: string } | null>(client.from("result_score_snapshots").select("id")
+    .eq("scope", "personal").eq("scope_id", run.id)
+    .eq("calculation_version", PERSONAL_SCORE_VERSION).maybeSingle());
+  if (!snapshot || run.status !== "completed") return { kind: "none" };
   return buildCompletedResult(client, setSlug, run.id, await loadPersonalScore(client, run.id));
 }
 
