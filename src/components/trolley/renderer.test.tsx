@@ -35,7 +35,7 @@ describe("Trolley content renderers", () => {
     expect(focusedFlow).not.toContain("Leave game");
   });
 
-  it("renders the HS1 review image and keeps the other nineteen placeholders", () => {
+  it("renders three High Stakes review images and keeps the other seventeen placeholders", () => {
     const html = CONTENT_CATALOG.questionSets.flatMap((set) =>
       set.dilemmas.map((dilemma) => renderToStaticMarkup(
         <DilemmaRenderer dilemma={dilemma} mode={set.mode} />,
@@ -43,10 +43,12 @@ describe("Trolley content renderers", () => {
     );
 
     expect(html).toHaveLength(20);
-    expect(html.filter((markup) => markup.includes('data-asset-kind="placeholder"'))).toHaveLength(19);
-    expect(html.filter((markup) => markup.includes("Illustration in production"))).toHaveLength(19);
-    expect(html.filter((markup) => markup.includes('data-asset-kind="approved_image"'))).toHaveLength(1);
+    expect(html.filter((markup) => markup.includes('data-asset-kind="placeholder"'))).toHaveLength(17);
+    expect(html.filter((markup) => markup.includes("Illustration in production"))).toHaveLength(17);
+    expect(html.filter((markup) => markup.includes('data-asset-kind="approved_image"'))).toHaveLength(3);
     expect(html[0]).toContain("hs03-friend-five-1a-v1.png");
+    expect(html[1]).toContain("hs01-stranger-caused-2b-v2.png");
+    expect(html[2]).toContain("hs02-doctor-3a-v2.png");
   });
 
   it("labels each home mode from the saved run in this browser or account", () => {

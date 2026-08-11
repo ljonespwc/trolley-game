@@ -27,6 +27,38 @@ export const HIGH_STAKES_FRIEND_FIVE_REVIEW_ASSET: ApprovedScenarioAsset = {
   sha256: "2b6bcf88ab90e5cef31a1f24dc96025ad976682a65a2c6f16ed60d5d0e689a68",
 };
 
+export const HIGH_STAKES_STRANGER_CAUSED_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-hs01-stranger-caused-2b-v2",
+  src: "/assets/scenarios/review/hs01-stranger-caused-2b-v2.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A sparking red trolley approaches a waterfront track switch; five adults stand on the main track while a man holding bolt cutters stands on the branching track.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 455, y: 0, width: 941, height: 941 },
+  },
+  sha256: "d619272f991bba5fdb4286ef12475c2cf234a4c0d646494bafed535934e024c0",
+};
+
+export const HIGH_STAKES_DOCTOR_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-hs02-doctor-3a-v2",
+  src: "/assets/scenarios/review/hs02-doctor-3a-v2.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A surgeon holding a medical bag stands apart from three people on the severely listing deck of a damaged ferry beneath the Golden Gate Bridge.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 300, y: 0, width: 941, height: 941 },
+  },
+  sha256: "d3cf786171ae3a44b35dae54849b1c3bfb5044f93e9f5cbce9a68a7d0208451d",
+};
+
 const choice = (
   semanticOption: "A" | "B",
   shortLabel: string,
@@ -184,7 +216,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       B: choice("B", "Redirect it", "The person who caused the danger dies."),
     },
     dimensionTags: ["quantity", "responsibility", "punishment", "action/omission"],
-  }),
+  }, HIGH_STAKES_STRANGER_CAUSED_REVIEW_ASSET),
   dilemma("high_stakes", {
     id: "hs02_doctor_v1",
     order: 3,
@@ -204,7 +236,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["quantity", "future impact", "equality", "rescue"],
-  }),
+  }, HIGH_STAKES_DOCTOR_REVIEW_ASSET),
   dilemma("high_stakes", {
     id: "hs04_last_ventilator_v1",
     order: 4,

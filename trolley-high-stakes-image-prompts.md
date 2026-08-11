@@ -1,6 +1,6 @@
 # Trolley High Stakes Scenario Image Prompts
 
-**Status:** Review-only prompt exploration; no images generated or approved
+**Status:** Review prompt production; HS1 1A, revised HS2 2B, and revised HS3 3A are selected for local integration
 **Date:** August 11, 2026
 **Content source:** `src/content/catalog.ts`
 **Scope:** Three candidate scene prompts for each of the ten High Stakes dilemmas
@@ -39,9 +39,9 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > A runaway trolley descends toward five adults on a San Francisco street line. At the turnout, a lone man stands beside an open brake-control housing containing deliberately cut cables, discarded tools, and a removed safety component. The alternate rail runs directly past him while a brass switching console waits in the foreground. A dramatic Nob Hill streetscape, painted shop signs, overhead wires, rain-polished pavement, and red and cyan signal light establish a richly detailed moment of discovery.
 
-### Prompt 2B — The underground junction
+### Prompt 2B — The Embarcadero rail yard (selected revision)
 
-> Inside a vast underground transit junction beneath downtown San Francisco, a trolley races toward five maintenance visitors stranded farther along the main line. A lone man stands beside the alternate track near a forced-open equipment cabinet, severed brake linkage, and a heavy tool placed on the floor. Ceramic station tiles, old route lettering, glowing gauges, brass conduits, cyan electrical light, and amber service lamps turn the tunnel into a cinematic mechanical world.
+> At blue hour in a spare Embarcadero rail yard, a red trolley bears down on a clearly visible track switch from the single incoming line, sharp orange sparks flashing beneath the vehicle. Past the switch, five adults in ordinary city clothes stand together between the rails of the main waterfront track. A lone man stands between the rails of the alternate spur holding a pair of large bolt cutters at his side. One life-size brass turnout control sits near the bottom edge. Puddled rails, a brick warehouse, a few harbor lamps, low fog, and distant bay lights create a rich setting while leaving the branching track geometry and all six people unmistakably clear.
 
 ### Prompt 2C — The Dogpatch switchyard
 
@@ -51,9 +51,9 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > A sinking rescue ship has room to save only one group. On one side is one surgeon who could realistically save hundreds of people during the rest of their career. On the other are three strangers.
 
-### Prompt 3A — The sinking Bay ferry
+### Prompt 3A — The sinking Bay ferry (selected revision)
 
-> A damaged rescue ferry lists heavily in rough San Francisco Bay water beneath the Golden Gate Bridge. One surgeon in soaked civilian clothes holds a recognizable medical bag on one section of the failing deck; three adults wait together on another section at the same height and distance. A rescue launch has reached the ship with space for one group, its crew gathered around the final boarding cradle. Floodlights, red emergency paint, brass fittings, sea spray, and glowing fog create a heroic maritime scene.
+> A damaged ferry lists heavily in rough San Francisco Bay water beneath the Golden Gate Bridge. One surgeon in soaked civilian clothes holds a recognizable medical bag on one section of the failing deck; three adults wait together on another section at the same height and distance. The right side opens onto a natural continuation of the severely listing deck, broken railings, turbulent open water, sea spray, and glowing fog. The four consequential adults remain clearly separated and equally visible amid red emergency paint, worn steel, brass fittings, wet reflections, and dramatic storm light.
 
 ### Prompt 3B — The stormbound hospital ship
 

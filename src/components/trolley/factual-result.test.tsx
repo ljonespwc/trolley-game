@@ -61,9 +61,11 @@ describe("complete solo result content", () => {
     expect(html).toContain('value="social-stakes-v1"');
     expect(html).not.toContain('href="/play/social-stakes-v1"');
     expect(html).not.toContain("/humanity/");
-    expect((html.match(/data-asset-kind="placeholder"/g) ?? [])).toHaveLength(9);
-    expect((html.match(/data-asset-kind="approved_image"/g) ?? [])).toHaveLength(1);
+    expect((html.match(/data-asset-kind="placeholder"/g) ?? [])).toHaveLength(7);
+    expect((html.match(/data-asset-kind="approved_image"/g) ?? [])).toHaveLength(3);
     expect(html).toContain("hs03-friend-five-1a-v1.png");
+    expect(html).toContain("hs01-stranger-caused-2b-v2.png");
+    expect(html).toContain("hs02-doctor-3a-v2.png");
     expect(html).not.toContain("Question and full choices");
     expect(html).not.toContain("A few things you chose");
     expect(html).not.toContain("This factual trail is saved");

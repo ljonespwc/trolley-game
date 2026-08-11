@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   CONTENT_CATALOG,
+  HIGH_STAKES_DOCTOR_REVIEW_ASSET,
   HIGH_STAKES_FRIEND_FIVE_REVIEW_ASSET,
+  HIGH_STAKES_STRANGER_CAUSED_REVIEW_ASSET,
   PLACEHOLDER_VERSION,
   WARMUP_BANK_VERSION,
 } from "./catalog";
@@ -67,7 +69,7 @@ describe("Trolley V1 content catalog", () => {
     );
   });
 
-  it("keeps the warm-up bank shared while one review image replaces its draft placeholder", () => {
+  it("keeps the warm-up bank shared while three review images replace their draft placeholders", () => {
     expect(CONTENT_CATALOG.warmupBank.id).toBe(WARMUP_BANK_VERSION);
 
     const assets = CONTENT_CATALOG.questionSets.flatMap((set) =>
@@ -75,8 +77,10 @@ describe("Trolley V1 content catalog", () => {
     );
     expect(assets.filter(({ kind }) => kind === "approved_image")).toEqual([
       HIGH_STAKES_FRIEND_FIVE_REVIEW_ASSET,
+      HIGH_STAKES_STRANGER_CAUSED_REVIEW_ASSET,
+      HIGH_STAKES_DOCTOR_REVIEW_ASSET,
     ]);
-    expect(assets.filter(({ kind }) => kind === "placeholder")).toHaveLength(19);
+    expect(assets.filter(({ kind }) => kind === "placeholder")).toHaveLength(17);
 
     for (const set of CONTENT_CATALOG.questionSets) {
       expect(set.status).toBe("draft");
@@ -138,7 +142,7 @@ describe("Trolley V1 content catalog", () => {
       warmupBank:
         "fed1ed68f3ad4a3b595bb1a58e9ae3cbc4be9c480878fbab9ae18140b53b0eb7",
       highStakes:
-        "c38e5550c9f4ea353221e047c092cbfda97c69dc6ba7f4afb39da596f411fc78",
+        "1f9f33375218b963d99320538da864c2f54106afbe8f3da066cdaee99bc93f28",
       socialStakes:
         "3f43a387122e310af02e2d4d55e7250fb808e8f7c4a5ac1c61879a513169d967",
     });
