@@ -58,7 +58,7 @@ export default async function Home() {
           <div className={styles.homeHeroCopy}>
             <p className={styles.homeKicker}>The classic thought experiment</p>
             <h1 id="home-title">The Trolley Problem.<br /><em>Now it’s your move.</em></h1>
-            <p>A runaway trolley. Two tracks. No clean answer. Face the impossible, then see what AI predicted you’d do.</p>
+            <p>A runaway trolley. Two tracks. No clean answer. Make the call, then see what AI predicted you’d do.</p>
           </div>
         </section>
 
