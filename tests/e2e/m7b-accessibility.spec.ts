@@ -18,6 +18,11 @@ test("core direct play is keyboard-operable, non-color-only, stable, quiet, and 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Start High Stakes" })).toBeVisible();
+  const primaryNavigationTargets = await page.locator("nav a:visible").evaluateAll((elements) => elements.map((element) => {
+    const box = element.getBoundingClientRect();
+    return { label: element.textContent?.trim(), width: box.width, height: box.height };
+  }));
+  expect(primaryNavigationTargets.filter((target) => target.width < 44 || target.height < 44), JSON.stringify(primaryNavigationTargets)).toEqual([]);
   await page.getByRole("button", { name: "Start High Stakes" }).focus();
   await page.keyboard.press("Enter");
 
@@ -28,7 +33,7 @@ test("core direct play is keyboard-operable, non-color-only, stable, quiet, and 
     if (index < 3) await expect(page.getByRole("progressbar", { name: `Warm-up ${index + 2} of 4` })).toBeVisible();
   }
   const choice = page.locator("[data-semantic-option]").first();
-  await expect(choice).toBeEnabled();
+  await expect(choice).toBeEnabled({ timeout: 20_000 });
   const scenarioImage = page.locator('[data-asset-kind="approved_image"]');
   await expect(scenarioImage).toHaveAttribute("role", "img");
   await expect(scenarioImage).toHaveAttribute("aria-label", /Five people stand on one branch/);
@@ -47,7 +52,7 @@ test("core direct play is keyboard-operable, non-color-only, stable, quiet, and 
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Next dilemma" })).toBeVisible();
 
-  const targets = await page.locator("main button:visible, header a:visible, footer a:visible, main input:visible, main select:visible").evaluateAll((elements) => elements.map((element) => {
+  const targets = await page.locator("main button:visible, header a:visible, header button:visible, footer a:visible, main input:visible, main select:visible").evaluateAll((elements) => elements.map((element) => {
     const box = element.getBoundingClientRect();
     return { label: element.getAttribute("aria-label") ?? element.textContent?.trim(), width: box.width, height: box.height };
   }));

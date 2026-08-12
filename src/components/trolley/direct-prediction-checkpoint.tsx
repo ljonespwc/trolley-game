@@ -12,6 +12,7 @@ import {
   AiPredictionLockOverlay,
   type AiPredictionLockState,
 } from "./ai-prediction-lock-overlay";
+import { refreshRouteFromTop } from "./refresh-route-from-top";
 
 export function DirectPredictionCheckpoint({ runId }: { runId: string }) {
   const router = useRouter();
@@ -32,7 +33,7 @@ export function DirectPredictionCheckpoint({ runId }: { runId: string }) {
       const nextState = result.ok && result.status === "succeeded" ? "locked" : "unavailable";
       setState(nextState);
       await wait(nextState === "locked" ? AI_LOCK_COMPLETION_HOLD_MS : AI_LOCK_UNAVAILABLE_HOLD_MS);
-      if (active) router.refresh();
+      if (active) refreshRouteFromTop(() => router.refresh());
     }
 
     void lockPredictions();

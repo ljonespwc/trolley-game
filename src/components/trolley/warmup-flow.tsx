@@ -15,6 +15,7 @@ import {
   type AiPredictionLockState,
 } from "./ai-prediction-lock-overlay";
 import { useTrolleySound } from "./sound-controller";
+import { refreshRouteFromTop } from "./refresh-route-from-top";
 import styles from "./trolley.module.css";
 
 export function WarmupFlow({
@@ -72,7 +73,7 @@ export function WarmupFlow({
       } else {
         await wait(350);
       }
-      router.refresh();
+      refreshRouteFromTop(() => router.refresh());
     });
   }
 

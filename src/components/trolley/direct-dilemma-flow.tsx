@@ -13,6 +13,7 @@ import type { DilemmaDefinition, SemanticOption, TrolleyMode } from "@/content/t
 
 import { ChoicePair } from "./choice-pair";
 import { Progress } from "./progress";
+import { refreshRouteFromTop } from "./refresh-route-from-top";
 import {
   SCENARIO_ENTRANCE_DOOR_SOUND_DELAY_MS,
   SCENARIO_ENTRANCE_DURATION_MS,
@@ -277,7 +278,7 @@ export function DirectDilemmaFlow({
         return;
       }
       playSound("choice-locked");
-      router.refresh();
+      refreshRouteFromTop(() => router.refresh());
     });
   }
 

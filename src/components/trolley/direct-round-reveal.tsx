@@ -16,6 +16,7 @@ import {
 } from "./ai-prediction-lock-overlay";
 import { ScenarioHeader } from "./scenario-header";
 import { useTrolleySound } from "./sound-controller";
+import { refreshRouteFromTop } from "./refresh-route-from-top";
 import styles from "./trolley.module.css";
 
 export function DirectRoundReveal({
@@ -68,7 +69,7 @@ export function DirectRoundReveal({
         setAiLockState(nextState);
         await wait(nextState === "locked" ? AI_LOCK_COMPLETION_HOLD_MS : AI_LOCK_UNAVAILABLE_HOLD_MS);
       }
-      router.refresh();
+      refreshRouteFromTop(() => router.refresh());
     });
   }
 
