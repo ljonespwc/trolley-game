@@ -12,7 +12,6 @@ import type { DilemmaDefinition, SemanticOption, TrolleyMode } from "@/content/t
 
 import { ChoicePair } from "./choice-pair";
 import { Progress } from "./progress";
-import { resetRouteScroll } from "./refresh-route-from-top";
 import { ScenarioImagePreloader } from "./scenario-image-preloader";
 import {
   SCENARIO_ENTRANCE_DOOR_SOUND_DELAY_MS,
@@ -300,7 +299,6 @@ export function DirectDilemmaFlow({
         return;
       }
       playSound("progress-trolley");
-      resetRouteScroll();
     });
   }
 

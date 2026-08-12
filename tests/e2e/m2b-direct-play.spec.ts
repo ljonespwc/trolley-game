@@ -1,6 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+type ScrollProbeWindow = Window & {
+  __lockScrollCalls?: Array<{ dilemmaVisible: boolean; revealVisible: boolean }>;
+  __originalScrollTo?: typeof window.scrollTo;
+};
+
 async function expectViewportAtTop(page: Page) {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 }
@@ -18,6 +23,33 @@ async function placeControlBelowTop(page: Page, selector: Locator, requireScroll
     expect(scrollPosition.maximum).toBeGreaterThan(0);
     expect(scrollPosition.current).toBeGreaterThan(0);
   }
+}
+
+async function installLockScrollProbe(page: Page) {
+  await page.evaluate(() => {
+    const probe = window as ScrollProbeWindow;
+    probe.__lockScrollCalls = [];
+    probe.__originalScrollTo = window.scrollTo.bind(window);
+    window.scrollTo = ((first?: number | ScrollToOptions, second?: number) => {
+      probe.__lockScrollCalls?.push({
+        dilemmaVisible: Boolean(document.querySelector("[data-dilemma-id]")),
+        revealVisible: Boolean(document.querySelector("[data-ai-result]")),
+      });
+      if (typeof first === "object") probe.__originalScrollTo?.(first);
+      else probe.__originalScrollTo?.(first ?? 0, second ?? 0);
+    }) as typeof window.scrollTo;
+  });
+}
+
+async function readAndRestoreLockScrollProbe(page: Page) {
+  return page.evaluate(() => {
+    const probe = window as ScrollProbeWindow;
+    const calls = probe.__lockScrollCalls ?? [];
+    if (probe.__originalScrollTo) window.scrollTo = probe.__originalScrollTo;
+    delete probe.__lockScrollCalls;
+    delete probe.__originalScrollTo;
+    return calls;
+  });
 }
 
 async function enterDirectPlay(page: Page, title: string, verifyScrollReset = false) {
@@ -44,10 +76,16 @@ async function chooseAndLock(page: Page, question: number, verifyScrollReset = f
   await choices.first().click();
   await expect(lock).toBeEnabled();
   if (verifyScrollReset) await placeControlBelowTop(page, lock, true);
+  if (verifyScrollReset) await installLockScrollProbe(page);
   const startedAt = performance.now();
   await lock.click();
   await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
-  if (verifyScrollReset) await expectViewportAtTop(page);
+  if (verifyScrollReset) {
+    await expectViewportAtTop(page);
+    const scrollCalls = await readAndRestoreLockScrollProbe(page);
+    expect(scrollCalls.length).toBeGreaterThan(0);
+    expect(scrollCalls.every((call) => !call.dilemmaVisible && call.revealVisible)).toBe(true);
+  }
   const acknowledgementMs = performance.now() - startedAt;
   const continueButton = page.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" });
   if (verifyScrollReset) await placeControlBelowTop(page, continueButton, true);
@@ -57,6 +95,24 @@ async function chooseAndLock(page: Page, question: number, verifyScrollReset = f
   if (verifyScrollReset) await expectViewportAtTop(page);
   return acknowledgementMs;
 }
+
+test("lock scrolls only after the reveal mounts", async ({ page }) => {
+  test.setTimeout(45_000);
+  await enterDirectPlay(page, "High Stakes");
+
+  const lock = page.getByRole("button", { name: "Lock it in" });
+  await page.locator("[data-semantic-option]").first().click();
+  await expect(lock).toBeEnabled();
+  await placeControlBelowTop(page, lock, true);
+  await installLockScrollProbe(page);
+  await lock.click();
+  await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
+  await expectViewportAtTop(page);
+
+  const scrollCalls = await readAndRestoreLockScrollProbe(page);
+  expect(scrollCalls.length).toBeGreaterThan(0);
+  expect(scrollCalls.every((call) => !call.dilemmaVisible && call.revealVisible)).toBe(true);
+});
 
 test("desktop guest revises, resumes, times, and locks all ten High Stakes choices", async ({ page, context }, testInfo) => {
   test.setTimeout(90_000);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useLayoutEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
 import { acknowledgeDirectRevealAction } from "@/app/play/actions";
@@ -49,6 +49,10 @@ export function DirectRoundReveal({
   const chosenPercent = optionAPercent === null
     ? null
     : chosenOption === "A" ? optionAPercent : 100 - optionAPercent;
+
+  useLayoutEffect(() => {
+    resetRouteScroll();
+  }, []);
 
   useEffect(() => {
     startLoop("reveal-music");

@@ -9,12 +9,13 @@ type NavigationSection = "play" | "results" | "circle" | "account";
 const NAVIGATION_ITEMS: ReadonlyArray<{
   href: string;
   label: string;
+  mobileLabel: string;
   section: NavigationSection;
 }> = [
-  { href: "/", label: "Play", section: "play" },
-  { href: "/results", label: "Your Results", section: "results" },
-  { href: "/circles", label: "Your Friends", section: "circle" },
-  { href: "/account", label: "Account", section: "account" },
+  { href: "/", label: "Play", mobileLabel: "Trolley Game", section: "play" },
+  { href: "/results", label: "Your Results", mobileLabel: "Results", section: "results" },
+  { href: "/circles", label: "Your Friends", mobileLabel: "Friends", section: "circle" },
+  { href: "/account", label: "Account", mobileLabel: "Account", section: "account" },
 ];
 
 export function AppShell({
@@ -57,12 +58,15 @@ export function AppShell({
               const isCurrent = item.section === currentSection;
               return (
                 <Link
+                  aria-label={item.label}
                   aria-current={isCurrent ? "page" : undefined}
                   className={`${styles.primaryNavLink} ${isCurrent ? styles.primaryNavCurrent : ""}`}
+                  data-navigation-section={item.section}
                   href={item.href}
                   key={item.section}
                 >
-                  {item.label}
+                  <span className={styles.desktopNavigationLabel}>{item.label}</span>
+                  <span aria-hidden="true" className={styles.mobileNavigationLabel}>{item.mobileLabel}</span>
                 </Link>
               );
             })}
