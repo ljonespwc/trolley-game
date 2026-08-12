@@ -15,7 +15,7 @@ import { assignWarmups, hashWarmupAssignment, type WarmupAssignment } from "./as
 import { verifyGuestCredential } from "./credential";
 import { classifyGuestCredentialHint, type GuestCredentialHint } from "./recovery-hint";
 
-type GuestSession = Readonly<{ id: string; cookie_hash: string; expires_at: string; claimed_by_user_id: string | null }>;
+export type GuestSession = Readonly<{ id: string; cookie_hash: string; expires_at: string; claimed_by_user_id: string | null }>;
 
 export async function resolveGuestCredentialHint(
   credential: string | undefined,
@@ -274,6 +274,14 @@ export async function loadGuestPlayState(
 ): Promise<GuestPlayState> {
   const guest = await resolveGuestCredential(credential, client);
   if (!guest) return { kind: "none" };
+  return loadGuestPlayStateForGuest(guest, setSlug, client);
+}
+
+export async function loadGuestPlayStateForGuest(
+  guest: GuestSession,
+  setSlug: string,
+  client: SupabaseClient = createServiceClient(),
+): Promise<GuestPlayState> {
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
   if (!set) return { kind: "none" };
   const runResult = await client.from("play_runs").select("id,prediction_profile_id,status,current_position,created_at")

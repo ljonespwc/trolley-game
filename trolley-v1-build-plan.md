@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.10
-**Date:** August 11, 2026
+**Version:** 1.11
+**Date:** August 12, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.21](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.22](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---

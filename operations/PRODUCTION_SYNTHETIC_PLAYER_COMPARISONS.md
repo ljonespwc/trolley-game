@@ -25,12 +25,12 @@ production base-rate transition while active.
 ## Status
 
 ```bash
-TROLLEY_PROD_SERVICE_KEY="$(supabase projects api-keys --project-ref gqueivbfsnkcayaprdfm -o json | jq -er '.[] | select(.name == "service_role") | .api_key')"
+read -r SUPABASE_SERVICE_ROLE_KEY < <(supabase projects api-keys --project-ref gqueivbfsnkcayaprdfm -o json | jq -er '.[] | select(.name == "service_role") | .api_key')
+export SUPABASE_SERVICE_ROLE_KEY
 NEXT_PUBLIC_SUPABASE_URL=https://gqueivbfsnkcayaprdfm.supabase.co \
-SUPABASE_SERVICE_ROLE_KEY="$TROLLEY_PROD_SERVICE_KEY" \
 TROLLEY_PLAYER_RESULTS_PROJECT_REF=gqueivbfsnkcayaprdfm \
 node node_modules/tsx/dist/cli.mjs scripts/seed-player-results-demo.ts status
-unset TROLLEY_PROD_SERVICE_KEY
+unset SUPABASE_SERVICE_ROLE_KEY
 ```
 
 ## Deactivate
@@ -38,14 +38,14 @@ unset TROLLEY_PROD_SERVICE_KEY
 Use only with explicit production authorization.
 
 ```bash
-TROLLEY_PROD_SERVICE_KEY="$(supabase projects api-keys --project-ref gqueivbfsnkcayaprdfm -o json | jq -er '.[] | select(.name == "service_role") | .api_key')"
+read -r SUPABASE_SERVICE_ROLE_KEY < <(supabase projects api-keys --project-ref gqueivbfsnkcayaprdfm -o json | jq -er '.[] | select(.name == "service_role") | .api_key')
+export SUPABASE_SERVICE_ROLE_KEY
 NEXT_PUBLIC_SUPABASE_URL=https://gqueivbfsnkcayaprdfm.supabase.co \
-SUPABASE_SERVICE_ROLE_KEY="$TROLLEY_PROD_SERVICE_KEY" \
 TROLLEY_PLAYER_RESULTS_PROJECT_REF=gqueivbfsnkcayaprdfm \
 TROLLEY_PLAYER_RESULTS_CONFIRMATION=deactivate-production-synthetic-player-comparisons \
 TROLLEY_PLAYER_RESULTS_AUDIT_REASON="Authorized production deactivation reason" \
 node node_modules/tsx/dist/cli.mjs scripts/seed-player-results-demo.ts deactivate
-unset TROLLEY_PROD_SERVICE_KEY
+unset SUPABASE_SERVICE_ROLE_KEY
 ```
 
 ## Reactivate
@@ -53,12 +53,12 @@ unset TROLLEY_PROD_SERVICE_KEY
 Use only with explicit production authorization.
 
 ```bash
-TROLLEY_PROD_SERVICE_KEY="$(supabase projects api-keys --project-ref gqueivbfsnkcayaprdfm -o json | jq -er '.[] | select(.name == "service_role") | .api_key')"
+read -r SUPABASE_SERVICE_ROLE_KEY < <(supabase projects api-keys --project-ref gqueivbfsnkcayaprdfm -o json | jq -er '.[] | select(.name == "service_role") | .api_key')
+export SUPABASE_SERVICE_ROLE_KEY
 NEXT_PUBLIC_SUPABASE_URL=https://gqueivbfsnkcayaprdfm.supabase.co \
-SUPABASE_SERVICE_ROLE_KEY="$TROLLEY_PROD_SERVICE_KEY" \
 TROLLEY_PLAYER_RESULTS_PROJECT_REF=gqueivbfsnkcayaprdfm \
 TROLLEY_PLAYER_RESULTS_CONFIRMATION=seed-25-synthetic-players-per-mode-in-production \
 TROLLEY_PLAYER_RESULTS_AUDIT_REASON="Authorized production reactivation reason" \
 node node_modules/tsx/dist/cli.mjs scripts/seed-player-results-demo.ts seed
-unset TROLLEY_PROD_SERVICE_KEY
+unset SUPABASE_SERVICE_ROLE_KEY
 ```

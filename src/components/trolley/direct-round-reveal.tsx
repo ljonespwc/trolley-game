@@ -16,7 +16,7 @@ import {
 } from "./ai-prediction-lock-overlay";
 import { ScenarioHeader } from "./scenario-header";
 import { useTrolleySound } from "./sound-controller";
-import { refreshRouteFromTop } from "./refresh-route-from-top";
+import { refreshRouteFromTop, resetRouteScroll } from "./refresh-route-from-top";
 import { preparePredictionCheckpointUntilTerminal } from "./prepare-prediction-checkpoint";
 import styles from "./trolley.module.css";
 
@@ -57,7 +57,7 @@ export function DirectRoundReveal({
         return;
       }
       if (current < 10) playSound("next-dilemma");
-      if (minimumLockingTime) {
+      if (minimumLockingTime && result.data.checkpointRequired) {
         const checkpointResult = await preparePredictionCheckpointUntilTerminal(runId, "B");
         await minimumLockingTime;
         if (!checkpointResult.ok && checkpointResult.code === "SESSION_EXPIRED") {
@@ -68,8 +68,10 @@ export function DirectRoundReveal({
         const nextState = checkpointResult.ok && checkpointResult.status === "succeeded" ? "locked" : "unavailable";
         setAiLockState(nextState);
         await wait(nextState === "locked" ? AI_LOCK_COMPLETION_HOLD_MS : AI_LOCK_UNAVAILABLE_HOLD_MS);
+        refreshRouteFromTop(() => router.refresh());
+      } else {
+        resetRouteScroll();
       }
-      refreshRouteFromTop(() => router.refresh());
     });
   }
 

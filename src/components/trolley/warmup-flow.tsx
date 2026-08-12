@@ -15,7 +15,7 @@ import {
   type AiPredictionLockState,
 } from "./ai-prediction-lock-overlay";
 import { useTrolleySound } from "./sound-controller";
-import { refreshRouteFromTop } from "./refresh-route-from-top";
+import { refreshRouteFromTop, resetRouteScroll } from "./refresh-route-from-top";
 import { preparePredictionCheckpointUntilTerminal } from "./prepare-prediction-checkpoint";
 import styles from "./trolley.module.css";
 
@@ -42,6 +42,7 @@ export function WarmupFlow({
   function answer(semanticOption: SemanticOption) {
     playSound("warmup-answer");
     setError(null);
+    setAcknowledged(semanticOption);
     const isFinalWarmup = current === 4;
     const minimumLockingTime = isFinalWarmup ? wait(AI_LOCK_MINIMUM_MS) : null;
     if (isFinalWarmup) setAiLockState("locking");
@@ -54,11 +55,11 @@ export function WarmupFlow({
         idempotencyKey: crypto.randomUUID(),
       });
       if (!result.ok) {
+        setAcknowledged(null);
         setAiLockState(null);
         setError(result.code === "SESSION_EXPIRED" ? "This guest session expired. Start again." : "That answer was not saved. Try again.");
         return;
       }
-      setAcknowledged(semanticOption);
       if (result.completed && minimumLockingTime) {
         const checkpointResult = await preparePredictionCheckpointUntilTerminal(runId, "A");
         await minimumLockingTime;
@@ -70,10 +71,10 @@ export function WarmupFlow({
         const nextState = checkpointResult.ok && checkpointResult.status === "succeeded" ? "locked" : "unavailable";
         setAiLockState(nextState);
         await wait(nextState === "locked" ? AI_LOCK_COMPLETION_HOLD_MS : AI_LOCK_UNAVAILABLE_HOLD_MS);
+        refreshRouteFromTop(() => router.refresh());
       } else {
-        await wait(350);
+        resetRouteScroll();
       }
-      refreshRouteFromTop(() => router.refresh());
     });
   }
 

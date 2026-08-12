@@ -7,13 +7,13 @@ import {
   lockDilemmaAction,
   markDilemmaVisibleAction,
   setDilemmaTimerVisibilityAction,
-  updateDilemmaDraftAction,
 } from "@/app/play/actions";
 import type { DilemmaDefinition, SemanticOption, TrolleyMode } from "@/content/types";
 
 import { ChoicePair } from "./choice-pair";
 import { Progress } from "./progress";
-import { refreshRouteFromTop } from "./refresh-route-from-top";
+import { resetRouteScroll } from "./refresh-route-from-top";
+import { ScenarioImagePreloader } from "./scenario-image-preloader";
 import {
   SCENARIO_ENTRANCE_DOOR_SOUND_DELAY_MS,
   SCENARIO_ENTRANCE_DURATION_MS,
@@ -72,6 +72,7 @@ export function DirectDilemmaFlow({
   modeTitle,
   optionOrder,
   presentationId,
+  nextDilemma,
 }: {
   current: number;
   dilemma: DilemmaDefinition;
@@ -82,11 +83,11 @@ export function DirectDilemmaFlow({
   modeTitle: string;
   optionOrder: readonly [SemanticOption, SemanticOption];
   presentationId: string;
+  nextDilemma: DilemmaDefinition | null;
 }) {
   const router = useRouter();
   const { playSound, startLoop, stopLoop } = useTrolleySound();
   const [selected, setSelected] = useState<SemanticOption | null>(draftOption);
-  const [draftSaved, setDraftSaved] = useState(Boolean(draftOption));
   const [canonicalStart, setCanonicalStart] = useState(firstRenderedAt);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [timerReady, setTimerReady] = useState(false);
@@ -103,6 +104,7 @@ export function DirectDilemmaFlow({
   const activeBaseTimeRef = useRef(0);
   const timerRunningRef = useRef(false);
   const visibilitySyncRef = useRef<Promise<number | null>>(Promise.resolve(null));
+  const draftPersistenceRef = useRef<Promise<boolean>>(Promise.resolve(Boolean(draftOption)));
   const lastTickSecondRef = useRef<number | null>(null);
   const entranceVariant = firstRenderedAt ? null : SCENARIO_ENTRANCE_VARIANT;
 
@@ -229,35 +231,55 @@ export function DirectDilemmaFlow({
     if (selected === option) return;
     playSound(selected ? "selection-changed" : "option-selected");
     setSelected(option);
-    setDraftSaved(false);
     setStatus(`${dilemma.options[option].shortLabel} is selected provisionally. Saving…`);
     const nextSequence = sequenceRef.current + 1;
     sequenceRef.current = nextSequence;
-    void updateDilemmaDraftAction({
-      presentationId,
-      provisionalOption: option,
-      draftSequence: nextSequence,
-      draftVersion: "direct-draft-v1",
-      idempotencyKey: crypto.randomUUID(),
-    }).then((result) => {
+    const request = fetch("/api/play/draft", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        presentationId,
+        provisionalOption: option,
+        draftSequence: nextSequence,
+        draftVersion: "direct-draft-v1",
+        idempotencyKey: crypto.randomUUID(),
+      }),
+    }).then(async (response) => response.json() as Promise<{
+      ok: boolean;
+      code?: "INVALID_INPUT" | "SESSION_EXPIRED" | "ALREADY_LOCKED" | "STALE_DRAFT";
+      data?: { draftSequence: number };
+    }>).then((result) => {
+      if (nextSequence !== sequenceRef.current) return result.ok;
       if (result.ok) {
-        if (result.data.draftSequence === sequenceRef.current) {
-          setDraftSaved(true);
+        if (result.data?.draftSequence === nextSequence) {
           setStatus(`${dilemma.options[option].shortLabel} is selected provisionally. Saved.`);
         }
+        return true;
       } else if (result.code === "STALE_DRAFT" || result.code === "ALREADY_LOCKED") {
         router.refresh();
       } else {
         setStatus("That provisional choice did not save. Choose again or refresh to recover.");
       }
-    }).catch(() => setStatus("That provisional choice did not save. Choose again or refresh to recover."));
+      return false;
+    }).catch(() => {
+      setStatus("That provisional choice did not save. Choose again or refresh to recover.");
+      return false;
+    });
+    draftPersistenceRef.current = request;
   }
 
   function lockChoice() {
     if (!selected || !canonicalStart || !timerReady) return;
     startLockTransition(async () => {
       setStatus("Locking your choice…");
-      await visibilitySyncRef.current;
+      const [draftSaved] = await Promise.all([
+        draftPersistenceRef.current,
+        visibilitySyncRef.current,
+      ]);
+      if (!draftSaved) {
+        setStatus("Your provisional choice did not save. Choose again or refresh to recover.");
+        return;
+      }
       const displayedResponseMs = Math.round(readActiveElapsed());
       let result: Awaited<ReturnType<typeof lockDilemmaAction>>;
       try {
@@ -278,7 +300,7 @@ export function DirectDilemmaFlow({
         return;
       }
       playSound("choice-locked");
-      refreshRouteFromTop(() => router.refresh());
+      resetRouteScroll();
     });
   }
 
@@ -296,7 +318,7 @@ export function DirectDilemmaFlow({
           <ScenarioEntrance questionNumber={current} />
         ) : null}
         <div className={styles.directScenarioMedia}>
-          <ScenarioHeader asset={dilemma.asset} />
+          <ScenarioHeader asset={dilemma.asset} loading="eager" />
           <span className={`${styles.timer} ${styles.directTimer}`} data-tone={timerDisplay.tone}>
             <span>{timerDisplay.label}</span>
             <strong aria-hidden="true">{timerReady ? timerDisplay.value : "0:30"}</strong>
@@ -321,7 +343,7 @@ export function DirectDilemmaFlow({
             <p className={showStatus ? styles.draftStatus : styles.srOnly} aria-live="polite">{status}</p>
             <button
               className={styles.lockAction}
-              disabled={!selected || !draftSaved || !canonicalStart || !timerReady || isLocking}
+              disabled={!selected || !canonicalStart || !timerReady || isLocking}
               onClick={lockChoice}
               type="button"
             >
@@ -330,6 +352,7 @@ export function DirectDilemmaFlow({
           </div>
         </div>
       </article>
+      {nextDilemma ? <ScenarioImagePreloader asset={nextDilemma.asset} /> : null}
     </section>
   );
 }

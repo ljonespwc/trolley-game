@@ -12,8 +12,10 @@ import { WarmupFlow } from "@/components/trolley/warmup-flow";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
-import { loadGuestPlayState, loadLocalDemoResultState, loadVerifiedResultState, resolveGuestCredential, startGuestRunWithAccountProfile } from "@/lib/guest/data";
+import { loadGuestPlayStateForGuest, loadLocalDemoResultState, loadVerifiedResultState, resolveGuestCredential, startGuestRunWithAccountProfile } from "@/lib/guest/data";
 import { getVerifiedUser } from "@/lib/auth/server";
+import { hasSupabaseAuthCookie } from "@/lib/auth/session-recovery";
+import { getPublicEnvironment } from "@/lib/env/config";
 import { isPlayerResultsDemoRequest } from "@/lib/results/demo";
 import { directModeState, loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { loadInviteePairResultLink } from "@/lib/pair/data";
@@ -32,10 +34,16 @@ export default async function PlayPage({
   const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
   if (!set) notFound();
   const cookieStore = await cookies();
-  const user = await getVerifiedUser();
   const credential = cookieStore.get(GUEST_COOKIE_NAME)?.value;
-  const guest = await resolveGuestCredential(credential);
   const demoRequest = isPlayerResultsDemoRequest(demo, process.env.NODE_ENV);
+  const authCookiePresent = hasSupabaseAuthCookie(
+    cookieStore.getAll(),
+    getPublicEnvironment().NEXT_PUBLIC_SUPABASE_URL,
+  );
+  const [user, guest] = await Promise.all([
+    !demoRequest && authCookiePresent ? getVerifiedUser() : Promise.resolve(null),
+    !demoRequest ? resolveGuestCredential(credential) : Promise.resolve(null),
+  ]);
   if (!demoRequest && user && guest) {
     const service = createServiceClient();
     const existingRun = await optionalData<{ status: string } | null>(service.from("play_runs")
@@ -49,7 +57,7 @@ export default async function PlayPage({
     }
   }
   const [guestState, verifiedState] = await Promise.all([
-    !demoRequest && guest ? loadGuestPlayState(credential, setSlug) : null,
+    !demoRequest && guest ? loadGuestPlayStateForGuest(guest, setSlug) : null,
     !demoRequest && user ? loadVerifiedResultState(user.id, setSlug) : null,
   ]);
   const usingGuestState = Boolean(guestState && guestState.kind !== "none" && guestState.kind !== "eligible");
@@ -65,7 +73,7 @@ export default async function PlayPage({
       ? guestState!
       : verifiedState
         ? verifiedState
-        : guestState ?? await loadGuestPlayState(credential, setSlug);
+        : guestState ?? { kind: "none" as const };
 
   if (state.kind === "none" || state.kind === "eligible") {
     redirect("/");
@@ -113,6 +121,7 @@ export default async function PlayPage({
             modeTitle={set.title}
             optionOrder={state.optionOrder}
             presentationId={state.presentationId}
+            nextDilemma={set.dilemmas[state.current] ?? null}
           />
         </main>
       </AppShell>

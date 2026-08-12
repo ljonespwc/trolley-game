@@ -1,8 +1,10 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
+import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 
 import { CONTENT_CATALOG } from "@/content/catalog";
@@ -33,13 +35,6 @@ const visibleSchema = z.object({
 const timerVisibilitySchema = z.object({
   presentationId: z.uuid(),
   visible: z.boolean(),
-});
-const draftSchema = z.object({
-  presentationId: z.uuid(),
-  provisionalOption: z.enum(["A", "B"]),
-  draftSequence: z.int().positive(),
-  draftVersion: z.string().min(1).max(64),
-  idempotencyKey: z.uuid(),
 });
 const lockSchema = z.object({
   presentationId: z.uuid(),
@@ -108,10 +103,12 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
     p_question_set_id: QUESTION_SET_DATABASE_IDS[set.mode],
     p_entry_type: "direct" as const,
   };
-  await client.rpc("record_product_event", {
-    ...eventBase,
-    p_event_name: "mode_selected",
-    p_properties: { selected_mode: set.mode, journey: "direct", mode_order: run.profileReused ? "second" : "first" },
+  after(async () => {
+    await client.rpc("record_product_event", {
+      ...eventBase,
+      p_event_name: "mode_selected",
+      p_properties: { selected_mode: set.mode, journey: "direct", mode_order: run.profileReused ? "second" : "first" },
+    });
   });
   cookieStore.set(GUEST_COOKIE_NAME, credential!, {
     httpOnly: true,
@@ -147,21 +144,26 @@ export async function submitWarmupAction(input: unknown): Promise<WarmupActionRe
     p_idempotency_key: parsed.data.idempotencyKey,
   });
   if (error) return { ok: false, code: error.code === "23505" ? "CONFLICT" : "INVALID_INPUT" };
-  const run = await client.from("play_runs").select("question_set_id,entry_type").eq("id", parsed.data.runId).single();
-  if (run.data) await client.rpc("record_product_event", {
-    p_event_name: "warmup_answered",
-    p_user_id: null,
-    p_play_run_id: parsed.data.runId,
-    p_question_set_id: run.data.question_set_id,
-    p_entry_type: run.data.entry_type,
-    p_properties: {
-      question_id: parsed.data.questionId,
-      question_version: parsed.data.questionVersion,
-      semantic_option: parsed.data.semanticOption,
-    },
+  after(async () => {
+    const run = await client.from("play_runs").select("question_set_id,entry_type").eq("id", parsed.data.runId).single();
+    if (!run.data) return;
+    await client.rpc("record_product_event", {
+      p_event_name: "warmup_answered",
+      p_user_id: null,
+      p_play_run_id: parsed.data.runId,
+      p_question_set_id: run.data.question_set_id,
+      p_entry_type: run.data.entry_type,
+      p_properties: {
+        question_id: parsed.data.questionId,
+        question_version: parsed.data.questionVersion,
+        semantic_option: parsed.data.semanticOption,
+      },
+    });
   });
   const row = (data as Array<{ profile_completed: boolean }> | null)?.[0];
-  return { ok: true, completed: row?.profile_completed ?? false };
+  const completed = row?.profile_completed ?? false;
+  if (!completed) refresh();
+  return { ok: true, completed };
 }
 
 async function requireGuestForMutation() {
@@ -337,43 +339,6 @@ export async function setDilemmaTimerVisibilityAction(input: unknown): Promise<D
     : { ok: false, code: "INVALID_INPUT" };
 }
 
-export async function updateDilemmaDraftAction(input: unknown): Promise<DilemmaMutationResult<{
-  canonicalOption: "A" | "B";
-  draftSequence: number;
-  selectionChangeCount: number;
-}>> {
-  await assertSameOrigin();
-  const parsed = draftSchema.safeParse(input);
-  if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
-  const context = await requireGuestForMutation();
-  if (!context) return { ok: false, code: "SESSION_EXPIRED" };
-  try { await consumeRateLimit("answer_write", `${context.guest.id}:${parsed.data.presentationId}`, 300, 60 * 60, context.client); } catch { return { ok: false, code: "INVALID_INPUT" }; }
-  const { data, error } = await context.client.rpc("update_direct_answer_draft", {
-    p_guest_session_id: context.guest.id,
-    p_presentation_id: parsed.data.presentationId,
-    p_provisional_option: parsed.data.provisionalOption,
-    p_draft_sequence: parsed.data.draftSequence,
-    p_draft_version: parsed.data.draftVersion,
-    p_idempotency_key: parsed.data.idempotencyKey,
-  });
-  if (error) return { ok: false, code: error.message.includes("already locked") ? "ALREADY_LOCKED" : "INVALID_INPUT" };
-  const row = (data as Array<{
-    canonical_option: "A" | "B";
-    canonical_draft_sequence: number;
-    selection_change_count: number;
-    stale: boolean;
-  }> | null)?.[0];
-  if (!row) return { ok: false, code: "INVALID_INPUT" };
-  if (row.stale && row.canonical_draft_sequence !== parsed.data.draftSequence) {
-    return { ok: false, code: "STALE_DRAFT" };
-  }
-  return { ok: true, data: {
-    canonicalOption: row.canonical_option,
-    draftSequence: row.canonical_draft_sequence,
-    selectionChangeCount: row.selection_change_count,
-  } };
-}
-
 export async function lockDilemmaAction(input: unknown): Promise<DilemmaMutationResult<{
   currentPosition: number;
   runFinished: boolean;
@@ -395,6 +360,7 @@ export async function lockDilemmaAction(input: unknown): Promise<DilemmaMutation
   });
   if (error) return { ok: false, code: error.message.includes("already locked") ? "ALREADY_LOCKED" : "INVALID_INPUT" };
   const row = (data as Array<{ current_position: number; run_finished: boolean; response_ms: number | null }> | null)?.[0];
+  if (row) refresh();
   return row ? { ok: true, data: {
     currentPosition: row.current_position,
     runFinished: row.run_finished,
@@ -404,6 +370,7 @@ export async function lockDilemmaAction(input: unknown): Promise<DilemmaMutation
 
 export async function acknowledgeDirectRevealAction(input: unknown): Promise<DilemmaMutationResult<{
   runFinished: boolean;
+  checkpointRequired: boolean;
 }>> {
   await assertSameOrigin();
   const parsed = revealSchema.safeParse(input);
@@ -415,7 +382,7 @@ export async function acknowledgeDirectRevealAction(input: unknown): Promise<Dil
     p_presentation_id: parsed.data.presentationId,
   });
   if (error) return { ok: false, code: "INVALID_INPUT" };
-  const row = (data as Array<{ run_finished: boolean }> | null)?.[0];
+  const row = (data as Array<{ current_position: number; run_finished: boolean }> | null)?.[0];
   if (row?.run_finished) {
     const presentation = await context.client.from("dilemma_presentations")
       .select("play_run_id").eq("id", parsed.data.presentationId).single();
@@ -445,5 +412,9 @@ export async function acknowledgeDirectRevealAction(input: unknown): Promise<Dil
       }
     }
   }
-  return row ? { ok: true, data: { runFinished: row.run_finished } } : { ok: false, code: "INVALID_INPUT" };
+  const checkpointRequired = row?.current_position === 5;
+  if (row && !checkpointRequired) refresh();
+  return row
+    ? { ok: true, data: { runFinished: row.run_finished, checkpointRequired } }
+    : { ok: false, code: "INVALID_INPUT" };
 }

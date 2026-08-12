@@ -3,8 +3,8 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.21 (Your Friends player-facing language)
-**Date:** August 11, 2026
+**Version:** 1.22 (mobile interaction responsiveness)
+**Date:** August 12, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
 **Working tagline:** Can AI predict your choices?
@@ -40,6 +40,8 @@ Version 1.19 replaces the fixed-category support/report submission with a direct
 Version 1.20 adds one optional Gemini-written recap to each completed Personal result. After the factual score is available, the result briefly shows **AI comments on your choices**, generates one structured commentary from the current warm-up answers and ten selected choices, and saves it by completed run and prompt version. The prompt receives no name, email, identifiers, invitation data, decision timing, IP address, or user agent. It may lightly discuss the moral shape of choices made in this round, but it may not diagnose, assign a personality type or moral grade, or claim a fixed truth about the player. Failure never blocks or weakens the factual result.
 
 Version 1.21 replaces the player-facing **Your Circle** name with the clearer **Your Friends** across navigation, the two-mode invitation gateway, mode-specific invitation dashboards, support copy, Pair-result navigation, and metadata. Gateway cards use the concise action **Open**. Internal `/circles` and `/circle/[setSlug]` routes, Circle database entities, and privacy boundaries remain unchanged implementation details and are not presented as product terminology.
+
+Version 1.22 removes avoidable network-shaped pauses from active play. Warm-up taps acknowledge immediately and advance as soon as the canonical write succeeds; **Lock it in** becomes available as soon as a local provisional choice exists while its ordered server mutation still requires a matching saved draft before atomic commitment. Gameplay Server Actions return the next canonical route state in the same response where no AI checkpoint intervenes, non-critical analytics runs after the response, and the next approved scenario image may be prefetched. The deliberate 1.875-second dilemma entrance and its timer/music sequencing remain unchanged.
 
 Version 1.12 makes multiple invitations distinguishable without collecting new identity metadata. On the authenticated owner’s **Your Friends** screen, an email invitation shows the recipient address the owner entered; after acceptance, the verified player’s display name becomes the primary identity and the address remains secondary. A private link remains generically labeled until claimed, then shows the verified claimant’s display name. Other invited friends never see these addresses or identities.
 
@@ -378,7 +380,7 @@ Do not lead with a long product tutorial, a global counter without a verified so
 - One question at a time.
 - Two full-width choice cards.
 - No back navigation after submit.
-- A 300–500 ms acknowledgement transition; no correctness feedback.
+- Immediate local acknowledgement and canonical advance as soon as the answer write succeeds; no correctness feedback or artificial delay.
 - Copy: **“Give the AI four clues. It will lock its predictions before you choose.”**
 - The four questions are deterministically assigned from the bank for the run and stored with their versions.
 
@@ -492,7 +494,7 @@ It does not include aggregate insights, group scoring, thresholds, chat, presenc
 - `FR-039` Before commitment, the server may persist a player's provisional direct or invited selections only as resumable draft state. Draft state is mutable, does not count as an answer, vote, or prediction, and cannot unlock a reveal or result.
 - `FR-040` A player may commit exactly one final self answer per dilemma version in the active mode/question-set version.
 - `FR-041` Selecting a choice card creates or updates a provisional selection. The player may switch freely while the round remains open; the system records first selected option, final selected option, first-selection timing when valid, and selection-change count without surfacing a change limit or second timer.
-- `FR-042` A self answer becomes immutable only after the player presses the enabled explicit commitment action and the server accepts the lock. After lock it cannot be edited.
+- `FR-042` A self answer becomes immutable only after the player presses the explicit commitment action and the server accepts the lock. The action enables as soon as a local provisional choice exists; if its ordered draft write is still in flight, commitment waits for that write and succeeds only against the matching saved choice. After lock the answer cannot be edited.
 - `FR-043` The answer operation uses an idempotency key so retries cannot create duplicate votes.
 - `FR-044` A self answer counts once in global aggregates regardless of how many circles the user joins.
 - `FR-045` Guest answers count provisionally; suspicious or duplicate runs may be excluded by an explicit `aggregate_eligible` flag without deleting the user’s result.
@@ -576,7 +578,7 @@ It does not include aggregate insights, group scoring, thresholds, chat, presenc
 ### 9.7A Invited Personal play
 
 - `FR-104` An invited player uses the same Personal warm-up, AI checkpoint, dilemma, reveal, and result components as a direct player for the inherited exact question set.
-- `FR-105` The invited player may revise the provisional self choice freely while the dilemma is open. The lock remains disabled until that choice is saved.
+- `FR-105` The invited player may revise the provisional self choice freely while the dilemma is open. The lock enables immediately after a local choice exists, while the shared ordered mutation path still requires the matching saved draft before atomic commitment.
 - `FR-106` One successful lock atomically commits the invited player’s canonical self answer and decision duration. The first valid idempotent lock wins across retries or duplicate tabs.
 - `FR-107` Matching exact-version prior answers and a completed current-bank warm-up profile are reused without creating another player vote or repeating completed warm-ups.
 - `FR-108` AI predictions and reveals in invited play concern only the invited player. There is no task to predict the inviter, no confidence input from the friend, and no AI-versus-friend score.
@@ -1869,7 +1871,7 @@ and the stricter completed-player reproduction rate measured from invitation anc
 - `NFR-001` Landing page Largest Contentful Paint target: ≤2.5 seconds at the 75th percentile on representative mobile traffic.
 - `NFR-002` Interaction to Next Paint target: ≤200 ms at the 75th percentile for local UI transitions.
 - `NFR-003` Direct or invited Personal lock acknowledgement: p95 ≤500 ms excluding network outages and AI checkpoint preparation. Provisional draft acknowledgement may be asynchronous but must not delay local selection feedback.
-- `NFR-004` The scenario-header region reserves its responsive aspect ratio and causes no layout shift. Development placeholders require no image download. Once approved images exist, they are responsive, compressed, and lazy-loaded after the next required image.
+- `NFR-004` The scenario-header region reserves its responsive aspect ratio and causes no layout shift. Development placeholders require no image download. Approved images are responsive and compressed; the current required image loads eagerly on its dilemma screen, the next required image may be prefetched at low priority, and later images remain lazy-loaded.
 - `NFR-005` Initial JavaScript should exclude result visualizations, Circle management, and other code not needed for landing/first interaction.
 - `NFR-006` Aggregate queries use summary tables/views and do not scan raw response rows per page view.
 - `NFR-007` Personal result player comparisons read the summary table and aggregate refresh never blocks answer writes.

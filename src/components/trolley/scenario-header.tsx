@@ -17,7 +17,13 @@ function cropPosition(asset: ApprovedScenarioAsset, crop: ScenarioCrop) {
   return `${x.toFixed(2)}% ${y.toFixed(2)}%`;
 }
 
-export function ScenarioHeader({ asset }: { asset: ScenarioHeaderAsset }) {
+export function ScenarioHeader({
+  asset,
+  loading = "lazy",
+}: {
+  asset: ScenarioHeaderAsset;
+  loading?: "eager" | "lazy";
+}) {
   if (asset.kind === "approved_image") {
     const cropStyles = {
       "--scenario-crop-16-9": cropPosition(asset, asset.safeCrops["16:9"]),
@@ -38,7 +44,7 @@ export function ScenarioHeader({ asset }: { asset: ScenarioHeaderAsset }) {
           alt=""
           className={styles.scenarioImage}
           height={asset.height}
-          loading="lazy"
+          loading={loading}
           sizes="(max-width: 720px) calc(100vw - 2rem), 74rem"
           src={asset.src}
           width={asset.width}

@@ -14,7 +14,7 @@ import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { loadStoredResultCommentary } from "@/lib/ai/result-commentary";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
-import { loadGuestPlayState, loadVerifiedResultState, resolveGuestCredential } from "@/lib/guest/data";
+import { loadGuestPlayStateForGuest, loadVerifiedResultState, resolveGuestCredential } from "@/lib/guest/data";
 import { loadInvitationPreview } from "@/lib/invitations/data";
 import { directModeState, loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { createServiceClient } from "@/lib/supabase/service";
@@ -34,7 +34,7 @@ export default async function InvitedPlayPage({ params }: { params: Promise<{ to
   const credential = (await cookies()).get(GUEST_COOKIE_NAME)?.value;
   const guest = await resolveGuestCredential(credential, service);
   const [guestState, verifiedState] = await Promise.all([
-    guest ? loadGuestPlayState(credential, set.slug, service) : null,
+    guest ? loadGuestPlayStateForGuest(guest, set.slug, service) : null,
     loadVerifiedResultState(user.id, set.slug, service),
   ]);
   const guestHasActiveState = guestState && ["checkpoint", "warmup", "dilemma", "reveal"].includes(guestState.kind);
@@ -73,6 +73,7 @@ export default async function InvitedPlayPage({ params }: { params: Promise<{ to
       modeTitle={set.title}
       optionOrder={state.optionOrder}
       presentationId={state.presentationId}
+      nextDilemma={set.dilemmas[state.current] ?? null}
     /></main></AppShell>;
   }
   if (state.kind === "reveal") {

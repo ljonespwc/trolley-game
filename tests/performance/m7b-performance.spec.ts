@@ -33,7 +33,23 @@ test("mobile landing, initial code, local interaction, and lock acknowledgement 
   await page.getByRole("button", { name: "Start High Stakes" }).click();
   await expect(page.getByText("Warm-up 1 of 4", { exact: true })).toBeVisible();
   expect(performance.now() - transitionStart).toBeLessThan(1_000);
-  for (let index = 0; index < 4; index += 1) await page.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
+  const warmupSelectionTimes: number[] = [];
+  for (let index = 0; index < 4; index += 1) {
+    const answer = page.locator('[aria-label^="Choices for"]').getByRole("button").first();
+    const selectionMs = await answer.evaluate((element) => new Promise<number>((resolve, reject) => {
+      const startedAt = performance.now();
+      const timeout = window.setTimeout(() => reject(new Error("Warm-up feedback did not render.")), 1_000);
+      const observer = new MutationObserver(() => {
+        if (element.getAttribute("aria-pressed") !== "true") return;
+        window.clearTimeout(timeout);
+        observer.disconnect();
+        resolve(performance.now() - startedAt);
+      });
+      observer.observe(element, { attributes: true, attributeFilter: ["aria-pressed"] });
+      (element as HTMLButtonElement).click();
+    }));
+    warmupSelectionTimes.push(selectionMs);
+  }
 
   const selectionTimes: number[] = [];
   const lockTimes: number[] = [];
@@ -54,7 +70,7 @@ test("mobile landing, initial code, local interaction, and lock acknowledgement 
     }));
     await expect(choice).toHaveAttribute("aria-pressed", "true");
     selectionTimes.push(selectionMs);
-    await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
+    await expect(page.getByRole("button", { name: "Lock it in" })).toBeEnabled();
     const lockStart = performance.now();
     await page.getByRole("button", { name: "Lock it in" }).click();
     await expect(page.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" })).toBeVisible();
@@ -62,5 +78,6 @@ test("mobile landing, initial code, local interaction, and lock acknowledgement 
     await page.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" }).click();
   }
   expect(percentile(selectionTimes, 0.75), JSON.stringify(selectionTimes)).toBeLessThanOrEqual(200);
+  expect(percentile(warmupSelectionTimes, 0.75), JSON.stringify(warmupSelectionTimes)).toBeLessThanOrEqual(200);
   expect(percentile(lockTimes, 0.95), JSON.stringify(lockTimes)).toBeLessThanOrEqual(500);
 });

@@ -40,9 +40,9 @@ async function enterDirectPlay(page: Page, title: string, verifyScrollReset = fa
 async function chooseAndLock(page: Page, question: number, verifyScrollReset = false) {
   await expect(page.getByText(`Question ${question} of 10`, { exact: true }).first()).toBeVisible();
   const choices = page.locator('[data-semantic-option]');
-  await choices.first().click();
-  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
   const lock = page.getByRole("button", { name: "Lock it in" });
+  await choices.first().click();
+  await expect(lock).toBeEnabled();
   if (verifyScrollReset) await placeControlBelowTop(page, lock, true);
   const startedAt = performance.now();
   await lock.click();
@@ -67,10 +67,10 @@ test("desktop guest revises, resumes, times, and locks all ten High Stakes choic
   await expect(lock).toBeDisabled();
   const choices = page.locator('[data-semantic-option]');
   await choices.first().click();
-  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
-  await choices.nth(1).click();
-  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
   await expect(lock).toBeEnabled();
+  await choices.nth(1).click();
+  await expect(lock).toBeEnabled();
+  await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
 
   await page.waitForTimeout(2100);
   const beforeReload = await page.locator("[class*='timer'] strong").textContent();
