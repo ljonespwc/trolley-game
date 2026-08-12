@@ -10,7 +10,7 @@ Read these files completely before changing product behavior:
 4. `trolley-product-visual-assets.md` — visual-production direction
 5. `trolley-prd-build-handoff.md` — implementation and evidence protocol
 
-When Lance starts a complete local build using `trolley-full-build-kickoff.md`,
+When Lance starts a complete build using `trolley-full-build-kickoff.md`,
 read that file as the explicit authorization envelope for the named milestones.
 
 If these sources conflict, the PRD wins. Surface the conflict before changing
@@ -19,16 +19,26 @@ at its milestone exit. The full-build kickoff explicitly authorizes its listed
 milestones as one continuing sequence: checkpoint, verify, update the ledger,
 commit, and continue until the kickoff's stop condition is reached.
 
-## Local-first build boundary
+## Hosted-development boundary
 
-- The application is developed and tested locally until Lance explicitly
-  authorizes a hosted environment.
 - Do not create or link a Vercel project, Supabase Cloud project, GitHub remote,
   transactional-email sender, analytics project, or other cloud resource
   without explicit authorization.
-- Local Supabase is the intended database, authentication, storage, and email
-  environment. It runs through the Supabase CLI and a local Docker-compatible
-  runtime.
+- Normal development runs the Next.js application locally against the separate
+  hosted staging Supabase project and the staging Resend configuration. Do not
+  use production data, production database keys, or unrestricted production
+  email delivery for development.
+- Docker Desktop, local Supabase, and Mailpit are not workstation prerequisites.
+  The committed local-stack and pgTAP harness remains available only for an
+  explicitly chosen disposable verification runner; never point reset-based
+  tests at staging or production.
+- `.env.local` is ignored and contains hosted-staging service values, fresh
+  local-only application secrets, a recipient allowlist, and no production
+  database credentials. Vercel cannot pull sensitive values back in plaintext;
+  replace redacted values through the approved secret source.
+- Keep the Supabase CLI unlinked by default. Link an explicitly named
+  non-production project only for an authorized migration operation, then
+  unlink it again.
 - The complete-build authorization uses a real OpenAI or Gemini provider for
   playable AI predictions. Provider selection remains explicit and server-side,
   keys remain local, and live calls are kept to the PRD's bounded checkpoints.
