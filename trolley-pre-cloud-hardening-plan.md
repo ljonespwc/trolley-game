@@ -1,6 +1,6 @@
 # Trolley V1 Pre-Cloud Hardening and Hosted Staging Plan
 
-**Status:** Phases 1–6 complete locally; hosted staging not authorized
+**Status:** Production user-testing release is live; Phase 8 broad acceptance and the remaining Phase 9 release gates are still open
 **Created:** August 11, 2026
 **Purpose:** Preserve the agreed order for hardening the local V1, then proving it in hosted staging before any production launch.
 
@@ -310,14 +310,14 @@ This gate does not claim the separate comprehensive desktop/mobile pre-launch QA
 
 ### Database and environment
 
-- [ ] Prove staging can be recreated from committed migrations with no manual content repair.
-- [ ] Compare staging schema, migration history, content versions, and hashes with the local release snapshot.
-- [ ] Confirm no staging secret appears in browser bundles, responses, logs, or source control.
+- [x] Prove staging can be recreated from committed migrations with no manual content repair.
+- [x] Compare staging schema, migration history, content versions, and hashes with the local release snapshot.
+- [x] Confirm no staging secret appears in browser bundles, responses, logs, or source control.
 
 ### Auth and recovery
 
-- [ ] Create a fresh account through Supabase Auth OTP delivered by custom SMTP.
-- [ ] Verify scanner-safe confirmation, refresh, returning-player recovery, sign-out, and expired-session behavior on the Vercel domain.
+- [x] Create a fresh account through Supabase Auth OTP delivered by custom SMTP.
+- [x] Verify scanner-safe confirmation, refresh, returning-player recovery, sign-out, and expired-session behavior on the Vercel domain.
 
 ### Email
 
@@ -340,18 +340,49 @@ This gate does not claim the separate comprehensive desktop/mobile pre-launch QA
 - [ ] Prove feature controls can disable new play, invitations, and AI independently while preserving existing results.
 - [ ] Record staging deployment ID, database migration head, sender/domain state, known limitations, and rollback procedure.
 
+### Phase 8 partial evidence and human-test handoff — August 12, 2026
+
+- Staging deployment `dpl_DdPqyV6ghBM7Gt8FxzT61eFXEK3x` is Ready at `https://trolley-game-staging.vercel.app`; `/api/health` reported application and database health without sensitive detail.
+- Supabase staging project `umomcaglphficvjxzhyz` contains all 35 committed migrations through `20260811231000`. Hosted counts are two question sets, ten profile questions, twenty dilemmas, twenty profile mappings, and twenty dilemma mappings. The hosted High Stakes and Social Stakes hashes match the local release snapshot.
+- Client-asset and tracked-source secret scans passed. A separate scan of the hosted JavaScript and CSS assets found no private environment names or recognizable Supabase service-role, Resend, webhook, or AI credential material.
+- A fresh account completed the scanner-safe email OTP flow through custom SMTP. Session refresh, explicit sign-out, returning-player recovery, and expired-session redirection/recovery all passed on the staging domain.
+- Hosted Auth initially differed from the committed application contract. The Confirm sign-up template was replaced with the repository's scanner-safe OTP template, Confirm email was disabled to match `supabase/config.toml`, and email OTP length was changed from eight digits to the application's expected six. The flow passed after those corrections.
+- Exhaustive browser automation was stopped at Lance's request after infrastructure and auth verification. The unfinished email, gameplay, AI/concurrency, feature-control, and operational checks above remain open; Phase 8 is not complete and this is not a production GO record.
+
+#### Manual hosted acceptance checklist for Lance
+
+The production user-testing release is now available at `https://trolleygame.com`. Use this checklist there; this is still acceptance testing, not evidence that every release gate below has passed.
+
+- [ ] Complete High Stakes and Social Stakes from a fresh start through final results.
+- [ ] Refresh during warm-ups and dilemmas; close and reopen one saved game; confirm progress and completed results remain intact.
+- [ ] Create one email invitation and one private-link invitation; confirm the recipient, sender, and code/link are correct.
+- [ ] As the invitee, verify the OTP, finish the invited Personal run, and open the comparison-ready Pair result from both accounts.
+- [ ] Trigger one eligible reminder and confirm it cannot send twice; confirm result-ready and support-email behavior.
+- [ ] Exercise the core flow once on desktop and once on a real mobile browser, including account, recovery, support, privacy, and terms.
+- [ ] Record defects with the exact URL, account role, action, and observed result; avoid real personal or sensitive test data.
+
 ## 12. Phase 9 — Production preparation and release gate
 
 **Start condition:** Hosted staging evidence is current and Lance explicitly authorizes production resource creation and deployment planning.
 
-- [ ] Create production Supabase, Vercel, email, secrets, webhook, domain, and monitoring configuration separately from staging.
-- [ ] Apply migrations from empty or from the explicitly approved production baseline; never copy staging test data into production.
+- [x] Create separate production Supabase, Vercel environment, email/SMTP, secrets, webhook, and domain configuration. Monitoring beyond the existing health surface remains a separate open gate.
+- [x] Apply migrations to an empty production database without copying staging test data.
 - [ ] Re-run the relevant hosted acceptance checks with production-safe accounts and bounded sends.
 - [ ] Complete the separate production requirements for domains, SPF/DKIM/DMARC, backups/PITR, alert destinations, incident ownership, privacy/subprocessors/regions, legal review, and rollback.
 - [ ] Complete any still-required content/pilot/release gates from the PRD and build ledger.
 - [ ] Run the separately authorized comprehensive desktop/mobile pre-launch QA pass and required physical-browser/device coverage.
-- [ ] Replace the stale local RC decision with a release record tied to the exact production commit, migration head, content hashes, environment, and deployment IDs.
+- [x] Replace the stale local RC decision with a release record tied to the exact production commit, migration head, content hashes, environment, and deployment IDs.
 - [ ] Require an explicit final production GO decision. Staging success is not authorization to promote.
+
+### Production user-testing release record — August 12, 2026
+
+- Public domains: `https://trolleygame.com` and `https://www.trolleygame.com`; both returned HTTP 200 over HTTPS after DNS and certificate issuance. `https://trolleygame.com/api/health` reported application and database health.
+- Vercel: project `trolley-game`, production deployment `dpl_EZqvmsLtBoCLH5FSvCro9oK1UEUg`, source commit `abb325fea5bcbcdd3f9c7f9f7aaf727a69aeb433`, state Ready. The rollback target is that immutable deployment.
+- Supabase: production project `gqueivbfsnkcayaprdfm` in `us-west-1`, with all 35 committed migrations through `20260811231000`. No staging test data was copied.
+- Production content snapshot: High Stakes hash `d331d60276f22cc7fafd9857dac37f71a7a6d9443e349fc1db60bb171279acb7`; Social Stakes hash `f313e3fbd0dce2a18b3498e32f03238308dada1e61f0389def7ffd5100d73141`.
+- Auth and email: Supabase Auth uses the committed six-digit scanner-safe OTP template through custom Resend SMTP. Application email uses the temporary approved sender `Trolley <trolley@send.sweatreceipts.com>`. The signed Resend webhook is enabled at `https://trolleygame.com/api/webhooks/resend` for the configured delivery-state events.
+- Domain routing: GoDaddy apex DNS points to Vercel and `www` uses Vercel's CNAME target. Vercel manages the certificate and automatic renewal.
+- Scope caveat: this release makes production available for Lance's hands-on user testing. The unchecked Phase 8 email/gameplay/AI/operations cases and the unchecked Phase 9 production, legal, monitoring, comprehensive device-QA, and final-GO gates remain open; this record does not silently mark them complete.
 
 ## 13. How to resume this plan
 
