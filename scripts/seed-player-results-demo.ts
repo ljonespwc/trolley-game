@@ -16,20 +16,15 @@ import {
   playerResultsDemoRunId,
   type PlayerResultsDemoSetSlug,
 } from "../src/lib/results/demo";
-
-type Command = "seed" | "status" | "cleanup";
+import {
+  authorizePlayerResultsDemoTarget,
+  type PlayerResultsDemoCommand,
+} from "../src/lib/results/demo-target";
 
 function required(name: string): string {
   const value = process.env[name];
-  if (!value) throw new Error(`${name} is required for the local Personal results review seed.`);
+  if (!value) throw new Error(`${name} is required for the Personal results review seed.`);
   return value;
-}
-
-function requireLocalSupabase(url: string): void {
-  const hostname = new URL(url).hostname;
-  if (!["127.0.0.1", "localhost", "::1"].includes(hostname)) {
-    throw new Error(`Refusing to seed a non-local Supabase host: ${hostname}`);
-  }
 }
 
 async function expectSuccess<T>(
@@ -46,9 +41,9 @@ function chunks<T>(items: readonly T[], size: number): T[][] {
   return result;
 }
 
-const command = (process.argv[2] ?? "seed") as Command;
-if (!(["seed", "status", "cleanup"] as const).includes(command)) {
-  throw new Error("Usage: pnpm demo:results [seed|status|cleanup] [high-stakes-v1|social-stakes-v1]");
+const command = (process.argv[2] ?? "seed") as PlayerResultsDemoCommand;
+if (!(["seed", "status", "deactivate", "cleanup"] as const).includes(command)) {
+  throw new Error("Usage: pnpm demo:results [seed|status|deactivate] [high-stakes-v1|social-stakes-v1]");
 }
 const requestedSetSlug = process.argv[3];
 if (requestedSetSlug && !PLAYER_RESULTS_DEMO_SET_SLUGS.includes(requestedSetSlug as PlayerResultsDemoSetSlug)) {
@@ -56,7 +51,18 @@ if (requestedSetSlug && !PLAYER_RESULTS_DEMO_SET_SLUGS.includes(requestedSetSlug
 }
 
 const supabaseUrl = required("NEXT_PUBLIC_SUPABASE_URL");
-requireLocalSupabase(supabaseUrl);
+const target = authorizePlayerResultsDemoTarget({
+  command,
+  confirmation: process.env.TROLLEY_PLAYER_RESULTS_CONFIRMATION,
+  declaredProjectRef: process.env.TROLLEY_PLAYER_RESULTS_PROJECT_REF,
+  supabaseUrl,
+});
+const productionAuditReason = target.kind === "production" && command !== "status"
+  ? required("TROLLEY_PLAYER_RESULTS_AUDIT_REASON").trim()
+  : null;
+if (productionAuditReason !== null && productionAuditReason.length < 12) {
+  throw new Error("TROLLEY_PLAYER_RESULTS_AUDIT_REASON must be specific.");
+}
 const client = createClient(supabaseUrl, required("SUPABASE_SERVICE_ROLE_KEY"), {
   auth: { persistSession: false, autoRefreshToken: false },
 });
@@ -100,6 +106,24 @@ async function setDemoEligibility(database: SupabaseClient, eligible: boolean, r
       .in("play_run_id", runChunk).neq("aggregate_eligible", eligible));
     await expectSuccess(database.from("play_runs").update({ aggregate_eligible: eligible }).in("id", runChunk));
   }
+}
+
+async function removeSyntheticAnalyticsEvents(database: SupabaseClient, runIds: readonly string[]): Promise<void> {
+  for (const runChunk of chunks(runIds, 80)) {
+    await expectSuccess(database.from("analytics_events").delete().in("play_run_id", runChunk));
+  }
+}
+
+async function recordProductionAudit(action: "seed" | "deactivate"): Promise<void> {
+  if (target.kind !== "production") return;
+  if (productionAuditReason === null) throw new Error("Production audit reason is unavailable.");
+  await expectSuccess(client.from("admin_audit_events").insert({
+    actor_user_id: process.env.TROLLEY_ADMIN_ACTOR_ID || null,
+    action: action === "seed" ? "seed_synthetic_player_comparisons" : "deactivate_synthetic_player_comparisons",
+    target_type: "question_sets",
+    target_id: selectedDemoSets.map((config) => config.setSlug).join(","),
+    reason: productionAuditReason,
+  }));
 }
 
 async function seedPersonalPredictions(
@@ -186,7 +210,7 @@ async function seedSet(config: (typeof demoSets)[number], expiresAt: string): Pr
     await expectSuccess(client.from("self_responses").upsert(responseChunk, { onConflict: "id", ignoreDuplicates: true }));
   }
   await setDemoEligibility(client, true, runs.map((run) => run.id));
-  await seedPersonalPredictions(client, config);
+  if (target.kind === "local") await seedPersonalPredictions(client, config);
   console.log(`Seeded ${PLAYER_RESULTS_DEMO_PLAYER_COUNT} durable synthetic ${config.set.title} review players and ${responses.length} locked answers.`);
   return responses.length;
 }
@@ -197,8 +221,12 @@ async function seed(): Promise<void> {
   await setDemoEligibility(client, false, existingRunIds);
   const expiresAt = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
   for (const config of selectedDemoSets) await seedSet(config, expiresAt);
+  const seededRunIds = selectedDemoSets.flatMap((config) => demoRunIdList(config.setSlug));
+  if (target.kind === "production") await removeSyntheticAnalyticsEvents(client, seededRunIds);
+  await recordProductionAudit("seed");
   await status();
   for (const config of selectedDemoSets) {
+    if (target.kind === "production") continue;
     console.log(`Open http://127.0.0.1:3000/play/${config.setSlug}?demo=1`);
   }
 }
@@ -230,14 +258,16 @@ async function status(): Promise<void> {
   }
 }
 
-async function cleanup(): Promise<void> {
+async function deactivate(): Promise<void> {
   const runIds = (await Promise.all(selectedDemoSets.map((config) =>
     existingDemoRunIds(client, config.setSlug)))).flat();
   await setDemoEligibility(client, false, runIds);
-  console.log(`Removed ${runIds.length} synthetic review runs from player comparisons. Immutable rows remain locally and can be reactivated.`);
+  if (target.kind === "production") await removeSyntheticAnalyticsEvents(client, runIds);
+  await recordProductionAudit("deactivate");
+  console.log(`Deactivated ${runIds.length} synthetic review runs. Immutable rows remain and can be reactivated by the guarded seed command.`);
   await status();
 }
 
 if (command === "seed") await seed();
 if (command === "status") await status();
-if (command === "cleanup") await cleanup();
+if (command === "deactivate" || command === "cleanup") await deactivate();
