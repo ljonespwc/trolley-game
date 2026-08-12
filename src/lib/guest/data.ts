@@ -189,6 +189,7 @@ export type GuestPlayState =
       aiCorrect: boolean | null;
       runningAiCorrect: number;
       runningAiEligible: number;
+      playerComparison: PlayerComparison | null;
     }
   | {
       kind: "result";
@@ -316,7 +317,7 @@ export async function loadGuestPlayStateForGuest(
         .is("reveal_acknowledged_at", null)
         .maybeSingle());
       if (pending) {
-        const [response, prediction, allResponses, allPredictions] = await Promise.all([
+        const [response, prediction, allResponses, allPredictions, comparisons] = await Promise.all([
           requireData<{ final_option: SemanticOption; response_ms: number | null }>(client.from("self_responses")
             .select("final_option,response_ms").eq("play_run_id", run.id)
             .eq("dilemma_id", pending.dilemma_id).eq("dilemma_version", pending.dilemma_version).single()),
@@ -328,6 +329,7 @@ export async function loadGuestPlayStateForGuest(
             .select("dilemma_id,final_option").eq("play_run_id", run.id)),
           requireData<Array<{ dilemma_id: string; predicted_option: SemanticOption | null; eligible: boolean }>>(client.from("ai_predictions")
             .select("dilemma_id,predicted_option,eligible").eq("play_run_id", run.id)),
+          loadPlayerComparisons(client, setSlug),
         ]);
         const eligiblePrediction = prediction?.eligible ? prediction.predicted_option : null;
         const actualById = new Map(allResponses.map((item) => [item.dilemma_id, item.final_option]));
@@ -343,6 +345,7 @@ export async function loadGuestPlayStateForGuest(
           aiCorrect: eligiblePrediction ? eligiblePrediction === response.final_option : null,
           runningAiCorrect: correctSoFar,
           runningAiEligible: eligibleSoFar.length,
+          playerComparison: comparisons.get(`${pending.dilemma_id}:${pending.dilemma_version}`) ?? null,
         };
       }
     }

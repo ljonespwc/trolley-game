@@ -14,7 +14,6 @@ import {
   AiPredictionLockOverlay,
   type AiPredictionLockState,
 } from "./ai-prediction-lock-overlay";
-import { ScenarioHeader } from "./scenario-header";
 import { useTrolleySound } from "./sound-controller";
 import { refreshRouteFromTop, resetRouteScroll } from "./refresh-route-from-top";
 import { preparePredictionCheckpointUntilTerminal } from "./prepare-prediction-checkpoint";
@@ -22,7 +21,7 @@ import styles from "./trolley.module.css";
 
 export function DirectRoundReveal({
   current, dilemma, chosenOption, aiPrediction, aiConfidence, aiCorrect,
-  modeTitle, presentationId, runId,
+  modeTitle, playerComparison, presentationId, runId,
 }: {
   current: number;
   dilemma: DilemmaDefinition;
@@ -31,6 +30,11 @@ export function DirectRoundReveal({
   aiConfidence: "low" | "medium" | "high" | null;
   aiCorrect: boolean | null;
   modeTitle: string;
+  playerComparison: Readonly<{
+    optionACount: number;
+    optionBCount: number;
+    eligibleCount: number;
+  }> | null;
   presentationId: string;
   runId: string;
 }) {
@@ -39,6 +43,12 @@ export function DirectRoundReveal({
   const [status, setStatus] = useState("");
   const [pending, startTransition] = useTransition();
   const [aiLockState, setAiLockState] = useState<AiPredictionLockState | null>(null);
+  const optionAPercent = playerComparison
+    ? Math.round((playerComparison.optionACount / playerComparison.eligibleCount) * 100)
+    : null;
+  const chosenPercent = optionAPercent === null
+    ? null
+    : chosenOption === "A" ? optionAPercent : 100 - optionAPercent;
 
   useEffect(() => {
     startLoop("reveal-music");
@@ -81,21 +91,24 @@ export function DirectRoundReveal({
       <article className={styles.directReveal}>
         <div className={styles.directRevealHero}>
           <header className={styles.directRevealChoice}>
-            <h1 aria-label={`You chose ${dilemma.options[chosenOption].shortLabel}.`} id="reveal-title">
-              <span className={styles.directRevealPrefix}>You chose</span>
-              <span className={styles.directRevealAnswer}>{dilemma.options[chosenOption].shortLabel}</span>
+            <p className={styles.directRevealPrefix}>You chose</p>
+            <h1
+              aria-label={`You chose ${dilemma.options[chosenOption].shortLabel}.`}
+              className={styles.directRevealAnswer}
+              id="reveal-title"
+            >
+              {dilemma.options[chosenOption].shortLabel}
             </h1>
             <p className={styles.directRevealOutcome}>{dilemma.options[chosenOption].fullLabel}</p>
           </header>
 
-          <div className={styles.directRevealMedia}>
-            {/* Reveal art deliberately shares the scenario screen's single dilemma.asset source. */}
-            <ScenarioHeader asset={dilemma.asset} />
-          </div>
-        </div>
-
-        <div className={styles.directRevealLower}>
-          <section className={styles.directRevealPrediction} aria-labelledby="ai-prediction-title">
+          <section
+            className={`${styles.directRevealPrediction} ${aiCorrect === true
+              ? styles.directRevealPredictionRight
+              : aiCorrect === false ? styles.directRevealPredictionWrong : styles.directRevealPredictionUnavailable}`}
+            aria-labelledby="ai-prediction-title"
+            data-ai-result={aiCorrect === true ? "right" : aiCorrect === false ? "wrong" : "unavailable"}
+          >
             <p className={styles.directRevealPredictionLabel}>AI prediction</p>
             {aiPrediction && aiConfidence ? (
               <>
@@ -111,6 +124,26 @@ export function DirectRoundReveal({
                 <p>The AI couldn’t lock a prediction for this round.</p>
                 <p>This question is excluded from the accuracy score.</p>
               </>
+            )}
+          </section>
+        </div>
+
+        <div className={styles.directRevealLower}>
+          <section className={styles.directRevealPlayers} aria-labelledby="player-vote-title">
+            <p className={styles.directRevealPlayersLabel}>Other players</p>
+            {playerComparison && chosenPercent !== null ? (
+              <div className={styles.directRevealPlayersResult}>
+                <strong id="player-vote-title">{chosenPercent}%</strong>
+                <p>
+                  chose as you did
+                  <span>({new Intl.NumberFormat("en-US").format(playerComparison.eligibleCount)} responses)</span>
+                </p>
+              </div>
+            ) : (
+              <div className={styles.directRevealPlayersPending}>
+                <strong id="player-vote-title">Not enough answers yet</strong>
+                <p>Player comparisons appear after 20 people finish this set.</p>
+              </div>
             )}
           </section>
 

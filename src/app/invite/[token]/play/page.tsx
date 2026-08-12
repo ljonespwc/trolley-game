@@ -85,6 +85,7 @@ export default async function InvitedPlayPage({ params }: { params: Promise<{ to
       current={state.current}
       dilemma={state.dilemma}
       modeTitle={set.title}
+      playerComparison={state.playerComparison}
       presentationId={state.presentationId}
       runId={state.runId}
     /></main></AppShell>;

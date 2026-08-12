@@ -140,6 +140,7 @@ export default async function PlayPage({
             current={state.current}
             dilemma={state.dilemma}
             modeTitle={set.title}
+            playerComparison={state.playerComparison}
             presentationId={state.presentationId}
             runId={state.runId}
           />
