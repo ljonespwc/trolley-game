@@ -57,10 +57,10 @@ const target = authorizePlayerResultsDemoTarget({
   declaredProjectRef: process.env.TROLLEY_PLAYER_RESULTS_PROJECT_REF,
   supabaseUrl,
 });
-const productionAuditReason = target.kind === "production" && command !== "status"
+const hostedAuditReason = target.kind !== "local" && command !== "status"
   ? required("TROLLEY_PLAYER_RESULTS_AUDIT_REASON").trim()
   : null;
-if (productionAuditReason !== null && productionAuditReason.length < 12) {
+if (hostedAuditReason !== null && hostedAuditReason.length < 12) {
   throw new Error("TROLLEY_PLAYER_RESULTS_AUDIT_REASON must be specific.");
 }
 const client = createClient(supabaseUrl, required("SUPABASE_SERVICE_ROLE_KEY"), {
@@ -114,15 +114,15 @@ async function removeSyntheticAnalyticsEvents(database: SupabaseClient, runIds: 
   }
 }
 
-async function recordProductionAudit(action: "seed" | "deactivate"): Promise<void> {
-  if (target.kind !== "production") return;
-  if (productionAuditReason === null) throw new Error("Production audit reason is unavailable.");
+async function recordHostedAudit(action: "seed" | "deactivate"): Promise<void> {
+  if (target.kind === "local") return;
+  if (hostedAuditReason === null) throw new Error("Hosted audit reason is unavailable.");
   await expectSuccess(client.from("admin_audit_events").insert({
     actor_user_id: process.env.TROLLEY_ADMIN_ACTOR_ID || null,
     action: action === "seed" ? "seed_synthetic_player_comparisons" : "deactivate_synthetic_player_comparisons",
     target_type: "question_sets",
     target_id: selectedDemoSets.map((config) => config.setSlug).join(","),
-    reason: productionAuditReason,
+    reason: hostedAuditReason,
   }));
 }
 
@@ -219,14 +219,16 @@ async function seed(): Promise<void> {
   const existingRunIds = (await Promise.all(selectedDemoSets.map((config) =>
     existingDemoRunIds(client, config.setSlug)))).flat();
   await setDemoEligibility(client, false, existingRunIds);
-  const expiresAt = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+  const expiresAt = target.kind === "local"
+    ? new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()
+    : "2099-12-31T23:59:59.000Z";
   for (const config of selectedDemoSets) await seedSet(config, expiresAt);
   const seededRunIds = selectedDemoSets.flatMap((config) => demoRunIdList(config.setSlug));
-  if (target.kind === "production") await removeSyntheticAnalyticsEvents(client, seededRunIds);
-  await recordProductionAudit("seed");
+  if (target.kind !== "local") await removeSyntheticAnalyticsEvents(client, seededRunIds);
+  await recordHostedAudit("seed");
   await status();
   for (const config of selectedDemoSets) {
-    if (target.kind === "production") continue;
+    if (target.kind !== "local") continue;
     console.log(`Open http://127.0.0.1:3000/play/${config.setSlug}?demo=1`);
   }
 }
@@ -262,8 +264,8 @@ async function deactivate(): Promise<void> {
   const runIds = (await Promise.all(selectedDemoSets.map((config) =>
     existingDemoRunIds(client, config.setSlug)))).flat();
   await setDemoEligibility(client, false, runIds);
-  if (target.kind === "production") await removeSyntheticAnalyticsEvents(client, runIds);
-  await recordProductionAudit("deactivate");
+  if (target.kind !== "local") await removeSyntheticAnalyticsEvents(client, runIds);
+  await recordHostedAudit("deactivate");
   console.log(`Deactivated ${runIds.length} synthetic review runs. Immutable rows remain and can be reactivated by the guarded seed command.`);
   await status();
 }
