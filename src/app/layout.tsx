@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 
 import { SoundControllerProvider } from "@/components/trolley/sound-controller";
 
@@ -20,7 +21,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body><SoundControllerProvider>{children}</SoundControllerProvider></body>
+      <body>
+        <SoundControllerProvider>{children}</SoundControllerProvider>
+        <Analytics />
+      </body>
     </html>
   );
 }
