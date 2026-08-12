@@ -25,7 +25,7 @@ Fine-grained art direction is deliberately unresolved. `trolley-product-visual-a
 
 - Every one of the twenty dilemmas uses the same polished coded 16:9 placeholder component.
 - The placeholder carries only development-safe mode/question identity and reserves the final art region without implying an outcome.
-- The three existing files in `public/assets/scenarios/` are reference/archive material and are not wired into the canonical sets.
+- Earlier scenario-image experiments remain outside the production application repository and are not wired into the canonical sets.
 - No final scenario art is generated, selected, or treated as required by an implementation milestone.
 - Option-order randomization never changes the placeholder.
 - Final art production, alt text, responsive crops, semantic review, and visual pilot remain public-release gates.

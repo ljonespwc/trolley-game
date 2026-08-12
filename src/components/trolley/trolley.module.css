@@ -174,7 +174,6 @@
 }
 
 .eyebrow,
-.modeTag,
 .productionMarker {
   margin: 0;
   font-size: 0.72rem;
@@ -189,14 +188,9 @@
 
 .primaryNavLink:focus-visible,
 .exitGameLink:focus-visible,
-.choiceCard:focus-visible,
-.otherModeLink:focus-visible {
+.choiceCard:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
-}
-
-.modeTag {
-  color: var(--paper-200);
 }
 
 .homePage {
@@ -850,57 +844,6 @@ button.homeModeCard {
   line-height: 0.8;
 }
 
-.dilemmaTopline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem clamp(1rem, 3vw, 1.75rem) 0;
-  color: var(--paper-300);
-  font-size: 0.78rem;
-  font-weight: 850;
-}
-
-.decisionGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(1.25rem, 4vw, 3rem);
-  padding: clamp(1.25rem, 4vw, 2.25rem);
-}
-
-.scenarioCopy h3,
-.scenarioCopy h1,
-.choicePanel h4,
-.choicePanel h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  letter-spacing: -0.035em;
-}
-
-.scenarioCopy h3,
-.scenarioCopy h1 {
-  font-size: clamp(1.8rem, 4vw, 3rem);
-}
-
-.scenarioCopy p {
-  margin: 1rem 0 0;
-  color: var(--paper-200);
-  font-size: 1.03rem;
-  line-height: 1.62;
-}
-
-.promptRow {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.choicePanel h4,
-.choicePanel h2 {
-  font-size: 1.35rem;
-}
-
 .timer {
   display: grid;
   justify-items: end;
@@ -981,36 +924,6 @@ button.homeModeCard {
   color: var(--paper-300);
   font-size: 0.74rem;
   line-height: 1.4;
-}
-
-.resultShell {
-  display: grid;
-  min-height: 13rem;
-  align-content: space-between;
-  border: 1px solid var(--line-subtle);
-  border-radius: 1.25rem;
-  padding: 1.4rem;
-  background: var(--surface-900);
-}
-
-.resultShell h3 {
-  margin: 0.5rem 0 0;
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  letter-spacing: -0.04em;
-}
-
-.resultShell p {
-  margin: 0;
-  color: var(--paper-300);
-}
-
-.otherModeLink {
-  display: inline-flex;
-  margin-top: 1.5rem;
-  color: var(--paper-50);
-  font-weight: 850;
-  text-underline-offset: 0.25rem;
 }
 
 .centeredPanel,
@@ -4642,7 +4555,6 @@ button.homeModeCard {
     justify-content: center;
   }
 
-  .decisionGrid,
   .inviteAuth,
   .challengeLanding,
   .invitationComposer,
@@ -4701,10 +4613,6 @@ button.homeModeCard {
 
   .circleProgress {
     grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .promptRow {
     align-items: start;
   }
 
@@ -4924,14 +4832,6 @@ button.homeModeCard {
 
   .dilemma {
     border-radius: 1rem;
-  }
-
-  .decisionGrid {
-    padding: 1rem;
-  }
-
-  .dilemmaTopline {
-    padding-inline: 1rem;
   }
 
   .choiceCard {

@@ -1048,7 +1048,7 @@ V1 contains two complete ten-question modes. They use the same mechanics, warm-u
 | High Stakes | **Lives are on the line.** Death, sacrifice, survival—and ten choices with no clean escape. | Death, medical emergencies, and mortal danger | `high-stakes-v1` |
 | Social Stakes | **Relationships are on the line.** Secrets, loyalty, money, ambition—and ten choices worth comparing afterward. | **No death. Still impossible.** | `social-stakes-v1` |
 
-Final scenario illustration style is unresolved. The real local build must therefore render all twenty scenarios with a deliberate 16:9 placeholder component that preserves layout, loading, focus order, title, and mode context without depicting an outcome or being represented as final art. The three files currently under `public/assets/scenarios/` are reference/archive material only and are not authoritative launch assets or required by either set.
+Final scenario illustration style is unresolved. The real local build must therefore render all twenty scenarios with a deliberate 16:9 placeholder component that preserves layout, loading, focus order, title, and mode context without depicting an outcome or being represented as final art. Earlier scenario-image experiments remain outside the production application repository and are not authoritative launch assets or required by either set.
 
 For every dilemma below, the blockquote is the exact `scenario`. In each option bullet, the phrase before the colon is the exact action-first `shortLabel`; the sentence after it is the exact factual `fullLabel`. Initial choice cards render both levels. All observation rules report literal choices or enumerated comparisons and never infer character, diagnosis, morality, or relationship quality.
 

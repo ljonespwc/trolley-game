@@ -18,7 +18,7 @@ The implementation agent must:
 - Use one polished coded 16:9 placeholder component in the large scenario-header region.
 - Use the same placeholder system for every dilemma rather than assigning provisional illustrations selectively.
 - Preserve the final asset interface so approved art can later replace placeholders without rewriting the question screen or gameplay state.
-- Treat the three existing files under `public/assets/scenarios/` as reference/archive material only.
+- Keep earlier scenario-image experiments outside the production application repository.
 - Leave scenario illustration generation, selection, cropping, alt text, and final visual-semantic approval out of the authorized local build.
 
 This is a deliberate production boundary, not permission to make the product visually careless. The screen hierarchy, typography, surfaces, timing, motion, states, and results should still feel finished and enjoyable.

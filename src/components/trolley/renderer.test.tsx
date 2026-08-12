@@ -4,11 +4,10 @@ import { describe, expect, it } from "vitest";
 import { CONTENT_CATALOG } from "@/content/catalog";
 
 import { AppShell } from "./app-shell";
-import { DilemmaRenderer } from "./dilemma-renderer";
+import { ChoicePair } from "./choice-pair";
 import { ModeSelector } from "./mode-selector";
 import { PrivateLinkShare } from "./private-link-share";
 import { Progress } from "./progress";
-import { ResultShell } from "./result-shell";
 import { ScenarioHeader } from "./scenario-header";
 
 describe("Trolley content renderers", () => {
@@ -38,7 +37,7 @@ describe("Trolley content renderers", () => {
   it("renders all twenty selected scenario images", () => {
     const html = CONTENT_CATALOG.questionSets.flatMap((set) =>
       set.dilemmas.map((dilemma) => renderToStaticMarkup(
-        <DilemmaRenderer dilemma={dilemma} mode={set.mode} />,
+        <ScenarioHeader asset={dilemma.asset} />,
       )),
     );
 
@@ -91,7 +90,7 @@ describe("Trolley content renderers", () => {
   it("keeps each semantic short/full label pair intact when display order changes", () => {
     const dilemma = CONTENT_CATALOG.questionSets[0].dilemmas[0];
     const reversed = renderToStaticMarkup(
-      <DilemmaRenderer dilemma={dilemma} mode="high_stakes" optionOrder={["B", "A"]} />,
+      <ChoicePair optionOrder={["B", "A"]} options={dilemma.options} />,
     );
 
     const bName = `${dilemma.options.B.shortLabel}. ${dilemma.options.B.fullLabel}`;
@@ -104,7 +103,7 @@ describe("Trolley content renderers", () => {
   it("gives every choice button an accessible name containing both label levels", () => {
     for (const set of CONTENT_CATALOG.questionSets) {
       for (const dilemma of set.dilemmas) {
-        const html = renderToStaticMarkup(<DilemmaRenderer dilemma={dilemma} mode={set.mode} />);
+        const html = renderToStaticMarkup(<ChoicePair optionOrder={["A", "B"]} options={dilemma.options} />);
         for (const option of ["A", "B"] as const) {
           const accessibleName = `${dilemma.options[option].shortLabel}. ${dilemma.options[option].fullLabel}`
             .replaceAll("'", "&#x27;")
@@ -117,12 +116,9 @@ describe("Trolley content renderers", () => {
     }
   });
 
-  it("uses factual progress and mode-labeled result primitives", () => {
+  it("uses factual progress primitives", () => {
     const progress = renderToStaticMarkup(<Progress current={2} kind="Warm-up" modeTitle="Social Stakes" total={4} />);
     const questionProgress = renderToStaticMarkup(<Progress animateMarker current={2} kind="Question" modeTitle="Social Stakes" total={10} />);
-    const result = renderToStaticMarkup(
-      <ResultShell mode="social_stakes" state="below_threshold" title="Players" />,
-    );
     expect(progress).toContain("Warm-up 2 of 4");
     expect(progress).toContain("Social Stakes");
     expect(progress).not.toContain(">50%</span>");
@@ -131,8 +127,6 @@ describe("Trolley content renderers", () => {
     expect(questionProgress).toContain('data-progress-marker="trolley"');
     expect(questionProgress).toContain('aria-hidden="true"');
     expect(questionProgress).toContain('%2Fassets%2Fui%2Ftrolley-progress.png');
-    expect(result).toContain("Social Stakes");
-    expect(result).toContain("Not enough answers yet.");
   });
 
   it("keeps private-link sharing focused on native share and copy", () => {
