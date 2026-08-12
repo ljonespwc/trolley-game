@@ -4,6 +4,7 @@ import Image from "next/image";
 import { startGuestPlayAction } from "@/app/play/actions";
 import type { QuestionSetManifest } from "@/content/types";
 
+import { ModeCardLinkStatus, ModeCardSubmitButton } from "./mode-card-pending";
 import styles from "./trolley.module.css";
 
 type ModeProgress = Readonly<{
@@ -75,13 +76,14 @@ export function ModeSelector({
         return progress ? (
           <Link className={cardClassName} href={`/play/${set.slug}`} key={set.slug}>
             {cardContents}
+            <ModeCardLinkStatus />
           </Link>
         ) : (
           <form action={startGuestPlayAction} className={styles.homeModeForm} key={set.slug}>
             <input name="setSlug" type="hidden" value={set.slug} />
-            <button aria-label={`Start ${set.title}`} className={cardClassName} type="submit">
+            <ModeCardSubmitButton accessibleLabel={`Start ${set.title}`} className={cardClassName}>
               {cardContents}
-            </button>
+            </ModeCardSubmitButton>
           </form>
         );
       })}

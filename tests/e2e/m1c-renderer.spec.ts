@@ -28,6 +28,24 @@ test("public renderer surfaces are accessible without horizontal overflow", asyn
   await expect(page.locator("[data-nextjs-dialog], .vite-error-overlay, #webpack-dev-server-client-overlay")).toHaveCount(0);
 });
 
+test("a slow mode start gives immediate feedback and blocks a duplicate tap", async ({ page }) => {
+  await page.goto("/");
+  await page.route("**/*", async (route) => {
+    const request = route.request();
+    if (request.method() === "POST" && request.headers()["next-action"]) {
+      await new Promise((resolve) => setTimeout(resolve, 650));
+    }
+    await route.continue();
+  });
+
+  const start = page.getByRole("button", { name: "Start High Stakes" });
+  const click = start.click();
+  await expect(start).toBeDisabled();
+  await expect(start.getByText("Opening…", { exact: true })).toBeVisible();
+  await click;
+  await expect(page).toHaveURL(/\/play\/high-stakes-v1$/);
+});
+
 test("reduced motion removes ambient mode-card transitions", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

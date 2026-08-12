@@ -466,12 +466,6 @@ button.homeModeCard {
   object-position: center;
 }
 
-.homeModeCard:hover {
-  border-color: var(--paper-50);
-  box-shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 22%);
-  transform: translateY(-4px);
-}
-
 .homeHighMode {
   background: #28121d;
 }
@@ -549,10 +543,6 @@ button.homeModeCard {
   color: var(--amber-300);
   font-size: 1.55rem;
   transition: transform 180ms ease;
-}
-
-.homeModeCard:hover .homeModeFooter strong span {
-  transform: translateX(0.3rem);
 }
 
 .resultsPage {
@@ -714,23 +704,56 @@ button.homeModeCard {
   transition: transform 180ms ease;
 }
 
-.resultsModeCard:hover {
-  border-color: var(--paper-50);
-  box-shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 25%);
-  transform: translateY(-4px);
-}
-
-.resultsModeCard:hover .resultsModeImage {
-  transform: scale(1.025);
-}
-
-.resultsModeCard:hover strong span {
-  transform: translateX(0.3rem);
-}
-
 .resultsModeCard:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
+}
+
+.modeCardPending {
+  position: absolute;
+  z-index: 4;
+  right: clamp(1.5rem, 3vw, 2.4rem);
+  bottom: clamp(1.5rem, 3vw, 2.4rem);
+  border: 1px solid rgb(255 249 235 / 40%);
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  color: var(--paper-50);
+  background: rgb(3 12 23 / 88%);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.modeCardPending[data-pending="true"] {
+  visibility: visible;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .homeModeCard:hover {
+    border-color: var(--paper-50);
+    box-shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 22%);
+    transform: translateY(-4px);
+  }
+
+  .homeModeCard:hover .homeModeFooter strong span {
+    transform: translateX(0.3rem);
+  }
+
+  .resultsModeCard:hover {
+    border-color: var(--paper-50);
+    box-shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 25%);
+    transform: translateY(-4px);
+  }
+
+  .resultsModeCard:hover .resultsModeImage {
+    transform: scale(1.025);
+  }
+
+  .resultsModeCard:hover strong span {
+    transform: translateX(0.3rem);
+  }
 }
 
 .homeSteps {

@@ -83,6 +83,8 @@ describe("Trolley content renderers", () => {
     expect(html).toContain("4 of 10 choices made.");
     expect(html).toContain("See Results");
     expect(html).toContain("Your game is complete.");
+    expect(html.match(/aria-live="polite"/g)).toHaveLength(2);
+    expect(html.match(/data-pending="false"/g)).toHaveLength(2);
     expect(html).not.toContain("Review this mode");
   });
 

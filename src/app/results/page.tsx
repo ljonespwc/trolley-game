@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 
 import { startGuestPlayAction } from "@/app/play/actions";
 import { AppShell } from "@/components/trolley/app-shell";
+import { ModeCardLinkStatus, ModeCardSubmitButton } from "@/components/trolley/mode-card-pending";
 import styles from "@/components/trolley/trolley.module.css";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
@@ -95,13 +96,14 @@ export default async function ResultsPage() {
               return run ? (
                 <Link aria-label={`${action}: ${set.title}`} className={cardClassName} href={`/play/${set.slug}`} key={set.slug}>
                   {cardContents}
+                  <ModeCardLinkStatus />
                 </Link>
               ) : (
                 <form action={startGuestPlayAction} className={styles.resultsModeForm} key={set.slug}>
                   <input name="setSlug" type="hidden" value={set.slug} />
-                  <button aria-label={`Start ${set.title}`} className={cardClassName} type="submit">
+                  <ModeCardSubmitButton accessibleLabel={`Start ${set.title}`} className={cardClassName}>
                     {cardContents}
-                  </button>
+                  </ModeCardSubmitButton>
                 </form>
               );
             })}
