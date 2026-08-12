@@ -14,6 +14,7 @@ const validEnvironment = {
   EMAIL_PROVIDER: "local",
   EMAIL_FROM: "trolley@localhost",
   SUPPORT_EMAIL: "support@example.com",
+  EMAIL_RECIPIENT_ALLOWLIST: "",
 };
 
 describe("environment boundaries", () => {
@@ -62,5 +63,25 @@ describe("environment boundaries", () => {
   it("keeps the support recipient out of public configuration", () => {
     expect(parsePublicEnvironment(validEnvironment)).not.toHaveProperty("SUPPORT_EMAIL");
     expect(() => parseServerEnvironment({ ...validEnvironment, SUPPORT_EMAIL: "not-an-email" })).toThrow(/SUPPORT_EMAIL/);
+  });
+
+  it("prevents hosted Mailpit fallback and requires safe Resend configuration", () => {
+    expect(() => parseServerEnvironment({ ...validEnvironment, VERCEL_ENV: "production" })).toThrow(/local SMTP/i);
+    expect(() => parseServerEnvironment({ ...validEnvironment, EMAIL_PROVIDER: "resend" })).toThrow(/RESEND_API_KEY/);
+    expect(() => parseServerEnvironment({
+      ...validEnvironment,
+      EMAIL_PROVIDER: "resend",
+      RESEND_API_KEY: "synthetic-resend-key",
+      RESEND_WEBHOOK_SECRET: "synthetic-webhook-secret",
+      VERCEL_ENV: "preview",
+    })).toThrow(/EMAIL_RECIPIENT_ALLOWLIST/);
+    expect(parseServerEnvironment({
+      ...validEnvironment,
+      EMAIL_PROVIDER: "resend",
+      RESEND_API_KEY: "synthetic-resend-key",
+      RESEND_WEBHOOK_SECRET: "synthetic-webhook-secret",
+      EMAIL_RECIPIENT_ALLOWLIST: "reviewer@example.com",
+      VERCEL_ENV: "preview",
+    }).EMAIL_PROVIDER).toBe("resend");
   });
 });

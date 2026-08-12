@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { z } from "zod";
 
 import { assertSameOrigin, getVerifiedUser } from "@/lib/auth/server";
 import { createEmailProvider } from "@/lib/email/provider";
@@ -10,6 +11,8 @@ import { consumeRateLimit, requestFingerprint } from "@/lib/security/rate-limit"
 
 export async function sendSupportRequestAction(formData: FormData): Promise<never> {
   await assertSameOrigin();
+  const idempotencyKey = z.uuid().safeParse(formData.get("idempotencyKey"));
+  if (!idempotencyKey.success) redirect("/support?error=invalid");
   let request;
   try {
     request = parseSupportRequest({
@@ -36,6 +39,7 @@ export async function sendSupportRequestAction(formData: FormData): Promise<neve
   try {
     const result = await createEmailProvider(environment).send({
       to: environment.SUPPORT_EMAIL,
+      idempotencyKey: `support/${idempotencyKey.data}`,
       ...message,
     });
     if (result.status !== "sent") redirect("/support?error=unavailable");

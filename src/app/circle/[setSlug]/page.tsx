@@ -23,6 +23,10 @@ export default async function CircleDashboardPage({ params, searchParams }: {
     ? "reminder"
     : query.revoked === "1"
       ? "revoked"
+      : query.error === "reminder"
+        ? "reminder-error"
+        : query.error === "invitation-email"
+          ? "invitation-email-error"
       : query.error === "revoke"
         ? "revoke-error"
         : undefined;

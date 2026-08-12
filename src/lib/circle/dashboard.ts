@@ -64,9 +64,9 @@ export async function loadCircleDashboard(setSlug: string, userId: string): Prom
   const invitationIds = invitations.map((invitation) => invitation.id);
   const acceptedUserIds = invitations.flatMap((invitation) => invitation.accepted_user_id ? [invitation.accepted_user_id] : []);
   const [events, actions, profiles, memberships] = invitationIds.length ? await Promise.all([
-    requireData<Array<{ invitation_id: string; status: string; message_type: string }>>(
-      service.from("email_events").select("invitation_id,status,message_type").in("invitation_id", invitationIds)
-        .order("created_at", { ascending: false })),
+    requireData<Array<{ invitation_id: string; status: string; message_type: string; attempt: number }>>(
+      service.from("email_events").select("invitation_id,status,message_type,attempt").in("invitation_id", invitationIds)
+        .order("attempt", { ascending: false })),
     requireData<Array<{ invitation_id: string; action: string }>>(
       service.from("invitation_share_actions").select("invitation_id,action").in("invitation_id", invitationIds)
         .order("created_at", { ascending: false })),
@@ -102,6 +102,7 @@ export async function loadCircleDashboard(setSlug: string, userId: string): Prom
       emailStatus: invitationEmail?.status ?? null,
       shareAction: share?.action ?? null,
       reminderEligible: invitation.channel === "email" && ["created", "claimed"].includes(invitation.state)
+        && ["sent", "delivered"].includes(invitationEmail?.status ?? "")
         && !invitation.reminder_sent_at && oldEnoughForReminder,
     };
   });

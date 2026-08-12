@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createEmailProvider } from "@/lib/email/provider";
+import { deliverReservedEmail } from "@/lib/email/delivery";
 import { hashEmail } from "@/lib/invitations/secret";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
 
@@ -12,6 +12,7 @@ export async function sendPairResultReadyEmail(invitationId: string) {
     notification_invitation_id: string;
     recipient_user_id: string;
     friend_user_id: string;
+    email_event_id: string;
   }> | null)?.[0];
   if (!row) return { sent: false, deduplicatedOrDisabled: true };
 
@@ -37,21 +38,10 @@ export async function sendPairResultReadyEmail(invitationId: string) {
     });
     return { sent: false, deduplicatedOrDisabled: false };
   }
-  try {
-    const sent = await createEmailProvider().send({
+  const sent = await deliverReservedEmail(client, row.email_event_id, {
       to: email,
       subject: `${friend.display_name} finished your Trolley Game challenge`,
       text: `${friend.display_name} made all ten calls in ${set.title}. Now comes the fun part: see where your decisions matched—and where you took completely different tracks.\n\nSee your private comparison: ${process.env.APP_BASE_URL}/pair/${invitationId}`,
-    });
-    const status = sent.status === "sent" ? "sent" : "failed";
-    await client.rpc("complete_result_ready_notification", {
-      p_invitation_id: invitationId, p_status: status, p_provider_message_id: sent.messageId, p_recipient_email_hash: emailHash,
-    });
-    return { sent: status === "sent", deduplicatedOrDisabled: false };
-  } catch {
-    await client.rpc("complete_result_ready_notification", {
-      p_invitation_id: invitationId, p_status: "failed", p_provider_message_id: null, p_recipient_email_hash: emailHash,
-    });
-    return { sent: false, deduplicatedOrDisabled: false };
-  }
+  });
+  return { sent: sent.status === "sent", deduplicatedOrDisabled: sent.status === "deduplicated" };
 }

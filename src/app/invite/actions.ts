@@ -8,8 +8,8 @@ import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { signInHref } from "@/lib/auth/attempt";
 import { assertSameOrigin, getVerifiedUser } from "@/lib/auth/server";
-import { createEmailProvider } from "@/lib/email/provider";
-import { decryptEmail, encryptEmail, hashEmail, hashInvitationToken, normalizeEmail } from "@/lib/invitations/secret";
+import { deliverReservedEmail } from "@/lib/email/delivery";
+import { createInvitationToken, decryptEmail, encryptEmail, hashEmail, hashInvitationToken, normalizeEmail } from "@/lib/invitations/secret";
 import { loadInvitationPreview } from "@/lib/invitations/data";
 import { createGuestCredential, GUEST_COOKIE_NAME, GUEST_RETENTION_SECONDS } from "@/lib/guest/credential";
 import { resolveGuestCredential, startGuestRun, startGuestRunWithAccountProfile } from "@/lib/guest/data";
@@ -169,19 +169,16 @@ export async function createInvitationAction(formData: FormData): Promise<never>
   const created = data[0] as { invitation_id: string; circle_id: string; already_created: boolean };
   if (parsed.data.channel === "claimable_link") redirect(`/invite/share/${parsed.data.token}`);
 
-  if (!created.already_created && email) {
+  if (email) {
     const profile = await requireData<{ display_name: string }>(service.from("profiles").select("display_name").eq("user_id", user.id).single());
     const url = `${await appOrigin()}/invite/${parsed.data.token}`;
-    try {
-      const sent = await createEmailProvider().send({
-        to: email, subject: `${profile.display_name} picked you for a Trolley Game challenge`,
-        text: `${profile.display_name} picked you to face the same ten ${set.title} dilemmas they did.\n\nMake your own calls first. When you’re done, you’ll see exactly where you and ${profile.display_name} matched—and where your decisions split.\n\nYou’ll get the full game, including warm-ups and AI predictions about your own choices.\n\nAbout 7 minutes. No right answers.\n\nStart the challenge: ${url}`,
-      });
-      await service.rpc("record_email_provider_event", { p_invitation_id: created.invitation_id, p_provider_message_id: sent.messageId, p_status: sent.status === "sent" ? "sent" : "failed", p_attempt: 1 });
-      if (sent.status === "sent") await service.from("invitations").update({ sent_at: new Date().toISOString() }).eq("id", created.invitation_id);
-    } catch {
-      await service.rpc("record_email_provider_event", { p_invitation_id: created.invitation_id, p_provider_message_id: null, p_status: "failed", p_attempt: 1 });
-    }
+    const queued = await requireData<{ id: string }>(service.from("email_events")
+      .select("id").eq("invitation_id", created.invitation_id).eq("message_type", "invitation").eq("attempt", 1).single());
+    const delivery = await deliverReservedEmail(service, queued.id, {
+      to: email, subject: `${profile.display_name} picked you for a Trolley Game challenge`,
+      text: `${profile.display_name} picked you to face the same ten ${set.title} dilemmas they did.\n\nMake your own calls first. When you’re done, you’ll see exactly where you and ${profile.display_name} matched—and where your decisions split.\n\nYou’ll get the full game, including warm-ups and AI predictions about your own choices.\n\nAbout 7 minutes. No right answers.\n\nStart the challenge: ${url}`,
+    });
+    if (delivery.status !== "sent") redirect(`/circle/${set.slug}?error=invitation-email`);
   }
   redirect(`/circle/${set.slug}?created=email`);
 }
@@ -232,17 +229,47 @@ export async function sendReminderAction(formData: FormData): Promise<never> {
   await assertSameOrigin(); const user = await verified(); const invitationId = String(formData.get("invitationId") ?? "");
   const setSlug = String(formData.get("setSlug") ?? ""); const service = createServiceClient();
   const reservation = await service.rpc("reserve_invitation_reminder", { p_invitation_id: invitationId, p_user_id: user.id });
-  if (reservation.error || !reservation.data) redirect(`/circle/${encodeURIComponent(setSlug)}?error=reminder`);
+  const reserved = (reservation.data as Array<{ email_event_id: string }> | null)?.[0];
+  if (reservation.error || !reserved) redirect(`/circle/${encodeURIComponent(setSlug)}?error=reminder`);
   const invitation = await requireData<{ recipient_email_encrypted: string; recipient_email_hash: string; token_hash: string }>(service.from("invitations")
     .select("recipient_email_encrypted,recipient_email_hash,token_hash").eq("id", invitationId).single());
-  try {
-    const sent = await createEmailProvider().send({ to: decryptEmail(invitation.recipient_email_encrypted), subject: "Your Trolley Game challenge is waiting", text: "Ten impossible choices are still waiting for you. Open the original invitation from Trolley to make your calls—and see where your decisions split." });
-    await service.from("email_events").insert({ user_id: user.id, invitation_id: invitationId, message_type: "reminder", provider_message_id: sent.messageId, recipient_email_hash: invitation.recipient_email_hash, status: sent.status === "sent" ? "sent" : "failed", attempt: 1, sent_at: sent.status === "sent" ? new Date().toISOString() : null, failed_at: sent.status === "disabled" ? new Date().toISOString() : null });
-    if (sent.status === "sent") await service.from("invitations").update({ reminder_sent_at: new Date().toISOString() }).eq("id", invitationId);
-  } catch {
-    await service.from("email_events").insert({ user_id: user.id, invitation_id: invitationId, message_type: "reminder", recipient_email_hash: invitation.recipient_email_hash, status: "failed", attempt: 1, failed_at: new Date().toISOString() });
-  }
-  redirect(`/circle/${encodeURIComponent(setSlug)}?reminder=1`);
+  const delivery = await deliverReservedEmail(service, reserved.email_event_id, {
+    to: decryptEmail(invitation.recipient_email_encrypted),
+    subject: "Your Trolley Game challenge is waiting",
+    text: "Ten impossible choices are still waiting for you. Open the original invitation from Trolley to make your calls—and see where your decisions split.",
+  });
+  redirect(`/circle/${encodeURIComponent(setSlug)}?${delivery.status === "sent" ? "reminder=1" : "error=reminder"}`);
+}
+
+export async function retryInvitationEmailAction(formData: FormData): Promise<never> {
+  await assertSameOrigin();
+  const user = await verified();
+  const invitationId = String(formData.get("invitationId") ?? "");
+  const setSlug = String(formData.get("setSlug") ?? "");
+  if (!z.uuid().safeParse(invitationId).success) redirect(`/circle/${encodeURIComponent(setSlug)}?error=invitation-email`);
+  const service = createServiceClient();
+  const token = createInvitationToken();
+  const reservation = await service.rpc("reserve_invitation_email_retry", {
+    p_invitation_id: invitationId,
+    p_user_id: user.id,
+    p_token_hash: hashInvitationToken(token),
+  });
+  const reserved = (reservation.data as Array<{ email_event_id: string }> | null)?.[0];
+  if (reservation.error || !reserved) redirect(`/circle/${encodeURIComponent(setSlug)}?error=invitation-email`);
+  const invitation = await requireData<{
+    recipient_email_encrypted: string;
+    circles: { question_sets: { title: string } | null } | null;
+  }>(service.from("invitations").select("recipient_email_encrypted,circles(question_sets(title))").eq("id", invitationId).single());
+  const profile = await requireData<{ display_name: string }>(service.from("profiles").select("display_name").eq("user_id", user.id).single());
+  const email = decryptEmail(invitation.recipient_email_encrypted);
+  const title = invitation.circles?.question_sets?.title;
+  if (!title) redirect(`/circle/${encodeURIComponent(setSlug)}?error=invitation-email`);
+  const delivery = await deliverReservedEmail(service, reserved.email_event_id, {
+    to: email,
+    subject: `${profile.display_name} picked you for a Trolley Game challenge`,
+    text: `${profile.display_name} picked you to face the same ten ${title} dilemmas they did.\n\nMake your own calls first. When you’re done, you’ll see exactly where you and ${profile.display_name} matched—and where your decisions split.\n\nYou’ll get the full game, including warm-ups and AI predictions about your own choices.\n\nAbout 7 minutes. No right answers.\n\nStart the challenge: ${await appOrigin()}/invite/${token}`,
+  });
+  redirect(`/circle/${encodeURIComponent(setSlug)}?${delivery.status === "sent" ? "created=email" : "error=invitation-email"}`);
 }
 
 export async function startInvitedPlayAction(formData: FormData): Promise<never> {

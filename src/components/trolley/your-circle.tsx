@@ -9,7 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { removeCircleMemberAction } from "@/app/circle/actions";
-import { revokeInvitationAction, sendReminderAction } from "@/app/invite/actions";
+import { retryInvitationEmailAction, revokeInvitationAction, sendReminderAction } from "@/app/invite/actions";
 import type { CircleDashboardData, CircleDashboardInvitation } from "@/lib/circle/dashboard";
 
 import { CircleFlashNotice } from "./circle-flash-notice";
@@ -80,13 +80,26 @@ function presentInvitation(invitation: CircleDashboardInvitation): InvitationPre
     if (invitation.emailStatus === "failed") return {
       title: "Email invitation",
       status: "Not sent",
-      detail: "The email could not be sent. You can revoke it and try again.",
+      detail: "The email could not be sent. You can retry it below.",
       tone: "warning",
     };
+    if (["bounced", "complained", "suppressed"].includes(invitation.emailStatus ?? "")) return {
+      title: "Email invitation",
+      status: "Not delivered",
+      detail: "Email delivery to this address has been stopped.",
+      tone: "warning",
+    };
+    if (invitation.emailStatus === "retrying") return {
+      title: "Email invitation",
+      status: "Delayed",
+      detail: "The email provider is still trying to deliver it.",
+      tone: "active",
+    };
+    const delivered = ["sent", "delivered"].includes(invitation.emailStatus ?? "");
     return {
       title: "Email invitation",
-      status: invitation.emailStatus === "sent" ? "Sent" : "Sending",
-      detail: invitation.emailStatus === "sent" ? "Waiting for them to accept." : "The invitation is on its way.",
+      status: delivered ? "Sent" : "Sending",
+      detail: delivered ? "Waiting for them to accept." : "The invitation is on its way.",
       tone: "ready",
     };
   }
@@ -115,7 +128,7 @@ export function YourCircle({
 }: {
   created?: CircleCreatedState;
   dashboard: CircleDashboardData;
-  flash?: "reminder" | "revoked" | "revoke-error";
+  flash?: "reminder" | "reminder-error" | "invitation-email-error" | "revoked" | "revoke-error";
 }) {
   const { circleId, invitations, set } = dashboard;
   const completed = invitations.filter((invitation) => invitation.state === "completed").length;
@@ -167,6 +180,8 @@ export function YourCircle({
         )}
 
         {flash === "reminder" && <CircleFlashNotice parameter="reminder"><div className={styles.circleFlash}><p aria-live="polite">Reminder sent.</p></div></CircleFlashNotice>}
+        {flash === "reminder-error" && <CircleFlashNotice parameter="error"><div className={`${styles.circleFlash} ${styles.circleFlashError}`}><p aria-live="assertive">The reminder could not be sent. You can try again.</p></div></CircleFlashNotice>}
+        {flash === "invitation-email-error" && <CircleFlashNotice parameter="error"><div className={`${styles.circleFlash} ${styles.circleFlashError}`}><p aria-live="assertive">The invitation email could not be sent. Your invitation is saved, and you can retry it below.</p></div></CircleFlashNotice>}
         {flash === "revoked" && <CircleFlashNotice parameter="revoked"><div className={styles.circleFlash}><p aria-live="polite">Invitation revoked.</p></div></CircleFlashNotice>}
         {flash === "revoke-error" && <CircleFlashNotice parameter="error"><div className={`${styles.circleFlash} ${styles.circleFlashError}`}><p aria-live="assertive">The invitation could not be revoked. Refresh and try again.</p></div></CircleFlashNotice>}
 
@@ -210,6 +225,11 @@ export function YourCircle({
                         <input name="invitationId" type="hidden" value={invitation.id} />
                         <input name="setSlug" type="hidden" value={set.slug} />
                         <button type="submit">Send reminder</button>
+                      </form>}
+                      {invitation.channel === "email" && invitation.emailStatus === "failed" && invitation.state === "created" && <form action={retryInvitationEmailAction}>
+                        <input name="invitationId" type="hidden" value={invitation.id} />
+                        <input name="setSlug" type="hidden" value={set.slug} />
+                        <button type="submit">Retry email</button>
                       </form>}
                       {pending && <form action={revokeInvitationAction}>
                         <input name="invitationId" type="hidden" value={invitation.id} />

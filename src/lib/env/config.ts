@@ -12,11 +12,15 @@ const serverEnvironmentSchema = publicEnvironmentSchema.extend({
   INVITE_TOKEN_PEPPER: z.string().min(32),
   RECIPIENT_EMAIL_SECRET: z.string().min(32),
   RATE_LIMIT_PEPPER: z.string().min(32),
-  EMAIL_PROVIDER: z.enum(["local", "disabled"]).default("local"),
+  EMAIL_PROVIDER: z.enum(["local", "disabled", "resend"]).default("local"),
   EMAIL_FROM: z.string().min(1),
   SUPPORT_EMAIL: z.string().email(),
   LOCAL_SMTP_HOST: z.string().min(1).default("127.0.0.1"),
   LOCAL_SMTP_PORT: z.coerce.number().int().positive().default(54325),
+  RESEND_API_KEY: z.string().min(1).optional(),
+  RESEND_WEBHOOK_SECRET: z.string().min(1).optional(),
+  EMAIL_RECIPIENT_ALLOWLIST: z.string().default(""),
+  VERCEL_ENV: z.enum(["development", "preview", "production"]).optional(),
 }).superRefine((environment, context) => {
   const secrets = [
     ["SUPABASE_SERVICE_ROLE_KEY", environment.SUPABASE_SERVICE_ROLE_KEY],
@@ -35,6 +39,29 @@ const serverEnvironmentSchema = publicEnvironmentSchema.extend({
           message: `${secrets[comparison][0]} must not reuse ${secrets[index][0]}.`,
         });
       }
+    }
+  }
+
+  if (environment.EMAIL_PROVIDER === "local" && ["preview", "production"].includes(environment.VERCEL_ENV ?? "")) {
+    context.addIssue({
+      code: "custom",
+      path: ["EMAIL_PROVIDER"],
+      message: "Hosted environments cannot use the local SMTP provider.",
+    });
+  }
+  if (environment.EMAIL_PROVIDER === "resend") {
+    if (!environment.RESEND_API_KEY) {
+      context.addIssue({ code: "custom", path: ["RESEND_API_KEY"], message: "RESEND_API_KEY is required for Resend." });
+    }
+    if (!environment.RESEND_WEBHOOK_SECRET) {
+      context.addIssue({ code: "custom", path: ["RESEND_WEBHOOK_SECRET"], message: "RESEND_WEBHOOK_SECRET is required for Resend." });
+    }
+    if (environment.VERCEL_ENV !== "production" && !environment.EMAIL_RECIPIENT_ALLOWLIST.trim()) {
+      context.addIssue({
+        code: "custom",
+        path: ["EMAIL_RECIPIENT_ALLOWLIST"],
+        message: "Non-production Resend delivery requires an explicit recipient allowlist.",
+      });
     }
   }
 });

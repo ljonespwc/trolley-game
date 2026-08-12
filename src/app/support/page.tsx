@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import Image from "next/image";
 
 import { AppShell } from "@/components/trolley/app-shell";
@@ -68,6 +69,7 @@ export default async function SupportPage({
             ) : null}
 
             <form action={sendSupportRequestAction} className={styles.supportForm}>
+              <input name="idempotencyKey" type="hidden" value={randomUUID()} />
               <label className={styles.supportField}>
                 <span>Reason for contacting me</span>
                 <select name="reason" required defaultValue="">

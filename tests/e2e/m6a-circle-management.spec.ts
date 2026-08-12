@@ -21,14 +21,14 @@ async function signIn(page: Page, email: string) {
   await page.getByLabel("Digit 1 of 6").click();
   await page.keyboard.type(code!);
   await page.getByRole("button", { name: "Verify code" }).click();
+  await expect(page).toHaveURL(/\/circle\/high-stakes-v1$/);
 }
 
-test("Your Circle stays an invitation dashboard without aggregate insights", async ({ page }, testInfo) => {
+test("Your Friends stays an invitation dashboard without aggregate insights", async ({ page }, testInfo) => {
   const email = `circle-owner-${testInfo.project.name}-${Date.now()}@trolley.local`;
   await signIn(page, email);
 
-  await page.goto("/circle/high-stakes-v1");
-  await expect(page.getByRole("heading", { name: "Your Circle." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your Friends." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "No invitations yet." })).toBeVisible();
   await expect(page.getByText("Ready when you are.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Invite someone" })).toBeVisible();

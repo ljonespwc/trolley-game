@@ -1,6 +1,7 @@
 import "server-only";
 
 import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
 import { getServerEnvironment, type ServerEnvironment } from "../env/config";
 
@@ -8,10 +9,11 @@ export type EmailMessage = Readonly<{
   to: string;
   subject: string;
   text: string;
+  idempotencyKey: string;
 }>;
 
 export type EmailSendResult = Readonly<{
-  status: "sent" | "disabled";
+  status: "sent" | "failed" | "disabled";
   messageId: string | null;
 }>;
 
@@ -42,9 +44,47 @@ export class LocalSmtpEmailProvider implements EmailProvider {
       to: message.to,
       subject: message.subject,
       text: message.text,
+      headers: { "X-Trolley-Idempotency-Key": message.idempotencyKey },
     });
 
     return { status: "sent", messageId: result.messageId };
+  }
+}
+
+type ResendClient = {
+  emails: {
+    send(
+      message: { from: string; to: string; subject: string; text: string },
+      options: { idempotencyKey: string },
+    ): Promise<{ data: { id: string } | null; error: unknown | null }>;
+  };
+};
+
+export class ResendEmailProvider implements EmailProvider {
+  private readonly allowedRecipients: Set<string> | null;
+
+  constructor(
+    apiKey: string,
+    private readonly from: string,
+    allowlist: string,
+    private readonly client: ResendClient = new Resend(apiKey),
+  ) {
+    const recipients = allowlist.split(",").map((email) => email.trim().toLowerCase()).filter(Boolean);
+    this.allowedRecipients = recipients.length ? new Set(recipients) : null;
+  }
+
+  async send(message: EmailMessage): Promise<EmailSendResult> {
+    if (this.allowedRecipients && !this.allowedRecipients.has(message.to.trim().toLowerCase())) {
+      return { status: "failed", messageId: null };
+    }
+    const result = await this.client.emails.send({
+      from: this.from,
+      to: message.to,
+      subject: message.subject,
+      text: message.text,
+    }, { idempotencyKey: message.idempotencyKey });
+    if (result.error || !result.data) return { status: "failed", messageId: null };
+    return { status: "sent", messageId: result.data.id };
   }
 }
 
@@ -53,6 +93,14 @@ export function createEmailProvider(
 ): EmailProvider {
   if (environment.EMAIL_PROVIDER === "disabled") {
     return new DisabledEmailProvider();
+  }
+
+  if (environment.EMAIL_PROVIDER === "resend") {
+    return new ResendEmailProvider(
+      environment.RESEND_API_KEY!,
+      environment.EMAIL_FROM,
+      environment.VERCEL_ENV === "production" ? "" : environment.EMAIL_RECIPIENT_ALLOWLIST,
+    );
   }
 
   return new LocalSmtpEmailProvider(

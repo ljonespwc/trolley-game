@@ -74,6 +74,13 @@ Local service URLs:
 The application email adapter uses Mailpit's local SMTP listener on port 54325.
 It never sends outside the machine.
 
+Hosted application email uses the existing Resend account through the server-only
+adapter. `EMAIL_PROVIDER=resend` requires `RESEND_API_KEY` and
+`RESEND_WEBHOOK_SECRET`; non-production environments also require an explicit
+comma-separated `EMAIL_RECIPIENT_ALLOWLIST`. Supabase Auth email remains a
+separate custom-SMTP configuration for hosted staging. Do not put Resend values
+in public variables or commit them.
+
 ## Verification
 
 ```bash

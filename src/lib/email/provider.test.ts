@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createEmailProvider, DisabledEmailProvider } from "./provider";
+import { createEmailProvider, DisabledEmailProvider, ResendEmailProvider } from "./provider";
 
 describe("email provider boundary", () => {
   it("supports an explicit disabled state without pretending to send", async () => {
@@ -26,7 +26,48 @@ describe("email provider boundary", () => {
         SUPPORT_EMAIL: "support@example.com",
         LOCAL_SMTP_HOST: "127.0.0.1",
         LOCAL_SMTP_PORT: 54325,
+        EMAIL_RECIPIENT_ALLOWLIST: "",
       }),
     ).toBeInstanceOf(DisabledEmailProvider);
+  });
+
+  it("passes a deterministic idempotency key to Resend", async () => {
+    const sends: Array<{ options: { idempotencyKey: string } }> = [];
+    const provider = new ResendEmailProvider(
+      "synthetic-key",
+      "Trolley <trolley@example.com>",
+      "player@example.com",
+      { emails: { send: async (_message, options) => {
+        sends.push({ options });
+        return { data: { id: "resend-message-1" }, error: null };
+      } } },
+    );
+    await expect(provider.send({
+      to: "player@example.com",
+      subject: "Your Trolley invitation",
+      text: "Play Trolley.",
+      idempotencyKey: "trolley/invitation/example/1",
+    })).resolves.toEqual({ status: "sent", messageId: "resend-message-1" });
+    expect(sends).toEqual([{ options: { idempotencyKey: "trolley/invitation/example/1" } }]);
+  });
+
+  it("fails closed before Resend when a preview recipient is not allowlisted", async () => {
+    let calls = 0;
+    const provider = new ResendEmailProvider(
+      "synthetic-key",
+      "Trolley <trolley@example.com>",
+      "reviewer@example.com",
+      { emails: { send: async () => {
+        calls += 1;
+        return { data: { id: "unexpected" }, error: null };
+      } } },
+    );
+    await expect(provider.send({
+      to: "someone-else@example.com",
+      subject: "Your Trolley invitation",
+      text: "Play Trolley.",
+      idempotencyKey: "trolley/invitation/example/1",
+    })).resolves.toEqual({ status: "failed", messageId: null });
+    expect(calls).toBe(0);
   });
 });

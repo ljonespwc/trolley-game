@@ -12,6 +12,7 @@ describe.skipIf(!runLiveSmoke)("local email provider smoke", () => {
       to: "reviewer@trolley.local",
       subject: "Trolley local email smoke",
       text: "Local foundation email adapter is available.",
+      idempotencyKey: "local-email-smoke",
     });
 
     expect(result.status).toBe(expectedStatus);

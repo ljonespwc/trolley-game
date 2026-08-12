@@ -1,6 +1,6 @@
 # Trolley V1 Pre-Cloud Hardening and Hosted Staging Plan
 
-**Status:** Phases 1–3 complete locally; Phase 4 not started
+**Status:** Phases 1–4 complete locally; Phase 5 not started
 **Created:** August 11, 2026
 **Purpose:** Preserve the agreed order for hardening the local V1, then proving it in hosted staging before any production launch.
 
@@ -54,8 +54,8 @@ The audit also found these pre-cloud risks:
 | ID | Priority | Finding | Planned phase | Status |
 |---|---:|---|---:|---|
 | PC-01 | P0 | A fresh hosted Supabase project does not have a committed production-safe path to the exact current catalog; database and TypeScript content hashes have drifted. | 1 | Complete locally |
-| PC-02 | P0 | The email adapter supports only local Mailpit SMTP or disabled delivery; no production transport or provider webhook exists. | 4 | Not started |
-| PC-03 | P1 | Invitation/reminder/result-ready failures can be misreported or become permanently non-retryable. | 4 | Not started |
+| PC-02 | P0 | The email adapter supports only local Mailpit SMTP or disabled delivery; no production transport or provider webhook exists. | 4 | Complete locally |
+| PC-03 | P1 | Invitation/reminder/result-ready failures can be misreported or become permanently non-retryable. | 4 | Complete locally |
 | PC-04 | P1 | The Supabase service-role key is reused for application signing, hashing, and encryption. | 2 | Complete locally |
 | PC-05 | P1 | Concurrent checkpoint requests can make duplicate billable AI calls before the database seals one result. | 3 | Complete locally |
 | PC-06 | P2 | Some Server Component render paths claim sessions, complete lifecycle transitions, send email, or initiate AI work. | 5 | Not started |
@@ -171,37 +171,47 @@ Local code has a truthful, idempotent, retryable email state machine and a produ
 
 ### Transport work
 
-- [ ] Extend the typed email-provider boundary to support local SMTP, disabled delivery, and Resend without letting production silently fall back to Mailpit.
-- [ ] Add the minimum Resend dependency/configuration required by the chosen adapter.
-- [ ] Require an application-level idempotency key for every send. Derive stable keys from message type, owning entity, and attempt rather than generating a new value on every retry.
-- [ ] Keep invitation, reminder, result-ready, support, and Supabase Auth email responsibilities explicit. Supabase Auth will use custom SMTP in hosted staging; application messages will use the server-side provider adapter.
-- [ ] Add an environment policy that prevents preview/staging from emailing arbitrary production recipients. Use an allowlist or mail sink until production is explicitly authorized.
+- [x] Extend the typed email-provider boundary to support local SMTP, disabled delivery, and Resend without letting production silently fall back to Mailpit.
+- [x] Add the minimum Resend dependency/configuration required by the chosen adapter.
+- [x] Require an application-level idempotency key for every send. Derive stable keys from message type, owning entity, and attempt rather than generating a new value on every retry.
+- [x] Keep invitation, reminder, result-ready, support, and Supabase Auth email responsibilities explicit. Supabase Auth will use custom SMTP in hosted staging; application messages will use the server-side provider adapter.
+- [x] Add an environment policy that prevents preview/staging from emailing arbitrary production recipients. Use an allowlist or mail sink until production is explicitly authorized.
 
 ### State-machine work
 
-- [ ] Make queued, sending, sent, delivered, retrying, failed, bounced, and complained transitions explicit and monotonic where appropriate.
-- [ ] Make an invitation send failure visible as failure, not `Invitation sent.`
-- [ ] Make reminder failure visible as failure and allow a bounded retry without permitting a second successful reminder.
-- [ ] Permit result-ready notification retry after a transient failure while preserving one successful notification per invitation.
-- [ ] Record attempt numbers consistently and avoid parallel queued/final rows that make the latest state ambiguous.
-- [ ] Keep invitation lifecycle separate from email delivery state.
+- [x] Make queued, sending, sent, delivered, retrying, failed, bounced, and complained transitions explicit and monotonic where appropriate.
+- [x] Make an invitation send failure visible as failure, not `Invitation sent.`
+- [x] Make reminder failure visible as failure and allow a bounded retry without permitting a second successful reminder.
+- [x] Permit result-ready notification retry after a transient failure while preserving one successful notification per invitation.
+- [x] Record attempt numbers consistently and avoid parallel queued/final rows that make the latest state ambiguous.
+- [x] Keep invitation lifecycle separate from email delivery state.
 
 ### Webhook work
 
-- [ ] Add a Resend webhook route that verifies the signature against the raw request body before parsing or mutating data.
-- [ ] Store the provider event ID needed for at-least-once webhook deduplication.
-- [ ] Handle sent, delivered, delayed/failed, bounced, complained, and suppressed outcomes required by Trolley. Do not add open or click tracking.
-- [ ] Make out-of-order provider events safe by comparing event timestamps/state precedence.
-- [ ] Apply permanent bounce/complaint suppression to later non-security email.
-- [ ] Add signed fixture tests for valid, duplicate, invalid-signature, replayed, and out-of-order events.
+- [x] Add a Resend webhook route that verifies the signature against the raw request body before parsing or mutating data.
+- [x] Store the provider event ID needed for at-least-once webhook deduplication.
+- [x] Handle sent, delivered, delayed/failed, bounced, complained, and suppressed outcomes required by Trolley. Do not add open or click tracking.
+- [x] Make out-of-order provider events safe by comparing event timestamps/state precedence.
+- [x] Apply permanent bounce/complaint suppression to later non-security email.
+- [x] Add signed fixture tests for valid, invalid-signature, and replayed events, plus database tests for duplicate and out-of-order delivery events.
 
 ### Exit evidence
 
-- [ ] Local Mailpit delivery still works.
-- [ ] Resend adapter contract tests pass without requiring real external sends.
-- [ ] Invitation, reminder, result-ready, and support failure tests show truthful UI/state.
-- [ ] Retry tests prove no duplicate successful email.
-- [ ] Webhook verification, deduplication, suppression, and ordering tests pass.
+- [x] Local Mailpit delivery still works.
+- [x] Resend adapter contract tests pass without requiring real external sends.
+- [x] Invitation, reminder, result-ready, and support failure tests show truthful UI/state.
+- [x] Retry tests prove no duplicate successful email.
+- [x] Webhook verification, deduplication, suppression, and ordering tests pass.
+
+### Completion evidence — August 11, 2026
+
+- Forward migrations `20260811230000_add_suppressed_email_status.sql` and `20260811231000_production_email_delivery.sql` replay from empty and add one durable row per message attempt, stable business idempotency keys, service-only delivery reservation/completion functions, bounded invitation/reminder/result-ready retries, provider-event receipts, monotonic webhook transitions, and permanent bounce/complaint/suppression records.
+- The existing plain-text provider boundary now supports disabled, local Mailpit SMTP, and Resend through the server-only `resend` SDK. Hosted environments cannot fall back to local SMTP, and non-production Resend use fails closed without an explicit recipient allowlist. No React Email/template framework, queue, worker, or live provider call was added.
+- Provider exceptions receive one bounded retry with the identical idempotency key. Invitation, reminder, and result-ready reservations prevent a second successful send; support submissions carry a stable per-form key. Failed invitation and reminder actions now report failure and expose only their bounded retry path.
+- `/api/webhooks/resend` verifies the raw request body and Svix signature before database work. Signed tests cover valid, invalid, changed-body, and expired replay-window inputs; pgTAP covers duplicate receipts, out-of-order events, unknown message IDs, complaint suppression, and terminal state protection.
+- A fresh local reset passed all 16 pgTAP suites, including 33 new email-delivery assertions, and database lint passed. `pnpm check` passed canonical-content verification, ESLint, TypeScript, 116 unit tests with 4 intentional skips, the Next.js production build, and all three client/tracked-secret/static-security scans.
+- Mailpit-backed invitation and support browser journeys passed, as did the corrected current-copy Circle dashboard journey. The long Pair browser journey passed its database contract but reached its pre-existing 120-second whole-test timeout at the final results button; stabilizing that broad gameplay timing remains in Phase 6 and is not Phase 4 email evidence.
+- The real Resend API key and sending domain were deliberately not used locally. Hosted webhook creation, provider secrets, Supabase Auth custom SMTP, recipient allowlisting, and a controlled real-email smoke test remain staging work under Phases 7–8 and still require explicit authorization.
 
 ## 8. Phase 5 — Render purity and narrow production hardening
 
