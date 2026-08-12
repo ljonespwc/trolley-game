@@ -1,0 +1,48 @@
+name: Deploy Supabase staging migrations
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trolley-staging-database
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_STAGING_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_STAGING_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.113.0
+      - name: Apply committed migrations to staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${SUPABASE_DB_PASSWORD}" || -z "${SUPABASE_PROJECT_ID}" ]]; then
+            echo "Required staging database secrets are unavailable."
+            exit 1
+          fi
+
+          db_url=""
+          for pooler in aws-0-us-west-1.pooler.supabase.com aws-1-us-west-1.pooler.supabase.com; do
+            candidate="postgresql://postgres.${SUPABASE_PROJECT_ID}:${SUPABASE_DB_PASSWORD}@${pooler}:5432/postgres?sslmode=require"
+            if psql "${candidate}" -v ON_ERROR_STOP=1 -c "select 1" >/dev/null 2>&1; then
+              db_url="${candidate}"
+              break
+            fi
+          done
+          if [[ -z "${db_url}" ]]; then
+            echo "Could not connect to the staging database through its regional session pooler."
+            exit 1
+          fi
+
+          supabase db push --db-url "${db_url}" --include-all
+          supabase migration list --db-url "${db_url}"
