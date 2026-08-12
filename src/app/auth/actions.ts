@@ -13,7 +13,7 @@ import {
   safeNextPath,
   verifyAuthAttempt,
 } from "@/lib/auth/attempt";
-import { assertSameOrigin, createAuthServerClient, getVerifiedUser } from "@/lib/auth/server";
+import { assertSameOrigin, createAuthServerClient } from "@/lib/auth/server";
 import {
   isSupabaseAuthCookie,
   RETURNING_PLAYER_COOKIE,
@@ -135,23 +135,6 @@ export async function confirmPasswordlessAction(formData: FormData): Promise<nev
   });
   cookieStore.delete(AUTH_ATTEMPT_COOKIE);
   redirect(attempt.nextPath);
-}
-
-export async function claimCurrentGuestAction(): Promise<never> {
-  await assertSameOrigin();
-  const user = await getVerifiedUser();
-  if (!user) redirect("/sign-in");
-  const cookieStore = await cookies();
-  const service = createServiceClient();
-  const guest = await resolveGuestCredential(cookieStore.get(GUEST_COOKIE_NAME)?.value, service);
-  if (!guest) redirect("/results");
-  const profile = await service.from("profiles").select("display_name").eq("user_id", user.id).maybeSingle();
-  const displayName = profile.data?.display_name ?? String(user.user_metadata.display_name ?? "Player").slice(0, 40);
-  await requireData(service.rpc("claim_guest_session", {
-    p_guest_session_id: guest.id, p_user_id: user.id, p_display_name: displayName, p_idempotency_key: randomUUID(),
-  }));
-  cookieStore.delete(GUEST_COOKIE_NAME);
-  redirect("/results");
 }
 
 export async function signOutAction(): Promise<never> {

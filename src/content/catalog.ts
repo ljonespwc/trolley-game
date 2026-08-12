@@ -870,8 +870,3 @@ export const CONTENT_CATALOG: ContentCatalog = {
   warmupBank: WARMUP_BANK,
   questionSets: [HIGH_STAKES_SET, SOCIAL_STAKES_SET],
 };
-
-export const QUESTION_SETS_BY_SLUG = Object.freeze({
-  [HIGH_STAKES_SET.slug]: HIGH_STAKES_SET,
-  [SOCIAL_STAKES_SET.slug]: SOCIAL_STAKES_SET,
-});

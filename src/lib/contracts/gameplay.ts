@@ -108,24 +108,3 @@ export const lockSelfAnswerSuccessSchema = mutationSuccess(z.object({
   finalOption: semanticOption,
   aiReveal: sealedAiRevealSchema,
 }).strict());
-
-export const gameplayMutationContracts = {
-  markDilemmaVisible: {
-    input: markDilemmaVisibleInputSchema,
-    success: markDilemmaVisibleSuccessSchema,
-  },
-  setDilemmaTimerVisibility: {
-    input: setDilemmaTimerVisibilityInputSchema,
-    success: setDilemmaTimerVisibilitySuccessSchema,
-  },
-  updateSelfAnswerDraft: {
-    input: updateSelfAnswerDraftInputSchema,
-    success: updateSelfAnswerDraftSuccessSchema,
-  },
-  lockSelfAnswer: {
-    input: lockSelfAnswerInputSchema,
-    success: lockSelfAnswerSuccessSchema,
-  },
-} as const;
-
-export type MutationError = z.infer<typeof mutationErrorSchema>;

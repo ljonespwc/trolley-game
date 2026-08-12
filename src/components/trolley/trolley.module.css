@@ -37,13 +37,6 @@
   color: var(--coral-400);
 }
 
-.quietLink {
-  color: var(--paper-200);
-  font-size: 0.875rem;
-  font-weight: 750;
-  text-decoration: none;
-}
-
 .primaryNav {
   display: flex;
   align-items: center;
@@ -180,12 +173,6 @@
   padding: clamp(3rem, 8vw, 7rem) 0 5rem;
 }
 
-.hero {
-  display: grid;
-  gap: 1.4rem;
-  max-width: 58rem;
-}
-
 .eyebrow,
 .modeTag,
 .productionMarker {
@@ -200,70 +187,6 @@
   color: var(--amber-300);
 }
 
-.heroTitle {
-  max-width: 14ch;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(3.3rem, 10vw, 7.6rem);
-  font-weight: 950;
-  letter-spacing: -0.075em;
-  line-height: 0.86;
-}
-
-.heroTitle em {
-  color: var(--coral-400);
-  font-style: normal;
-}
-
-.heroCopy {
-  max-width: 38rem;
-  margin: 0;
-  color: var(--paper-200);
-  font-size: clamp(1.12rem, 2.4vw, 1.55rem);
-  line-height: 1.45;
-}
-
-.modeGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 3rem;
-}
-
-.modeCard {
-  position: relative;
-  display: flex;
-  min-height: 20rem;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: 1.5rem;
-  padding: clamp(1.4rem, 3vw, 2rem);
-  color: var(--paper-50);
-  text-decoration: none;
-  transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
-}
-
-.modeCard::after {
-  position: absolute;
-  right: -3.5rem;
-  bottom: -4.5rem;
-  width: 13rem;
-  height: 13rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  content: "";
-  opacity: 0.13;
-}
-
-.modeCard:hover {
-  border-color: var(--paper-50);
-  transform: translateY(-3px);
-}
-
-.modeCard:focus-visible,
-.quietLink:focus-visible,
 .primaryNavLink:focus-visible,
 .exitGameLink:focus-visible,
 .choiceCard:focus-visible,
@@ -272,49 +195,8 @@
   outline-offset: 4px;
 }
 
-.highMode {
-  background: linear-gradient(145deg, rgb(121 32 44 / 76%), rgb(39 24 41 / 90%));
-}
-
-.socialMode {
-  background: linear-gradient(145deg, rgb(12 102 116 / 72%), rgb(18 40 61 / 92%));
-}
-
 .modeTag {
   color: var(--paper-200);
-}
-
-.modeCard h2 {
-  max-width: 10ch;
-  margin: 1.25rem 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  letter-spacing: -0.05em;
-  line-height: 0.96;
-}
-
-.modeCard p {
-  max-width: 31rem;
-  margin: 0.65rem 0 0;
-  color: var(--paper-200);
-  line-height: 1.5;
-}
-
-.modeAction {
-  display: inline-flex;
-  margin-top: 2rem;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 850;
-}
-
-.trustStrip {
-  display: flex;
-  margin-top: 1rem;
-  flex-wrap: wrap;
-  gap: 0.55rem 1.25rem;
-  color: var(--paper-300);
-  font-size: 0.9rem;
 }
 
 .homePage {
@@ -798,31 +680,6 @@ button.homeModeCard {
   line-height: 1.5;
 }
 
-.reviewHeader {
-  display: grid;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.reviewHeader h1,
-.sectionTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  letter-spacing: -0.05em;
-}
-
-.reviewHeader h1 {
-  font-size: clamp(2.75rem, 7vw, 5.5rem);
-  line-height: 0.92;
-}
-
-.reviewNotice {
-  max-width: 48rem;
-  margin: 0;
-  color: var(--paper-200);
-  line-height: 1.55;
-}
-
 .progress {
   display: grid;
   gap: 0.55rem;
@@ -900,66 +757,6 @@ button.homeModeCard {
 
 .progressTrolleyArrival {
   animation: progress-trolley-arrival 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.warmupSection,
-.dilemmaSection,
-.resultPrimitives {
-  margin-top: clamp(3rem, 8vw, 6rem);
-}
-
-.sectionHeading {
-  display: flex;
-  margin-bottom: 1.25rem;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.sectionTitle {
-  font-size: clamp(2rem, 4vw, 3rem);
-}
-
-.sectionMeta {
-  margin: 0;
-  color: var(--paper-300);
-  font-size: 0.85rem;
-}
-
-.warmupGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.warmupCard {
-  border: 1px solid var(--line-subtle);
-  border-radius: 1.25rem;
-  background: var(--surface-900);
-  padding: 1.25rem;
-}
-
-.warmupCard h3 {
-  margin: 0.7rem 0 1rem;
-  font-size: 1.25rem;
-  line-height: 1.35;
-}
-
-.warmupChoices {
-  display: grid;
-  gap: 0.55rem;
-}
-
-.warmupChoice {
-  border: 1px solid var(--line-subtle);
-  border-radius: 0.8rem;
-  padding: 0.8rem;
-  color: var(--paper-200);
-}
-
-.dilemmaList {
-  display: grid;
-  gap: clamp(2rem, 6vw, 4rem);
 }
 
 .dilemma {
@@ -1186,12 +983,6 @@ button.homeModeCard {
   line-height: 1.4;
 }
 
-.resultGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
 .resultShell {
   display: grid;
   min-height: 13rem;
@@ -1223,14 +1014,12 @@ button.homeModeCard {
 }
 
 .centeredPanel,
-.playStage,
-.readyStage {
+.playStage {
   width: min(42rem, 100%);
   margin: 0 auto;
 }
 
-.centeredPanel h1,
-.readyStage h1 {
+.centeredPanel h1 {
   margin: 0.7rem 0 1rem;
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 8vw, 5rem);
@@ -1247,15 +1036,9 @@ button.homeModeCard {
 }
 
 .centeredPanel > p,
-.warmupIntro > p,
-.readyStage > p {
+.warmupIntro > p {
   color: var(--paper-200);
   line-height: 1.55;
-}
-
-.contentNote {
-  border-left: 3px solid var(--amber-300);
-  padding-left: 0.9rem;
 }
 
 .centeredPanel form {
@@ -2618,29 +2401,6 @@ button.homeModeCard {
   opacity: 0.75;
 }
 
-.readyStage {
-  display: grid;
-  gap: 1rem;
-}
-
-.readyStage .scenarioHeader {
-  margin-top: 1rem;
-  border: 1px solid var(--line-subtle);
-  border-radius: 1.25rem;
-}
-
-.readyCopy {
-  display: grid;
-  gap: 0.5rem;
-  color: var(--paper-200);
-  line-height: 1.55;
-}
-
-.readyCopy strong {
-  color: var(--paper-50);
-  font-size: 1.15rem;
-}
-
 .directPlayStage {
   display: grid;
   gap: 1.25rem;
@@ -3320,15 +3080,6 @@ button.homeModeCard {
   outline-offset: 4px;
 }
 
-.resultTabs,
-.resultActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-.resultTabs a,
 .secondaryAction {
   display: inline-flex;
   min-height: 2.9rem;
@@ -3345,32 +3096,6 @@ button.homeModeCard {
   text-decoration: none;
 }
 
-.resultTabs a[aria-current="page"] {
-  border-color: var(--amber-300);
-  color: var(--amber-300);
-}
-
-.resultActions .lockAction {
-  width: auto;
-  margin-top: 0;
-  padding: 0.8rem 1.2rem;
-  text-decoration: none;
-}
-
-.challengeCard {
-  display: grid;
-  gap: 0.9rem;
-  border: 1px solid var(--amber-300);
-  border-radius: 1.25rem;
-  padding: clamp(1.1rem, 4vw, 2rem);
-  background: linear-gradient(135deg, rgb(216 164 66 / 12%), rgb(255 255 255 / 2%));
-}
-
-.challengeCard h2,
-.challengeCard p {
-  margin: 0;
-}
-
 .srOnly {
   position: absolute;
   width: 1px;
@@ -3379,11 +3104,6 @@ button.homeModeCard {
   clip: rect(0, 0, 0, 0);
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.factualResult {
-  display: grid;
-  gap: 1.5rem;
 }
 
 .personalResult {
@@ -4228,28 +3948,6 @@ button.homeModeCard {
   background: linear-gradient(120deg, #d93f32, #e6533d);
 }
 
-.resultHeader {
-  display: grid;
-  max-width: 48rem;
-  gap: 0.8rem;
-}
-
-.resultHeader h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 9vw, 6.5rem);
-  letter-spacing: -0.065em;
-  line-height: 0.9;
-}
-
-.resultHeader > p:last-child,
-.unavailableNotice span,
-.timingFact,
-.pendingActions {
-  color: var(--paper-200);
-  line-height: 1.55;
-}
-
 .fieldLabel {
   display: grid;
   gap: 0.45rem;
@@ -4613,74 +4311,6 @@ button.homeModeCard {
   font-weight: 850;
 }
 
-.combinedSections {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.combinedSections > .draftStatus,
-.combinedSections > .lockAction {
-  grid-column: 1 / -1;
-}
-
-.unavailableNotice {
-  display: grid;
-  gap: 0.35rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 1rem;
-  padding: 1rem 1.1rem;
-  background: rgb(255 255 255 / 4%);
-}
-
-.unavailableNotice strong {
-  color: var(--amber-300);
-}
-
-.timingFact {
-  max-width: 52rem;
-  margin: 0;
-}
-
-.decisionTrail {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.decisionTrail li {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
-  gap: 1rem;
-  align-items: center;
-  border-top: 1px solid var(--line-subtle);
-  padding: 1rem 0;
-}
-
-.decisionNumber,
-.decisionTime {
-  color: var(--paper-300);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-}
-
-.decisionCopy {
-  display: grid;
-  min-width: 0;
-  gap: 0.25rem;
-}
-
-.decisionCopy span {
-  color: var(--paper-200);
-}
-
-.pendingActions {
-  margin: 0;
-  border-left: 3px solid var(--line-strong);
-  padding-left: 0.9rem;
-}
-
 @keyframes ambient-shift {
   from { transform: rotate(-8deg) scale(0.94); }
   to { transform: rotate(10deg) scale(1.06); }
@@ -5012,9 +4642,6 @@ button.homeModeCard {
     justify-content: center;
   }
 
-  .modeGrid,
-  .warmupGrid,
-  .resultGrid,
   .decisionGrid,
   .inviteAuth,
   .challengeLanding,
@@ -5077,20 +4704,9 @@ button.homeModeCard {
     align-items: start;
   }
 
-  .modeCard {
-    min-height: 17rem;
-  }
-
-  .sectionHeading,
   .promptRow {
     align-items: start;
   }
-
-  .decisionTrail li {
-    grid-template-columns: 2rem minmax(0, 1fr);
-  }
-
-  .combinedSections { grid-template-columns: 1fr; }
 
   .directScenarioMedia .scenarioHeader {
     aspect-ratio: 4 / 3;
@@ -5148,10 +4764,6 @@ button.homeModeCard {
   .aiLockIcon {
     width: 2.8rem;
     height: 2.8rem;
-  }
-
-  .decisionTime {
-    grid-column: 2;
   }
 
   .personalResultStats,
@@ -5310,11 +4922,6 @@ button.homeModeCard {
     border-radius: 1rem;
   }
 
-  .heroTitle {
-    font-size: 3.05rem;
-  }
-
-  .modeCard,
   .dilemma {
     border-radius: 1rem;
   }
@@ -5348,7 +4955,6 @@ button.homeModeCard {
     animation: none !important;
   }
 
-  .modeCard,
   .homeModeCard,
   .choiceCard {
     scroll-behavior: auto;
