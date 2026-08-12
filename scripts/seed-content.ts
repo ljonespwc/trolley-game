@@ -1,10 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-import { CONTENT_CATALOG } from "../src/content/catalog";
-import { QUESTION_SET_DATABASE_IDS } from "../src/content/database-ids";
-import { getContentHashes } from "../src/content/hash-core";
-import { validateContentCatalog } from "../src/content/validate";
-import { LOCAL_FIXTURE_BASE_RATES, LOCAL_FIXTURE_VERSION } from "../src/lib/scoring/fixtures";
+import { getDatabaseContentSeed } from "../src/content/database-seed";
 
 function required(name: string): string {
   const value = process.env[name];
@@ -20,8 +16,7 @@ async function expectSuccess<T>(
   return data;
 }
 
-const catalog = validateContentCatalog(CONTENT_CATALOG);
-const hashes = getContentHashes(catalog);
+const seed = getDatabaseContentSeed();
 const client = createClient(
   required("NEXT_PUBLIC_SUPABASE_URL"),
   required("SUPABASE_SERVICE_ROLE_KEY"),
@@ -41,7 +36,7 @@ await waitForSchemaCache();
 
 const existingSets =
   (await expectSuccess(
-    client.from("question_sets").select("id,status").in("id", Object.values(QUESTION_SET_DATABASE_IDS)),
+    client.from("question_sets").select("id,status").in("id", seed.questionSets.map(({ id }) => id)),
   )) ?? [];
 if (existingSets.some(({ status }) => status === "published" || status === "retired")) {
   throw new Error("The draft seed refuses to overwrite a published or retired set.");
@@ -49,76 +44,30 @@ if (existingSets.some(({ status }) => status === "published" || status === "reti
 
 await expectSuccess(
   client.from("profile_questions").upsert(
-    catalog.warmupBank.questions.map((question) => ({
-      id: question.id,
-      version: question.version,
-      question_type: question.questionType,
-      dimension: question.dimension,
-      prompt: question.prompt,
-      option_a_label: question.options.A,
-      option_b_label: question.options.B,
-      assignment_weight: 1,
-      exclusion_group: question.exclusionGroup ?? null,
-      status: "draft",
-    })),
+    seed.profileQuestions,
     { onConflict: "id,version" },
   ),
 );
 
 await expectSuccess(
   client.from("dilemmas").upsert(
-    catalog.questionSets.flatMap((set) =>
-      set.dilemmas.map((item) => ({
-        id: item.id,
-        version: item.version,
-        title: item.title,
-        scenario: item.scenario,
-        option_a_short_label: item.options.A.shortLabel,
-        option_a_full_label: item.options.A.fullLabel,
-        option_b_short_label: item.options.B.shortLabel,
-        option_b_full_label: item.options.B.fullLabel,
-        dimension_tags: [...item.dimensionTags],
-        observation_rules: [...item.observationRuleIds],
-        image_asset_id: null,
-        alt_text: null,
-        safety_status: "pending",
-        content_status: "pending",
-      })),
-    ),
+    seed.dilemmas,
     { onConflict: "id,version" },
   ),
 );
 
 await expectSuccess(
   client.from("question_sets").upsert(
-    catalog.questionSets.map((set) => ({
-      id: QUESTION_SET_DATABASE_IDS[set.mode],
-      slug: set.slug,
-      version: set.version,
-      mode: set.mode,
-      title: set.title,
-      tagline: set.framing,
-      content_note: set.contentNote,
-      warmup_bank_version: set.warmupBankVersion,
-      status: "draft",
-      content_hash:
-        set.mode === "high_stakes" ? hashes.highStakes : hashes.socialStakes,
-    })),
+    seed.questionSets,
     { onConflict: "id" },
   ),
 );
 
-for (const set of catalog.questionSets) {
-  const questionSetId = QUESTION_SET_DATABASE_IDS[set.mode];
+for (const set of seed.questionSets) {
+  const questionSetId = set.id;
   await expectSuccess(
     client.from("question_set_profile_questions").upsert(
-      catalog.warmupBank.questions.map((question) => ({
-        question_set_id: questionSetId,
-        profile_question_id: question.id,
-        profile_question_version: question.version,
-        eligible: true,
-        assignment_group: question.questionType,
-      })),
+      seed.questionSetProfileQuestions.filter((row) => row.question_set_id === questionSetId),
       { onConflict: "question_set_id,profile_question_id,profile_question_version" },
     ),
   );
@@ -127,44 +76,44 @@ for (const set of catalog.questionSets) {
   );
   await expectSuccess(
     client.from("question_set_dilemmas").insert(
-      set.dilemmas.map((item) => ({
-        question_set_id: questionSetId,
-        dilemma_id: item.id,
-        dilemma_version: item.version,
-        position: item.order,
-        checkpoint: item.order <= 5 ? "A" : "B",
-        published_option_a_code: "A",
-        published_option_b_code: "B",
-      })),
+      seed.questionSetDilemmas
+        .filter((row) => row.question_set_id === questionSetId)
+        .map((row) => ({
+          question_set_id: row.question_set_id,
+          dilemma_id: row.dilemma_id,
+          dilemma_version: row.dilemma_version,
+          position: row.position,
+          checkpoint: row.checkpoint,
+          published_option_a_code: row.published_option_a_code,
+          published_option_b_code: row.published_option_b_code,
+        })),
     ),
   );
 }
 
 await expectSuccess(
   client.from("fixture_base_rates").upsert(
-    catalog.questionSets.flatMap((set) =>
-      LOCAL_FIXTURE_BASE_RATES[set.mode].map((rate) => ({
-        question_set_id: QUESTION_SET_DATABASE_IDS[set.mode],
-        dilemma_id: rate.dilemmaId,
-        dilemma_version: set.dilemmas.find((dilemma) => dilemma.id === rate.dilemmaId)?.version ?? 1,
-        fixture_version: LOCAL_FIXTURE_VERSION,
-        option_a_count: rate.optionACount,
-        option_b_count: rate.optionBCount,
-      })),
-    ),
+    seed.fixtureBaseRates,
     { onConflict: "question_set_id,dilemma_id,dilemma_version,fixture_version" },
   ),
 );
 
-await expectSuccess(
-  client.from("admin_audit_events").insert({
-    actor_user_id: null,
-    action: "seed_draft_content",
-    target_type: "content_catalog",
-    target_id: "trolley-v1-prd-1.5",
-    reason: "M1B deterministic local seed from the validated typed catalog",
-  }),
+const existingAudit = await expectSuccess(
+  client.from("admin_audit_events").select("id")
+    .eq("action", "sync_v1_content_catalog")
+    .eq("target_id", seed.bootstrapVersion)
+    .limit(1)
+    .maybeSingle(),
 );
+if (!existingAudit) {
+  await expectSuccess(client.from("admin_audit_events").insert({
+    actor_user_id: null,
+    action: "sync_v1_content_catalog",
+    target_type: "content_catalog",
+    target_id: seed.bootstrapVersion,
+    reason: "Deterministic local draft refresh from the validated typed catalog",
+  }));
+}
 
 const [setsResult, questionsResult, dilemmasResult] = await Promise.all([
   expectSuccess(client.from("question_sets").select("id", { count: "exact" })),
@@ -180,4 +129,4 @@ if (sets.length !== 2 || questions.length !== 10 || dilemmas.length !== 20) {
 }
 
 console.log("Seeded draft content: 2 sets, 10 warm-ups, 20 dilemmas, 20 local fixture rates.");
-console.log(`Manifest hashes: ${hashes.warmupBank} ${hashes.highStakes} ${hashes.socialStakes}`);
+console.log(`Manifest hashes: ${seed.hashes.warmupBank} ${seed.hashes.highStakes} ${seed.hashes.socialStakes}`);

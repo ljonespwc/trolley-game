@@ -92,18 +92,35 @@ pnpm test:live:ai
 pnpm test:live:email
 ```
 
-The database reset smoke applies every committed migration and the deterministic
-local seed path:
+The canonical typed catalog is the content authoring source. Its production-safe
+SQL migration is generated and checked mechanically:
+
+```bash
+pnpm content:migration:write  # after an intentional catalog edit; review the SQL diff
+pnpm content:migration:check  # fails when catalog and migration drift
+```
+
+The database reset smoke applies every committed migration from empty with SQL
+seeding disabled, then verifies the exact V1 content bootstrap. This proves that
+a hosted database does not depend on the TypeScript convenience seed:
 
 ```bash
 pnpm db:smoke
 ```
 
-M1B database verification resets and seeds the real local database, then runs
-the pgTAP schema and owner/member/unrelated-user RLS matrix:
+Database verification performs that migration-only reset, then runs every pgTAP
+schema, lifecycle, scoring, and authorization suite:
 
 ```bash
 pnpm db:verify
+```
+
+Database lint fails on every unexpected warning or error. Two exact
+`plpgsql_check` false positives caused by transaction-scoped temporary tables
+are documented and narrowly acknowledged by the wrapper:
+
+```bash
+pnpm db:lint
 ```
 
 For visual and results review, this command resets the local database, seeds the
@@ -114,7 +131,8 @@ locked answers):
 pnpm db:reset:review
 ```
 
-The 25 respondents are a reproducible local review baseline derived from the
+`pnpm db:seed` remains a local-only draft refresh from the same validated source;
+it is not part of the hosted bootstrap. The 25 respondents are a reproducible local review baseline derived from the
 explicitly non-pilot fixture rates. They unlock the 20-answer comparison UI but
 must not be described as pilot, production, or population evidence. Ordinary
 milestone tests continue to use `pnpm db:reset:seeded`, which intentionally

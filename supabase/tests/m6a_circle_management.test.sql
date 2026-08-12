@@ -5,7 +5,7 @@ select is(to_regprocedure('public.refresh_circle_score(uuid,uuid)'), null, 'aggr
 select is(to_regprocedure('public.set_circle_named_sharing(uuid,uuid,boolean,text)'), null, 'named Circle sharing function is removed');
 select is(to_regclass('public.circle_score_components'), null, 'aggregate Circle score components are removed');
 select is(to_regclass('public.analytics_circle_depth'), null, 'Circle-depth analytics view is removed');
-select is((select enum_range(null::public.manifest_scope)::text), '{personal,pair}', 'result scopes contain only Personal and Pair');
+select is((select enum_range(null::public.manifest_scope)::text), '{personal}', 'scoring manifests remain Personal-only after Pair scoring removal');
 select is((select count(*)::integer from information_schema.columns where table_schema='public' and table_name='circle_memberships' and column_name in ('named_sharing_consent','consent_version','consented_at')), 0, 'aggregate named-sharing fields are removed');
 select is((select count(*)::integer from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='named_circle_sharing_default'), 0, 'profile aggregate-sharing preference is removed');
 select ok(not has_function_privilege('authenticated','public.remove_circle_member(uuid,uuid,uuid)','EXECUTE'), 'browser cannot invoke membership removal directly');
