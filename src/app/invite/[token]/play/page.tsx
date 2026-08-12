@@ -1,5 +1,3 @@
-import { randomUUID } from "node:crypto";
-
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
@@ -7,6 +5,7 @@ import { AppShell } from "@/components/trolley/app-shell";
 import { DirectDilemmaFlow } from "@/components/trolley/direct-dilemma-flow";
 import { DirectPredictionCheckpoint } from "@/components/trolley/direct-prediction-checkpoint";
 import { DirectRoundReveal } from "@/components/trolley/direct-round-reveal";
+import { CompletedRunFinalizer } from "@/components/trolley/completed-run-finalizer";
 import { FactualResult } from "@/components/trolley/factual-result";
 import { WarmupFlow } from "@/components/trolley/warmup-flow";
 import styles from "@/components/trolley/trolley.module.css";
@@ -14,12 +13,11 @@ import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { loadStoredResultCommentary } from "@/lib/ai/result-commentary";
-import { sendPairResultReadyEmail } from "@/lib/email/result-ready";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
 import { loadGuestPlayState, loadVerifiedResultState, resolveGuestCredential } from "@/lib/guest/data";
 import { loadInvitationPreview } from "@/lib/invitations/data";
 import { directModeState, loadPreferredDirectRuns } from "@/lib/results/run-status";
-import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { createServiceClient } from "@/lib/supabase/service";
 
 export const metadata = { title: "Private Trolley game", robots: { index: false, follow: false } };
 
@@ -39,16 +37,19 @@ export default async function InvitedPlayPage({ params }: { params: Promise<{ to
     guest ? loadGuestPlayState(credential, set.slug, service) : null,
     loadVerifiedResultState(user.id, set.slug, service),
   ]);
-  const state = verifiedState.kind === "result"
-    ? verifiedState
-    : guestState && guestState.kind !== "none" && guestState.kind !== "eligible"
+  const guestHasActiveState = guestState && ["checkpoint", "warmup", "dilemma", "reveal"].includes(guestState.kind);
+  const state = guestHasActiveState
+    ? guestState
+    : verifiedState.kind === "result"
+      ? verifiedState
+      : guestState && guestState.kind !== "none" && guestState.kind !== "eligible"
       ? guestState
       : verifiedState;
 
   if (state.kind === "none" || state.kind === "eligible") redirect(`/invite/${token}`);
 
   if (state.kind === "checkpoint") {
-    return <AppShell minimal soundControl><main className={styles.page}><DirectPredictionCheckpoint runId={state.runId} /></main></AppShell>;
+    return <AppShell minimal soundControl><main className={styles.page}><DirectPredictionCheckpoint checkpoint={state.checkpoint} runId={state.runId} /></main></AppShell>;
   }
   if (state.kind === "warmup") {
     return <AppShell minimal soundControl><main className={styles.page}><WarmupFlow
@@ -88,42 +89,24 @@ export default async function InvitedPlayPage({ params }: { params: Promise<{ to
     /></main></AppShell>;
   }
 
-  if (guest) {
-    const profile = await requireData<{ display_name: string }>(service.from("profiles")
-      .select("display_name").eq("user_id", user.id).single());
-    await requireData(service.rpc("claim_guest_session", {
-      p_guest_session_id: guest.id,
-      p_user_id: user.id,
-      p_display_name: profile.display_name,
-      p_idempotency_key: randomUUID(),
-    }));
-  }
-  const prepared = await requireData<Array<{ invitation_completed: boolean }>>(service.rpc("prepare_invited_play", {
-    p_invitation_id: preview.id,
-    p_user_id: user.id,
-  }));
-  if (!prepared[0]?.invitation_completed) redirect(`/invite/${token}`);
-  try {
-    await sendPairResultReadyEmail(preview.id);
-  } catch {
-    // The result and comparison remain available when local email is disabled.
-  }
-
   const otherSet = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug !== set.slug)!;
   const [runsBySet, commentary] = await Promise.all([
     loadPreferredDirectRuns(service, { userId: user.id, guestSessionId: guest?.id }),
     loadStoredResultCommentary(service, state.runId),
   ]);
   const otherModeState = directModeState(runsBySet.get(QUESTION_SET_DATABASE_IDS[otherSet.mode]));
-  return <AppShell currentSection="results"><main className={styles.page}><FactualResult
+  return <AppShell currentSection="results"><main className={styles.page}>
+    <CompletedRunFinalizer runId={state.runId} refreshWhenComplete={preview.state !== "completed"} />
+    <FactualResult
     answers={state.answers}
     initialCommentary={commentary}
     modeSlug={set.slug}
     modeTitle={set.title}
     otherModeState={otherModeState}
-    pairResult={{ href: `/pair/${preview.id}`, friendName: preview.subjectName }}
+    pairResult={preview.state === "completed" ? { href: `/pair/${preview.id}`, friendName: preview.subjectName } : undefined}
     runId={state.runId}
     score={state.score}
     verified
-  /></main></AppShell>;
+    />
+  </main></AppShell>;
 }

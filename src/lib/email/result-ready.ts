@@ -40,8 +40,8 @@ export async function sendPairResultReadyEmail(invitationId: string) {
   }
   const sent = await deliverReservedEmail(client, row.email_event_id, {
       to: email,
-      subject: `${friend.display_name} finished your Trolley Game challenge`,
-      text: `${friend.display_name} made all ten calls in ${set.title}. Now comes the fun part: see where your decisions matched—and where you took completely different tracks.\n\nSee your private comparison: ${process.env.APP_BASE_URL}/pair/${invitationId}`,
+      subject: `${friend.display_name} finished your Trolley challenge`,
+      text: `Your private comparison is ready. See where your ten choices matched—and where they did not.\n\nSee your private comparison: ${process.env.APP_BASE_URL}/pair/${invitationId}`,
   });
   return { sent: sent.status === "sent", deduplicatedOrDisabled: sent.status === "deduplicated" };
 }

@@ -4,7 +4,11 @@ import { z } from "zod";
 
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
+import { consumeRateLimit, hashRateLimitSubject } from "@/lib/security/rate-limit";
 import { createServiceClient } from "@/lib/supabase/service";
+
+const ANALYTICS_EVENT_LIMIT = 120;
+const ANALYTICS_EVENT_WINDOW_SECONDS = 10 * 60;
 
 const eventSchema = z.object({
   eventName: z.enum([
@@ -43,7 +47,22 @@ export async function POST(request: NextRequest) {
   }
   const anonymousId = request.cookies.get("trolley_analytics_id")?.value;
   const sessionId = z.uuid().safeParse(anonymousId).success ? anonymousId! : randomUUID();
-  const { error } = await createServiceClient().from("analytics_events").insert({
+  const service = createServiceClient();
+  const forwardedAddress = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const userAgent = request.headers.get("user-agent")?.slice(0, 160) ?? "unknown";
+  const rateSubject = hashRateLimitSubject(`${forwardedAddress}:${userAgent}`);
+  try {
+    await consumeRateLimit(
+      "analytics_event",
+      rateSubject,
+      ANALYTICS_EVENT_LIMIT,
+      ANALYTICS_EVENT_WINDOW_SECONDS,
+      service,
+    );
+  } catch {
+    return NextResponse.json({ ok: false }, { status: 429 });
+  }
+  const { error } = await service.from("analytics_events").insert({
     event_name: parsed.data.eventName,
     pseudonymous_session_id: sessionId,
     question_set_id: set ? QUESTION_SET_DATABASE_IDS[set.mode] : null,

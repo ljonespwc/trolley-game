@@ -1,5 +1,3 @@
-import { randomUUID } from "node:crypto";
-
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
@@ -7,6 +5,7 @@ import { AppShell } from "@/components/trolley/app-shell";
 import { DirectPredictionCheckpoint } from "@/components/trolley/direct-prediction-checkpoint";
 import { DirectDilemmaFlow } from "@/components/trolley/direct-dilemma-flow";
 import { DirectRoundReveal } from "@/components/trolley/direct-round-reveal";
+import { CompletedRunFinalizer } from "@/components/trolley/completed-run-finalizer";
 import { FactualResult } from "@/components/trolley/factual-result";
 import styles from "@/components/trolley/trolley.module.css";
 import { WarmupFlow } from "@/components/trolley/warmup-flow";
@@ -19,7 +18,7 @@ import { isPlayerResultsDemoRequest } from "@/lib/results/demo";
 import { directModeState, loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { loadInviteePairResultLink } from "@/lib/pair/data";
 import { loadStoredResultCommentary } from "@/lib/ai/result-commentary";
-import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
+import { createServiceClient, optionalData } from "@/lib/supabase/service";
 
 export default async function PlayPage({
   params,
@@ -54,10 +53,13 @@ export default async function PlayPage({
     !demoRequest && user ? loadVerifiedResultState(user.id, setSlug) : null,
   ]);
   const usingGuestState = Boolean(guestState && guestState.kind !== "none" && guestState.kind !== "eligible");
+  const usingActiveGuestState = Boolean(guestState && ["checkpoint", "warmup", "dilemma", "reveal"].includes(guestState.kind));
   const usingVerifiedResult = verifiedState?.kind === "result";
   const state = demoRequest
     ? await loadLocalDemoResultState(setSlug)
-    : usingVerifiedResult
+    : usingActiveGuestState
+      ? guestState!
+      : usingVerifiedResult
       ? verifiedState
       : usingGuestState
       ? guestState!
@@ -65,18 +67,6 @@ export default async function PlayPage({
         ? verifiedState
         : guestState ?? await loadGuestPlayState(credential, setSlug);
 
-  if (user && guest && !usingVerifiedResult && usingGuestState && state.kind === "result") {
-    const service = createServiceClient();
-    const profile = await requireData<{ display_name: string }>(service.from("profiles")
-      .select("display_name").eq("user_id", user.id).single());
-    await requireData(service.rpc("claim_guest_session", {
-      p_guest_session_id: guest.id,
-      p_user_id: user.id,
-      p_display_name: profile.display_name,
-      p_idempotency_key: randomUUID(),
-    }));
-    redirect(`/play/${setSlug}`);
-  }
   if (state.kind === "none" || state.kind === "eligible") {
     redirect("/");
   }
@@ -85,7 +75,7 @@ export default async function PlayPage({
     return (
       <AppShell minimal soundControl>
         <main className={styles.page}>
-          <DirectPredictionCheckpoint runId={state.runId} />
+          <DirectPredictionCheckpoint checkpoint={state.checkpoint} runId={state.runId} />
         </main>
       </AppShell>
     );
@@ -166,6 +156,9 @@ export default async function PlayPage({
   return (
     <AppShell currentSection="results">
       <main className={styles.page}>
+        {user && guest && usingGuestState ? (
+          <CompletedRunFinalizer runId={state.runId} refreshWhenComplete />
+        ) : null}
         <FactualResult answers={state.answers} commentaryEnabled={!demoRequest} initialCommentary={commentary} modeSlug={set.slug} modeTitle={set.title} otherModeState={otherModeState} pairResult={pairResult ?? undefined} runId={state.runId} score={state.score} verified={Boolean(user)} />
       </main>
     </AppShell>

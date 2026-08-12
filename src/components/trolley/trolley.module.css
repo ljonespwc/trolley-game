@@ -1261,6 +1261,28 @@ button.homeModeCard {
   outline-offset: 4px;
 }
 
+.recoveryActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.recoveryActions .primaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.2rem;
+  text-decoration: none;
+}
+
+.recoveryActions > a:not(.primaryAction) {
+  color: var(--paper-100);
+  font-weight: 800;
+  text-underline-offset: 0.25rem;
+}
+
 .formError {
   margin: 0;
   color: #ff9b86;

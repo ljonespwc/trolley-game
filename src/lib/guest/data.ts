@@ -6,7 +6,7 @@ import { CONTENT_CATALOG } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import type { DilemmaDefinition, SemanticOption, WarmupQuestion } from "@/content/types";
 import { getServerEnvironment } from "@/lib/env/config";
-import { ensurePredictionCheckpoint } from "@/lib/ai/predictions";
+import type { PredictionCheckpoint } from "@/lib/ai/predictions";
 import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
 import { ensurePersonalManifest, ensurePersonalScore, loadPersonalScore, PERSONAL_SCORE_VERSION, type PersonalScoreSummary } from "@/lib/scoring/personal";
 import { PLAYER_RESULTS_DEMO_SET_SLUGS, playerResultsDemoRunId, type PlayerResultsDemoSetSlug } from "@/lib/results/demo";
@@ -154,7 +154,7 @@ export async function startGuestRunWithAccountProfile(
 export type GuestPlayState =
   | { kind: "none" }
   | { kind: "eligible" }
-  | { kind: "checkpoint"; runId: string }
+  | { kind: "checkpoint"; runId: string; checkpoint: PredictionCheckpoint }
   | {
       kind: "warmup";
       runId: string;
@@ -352,9 +352,15 @@ export async function loadGuestPlayState(
         client.from("ai_prediction_batches").select("status")
           .eq("play_run_id", run.id).eq("checkpoint", "A").maybeSingle(),
       );
-      if (!checkpoint) return { kind: "checkpoint", runId: run.id };
+      if (!checkpoint) return { kind: "checkpoint", runId: run.id, checkpoint: "A" };
     }
-    if (run.current_position === 5) await ensurePredictionCheckpoint(client, guest.id, run.id, set, "B");
+    if (run.current_position === 5) {
+      const checkpoint = await optionalData<{ status: "succeeded" | "failed" } | null>(
+        client.from("ai_prediction_batches").select("status")
+          .eq("play_run_id", run.id).eq("checkpoint", "B").maybeSingle(),
+      );
+      if (!checkpoint) return { kind: "checkpoint", runId: run.id, checkpoint: "B" };
+    }
     await requireData(client.rpc("prepare_direct_play", {
       p_guest_session_id: guest.id,
       p_play_run_id: run.id,

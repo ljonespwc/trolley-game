@@ -8,7 +8,7 @@ import { getServerEnvironment } from "@/lib/env/config";
 import { deriveApplicationKey } from "@/lib/security/keys";
 import { createServiceClient } from "@/lib/supabase/service";
 
-type RateAction = "guest_create" | "auth_request" | "auth_confirm" | "invite_preview" | "invite_accept" | "answer_write" | "ai_checkpoint" | "support_request" | "result_commentary";
+type RateAction = "guest_create" | "auth_request" | "auth_confirm" | "invite_preview" | "invite_accept" | "answer_write" | "ai_checkpoint" | "support_request" | "result_commentary" | "analytics_event";
 
 export function hashRateLimitSubject(
   subject: string,

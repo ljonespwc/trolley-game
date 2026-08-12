@@ -53,6 +53,7 @@ const predictionCheckpointSchema = z.object({
   runId: z.uuid(),
   checkpoint: z.enum(["A", "B"]),
 });
+const completedRunSchema = z.object({ runId: z.uuid() });
 
 export async function startGuestPlayAction(formData: FormData): Promise<never> {
   await assertSameOrigin();
@@ -214,6 +215,68 @@ export async function preparePredictionCheckpointAction(input: unknown): Promise
   } catch {
     return { ok: false, code: "CHECKPOINT_FAILED" };
   }
+}
+
+export type CompletedRunFinalizationResult =
+  | { ok: true; invitationCompleted: boolean }
+  | { ok: false; code: "INVALID_INPUT" | "SESSION_EXPIRED" | "NOT_READY" };
+
+export async function finalizeCompletedRunAction(input: unknown): Promise<CompletedRunFinalizationResult> {
+  await assertSameOrigin();
+  const parsed = completedRunSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "INVALID_INPUT" };
+  const user = await getVerifiedUser();
+  if (!user) return { ok: false, code: "SESSION_EXPIRED" };
+
+  const client = createServiceClient();
+  const cookieStore = await cookies();
+  const guest = await resolveGuestCredential(cookieStore.get(GUEST_COOKIE_NAME)?.value, client);
+  const runResult = await client.from("play_runs")
+    .select("id,user_id,guest_session_id,source_invitation_id,current_position")
+    .eq("id", parsed.data.runId)
+    .maybeSingle();
+  if (runResult.error) return { ok: false, code: "NOT_READY" };
+  const run = runResult.data as {
+    id: string;
+    user_id: string | null;
+    guest_session_id: string | null;
+    source_invitation_id: string | null;
+    current_position: number;
+  } | null;
+  const ownsRun = run?.user_id === user.id
+    || Boolean(guest && run?.guest_session_id === guest.id);
+  if (!run || !ownsRun || run.current_position !== 10) return { ok: false, code: "NOT_READY" };
+
+  if (guest && run.guest_session_id === guest.id && run.user_id !== user.id) {
+    const profile = await optionalData<{ display_name: string } | null>(client.from("profiles")
+      .select("display_name").eq("user_id", user.id).maybeSingle());
+    if (!profile) return { ok: false, code: "NOT_READY" };
+    const claim = await client.rpc("claim_guest_session", {
+      p_guest_session_id: guest.id,
+      p_user_id: user.id,
+      p_display_name: profile.display_name,
+      p_idempotency_key: randomUUID(),
+    });
+    if (claim.error) return { ok: false, code: "NOT_READY" };
+  }
+
+  if (!run.source_invitation_id) return { ok: true, invitationCompleted: false };
+  const prepared = await client.rpc("prepare_invited_play", {
+    p_invitation_id: run.source_invitation_id,
+    p_user_id: user.id,
+  });
+  if (prepared.error) return { ok: false, code: "NOT_READY" };
+  const invitationCompleted = Boolean(
+    (prepared.data as Array<{ invitation_completed: boolean }> | null)?.[0]?.invitation_completed,
+  );
+  if (invitationCompleted) {
+    try {
+      await sendPairResultReadyEmail(run.source_invitation_id);
+    } catch {
+      // The completed result remains available and a later finalization retry can send the notification.
+    }
+  }
+  return { ok: true, invitationCompleted };
 }
 
 function checkpointIsReady(

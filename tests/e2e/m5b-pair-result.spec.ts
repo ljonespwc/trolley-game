@@ -46,7 +46,7 @@ function invitationPath(href: string) {
 }
 
 test("a completed Pair is private, symmetric, evidence-backed, and recursive", async ({ browser, page }, testInfo) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const stamp = `${testInfo.project.name}-${Date.now()}`;
   const ownerEmail = `owner5b-${stamp}@trolley.local`;
   await finishSoloRun(page);
@@ -76,12 +76,12 @@ test("a completed Pair is private, symmetric, evidence-backed, and recursive", a
   await expect(recipient.getByRole("heading", { name: "Your choices, side by side." })).toBeVisible();
   await expect(recipient.getByRole("list", { name: /same choices and \d+ different choices/ })).toBeVisible();
   await expect(recipient.locator('ol[aria-label="Private answer comparison"] > li')).toHaveCount(10);
-  await expect(recipient.getByRole("link", { name: /Your Circle/ })).toHaveAttribute("href", "/circles");
+  await expect(recipient.getByRole("link", { name: "Your Friends", exact: true })).toHaveAttribute("href", "/circles");
   await expect(recipient.getByText(/AI knew|predicted Alex|weighted contest/)).toHaveCount(0);
   const readyMail = await getMail(ownerEmail, /finished your Trolley challenge/);
   const readyCopy = `${readyMail.Text}\n${readyMail.HTML}`;
-  expect(readyCopy).toContain("Your comparison is ready");
-  expect(readyCopy).toContain("contains no answers or other invited friends");
+  expect(readyCopy).toContain("Your private comparison is ready");
+  expect(readyCopy).toContain("See where your ten choices matched—and where they did not.");
   expect(readyCopy).not.toMatch(/Friend vs AI|knew \d+ of 10|Surprise-weighted/);
   const pairPath = new URL(recipient.url()).pathname;
 

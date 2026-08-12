@@ -1,6 +1,6 @@
 # Trolley V1 Pre-Cloud Hardening and Hosted Staging Plan
 
-**Status:** Phases 1–4 complete locally; Phase 5 not started
+**Status:** Phases 1–5 complete locally; Phase 6 in progress
 **Created:** August 11, 2026
 **Purpose:** Preserve the agreed order for hardening the local V1, then proving it in hosted staging before any production launch.
 
@@ -58,8 +58,8 @@ The audit also found these pre-cloud risks:
 | PC-03 | P1 | Invitation/reminder/result-ready failures can be misreported or become permanently non-retryable. | 4 | Complete locally |
 | PC-04 | P1 | The Supabase service-role key is reused for application signing, hashing, and encryption. | 2 | Complete locally |
 | PC-05 | P1 | Concurrent checkpoint requests can make duplicate billable AI calls before the database seals one result. | 3 | Complete locally |
-| PC-06 | P2 | Some Server Component render paths claim sessions, complete lifecycle transitions, send email, or initiate AI work. | 5 | Not started |
-| PC-07 | P2 | Database replay/tests are absent from normal CI, the analytics endpoint lacks throttling, error surfaces are generic, and release evidence is stale. | 1, 5, 6 | Database CI complete; remaining work deferred to Phases 5–6 |
+| PC-06 | P2 | Some Server Component render paths claim sessions, complete lifecycle transitions, send email, or initiate AI work. | 5 | Complete locally |
+| PC-07 | P2 | Database replay/tests are absent from normal CI, the analytics endpoint lacks throttling, error surfaces are generic, and release evidence is stale. | 1, 5, 6 | Database CI, analytics throttling, and error surfaces complete; release evidence is Phase 6 |
 
 ## 4. Phase 1 — Deterministic database and content bootstrap
 
@@ -221,20 +221,29 @@ Page rendering primarily reads state. Durable mutations and provider work use ex
 
 ### Work
 
-- [ ] Move guest claiming, invitation completion, and result-ready reservation/send out of the invited-play page render path.
-- [ ] Move checkpoint-B initiation out of the general guest-state loader. Trigger it through the existing explicit checkpoint/action flow backed by the Phase 3 reservation.
-- [ ] Keep read loaders safe to execute more than once during rendering, navigation, or refresh.
-- [ ] Add a branded root `not-found.tsx` and an appropriate error boundary with a safe retry/recovery route. Do not expose internal provider or database messages.
-- [ ] Add bounded throttling to the public analytics endpoint before its service-role insert. Preserve the strict event/property allowlist.
-- [ ] Add tests that repeat or concurrently invoke the changed lifecycle boundaries.
-- [ ] Avoid unrelated component, CSS, or route refactors.
+- [x] Move guest claiming, invitation completion, and result-ready reservation/send out of the invited-play page render path.
+- [x] Move checkpoint-B initiation out of the general guest-state loader. Trigger it through the existing explicit checkpoint/action flow backed by the Phase 3 reservation.
+- [x] Keep read loaders safe to execute more than once during rendering, navigation, or refresh.
+- [x] Add a branded root `not-found.tsx` and an appropriate error boundary with a safe retry/recovery route. Do not expose internal provider or database messages.
+- [x] Add bounded throttling to the public analytics endpoint before its service-role insert. Preserve the strict event/property allowlist.
+- [x] Add tests that repeat or concurrently invoke the changed lifecycle boundaries.
+- [x] Avoid unrelated component, CSS, or route refactors.
 
 ### Exit evidence
 
-- [ ] Source review finds no email send or billable AI call initiated merely by rendering a page.
-- [ ] Refresh, prefetch-like repeat reads, and duplicate tabs do not duplicate lifecycle transitions or provider work.
-- [ ] Expected unavailable/not-found states use Trolley-owned UI.
-- [ ] Analytics abuse checks prove invalid or excessive requests cannot create unbounded rows.
+- [x] Source review finds no email send or billable AI call initiated merely by rendering a page.
+- [x] Refresh, prefetch-like repeat reads, and duplicate tabs do not duplicate lifecycle transitions or provider work.
+- [x] Expected unavailable/not-found states use Trolley-owned UI.
+- [x] Analytics abuse checks prove invalid or excessive requests cannot create unbounded rows.
+
+### Completion evidence — August 11, 2026
+
+- Guest claiming, invitation completion, and result-ready delivery now run through one authenticated, same-origin, idempotent Server Action after hydration. The invited-play and direct-play Server Components only load and render state.
+- Checkpoints A and B are both surfaced as explicit checkpoint states; the existing reserved prediction action owns provider work. `pnpm test:m3a` passed 30 pgTAP assertions, 8 focused tests, the database-backed parallel checkpoint test, and recovery browser coverage.
+- The invited completion run exposed and fixed one real state-selection race: an already-materialized account result could hide the invited run's tenth reveal. Active guest gameplay now wins until the reveal is acknowledged. The M5A invited Personal journey and the M5B Mailpit-backed Pair/result-ready/recursive-invite journey both passed.
+- Root Trolley error and not-found surfaces provide safe recovery without rendering internal error text. The analytics route rejects invalid payloads before database access and caps valid public traffic at 120 events per ten-minute hashed client fingerprint before its service-role insert.
+- Four focused files passed 16 unit assertions covering error surfaces, analytics validation/throttling, factual results, and prediction-lock behavior. ESLint and TypeScript passed, source review found no page-render email/provider mutations, and `git diff --check` was clean.
+- The Pair result-ready email was corrected to the canonical PRD subject/body during the gate; Mailpit and the durable email event both confirmed one successful delivery.
 
 ## 9. Phase 6 — Local pre-staging gate
 
