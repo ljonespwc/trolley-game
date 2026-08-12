@@ -4622,6 +4622,26 @@ button.homeModeCard {
     --scenario-crop: var(--scenario-crop-4-3, 50% 50%);
   }
 
+  .directTimer {
+    position: static;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    border-width: 0;
+    border-left-width: 4px;
+    border-radius: 0;
+    padding: 0.75rem clamp(1rem, 5vw, 1.5rem);
+    background: #071a2b;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .directTimer strong {
+    margin-top: 0;
+  }
+
   .directDecisionGrid,
   .directChoicePanel .choiceList,
   .warmupActionList,
@@ -4839,9 +4859,6 @@ button.homeModeCard {
   }
 
   .directTimer {
-    right: 0.75rem;
-    bottom: 0.75rem;
-    min-width: 13.25rem;
     padding: 0.65rem 0.8rem;
   }
 }
