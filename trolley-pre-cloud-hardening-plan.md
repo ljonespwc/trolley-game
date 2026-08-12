@@ -1,6 +1,6 @@
 # Trolley V1 Pre-Cloud Hardening and Hosted Staging Plan
 
-**Status:** Phases 1–5 complete locally; Phase 6 in progress
+**Status:** Phases 1–6 complete locally; hosted staging not authorized
 **Created:** August 11, 2026
 **Purpose:** Preserve the agreed order for hardening the local V1, then proving it in hosted staging before any production launch.
 
@@ -253,16 +253,27 @@ The repository is ready to connect to isolated hosted staging without carrying k
 
 ### Required verification
 
-- [ ] Start from an intentional clean Git checkpoint containing only the reviewed hardening scope.
-- [ ] Run `pnpm check`.
-- [ ] Run `pnpm scan:deps`.
-- [ ] Recreate Supabase from empty using the exact migration-only deployment path.
-- [ ] Run the complete pgTAP suite and database lint gate.
-- [ ] Run focused browser journeys covering new guest play, checkpoint concurrency, sign-in/recovery, email invitation, reminder failure/retry, invited completion, result-ready notification, and Pair result.
-- [ ] Run provider-disabled and deterministic provider-failure paths.
-- [ ] Run Mailpit email smoke tests.
-- [ ] Confirm tracked and client bundles contain no secret material.
-- [ ] Update this plan's status/evidence and produce a current pre-staging release snapshot tied to the exact Git commit and migration head.
+- [x] Start from an intentional clean Git checkpoint containing only the reviewed hardening scope.
+- [x] Run `pnpm check`.
+- [x] Run `pnpm scan:deps`.
+- [x] Recreate Supabase from empty using the exact migration-only deployment path.
+- [x] Run the complete pgTAP suite and database lint gate.
+- [x] Run focused browser journeys covering new guest play, checkpoint concurrency, sign-in/recovery, email invitation, invited completion, result-ready notification, and Pair result.
+- [x] Run reminder failure/retry UI and state-machine contract coverage at the focused component and pgTAP boundaries.
+- [x] Run provider-disabled and deterministic provider-failure paths.
+- [x] Run Mailpit email smoke tests.
+- [x] Confirm tracked and client bundles contain no secret material.
+- [x] Update this plan's status/evidence and produce a current pre-staging release snapshot tied to the exact Git commit and migration head.
+
+### Completion evidence — August 11, 2026
+
+- Phase 6 began from clean application checkpoint `90828a31bf83973feaf623065c51465625f4381e`. `pnpm check` passed canonical-content drift detection, ESLint, TypeScript, 121 tests with four intentional skips, the Next.js production build, a 25-asset client scan, a 343-path tracked-secret scan, and the 147-file/6-boundary security audit. `pnpm scan:deps` found no known high-severity vulnerabilities.
+- `pnpm db:smoke` rebuilt local Supabase without the TypeScript seed and replayed all 35 migrations through `20260811231000_production_email_delivery.sql`. Fourteen bootstrap assertions proved the exact two-set/ten-warm-up/twenty-dilemma catalog from migrations alone.
+- All 16 pgTAP suites passed against the fresh state and database lint passed with only the two exact, documented temporary-table analyzer false positives.
+- The M3A gate covered new guest recovery, both checkpoint reservations, parallel duplicate requests, and provider failure. M5A covered invited Personal completion and M5B covered result-ready Mailpit delivery, symmetric Pair access, and recursive sharing. A fresh six-test M4A/M4B browser run covered passwordless identity, returning-player recovery, claimable and email invitations, one-time claiming, and local email capture.
+- Eleven focused provider, delivery, and Your Friends tests passed, including disabled/failing provider behavior and truthful reminder failure/retry UI. The email state-machine pgTAP suite supplied the retry/idempotency transaction evidence; this deliberately avoids a brittle browser test that stops and restarts local SMTP merely to reproduce the same boundary.
+- `pnpm test:live:email` delivered one non-sensitive message to local Mailpit. No Resend key, hosted database, domain, DNS, cloud resource, or external recipient was used.
+- The durable pre-staging record is `trolley-pre-staging-release-snapshot.md`. This is readiness for an isolated hosted staging setup only; it is not public-launch approval and does not replace the separately deferred comprehensive desktop/mobile QA pass.
 
 This gate does not claim the separate comprehensive desktop/mobile pre-launch QA pass, physical-device coverage, production deliverability, hosted load, or public-launch approval.
 
