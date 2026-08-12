@@ -3,8 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { preparePredictionCheckpointAction } from "@/app/play/actions";
-
 import {
   AI_LOCK_COMPLETION_HOLD_MS,
   AI_LOCK_MINIMUM_MS,
@@ -13,6 +11,7 @@ import {
   type AiPredictionLockState,
 } from "./ai-prediction-lock-overlay";
 import { refreshRouteFromTop } from "./refresh-route-from-top";
+import { preparePredictionCheckpointUntilTerminal } from "./prepare-prediction-checkpoint";
 
 export function DirectPredictionCheckpoint({ runId }: { runId: string }) {
   const router = useRouter();
@@ -26,8 +25,7 @@ export function DirectPredictionCheckpoint({ runId }: { runId: string }) {
 
     async function lockPredictions() {
       const minimumLockingTime = wait(AI_LOCK_MINIMUM_MS);
-      const result = await preparePredictionCheckpointAction({ runId, checkpoint: "A" })
-        .catch(() => ({ ok: false, code: "CHECKPOINT_FAILED" } as const));
+      const result = await preparePredictionCheckpointUntilTerminal(runId, "A");
       await minimumLockingTime;
       if (!active) return;
       const nextState = result.ok && result.status === "succeeded" ? "locked" : "unavailable";

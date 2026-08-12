@@ -171,7 +171,7 @@ async function requireGuestForMutation() {
 }
 
 export type PredictionCheckpointActionResult =
-  | { ok: true; status: "succeeded" | "failed" }
+  | { ok: true; status: "generating" | "succeeded" | "failed" }
   | { ok: false; code: "INVALID_INPUT" | "SESSION_EXPIRED" | "NOT_READY" | "CHECKPOINT_FAILED" };
 
 export async function preparePredictionCheckpointAction(input: unknown): Promise<PredictionCheckpointActionResult> {

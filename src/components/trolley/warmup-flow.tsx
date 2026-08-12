@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
-import { preparePredictionCheckpointAction, submitWarmupAction } from "@/app/play/actions";
+import { submitWarmupAction } from "@/app/play/actions";
 import type { SemanticOption, WarmupQuestion } from "@/content/types";
 
 import { Progress } from "./progress";
@@ -16,6 +16,7 @@ import {
 } from "./ai-prediction-lock-overlay";
 import { useTrolleySound } from "./sound-controller";
 import { refreshRouteFromTop } from "./refresh-route-from-top";
+import { preparePredictionCheckpointUntilTerminal } from "./prepare-prediction-checkpoint";
 import styles from "./trolley.module.css";
 
 export function WarmupFlow({
@@ -59,8 +60,7 @@ export function WarmupFlow({
       }
       setAcknowledged(semanticOption);
       if (result.completed && minimumLockingTime) {
-        const checkpointResult = await preparePredictionCheckpointAction({ runId, checkpoint: "A" })
-          .catch(() => ({ ok: false, code: "CHECKPOINT_FAILED" } as const));
+        const checkpointResult = await preparePredictionCheckpointUntilTerminal(runId, "A");
         await minimumLockingTime;
         if (!checkpointResult.ok && checkpointResult.code === "SESSION_EXPIRED") {
           setAiLockState(null);

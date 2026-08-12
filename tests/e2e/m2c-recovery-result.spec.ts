@@ -42,7 +42,7 @@ test("guest recovers question six and reaches a no-email factual result", async 
   await page.waitForTimeout(1100);
   await page.reload();
   await expect(page.getByText("Provisional choice restored.", { exact: true })).toBeAttached();
-  await expect(page.locator('[aria-pressed="true"]')).toHaveCount(1);
+  await expect(page.locator('[data-semantic-option][aria-pressed="true"]')).toHaveCount(1);
   expect(await page.locator("[class*='timer'] strong").textContent()).not.toBe("0:00");
 
   await page.goto("/");

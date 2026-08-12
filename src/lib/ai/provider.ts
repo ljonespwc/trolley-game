@@ -236,6 +236,7 @@ export class GeminiAiProvider implements AiProvider {
       model: this.model,
       contents: JSON.stringify(input),
       config: {
+        httpOptions: { timeout: 20_000, retryOptions: { attempts: 1 } },
         systemInstruction: "Predict each requested binary choice. Return only the strict JSON object. Use zero to three allowed reason codes and no prose.",
         temperature: 0,
         maxOutputTokens: 700,

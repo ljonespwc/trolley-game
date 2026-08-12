@@ -1,6 +1,6 @@
 # Trolley V1 Pre-Cloud Hardening and Hosted Staging Plan
 
-**Status:** Phases 1–2 complete locally; Phase 3 not started
+**Status:** Phases 1–3 complete locally; Phase 4 not started
 **Created:** August 11, 2026
 **Purpose:** Preserve the agreed order for hardening the local V1, then proving it in hosted staging before any production launch.
 
@@ -57,7 +57,7 @@ The audit also found these pre-cloud risks:
 | PC-02 | P0 | The email adapter supports only local Mailpit SMTP or disabled delivery; no production transport or provider webhook exists. | 4 | Not started |
 | PC-03 | P1 | Invitation/reminder/result-ready failures can be misreported or become permanently non-retryable. | 4 | Not started |
 | PC-04 | P1 | The Supabase service-role key is reused for application signing, hashing, and encryption. | 2 | Complete locally |
-| PC-05 | P1 | Concurrent checkpoint requests can make duplicate billable AI calls before the database seals one result. | 3 | Not started |
+| PC-05 | P1 | Concurrent checkpoint requests can make duplicate billable AI calls before the database seals one result. | 3 | Complete locally |
 | PC-06 | P2 | Some Server Component render paths claim sessions, complete lifecycle transitions, send email, or initiate AI work. | 5 | Not started |
 | PC-07 | P2 | Database replay/tests are absent from normal CI, the analytics endpoint lacks throttling, error surfaces are generic, and release evidence is stale. | 1, 5, 6 | Database CI complete; remaining work deferred to Phases 5–6 |
 
@@ -137,20 +137,31 @@ At most one provider request can own each run/checkpoint/prompt-version combinat
 
 ### Work
 
-- [ ] Add a forward migration and database function that atomically reserves a checkpoint before any external provider call.
-- [ ] Represent the minimum durable reservation states needed to distinguish generating, succeeded, and failed work, including safe recovery of a genuinely abandoned reservation.
-- [ ] Make reservation losers reuse the existing terminal result or wait/return the existing generating state; they must not call the provider.
-- [ ] Keep provider retries inside the single reservation owner and preserve the current bounded retry/failure behavior.
-- [ ] Ensure sealing remains immutable and prediction timestamps still precede first-render timestamps.
-- [ ] Add a concurrency test that invokes the same checkpoint in parallel and asserts exactly one provider invocation and one sealed batch.
-- [ ] Apply the same pattern only where needed. Do not create a general job framework.
+- [x] Add a forward migration and database function that atomically reserves a checkpoint before any external provider call.
+- [x] Represent the minimum durable reservation states needed to distinguish generating, succeeded, and failed work, including safe recovery of a genuinely abandoned reservation.
+- [x] Make reservation losers reuse the existing terminal result or wait/return the existing generating state; they must not call the provider.
+- [x] Keep provider retries inside the single reservation owner and preserve the current bounded retry/failure behavior.
+- [x] Ensure sealing remains immutable and prediction timestamps still precede first-render timestamps.
+- [x] Add a concurrency test that invokes the same checkpoint in parallel and asserts exactly one provider invocation and one sealed batch.
+- [x] Apply the same pattern only where needed. Do not create a general job framework.
 
 ### Exit evidence
 
-- [ ] Concurrent checkpoint-A and checkpoint-B tests each record one external invocation.
-- [ ] A fresh run cannot exceed the PRD's maximum two prediction calls because of duplicate application requests.
-- [ ] Provider failure still allows gameplay to continue with ineligible predictions.
-- [ ] Existing scoring and timing tests remain green.
+- [x] Concurrent checkpoint-A and checkpoint-B tests each record one external invocation.
+- [x] A fresh run cannot exceed the PRD's maximum two prediction calls because of duplicate application requests.
+- [x] Provider failure still allows gameplay to continue with ineligible predictions.
+- [x] Existing scoring and timing tests remain green.
+
+### Completion evidence — August 11, 2026
+
+- Forward migration `20260811220000_atomic_ai_checkpoint_reservations.sql` adds one checkpoint-specific lifecycle table and one atomic reservation function keyed by run, checkpoint, and prompt version. A 90-second lease permits explicit abandoned-work recovery; generation ownership is private to the service role and terminal states are durable.
+- `seal_ai_prediction_batch` now requires the reservation owner's token, rejects a stale owner after a lease takeover, updates the reservation terminal state in the same transaction as the immutable batch and five prediction rows, and still returns an already-sealed result idempotently.
+- `ensurePredictionCheckpoint` reserves before input construction, rate-limit consumption, analytics, feature-control evaluation, or provider work. Reservation losers return the existing `generating`, `succeeded`, or `failed` state without invoking the provider; the three checkpoint UI entry points keep the existing locking overlay visible while polling the same safe action.
+- Provider retries remain inside the owner. Gemini now has the same 20-second per-attempt bound as OpenAI and disables SDK-level retries so the existing application-level maximum of three attempts remains authoritative.
+- The M3A pgTAP suite passed 30 assertions covering service-only reservation/sealing, one reservation under duplicate requests, expired-lease recovery, stale-owner rejection, immutable terminal sealing, pre-render timestamps, and five explicit unavailable predictions on provider failure.
+- A database-backed parallel integration test passed for both checkpoints: two simultaneous calls produced exactly one provider invocation, one terminal batch, and five predictions per checkpoint; later calls reused the terminal result. `pnpm test:m3a` passed 30 pgTAP assertions, 8 focused provider/input unit tests, the concurrency test, and both applicable desktop/mobile recovery-result browser journeys.
+- The existing M2B timing suite passed 34 pgTAP assertions; the M3B scoring suite passed 22 pgTAP assertions; 10 focused scoring tests passed. The recovery E2E's global pressed-button assertion was narrowed to dilemma choices after the sound toggle made the old selector ambiguous.
+- `pnpm check` passed canonical-content verification, ESLint, TypeScript, 106 unit tests with 4 intentional live/integration skips, the Next.js production build, and all three client/tracked-secret/static-security scans.
 
 ## 7. Phase 4 — Production-shaped email and Resend boundary
 

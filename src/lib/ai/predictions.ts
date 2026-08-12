@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { QuestionSetManifest, SemanticOption } from "@/content/types";
@@ -116,6 +116,7 @@ async function sealBatch(
   batch: AiPredictionBatch | null,
   attemptCount: number,
   failureCode: string | null,
+  ownerToken: string,
 ) {
   const environment = getAiEnvironment();
   const model = batch?.model ?? (environment.AI_PROVIDER === "openai"
@@ -158,7 +159,35 @@ async function sealBatch(
     p_output_tokens: batch?.outputTokens ?? null,
     p_failure_code: failureCode,
     p_predictions: predictions,
+    p_owner_token: ownerToken,
   }));
+}
+
+type PredictionReservation = {
+  status: "generating" | "succeeded" | "failed";
+  owns_reservation: boolean;
+  generation: number;
+  reclaimed: boolean;
+};
+
+async function reserveCheckpoint(
+  client: SupabaseClient,
+  guestSessionId: string,
+  runId: string,
+  checkpoint: PredictionCheckpoint,
+  promptVersion: string,
+  ownerToken: string,
+) {
+  const rows = await requireData<PredictionReservation[]>(client.rpc("reserve_ai_prediction_checkpoint", {
+    p_guest_session_id: guestSessionId,
+    p_play_run_id: runId,
+    p_checkpoint: checkpoint,
+    p_prompt_version: promptVersion,
+    p_owner_token: ownerToken,
+  }));
+  const reservation = rows[0];
+  if (!reservation) throw new Error("Prediction checkpoint reservation returned no result.");
+  return reservation;
 }
 
 export async function ensurePredictionCheckpoint(
@@ -171,13 +200,16 @@ export async function ensurePredictionCheckpoint(
   retryDelayMs = 150,
 ) {
   const environment = getAiEnvironment();
-  const existing = await client.from("ai_prediction_batches").select("id,status")
-    .eq("play_run_id", runId)
-    .eq("checkpoint", checkpoint)
-    .eq("prompt_version", environment.AI_PROMPT_VERSION)
-    .maybeSingle();
-  if (existing.error) throw new Error(existing.error.message);
-  if (existing.data) return { status: existing.data.status as "succeeded" | "failed", reused: true };
+  const ownerToken = randomUUID();
+  const reservation = await reserveCheckpoint(
+    client,
+    guestSessionId,
+    runId,
+    checkpoint,
+    environment.AI_PROMPT_VERSION,
+    ownerToken,
+  );
+  if (!reservation.owns_reservation) return { status: reservation.status, reused: true };
 
   const input = await buildPredictionInput(client, runId, set, checkpoint);
   await consumeRateLimit("ai_checkpoint", `${runId}:${checkpoint}`, 3, 24 * 60 * 60, client);
@@ -193,21 +225,60 @@ export async function ensurePredictionCheckpoint(
     p_properties: { checkpoint, model_config_version: environment.AI_PROMPT_VERSION },
   });
   if (!await featureEnabled(client, "ai_calls")) {
-    await sealBatch(client, guestSessionId, runId, set, checkpoint, input, null, 1, "provider_disabled");
+    await sealBatch(client, guestSessionId, runId, set, checkpoint, input, null, 1, "provider_disabled", ownerToken);
     return { status: "failed" as const, reused: false };
   }
   let lastError: unknown = new AiUnavailableError();
   for (let attempt = 1; attempt <= 3; attempt += 1) {
+    let batch: AiPredictionBatch;
     try {
-      const batch = await provider.predictBatch(input);
-      await sealBatch(client, guestSessionId, runId, set, checkpoint, input, batch, attempt, null);
-      return { status: "succeeded" as const, reused: false };
+      batch = await provider.predictBatch(input);
     } catch (error) {
       lastError = error;
       if (error instanceof AiUnavailableError) break;
       if (attempt < 3 && retryDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, retryDelayMs * 2 ** (attempt - 1)));
+      continue;
+    }
+    try {
+      await sealBatch(client, guestSessionId, runId, set, checkpoint, input, batch, attempt, null, ownerToken);
+      return { status: "succeeded" as const, reused: false };
+    } catch (error) {
+      const current = await reserveCheckpoint(
+        client,
+        guestSessionId,
+        runId,
+        checkpoint,
+        environment.AI_PROMPT_VERSION,
+        ownerToken,
+      );
+      if (!current.owns_reservation) return { status: current.status, reused: true };
+      throw error;
     }
   }
-  await sealBatch(client, guestSessionId, runId, set, checkpoint, input, null, lastError instanceof AiUnavailableError ? 1 : 3, failureCodeFor(lastError));
+  try {
+    await sealBatch(
+      client,
+      guestSessionId,
+      runId,
+      set,
+      checkpoint,
+      input,
+      null,
+      lastError instanceof AiUnavailableError ? 1 : 3,
+      failureCodeFor(lastError),
+      ownerToken,
+    );
+  } catch (error) {
+    const current = await reserveCheckpoint(
+      client,
+      guestSessionId,
+      runId,
+      checkpoint,
+      environment.AI_PROMPT_VERSION,
+      ownerToken,
+    );
+    if (!current.owns_reservation) return { status: current.status, reused: true };
+    throw error;
+  }
   return { status: "failed" as const, reused: false };
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
-import { acknowledgeDirectRevealAction, preparePredictionCheckpointAction } from "@/app/play/actions";
+import { acknowledgeDirectRevealAction } from "@/app/play/actions";
 import type { DilemmaDefinition, SemanticOption } from "@/content/types";
 
 import { Progress } from "./progress";
@@ -17,6 +17,7 @@ import {
 import { ScenarioHeader } from "./scenario-header";
 import { useTrolleySound } from "./sound-controller";
 import { refreshRouteFromTop } from "./refresh-route-from-top";
+import { preparePredictionCheckpointUntilTerminal } from "./prepare-prediction-checkpoint";
 import styles from "./trolley.module.css";
 
 export function DirectRoundReveal({
@@ -57,8 +58,7 @@ export function DirectRoundReveal({
       }
       if (current < 10) playSound("next-dilemma");
       if (minimumLockingTime) {
-        const checkpointResult = await preparePredictionCheckpointAction({ runId, checkpoint: "B" })
-          .catch(() => ({ ok: false, code: "CHECKPOINT_FAILED" } as const));
+        const checkpointResult = await preparePredictionCheckpointUntilTerminal(runId, "B");
         await minimumLockingTime;
         if (!checkpointResult.ok && checkpointResult.code === "SESSION_EXPIRED") {
           setAiLockState(null);
