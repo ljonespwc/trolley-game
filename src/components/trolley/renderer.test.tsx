@@ -117,13 +117,24 @@ describe("Trolley content renderers", () => {
   });
 
   it("uses factual progress primitives", () => {
-    const progress = renderToStaticMarkup(<Progress current={2} kind="Warm-up" modeTitle="Social Stakes" total={4} />);
-    const questionProgress = renderToStaticMarkup(<Progress animateMarker current={2} kind="Question" modeTitle="Social Stakes" total={10} />);
+    const progress = renderToStaticMarkup(<Progress completed={1} current={2} kind="Warm-up" modeTitle="Social Stakes" total={4} />);
+    const questionStart = renderToStaticMarkup(<Progress completed={0} current={1} kind="Question" modeTitle="Social Stakes" total={10} />);
+    const questionProgress = renderToStaticMarkup(<Progress animateMarker completed={2} current={2} kind="Question" modeTitle="Social Stakes" total={10} />);
     expect(progress).toContain("Warm-up 2 of 4");
     expect(progress).toContain("Social Stakes");
-    expect(progress).not.toContain(">50%</span>");
+    expect(progress).toContain('aria-valuemin="0"');
+    expect(progress).toContain('aria-valuenow="1"');
+    expect(progress).toContain('aria-valuetext="1 of 4 completed"');
+    expect(progress).toContain("--progress-current:25%");
     expect(progress).not.toContain('data-progress-marker="trolley"');
-    expect(questionProgress).not.toContain(">20%</span>");
+    expect(questionStart).toContain("Question 1 of 10");
+    expect(questionStart).toContain('aria-valuenow="0"');
+    expect(questionStart).toContain('aria-valuetext="0 of 10 completed"');
+    expect(questionStart).toContain("--progress-current:0%");
+    expect(questionProgress).toContain('aria-valuenow="2"');
+    expect(questionProgress).toContain('aria-valuetext="2 of 10 completed"');
+    expect(questionProgress).toContain("--progress-current:20%");
+    expect(questionProgress).toContain("--progress-previous:10%");
     expect(questionProgress).toContain('data-progress-marker="trolley"');
     expect(questionProgress).toContain('aria-hidden="true"');
     expect(questionProgress).toContain('%2Fassets%2Fui%2Ftrolley-progress.png');

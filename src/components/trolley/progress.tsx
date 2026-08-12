@@ -6,18 +6,21 @@ import styles from "./trolley.module.css";
 export function Progress({
   kind,
   current,
+  completed,
   total,
   modeTitle,
   animateMarker = false,
 }: {
   kind: "Warm-up" | "Question";
   current: number;
+  completed: number;
   total: number;
   modeTitle?: string;
   animateMarker?: boolean;
 }) {
-  const value = Math.min(100, Math.max(0, (current / total) * 100));
-  const previousValue = Math.min(100, Math.max(0, ((current - 1) / total) * 100));
+  const completedCount = Math.min(total, Math.max(0, completed));
+  const value = (completedCount / total) * 100;
+  const previousValue = (Math.max(0, completedCount - 1) / total) * 100;
   const label = `${kind} ${current} of ${total}`;
   const progressStyle = {
     "--progress-current": `${value}%`,
@@ -34,8 +37,9 @@ export function Progress({
         <div
           aria-label={label}
           aria-valuemax={total}
-          aria-valuemin={1}
-          aria-valuenow={current}
+          aria-valuemin={0}
+          aria-valuenow={completedCount}
+          aria-valuetext={`${completedCount} of ${total} completed`}
           className={styles.progressTrack}
           role="progressbar"
         >

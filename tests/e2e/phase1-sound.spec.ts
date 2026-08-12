@@ -24,7 +24,7 @@ async function beginGame(page: Page, modeTitle: "High Stakes" | "Social Stakes")
   await expect(page.getByText("Question 1 of 10", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
 }
 
-async function answerAndAdvance(page: Page, question: number, revise = false) {
+async function answerAndAdvance(page: Page, question: number, revise = false, onLocked?: () => Promise<void>) {
   await expect(page.getByText(`Question ${question} of 10`, { exact: true }).first()).toBeVisible();
   await page.locator("[data-semantic-option]").first().click();
   await expect(page.getByText(/selected provisionally\. Saved\./)).toBeAttached();
@@ -34,6 +34,7 @@ async function answerAndAdvance(page: Page, question: number, revise = false) {
   }
   await page.getByRole("button", { name: "Lock it in" }).click();
   await expect(page.getByRole("heading", { name: /You chose/ })).toBeVisible();
+  await onLocked?.();
   await page.getByRole("button", { name: "Next dilemma" }).click();
   await expect(page.getByText(`Question ${question + 1} of 10`, { exact: true }).first()).toBeVisible({ timeout: 20_000 });
 }
@@ -60,7 +61,10 @@ test("approved sounds follow three dilemmas and the mute preference survives ref
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
 
-  await answerAndAdvance(page, 1, true);
+  await answerAndAdvance(page, 1, true, async () => {
+    await expect.poll(() => audioRequests.has("trolley-snd-009-next-dilemma-trolley-bell.mp3")).toBe(true);
+    expect(audioRequests.has("trolley-snd-007-choice-locked.mp3")).toBe(false);
+  });
   await answerAndAdvance(page, 2);
   await expect(page.getByText("Question 3 of 10", { exact: true }).first()).toBeVisible();
   await expect.poll(() => [...audioRequests].sort()).toEqual([...commonExpectedSoundAssets, tensionAsset].sort());

@@ -26,7 +26,7 @@ export type TrolleySoundEvent =
   | "option-selected"
   | "warmup-answer"
   | "selection-changed"
-  | "choice-locked"
+  | "progress-trolley"
   | "next-dilemma"
   | "ai-commentary-arrival"
   | "invitation-sent"
@@ -68,13 +68,13 @@ const SOUND_ASSETS: Record<TrolleySoundEvent, { gain: number; src: string }> = {
     gain: 0.25,
     src: "/assets/audio/sfx/trolley-snd-006-selection-changed.mp3",
   },
-  "choice-locked": {
-    gain: 0.56,
-    src: "/assets/audio/sfx/trolley-snd-007-choice-locked.mp3",
-  },
-  "next-dilemma": {
+  "progress-trolley": {
     gain: 0.46,
     src: "/assets/audio/sfx/trolley-snd-009-next-dilemma-trolley-bell.mp3",
+  },
+  "next-dilemma": {
+    gain: 0.56,
+    src: "/assets/audio/sfx/trolley-snd-007-choice-locked.mp3",
   },
   "ai-commentary-arrival": {
     gain: 0.24,

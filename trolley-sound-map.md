@@ -25,9 +25,9 @@ The emotional progression is:
 | Scenario entrance | Something consequential is opening | Large mechanical doors and pressure release |
 | Scenario decision | Tension, focus, passing time | Low mechanical ambience plus timer-aligned clicks |
 | Selection | A tactile but reversible move | Compact lever or switch response |
-| Lock | The decision has become final | Firm mechanism seating into place |
+| Lock | The decision has become final and progress is earned | A recognizable restrained trolley bell |
 | Reveal | Sudden contrast and release | Light mid-century waiting-room music |
-| Next dilemma | Progress through the Trolley journey | A recognizable restrained trolley bell |
+| Next dilemma | The next consequential choice is opening | A firm brass mechanism seats the transition into place |
 | AI checkpoint | Quiet calculation and anticipation | Warm analog-electronic loop |
 | Results | Earned arrival, not victory-page hype | Restrained mechanical and tonal resolution |
 
@@ -58,9 +58,9 @@ Before the dilemmas, each warm-up answer receives the quieter SND-005 acknowledg
 2. The scenario tension bed begins after the door attack settles.
 3. The timer sends one click per visible second. The final ten seconds use the urgent tick variation.
 4. Selecting or changing an option plays a short tactile response.
-5. Locking the answer stops the ticks and scenario bed, then plays the lock sound.
+5. Locking the answer stops the ticks and scenario bed, advances the progress trolley, and plays its bell.
 6. The reveal begins the light waiting-room loop.
-7. Advancing plays the trolley bell, stops the reveal music, and opens the next scenario.
+7. Advancing plays the former lock-mechanism sound, stops the reveal music, and opens the next scenario without repeating the bell.
 8. AI checkpoint screens use their own analog-electronic loop and no scenario ticks.
 9. After dilemma ten, the results page appears immediately. Optional AI commentary continues loading without blocking the page and receives a restrained arrival cue only when it becomes ready.
 
@@ -272,8 +272,8 @@ The first browser test established the five selected candidates below before com
 | Scenario doors opening | SND-001 version 2 | A newly actionable scenario entrance begins |
 | Standard timer tick | SND-002 version 1 | Each visible countdown second above zero |
 | Option selected | SND-005 version 3 | A provisional dilemma choice is selected or changed during this first test |
-| Choice locked | SND-007 version 2 | The server accepts the explicit lock |
-| Next-dilemma trolley bell | SND-009 version 1 | A reveal advances to another dilemma |
+| Next-dilemma mechanism | SND-007 version 2 | A reveal advances to another dilemma after the server accepts the transition |
+| Progress-trolley bell | SND-009 version 1 | The server accepts the explicit lock and the progress trolley advances |
 
 Approved source and browser-delivery paths are recorded in `assets/audio/APPROVED.md`. The controller defaults to sound on, waits for a deliberate interaction before creating browser audio, remembers the browser preference, and leaves every interaction fully understandable when muted.
 
@@ -412,21 +412,21 @@ The Social Stakes selection is a sparse acoustic film underscore rather than a g
 - **Avoid:** Wrong-answer cue, cancellation tone, error beep, comedy, coin sound, long scrape, or heavy impact.
 - **Accept when:** It is clearly related to the selection sound but communicates movement between positions.
 
-### SND-007 — Choice locked
+### SND-007 — Next-dilemma mechanism (formerly Choice locked)
 
-- **Trigger:** The player presses **Lock it in**.
-- **Purpose:** Mark the irreversible commitment.
+- **Trigger:** The player presses **Next dilemma** and the server accepts the transition.
+- **Purpose:** Give the transition a firm mechanical handoff after the progress bell has already marked commitment.
 - **Duration:** 0.45–0.70 seconds.
 - **Prompt:**
 
 > A substantial brass trolley switch mechanism locks decisively into place. Short lever travel, layered metal catches, one solid final latch, faint cable tension releasing, premium cinematic mechanical sound. Exact duration 0.58 seconds. Narrow stereo. Weighty and final without being violent.
 
 - **Avoid:** Gun cocking, vault door, explosion, game-show buzzer, triumphant chord, horror, or oversized bass hit.
-- **Accept when:** It is the most satisfying recurring interaction sound and unmistakably more final than selecting an option.
+- **Accept when:** It gives **Next dilemma** a firm transition and remains clearly distinct from the progress bell.
 
-### SND-009 — Next-dilemma trolley bell
+### SND-009 — Progress-trolley bell (formerly Next-dilemma trolley bell)
 
-- **Trigger:** The trolley progress advances to the next dilemma.
+- **Trigger:** The server accepts **Lock it in** and the progress trolley advances into the reveal.
 - **Purpose:** Become the recognizable sound of forward movement through the game.
 - **Duration:** 0.70–1.0 seconds.
 - **Prompt:**

@@ -299,7 +299,7 @@ export function DirectDilemmaFlow({
         else setStatus("Your choice did not lock. It is safe to try again.");
         return;
       }
-      playSound("choice-locked");
+      playSound("progress-trolley");
       resetRouteScroll();
     });
   }
@@ -308,7 +308,7 @@ export function DirectDilemmaFlow({
 
   return (
     <section className={styles.directPlayStage} aria-labelledby="dilemma-title">
-      <Progress animateMarker current={current} kind="Question" modeTitle={modeTitle} total={10} />
+      <Progress completed={current - 1} current={current} kind="Question" modeTitle={modeTitle} total={10} />
       <article
         className={`${styles.dilemma} ${styles.directDilemma}`}
         data-dilemma-id={dilemma.id}

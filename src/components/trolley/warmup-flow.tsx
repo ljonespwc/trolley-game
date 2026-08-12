@@ -80,7 +80,7 @@ export function WarmupFlow({
 
   return (
     <section className={styles.playStage} aria-labelledby="warmup-question">
-      <Progress current={current} kind="Warm-up" modeTitle={modeTitle} total={4} />
+      <Progress completed={current - 1} current={current} kind="Warm-up" modeTitle={modeTitle} total={4} />
       <div className={styles.warmupIntro}>
         <p className={styles.eyebrow}>Four clues for the AI</p>
         <h1 id="warmup-question">{question.prompt}</h1>

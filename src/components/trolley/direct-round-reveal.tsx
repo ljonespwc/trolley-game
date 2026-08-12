@@ -87,7 +87,7 @@ export function DirectRoundReveal({
 
   return (
     <section className={styles.directPlayStage} aria-labelledby="reveal-title">
-      <Progress current={current} kind="Question" modeTitle={modeTitle} total={10} />
+      <Progress animateMarker completed={current} current={current} kind="Question" modeTitle={modeTitle} total={10} />
       <article className={styles.directReveal}>
         <div className={styles.directRevealHero}>
           <header className={styles.directRevealChoice}>
