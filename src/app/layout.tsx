@@ -8,10 +8,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_BASE_URL ?? "http://localhost:3000"),
   title: {
-    default: "Trolley",
-    template: "%s · Trolley",
+    default: "Trolley Game",
+    template: "%s · Trolley Game",
   },
-  description: "Make ten impossible Trolley decisions, then compare your choices with AI and friends.",
+  description: "Play through ten difficult Trolley Problem scenarios, make your choices, and see how other players responded.",
 };
 
 export default function RootLayout({

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 
@@ -15,6 +16,36 @@ import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
 import { resolveGuestCredential, resolveGuestCredentialHint } from "@/lib/guest/data";
 import { loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { createServiceClient } from "@/lib/supabase/service";
+
+const SHARE_TITLE = "The Trolley Problem. Now it’s your move.";
+const SHARE_DESCRIPTION = "Ten impossible choices. No clean answers. Make your calls, then see how other players responded.";
+const SHARE_IMAGE = {
+  url: "/assets/ui/trolley-reference.png",
+  width: 1672,
+  height: 941,
+  alt: "An illustrated red cable car racing uphill toward a track switch in San Francisco.",
+};
+
+export const metadata: Metadata = {
+  title: { absolute: "The Trolley Game" },
+  description: SHARE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Trolley Game",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
+};
 
 export default async function Home() {
   const client = createServiceClient();
