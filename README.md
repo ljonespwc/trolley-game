@@ -40,6 +40,10 @@ there only. `AI_PROVIDER` selects `openai` or `gemini`; `AI_ENABLED=false`
 exercises the honest provider-unavailable path without introducing a playable
 mock provider.
 
+Generate unique values for `APP_SESSION_SECRET`, `INVITE_TOKEN_PEPPER`,
+`RECIPIENT_EMAIL_SECRET`, and `RATE_LIMIT_PEPPER`. These application secrets
+must not reuse the Supabase service-role credential or secrets from another app.
+
 ## Local Supabase
 
 The local database does not require a Supabase account or cloud project.

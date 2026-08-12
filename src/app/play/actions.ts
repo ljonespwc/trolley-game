@@ -84,7 +84,7 @@ export async function startGuestPlayAction(formData: FormData): Promise<never> {
   if (!guest) {
     try { await consumeRateLimit("guest_create", await requestFingerprint(), 20, 60 * 60, client); } catch { redirect(`/?unavailable=play`); }
     const environment = getServerEnvironment();
-    const created = createGuestCredential(environment.SUPABASE_SERVICE_ROLE_KEY);
+    const created = createGuestCredential(environment.APP_SESSION_SECRET);
     const expiresAt = new Date(Date.now() + GUEST_RETENTION_SECONDS * 1000);
     await requireData(
       client.from("guest_sessions").insert({

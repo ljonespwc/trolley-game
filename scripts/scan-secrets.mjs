@@ -12,7 +12,7 @@ const secretPatterns = [
   /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
   /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b/,
   /\bAIza[A-Za-z0-9_-]{24,}\b/,
-  /(?:SERVICE_ROLE_KEY|TOKEN_PEPPER|UNSUBSCRIBE_TOKEN_SECRET|CRON_SECRET)[ \t]*=[ \t]*[^\s#]{16,}/,
+  /(?:SERVICE_ROLE_KEY|APP_SESSION_SECRET|TOKEN_PEPPER|RECIPIENT_EMAIL_SECRET|RATE_LIMIT_PEPPER|UNSUBSCRIBE_TOKEN_SECRET|CRON_SECRET)[ \t]*=[ \t]*[^\s#]{16,}/,
 ];
 
 const findings = [];

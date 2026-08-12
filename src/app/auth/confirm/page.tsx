@@ -15,7 +15,7 @@ export default async function ConfirmPage({ searchParams }: {
 }) {
   const query = await searchParams;
   const environment = getServerEnvironment();
-  const attempt = verifyAuthAttempt((await cookies()).get(AUTH_ATTEMPT_COOKIE)?.value, environment.SUPABASE_SERVICE_ROLE_KEY);
+  const attempt = verifyAuthAttempt((await cookies()).get(AUTH_ATTEMPT_COOKIE)?.value, environment.APP_SESSION_SECRET);
   const inviteComposerFlow = attempt?.nextPath.startsWith("/invite/new/") ?? false;
   const invitedChallengeFlow = /^\/invite\/[A-Za-z0-9_-]{43}$/.test(attempt?.nextPath ?? "");
   const invitationFlow = inviteComposerFlow || invitedChallengeFlow;

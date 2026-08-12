@@ -7,20 +7,23 @@ import {
 } from "./credential";
 
 describe("guest credentials", () => {
+  const appSessionSecret = "test-app-session-secret-000000000001";
+
   it("creates a high-entropy signed credential and stores only its hash contract", () => {
-    const created = createGuestCredential("local-service-role-test-key");
+    const created = createGuestCredential(appSessionSecret);
+    expect(created.credential.startsWith("v1.")).toBe(true);
     expect(created.credential).not.toContain(created.credentialHash);
     expect(created.credentialHash).toMatch(/^[0-9a-f]{64}$/);
-    expect(verifyGuestCredential(created.credential, "local-service-role-test-key")).toEqual({
+    expect(verifyGuestCredential(created.credential, appSessionSecret)).toEqual({
       sessionId: created.sessionId,
       credentialHash: created.credentialHash,
     });
   });
 
   it("rejects tampering and pins the 30-day retention window", () => {
-    const created = createGuestCredential("local-service-role-test-key");
-    expect(verifyGuestCredential(`${created.credential}x`, "local-service-role-test-key")).toBeNull();
-    expect(verifyGuestCredential(created.credential, "different-key")).toBeNull();
+    const created = createGuestCredential(appSessionSecret);
+    expect(verifyGuestCredential(`${created.credential}x`, appSessionSecret)).toBeNull();
+    expect(verifyGuestCredential(created.credential, "different-test-secret-000000000000001")).toBeNull();
     expect(GUEST_RETENTION_SECONDS).toBe(2_592_000);
   });
 });

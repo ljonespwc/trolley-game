@@ -16,8 +16,8 @@ async function getMail(email: string, subject: RegExp) {
 
 async function signIn(page: Page, email: string, name: string, next: string) {
   await page.goto(`/sign-in?next=${encodeURIComponent(next)}`);
-  await page.getByLabel("Display name").fill(name);
-  await page.getByLabel("Email").fill(email);
+  await page.locator('input[name="displayName"]').fill(name);
+  await page.locator('input[name="email"]').fill(email);
   await page.getByRole("button", { name: "Send my code" }).click();
   const mail = await getMail(email, /Trolley sign-in code/);
   const code = `${mail.Text}${mail.HTML}`.match(/\b\d{6}\b/)![0];
@@ -36,7 +36,7 @@ async function finishSoloRun(page: Page) {
     await page.getByRole("button", { name: "Lock it in" }).click();
     await page.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" }).click();
   }
-  await expect(page.getByRole("heading", { name: "Your ten decisions." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your ten Trolley decisions." })).toBeVisible();
 }
 
 function invitationPath(href: string) {
@@ -69,7 +69,7 @@ test("a completed Pair is private, symmetric, evidence-backed, and recursive", a
     await recipient.getByRole("button", { name: "Lock it in" }).click();
     await recipient.getByRole("button", { name: question < 10 ? "Next dilemma" : "See my results" }).click();
   }
-  await expect(recipient.getByRole("heading", { name: "Your ten decisions." })).toBeVisible();
+  await expect(recipient.getByRole("heading", { name: "Your ten Trolley decisions." })).toBeVisible();
   await recipient.getByRole("link", { name: /See Your Comparison/ }).click();
 
   await expect(recipient).toHaveURL(/\/pair\/[0-9a-f-]{36}$/);

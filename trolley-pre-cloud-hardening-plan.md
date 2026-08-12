@@ -1,6 +1,6 @@
 # Trolley V1 Pre-Cloud Hardening and Hosted Staging Plan
 
-**Status:** Phase 1 complete locally; Phase 2 not started
+**Status:** Phases 1–2 complete locally; Phase 3 not started
 **Created:** August 11, 2026
 **Purpose:** Preserve the agreed order for hardening the local V1, then proving it in hosted staging before any production launch.
 
@@ -56,7 +56,7 @@ The audit also found these pre-cloud risks:
 | PC-01 | P0 | A fresh hosted Supabase project does not have a committed production-safe path to the exact current catalog; database and TypeScript content hashes have drifted. | 1 | Complete locally |
 | PC-02 | P0 | The email adapter supports only local Mailpit SMTP or disabled delivery; no production transport or provider webhook exists. | 4 | Not started |
 | PC-03 | P1 | Invitation/reminder/result-ready failures can be misreported or become permanently non-retryable. | 4 | Not started |
-| PC-04 | P1 | The Supabase service-role key is reused for application signing, hashing, and encryption. | 2 | Not started |
+| PC-04 | P1 | The Supabase service-role key is reused for application signing, hashing, and encryption. | 2 | Complete locally |
 | PC-05 | P1 | Concurrent checkpoint requests can make duplicate billable AI calls before the database seals one result. | 3 | Not started |
 | PC-06 | P2 | Some Server Component render paths claim sessions, complete lifecycle transitions, send email, or initiate AI work. | 5 | Not started |
 | PC-07 | P2 | Database replay/tests are absent from normal CI, the analytics endpoint lacks throttling, error surfaces are generic, and release evidence is stale. | 1, 5, 6 | Database CI complete; remaining work deferred to Phases 5–6 |
@@ -103,20 +103,31 @@ Rotating a Supabase service-role credential does not invalidate Trolley sessions
 
 ### Work
 
-- [ ] Define the smallest set of purpose-specific secrets needed for guest/auth cookie signing, invitation-token hashing, recipient-email hashing/encryption, and rate-limit pseudonymization.
-- [ ] Parse and validate every required secret in the typed server environment. Remove unused placeholder variables or make their purpose real.
-- [ ] Stop passing `SUPABASE_SERVICE_ROLE_KEY` into guest credentials, auth attempts, invitation cryptography, and rate-limit hashing.
-- [ ] Version durable encrypted or signed formats where future key rotation would otherwise strand data.
-- [ ] Because no production data exists yet, perform the clean cutover now instead of adding an indefinite compatibility layer for old local test values.
-- [ ] Add tests proving that changing the service-role key alone does not change application signatures, hashes, or decryption.
-- [ ] Keep all test values synthetic and all real values ignored.
+- [x] Define the smallest set of purpose-specific secrets needed for guest/auth cookie signing, invitation-token hashing, recipient-email hashing/encryption, and rate-limit pseudonymization.
+- [x] Parse and validate every required secret in the typed server environment. Remove unused placeholder variables or make their purpose real.
+- [x] Stop passing `SUPABASE_SERVICE_ROLE_KEY` into guest credentials, auth attempts, invitation cryptography, and rate-limit hashing.
+- [x] Version durable encrypted or signed formats where future key rotation would otherwise strand data.
+- [x] Because no production data exists yet, perform the clean cutover now instead of adding an indefinite compatibility layer for old local test values.
+- [x] Add tests proving that changing the service-role key alone does not change application signatures, hashes, or decryption.
+- [x] Keep all test values synthetic and all real values ignored.
 
 ### Exit evidence
 
-- [ ] Source search shows the service-role key is used only to create privileged Supabase clients.
-- [ ] Application cryptography tests pass with independent secrets.
-- [ ] `.env.example` documents names and purposes without containing secret material.
-- [ ] Secret and client-bundle scans pass.
+- [x] Source search shows the service-role key is used only to create privileged Supabase clients.
+- [x] Application cryptography tests pass with independent secrets.
+- [x] `.env.example` documents names and purposes without containing secret material.
+- [x] Secret and client-bundle scans pass.
+
+### Completion evidence — August 11, 2026
+
+- Four Trolley-only environment boundaries now replace service-role-key reuse: `APP_SESSION_SECRET`, `INVITE_TOKEN_PEPPER`, `RECIPIENT_EMAIL_SECRET`, and `RATE_LIMIT_PEPPER`. Typed validation requires at least 32 characters and rejects reuse among those values and `SUPABASE_SERVICE_ROLE_KEY`.
+- Domain-separated derived keys keep auth attempts, guest credentials, invitation tokens, recipient-email hashing, recipient-email encryption, and rate-limit identifiers cryptographically independent even when two operations share one configured boundary.
+- Auth-attempt and guest-credential signatures and recipient-email ciphertext now carry an explicit `v1` format. This is an intentional clean local cutover: pre-Phase-2 local cookies and encrypted invitation fixtures are not preserved because no production data exists.
+- `src/lib/security/secret-boundaries.test.ts` proves that changing only the Supabase service-role key does not change or invalidate application signatures, hashes, encryption, or rate-limit pseudonyms.
+- Source search leaves `SUPABASE_SERVICE_ROLE_KEY` only in the typed environment contract and the privileged Supabase-client factory. `.env.example`, `README.md`, the client-bundle guard, and the tracked-secret scanner document/protect all four new names. Unused unsubscribe and cron placeholders were removed until their later hosted behavior is implemented.
+- `pnpm check` passed ESLint, TypeScript, 30 test files with 106 passing tests and 3 intentional skips, the Next.js production build, a 24-asset client-bundle scan, a 323-path tracked-secret scan, and the 133-file static security audit.
+- Focused local regression evidence passed: M2A guest warm-ups (26 pgTAP assertions, 4 focused unit tests, 4 browser tests), M4A passwordless identity (36 pgTAP assertions, 7 focused unit tests, 5 browser tests), M4B invitations (37 pgTAP assertions, 3 focused unit tests, 1 full browser journey), and the affected M7A identity/support/deferred-data-rights browser journey (1 test). These runs also corrected stale assertions for the approved account-export/deletion removal and current result, invitation, and support copy; product behavior was unchanged.
+- A supplementary M5A probe was not counted as Phase 2 exit evidence: its 22 pgTAP assertions passed, but repeated development-server browser runs exposed pre-existing locator/timing brittleness and one aborted Server Action navigation. Stabilizing that broader invited-completion E2E remains part of the later Phase 6 regression gate; no Phase 2 product regression was observed.
 
 ## 6. Phase 3 — Atomic AI checkpoint reservation
 

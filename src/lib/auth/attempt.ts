@@ -2,8 +2,11 @@ import "server-only";
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 
+import { deriveApplicationKey } from "@/lib/security/keys";
+
 export const AUTH_ATTEMPT_COOKIE = "trolley_auth_attempt";
 export const AUTH_ATTEMPT_TTL_SECONDS = 15 * 60;
+export const AUTH_ATTEMPT_VERSION = "v1";
 
 export type AuthMode = "standard" | "recovery";
 
@@ -18,7 +21,9 @@ export type AuthAttempt = Readonly<{
 const encode = (value: string): string => Buffer.from(value, "utf8").toString("base64url");
 const decode = (value: string): string => Buffer.from(value, "base64url").toString("utf8");
 const signature = (payload: string, secret: string): string =>
-  createHmac("sha256", secret).update(payload).digest("base64url");
+  createHmac("sha256", deriveApplicationKey(secret, "auth-attempt-signing-v1"))
+    .update(payload)
+    .digest("base64url");
 
 export function safeNextPath(value: string | null | undefined): string {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return "/results";
@@ -48,14 +53,15 @@ export function createAuthAttempt(
     expiresAt: now + AUTH_ATTEMPT_TTL_SECONDS * 1_000,
   };
   const payload = encode(JSON.stringify(attempt));
-  return `${payload}.${signature(payload, secret)}`;
+  const versionedPayload = `${AUTH_ATTEMPT_VERSION}.${payload}`;
+  return `${versionedPayload}.${signature(versionedPayload, secret)}`;
 }
 
 export function verifyAuthAttempt(token: string | undefined, secret: string, now = Date.now()): AuthAttempt | null {
   if (!token) return null;
-  const [payload, supplied, extra] = token.split(".");
-  if (!payload || !supplied || extra) return null;
-  const expected = signature(payload, secret);
+  const [version, payload, supplied, extra] = token.split(".");
+  if (version !== AUTH_ATTEMPT_VERSION || !payload || !supplied || extra) return null;
+  const expected = signature(`${version}.${payload}`, secret);
   const a = Buffer.from(supplied);
   const b = Buffer.from(expected);
   if (a.length !== b.length || !timingSafeEqual(a, b)) return null;

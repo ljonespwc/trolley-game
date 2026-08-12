@@ -29,34 +29,20 @@ async function signIn(page: Page, email: string) {
   await expect(page).toHaveURL(/\/account$/);
 }
 
-test("normalized identity, scoped export, report, and deletion request form one auditable rights path", async ({ page }, testInfo) => {
+test("normalized identity and support reporting work while deferred data-rights routes stay absent", async ({ page }, testInfo) => {
   const email = `m7a-${testInfo.project.name}-${Date.now()}@trolley.local`;
   await signIn(page, email);
   await expect(page.getByRole("heading", { name: "Hi, Alex Test." })).toBeVisible();
   await expect(page.getByRole("link", { name: "Support", exact: true })).toBeVisible();
 
   await page.getByRole("link", { name: "Support", exact: true }).click();
-  await page.getByLabel("What happened?").selectOption("privacy");
-  await page.getByRole("button", { name: "Submit report" }).click();
-  await expect(page.getByRole("status")).toContainText("Report recorded");
+  await page.getByLabel("Reason for contacting me").selectOption("privacy_safety");
+  await page.getByRole("button", { name: "Send to Lance" }).click();
+  await expect(page.getByRole("status")).toContainText("Thanks—your message is on its way.");
 
   const exportResponse = await page.request.get("/account/export");
-  expect(exportResponse.status()).toBe(200);
-  const exported = await exportResponse.json();
-  expect(exported.account.email).toBe(email);
-  expect(exported.account.display_name).toBe("Alex Test");
-  expect(exported).toEqual(expect.objectContaining({
-    runs: expect.any(Array), answers: expect.any(Array), predictions: expect.any(Array), memberships: expect.any(Array),
-    invitations: expect.any(Array), consents: expect.any(Array), reports: expect.any(Array), deletionJobs: expect.any(Array),
-  }));
-  expect(exported.reports).toHaveLength(1);
-  expect(JSON.stringify(exported)).not.toContain("recipient_email_encrypted");
-  expect(JSON.stringify(exported)).not.toContain("token_hash");
+  expect(exportResponse.status()).toBe(404);
 
   await page.goto("/account/data");
-  await page.getByRole("button", { name: "Request account deletion" }).click();
-  await expect(page).toHaveURL(/\/support\?deletion=requested$/);
-  await expect(page.getByRole("status")).toContainText("sessions were revoked");
-  await page.goto("/account");
-  await expect(page).toHaveURL(/\/sign-in\?next=(?:%2F|\/)account$/);
+  await expect(page.getByText("This page could not be found.")).toBeVisible();
 });

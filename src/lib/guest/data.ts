@@ -22,7 +22,7 @@ export async function resolveGuestCredentialHint(
   client: SupabaseClient = createServiceClient(),
 ): Promise<GuestCredentialHint> {
   if (!credential) return "inactive";
-  const verified = verifyGuestCredential(credential, getServerEnvironment().SUPABASE_SERVICE_ROLE_KEY);
+  const verified = verifyGuestCredential(credential, getServerEnvironment().APP_SESSION_SECRET);
   if (!verified) return "inactive";
   const guestResult = await client
     .from("guest_sessions")
@@ -78,7 +78,7 @@ export async function resolveGuestCredential(
   client: SupabaseClient = createServiceClient(),
 ): Promise<GuestSession | null> {
   if (!credential) return null;
-  const verified = verifyGuestCredential(credential, getServerEnvironment().SUPABASE_SERVICE_ROLE_KEY);
+  const verified = verifyGuestCredential(credential, getServerEnvironment().APP_SESSION_SECRET);
   if (!verified) return null;
   const { data, error } = await client
     .from("guest_sessions")

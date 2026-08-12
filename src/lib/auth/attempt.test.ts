@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import { createAuthAttempt, maskEmail, safeNextPath, signInHref, verifyAuthAttempt } from "./attempt";
 
-const secret = "test-secret-that-is-long-enough";
+const secret = "test-auth-attempt-secret-000000000001";
 
 describe("server-held passwordless attempt", () => {
   it("normalizes and verifies a signed short-lived attempt", () => {
     const token = createAuthAttempt({ email: " USER@Example.COM ", displayName: " Lance ", nextPath: "/results?from=save" }, secret, 1_000);
+    expect(token.startsWith("v1.")).toBe(true);
     expect(verifyAuthAttempt(token, secret, 2_000)).toEqual({
       email: "user@example.com", displayName: "Lance", mode: "standard", nextPath: "/results?from=save", expiresAt: 901_000,
     });

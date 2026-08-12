@@ -40,10 +40,9 @@ test("GET confirmation is inert and one-time code creates a private cross-device
   await signIn(page, email, "Private Player");
   expect((await page.context().cookies()).some((cookie) => cookie.name === "trolley_returning_player" && cookie.value === "1")).toBe(true);
   await expect(page.getByRole("heading", { name: "Hi, Private Player." })).toBeVisible();
-  await expect(page.getByText("Your email remains private.")).toBeVisible();
+  await expect(page.getByText(`Signed in as ${email}`)).toBeVisible();
   const exportResponse = await page.request.get("/account/export");
-  expect(exportResponse.status()).toBe(200);
-  expect((await exportResponse.json()).account.email).toBe(email);
+  expect(exportResponse.status()).toBe(404);
 
   const otherDevice = await browser.newContext();
   const otherPage = await otherDevice.newPage();
@@ -52,11 +51,11 @@ test("GET confirmation is inert and one-time code creates a private cross-device
   await otherDevice.close();
 });
 
-test("account and export reject an unverified browser", async ({ page }) => {
+test("account rejects an unverified browser and the deferred export route stays absent", async ({ page }) => {
   await page.goto("/account");
   await expect(page).toHaveURL(/\/sign-in\?next=(?:%2F|\/)account$/);
   const response = await page.request.get("/account/export", { maxRedirects: 0 });
-  expect(response.status()).toBe(401);
+  expect(response.status()).toBe(404);
 });
 
 test("returning-player recovery asks only for the account email", async ({ page }) => {

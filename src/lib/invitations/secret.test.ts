@@ -13,7 +13,12 @@ describe("invitation secrets", () => {
   it("normalizes hashes and encrypts recipient email at rest", () => {
     expect(hashEmail(" Person@Example.COM ", secret)).toBe(hashEmail("person@example.com", secret));
     const encrypted = encryptEmail("Person@example.com", secret);
+    expect(encrypted.startsWith("v1.")).toBe(true);
     expect(encrypted).not.toContain("Person");
     expect(decryptEmail(encrypted, secret)).toBe("person@example.com");
+  });
+  it("domain-separates token, email-hash, and email-encryption keys", () => {
+    expect(hashInvitationToken("person@example.com", secret)).not.toBe(hashEmail("person@example.com", secret));
+    expect(() => decryptEmail(encryptEmail("person@example.com", secret), `${secret}-different`)).toThrow();
   });
 });

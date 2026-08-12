@@ -74,7 +74,7 @@ async function ensureInvitationPersonalRun(
 
   if (!guest) {
     const environment = getServerEnvironment();
-    const created = createGuestCredential(environment.SUPABASE_SERVICE_ROLE_KEY);
+    const created = createGuestCredential(environment.APP_SESSION_SECRET);
     const expiresAt = new Date(Date.now() + GUEST_RETENTION_SECONDS * 1000);
     await requireData(service.from("guest_sessions").insert({
       id: created.sessionId,

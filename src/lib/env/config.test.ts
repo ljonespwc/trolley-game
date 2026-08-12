@@ -7,6 +7,10 @@ const validEnvironment = {
   NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "test-anon-key",
   SUPABASE_SERVICE_ROLE_KEY: "test-service-key",
+  APP_SESSION_SECRET: "test-app-session-secret-000000000001",
+  INVITE_TOKEN_PEPPER: "test-invite-token-pepper-0000000002",
+  RECIPIENT_EMAIL_SECRET: "test-recipient-email-secret-00000003",
+  RATE_LIMIT_PEPPER: "test-rate-limit-pepper-000000000004",
   EMAIL_PROVIDER: "local",
   EMAIL_FROM: "trolley@localhost",
   SUPPORT_EMAIL: "support@example.com",
@@ -24,11 +28,26 @@ describe("environment boundaries", () => {
   it("requires the local server boundary and supplies SMTP defaults", () => {
     expect(parseServerEnvironment(validEnvironment)).toMatchObject({
       SUPABASE_SERVICE_ROLE_KEY: "test-service-key",
+      APP_SESSION_SECRET: "test-app-session-secret-000000000001",
+      INVITE_TOKEN_PEPPER: "test-invite-token-pepper-0000000002",
+      RECIPIENT_EMAIL_SECRET: "test-recipient-email-secret-00000003",
+      RATE_LIMIT_PEPPER: "test-rate-limit-pepper-000000000004",
       EMAIL_PROVIDER: "local",
       SUPPORT_EMAIL: "support@example.com",
       LOCAL_SMTP_HOST: "127.0.0.1",
       LOCAL_SMTP_PORT: 54325,
     });
+  });
+
+  it("requires independent application secrets", () => {
+    expect(() => parseServerEnvironment({
+      ...validEnvironment,
+      RATE_LIMIT_PEPPER: validEnvironment.SUPABASE_SERVICE_ROLE_KEY,
+    })).toThrow(/RATE_LIMIT_PEPPER/);
+    expect(() => parseServerEnvironment({
+      ...validEnvironment,
+      APP_SESSION_SECRET: "too-short",
+    })).toThrow(/APP_SESSION_SECRET/);
   });
 
   it("fails closed when a required server value is missing", () => {

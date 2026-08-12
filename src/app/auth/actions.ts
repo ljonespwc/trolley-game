@@ -65,7 +65,7 @@ export async function requestPasswordlessAction(formData: FormData): Promise<nev
     displayName: normalizedName,
     mode: parsed.data.authMode,
     nextPath: parsed.data.nextPath,
-  }, environment.SUPABASE_SERVICE_ROLE_KEY);
+  }, environment.APP_SESSION_SECRET);
   const cookieStore = await cookies();
   cookieStore.set(AUTH_ATTEMPT_COOKIE, attempt, {
     httpOnly: true, secure: true, sameSite: "strict", path: "/", maxAge: AUTH_ATTEMPT_TTL_SECONDS, priority: "high",
@@ -87,7 +87,7 @@ export async function confirmPasswordlessAction(formData: FormData): Promise<nev
   const parsed = confirmSchema.safeParse({ code: String(formData.get("code") ?? "") });
   const cookieStore = await cookies();
   const environment = getServerEnvironment();
-  const attempt = verifyAuthAttempt(cookieStore.get(AUTH_ATTEMPT_COOKIE)?.value, environment.SUPABASE_SERVICE_ROLE_KEY);
+  const attempt = verifyAuthAttempt(cookieStore.get(AUTH_ATTEMPT_COOKIE)?.value, environment.APP_SESSION_SECRET);
   if (!parsed.success || !attempt) redirect("/auth/confirm?error=expired");
   try { await consumeRateLimit("auth_confirm", attempt.email, 10, 15 * 60); } catch { redirect("/auth/confirm?error=invalid"); }
   const auth = await createAuthServerClient();
