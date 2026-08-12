@@ -9,6 +9,7 @@ Read these files completely before changing product behavior:
 3. `trolley-v1-build-ledger.md` — requirement status and evidence
 4. `trolley-product-visual-assets.md` — visual-production direction
 5. `trolley-prd-build-handoff.md` — implementation and evidence protocol
+6. `trolley-release-playbook.md` — commit, staging, production, and rollback procedure
 
 When Lance starts a complete build using `trolley-full-build-kickoff.md`,
 read that file as the explicit authorization envelope for the named milestones.
@@ -56,6 +57,10 @@ commit, and continue until the kickoff's stop condition is reached.
 - Run focused milestone tests and `pnpm check` before every milestone checkpoint.
 - Update only the ledger rows owned by the authorized milestone, with direct
   evidence.
+- Follow `trolley-release-playbook.md` whenever Lance asks to commit, push,
+  stage, deploy, promote, release, or roll back a change. Its approval phrases
+  are authoritative; a commit request alone does not authorize a push or
+  deployment.
 
 
 <!-- BEGIN:nextjs-agent-rules -->
