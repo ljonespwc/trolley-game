@@ -12,6 +12,18 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      APP_BASE_URL: http://localhost:3000
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-anon-key
+      SUPABASE_SERVICE_ROLE_KEY: ci-service-role-key
+      APP_SESSION_SECRET: ci-app-session-secret-000000000001
+      INVITE_TOKEN_PEPPER: ci-invite-token-pepper-00000000002
+      RECIPIENT_EMAIL_SECRET: ci-recipient-email-secret-000000003
+      RATE_LIMIT_PEPPER: ci-rate-limit-pepper-000000000004
+      EMAIL_PROVIDER: disabled
+      EMAIL_FROM: trolley-ci@example.com
+      SUPPORT_EMAIL: support@example.com
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

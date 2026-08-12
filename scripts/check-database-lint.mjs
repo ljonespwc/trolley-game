@@ -20,6 +20,7 @@ const result = spawnSync(
   { encoding: "utf8", env: { ...process.env, SUPABASE_TELEMETRY_DISABLED: "1" } },
 );
 
+const stdout = result.stdout?.trim() ?? "";
 const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
 if (result.error) throw result.error;
 if (result.status !== 0) {
@@ -27,17 +28,24 @@ if (result.status !== 0) {
   process.exit(result.status ?? 1);
 }
 
-const reportLine = output.split(/\r?\n/).find((line) => line.startsWith('{"results"'));
-if (!reportLine) {
+let report;
+try {
+  report = JSON.parse(stdout);
+} catch {
   process.stderr.write(output);
   throw new Error("Supabase database lint did not return its expected JSON report.");
 }
 
-const report = JSON.parse(reportLine);
+const findings = Array.isArray(report) ? report : report.results;
+if (!Array.isArray(findings)) {
+  process.stderr.write(output);
+  throw new Error("Supabase database lint did not return its expected findings array.");
+}
+
 const unexpected = [];
 const acknowledged = [];
 
-for (const finding of report.results ?? []) {
+for (const finding of findings) {
   for (const issue of finding.issues ?? []) {
     if (KNOWN_TEMP_TABLE_FALSE_POSITIVES.get(finding.function) === issue.message) {
       acknowledged.push(`${finding.function}: ${issue.message}`);
