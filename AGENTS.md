@@ -47,6 +47,26 @@ commit, and continue until the kickoff's stop condition is reached.
   predictions are not acceptable end-to-end gameplay evidence.
 - Never print, commit, log, or expose secret values.
 
+## Provider tooling priority
+
+- Use the fastest supported programmatic surface first for cloud work: an
+  installed provider connector/API, then the provider CLI, then direct SQL or
+  HTTP where the repository already has an approved pattern.
+- For Supabase schema, migration, RLS-policy, function, table, Auth, and data
+  diagnostics, use the Supabase connector/API, Supabase CLI, or a scoped SQL
+  query. Do not browse the Supabase dashboard merely to inspect state that can
+  be read programmatically.
+- Use the Vercel CLI/API for deployments, environment metadata, logs, domains,
+  and project state; GitHub CLI/API for repository state; and the Resend API for
+  domains, email events, and webhooks whenever those surfaces support the task.
+- Chrome or another interactive browser is a last resort. Use it only when the
+  provider exposes no adequate programmatic operation, an interactive
+  authorization or billing confirmation is unavoidable, or Lance explicitly
+  requests visual dashboard work.
+- Before opening a provider dashboard, state the specific API/CLI capability
+  gap that requires browser use. Do not default to Chrome because a provider
+  tab is already authenticated or open.
+
 ## Engineering rules
 
 - Keep the solution simple, lovable, and complete for the authorized milestone.

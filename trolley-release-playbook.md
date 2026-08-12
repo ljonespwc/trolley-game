@@ -104,6 +104,14 @@ Changes to Vercel variables, Supabase Auth, Resend, DNS, certificates, AI
 providers, quotas, or billing require direct verification in the actual target
 environment.
 
+- Start provider work through the installed connector/API or provider CLI.
+  Use scoped SQL for Supabase schema and RLS inspection when appropriate. Do
+  not default to Chrome for state that Supabase, Vercel, GitHub, or Resend can
+  expose programmatically.
+- Use a provider dashboard only for a UI-only operation, unavoidable
+  interactive authorization or billing confirmation, or an explicit request
+  from Lance for visual dashboard work. State the missing API/CLI capability
+  before opening the browser.
 - Keep staging and production values independently scoped.
 - A Vercel environment-variable change applies only to a new deployment; deploy
   and verify the affected environment afterward unless the task is explicitly
@@ -159,4 +167,3 @@ Every completed production release report should state:
 - production health and changed-path smoke result;
 - remaining manual checks or known limitations; and
 - rollback target.
-
