@@ -9,7 +9,7 @@ import { getServerEnvironment } from "@/lib/env/config";
 import { ensurePredictionCheckpoint } from "@/lib/ai/predictions";
 import { createServiceClient, optionalData, requireData } from "@/lib/supabase/service";
 import { ensurePersonalManifest, ensurePersonalScore, loadPersonalScore, PERSONAL_SCORE_VERSION, type PersonalScoreSummary } from "@/lib/scoring/personal";
-import { PLAYER_RESULTS_DEMO_SET_SLUG, playerResultsDemoRunId } from "@/lib/results/demo";
+import { PLAYER_RESULTS_DEMO_SET_SLUGS, playerResultsDemoRunId, type PlayerResultsDemoSetSlug } from "@/lib/results/demo";
 
 import { assignWarmups, hashWarmupAssignment, type WarmupAssignment } from "./assignment";
 import { verifyGuestCredential } from "./credential";
@@ -467,8 +467,8 @@ export async function loadLocalDemoResultState(
   setSlug: string,
   client: SupabaseClient = createServiceClient(),
 ): Promise<GuestPlayState> {
-  if (setSlug !== PLAYER_RESULTS_DEMO_SET_SLUG) return { kind: "none" };
-  const runId = playerResultsDemoRunId(0);
+  if (!PLAYER_RESULTS_DEMO_SET_SLUGS.includes(setSlug as PlayerResultsDemoSetSlug)) return { kind: "none" };
+  const runId = playerResultsDemoRunId(0, setSlug as PlayerResultsDemoSetSlug);
   const run = await optionalData<{ id: string } | null>(client.from("play_runs").select("id")
     .eq("id", runId).eq("status", "completed").eq("aggregate_eligible", true).maybeSingle());
   if (!run) return { kind: "none" };

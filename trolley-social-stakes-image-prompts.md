@@ -1,6 +1,6 @@
 # Trolley Social Stakes Scenario Image Prompts
 
-**Status:** Review-only prompt exploration; no images generated or approved
+**Status:** All ten Social Stakes images are selected for local integration: SS1 1C, SS2 2A, SS3 3A, SS4 4C, SS5 5A, SS6 6C, SS7 7A, SS8 8B, SS9 9B, and SS10 10B
 **Date:** August 11, 2026
 **Content source:** `src/content/catalog.ts`
 **Scope:** Three candidate scene prompts for each of the ten Social Stakes dilemmas
@@ -27,7 +27,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > At dawn beneath the vaulted arcade of San Francisco's Ferry Building, one person notices a fine leather wallet on the tiled floor beside an empty café table. Its identification shows a wealthy owner, and $5,000 in cash is clearly tucked inside. The surrounding market stalls are closed and the long arcade is otherwise empty. Painted shop signs, brass clocks, red awnings, cyan bay light, amber cleaning lamps, and mist beyond the doors create a richly atmospheric discovery.
 
-### Prompt 1C — The Pacific Heights coatroom
+### Prompt 1C — The Pacific Heights coatroom (selected)
 
 > In the unattended coatroom of an elegant Pacific Heights charity event, one guest finds a monogrammed wallet that has fallen from a tailored overcoat. Inside are identification for an extremely wealthy person and $5,000 in neatly banded cash. The finder is alone among dark wood lockers, brass claim tags, crimson velvet, gilt-framed notices, amber sconces, and cool city light entering from the corridor, with the distant party visible through frosted glass.
 
@@ -35,7 +35,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > Your partner gives you their phone password and says, “I've got nothing to hide.” One evening, their phone is sitting beside you.
 
-### Prompt 2A — The apartment kitchen
+### Prompt 2A — The apartment kitchen (selected)
 
 > A warm San Francisco apartment kitchen late in the evening. One partner stands alone at the table while the other has stepped into the next room, leaving their phone beside a half-finished glass of wine. The illuminated lock screen waits within easy reach, and a small handwritten note from the earlier password exchange rests nearby. Amber pendant lights, deep red cabinetry, cyan city light, rain on the windows, lived-in photographs, and richly painted domestic detail create an intimate moment of temptation.
 
@@ -51,7 +51,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > You and your closest colleague are finalists for the same promotion. You accidentally discover information that would legitimately make management choose you instead.
 
-### Prompt 3A — The late-night office
+### Prompt 3A — The late-night office (selected)
 
 > In a high-rise San Francisco office after most employees have left, one finalist for a promotion discovers a confidential performance report accidentally left open at the shared printer. The report contains legitimate information that clearly strengthens their case over their closest colleague. That colleague remains visible through the glass meeting-room wall, working late at an equally detailed desk. Red task chairs, brass desk lamps, cyan skyline light, amber offices, printed charts, nameplates, and personal objects create a tense professional environment.
 
@@ -75,7 +75,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > A scholarship jury at a historic San Francisco arts academy reviews two candidates on parallel display easels. One candidate's work shows unmistakably greater technical mastery and arrives with an elite résumé and expensive preparation. The other candidate's strong but slightly less accomplished work is accompanied by a modest background file explaining the life-changing importance of the award. Both candidates wait in adjacent glass-fronted rooms with equal dignity as red curtains, brass fixtures, cyan skylight, amber lamps, paint-stained tables, and old academy signage fill the scene.
 
-### Prompt 4C — The community foundation
+### Prompt 4C — The community foundation (selected)
 
 > In a civic foundation office overlooking San Francisco, a committee studies two final scholarship applications laid side by side on a long table. One contains the strongest scores and a history of extraordinary privilege; the other contains slightly lower scores and clear evidence of profound financial need and transformative opportunity. Portrait photographs give both candidates equally natural presence. Crimson document tabs, brass lamps, cyan city light, amber wood, annotated pages, and neighborhood maps create an emotionally rich institutional setting.
 
@@ -83,17 +83,17 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > Two buyers offer the same price for your family home. An investor will convert it into a rental. A young family says it would be their first home, but their financing is slightly less certain.
 
-### Prompt 5A — The Victorian dining room
+### Prompt 5A — The Victorian dining room (selected)
 
-> In the dining room of a beloved San Francisco Victorian, the seller studies two purchase offers showing the same price. Through the front windows, an investor waits beside a polished car while a young family stands together near the gate holding first-home paperwork. The investor's financing packet is complete and certain; the family's approval carries a visible pending condition. Family photographs, worn wood, red wallpaper, brass lamps, cyan evening light, moving boxes, handwritten notes, and the steep neighborhood street give the decision a sense of history.
+> In the dining room of a beloved San Francisco Victorian, the seller sits at the table considering two modest, ordinary purchase-offer packets placed side by side. Both printed sides lie flat facing the seated seller at a natural reading angle; the camera sees their backs, edges, and only incidental oblique paper surfaces. Through the front windows, an investor waits beside a polished car while a young family stands together near the gate, making the two possible futures for the home immediately clear without relying on document details. Family photographs, worn wood, red wallpaper, brass lamps, cyan evening light, moving boxes, and the steep neighborhood street give the decision a sense of history.
 
 ### Prompt 5B — The final open house
 
-> At the end of an evening open house, the owner stands in the front hall holding two equal-price offers. The investor reviews a firm financing confirmation near the mantel, while a young family admires the home from the porch with a slightly conditional approval letter. Both buyers receive comparable presence and detail. Crimson stained glass, brass door hardware, amber interior light, cyan fog outside, old family marks on a height chart, real-estate signs, and packed boxes create a vivid transition point.
+> At the end of an evening open house, the owner pauses in the front hall with two ordinary offer folders held low and angled inward toward their own face. The printed pages naturally face the owner. An investor waits inside near the realtor and a polished briefcase, while a young family admires the home together from the porch. Both potential buyers receive comparable presence and dignity, and the contrast is communicated through the people and setting. Crimson stained glass, brass door hardware, amber interior light, cyan fog outside, old family marks on a height chart, a real-estate sign, and packed boxes create a vivid transition point.
 
 ### Prompt 5C — The realtor's office
 
-> A San Francisco realtor's office after hours contains a large photograph and architectural model of the seller's family home. Two contracts with the same offer price rest on the central desk: one from an investor with certain financing and plans identifying the property as a rental, the other from a young family with first-home documents and one unresolved financing condition. The seller sits between the packets amid red leather chairs, brass lamps, cyan city reflections, amber wood, neighborhood maps, and handwritten closing notes.
+> In a San Francisco realtor's office after hours, the seller and realtor sit together considering two closed leather document folders lying side by side on the desk, with plain covers and only subtle abstract embossing. Across the room, an investor waits alone beside a polished portfolio while a young family waits together with the hopeful energy of first-time buyers. The paperwork remains secondary while a large photograph and architectural model of the family home anchor the choice. Red leather chairs, brass lamps, cyan city reflections, amber wood, and neighborhood maps create a warm, cinematic setting.
 
 ## SS6 — The Layoff
 
@@ -101,21 +101,23 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 ### Prompt 6A — The design studio
 
-> A manager sits alone in a dramatic San Francisco design studio after hours with two employee review files open on the desk. One file shows exceptional performance, strong savings, recruiter interest, and excellent professional prospects. The other shows adequate performance alongside a family photograph with three children and limited outside opportunities. Both employees remain visible at their workstations beyond the glass office with equal dignity. Crimson samples, brass lamps, cyan monitors, amber work lights, sketches, review forms, and city fog create a richly human workplace.
+> A manager sits in a dramatic San Francisco design studio after hours, quietly considering two employees who remain visible at their workstations beyond the glass office with equal dignity. One is the studio's exceptional performer, surrounded by accomplished finished designs and receiving warm interest from an outside recruiter on a phone nearby. The other performs solid everyday work at a modest station where a natural family photograph shows three children. Two closed plain red leather personnel folders rest low and secondary on the manager's desk. Crimson material samples, brass lamps, cyan monitors, amber work lights, sketches, and city fog create a richly human workplace.
 
 ### Prompt 6B — The waterfront workshop
 
-> In a large Dogpatch fabrication workshop, a manager must remove one of two equivalent roles. One employee stands beside exceptionally strong completed work, advanced credentials, and messages from interested employers. The other stands beside solid everyday work, a family photograph of three children, and records showing a narrow financial margin and scarce prospects. Painted red machinery, brass instruments, cyan welding light, amber task lamps, payroll documents, safety markings, and brick industrial architecture create a grounded working-world dilemma.
+> In a large Dogpatch fabrication workshop, a manager stands between two employees whose equivalent roles cannot both remain. One employee stands beside an exceptionally precise completed assembly and advanced specialist tools, with a recruiter calling on a phone at the workbench. The other stands beside solid routine work, a worn lunch bag, and a framed family photograph with three children in an open locker. The manager holds a closed, ordinary clipboard at their side, keeping paperwork incidental while the human and workplace circumstances carry the dilemma. Painted red machinery, brass instruments, cyan welding light, amber task lamps, safety markings, and brick industrial architecture create a grounded working-world scene.
 
-### Prompt 6C — The hotel management office
+### Prompt 6C — The hotel management office (selected)
 
-> Behind the scenes of a grand San Francisco hotel, a department manager reviews two staff files before eliminating one role. One employee's file records outstanding performance, financial comfort, and excellent opportunities elsewhere. The other employee's file records adequate work, responsibility for three children, and very limited replacement prospects. Both employees work in the bustling service corridor beyond the office with comparable detail and humanity. Crimson uniforms, brass keys, cyan service lighting, amber desk lamps, schedules, family photos, and hotel signage build a vivid operational setting.
+> Behind the scenes of a grand San Francisco hotel, a department manager watches two employees at work from a small open office. One is an outstanding performer whose polished service, recognition pins, and discreet recruitment invitation suggest excellent prospects elsewhere. The other handles the everyday work capably near a staff locker containing a natural family photograph with three children and signs of a tightly stretched household. Two closed plain dark staff folders sit stacked near the manager as ordinary secondary props. Crimson uniforms, brass keys, cyan service lighting, amber desk lamps, linen carts, schedules, and hotel signage build a vivid operational setting.
 
 ## SS7 — The $100,000
 
+**Document-orientation rule for SS7–SS10:** Treat papers, records, letters, contracts, photographs, and screens as ordinary secondary props. Whenever a person is reading one, its readable face points naturally toward that person at a believable angle; the camera sees a back, edge, or oblique partial surface instead of a viewer-facing information board. Carry the situation primarily through the people, setting, and physical circumstances rather than oversized document details.
+
 > You unexpectedly inherit $100,000. Your sibling desperately needs $50,000 to save their struggling business, and you believe there is only a 50% chance they will ever repay you.
 
-### Prompt 7A — The inheritance meeting
+### Prompt 7A — The inheritance meeting (selected)
 
 > In a wood-paneled San Francisco lawyer's office, one person receives an unexpected inheritance document for $100,000. Across the desk, their sibling presents an urgent business rescue plan requiring $50,000, accompanied by a repayment assessment showing a 50% chance of recovery. A family photograph connects them on the desk. Crimson legal folders, brass lamps, cyan city light, amber wood, handwritten figures, bank documents, and expressive faces create a consequential family meeting.
 
@@ -135,7 +137,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > On the night before a wedding at an elegant San Francisco hotel, one person stands in a quiet foyer holding highly credible evidence that their best friend's partner cheated once several years earlier. The dated material establishes a single old incident and a clean history since. Through open doors, the best friend and partner celebrate at their rehearsal dinner beneath warm lights. Crimson carpet, brass fixtures, cyan night windows, amber chandeliers, floral arrangements, place cards, and expressive guests create a lavish suspended moment.
 
-### Prompt 8B — The wedding venue threshold
+### Prompt 8B — The wedding venue threshold (selected)
 
 > Inside the entrance hall of a grand waterfront wedding venue, the best friend holds a sealed investigative packet containing dated proof of one act of infidelity years ago and records supporting that it never happened again. The engaged couple stands together in the decorated ballroom beyond, unaware, while staff prepare for tomorrow's ceremony. Red velvet, brass lamps, cyan bay light, amber candles, flowers, handwritten seating plans, and old San Francisco architecture create a dramatic threshold scene.
 
@@ -151,7 +153,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > In a close friend's warm San Francisco living room, the friend smiles beside a cherished childhood photograph and keepsake that support a deeply comforting story about the past. The visitor holds newly discovered archival photographs and dated records that incontrovertibly establish a completely different version of the event. Amber lamps, crimson upholstery, cyan evening windows, brass frames, handwritten captions, family objects, and the friend's peaceful expression create an intimate conflict between evidence and comfort.
 
-### Prompt 9B — The neighborhood archive
+### Prompt 9B — The neighborhood archive (selected)
 
 > At a small neighborhood historical archive, a close friend fondly recounts a comforting childhood event while holding a familiar keepsake. Across the reading table, the other person has opened an official ledger, photographs, and timestamped records that conclusively contradict the memory. Dark wood shelves, red document boxes, brass reading lamps, cyan window light, amber paper, handwritten labels, and San Francisco street scenes outside make the discovery feel tangible and lived-in.
 
@@ -167,7 +169,7 @@ These prompts describe the shared situation at the suspended moment of decision.
 
 > In a San Francisco apartment at night, one partner holds a formal offer for their dream job abroad while an open world map and international office photographs cover the table. The other partner stands by the window, clearly committed to remaining in the city, while also leaving the decision in their partner's hands. Crimson furniture, brass lamps, cyan skyline light, amber domestic warmth, passports, career materials, shared photographs, and an unpacked suitcase create a climactic relationship scene.
 
-### Prompt 10B — The waterfront dinner
+### Prompt 10B — The waterfront dinner (selected)
 
 > A couple sits across from one another in a quiet waterfront restaurant after receiving news of a dream job abroad. The offer letter, international destination materials, and a contract folder rest between them. One partner's expression and local commitments make their refusal to move unmistakable, while their open hands communicate that they will not ask for the opportunity to be declined. Red banquettes, brass lamps, cyan bay reflections, amber table light, handwritten menus, and distant San Francisco landmarks create cinematic intimacy.
 

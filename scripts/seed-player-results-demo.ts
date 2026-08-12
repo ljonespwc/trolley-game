@@ -6,7 +6,7 @@ import { CONTENT_CATALOG } from "../src/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "../src/content/database-ids";
 import {
   PLAYER_RESULTS_DEMO_PLAYER_COUNT,
-  PLAYER_RESULTS_DEMO_SET_SLUG,
+  PLAYER_RESULTS_DEMO_SET_SLUGS,
   playerResultsDemoCookieHash,
   playerResultsDemoGuestId,
   playerResultsDemoIdempotencyKey,
@@ -14,6 +14,7 @@ import {
   playerResultsDemoPredictionId,
   playerResultsDemoResponseId,
   playerResultsDemoRunId,
+  type PlayerResultsDemoSetSlug,
 } from "../src/lib/results/demo";
 
 type Command = "seed" | "status" | "cleanup";
@@ -47,7 +48,11 @@ function chunks<T>(items: readonly T[], size: number): T[][] {
 
 const command = (process.argv[2] ?? "seed") as Command;
 if (!(["seed", "status", "cleanup"] as const).includes(command)) {
-  throw new Error("Usage: pnpm demo:results [seed|status|cleanup]");
+  throw new Error("Usage: pnpm demo:results [seed|status|cleanup] [high-stakes-v1|social-stakes-v1]");
+}
+const requestedSetSlug = process.argv[3];
+if (requestedSetSlug && !PLAYER_RESULTS_DEMO_SET_SLUGS.includes(requestedSetSlug as PlayerResultsDemoSetSlug)) {
+  throw new Error("Demo set must be high-stakes-v1 or social-stakes-v1.");
 }
 
 const supabaseUrl = required("NEXT_PUBLIC_SUPABASE_URL");
@@ -55,16 +60,34 @@ requireLocalSupabase(supabaseUrl);
 const client = createClient(supabaseUrl, required("SUPABASE_SERVICE_ROLE_KEY"), {
   auth: { persistSession: false, autoRefreshToken: false },
 });
-const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === PLAYER_RESULTS_DEMO_SET_SLUG);
-if (!set) throw new Error("The High Stakes content manifest is unavailable.");
-const highStakesSet = set;
-const questionSetId = QUESTION_SET_DATABASE_IDS.high_stakes;
 
-const demoRunIdList = Array.from({ length: PLAYER_RESULTS_DEMO_PLAYER_COUNT }, (_, index) => playerResultsDemoRunId(index));
+const demoSets = PLAYER_RESULTS_DEMO_SET_SLUGS.map((setSlug) => {
+  const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
+  if (!set) throw new Error(`The ${setSlug} content manifest is unavailable.`);
+  return {
+    setSlug,
+    set,
+    questionSetId: QUESTION_SET_DATABASE_IDS[set.mode],
+    wrongIndexes: new Set(setSlug === "high-stakes-v1" ? [2, 6, 9] : [1, 4, 8]),
+  };
+});
+const selectedDemoSets = requestedSetSlug
+  ? demoSets.filter((config) => config.setSlug === requestedSetSlug)
+  : demoSets;
 
-async function existingDemoRunIds(database: SupabaseClient): Promise<string[]> {
+function demoRunIdList(setSlug: PlayerResultsDemoSetSlug): string[] {
+  return Array.from(
+    { length: PLAYER_RESULTS_DEMO_PLAYER_COUNT },
+    (_, index) => playerResultsDemoRunId(index, setSlug),
+  );
+}
+
+async function existingDemoRunIds(
+  database: SupabaseClient,
+  setSlug: PlayerResultsDemoSetSlug,
+): Promise<string[]> {
   const runIds: string[] = [];
-  for (const runChunk of chunks(demoRunIdList, 80)) {
+  for (const runChunk of chunks(demoRunIdList(setSlug), 80)) {
     const rows = await expectSuccess<Array<{ id: string }>>(database.from("play_runs").select("id").in("id", runChunk));
     runIds.push(...(rows ?? []).map((row) => row.id));
   }
@@ -79,16 +102,18 @@ async function setDemoEligibility(database: SupabaseClient, eligible: boolean, r
   }
 }
 
-async function seedPersonalPredictions(database: SupabaseClient): Promise<void> {
+async function seedPersonalPredictions(
+  database: SupabaseClient,
+  config: (typeof demoSets)[number],
+): Promise<void> {
   const demoPlayer = 0;
-  const wrongIndexes = new Set([2, 6, 9]);
-  const predictions = highStakesSet.dilemmas.map((dilemma, dilemmaIndex) => {
-    const actual = playerResultsDemoOption(demoPlayer, dilemmaIndex);
-    const predicted = wrongIndexes.has(dilemmaIndex) ? (actual === "A" ? "B" : "A") : actual;
+  const predictions = config.set.dilemmas.map((dilemma, dilemmaIndex) => {
+    const actual = playerResultsDemoOption(demoPlayer, dilemmaIndex, config.setSlug);
+    const predicted = config.wrongIndexes.has(dilemmaIndex) ? (actual === "A" ? "B" : "A") : actual;
     return {
-      id: playerResultsDemoPredictionId(dilemmaIndex),
-      play_run_id: playerResultsDemoRunId(demoPlayer),
-      subject_guest_session_id: playerResultsDemoGuestId(demoPlayer),
+      id: playerResultsDemoPredictionId(dilemmaIndex, config.setSlug),
+      play_run_id: playerResultsDemoRunId(demoPlayer, config.setSlug),
+      subject_guest_session_id: playerResultsDemoGuestId(demoPlayer, config.setSlug),
       dilemma_id: dilemma.id,
       dilemma_version: dilemma.version,
       checkpoint: dilemmaIndex < 5 ? "A" : "B",
@@ -97,7 +122,7 @@ async function seedPersonalPredictions(database: SupabaseClient): Promise<void> 
       reason_codes: ["local_demo_fixture"],
       model_id: "local-demo-prediction-v1",
       prompt_version: "trolley-player-results-demo-v1",
-      request_id: `local-demo-${dilemmaIndex + 1}`,
+      request_id: `local-demo-${config.setSlug}-${dilemmaIndex + 1}`,
       sealed_payload_hash: createHash("sha256").update(`player-results-demo-${dilemma.id}`).digest("hex"),
       sealed_at: new Date(Date.now() - (20 - dilemmaIndex) * 60_000).toISOString(),
       eligible: true,
@@ -105,34 +130,33 @@ async function seedPersonalPredictions(database: SupabaseClient): Promise<void> 
   });
   await expectSuccess(database.from("ai_predictions").upsert(predictions, { onConflict: "id", ignoreDuplicates: true }));
   await expectSuccess(database.rpc("freeze_personal_base_rate_manifest", {
-    p_guest_session_id: playerResultsDemoGuestId(demoPlayer),
-    p_play_run_id: playerResultsDemoRunId(demoPlayer),
+    p_guest_session_id: playerResultsDemoGuestId(demoPlayer, config.setSlug),
+    p_play_run_id: playerResultsDemoRunId(demoPlayer, config.setSlug),
   }));
   await expectSuccess(database.rpc("snapshot_personal_ai_score", {
-    p_guest_session_id: playerResultsDemoGuestId(demoPlayer),
-    p_play_run_id: playerResultsDemoRunId(demoPlayer),
+    p_guest_session_id: playerResultsDemoGuestId(demoPlayer, config.setSlug),
+    p_play_run_id: playerResultsDemoRunId(demoPlayer, config.setSlug),
     p_calculation_version: "personal-score-v1",
   }));
 }
 
-async function seed(): Promise<void> {
-  const setRow = await expectSuccess<{ id: string }>(client.from("question_sets").select("id").eq("id", questionSetId).single());
+async function seedSet(config: (typeof demoSets)[number], expiresAt: string): Promise<number> {
+  const setRow = await expectSuccess<{ id: string }>(client.from("question_sets")
+    .select("id").eq("id", config.questionSetId).single());
   if (!setRow) throw new Error("Run pnpm db:seed before creating Personal results demo data.");
 
-  await setDemoEligibility(client, false, await existingDemoRunIds(client));
-  const expiresAt = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
   const guests = Array.from({ length: PLAYER_RESULTS_DEMO_PLAYER_COUNT }, (_, playerIndex) => ({
-    id: playerResultsDemoGuestId(playerIndex),
-    cookie_hash: playerResultsDemoCookieHash(playerIndex),
+    id: playerResultsDemoGuestId(playerIndex, config.setSlug),
+    cookie_hash: playerResultsDemoCookieHash(playerIndex, config.setSlug),
     expires_at: expiresAt,
   }));
   await expectSuccess(client.from("guest_sessions").upsert(guests, { onConflict: "id", ignoreDuplicates: true }));
 
   const runs = Array.from({ length: PLAYER_RESULTS_DEMO_PLAYER_COUNT }, (_, playerIndex) => ({
-    id: playerResultsDemoRunId(playerIndex),
-    question_set_id: questionSetId,
+    id: playerResultsDemoRunId(playerIndex, config.setSlug),
+    question_set_id: config.questionSetId,
     prediction_profile_id: null,
-    guest_session_id: playerResultsDemoGuestId(playerIndex),
+    guest_session_id: playerResultsDemoGuestId(playerIndex, config.setSlug),
     entry_type: "direct",
     status: "completed",
     current_position: 10,
@@ -142,19 +166,19 @@ async function seed(): Promise<void> {
   }));
   await expectSuccess(client.from("play_runs").upsert(runs, { onConflict: "id", ignoreDuplicates: true }));
 
-  const responses = runs.flatMap((run, playerIndex) => highStakesSet.dilemmas.map((dilemma, dilemmaIndex) => {
-    const option = playerResultsDemoOption(playerIndex, dilemmaIndex);
+  const responses = runs.flatMap((run, playerIndex) => config.set.dilemmas.map((dilemma, dilemmaIndex) => {
+    const option = playerResultsDemoOption(playerIndex, dilemmaIndex, config.setSlug);
     return {
-      id: playerResultsDemoResponseId(playerIndex, dilemmaIndex),
+      id: playerResultsDemoResponseId(playerIndex, dilemmaIndex, config.setSlug),
       play_run_id: run.id,
-      guest_session_id: playerResultsDemoGuestId(playerIndex),
+      guest_session_id: playerResultsDemoGuestId(playerIndex, config.setSlug),
       dilemma_id: dilemma.id,
       dilemma_version: dilemma.version,
       source_context: "direct",
       initial_option: option,
       final_option: option,
       response_ms: 8_000 + ((playerIndex * 977 + dilemmaIndex * 1_319) % 42_000),
-      idempotency_key: playerResultsDemoIdempotencyKey(playerIndex, dilemmaIndex),
+      idempotency_key: playerResultsDemoIdempotencyKey(playerIndex, dilemmaIndex, config.setSlug),
       aggregate_eligible: true,
     };
   }));
@@ -162,40 +186,53 @@ async function seed(): Promise<void> {
     await expectSuccess(client.from("self_responses").upsert(responseChunk, { onConflict: "id", ignoreDuplicates: true }));
   }
   await setDemoEligibility(client, true, runs.map((run) => run.id));
-  await seedPersonalPredictions(client);
+  await seedPersonalPredictions(client, config);
+  console.log(`Seeded ${PLAYER_RESULTS_DEMO_PLAYER_COUNT} durable synthetic ${config.set.title} review players and ${responses.length} locked answers.`);
+  return responses.length;
+}
 
-  console.log(`Seeded ${PLAYER_RESULTS_DEMO_PLAYER_COUNT} durable synthetic High Stakes review players and ${responses.length} locked answers.`);
+async function seed(): Promise<void> {
+  const existingRunIds = (await Promise.all(selectedDemoSets.map((config) =>
+    existingDemoRunIds(client, config.setSlug)))).flat();
+  await setDemoEligibility(client, false, existingRunIds);
+  const expiresAt = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+  for (const config of selectedDemoSets) await seedSet(config, expiresAt);
   await status();
-  console.log(`Open http://127.0.0.1:3000/play/${PLAYER_RESULTS_DEMO_SET_SLUG}?demo=1`);
+  for (const config of selectedDemoSets) {
+    console.log(`Open http://127.0.0.1:3000/play/${config.setSlug}?demo=1`);
+  }
 }
 
 async function status(): Promise<void> {
-  const runIds = await existingDemoRunIds(client);
-  let eligibleResponses = 0;
-  for (const runChunk of chunks(runIds, 80)) {
-    const result = await client.from("self_responses").select("id", { count: "exact", head: true })
-      .in("play_run_id", runChunk).eq("aggregate_eligible", true);
-    if (result.error) throw new Error(result.error.message);
-    eligibleResponses += result.count ?? 0;
+  for (const config of selectedDemoSets) {
+    const runIds = await existingDemoRunIds(client, config.setSlug);
+    let eligibleResponses = 0;
+    for (const runChunk of chunks(runIds, 80)) {
+      const result = await client.from("self_responses").select("id", { count: "exact", head: true })
+        .in("play_run_id", runChunk).eq("aggregate_eligible", true);
+      if (result.error) throw new Error(result.error.message);
+      eligibleResponses += result.count ?? 0;
+    }
+    const aggregates = await expectSuccess<Array<{
+      dilemma_id: string;
+      eligible_count: number;
+      option_a_count: number;
+      option_b_count: number;
+    }>>(client.from("aggregate_dilemma_results")
+      .select("dilemma_id,eligible_count,option_a_count,option_b_count").eq("question_set_id", config.questionSetId)
+      .eq("segment_key", "global").eq("segment_value", "all"));
+    const aggregateByDilemma = new Map((aggregates ?? []).map((row) => [row.dilemma_id, row]));
+    const orderedAggregates = config.set.dilemmas.map((dilemma) => aggregateByDilemma.get(dilemma.id));
+    console.log(`${config.set.title} review seed: ${runIds.length} runs and ${eligibleResponses} eligible synthetic answers.`);
+    console.log(`${config.set.title} eligible counts: ${orderedAggregates.map((row) => row?.eligible_count ?? 0).join(", ")}.`);
+    console.log(`${config.set.title} A/B splits: ${orderedAggregates.map((row) =>
+      row ? `${row.option_a_count}/${row.option_b_count}` : "missing").join(", ")}.`);
   }
-  const aggregates = await expectSuccess<Array<{
-    dilemma_id: string;
-    eligible_count: number;
-    option_a_count: number;
-    option_b_count: number;
-  }>>(client.from("aggregate_dilemma_results")
-    .select("dilemma_id,eligible_count,option_a_count,option_b_count").eq("question_set_id", questionSetId)
-    .eq("segment_key", "global").eq("segment_value", "all"));
-  const aggregateByDilemma = new Map((aggregates ?? []).map((row) => [row.dilemma_id, row]));
-  const orderedAggregates = highStakesSet.dilemmas.map((dilemma) => aggregateByDilemma.get(dilemma.id));
-  console.log(`Review seed status: ${runIds.length} runs and ${eligibleResponses} eligible synthetic answers.`);
-  console.log(`High Stakes eligible counts: ${orderedAggregates.map((row) => row?.eligible_count ?? 0).join(", ")}.`);
-  console.log(`High Stakes A/B splits: ${orderedAggregates.map((row) =>
-    row ? `${row.option_a_count}/${row.option_b_count}` : "missing").join(", ")}.`);
 }
 
 async function cleanup(): Promise<void> {
-  const runIds = await existingDemoRunIds(client);
+  const runIds = (await Promise.all(selectedDemoSets.map((config) =>
+    existingDemoRunIds(client, config.setSlug)))).flat();
   await setDemoEligibility(client, false, runIds);
   console.log(`Removed ${runIds.length} synthetic review runs from player comparisons. Immutable rows remain locally and can be reactivated.`);
   await status();

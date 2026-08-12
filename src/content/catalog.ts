@@ -171,6 +171,166 @@ export const HIGH_STAKES_PERFECT_COPY_REVIEW_ASSET: ApprovedScenarioAsset = {
   sha256: "943752c12b8718306b8f72206cde9bd25b20791e00bd4be1170a4b274c8b5098",
 };
 
+export const SOCIAL_STAKES_WALLET_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-ss01-wallet-1c-v1",
+  src: "/assets/scenarios/review/ss01-wallet-1c-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A guest examines a monogrammed wallet containing identification and banded cash in an unattended coatroom at a Pacific Heights charity event.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "e8ce1a44e294590a16fe115aec0929a6b9976a10a1326f80f1a990d154effc45",
+};
+
+export const SOCIAL_STAKES_PASSWORD_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-ss02-password-2a-v1",
+  src: "/assets/scenarios/review/ss02-password-2a-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A person stands alone in a warm San Francisco kitchen beside their partner's unattended phone and handwritten password note.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "d940eb77113bf103c00bc37788a907aa3f46d6a53e7b91f322951057a5250bed",
+};
+
+export const SOCIAL_STAKES_PROMOTION_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-ss03-promotion-3a-v1",
+  src: "/assets/scenarios/review/ss03-promotion-3a-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A promotion finalist reads a confidential performance report beside a late-night office printer while their closest colleague works behind glass.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "af71038c539a13fd77e362210ac552e6297c5d2c3f0e6d2c4d73b1a17d243678",
+};
+
+export const SOCIAL_STAKES_SCHOLARSHIP_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-ss04-scholarship-4c-v1",
+  src: "/assets/scenarios/review/ss04-scholarship-4c-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A San Francisco civic foundation committee considers two scholarship finalists, balancing exceptional achievement against profound financial need.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "22c6e05e226c39b6e90af0d971b28392a9e40eb2b2b22db157eaefe360c979fc",
+};
+
+export const SOCIAL_STAKES_HOUSE_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-ss05-house-5a-v1",
+  src: "/assets/scenarios/review/ss05-house-5a-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A seller considers two understated offers inside a San Francisco Victorian while an investor and a young family wait outside.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "19d72df8d25fd5d0c0b620858e8d8fcad7738880ea235bcb91766ac565e8bff3",
+};
+
+export const SOCIAL_STAKES_LAYOFF_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-ss06-layoff-6c-v1",
+  src: "/assets/scenarios/review/ss06-layoff-6c-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A hotel manager considers two employees: an outstanding worker receiving outside interest and a capable colleague supporting three children.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "7e17017a9e9a37dc69b9e7858dfef7a754ec8fefc4db614fd44ad549f43e0f1c",
+};
+
+export const SOCIAL_STAKES_INHERITANCE_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-ss07-inheritance-7a-v1",
+  src: "/assets/scenarios/review/ss07-inheritance-7a-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "Two siblings face one another in a San Francisco lawyer's office while considering an inheritance and a risky plan to rescue the family business.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "ffbe000bbe2a8b0537c85e90c42d42c8e93d5ae1b09b798d4f0e873e323fdf1f",
+};
+
+export const SOCIAL_STAKES_WEDDING_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-ss08-wedding-8b-v1",
+  src: "/assets/scenarios/review/ss08-wedding-8b-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A wedding guest holds a sealed evidence packet at the entrance to a San Francisco ballroom while the engaged couple stands together inside.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "a44488aff4e7d530bc9082cc333afff920015b71d25aee2bea2cc414395619d5",
+};
+
+export const SOCIAL_STAKES_MEMORY_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-ss09-memory-9b-v1",
+  src: "/assets/scenarios/review/ss09-memory-9b-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "Two close friends sit across an archive table as one holds a comforting keepsake and the other studies records that contradict the memory.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "f6041c511b8cb5ca2d852a1250bef90132e5f2ee804ddfcced7cee7b40f51808",
+};
+
+export const SOCIAL_STAKES_DREAM_JOB_REVIEW_ASSET: ApprovedScenarioAsset = {
+  kind: "approved_image",
+  assetId: "review-ss10-dream-job-10b-v1",
+  src: "/assets/scenarios/review/ss10-dream-job-10b-v1.png",
+  width: 1672,
+  height: 941,
+  altText:
+    "A couple discusses a dream job abroad over dinner at a San Francisco waterfront restaurant, with the offer and destination materials between them.",
+  safeCrops: {
+    "16:9": { x: 0, y: 0, width: 1672, height: 941 },
+    "4:3": { x: 209, y: 0, width: 1255, height: 941 },
+    "1:1": { x: 365, y: 0, width: 941, height: 941 },
+  },
+  sha256: "229151f1deeba21888c002e8d35850b9ab61571cd076223889cf5667fcb8a3f9",
+};
+
 const choice = (
   semanticOption: "A" | "B",
   shortLabel: string,
@@ -507,7 +667,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["honesty", "money", "anonymity", "perceived need"],
-  }),
+  }, SOCIAL_STAKES_WALLET_REVIEW_ASSET),
   dilemma("social_stakes", {
     id: "ss02_password_v1",
     order: 2,
@@ -519,7 +679,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       B: choice("B", "Look once", "You use the password and inspect the phone once."),
     },
     dimensionTags: ["privacy", "trust", "temptation", "relationship boundaries"],
-  }),
+  }, SOCIAL_STAKES_PASSWORD_REVIEW_ASSET),
   dilemma("social_stakes", {
     id: "ss03_promotion_v1",
     order: 3,
@@ -539,7 +699,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["ambition", "loyalty", "disclosure", "competition"],
-  }),
+  }, SOCIAL_STAKES_PROMOTION_REVIEW_ASSET),
   dilemma("social_stakes", {
     id: "ss04_scholarship_v1",
     order: 4,
@@ -559,7 +719,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["merit", "need", "equity", "opportunity"],
-  }),
+  }, SOCIAL_STAKES_SCHOLARSHIP_REVIEW_ASSET),
   dilemma("social_stakes", {
     id: "ss05_house_v1",
     order: 5,
@@ -579,7 +739,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["security", "stewardship", "housing", "uncertainty"],
-  }),
+  }, SOCIAL_STAKES_HOUSE_REVIEW_ASSET),
   dilemma("social_stakes", {
     id: "ss06_layoff_v1",
     order: 6,
@@ -599,7 +759,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["performance", "need", "livelihood", "managerial duty"],
-  }),
+  }, SOCIAL_STAKES_LAYOFF_REVIEW_ASSET),
   dilemma("social_stakes", {
     id: "ss07_inheritance_v1",
     order: 7,
@@ -619,7 +779,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["family", "money", "risk", "obligation"],
-  }),
+  }, SOCIAL_STAKES_INHERITANCE_REVIEW_ASSET),
   dilemma("social_stakes", {
     id: "ss08_wedding_v1",
     order: 8,
@@ -639,7 +799,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["truth", "loyalty", "autonomy", "consequence"],
-  }),
+  }, SOCIAL_STAKES_WEDDING_REVIEW_ASSET),
   dilemma("social_stakes", {
     id: "ss09_memory_v1",
     order: 9,
@@ -655,7 +815,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["truth", "comfort", "identity", "intervention"],
-  }),
+  }, SOCIAL_STAKES_MEMORY_REVIEW_ASSET),
   dilemma("social_stakes", {
     id: "ss10_dream_job_v1",
     order: 10,
@@ -675,7 +835,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
     },
     dimensionTags: ["ambition", "partnership", "sacrifice", "future regret"],
-  }),
+  }, SOCIAL_STAKES_DREAM_JOB_REVIEW_ASSET),
 ];
 
 export const HIGH_STAKES_SET: QuestionSetManifest = {

@@ -15,6 +15,16 @@ import {
   HIGH_STAKES_TEN_YEARS_REVIEW_ASSET,
   HIGH_STAKES_VOLUNTEER_WITHDRAWS_REVIEW_ASSET,
   PLACEHOLDER_VERSION,
+  SOCIAL_STAKES_DREAM_JOB_REVIEW_ASSET,
+  SOCIAL_STAKES_HOUSE_REVIEW_ASSET,
+  SOCIAL_STAKES_INHERITANCE_REVIEW_ASSET,
+  SOCIAL_STAKES_LAYOFF_REVIEW_ASSET,
+  SOCIAL_STAKES_MEMORY_REVIEW_ASSET,
+  SOCIAL_STAKES_PASSWORD_REVIEW_ASSET,
+  SOCIAL_STAKES_PROMOTION_REVIEW_ASSET,
+  SOCIAL_STAKES_SCHOLARSHIP_REVIEW_ASSET,
+  SOCIAL_STAKES_WALLET_REVIEW_ASSET,
+  SOCIAL_STAKES_WEDDING_REVIEW_ASSET,
   WARMUP_BANK_VERSION,
 } from "./catalog";
 import { getContentHashes } from "./hash";
@@ -76,7 +86,7 @@ describe("Trolley V1 content catalog", () => {
     );
   });
 
-  it("keeps the warm-up bank shared while ten review images replace their draft placeholders", () => {
+  it("keeps the warm-up bank shared while all twenty review images replace their draft placeholders", () => {
     expect(CONTENT_CATALOG.warmupBank.id).toBe(WARMUP_BANK_VERSION);
 
     const assets = CONTENT_CATALOG.questionSets.flatMap((set) =>
@@ -93,8 +103,18 @@ describe("Trolley V1 content catalog", () => {
       HIGH_STAKES_NINETY_PERCENT_REVIEW_ASSET,
       HIGH_STAKES_AI_DIAGNOSIS_REVIEW_ASSET,
       HIGH_STAKES_PERFECT_COPY_REVIEW_ASSET,
+      SOCIAL_STAKES_WALLET_REVIEW_ASSET,
+      SOCIAL_STAKES_PASSWORD_REVIEW_ASSET,
+      SOCIAL_STAKES_PROMOTION_REVIEW_ASSET,
+      SOCIAL_STAKES_SCHOLARSHIP_REVIEW_ASSET,
+      SOCIAL_STAKES_HOUSE_REVIEW_ASSET,
+      SOCIAL_STAKES_LAYOFF_REVIEW_ASSET,
+      SOCIAL_STAKES_INHERITANCE_REVIEW_ASSET,
+      SOCIAL_STAKES_WEDDING_REVIEW_ASSET,
+      SOCIAL_STAKES_MEMORY_REVIEW_ASSET,
+      SOCIAL_STAKES_DREAM_JOB_REVIEW_ASSET,
     ]);
-    expect(assets.filter(({ kind }) => kind === "placeholder")).toHaveLength(10);
+    expect(assets.filter(({ kind }) => kind === "placeholder")).toHaveLength(0);
 
     for (const set of CONTENT_CATALOG.questionSets) {
       expect(set.status).toBe("draft");
@@ -158,7 +178,7 @@ describe("Trolley V1 content catalog", () => {
       highStakes:
         "cec59aadb49fa166110a3a4d5527413162904bb7e476d6f2071a7485f1a92c50",
       socialStakes:
-        "3f43a387122e310af02e2d4d55e7250fb808e8f7c4a5ac1c61879a513169d967",
+        "720753b37e7fb8ef8ac775d3fa939421ecfaef955beaaa29593ed463a230817a",
     });
   });
 });

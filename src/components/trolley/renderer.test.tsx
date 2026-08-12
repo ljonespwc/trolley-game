@@ -35,7 +35,7 @@ describe("Trolley content renderers", () => {
     expect(focusedFlow).not.toContain("Leave game");
   });
 
-  it("renders ten High Stakes review images and keeps the ten Social Stakes placeholders", () => {
+  it("renders all twenty selected scenario images", () => {
     const html = CONTENT_CATALOG.questionSets.flatMap((set) =>
       set.dilemmas.map((dilemma) => renderToStaticMarkup(
         <DilemmaRenderer dilemma={dilemma} mode={set.mode} />,
@@ -43,9 +43,9 @@ describe("Trolley content renderers", () => {
     );
 
     expect(html).toHaveLength(20);
-    expect(html.filter((markup) => markup.includes('data-asset-kind="placeholder"'))).toHaveLength(10);
-    expect(html.filter((markup) => markup.includes("Illustration in production"))).toHaveLength(10);
-    expect(html.filter((markup) => markup.includes('data-asset-kind="approved_image"'))).toHaveLength(10);
+    expect(html.filter((markup) => markup.includes('data-asset-kind="placeholder"'))).toHaveLength(0);
+    expect(html.filter((markup) => markup.includes("Illustration in production"))).toHaveLength(0);
+    expect(html.filter((markup) => markup.includes('data-asset-kind="approved_image"'))).toHaveLength(20);
     expect(html[0]).toContain("hs03-friend-five-1a-v1.png");
     expect(html[1]).toContain("hs01-stranger-caused-2b-v2.png");
     expect(html[2]).toContain("hs02-doctor-3a-v2.png");
@@ -56,6 +56,16 @@ describe("Trolley content renderers", () => {
     expect(html[7]).toContain("hs08-ninety-percent-8a-v1.png");
     expect(html[8]).toContain("hs09-ai-diagnosis-9c-v1.png");
     expect(html[9]).toContain("hs10-perfect-copy-10c-v1.png");
+    expect(html[10]).toContain("ss01-wallet-1c-v1.png");
+    expect(html[11]).toContain("ss02-password-2a-v1.png");
+    expect(html[12]).toContain("ss03-promotion-3a-v1.png");
+    expect(html[13]).toContain("ss04-scholarship-4c-v1.png");
+    expect(html[14]).toContain("ss05-house-5a-v1.png");
+    expect(html[15]).toContain("ss06-layoff-6c-v1.png");
+    expect(html[16]).toContain("ss07-inheritance-7a-v1.png");
+    expect(html[17]).toContain("ss08-wedding-8b-v1.png");
+    expect(html[18]).toContain("ss09-memory-9b-v1.png");
+    expect(html[19]).toContain("ss10-dream-job-10b-v1.png");
   });
 
   it("labels each home mode from the saved run in this browser or account", () => {
