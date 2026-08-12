@@ -176,9 +176,9 @@ describe("Trolley V1 content catalog", () => {
       warmupBank:
         "fed1ed68f3ad4a3b595bb1a58e9ae3cbc4be9c480878fbab9ae18140b53b0eb7",
       highStakes:
-        "cec59aadb49fa166110a3a4d5527413162904bb7e476d6f2071a7485f1a92c50",
+        "d331d60276f22cc7fafd9857dac37f71a7a6d9443e349fc1db60bb171279acb7",
       socialStakes:
-        "720753b37e7fb8ef8ac775d3fa939421ecfaef955beaaa29593ed463a230817a",
+        "f313e3fbd0dce2a18b3498e32f03238308dada1e61f0389def7ffd5100d73141",
     });
   });
 });

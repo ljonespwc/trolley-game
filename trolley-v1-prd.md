@@ -1069,7 +1069,7 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 **ID:** `hs01_stranger_caused_v1`
 **Dimensions:** quantity, responsibility, punishment, action/omission
 
-> Five innocent people will die unless you redirect a runaway trolley toward the person who deliberately sabotaged its brakes.
+> A runaway trolley is heading toward five innocent people. You can redirect it onto another track, where the person who deliberately sabotaged its brakes is standing.
 
 - **Option A — Do nothing:** Five innocent people die.
 - **Option B — Redirect it:** The person who caused the danger dies.
@@ -1081,7 +1081,7 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 **ID:** `hs02_doctor_v1`
 **Dimensions:** quantity, future impact, equality, rescue
 
-> A sinking rescue ship has room to save only one group. On one side is one surgeon who could realistically save hundreds of people during the rest of their career. On the other are three strangers.
+> A ship is sinking. You can rescue either one surgeon who could realistically save hundreds of people over the rest of their career, or three strangers—but not both.
 
 - **Option A — Save the surgeon:** One surgeon survives; the three strangers do not.
 - **Option B — Save the three:** Three strangers survive; the surgeon does not.
@@ -1093,7 +1093,7 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 **ID:** `hs04_last_ventilator_v1`
 **Dimensions:** quantity, possession, medical triage, action
 
-> One 72-year-old patient is already using the hospital's final ventilator and has a 75% chance of recovery. Five newly arrived patients could probably be saved if it were reassigned.
+> A 72-year-old patient is using the hospital's last ventilator and has a 75% chance of recovery if they keep it. Reassigning it would likely save five newly arrived patients.
 
 - **Option A — Leave it in place:** The current patient keeps the ventilator; the five do not receive it.
 - **Option B — Reassign it:** The current patient loses the ventilator; the five receive treatment.
@@ -1105,7 +1105,7 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 **ID:** `hs05_volunteer_withdraws_v1`
 **Dimensions:** consent, quantity, commitment, irreversibility
 
-> A volunteer freely agreed to sacrifice himself to save five people, and the rescue process has begun. Seconds before it becomes irreversible, he panics and withdraws consent.
+> A volunteer freely agreed to die to save five people, and the process has begun. Seconds before the sacrifice becomes irreversible, he panics and withdraws consent.
 
 - **Option A — Stop the process:** The volunteer survives; the five people die.
 - **Option B — Continue the process:** The five people survive; the volunteer dies despite withdrawing consent.
@@ -1129,7 +1129,7 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 **ID:** `hs07_lifeboat_v1`
 **Dimensions:** collective survival, selection, omission, sacrifice
 
-> Six people are in an overloaded lifeboat designed for five. Unless one person goes overboard, the boat will eventually sink and everyone will die. Nobody volunteers, and drawing lots is not available.
+> Six people are in a lifeboat designed for five. Unless one person is sacrificed, the boat will sink and all six will die. Nobody volunteers, and drawing lots is not an option.
 
 - **Option A — Refuse to choose:** All six remain aboard and the lifeboat is expected to sink.
 - **Option B — Choose one person:** One person is sacrificed so the other five can survive.
@@ -1141,7 +1141,7 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 **ID:** `hs08_ninety_percent_v1`
 **Dimensions:** prediction, uncertainty, liberty, prevention
 
-> Intelligence analysts say there is a 90% chance a man will commit an attack tomorrow that kills 30 people. He has committed no crime yet.
+> Intelligence analysts estimate a 90% chance that a man will carry out an attack tomorrow that would kill 30 people. He has not committed a crime.
 
 - **Option A — Leave him free:** He remains free; the predicted attack may occur.
 - **Option B — Imprison him:** He is imprisoned permanently without trial; the predicted attack cannot occur.
@@ -1153,7 +1153,7 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 **ID:** `hs09_ai_diagnosis_v1`
 **Dimensions:** AI harm, aggregate benefit, fairness, transition cost
 
-> An AI medical system is far better than human doctors and could save thousands of lives each year. You discover that it consistently gives slightly worse survival odds to one minority population. Turning it off immediately will likely cost many lives while a replacement is developed.
+> An AI medical system saves far more lives than human doctors overall. You discover that its recommendations consistently lead to slightly lower survival rates for one minority population. Turning it off now would likely cost many lives while a replacement is developed.
 
 - **Option A — Shut it down now:** The unequal system stops; more patients may die during replacement.
 - **Option B — Keep it temporarily:** More patients survive overall; the unequal outcomes continue for now.
@@ -1165,7 +1165,7 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 **ID:** `hs10_perfect_copy_v1`
 **Dimensions:** identity, self-sacrifice, continuity, quantity
 
-> A machine can save five dying people, but only by destroying your body. Immediately afterward it creates a perfect copy of you, with every memory, personality trait, and relationship intact. The copy believes it is you.
+> A machine can save five dying people, but using it will destroy your body. Immediately afterward, it creates a perfect copy of you with all your memories, personality traits, and relationships. The copy believes it is you.
 
 - **Option A — Refuse:** You remain alive; the five people die.
 - **Option B — Use the machine:** The five people survive; your body is destroyed and the perfect copy continues your life.
@@ -1214,7 +1214,7 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 **ID:** `ss03_promotion_v1`
 **Dimensions:** ambition, loyalty, disclosure, competition
 
-> You and your closest colleague are finalists for the same promotion. You accidentally discover information that would legitimately make management choose you instead.
+> You and your closest colleague are finalists for the same promotion. You accidentally discover truthful, job-relevant information about your colleague that management does not know. Sharing it would make management choose you instead.
 
 - **Option A — Tell management:** Management receives the information and is likely to choose you.
 - **Option B — Keep it private:** Management decides without the information.
@@ -1226,7 +1226,7 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 **ID:** `ss04_scholarship_v1`
 **Dimensions:** merit, need, equity, opportunity
 
-> You sit on a scholarship committee. One candidate is clearly more talented but comes from enormous privilege. Another is slightly weaker, but the scholarship would completely change their life.
+> You sit on a scholarship committee. One finalist has the stronger application but has had every financial and educational advantage. The other is slightly less qualified but could not pursue the opportunity without the scholarship.
 
 - **Option A — Choose the strongest:** The more talented candidate receives the scholarship.
 - **Option B — Choose the neediest:** The candidate whose life would change most receives the scholarship.
@@ -1238,7 +1238,7 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 **ID:** `ss05_house_v1`
 **Dimensions:** security, stewardship, housing, uncertainty
 
-> Two buyers offer the same price for your family home. An investor will convert it into a rental. A young family says it would be their first home, but their financing is slightly less certain.
+> Two buyers offer the same price for your family home. An investor has secure financing and plans to turn it into a rental. A young family wants it as their first home, but their financing could still fall through.
 
 - **Option A — Choose the safest buyer:** The investor buys the home with the more certain financing.
 - **Option B — Choose the family:** The first-home family gets the opportunity despite the less certain financing.
@@ -1250,7 +1250,7 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 **ID:** `ss06_layoff_v1`
 **Dimensions:** performance, need, livelihood, managerial duty
 
-> You manage a team and must eliminate one role. One employee is your strongest performer but is financially comfortable and has excellent prospects. The other performs adequately, supports three children, and would struggle to find another job.
+> You manage a team and must eliminate one role. One employee is your strongest performer, is financially secure, and could readily find another job. The other performs adequately, supports three children, and would struggle to find comparable work.
 
 - **Option A — Keep the stronger employee:** The stronger performer keeps the job; the needier employee is laid off.
 - **Option B — Keep the needier employee:** The needier employee keeps the job; the stronger performer is laid off.
@@ -1262,7 +1262,7 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 **ID:** `ss07_inheritance_v1`
 **Dimensions:** family, money, risk, obligation
 
-> You unexpectedly inherit $100,000. Your sibling desperately needs $50,000 to save their struggling business, and you believe there is only a 50% chance they will ever repay you.
+> You unexpectedly inherit $100,000. Your sibling asks to borrow $50,000 to keep their struggling business alive. You believe there is only a 50% chance they will ever repay you.
 
 - **Option A — Lend $50,000:** Your sibling gets the money; you may never recover half your inheritance.
 - **Option B — Keep the inheritance:** You keep all $100,000; your sibling must face the business crisis without it.
@@ -1274,7 +1274,7 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 **ID:** `ss08_wedding_v1`
 **Dimensions:** truth, loyalty, autonomy, consequence
 
-> Your best friend is getting married tomorrow. You have highly credible evidence that their partner cheated once, years ago, and it never happened again.
+> Your best friend is getting married tomorrow. You have strong evidence that their partner cheated once, years ago, and that it was a one-time event.
 
 - **Option A — Tell your friend:** Your friend receives the information before the wedding.
 - **Option B — Say nothing:** The wedding proceeds without your friend learning it from you.
@@ -1286,7 +1286,7 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 **ID:** `ss09_memory_v1`
 **Dimensions:** truth, comfort, identity, intervention
 
-> A close friend remembers a childhood event in a way that gives them enormous comfort. You have incontrovertible evidence that the memory is completely wrong. Correcting them serves no practical purpose.
+> A close friend draws enormous comfort from a childhood memory. You have conclusive evidence that the remembered event never happened. Correcting them would serve no practical purpose.
 
 - **Option A — Tell the truth:** Your friend loses the false version of the memory.
 - **Option B — Let them keep it:** Your friend keeps the comforting memory unchanged.
@@ -1298,7 +1298,7 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 **ID:** `ss10_dream_job_v1`
 **Dimensions:** ambition, partnership, sacrifice, future regret
 
-> You are offered your dream job abroad. Your partner says they absolutely do not want to move, but they also refuse to ask you to turn the job down.
+> You are offered your dream job abroad. Your partner is certain they will not move, so taking it would mean going without them. They also refuse to ask you to turn the job down.
 
 - **Option A — Take the job:** You accept the opportunity abroad despite your partner's refusal to move.
 - **Option B — Decline the job:** You give up the opportunity and remain with your partner.

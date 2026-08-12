@@ -33,9 +33,9 @@ select is((select count(*)::integer from public.question_set_dilemmas), 20, 'twe
 select is((select count(distinct warmup_bank_version)::integer from public.question_sets), 1, 'both modes share one warm-up bank');
 select is((select count(*)::integer from public.question_sets where status = 'draft'), 2, 'both local sets remain draft');
 select is((select content_hash from public.question_sets where slug = 'high-stakes-v1'),
-  'cec59aadb49fa166110a3a4d5527413162904bb7e476d6f2071a7485f1a92c50', 'High Stakes hash matches the v1.21 catalog');
+  'd331d60276f22cc7fafd9857dac37f71a7a6d9443e349fc1db60bb171279acb7', 'High Stakes hash matches the v1.21 catalog');
 select is((select content_hash from public.question_sets where slug = 'social-stakes-v1'),
-  '720753b37e7fb8ef8ac775d3fa939421ecfaef955beaaa29593ed463a230817a', 'Social Stakes hash matches the v1.21 catalog');
+  'f313e3fbd0dce2a18b3498e32f03238308dada1e61f0389def7ffd5100d73141', 'Social Stakes hash matches the v1.21 catalog');
 select is((select count(*)::integer from public.question_set_dilemmas where checkpoint = 'A'), 10, 'each mode has five checkpoint A dilemmas');
 
 select ok(

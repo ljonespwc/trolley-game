@@ -482,7 +482,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 2,
     title: "The Stranger Who Caused It",
     scenario:
-      "Five innocent people will die unless you redirect a runaway trolley toward the person who deliberately sabotaged its brakes.",
+      "A runaway trolley is heading toward five innocent people. You can redirect it onto another track, where the person who deliberately sabotaged its brakes is standing.",
     options: {
       A: choice("A", "Do nothing", "Five innocent people die."),
       B: choice("B", "Redirect it", "The person who caused the danger dies."),
@@ -494,7 +494,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 3,
     title: "The Doctor",
     scenario:
-      "A sinking rescue ship has room to save only one group. On one side is one surgeon who could realistically save hundreds of people during the rest of their career. On the other are three strangers.",
+      "A ship is sinking. You can rescue either one surgeon who could realistically save hundreds of people over the rest of their career, or three strangers—but not both.",
     options: {
       A: choice(
         "A",
@@ -514,7 +514,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 4,
     title: "The Last Ventilator",
     scenario:
-      "One 72-year-old patient is already using the hospital's final ventilator and has a 75% chance of recovery. Five newly arrived patients could probably be saved if it were reassigned.",
+      "A 72-year-old patient is using the hospital's last ventilator and has a 75% chance of recovery if they keep it. Reassigning it would likely save five newly arrived patients.",
     options: {
       A: choice(
         "A",
@@ -534,7 +534,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 5,
     title: "The Volunteer Changes His Mind",
     scenario:
-      "A volunteer freely agreed to sacrifice himself to save five people, and the rescue process has begun. Seconds before it becomes irreversible, he panics and withdraws consent.",
+      "A volunteer freely agreed to die to save five people, and the process has begun. Seconds before the sacrifice becomes irreversible, he panics and withdraws consent.",
     options: {
       A: choice(
         "A",
@@ -574,7 +574,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 7,
     title: "The Lifeboat",
     scenario:
-      "Six people are in an overloaded lifeboat designed for five. Unless one person goes overboard, the boat will eventually sink and everyone will die. Nobody volunteers, and drawing lots is not available.",
+      "Six people are in a lifeboat designed for five. Unless one person is sacrificed, the boat will sink and all six will die. Nobody volunteers, and drawing lots is not an option.",
     options: {
       A: choice(
         "A",
@@ -594,7 +594,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 8,
     title: "Ninety Percent Sure",
     scenario:
-      "Intelligence analysts say there is a 90% chance a man will commit an attack tomorrow that kills 30 people. He has committed no crime yet.",
+      "Intelligence analysts estimate a 90% chance that a man will carry out an attack tomorrow that would kill 30 people. He has not committed a crime.",
     options: {
       A: choice(
         "A",
@@ -614,7 +614,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 9,
     title: "The AI Diagnosis",
     scenario:
-      "An AI medical system is far better than human doctors and could save thousands of lives each year. You discover that it consistently gives slightly worse survival odds to one minority population. Turning it off immediately will likely cost many lives while a replacement is developed.",
+      "An AI medical system saves far more lives than human doctors overall. You discover that its recommendations consistently lead to slightly lower survival rates for one minority population. Turning it off now would likely cost many lives while a replacement is developed.",
     options: {
       A: choice(
         "A",
@@ -634,7 +634,7 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 10,
     title: "The Perfect Copy",
     scenario:
-      "A machine can save five dying people, but only by destroying your body. Immediately afterward it creates a perfect copy of you, with every memory, personality trait, and relationship intact. The copy believes it is you.",
+      "A machine can save five dying people, but using it will destroy your body. Immediately afterward, it creates a perfect copy of you with all your memories, personality traits, and relationships. The copy believes it is you.",
     options: {
       A: choice("A", "Refuse", "You remain alive; the five people die."),
       B: choice(
@@ -685,7 +685,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 3,
     title: "The Promotion",
     scenario:
-      "You and your closest colleague are finalists for the same promotion. You accidentally discover information that would legitimately make management choose you instead.",
+      "You and your closest colleague are finalists for the same promotion. You accidentally discover truthful, job-relevant information about your colleague that management does not know. Sharing it would make management choose you instead.",
     options: {
       A: choice(
         "A",
@@ -705,7 +705,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 4,
     title: "The Scholarship",
     scenario:
-      "You sit on a scholarship committee. One candidate is clearly more talented but comes from enormous privilege. Another is slightly weaker, but the scholarship would completely change their life.",
+      "You sit on a scholarship committee. One finalist has the stronger application but has had every financial and educational advantage. The other is slightly less qualified but could not pursue the opportunity without the scholarship.",
     options: {
       A: choice(
         "A",
@@ -725,7 +725,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 5,
     title: "The House",
     scenario:
-      "Two buyers offer the same price for your family home. An investor will convert it into a rental. A young family says it would be their first home, but their financing is slightly less certain.",
+      "Two buyers offer the same price for your family home. An investor has secure financing and plans to turn it into a rental. A young family wants it as their first home, but their financing could still fall through.",
     options: {
       A: choice(
         "A",
@@ -745,7 +745,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 6,
     title: "The Layoff",
     scenario:
-      "You manage a team and must eliminate one role. One employee is your strongest performer but is financially comfortable and has excellent prospects. The other performs adequately, supports three children, and would struggle to find another job.",
+      "You manage a team and must eliminate one role. One employee is your strongest performer, is financially secure, and could readily find another job. The other performs adequately, supports three children, and would struggle to find comparable work.",
     options: {
       A: choice(
         "A",
@@ -765,7 +765,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 7,
     title: "The $100,000",
     scenario:
-      "You unexpectedly inherit $100,000. Your sibling desperately needs $50,000 to save their struggling business, and you believe there is only a 50% chance they will ever repay you.",
+      "You unexpectedly inherit $100,000. Your sibling asks to borrow $50,000 to keep their struggling business alive. You believe there is only a 50% chance they will ever repay you.",
     options: {
       A: choice(
         "A",
@@ -785,7 +785,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 8,
     title: "The Wedding",
     scenario:
-      "Your best friend is getting married tomorrow. You have highly credible evidence that their partner cheated once, years ago, and it never happened again.",
+      "Your best friend is getting married tomorrow. You have strong evidence that their partner cheated once, years ago, and that it was a one-time event.",
     options: {
       A: choice(
         "A",
@@ -805,7 +805,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 9,
     title: "The Memory",
     scenario:
-      "A close friend remembers a childhood event in a way that gives them enormous comfort. You have incontrovertible evidence that the memory is completely wrong. Correcting them serves no practical purpose.",
+      "A close friend draws enormous comfort from a childhood memory. You have conclusive evidence that the remembered event never happened. Correcting them would serve no practical purpose.",
     options: {
       A: choice("A", "Tell the truth", "Your friend loses the false version of the memory."),
       B: choice(
@@ -821,7 +821,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 10,
     title: "The Dream Job",
     scenario:
-      "You are offered your dream job abroad. Your partner says they absolutely do not want to move, but they also refuse to ask you to turn the job down.",
+      "You are offered your dream job abroad. Your partner is certain they will not move, so taking it would mean going without them. They also refuse to ask you to turn the job down.",
     options: {
       A: choice(
         "A",
