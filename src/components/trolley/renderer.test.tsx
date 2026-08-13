@@ -117,15 +117,15 @@ describe("Trolley content renderers", () => {
   });
 
   it("uses factual progress primitives", () => {
-    const progress = renderToStaticMarkup(<Progress completed={1} current={2} kind="Warm-up" modeTitle="Social Stakes" total={4} />);
+    const progress = renderToStaticMarkup(<Progress completed={1} current={2} kind="Warm-up" modeTitle="Social Stakes" total={6} />);
     const questionStart = renderToStaticMarkup(<Progress completed={0} current={1} kind="Question" modeTitle="Social Stakes" total={10} />);
     const questionProgress = renderToStaticMarkup(<Progress animateMarker completed={2} current={2} kind="Question" modeTitle="Social Stakes" total={10} />);
-    expect(progress).toContain("Warm-up 2 of 4");
+    expect(progress).toContain("Warm-up 2 of 6");
     expect(progress).toContain("Social Stakes");
     expect(progress).toContain('aria-valuemin="0"');
     expect(progress).toContain('aria-valuenow="1"');
-    expect(progress).toContain('aria-valuetext="1 of 4 completed"');
-    expect(progress).toContain("--progress-current:25%");
+    expect(progress).toContain('aria-valuetext="1 of 6 completed"');
+    expect(progress).toContain("--progress-current:16.666666666666664%");
     expect(progress).not.toContain('data-progress-marker="trolley"');
     expect(questionStart).toContain("Question 1 of 10");
     expect(questionStart).toContain('aria-valuenow="0"');

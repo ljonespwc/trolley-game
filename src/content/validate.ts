@@ -88,12 +88,12 @@ const catalogSchema = z
   .object({
     warmupBank: z.object({
       id: z.literal(WARMUP_BANK_VERSION),
-      version: z.literal(1),
+      version: z.literal(2),
       status: z.literal("draft"),
-      questionsPerProfile: z.literal(4),
-      anchorQuestionsPerProfile: z.literal(1),
-      obliqueQuestionsPerProfile: z.literal(3),
-      questions: z.array(warmupQuestionSchema).length(10),
+      questionsPerProfile: z.literal(6),
+      anchorQuestionsPerProfile: z.literal(2),
+      obliqueQuestionsPerProfile: z.literal(4),
+      questions: z.array(warmupQuestionSchema).length(6),
     }),
     questionSets: z.tuple([questionSetSchema, questionSetSchema]),
   })
@@ -107,10 +107,10 @@ const catalogSchema = z
       context.addIssue({ code: "custom", message: "Warm-up IDs must be unique." });
     }
 
-    if (anchorCount !== 2) {
+    if (anchorCount !== catalog.warmupBank.anchorQuestionsPerProfile) {
       context.addIssue({
         code: "custom",
-        message: "The candidate bank must contain exactly two anchors.",
+        message: "The warm-up bank must contain exactly two anchors.",
       });
     }
 

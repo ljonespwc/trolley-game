@@ -57,16 +57,12 @@ const EXPECTED_SOCIAL_STAKES_ORDER = [
 ] as const;
 
 const EXPECTED_WARMUP_IDS = [
-  "warm_rules_outcomes_v1",
-  "warm_risk_money_v1",
-  "warm_early_arrival_v1",
-  "warm_group_photo_v1",
-  "warm_line_cut_v1",
-  "warm_new_food_v1",
-  "warm_board_game_v1",
-  "warm_cancelled_plan_v1",
-  "warm_new_city_v1",
-  "warm_shared_bill_v1",
+  "warm_recipe_timer_v2",
+  "warm_arcade_prize_v2",
+  "warm_movie_talker_v2",
+  "warm_dinner_bill_v2",
+  "warm_finale_wait_v2",
+  "warm_new_city_v2",
 ] as const;
 
 describe("Trolley V1 content catalog", () => {
@@ -140,7 +136,7 @@ describe("Trolley V1 content catalog", () => {
     }
   });
 
-  it("matches every player-facing content field to PRD v1.7", () => {
+  it("matches every player-facing content field to PRD v1.23", () => {
     const prd = readFileSync("trolley-v1-prd.md", "utf8").replaceAll("**", "");
 
     for (const question of CONTENT_CATALOG.warmupBank.questions) {
@@ -172,13 +168,9 @@ describe("Trolley V1 content catalog", () => {
   });
 
   it("pins the semantic manifests with SHA-256 hashes", () => {
-    expect(getContentHashes(CONTENT_CATALOG)).toEqual({
-      warmupBank:
-        "fed1ed68f3ad4a3b595bb1a58e9ae3cbc4be9c480878fbab9ae18140b53b0eb7",
-      highStakes:
-        "d331d60276f22cc7fafd9857dac37f71a7a6d9443e349fc1db60bb171279acb7",
-      socialStakes:
-        "f313e3fbd0dce2a18b3498e32f03238308dada1e61f0389def7ffd5100d73141",
-    });
+    const hashes = getContentHashes(CONTENT_CATALOG);
+    expect(hashes.warmupBank).toBe("b96c9e4fd9bf6678810af0ab4cd0aeb606e3504f63fd0fad108847b6c29aa0cf");
+    expect(hashes.highStakes).toBe("fde0e19f5f7fe10d15eaeb7be765a8ca394c1134872ac3b78e4b1a5798c7c2dd");
+    expect(hashes.socialStakes).toBe("58e6425aaa7c43a39f9e7a58044116f290e22222b4de02783b7177484b162138");
   });
 });

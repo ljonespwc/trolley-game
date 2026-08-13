@@ -8,7 +8,7 @@ import type {
   WarmupBankManifest,
 } from "./types";
 
-export const WARMUP_BANK_VERSION = "trolley-warmups-v1";
+export const WARMUP_BANK_VERSION = "trolley-warmups-v2";
 export const PLACEHOLDER_VERSION = "trolley-scenario-placeholder-v1";
 
 export const HIGH_STAKES_FRIEND_FIVE_REVIEW_ASSET: ApprovedScenarioAsset = {
@@ -357,104 +357,117 @@ const dilemma = (
 
 export const WARMUP_BANK: WarmupBankManifest = {
   id: WARMUP_BANK_VERSION,
-  version: 1,
+  version: 2,
   status: "draft",
-  questionsPerProfile: 4,
-  anchorQuestionsPerProfile: 1,
-  obliqueQuestionsPerProfile: 3,
+  questionsPerProfile: 6,
+  anchorQuestionsPerProfile: 2,
+  obliqueQuestionsPerProfile: 4,
   questions: [
     {
-      id: "warm_rules_outcomes_v1",
-      version: 1,
+      id: "warm_recipe_timer_v2",
+      version: 2,
       questionType: "anchor",
-      dimension: "Rules vs outcomes",
+      dimension: "Rules vs judgment",
       prompt:
-        "If following a rule clearly creates a worse result, what do you usually trust?",
-      options: { A: "Keep the rule", B: "Choose the better result" },
+        "A recipe says 30 minutes, but it looks ready at 22. What do you do?",
+      options: { A: "Take it out now", B: "Give it the full 30 minutes" },
     },
     {
-      id: "warm_risk_money_v1",
-      version: 1,
+      id: "warm_arcade_prize_v2",
+      version: 2,
       questionType: "anchor",
       dimension: "Risk",
-      prompt: "Which would you take?",
-      options: { A: "$50 guaranteed", B: "A 50% chance of $120" },
+      prompt:
+        "You have enough arcade tickets for a small prize, or one shot at a much bigger prize. What do you do?",
+      options: { A: "Take the small prize", B: "Try for the bigger prize" },
     },
     {
-      id: "warm_early_arrival_v1",
-      version: 1,
-      questionType: "oblique",
-      dimension: "Social timing",
-      prompt: "You arrive twenty minutes early. What do you do?",
-      options: { A: "Wait outside", B: "Go in early" },
-      exclusionGroup: "social_scheduling_preference",
-    },
-    {
-      id: "warm_group_photo_v1",
-      version: 1,
-      questionType: "oblique",
-      dimension: "Social role",
-      prompt: "There is a group photo. Where are you?",
-      options: { A: "Taking the photo", B: "In the photo" },
-    },
-    {
-      id: "warm_line_cut_v1",
-      version: 1,
+      id: "warm_movie_talker_v2",
+      version: 2,
       questionType: "oblique",
       dimension: "Conflict response",
-      prompt: "Someone cuts in front of you in a line. What do you do?",
-      options: { A: "Say something", B: "Let it go" },
+      prompt: "Someone nearby keeps talking through a movie. What do you do?",
+      options: { A: "Ask them to stop", B: "Let it go" },
     },
     {
-      id: "warm_new_food_v1",
-      version: 1,
+      id: "warm_dinner_bill_v2",
+      version: 2,
       questionType: "oblique",
-      dimension: "Novelty",
-      prompt: "At a new restaurant, what do you order?",
-      options: {
-        A: "Something I know I like",
-        B: "Something I have never tried",
-      },
+      dimension: "Everyday fairness",
+      prompt: "Your group shared dinner, but one person ordered much more. What feels fairest?",
+      options: { A: "Split the bill evenly", B: "Pay for what you ordered" },
     },
     {
-      id: "warm_board_game_v1",
-      version: 1,
+      id: "warm_finale_wait_v2",
+      version: 2,
       questionType: "oblique",
-      dimension: "Competition",
-      prompt: "You are playing a board game against a seven-year-old. How do you play?",
-      options: { A: "Play to win", B: "Let them win" },
+      dimension: "Commitment",
+      prompt:
+        "You promised to watch a show's finale with a friend, but they cannot watch for a week. What do you do?",
+      options: { A: "Wait and watch together", B: "Watch now and rewatch it later" },
     },
     {
-      id: "warm_cancelled_plan_v1",
-      version: 1,
-      questionType: "oblique",
-      dimension: "Social energy",
-      prompt: "A plan is cancelled at the last minute. Your first feeling?",
-      options: { A: "Relieved", B: "Disappointed" },
-      exclusionGroup: "social_scheduling_preference",
-    },
-    {
-      id: "warm_new_city_v1",
-      version: 1,
+      id: "warm_new_city_v2",
+      version: 2,
       questionType: "oblique",
       dimension: "Planning style",
       prompt: "You have a free afternoon in a new city. What do you do?",
       options: { A: "Make a plan", B: "Wander and decide as I go" },
     },
-    {
-      id: "warm_shared_bill_v1",
-      version: 1,
-      questionType: "oblique",
-      dimension: "Everyday fairness",
-      prompt:
-        "One person ordered much more at a shared meal. How should the bill work?",
-      options: {
-        A: "Split it equally",
-        B: "Each pays for what they ordered",
-      },
-    },
   ],
 };
+
+// Prediction inputs for an already-started v1 run must remain explainable
+// after the active bank advances. These immutable definitions are not offered
+// to new players and are preserved only to decode stored v1 profile answers.
+export const LEGACY_WARMUP_QUESTIONS: readonly import("./types").WarmupQuestion[] = [
+  {
+    id: "warm_rules_outcomes_v1", version: 1, questionType: "anchor", dimension: "Rules vs outcomes",
+    prompt: "If following a rule clearly creates a worse result, what do you usually trust?",
+    options: { A: "Keep the rule", B: "Choose the better result" },
+  },
+  {
+    id: "warm_risk_money_v1", version: 1, questionType: "anchor", dimension: "Risk",
+    prompt: "Which would you take?", options: { A: "$50 guaranteed", B: "A 50% chance of $120" },
+  },
+  {
+    id: "warm_early_arrival_v1", version: 1, questionType: "oblique", dimension: "Social timing",
+    prompt: "You arrive twenty minutes early. What do you do?", options: { A: "Wait outside", B: "Go in early" },
+    exclusionGroup: "social_scheduling_preference",
+  },
+  {
+    id: "warm_group_photo_v1", version: 1, questionType: "oblique", dimension: "Social role",
+    prompt: "There is a group photo. Where are you?", options: { A: "Taking the photo", B: "In the photo" },
+  },
+  {
+    id: "warm_line_cut_v1", version: 1, questionType: "oblique", dimension: "Conflict response",
+    prompt: "Someone cuts in front of you in a line. What do you do?", options: { A: "Say something", B: "Let it go" },
+  },
+  {
+    id: "warm_new_food_v1", version: 1, questionType: "oblique", dimension: "Novelty",
+    prompt: "At a new restaurant, what do you order?",
+    options: { A: "Something I know I like", B: "Something I have never tried" },
+  },
+  {
+    id: "warm_board_game_v1", version: 1, questionType: "oblique", dimension: "Competition",
+    prompt: "You are playing a board game against a seven-year-old. How do you play?",
+    options: { A: "Play to win", B: "Let them win" },
+  },
+  {
+    id: "warm_cancelled_plan_v1", version: 1, questionType: "oblique", dimension: "Social energy",
+    prompt: "A plan is cancelled at the last minute. Your first feeling?", options: { A: "Relieved", B: "Disappointed" },
+    exclusionGroup: "social_scheduling_preference",
+  },
+  {
+    id: "warm_new_city_v1", version: 1, questionType: "oblique", dimension: "Planning style",
+    prompt: "You have a free afternoon in a new city. What do you do?", options: { A: "Make a plan", B: "Wander and decide as I go" },
+  },
+  {
+    id: "warm_shared_bill_v1", version: 1, questionType: "oblique", dimension: "Everyday fairness",
+    prompt: "One person ordered much more at a shared meal. How should the bill work?",
+    options: { A: "Split it equally", B: "Each pays for what they ordered" },
+  },
+];
 
 const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
   dilemma("high_stakes", {

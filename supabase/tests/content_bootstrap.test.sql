@@ -4,12 +4,12 @@ select plan(14);
 
 select is((select count(*)::integer from public.question_sets), 2,
   'migration-only bootstrap contains exactly two question sets');
-select is((select count(*)::integer from public.profile_questions), 10,
-  'migration-only bootstrap contains exactly ten warm-ups');
+select is((select count(*)::integer from public.profile_questions), 16,
+  'migration-only bootstrap preserves ten v1 warm-ups and adds six v2 warm-ups');
 select is((select count(*)::integer from public.dilemmas), 20,
   'migration-only bootstrap contains exactly twenty dilemmas');
-select is((select count(*)::integer from public.question_set_profile_questions), 20,
-  'both question sets map the shared ten-question warm-up bank');
+select is((select count(*)::integer from public.question_set_profile_questions), 32,
+  'both question sets map twelve active v2 entries plus twenty rollout-compatible v1 entries');
 select is((select count(*)::integer from public.question_set_dilemmas), 20,
   'migration-only bootstrap contains exactly twenty dilemma mappings');
 select is((select count(*)::integer from public.fixture_base_rates
@@ -21,10 +21,10 @@ select is((select count(distinct warmup_bank_version)::integer from public.quest
 select is((select count(*)::integer from public.question_sets where status = 'draft'), 2,
   'the bootstrap leaves both sets draft until the editorial release gate');
 select is((select content_hash from public.question_sets where slug = 'high-stakes-v1'),
-  'd331d60276f22cc7fafd9857dac37f71a7a6d9443e349fc1db60bb171279acb7',
+  'fde0e19f5f7fe10d15eaeb7be765a8ca394c1134872ac3b78e4b1a5798c7c2dd',
   'High Stakes database hash matches the validated typed catalog');
 select is((select content_hash from public.question_sets where slug = 'social-stakes-v1'),
-  'f313e3fbd0dce2a18b3498e32f03238308dada1e61f0389def7ffd5100d73141',
+  '58e6425aaa7c43a39f9e7a58044116f290e22222b4de02783b7177484b162138',
   'Social Stakes database hash matches the validated typed catalog');
 
 select is(
@@ -54,8 +54,8 @@ select is(
 select is((select count(*)::integer from public.question_set_dilemmas where checkpoint = 'A'), 10,
   'each mode has exactly five checkpoint-A dilemmas');
 select is((select count(*)::integer from public.admin_audit_events
-  where action = 'sync_v1_content_catalog' and target_id = 'trolley-v1-prd-1.21'), 1,
-  'the forward bootstrap records one idempotent catalog synchronization event');
+  where action = 'activate_prediction_profile_v2' and target_id = 'trolley-v1-prd-1.23'), 1,
+  'the forward bootstrap records one idempotent prediction-profile v2 event');
 
 select * from finish();
 rollback;

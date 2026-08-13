@@ -16,7 +16,7 @@ const aiEnvironmentSchema = z
       .string()
       .min(1)
       .default("gemini-3.1-flash-lite"),
-    AI_PROMPT_VERSION: z.string().min(1).default("trolley-prediction-v1"),
+    AI_PROMPT_VERSION: z.string().min(1).default("trolley-prediction-v2"),
   })
   .superRefine((environment, context) => {
     if (!environment.AI_ENABLED) {

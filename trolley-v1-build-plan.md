@@ -1,10 +1,10 @@
 # Trolley V1 Build Plan
 
 **Status:** Execution-ready planning artifact
-**Version:** 1.11
-**Date:** August 12, 2026
+**Version:** 1.12
+**Date:** August 13, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.22](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.23](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---
@@ -51,7 +51,7 @@ The builder may create interface tokens, layout, Framer Motion choreography, res
 | M1A — Project and environment foundation | The product has a reproducible local environment and production-shaped provider boundaries | M0A | App, local database, checks, configuration, and live-AI/local-email boundaries run safely |
 | M1B — Data, authorization, and content foundation | Versioned content and protected records have a stable source of truth | M1A | Migrations, seed, indexes, RLS skeleton, and content validation pass |
 | M1C — Responsive content renderer | Both modes and the shared warm-ups render accessibly from versioned content | M1B | All twenty dilemmas render with the placeholder contract at target sizes |
-| M2A — Mode entry and shared warm-ups | A visitor starts a mode directly and completes or reuses four stable warm-ups | M1C | Mode binding, signed guest, direct card start, profile assignment/reuse, autosave, and resume work |
+| M2A — Mode entry and shared warm-ups | A visitor starts a mode directly and completes or reuses six stable warm-ups | M1C | Mode binding, signed guest, direct card start, profile assignment/reuse, autosave, and resume work |
 | M2B — Direct dilemma play | A guest can make and deliberately commit ten timed choices in either mode | M2A | Provisional drafts, explicit lock, timing, idempotency, isolation, and progress work |
 | M2C — Recovery and AI-disabled completion | The direct game survives interruption and completes without AI | M2B | Refresh, duplicate-tab, failure, and no-email completion journeys pass |
 | M3A — Sealed AI predictions | Every eligible AI forecast is demonstrably made before the choice appears | M2C | Two checkpoints, hashes, immutability, cost controls, and failure path pass |
@@ -185,13 +185,13 @@ The critical path is:
 
 **Automated evidence:** Component tests; content fixture coverage; keyboard tests; accessibility scan; 320-pixel layout test; semantic option-pairing test.
 
-**Manual evidence:** Both mode cards, all four warm-up slots, and all twenty dilemmas reviewed on target desktop/mobile layouts with browser zoom.
+**Manual evidence:** Both mode cards, all six warm-up slots, and all twenty dilemmas reviewed on target desktop/mobile layouts with browser zoom.
 
 **Exit:** Every exact content item in both modes renders from the versioned source with correct hierarchy, placeholder behavior, accessible naming, and stable responsive layout.
 
 ### M2A — Mode entry and shared warm-ups
 
-**Goal:** Let a visitor start either mode directly without email and complete or reuse one stable four-question prediction profile.
+**Goal:** Let a visitor start either mode directly without email and complete or reuse one stable six-question prediction profile.
 
 **PRD authority:** Sections 4.2, 7.1, 8.3–8.4, 9.1–9.2, 16, 26.1; FR-001 through FR-003, FR-020 through FR-024, FR-030 through FR-034.
 
@@ -199,7 +199,7 @@ The critical path is:
 
 - Implement equal High Stakes/Social Stakes selection with content notes, exact-set binding, and direct mode-card start without a blocking entry screen.
 - Create the cryptographically random signed guest identity and server record.
-- Assign exactly four warm-ups using the balance rules and persist one prediction-profile assignment/order/version independently from mode runs.
+- Assign the same six authored warm-ups in stable order and persist one prediction-profile assignment/order/version independently from mode runs; randomize only visible option order.
 - Reuse a completed profile for the second mode when `warmup_bank_version` matches, disclose the reuse briefly, and create no duplicate profile responses.
 - Lock submitted warm-up responses, autosave after each answer, and resume the same run for 30 days.
 - Keep result access available without email while gating verified-only actions.
@@ -267,7 +267,8 @@ The critical path is:
 
 - Make exactly two checkpoint prediction calls for each fresh eligible mode run.
 - At both checkpoint boundaries, show the compact translucent AI-locking interstitial concurrently with the real server request for at least the deliberate 3–4 second beat and until the batch actually resolves.
-- Supply the shared warm-up profile plus only earlier self answers from the active mode; prove that other-mode answers and results are excluded.
+- Supply the full prompt, dimension, selected answer, and unselected answer for every shared warm-up plus only earlier self answers from the active mode. At checkpoint B, supply each earlier dilemma's full scenario and selected/unselected choice meaning; prove that other-mode answers and results are excluded.
+- Instruct the model to forecast this player's likely choice rather than moral correctness, social desirability, safety, or population majority. Treat warm-ups as weak evidence, relevant same-mode choices as stronger evidence, and confidence as high only when multiple signals align.
 - Validate strict structured output, model/prompt/content versions, confidence, payload hashes, timestamps, and eligibility.
 - Commit prediction records before the first covered dilemma becomes actionable.
 - Prevent client prediction writes and all post-seal mutation.
@@ -389,7 +390,7 @@ The critical path is:
 - Enable **Lock it in** only when a self-choice exists, then atomically commit the canonical answer and duration.
 - Keep the inviter's answers and all Pair evidence private throughout invited play. AI evidence shown during play belongs only to the invited player.
 - If the invited player already completed the exact question-set version, reuse all ten canonical self answers and open the Pair result immediately; never substitute another version or mode.
-- Reuse a completed current-bank warm-up profile; otherwise collect the four warm-ups once. Ensure invitation entry produces a normal Personal result and then offers the Pair result.
+- Reuse a completed current-bank warm-up profile; otherwise collect the six warm-ups once. Preserve legacy v1 four-question runs without mutating their profile provenance. Ensure invitation entry produces a normal Personal result and then offers the Pair result.
 
 **Explicit exclusions:** Group results and synchronous play.
 

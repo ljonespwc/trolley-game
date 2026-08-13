@@ -2,7 +2,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { CONTENT_CATALOG } from "@/content/catalog";
+import { CONTENT_CATALOG, LEGACY_WARMUP_QUESTIONS, WARMUP_BANK_VERSION } from "@/content/catalog";
 import { QUESTION_SET_DATABASE_IDS } from "@/content/database-ids";
 import type { DilemmaDefinition, SemanticOption, WarmupQuestion } from "@/content/types";
 import { getServerEnvironment } from "@/lib/env/config";
@@ -160,7 +160,7 @@ export type GuestPlayState =
       runId: string;
       profileId: string;
       current: number;
-      total: 4;
+      total: 4 | 6;
       question: WarmupQuestion;
       optionOrder: readonly [SemanticOption, SemanticOption];
     }
@@ -300,8 +300,8 @@ export async function loadGuestPlayStateForGuest(
   } | null;
   if (!run) return { kind: "eligible" };
 
-  const profile = await requireData<{ status: string; completed_at: string | null }>(
-    client.from("prediction_profiles").select("status,completed_at").eq("id", run.prediction_profile_id).single(),
+  const profile = await requireData<{ status: string; completed_at: string | null; warmup_bank_version: string }>(
+    client.from("prediction_profiles").select("status,completed_at,warmup_bank_version").eq("id", run.prediction_profile_id).single(),
   );
   if (profile.status === "completed" || run.status === "checkpoint" || run.status === "playing") {
     if (run.current_position > 0) {
@@ -423,7 +423,10 @@ export async function loadGuestPlayStateForGuest(
   const answered = new Set(responses.map((response) => `${response.profile_question_id}:${response.profile_question_version}`));
   const next = assignments.find((assignment) => !answered.has(`${assignment.profile_question_id}:${assignment.profile_question_version}`));
   if (!next) throw new Error("Completed warm-up profile did not advance the run.");
-  const question = CONTENT_CATALOG.warmupBank.questions.find(
+  const warmupQuestions = profile.warmup_bank_version === WARMUP_BANK_VERSION
+    ? CONTENT_CATALOG.warmupBank.questions
+    : LEGACY_WARMUP_QUESTIONS;
+  const question = warmupQuestions.find(
     (candidate) => candidate.id === next.profile_question_id && candidate.version === next.profile_question_version,
   );
   if (!question) throw new Error("Assigned warm-up is missing from the versioned catalog.");
@@ -432,7 +435,9 @@ export async function loadGuestPlayStateForGuest(
     runId: run.id,
     profileId: run.prediction_profile_id,
     current: responses.length + 1,
-    total: 4,
+    total: profile.warmup_bank_version === WARMUP_BANK_VERSION
+      ? CONTENT_CATALOG.warmupBank.questionsPerProfile
+      : 4,
     question,
     optionOrder: next.option_order_variant === "AB" ? ["A", "B"] : ["B", "A"],
   };

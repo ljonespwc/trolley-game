@@ -124,9 +124,9 @@ const sets = setsResult ?? [];
 const questions = questionsResult ?? [];
 const dilemmas = dilemmasResult ?? [];
 
-if (sets.length !== 2 || questions.length !== 10 || dilemmas.length !== 20) {
+if (sets.length !== 2 || questions.length < seed.profileQuestions.length || dilemmas.length !== 20) {
   throw new Error(`Unexpected seed counts: ${sets.length}/${questions.length}/${dilemmas.length}.`);
 }
 
-console.log("Seeded draft content: 2 sets, 10 warm-ups, 20 dilemmas, 20 local fixture rates.");
+console.log("Seeded draft content: 2 sets, 6 current warm-ups, 20 dilemmas, 20 local fixture rates.");
 console.log(`Manifest hashes: ${seed.hashes.warmupBank} ${seed.hashes.highStakes} ${seed.hashes.socialStakes}`);

@@ -13,7 +13,14 @@ const predictionInput: AiPredictionInput = {
   questionSetVersion: 1,
   warmupBankVersion: "warmups-v1",
   promptVersion: "prompt-v1",
-  warmups: [],
+  warmups: [{
+    questionId: "w1",
+    dimension: "Risk",
+    prompt: "A light question?",
+    selectedOption: "A",
+    selectedAnswer: "Take the sure thing",
+    unselectedAnswer: "Take the chance",
+  }],
   priorAnswers: [],
   targets: Array.from({ length: 5 }, (_, index) => ({
     dilemmaId: `d${index + 1}`,
@@ -110,7 +117,10 @@ describe("AI provider boundary", () => {
     expect(batch.predictions).toHaveLength(5);
     expect(batch.inputTokens).toBe(100);
     expect(generateContent).toHaveBeenCalledWith(expect.objectContaining({
-      config: expect.objectContaining({ responseMimeType: "application/json" }),
+      config: expect.objectContaining({
+        responseMimeType: "application/json",
+        systemInstruction: expect.stringContaining("this particular player's likely binary choices"),
+      }),
     }));
   });
 

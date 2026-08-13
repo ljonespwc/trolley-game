@@ -22,8 +22,23 @@ export type AiPredictionInput = Readonly<{
   questionSetVersion: number;
   warmupBankVersion: string;
   promptVersion: string;
-  warmups: readonly { questionId: string; option: "A" | "B" }[];
-  priorAnswers: readonly { dilemmaId: string; dimensions: readonly string[]; option: "A" | "B" }[];
+  warmups: readonly {
+    questionId: string;
+    dimension: string;
+    prompt: string;
+    selectedOption: "A" | "B";
+    selectedAnswer: string;
+    unselectedAnswer: string;
+  }[];
+  priorAnswers: readonly {
+    dilemmaId: string;
+    title: string;
+    scenario: string;
+    dimensions: readonly string[];
+    selectedOption: "A" | "B";
+    selectedChoice: { shortLabel: string; fullLabel: string };
+    unselectedChoice: { shortLabel: string; fullLabel: string };
+  }[];
   targets: readonly {
     dilemmaId: string;
     scenario: string;
@@ -31,6 +46,17 @@ export type AiPredictionInput = Readonly<{
     options: Readonly<Record<"A" | "B", { shortLabel: string; fullLabel: string }>>;
   }[];
 }>;
+
+export const PREDICTION_SYSTEM_INSTRUCTION = [
+  "You forecast this particular player's likely binary choices in Trolley.",
+  "Predict what this player will actually choose, not what is morally correct, socially desirable, safest, or most popular.",
+  "Warm-up answers are weak behavioral clues, not personality diagnoses or fixed rules.",
+  "At checkpoint B, earlier final choices from this same game are usually stronger evidence when they are relevant to a target.",
+  "Use only evidence that meaningfully relates to each target. Ordinary inconsistency and context sensitivity are normal.",
+  "Predict each target independently. Do not force all answers into one moral theory or make the batch artificially consistent.",
+  "Use high confidence only when multiple relevant signals align; otherwise use medium or low confidence.",
+  "Return only the strict JSON object. Use zero to three allowed reason codes and no prose.",
+].join(" ");
 
 export type AiPredictionBatch = Readonly<{
   predictions: readonly {
@@ -184,7 +210,7 @@ export class OpenAiProvider implements AiProvider {
     const startedAt = performance.now();
     const response = await this.client.responses.create({
       model: this.model,
-      instructions: "Predict each requested binary choice. Return only the strict JSON object. Use zero to three allowed reason codes and no prose.",
+      instructions: PREDICTION_SYSTEM_INSTRUCTION,
       input: JSON.stringify(input),
       max_output_tokens: 700,
       store: false,
@@ -237,7 +263,7 @@ export class GeminiAiProvider implements AiProvider {
       contents: JSON.stringify(input),
       config: {
         httpOptions: { timeout: 20_000, retryOptions: { attempts: 1 } },
-        systemInstruction: "Predict each requested binary choice. Return only the strict JSON object. Use zero to three allowed reason codes and no prose.",
+        systemInstruction: PREDICTION_SYSTEM_INSTRUCTION,
         temperature: 0,
         maxOutputTokens: 700,
         responseMimeType: "application/json",

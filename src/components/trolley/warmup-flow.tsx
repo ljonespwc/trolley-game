@@ -25,12 +25,14 @@ export function WarmupFlow({
   optionOrder,
   question,
   runId,
+  total,
 }: {
   current: number;
   modeTitle: string;
   optionOrder: readonly [SemanticOption, SemanticOption];
   question: WarmupQuestion;
   runId: string;
+  total: 4 | 6;
 }) {
   const router = useRouter();
   const { playSound } = useTrolleySound();
@@ -43,7 +45,7 @@ export function WarmupFlow({
     playSound("warmup-answer");
     setError(null);
     setAcknowledged(semanticOption);
-    const isFinalWarmup = current === 4;
+    const isFinalWarmup = current === total;
     const minimumLockingTime = isFinalWarmup ? wait(AI_LOCK_MINIMUM_MS) : null;
     if (isFinalWarmup) setAiLockState("locking");
     startTransition(async () => {
@@ -80,9 +82,9 @@ export function WarmupFlow({
 
   return (
     <section className={styles.playStage} aria-labelledby="warmup-question">
-      <Progress completed={current - 1} current={current} kind="Warm-up" modeTitle={modeTitle} total={4} />
+      <Progress completed={current - 1} current={current} kind="Warm-up" modeTitle={modeTitle} total={total} />
       <div className={styles.warmupIntro}>
-        <p className={styles.eyebrow}>Four clues for the AI</p>
+        <p className={styles.eyebrow}>{total === 6 ? "Six" : "Four"} clues for the AI</p>
         <h1 id="warmup-question">{question.prompt}</h1>
       </div>
       <div className={styles.warmupActionList} aria-label={`Choices for ${question.prompt}`}>

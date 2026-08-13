@@ -3,8 +3,8 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.22 (mobile interaction responsiveness)
-**Date:** August 12, 2026
+**Version:** 1.23 (six-clue prediction profile and semantic prompt)
+**Date:** August 13, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
 **Working tagline:** Can AI predict your choices?
@@ -43,6 +43,8 @@ Version 1.21 replaces the player-facing **Your Circle** name with the clearer **
 
 Version 1.22 removes avoidable network-shaped pauses from active play. Warm-up taps acknowledge immediately and advance as soon as the canonical write succeeds; **Lock it in** becomes available as soon as a local provisional choice exists while its ordered server mutation still requires a matching saved draft before atomic commitment. Gameplay Server Actions return the next canonical route state in the same response where no AI checkpoint intervenes, non-critical analytics runs after the response, and the next approved scenario image may be prefetched. The deliberate 1.875-second dilemma entrance and its timer/music sequencing remain unchanged.
 
+Version 1.23 replaces the four-of-ten randomized warm-up profile with six consistent, light, everyday questions under `trolley-warmups-v2`. The questions stay quick and low-stakes, do not restate or closely mirror any launch dilemma, and are completed once per bank version across both modes. Prediction prompt v2 sends the full meaning of every warm-up answer at both checkpoints and, at checkpoint B, the full scenario and selected/unselected choice meaning for dilemmas 1–5. The forecaster is explicitly instructed to predict this player's likely choice rather than the morally correct, socially desirable, safest, or population-majority answer. Existing v1 profiles and in-progress runs retain their original four-question provenance and remain playable.
+
 Version 1.12 makes multiple invitations distinguishable without collecting new identity metadata. On the authenticated owner’s **Your Friends** screen, an email invitation shows the recipient address the owner entered; after acceptance, the verified player’s display name becomes the primary identity and the address remains secondary. A private link remains generically labeled until claimed, then shows the verified claimant’s display name. Other invited friends never see these addresses or identities.
 
 Version 1.13 removes the aggregate Circle Insights/result system. **Your Friends** remains the private, mode-specific invitation dashboard, but every completed invitation produces its own private Pair result. Friends are never combined into a human model, there are no three- or five-person unlocks, and there is no group-wide named-sharing consent. This keeps the social payoff legible: one invitation, one friend, one comparison.
@@ -61,7 +63,7 @@ Version 1.17 removes the separate invitation acceptance decision from the invite
 
 Trolley is a browser game and social experiment about difficult choices: what would you do, what did AI predict you would do, and where would a friend choose differently?
 
-A player chooses **High Stakes** or **Social Stakes**, gives the AI four quick, partly oblique behavioral clues, answers that game’s ten compelling two-choice dilemmas, and receives a factual decision trail. A direct player may then invite one friend by email or a single-use claimable link. The invitation inherits the chosen game. The friend receives the same Personal warm-up, AI-prediction, reveal, and result experience without seeing the inviter’s answers. When the friend finishes, both people can privately compare all ten decisions.
+A player chooses **High Stakes** or **Social Stakes**, gives the AI six quick, partly oblique behavioral clues, answers that game’s ten compelling two-choice dilemmas, and receives a factual decision trail. A direct player may then invite one friend by email or a single-use claimable link. The invitation inherits the chosen game. The friend receives the same Personal warm-up, AI-prediction, reveal, and result experience without seeing the inviter’s answers. When the friend finishes, both people can privately compare all ten decisions.
 
 Each verified player also has a private, game-specific **Your Friends** dashboard. When Lance invites Sarah, Malik, and his cousin, the dashboard tracks three independent invitations and opens three independent Pair results. Those friends do not see one another, and their comparisons are never combined. Sarah may separately invite Marcus from Sarah’s own dashboard. Membership never propagates automatically and internal Circle containers never merge automatically.
 
@@ -221,7 +223,7 @@ Do not use:
 | Invited player | A player who enters through an invitation to answer the same exact set |
 | Mode | One of the two V1 experiences: `high_stakes` or `social_stakes` |
 | Question set | A versioned ordered package of ten dilemmas belonging to exactly one mode |
-| Prediction profile | A versioned assignment of four warm-up questions and the player's locked answers; shared across modes while its warm-up-bank version remains current |
+| Prediction profile | A versioned assignment of six warm-up questions and the player's locked answers; shared across modes while its warm-up-bank version remains current |
 | Self answer | A player’s own choice on a dilemma; counts once in aggregate results |
 | AI prediction | A sealed model forecast of a player’s choice |
 | Circle | A private, mode-specific invitation-management container owned by one verified player; it does not aggregate friends or results |
@@ -270,7 +272,7 @@ These records must never be combined.
 1. Visitor lands on the home page and sees the promise and two equal mode cards with their content warnings.
 2. Visitor chooses **High Stakes** or **Social Stakes**. There is no preselected or visually preferred mode.
 3. The selected card creates or resumes a signed guest session and its exact mode-bound run without an intermediate entry screen.
-4. If the current warm-up-bank version has not been completed, the visitor answers four fast prediction-profile questions. If it has, Trolley reuses that profile without repeating the warm-ups.
+4. If the current warm-up-bank version has not been completed, the visitor answers six fast prediction-profile questions. If it has, Trolley reuses that profile without repeating the warm-ups.
 5. A compact translucent progress interstitial appears while the system requests and seals AI predictions for the selected mode's dilemmas 1–5 before dilemma 1 is rendered.
 6. Visitor answers dilemmas 1–5. On each screen they may revise the selected card until pressing **Lock it in**; that action stops the timer and opens a brief reveal of the player’s answer and the already-sealed AI prediction. Global results remain hidden until the end.
 7. After dilemma 5, the same progress interstitial appears while the system requests and seals predictions for dilemmas 6–10 using the shared warm-up profile plus the first five self answers from this mode only. The interstitial masks ordinary model latency without finishing before the real checkpoint resolves.
@@ -287,7 +289,7 @@ These records must never be combined.
 1. Recipient gets an email—**“Lance invited you to compare Trolley choices”**—or receives a single-use private link directly from Lance.
 2. Recipient opens an invitation landing page showing the inviter’s chosen display name, the inherited game, the task, duration, privacy summary, and mutual-answer disclosure. No answers are exposed and the game cannot be changed inside the invitation.
 3. An email recipient confirms the invited email using a prefetch-safe passwordless flow. A private-link recipient verifies an email/account. Back on the invitation page, the primary action is **Start [mode]**; that action atomically binds the verified recipient when needed and opens the correct Personal play state. There is no separate accept-or-decline screen and no owner approval is required.
-4. If the recipient has not completed the current warm-up-bank version, they answer four quick prediction-profile questions. If they have, Trolley reuses that profile without repeating the warm-ups.
+4. If the recipient has not completed the current warm-up-bank version, they answer six quick prediction-profile questions. If they have, Trolley reuses that profile without repeating the warm-ups.
 5. The same visible checkpoint-A interstitial requests and seals AI predictions about the recipient before dilemma 1 appears.
 6. The recipient answers the same ten exact-version dilemmas with the direct-player rhythm: freely revisable choice cards, the visible thirty-second decision countdown and overtime state, explicit **Lock it in**, and a reveal of their own choice plus the AI’s already-sealed prediction. Checkpoint B runs after dilemma 5.
 7. The inviter’s answers, the inviter’s AI predictions, aggregate vote splits, and Pair comparison state remain hidden throughout the recipient’s Personal play.
@@ -357,7 +359,7 @@ High Stakes and Social Stakes invitation groups are separate even when they have
 - `FR-010` Header contains Trolley wordmark and, when signed in, compact Your Friends and Account controls.
 - `FR-011` During active play, navigation is minimized to prevent accidental exit.
 - `FR-012` Browser Back or closing with an unsubmitted choice does not corrupt progress; submitted answers remain saved.
-- `FR-013` A progress indicator shows `Warm-up 2 of 4` or `Question 6 of 10`, not a faux moral score.
+- `FR-013` A progress indicator shows `Warm-up 2 of 6` or `Question 6 of 10`, not a faux moral score.
 - `FR-014` All core interactions work at 320 CSS pixels and on desktop widths.
 
 ### 8.3 Landing page
@@ -381,8 +383,8 @@ Do not lead with a long product tutorial, a global counter without a verified so
 - Two full-width choice cards.
 - No back navigation after submit.
 - Immediate local acknowledgement and canonical advance as soon as the answer write succeeds; no correctness feedback or artificial delay.
-- Copy: **“Give the AI four clues. It will lock its predictions before you choose.”**
-- The four questions are deterministically assigned from the bank for the run and stored with their versions.
+- Copy: **“Give the AI six clues. It will lock its predictions before you choose.”**
+- The six questions are deterministically assigned from the bank in authored order and stored with their versions. Option order may vary while semantic codes remain fixed.
 
 ### 8.5 Dilemma screen
 
@@ -407,7 +409,7 @@ Canonical active decision time begins when the choice group reaches first stable
 
 In invited play, the timer measures deliberation for the invited player’s own choice under the same countdown, overtime, visibility-pause, persistence, and lock rules. A persisted timer start, accumulated hidden time, and provisional draft survive refresh. Timing failure never blocks a lock and is stored as unavailable rather than `0`.
 
-The four warm-up prompts use a short prompt-then-choices entrance when advancing. Every direct scenario—including dilemma one after the first AI checkpoint and each later dilemma after its reveal—uses a distinct image-then-scenario-then-choices entrance. These transitions add no separate waiting state, are excluded from canonical decision timing, and remain fully understandable with motion disabled.
+The six warm-up prompts use a short prompt-then-choices entrance when advancing. Every direct scenario—including dilemma one after the first AI checkpoint and each later dilemma after its reveal—uses a distinct image-then-scenario-then-choices entrance. These transitions add no separate waiting state, are excluded from canonical decision timing, and remain fully understandable with motion disabled.
 
 ### 8.6 Round reveal
 
@@ -479,10 +481,10 @@ It does not include aggregate insights, group scoring, thresholds, chat, presenc
 
 ### 9.2 Warm-up assignment
 
-- `FR-030` A player who has not completed the current prediction-profile bank receives exactly four questions selected from its ten candidates.
-- `FR-031` Assignment balances coverage across the population while preventing duplicate dimensions in one run where possible.
+- `FR-030` A player who has not completed the current prediction-profile bank receives the same six authored questions. The profile remains versioned and immutable after submission.
+- `FR-031` Assignment preserves the authored six-question order while independently randomizing each question's visible option order and preserving semantic option codes.
 - `FR-032` The assignment, order, copy version, and response are immutable after submission.
-- `FR-033` Entering through an invitation uses the same current-bank warm-up profile as direct play. A completed profile is reused, while an incomplete or missing profile resumes or receives exactly four warm-ups before AI checkpoint A.
+- `FR-033` Entering through an invitation uses the same current-bank warm-up profile as direct play. A completed profile is reused, while an incomplete or missing profile resumes or receives exactly six warm-ups before AI checkpoint A.
 - `FR-034` A partially completed player resumes the same assigned warm-ups and question order.
 - `FR-035` The warm-up bank belongs to the product, not to either mode. A completed prediction profile is reused across High Stakes and Social Stakes while the `warmup_bank_version` matches.
 - `FR-036` On a second-mode run with a reusable profile, the player does not answer the warm-ups again; the mode opens on its visible AI-locking checkpoint and then proceeds directly to dilemma 1.
@@ -604,7 +606,7 @@ It does not include aggregate insights, group scoring, thresholds, chat, presenc
 - `FR-127` The primary post-Personal-result invitation prompt is **“Compare choices with a friend.”** It does not turn the Personal AI score into a task for the friend.
 - `FR-128` The invitation preview and acceptance page state the recipient's mission accurately: make the same ten choices, then compare after completion. They do not promise that merely sharing unlocks results.
 - `FR-129` The guest's completed Personal result and eligible player comparisons remain available in the current browser for the guest retention window. Verified email adds cross-device saving, invitation status, private Pair access, and requested completion notifications; the CTA is framed as **Save my game and notify me when my friend finishes**, not as a condition of seeing the solo result.
-- `FR-130` A completed direct or invited Personal run may generate exactly one Gemini commentary per prompt version. It uses only the four selected warm-up answers and the current mode's ten scenarios, selected choices, and unselected choices; excludes timing and all player/account/network identifiers; persists the structured result; is rate limited; and never blocks the factual result when unavailable.
+- `FR-130` A completed direct or invited Personal run may generate exactly one Gemini commentary per prompt version. It uses only the six selected warm-up answers and the current mode's ten scenarios, selected choices, and unselected choices; excludes timing and all player/account/network identifiers; persists the structured result; is rate limited; and never blocks the factual result when unavailable. A completed legacy v1 run may retain its original four-answer commentary provenance.
 
 ---
 
@@ -840,18 +842,19 @@ The email must not reveal answers, scores, or other invited friends. It uses a n
 
 The runtime model predicts a binary choice from a compact structured record. It does not author public questions, determine morality, create player identities, or diagnose motives.
 
-Use an environment-configured OpenAI model, initially `gpt-5.6-luna`, because the current model catalog positions it for high-volume, cost-sensitive workloads and it supports Structured Outputs. Do not hard-code the model name in product logic.
+Use an environment-configured provider and model. The current cost-conscious prediction model is Gemini `gemini-3.1-flash-lite`, which supports the required structured JSON response. Do not hard-code the model name in product logic.
 
 ```text
-OPENAI_PREDICTION_MODEL=gpt-5.6-luna
-AI_PROMPT_VERSION=trolley-predictor-v1
+AI_PROVIDER=gemini
+GEMINI_PREDICTION_MODEL=gemini-3.1-flash-lite
+AI_PROMPT_VERSION=trolley-prediction-v2
 ```
 
 ### 14.2 Two-checkpoint strategy
 
 To bound cost and preserve honest prediction:
 
-1. **Checkpoint A:** once the four-response prediction profile is complete or validly reused, generate predictions for the active mode's dilemmas 1–5 in one request.
+1. **Checkpoint A:** once the six-response prediction profile is complete or validly reused, generate predictions for the active mode's dilemmas 1–5 in one request. A legacy v1 run may complete from its preserved four-response profile.
 2. **Checkpoint B:** after dilemma 5 locks, generate predictions for dilemmas 6–10 in one request using warm-ups and final self answers 1–5 from the active mode only.
 
 Each prediction batch is stored before the first included dilemma is sent to the client. There is no prediction call for each round or for Pair comparison. A separate optional Gemini commentary call may run once after a direct or invited Personal run is complete; it is not a prediction and never changes scoring.
@@ -861,11 +864,13 @@ Each prediction batch is stored before the first included dilemma is sent to the
 Input contains only:
 
 - mode, question-set, warm-up-bank, and prompt version;
-- four warm-up question IDs and option codes;
-- for checkpoint B, dilemma IDs 1–5, structured dimension tags, and final option codes;
+- all assigned warm-up IDs, dimensions, exact prompts, selected semantic codes and labels, and unselected labels;
+- for checkpoint B, dilemma IDs 1–5, titles, exact neutral scenarios, structured dimension tags, selected semantic codes and short/full labels, and unselected short/full labels;
 - target dilemma IDs, the exact neutral scenario, each option’s semantic code, short label, full label, and dimension tags.
 
 It excludes name, email, invitation metadata, Circle membership, free text, IP, geography, and global outcome percentages.
+
+Prompt v2 directs the model to forecast what this particular player is most likely to choose. It must not answer what is morally correct, socially desirable, safest, or most popular. Warm-ups are weak behavioral clues; earlier final choices from this mode are stronger evidence when relevant. The model weighs evidence by relevance, allows ordinary inconsistency and context sensitivity, predicts each target independently, and uses high confidence only when multiple relevant signals align. Synthetic player-comparison rows and all population splits are excluded from the prompt.
 
 ### 14.4 Structured output
 
@@ -1002,38 +1007,34 @@ Before a dilemma can ship, reviewers must confirm:
 
 ## 16. Shared launch prediction-profile bank
 
-Each player answers four once per `warmup_bank_version`, shared across both modes. The bank intentionally combines two explicit anchors with eight oblique, ordinary behaviors. The desired magic trick is that the AI attempts to predict hard choices from clues such as how a player handles a cancelled plan—not that the player answers the dilemmas in abstract form first. These are entertainment-oriented prediction features, not psychological indicators or causal claims.
+Each player answers six once per `warmup_bank_version`, shared across both modes. Every player receives the same authored set. The bank intentionally combines two direct behavioral anchors with four oblique, ordinary situations. The desired magic trick is that the AI attempts to predict hard choices from small everyday clues—not that the player answers the dilemmas in abstract form first. These are entertainment-oriented prediction features, not psychological indicators or causal claims.
 
 | ID | Dimension | Question | Option A | Option B |
 |---|---|---|---|---|
-| `warm_rules_outcomes_v1` | Rules vs outcomes | If following a rule clearly creates a worse result, what do you usually trust? | Keep the rule | Choose the better result |
-| `warm_risk_money_v1` | Risk | Which would you take? | $50 guaranteed | A 50% chance of $120 |
-| `warm_early_arrival_v1` | Social timing | You arrive twenty minutes early. What do you do? | Wait outside | Go in early |
-| `warm_group_photo_v1` | Social role | There is a group photo. Where are you? | Taking the photo | In the photo |
-| `warm_line_cut_v1` | Conflict response | Someone cuts in front of you in a line. What do you do? | Say something | Let it go |
-| `warm_new_food_v1` | Novelty | At a new restaurant, what do you order? | Something I know I like | Something I have never tried |
-| `warm_board_game_v1` | Competition | You are playing a board game against a seven-year-old. How do you play? | Play to win | Let them win |
-| `warm_cancelled_plan_v1` | Social energy | A plan is cancelled at the last minute. Your first feeling? | Relieved | Disappointed |
-| `warm_new_city_v1` | Planning style | You have a free afternoon in a new city. What do you do? | Make a plan | Wander and decide as I go |
-| `warm_shared_bill_v1` | Everyday fairness | One person ordered much more at a shared meal. How should the bill work? | Split it equally | Each pays for what they ordered |
+| `warm_recipe_timer_v2` | Rules vs judgment | A recipe says 30 minutes, but it looks ready at 22. What do you do? | Take it out now | Give it the full 30 minutes |
+| `warm_arcade_prize_v2` | Risk | You have enough arcade tickets for a small prize, or one shot at a much bigger prize. What do you do? | Take the small prize | Try for the bigger prize |
+| `warm_movie_talker_v2` | Conflict response | Someone nearby keeps talking through a movie. What do you do? | Ask them to stop | Let it go |
+| `warm_dinner_bill_v2` | Everyday fairness | Your group shared dinner, but one person ordered much more. What feels fairest? | Split the bill evenly | Pay for what you ordered |
+| `warm_finale_wait_v2` | Commitment | You promised to watch a show's finale with a friend, but they cannot watch for a week. What do you do? | Wait and watch together | Watch now and rewatch it later |
+| `warm_new_city_v2` | Planning style | You have a free afternoon in a new city. What do you do? | Make a plan | Wander and decide as I go |
 
 ### 16.1 Assignment rules
 
-- Maintain a server-side assignment count by question version and choose among the least-assigned eligible items.
-- Assign exactly one anchor (`warm_rules_outcomes_v1` or `warm_risk_money_v1`) and three distinct oblique behavioral questions.
-- Balance the two anchors across runs. D3’s warm-up comparison renders only for players assigned `warm_risk_money_v1`.
-- Avoid assigning both `warm_early_arrival_v1` and `warm_cancelled_plan_v1` in one run because both may primarily reflect social scheduling preference.
+- Assign all six questions in the authored order for every new v2 profile.
+- Treat `warm_recipe_timer_v2` and `warm_arcade_prize_v2` as direct behavioral anchors and the remaining four as oblique everyday clues.
 - Randomize option order while preserving semantic codes.
 - Do not display segment percentages during warm-up or play.
 - Do not describe a warm-up response as evidence of a stable trait. It is a clue the model used, nothing more.
+- Preserve the complete four-question `trolley-warmups-v1` bank and its profile provenance for existing runs. Never append v2 questions to a v1 profile or mutate a submitted response.
 
 ### 16.2 Warm-up acceptance criteria
 
-- A representative player completes all four in a median of 30 seconds or less.
+- A representative player completes all six in a median of 45 seconds or less.
 - In comprehension testing, at least 90% can paraphrase the distinction in each question.
 - Warm-ups are not subject to the dilemma set’s 75/25 release gate. Review any warm-up above 85/15 for weak signal and replace it if it exceeds 90/10 or feels socially compulsory.
-- The same player receives the same four questions and order after refresh and reuses the completed profile when entering the other mode under the same bank version.
+- The same player receives the same six questions and order after refresh and reuses the completed profile when entering the other mode under the same bank version.
 - Pilot analysis records whether each clue adds out-of-sample prediction value. Low-value clues can be re-versioned between sets, but must not be replaced with abstract restatements of the launch dilemmas merely to inflate AI accuracy.
+- Editorial review compares all six warm-ups against all twenty launch dilemmas and rejects any question that repeats a dilemma's central tradeoff, relationship/resource/consequence structure, or socially obvious “good answer.”
 
 ---
 
@@ -2252,11 +2253,11 @@ Deferred features must not distort the V1 schema or UI unless a current requirem
 These decisions resolve the major questions left open during concept exploration:
 
 1. **Format:** asynchronous, not live.
-2. **Length:** four shared warm-ups when first needed and ten dilemmas per selected mode; approximately 6–9 minutes for a first mode and slightly less for the second because warm-ups are reused.
+2. **Length:** six shared warm-ups when first needed and ten dilemmas per selected mode; approximately 6–9 minutes for a first mode and slightly less for the second because warm-ups are reused.
 3. **Entry:** direct players play as guests before email. Email invitees verify the bound address; a single-use claimable link binds the first eligible verified account without owner approval.
 4. **Identity:** passwordless email, user-chosen display name, accounts implied through saving/inviting/returning.
-5. **Warm-ups:** each player receives one explicit anchor and three oblique everyday-behavior clues once per bank version. The completed profile is shared across modes; dilemma answers are not. These may reduce raw AI accuracy; that is an accepted trade for a more credible and surprising contest. They are not psychological indicators.
-6. **AI:** personal binary forecaster with two batched checkpoints, initially configured to GPT-5.6 Luna, plus one optional structured Gemini recap after completion. Confidence is visible for predictions; commentary may discuss only the apparent moral shape of this round and never supplies a type, grade, diagnosis, or score.
+5. **Warm-ups:** each player receives the same six low-stakes everyday-behavior clues once per bank version. The completed profile is shared across modes; dilemma answers are not. The questions may not restate or closely mirror the launch dilemmas and are not psychological indicators.
+6. **AI:** personal binary forecaster with two batched checkpoints, currently configured to Gemini 3.1 Flash-Lite with semantic prompt v2, plus one optional structured Gemini recap after completion. Checkpoint B receives the same warm-ups plus full semantic evidence for choices 1–5 from this mode. Confidence is visible for predictions; commentary may discuss only the apparent moral shape of this round and never supplies a type, grade, diagnosis, or score.
 7. **Personal AI integrity:** personal AI accuracy remains factual and frozen by version. Each game’s 100+ person pilot supplies its own cold-start base rates; production rates take over at 100 answers for that exact dilemma version.
 8. **AI honesty language:** **“The AI played the odds”** when it followed the base-rate majority; **“The AI went against the crowd—and got you right”** only when that factual condition is true. Never claim the AI “read” a person.
 9. **Images:** local builds use deliberate responsive placeholders for all twenty dilemmas. Before public release, each dilemma receives one pre-generated, shared, reviewed setup-only image depicting the unresolved situation; there is no runtime image generation.

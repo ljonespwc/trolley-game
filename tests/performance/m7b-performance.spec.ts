@@ -31,10 +31,10 @@ test("mobile landing, initial code, local interaction, and lock acknowledgement 
 
   const transitionStart = performance.now();
   await page.getByRole("button", { name: "Start High Stakes" }).click();
-  await expect(page.getByText("Warm-up 1 of 4", { exact: true })).toBeVisible();
+  await expect(page.getByText("Warm-up 1 of 6", { exact: true })).toBeVisible();
   expect(performance.now() - transitionStart).toBeLessThan(1_000);
   const warmupSelectionTimes: number[] = [];
-  for (let index = 0; index < 4; index += 1) {
+  for (let index = 0; index < 6; index += 1) {
     const answer = page.locator('[aria-label^="Choices for"]').getByRole("button").first();
     const selectionMs = await answer.evaluate((element) => new Promise<number>((resolve, reject) => {
       const startedAt = performance.now();

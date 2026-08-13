@@ -17,8 +17,8 @@ async function beginGame(page: Page, modeTitle: "High Stakes" | "Social Stakes")
   await page.goto("/");
   await page.waitForTimeout(300);
   await page.getByRole("button", { name: `Start ${modeTitle}` }).click();
-  for (let current = 1; current <= 4; current += 1) {
-    await expect(page.getByText(`Warm-up ${current} of 4`, { exact: true })).toBeVisible();
+  for (let current = 1; current <= 6; current += 1) {
+    await expect(page.getByText(`Warm-up ${current} of 6`, { exact: true })).toBeVisible();
     await page.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
   }
   await expect(page.getByText("Question 1 of 10", { exact: true }).first()).toBeVisible({ timeout: 20_000 });

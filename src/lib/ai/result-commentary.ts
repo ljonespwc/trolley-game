@@ -4,7 +4,7 @@ import { GoogleGenAI } from "@google/genai";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
-import { CONTENT_CATALOG } from "@/content/catalog";
+import { CONTENT_CATALOG, LEGACY_WARMUP_QUESTIONS } from "@/content/catalog";
 import type { QuestionSetManifest, SemanticOption } from "@/content/types";
 import { optionalData, requireData } from "@/lib/supabase/service";
 
@@ -123,12 +123,16 @@ export function composeResultCommentaryInput(
   warmupResponses: readonly { profile_question_id: string; profile_question_version: number; semantic_option: SemanticOption }[],
   responses: readonly { dilemma_id: string; final_option: SemanticOption }[],
 ): ResultCommentaryInput {
-  if (assignments.length !== 4 || warmupResponses.length < 4 || responses.length !== set.dilemmas.length) {
-    throw new Error("Result commentary requires four warm-ups and ten completed choices.");
+  if (
+    ![4, 6].includes(assignments.length)
+    || warmupResponses.length < assignments.length
+    || responses.length !== set.dilemmas.length
+  ) {
+    throw new Error("Result commentary requires a complete warm-up profile and ten completed choices.");
   }
 
   const warmups = assignments.map((assignment) => {
-    const question = CONTENT_CATALOG.warmupBank.questions.find(
+    const question = [...CONTENT_CATALOG.warmupBank.questions, ...LEGACY_WARMUP_QUESTIONS].find(
       (candidate) => candidate.id === assignment.profile_question_id && candidate.version === assignment.profile_question_version,
     );
     const response = warmupResponses.find(

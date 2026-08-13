@@ -6,7 +6,7 @@ import { composeResultCommentaryInput, parseResultCommentary, RESULT_COMMENTARY_
 
 describe("post-game result commentary", () => {
   const set = CONTENT_CATALOG.questionSets[0];
-  const assignedQuestions = CONTENT_CATALOG.warmupBank.questions.slice(0, 4);
+  const assignedQuestions = CONTENT_CATALOG.warmupBank.questions;
   const assignments = assignedQuestions.map((question, index) => ({
     profile_question_id: question.id,
     profile_question_version: question.version,
@@ -19,7 +19,7 @@ describe("post-game result commentary", () => {
   }));
   const responses = set.dilemmas.map((dilemma) => ({ dilemma_id: dilemma.id, final_option: "A" as const }));
 
-  it("sends only fixed game content, four warm-ups, and ten selected choices", () => {
+  it("sends only fixed game content, six warm-ups, and ten selected choices", () => {
     const input = composeResultCommentaryInput(set, assignments, warmupResponses, responses);
     const keys = [
       ...Object.keys(input),
@@ -27,7 +27,7 @@ describe("post-game result commentary", () => {
       ...input.decisions.flatMap((decision) => Object.keys(decision)),
     ];
 
-    expect(input.warmups).toHaveLength(4);
+    expect(input.warmups).toHaveLength(6);
     expect(input.decisions).toHaveLength(10);
     expect(Object.keys(input.decisions[0])).toEqual(["scenario_title", "scenario", "selected_choice", "unselected_choice"]);
     expect(keys.join(" ")).not.toMatch(/email|user_id|play_run_id|response_ms|timing|seconds/i);

@@ -7,7 +7,7 @@ async function expectQuestion(page: Page, question: number) {
 async function reachFirstQuestion(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Start High Stakes" }).click();
-  for (let question = 1; question <= 4; question += 1) {
+  for (let question = 1; question <= 6; question += 1) {
     await page.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
   }
   await expectQuestion(page, 1);

@@ -11,37 +11,21 @@ export type WarmupAssignment = Readonly<{
 
 type Picker = (length: number) => number;
 
-function chooseLeastUsed(
-  candidates: readonly WarmupQuestion[],
-  usage: Readonly<Record<string, number>>,
-  picker: Picker,
-): WarmupQuestion {
-  const minimum = Math.min(...candidates.map((question) => usage[question.id] ?? 0));
-  const tied = candidates.filter((question) => (usage[question.id] ?? 0) === minimum);
-  return tied[picker(tied.length)];
-}
-
 export function assignWarmups(
   questions: readonly WarmupQuestion[],
-  usage: Readonly<Record<string, number>>,
+  _usage: Readonly<Record<string, number>>,
   picker: Picker = (length) => randomInt(length),
 ): readonly WarmupAssignment[] {
-  const anchor = chooseLeastUsed(questions.filter((question) => question.questionType === "anchor"), usage, picker);
-  const selected: WarmupQuestion[] = [anchor];
-  const remaining = questions.filter((question) => question.questionType === "oblique");
-
-  while (selected.length < 4) {
-    const eligible = remaining.filter((candidate) =>
-      !selected.some((question) => question.id === candidate.id)
-      && !selected.some((question) => question.dimension === candidate.dimension)
-      && (!candidate.exclusionGroup
-        || !selected.some((question) => question.exclusionGroup === candidate.exclusionGroup)),
-    );
-    if (eligible.length === 0) throw new Error("Warm-up bank cannot satisfy the assignment constraints.");
-    selected.push(chooseLeastUsed(eligible, usage, picker));
+  if (
+    questions.length !== 6
+    || questions.filter((question) => question.questionType === "anchor").length !== 2
+    || questions.filter((question) => question.questionType === "oblique").length !== 4
+    || new Set(questions.map((question) => question.dimension)).size !== 6
+  ) {
+    throw new Error("Warm-up bank must contain two anchors and four distinct oblique questions.");
   }
 
-  return selected.map((question, index) => ({
+  return questions.map((question, index) => ({
     questionId: question.id,
     questionVersion: question.version,
     position: index + 1,

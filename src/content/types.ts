@@ -83,9 +83,9 @@ export type WarmupBankManifest = Readonly<{
   id: string;
   version: number;
   status: "draft";
-  questionsPerProfile: 4;
-  anchorQuestionsPerProfile: 1;
-  obliqueQuestionsPerProfile: 3;
+  questionsPerProfile: 6;
+  anchorQuestionsPerProfile: 2;
+  obliqueQuestionsPerProfile: 4;
   questions: readonly WarmupQuestion[];
 }>;
 

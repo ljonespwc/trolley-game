@@ -17,13 +17,13 @@ test("claimable-link and email invitations keep evidence separate and accept saf
   const recipientContext=await browser.newContext(); const recipient=await newContextPage(recipientContext); await recipient.goto(linkPath);
   await expect(recipient.getByText(/Face the same ten dilemmas/)).toBeVisible(); await expect(recipient.getByText(/No subject answers/)).toHaveCount(0);
   const recipientEmail=`recipient-${stamp}@trolley.local`; await signIn(recipient,recipientEmail,"Riley",linkPath); await recipient.getByRole("button",{name:"Start High Stakes"}).click();
-  await expect(recipient.getByText("Warm-up 1 of 4",{exact:true})).toBeVisible();
+  await expect(recipient.getByText("Warm-up 1 of 6",{exact:true})).toBeVisible();
   const lateContext=await browser.newContext(); const late=await newContextPage(lateContext); await late.goto(linkPath); await expect(late.getByRole("heading",{name:"This challenge has already been claimed."})).toBeVisible(); await lateContext.close();
 
   await page.goto("/invite/new/high-stakes-v1"); await page.getByLabel("Send by email").check(); const emailTarget=`email-${stamp}@trolley.local`;
   await page.getByLabel("Their email").fill(emailTarget); await page.getByRole("checkbox",{name:/I understand/}).check(); await page.getByRole("button",{name:"Send Email Invite"}).click();
   await expect(page.getByRole("heading",{name:"Invitation sent."})).toBeVisible(); const invitationMail=await mail(emailTarget,/picked you for a Trolley Game challenge/); const emailPath=invitePath(invitationMail.Text);
   const emailContext=await browser.newContext(); const emailPage=await newContextPage(emailContext); await emailPage.goto(emailPath); expect(emailPage.url()).not.toContain("access_token");
-  await signIn(emailPage,emailTarget,"Casey",emailPath); await emailPage.getByRole("button",{name:"Start High Stakes"}).click(); await expect(emailPage.getByText("Warm-up 1 of 4",{exact:true})).toBeVisible();
+  await signIn(emailPage,emailTarget,"Casey",emailPath); await emailPage.getByRole("button",{name:"Start High Stakes"}).click(); await expect(emailPage.getByText("Warm-up 1 of 6",{exact:true})).toBeVisible();
   await recipientContext.close(); await emailContext.close();
 });

@@ -5,23 +5,22 @@ import { WARMUP_BANK } from "@/content/catalog";
 import { assignWarmups, hashWarmupAssignment } from "./assignment";
 
 describe("warm-up assignment", () => {
-  it("assigns exactly one anchor and three balanced oblique questions", () => {
+  it("assigns the same two anchors and four oblique questions in authored order", () => {
     const usage = Object.fromEntries(WARMUP_BANK.questions.map((question, index) => [question.id, index]));
     const assigned = assignWarmups(WARMUP_BANK.questions, usage, () => 0);
     const questions = assigned.map((item) => WARMUP_BANK.questions.find((question) => question.id === item.questionId)!);
-    expect(assigned).toHaveLength(4);
-    expect(questions.filter((question) => question.questionType === "anchor")).toHaveLength(1);
-    expect(new Set(questions.map((question) => question.dimension)).size).toBe(4);
-    expect(questions.filter((question) => question.exclusionGroup === "social_scheduling_preference")).toHaveLength(1);
+    expect(assigned).toHaveLength(6);
+    expect(questions.filter((question) => question.questionType === "anchor")).toHaveLength(2);
+    expect(questions.filter((question) => question.questionType === "oblique")).toHaveLength(4);
+    expect(questions.map((question) => question.id)).toEqual(WARMUP_BANK.questions.map((question) => question.id));
+    expect(new Set(questions.map((question) => question.dimension)).size).toBe(6);
   });
 
-  it("prefers the least-used candidate and produces a stable assignment hash", () => {
+  it("ignores historic usage while preserving option randomization and a stable assignment hash", () => {
     const usage = Object.fromEntries(WARMUP_BANK.questions.map((question) => [question.id, 20]));
-    usage.warm_risk_money_v1 = 0;
-    usage.warm_new_city_v1 = 0;
     const assigned = assignWarmups(WARMUP_BANK.questions, usage, () => 0);
-    expect(assigned[0].questionId).toBe("warm_risk_money_v1");
-    expect(assigned.some((item) => item.questionId === "warm_new_city_v1")).toBe(true);
+    expect(assigned.map((item) => item.questionId)).toEqual(WARMUP_BANK.questions.map((question) => question.id));
+    expect(assigned.every((item) => item.optionOrderVariant === "AB")).toBe(true);
     expect(hashWarmupAssignment(assigned)).toMatch(/^[0-9a-f]{64}$/);
     expect(hashWarmupAssignment(assigned)).toBe(hashWarmupAssignment(assigned));
   });

@@ -105,7 +105,7 @@ export default async function InvitationPage({ params, searchParams }: {
             <h1 id="challenge-title">{preview.subjectName} <em>picked you.</em></h1>
             <p>Face the same ten dilemmas. The AI will predict your choices, then you and {preview.subjectName} can compare every answer.</p>
             <ol className={styles.challengeSteps} aria-label="How this private challenge works">
-              <li><NumberCircleOne aria-hidden="true" size={36} weight="duotone" /><span><strong>Give the AI four clues</strong><small>Quick warm-ups shape its predictions.</small></span></li>
+              <li><NumberCircleOne aria-hidden="true" size={36} weight="duotone" /><span><strong>Give the AI six clues</strong><small>Quick warm-ups shape its predictions.</small></span></li>
               <li><NumberCircleTwo aria-hidden="true" size={36} weight="duotone" /><span><strong>Make ten decisions</strong><small>Your answers stay private while you play.</small></span></li>
               <li><NumberCircleThree aria-hidden="true" size={36} weight="duotone" /><span><strong>Compare with {preview.subjectName}</strong><small>See every match and every split.</small></span></li>
             </ol>

@@ -3,6 +3,7 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { CONTENT_CATALOG, LEGACY_WARMUP_QUESTIONS, WARMUP_BANK_VERSION } from "@/content/catalog";
 import type { QuestionSetManifest, SemanticOption } from "@/content/types";
 import { requireData } from "@/lib/supabase/service";
 import { featureEnabled } from "@/lib/operations/controls";
@@ -26,13 +27,21 @@ export function composePredictionInput(
   assignments: readonly { profile_question_id: string; position: number }[],
   responses: readonly { profile_question_id: string; semantic_option: SemanticOption }[],
   priorResponses: readonly { dilemma_id: string; final_option: SemanticOption }[],
+  warmupBankVersion = set.warmupBankVersion,
 ): AiPredictionInput {
   const warmupOptions = new Map(responses.map((response) => [response.profile_question_id, response.semantic_option]));
   const answerOptions = new Map(priorResponses.map((response) => [response.dilemma_id, response.final_option]));
   const targets = checkpoint === "A" ? set.dilemmas.slice(0, 5) : set.dilemmas.slice(5, 10);
   const prior = checkpoint === "A" ? [] : set.dilemmas.slice(0, 5);
-  if (assignments.length !== 4 || assignments.some((assignment) => !warmupOptions.has(assignment.profile_question_id))) {
-    throw new Error("Prediction input requires four completed warm-ups.");
+  const expectedWarmupCount = warmupBankVersion === WARMUP_BANK_VERSION ? 6 : 4;
+  const warmupQuestions = warmupBankVersion === WARMUP_BANK_VERSION
+    ? CONTENT_CATALOG.warmupBank.questions
+    : LEGACY_WARMUP_QUESTIONS;
+  if (
+    assignments.length !== expectedWarmupCount
+    || assignments.some((assignment) => !warmupOptions.has(assignment.profile_question_id))
+  ) {
+    throw new Error(`Prediction input requires ${expectedWarmupCount} completed warm-ups.`);
   }
   if (checkpoint === "B" && prior.some((dilemma) => !answerOptions.has(dilemma.id))) {
     throw new Error("Checkpoint B requires the first five same-mode answers.");
@@ -41,17 +50,43 @@ export function composePredictionInput(
     mode: set.mode,
     questionSetId: set.id,
     questionSetVersion: set.version,
-    warmupBankVersion: set.warmupBankVersion,
+    warmupBankVersion,
     promptVersion,
-    warmups: assignments.map((assignment) => ({
-      questionId: assignment.profile_question_id,
-      option: warmupOptions.get(assignment.profile_question_id)!,
-    })),
-    priorAnswers: prior.map((dilemma) => ({
-      dilemmaId: dilemma.id,
-      dimensions: dilemma.dimensionTags,
-      option: answerOptions.get(dilemma.id)!,
-    })),
+    warmups: assignments.map((assignment) => {
+      const question = warmupQuestions.find(
+        (candidate) => candidate.id === assignment.profile_question_id,
+      );
+      if (!question) throw new Error("Prediction input contains an unknown warm-up question.");
+      const selectedOption = warmupOptions.get(assignment.profile_question_id)!;
+      const unselectedOption = selectedOption === "A" ? "B" : "A";
+      return {
+        questionId: question.id,
+        dimension: question.dimension,
+        prompt: question.prompt,
+        selectedOption,
+        selectedAnswer: question.options[selectedOption],
+        unselectedAnswer: question.options[unselectedOption],
+      };
+    }),
+    priorAnswers: prior.map((dilemma) => {
+      const selectedOption = answerOptions.get(dilemma.id)!;
+      const unselectedOption = selectedOption === "A" ? "B" : "A";
+      return {
+        dilemmaId: dilemma.id,
+        title: dilemma.title,
+        scenario: dilemma.scenario,
+        dimensions: dilemma.dimensionTags,
+        selectedOption,
+        selectedChoice: {
+          shortLabel: dilemma.options[selectedOption].shortLabel,
+          fullLabel: dilemma.options[selectedOption].fullLabel,
+        },
+        unselectedChoice: {
+          shortLabel: dilemma.options[unselectedOption].shortLabel,
+          fullLabel: dilemma.options[unselectedOption].fullLabel,
+        },
+      };
+    }),
     targets: targets.map((dilemma) => ({
       dilemmaId: dilemma.id,
       scenario: dilemma.scenario,
@@ -86,7 +121,10 @@ export async function buildPredictionInput(
   const run = await requireData<{ prediction_profile_id: string }>(
     client.from("play_runs").select("prediction_profile_id").eq("id", runId).single(),
   );
-  const [assignments, responses, priorResponses] = await Promise.all([
+  const [profile, assignments, responses, priorResponses] = await Promise.all([
+    requireData<{ warmup_bank_version: string }>(
+      client.from("prediction_profiles").select("warmup_bank_version").eq("id", run.prediction_profile_id).single(),
+    ),
     requireData<Array<{ profile_question_id: string; position: number }>>(
       client.from("prediction_profile_assignments")
         .select("profile_question_id,position")
@@ -103,7 +141,15 @@ export async function buildPredictionInput(
     ),
   ]);
   const environment = getAiEnvironment();
-  return composePredictionInput(set, checkpoint, environment.AI_PROMPT_VERSION, assignments, responses, priorResponses);
+  return composePredictionInput(
+    set,
+    checkpoint,
+    environment.AI_PROMPT_VERSION,
+    assignments,
+    responses,
+    priorResponses,
+    profile.warmup_bank_version,
+  );
 }
 
 async function sealBatch(

@@ -15,7 +15,7 @@ test("landing presents two equal keyboard-accessible mode choices", async ({ pag
   await expect(modeActions.nth(0)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/play\/high-stakes-v1$/);
-  await expect(page.getByText("Warm-up 1 of 4", { exact: true })).toBeVisible();
+  await expect(page.getByText("Warm-up 1 of 6", { exact: true })).toBeVisible();
 });
 
 test("public renderer surfaces are accessible without horizontal overflow", async ({ page }) => {

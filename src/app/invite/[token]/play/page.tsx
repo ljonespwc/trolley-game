@@ -59,6 +59,7 @@ export default async function InvitedPlayPage({ params }: { params: Promise<{ to
       optionOrder={state.optionOrder}
       question={state.question}
       runId={state.runId}
+      total={state.total}
     /></main></AppShell>;
   }
   if (state.kind === "dilemma") {

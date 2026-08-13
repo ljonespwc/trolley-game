@@ -26,11 +26,11 @@ test("core direct play is keyboard-operable, non-color-only, stable, quiet, and 
   await page.getByRole("button", { name: "Start High Stakes" }).focus();
   await page.keyboard.press("Enter");
 
-  for (let index = 0; index < 4; index += 1) {
+  for (let index = 0; index < 6; index += 1) {
     const first = page.locator('[aria-label^="Choices for"]').getByRole("button").first();
     await first.focus();
     await page.keyboard.press("Enter");
-    if (index < 3) await expect(page.getByRole("progressbar", { name: `Warm-up ${index + 2} of 4` })).toBeVisible();
+    if (index < 5) await expect(page.getByRole("progressbar", { name: `Warm-up ${index + 2} of 6` })).toBeVisible();
   }
   const choice = page.locator("[data-semantic-option]").first();
   await expect(choice).toBeEnabled({ timeout: 20_000 });

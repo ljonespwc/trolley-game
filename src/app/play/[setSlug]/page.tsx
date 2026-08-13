@@ -100,6 +100,7 @@ export default async function PlayPage({
             optionOrder={state.optionOrder}
             question={state.question}
             runId={state.runId}
+            total={state.total}
           />
         </main>
       </AppShell>

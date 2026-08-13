@@ -55,13 +55,13 @@ async function readAndRestoreLockScrollProbe(page: Page) {
 async function enterDirectPlay(page: Page, title: string, verifyScrollReset = false) {
   await page.goto("/");
   await page.getByRole("button", { name: `Start ${title}` }).click();
-  for (let current = 1; current <= 4; current += 1) {
-    await expect(page.getByText(`Warm-up ${current} of 4`, { exact: true })).toBeVisible();
+  for (let current = 1; current <= 6; current += 1) {
+    await expect(page.getByText(`Warm-up ${current} of 6`, { exact: true })).toBeVisible();
     const answer = page.locator('[aria-label^="Choices for"]').getByRole("button").first();
     if (verifyScrollReset) await placeControlBelowTop(page, answer);
     await answer.click();
-    if (current < 4) {
-      await expect(page.getByText(`Warm-up ${current + 1} of 4`, { exact: true })).toBeVisible();
+    if (current < 6) {
+      await expect(page.getByText(`Warm-up ${current + 1} of 6`, { exact: true })).toBeVisible();
       if (verifyScrollReset) await expectViewportAtTop(page);
     }
   }

@@ -1,8 +1,8 @@
 # Trolley V1 PRD Build Handoff
 
-**Status:** Current handoff method for PRD Version 1.22
-**Version:** 1.10
-**Date:** August 12, 2026
+**Status:** Current handoff method for PRD Version 1.23
+**Version:** 1.11
+**Date:** August 13, 2026
 **Purpose:** Define how the complete Trolley V1 PRD should be converted into bounded, verifiable implementation work for an AI agent or small engineering team.
 
 ---
@@ -124,7 +124,7 @@ Includes:
 - Dilemma screen with stable placeholder, scenario, timer location, and two-level choice cards.
 - Responsive layouts and accessibility foundation.
 
-**Exit:** Both mode cards, all four warm-up slots, and all twenty exact dilemmas render from versioned content on desktop and mobile. No gameplay persistence, AI, authentication, or social behavior is yet implied unless explicitly included.
+**Exit:** Both mode cards, all six warm-up slots, and all twenty exact dilemmas render from versioned content on desktop and mobile. No gameplay persistence, AI, authentication, or social behavior is yet implied unless explicitly included.
 
 ### Phase 2 — Direct guest game
 
@@ -291,7 +291,7 @@ Any ambiguity that cannot be resolved from the PRD and requires a product decisi
 
 A properly bounded version is:
 
-> A guest can choose either mode, complete or reuse the shared four-question warm-up profile, answer that mode's ten exact dilemmas, see both levels of every choice card, revise provisional selections freely, refresh during question six without losing the draft or active timer, explicitly lock each answer, complete with AI disabled, and reach a useful mode-specific Personal result without supplying an email address.
+> A guest can choose either mode, complete or reuse the shared six-question warm-up profile, answer that mode's ten exact dilemmas, see both levels of every choice card, revise provisional selections freely, refresh during question six without losing the draft or active timer, explicitly lock each answer, complete with AI disabled, and reach a useful mode-specific Personal result without supplying an email address.
 
 That assignment should reference the exact relevant PRD sections and requirements, list the expected data writes and recovery behavior, provide automated tests, and specify the desktop and mobile journey used for manual acceptance.
 

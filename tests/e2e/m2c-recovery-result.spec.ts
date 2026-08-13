@@ -10,8 +10,8 @@ async function expectQuestion(page: Page, question: number) {
 async function startRun(page: Page, modeTitle: string) {
   await page.goto("/");
   await page.getByRole("button", { name: `Start ${modeTitle}` }).click();
-  for (let current = 1; current <= 4; current += 1) {
-    await expect(page.getByText(`Warm-up ${current} of 4`, { exact: true })).toBeVisible();
+  for (let current = 1; current <= 6; current += 1) {
+    await expect(page.getByText(`Warm-up ${current} of 6`, { exact: true })).toBeVisible();
     await page.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
   }
 }
@@ -86,7 +86,7 @@ test("guest recovers question six and reaches a no-email factual result", async 
   await expect(page.getByRole("heading", { name: "Your ten Trolley decisions." })).toBeVisible();
   await page.getByRole("button", { name: /Play Social Stakes/ }).click();
   await expect(page.getByText("AI is locking in its predictions", { exact: true })).toBeVisible();
-  await expect(page.getByText("Warm-up 1 of 4", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Warm-up 1 of 6", { exact: true })).toHaveCount(0);
   await expectQuestion(page, 1);
 });
 

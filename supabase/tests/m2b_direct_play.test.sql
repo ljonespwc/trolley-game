@@ -12,19 +12,23 @@ create temporary table m2b_start as
 select * from public.start_guest_play(
   '61000000-0000-4000-8000-000000000001',
   '10000000-0000-4000-8000-000000000001',
-  'trolley-warmups-v1', repeat('b', 64),
+  'trolley-warmups-v2', repeat('b', 64),
   '[
-    {"question_id":"warm_rules_outcomes_v1","question_version":1,"position":1,"option_order_variant":"AB"},
-    {"question_id":"warm_early_arrival_v1","question_version":1,"position":2,"option_order_variant":"BA"},
-    {"question_id":"warm_group_photo_v1","question_version":1,"position":3,"option_order_variant":"AB"},
-    {"question_id":"warm_line_cut_v1","question_version":1,"position":4,"option_order_variant":"BA"}
+    {"question_id":"warm_recipe_timer_v2","question_version":2,"position":1,"option_order_variant":"AB"},
+    {"question_id":"warm_arcade_prize_v2","question_version":2,"position":2,"option_order_variant":"BA"},
+    {"question_id":"warm_movie_talker_v2","question_version":2,"position":3,"option_order_variant":"AB"},
+    {"question_id":"warm_dinner_bill_v2","question_version":2,"position":4,"option_order_variant":"BA"},
+    {"question_id":"warm_finale_wait_v2","question_version":2,"position":5,"option_order_variant":"AB"},
+    {"question_id":"warm_new_city_v2","question_version":2,"position":6,"option_order_variant":"BA"}
   ]'::jsonb
 );
 
-select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_rules_outcomes_v1', 1, 'A', '71000000-0000-4000-8000-000000000001');
-select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_early_arrival_v1', 1, 'B', '71000000-0000-4000-8000-000000000002');
-select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_group_photo_v1', 1, 'A', '71000000-0000-4000-8000-000000000003');
-select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_line_cut_v1', 1, 'B', '71000000-0000-4000-8000-000000000004');
+select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_recipe_timer_v2', 2, 'A', '71000000-0000-4000-8000-000000000001');
+select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_arcade_prize_v2', 2, 'B', '71000000-0000-4000-8000-000000000002');
+select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_movie_talker_v2', 2, 'A', '71000000-0000-4000-8000-000000000003');
+select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_dinner_bill_v2', 2, 'B', '71000000-0000-4000-8000-000000000004');
+select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_finale_wait_v2', 2, 'A', '71000000-0000-4000-8000-000000000005');
+select * from public.submit_guest_warmup('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start), 'warm_new_city_v2', 2, 'B', '71000000-0000-4000-8000-000000000006');
 
 select is((select presentation_count from public.prepare_direct_play('61000000-0000-4000-8000-000000000001', (select play_run_id from m2b_start))), 10, 'prepare creates ten presentations');
 select is((select count(distinct position)::integer from public.dilemma_presentations where play_run_id = (select play_run_id from m2b_start)), 10, 'all ten positions are unique');
@@ -147,7 +151,7 @@ create temporary table second_mode as
 select * from public.start_guest_play(
   '61000000-0000-4000-8000-000000000001',
   '10000000-0000-4000-8000-000000000002',
-  'trolley-warmups-v1', repeat('b', 64), '[]'::jsonb
+  'trolley-warmups-v2', repeat('b', 64), '[]'::jsonb
 );
 select * from public.prepare_direct_play('61000000-0000-4000-8000-000000000001', (select play_run_id from second_mode));
 select is((select count(distinct play_run_id)::integer from public.dilemma_presentations where play_run_id in ((select play_run_id from m2b_start),(select play_run_id from second_mode))), 2, 'the other mode receives isolated presentations');

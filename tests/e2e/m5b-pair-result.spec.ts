@@ -30,7 +30,7 @@ async function signIn(page: Page, email: string, name: string, next: string) {
 async function finishSoloRun(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Start High Stakes" }).click();
-  for (let index = 0; index < 4; index += 1) await page.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
+  for (let index = 0; index < 6; index += 1) await page.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
   for (let question = 1; question <= 10; question += 1) {
     await page.locator("[data-semantic-option]").first().click();
     await page.getByRole("button", { name: "Lock it in" }).click();
@@ -61,7 +61,7 @@ test("a completed Pair is private, symmetric, evidence-backed, and recursive", a
   const recipient = await recipientContext.newPage();
   await signIn(recipient, `player5b-${stamp}@trolley.local`, "Jordan", invitePath);
   await recipient.getByRole("button", { name: "Start High Stakes" }).click();
-  for (let index = 0; index < 4; index += 1) {
+  for (let index = 0; index < 6; index += 1) {
     await recipient.locator('[aria-label^="Choices for"]').getByRole("button").first().click();
   }
   for (let question = 1; question <= 10; question += 1) {
