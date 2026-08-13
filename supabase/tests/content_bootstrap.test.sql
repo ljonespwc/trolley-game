@@ -1,6 +1,6 @@
 begin;
 
-select plan(14);
+select plan(21);
 
 select is((select count(*)::integer from public.question_sets), 2,
   'migration-only bootstrap contains exactly two question sets');
@@ -21,11 +21,30 @@ select is((select count(distinct warmup_bank_version)::integer from public.quest
 select is((select count(*)::integer from public.question_sets where status = 'draft'), 2,
   'the bootstrap leaves both sets draft until the editorial release gate');
 select is((select content_hash from public.question_sets where slug = 'high-stakes-v1'),
-  'fde0e19f5f7fe10d15eaeb7be765a8ca394c1134872ac3b78e4b1a5798c7c2dd',
+  '9afcf7850943dab2fdeb432136a4a170cc8593c50f7634ec45bbb233cfa537bb',
   'High Stakes database hash matches the validated typed catalog');
 select is((select content_hash from public.question_sets where slug = 'social-stakes-v1'),
-  '58e6425aaa7c43a39f9e7a58044116f290e22222b4de02783b7177484b162138',
+  '3cc727f79df2cad1dabf5456bc778b60da752de0768130e2678769f87690ab09',
   'Social Stakes database hash matches the validated typed catalog');
+
+select is((select scenario from public.dilemmas where id = 'hs07_lifeboat_v1' and version = 1),
+  'Six people are in a damaged lifeboat designed for five. Rescue is hours away. With all six aboard, there is only a one-in-three chance the boat stays afloat long enough. With five aboard, it will stay afloat until rescue. Nobody volunteers to leave.',
+  'The Lifeboat includes a credible shared-risk alternative');
+select is((select option_b_short_label from public.dilemmas where id = 'hs08_ninety_percent_v1' and version = 1),
+  'Detain him indefinitely',
+  'Ninety Percent Sure aligns preventive detention with the uncertain threat horizon');
+select is((select option_a_short_label from public.dilemmas where id = 'ss02_password_v1' and version = 1),
+  'Leave it alone',
+  'The Password keeps its action scoped to the current moment');
+select is((select option_b_short_label from public.dilemmas where id = 'ss04_scholarship_v1' and version = 1),
+  'Choose the candidate with greater need',
+  'The Scholarship uses neutral parallel candidate labels');
+select is((select option_a_short_label from public.dilemmas where id = 'ss05_house_v1' and version = 1),
+  'Choose the investor',
+  'The House uses neutral parallel buyer labels');
+select is((select option_b_short_label from public.dilemmas where id = 'ss08_wedding_v1' and version = 1),
+  'Stay silent',
+  'The Wedding closes the partner-disclosure third path');
 
 select is(
   (select array_agg(qsd.dilemma_id order by qsd.position)
@@ -56,6 +75,9 @@ select is((select count(*)::integer from public.question_set_dilemmas where chec
 select is((select count(*)::integer from public.admin_audit_events
   where action = 'activate_prediction_profile_v2' and target_id = 'trolley-v1-prd-1.23'), 1,
   'the forward bootstrap records one idempotent prediction-profile v2 event');
+select is((select count(*)::integer from public.admin_audit_events
+  where action = 'refresh_beta_dilemma_copy' and target_id = 'trolley-v1-prd-1.24'), 1,
+  'the forward bootstrap records one idempotent beta dilemma-copy event');
 
 select * from finish();
 rollback;

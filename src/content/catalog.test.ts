@@ -136,7 +136,7 @@ describe("Trolley V1 content catalog", () => {
     }
   });
 
-  it("matches every player-facing content field to PRD v1.23", () => {
+  it("matches every player-facing content field to PRD v1.24", () => {
     const prd = readFileSync("trolley-v1-prd.md", "utf8").replaceAll("**", "");
 
     for (const question of CONTENT_CATALOG.warmupBank.questions) {
@@ -170,7 +170,7 @@ describe("Trolley V1 content catalog", () => {
   it("pins the semantic manifests with SHA-256 hashes", () => {
     const hashes = getContentHashes(CONTENT_CATALOG);
     expect(hashes.warmupBank).toBe("b96c9e4fd9bf6678810af0ab4cd0aeb606e3504f63fd0fad108847b6c29aa0cf");
-    expect(hashes.highStakes).toBe("fde0e19f5f7fe10d15eaeb7be765a8ca394c1134872ac3b78e4b1a5798c7c2dd");
-    expect(hashes.socialStakes).toBe("58e6425aaa7c43a39f9e7a58044116f290e22222b4de02783b7177484b162138");
+    expect(hashes.highStakes).toBe("9afcf7850943dab2fdeb432136a4a170cc8593c50f7634ec45bbb233cfa537bb");
+    expect(hashes.socialStakes).toBe("3cc727f79df2cad1dabf5456bc778b60da752de0768130e2678769f87690ab09");
   });
 });

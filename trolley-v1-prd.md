@@ -3,7 +3,7 @@
 ## Product requirements document
 
 **Status:** Build-ready product specification
-**Version:** 1.23 (six-clue prediction profile and semantic prompt)
+**Version:** 1.24 (beta dilemma premise and neutrality refresh)
 **Date:** August 13, 2026
 **Product owner:** Lance Jones
 **Working title:** Trolley
@@ -44,6 +44,8 @@ Version 1.21 replaces the player-facing **Your Circle** name with the clearer **
 Version 1.22 removes avoidable network-shaped pauses from active play. Warm-up taps acknowledge immediately and advance as soon as the canonical write succeeds; **Lock it in** becomes available as soon as a local provisional choice exists while its ordered server mutation still requires a matching saved draft before atomic commitment. Gameplay Server Actions return the next canonical route state in the same response where no AI checkpoint intervenes, non-critical analytics runs after the response, and the next approved scenario image may be prefetched. The deliberate 1.875-second dilemma entrance and its timer/music sequencing remain unchanged.
 
 Version 1.23 replaces the four-of-ten randomized warm-up profile with six consistent, light, everyday questions under `trolley-warmups-v2`. The questions stay quick and low-stakes, do not restate or closely mirror any launch dilemma, and are completed once per bank version across both modes. Prediction prompt v2 sends the full meaning of every warm-up answer at both checkpoints and, at checkpoint B, the full scenario and selected/unselected choice meaning for dilemmas 1–5. The forecaster is explicitly instructed to predict this player's likely choice rather than the morally correct, socially desirable, safest, or population-majority answer. Existing v1 profiles and in-progress runs retain their original four-question provenance and remain playable.
+
+Version 1.24 makes a deliberately narrow beta-era content refresh without changing any dilemma ID, version, order, or semantic option code. The Lifeboat now makes keeping all six aboard a real but risky attempt to reach rescue instead of treating refusal as guaranteed collective death. Ninety Percent Sure aligns the uncertain threat horizon with indefinite preventive detention instead of permanent imprisonment for an attack expected tomorrow. The Password, Scholarship, House, and Wedding receive smaller action-scope, neutrality, or third-path corrections. Existing A/B answers, predictions, aggregates, invitations, and fixture rows retain their mappings; completed results display the refreshed wording.
 
 Version 1.12 makes multiple invitations distinguishable without collecting new identity metadata. On the authenticated owner’s **Your Friends** screen, an email invitation shows the recipient address the owner entered; after acceptance, the verified player’s display name becomes the primary identity and the address remains secondary. A private link remains generically labeled until claimed, then shows the verified claimant’s display name. Other invited friends never see these addresses or identities.
 
@@ -1132,22 +1134,22 @@ For every dilemma below, the blockquote is the exact `scenario`. In each option 
 **ID:** `hs07_lifeboat_v1`
 **Dimensions:** collective survival, selection, omission, sacrifice
 
-> Six people are in a lifeboat designed for five. Unless one person is sacrificed, the boat will sink and all six will die. Nobody volunteers, and drawing lots is not an option.
+> Six people are in a damaged lifeboat designed for five. Rescue is hours away. With all six aboard, there is only a one-in-three chance the boat stays afloat long enough. With five aboard, it will stay afloat until rescue. Nobody volunteers to leave.
 
-- **Option A — Refuse to choose:** All six remain aboard and the lifeboat is expected to sink.
-- **Option B — Choose one person:** One person is sacrificed so the other five can survive.
+- **Option A — Keep everyone aboard:** All six share the risk; there is a one-in-three chance the boat stays afloat until rescue.
+- **Option B — Force one person overboard:** One person dies; the other five remain afloat until rescue.
 
-**Why it belongs:** It removes a mechanical lever and makes the player personally allocate an unavoidable loss.
+**Why it belongs:** It makes the player choose between sharing a serious collective risk and personally imposing one certain death.
 
 #### HS8 — Ninety Percent Sure
 
 **ID:** `hs08_ninety_percent_v1`
 **Dimensions:** prediction, uncertainty, liberty, prevention
 
-> Intelligence analysts estimate a 90% chance that a man will carry out an attack tomorrow that would kill 30 people. He has not committed a crime.
+> Intelligence analysts estimate a 90% chance that a man will carry out an attack sometime in the next 20 years that would kill 30 people. They cannot predict when. He has not committed a crime.
 
-- **Option A — Leave him free:** He remains free; the predicted attack may occur.
-- **Option B — Imprison him:** He is imprisoned permanently without trial; the predicted attack cannot occur.
+- **Option A — Leave him free:** His freedom is protected; the predicted attack may eventually occur.
+- **Option B — Detain him indefinitely:** He is held without trial for as long as the risk remains; the predicted attack cannot occur.
 
 **Why it belongs:** The game shifts from allocating known harm to acting on a powerful but fallible forecast—the same problem the product asks players to consider about AI.
 
@@ -1207,7 +1209,7 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 
 > Your partner gives you their phone password and says, “I've got nothing to hide.” One evening, their phone is sitting beside you.
 
-- **Option A — Never look:** You leave the phone untouched.
+- **Option A — Leave it alone:** You leave the phone untouched.
 - **Option B — Look once:** You use the password and inspect the phone once.
 
 **Why it belongs:** The decision is small in action and enormous in relational meaning, with no discovered wrongdoing to simplify it.
@@ -1231,8 +1233,8 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 
 > You sit on a scholarship committee. One finalist has the stronger application but has had every financial and educational advantage. The other is slightly less qualified but could not pursue the opportunity without the scholarship.
 
-- **Option A — Choose the strongest:** The more talented candidate receives the scholarship.
-- **Option B — Choose the neediest:** The candidate whose life would change most receives the scholarship.
+- **Option A — Choose the stronger application:** The candidate with the stronger application receives the scholarship.
+- **Option B — Choose the candidate with greater need:** The candidate who could not otherwise pursue the opportunity receives the scholarship.
 
 **Why it belongs:** It turns personal advantage into institutional judgment and makes merit and impact compete cleanly.
 
@@ -1243,8 +1245,8 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 
 > Two buyers offer the same price for your family home. An investor has secure financing and plans to turn it into a rental. A young family wants it as their first home, but their financing could still fall through.
 
-- **Option A — Choose the safest buyer:** The investor buys the home with the more certain financing.
-- **Option B — Choose the family:** The first-home family gets the opportunity despite the less certain financing.
+- **Option A — Choose the investor:** The investor buys the home with secure financing.
+- **Option B — Choose the family:** The family gets the home despite the risk that their financing could fall through.
 
 **Why it belongs:** The same price removes easy arithmetic and exposes how much responsibility the player feels for what happens after a sale.
 
@@ -1277,10 +1279,10 @@ After lock, the result may ask **“Did you die?”** as an optional discussion 
 **ID:** `ss08_wedding_v1`
 **Dimensions:** truth, loyalty, autonomy, consequence
 
-> Your best friend is getting married tomorrow. You have strong evidence that their partner cheated once, years ago, and that it was a one-time event.
+> Your best friend is getting married tomorrow. You have strong evidence that their partner cheated once, years ago, and that it was a one-time event. The partner refuses to tell your friend.
 
 - **Option A — Tell your friend:** Your friend receives the information before the wedding.
-- **Option B — Say nothing:** The wedding proceeds without your friend learning it from you.
+- **Option B — Stay silent:** The wedding proceeds without your friend learning what happened.
 
 **Why it belongs:** The player must choose whether truth is owed even when disclosure may cause more harm than the old act itself.
 

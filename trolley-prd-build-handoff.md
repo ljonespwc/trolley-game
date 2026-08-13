@@ -1,6 +1,6 @@
 # Trolley V1 PRD Build Handoff
 
-**Status:** Current handoff method for PRD Version 1.23
+**Status:** Current handoff method for PRD Version 1.24
 **Version:** 1.11
 **Date:** August 13, 2026
 **Purpose:** Define how the complete Trolley V1 PRD should be converted into bounded, verifiable implementation work for an AI agent or small engineering team.

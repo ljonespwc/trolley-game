@@ -14,17 +14,19 @@ const rolloutCompatibilityMigrationUrl = new URL(
   "../supabase/migrations/20260813140000_prediction_profile_rollout_compatibility.sql",
   import.meta.url,
 );
+const dilemmaCopyRefreshMigrationUrl = new URL(
+  "../supabase/migrations/20260813200000_refresh_beta_dilemma_copy.sql",
+  import.meta.url,
+);
 
 const migration = await readFile(migrationUrl, "utf8");
 const compatibilityMigration = await readFile(compatibilityMigrationUrl, "utf8");
 const rolloutCompatibilityMigration = await readFile(rolloutCompatibilityMigrationUrl, "utf8");
+const dilemmaCopyRefreshMigration = await readFile(dilemmaCopyRefreshMigrationUrl, "utf8");
 const seed = getDatabaseContentSeed();
 
 const requiredFragments = [
-  seed.bootstrapVersion,
   seed.catalog.warmupBank.id,
-  seed.hashes.highStakes,
-  seed.hashes.socialStakes,
   ...seed.profileQuestions.flatMap((question) => [
     question.id,
     question.dimension,
@@ -37,6 +39,34 @@ const requiredFragments = [
 for (const fragment of requiredFragments) {
   if (!migration.includes(fragment.replaceAll("'", "''"))) {
     throw new Error(`Prediction-profile v2 migration is missing current catalog content: ${fragment}`);
+  }
+}
+
+const refreshedDilemmaIds = new Set([
+  "hs07_lifeboat_v1",
+  "hs08_ninety_percent_v1",
+  "ss02_password_v1",
+  "ss04_scholarship_v1",
+  "ss05_house_v1",
+  "ss08_wedding_v1",
+]);
+const refreshedDilemmas = seed.dilemmas.filter((dilemma) => refreshedDilemmaIds.has(dilemma.id));
+
+for (const fragment of [
+  seed.bootstrapVersion,
+  seed.hashes.highStakes,
+  seed.hashes.socialStakes,
+  ...refreshedDilemmas.flatMap((dilemma) => [
+    dilemma.id,
+    dilemma.scenario,
+    dilemma.option_a_short_label,
+    dilemma.option_a_full_label,
+    dilemma.option_b_short_label,
+    dilemma.option_b_full_label,
+  ]),
+]) {
+  if (!dilemmaCopyRefreshMigration.includes(fragment.replaceAll("'", "''"))) {
+    throw new Error(`Beta dilemma copy migration is missing current catalog content: ${fragment}`);
   }
 }
 
@@ -54,6 +84,7 @@ for (const pattern of destructivePatterns) {
     pattern.test(migration)
     || pattern.test(compatibilityMigration)
     || pattern.test(rolloutCompatibilityMigration)
+    || pattern.test(dilemmaCopyRefreshMigration)
   ) {
     throw new Error(`Prediction-profile v2 migration contains a prohibited destructive operation: ${pattern}`);
   }
@@ -81,4 +112,4 @@ for (const fragment of [
   }
 }
 
-console.log("Prediction-profile v2 migration matches the current warm-up catalog and preserves response data.");
+console.log("Prediction-profile and beta dilemma-copy migrations match the current catalog and preserve response data.");

@@ -587,17 +587,17 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 7,
     title: "The Lifeboat",
     scenario:
-      "Six people are in a lifeboat designed for five. Unless one person is sacrificed, the boat will sink and all six will die. Nobody volunteers, and drawing lots is not an option.",
+      "Six people are in a damaged lifeboat designed for five. Rescue is hours away. With all six aboard, there is only a one-in-three chance the boat stays afloat long enough. With five aboard, it will stay afloat until rescue. Nobody volunteers to leave.",
     options: {
       A: choice(
         "A",
-        "Refuse to choose",
-        "All six remain aboard and the lifeboat is expected to sink.",
+        "Keep everyone aboard",
+        "All six share the risk; there is a one-in-three chance the boat stays afloat until rescue.",
       ),
       B: choice(
         "B",
-        "Choose one person",
-        "One person is sacrificed so the other five can survive.",
+        "Force one person overboard",
+        "One person dies; the other five remain afloat until rescue.",
       ),
     },
     dimensionTags: ["collective survival", "selection", "omission", "sacrifice"],
@@ -607,17 +607,17 @@ const HIGH_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 8,
     title: "Ninety Percent Sure",
     scenario:
-      "Intelligence analysts estimate a 90% chance that a man will carry out an attack tomorrow that would kill 30 people. He has not committed a crime.",
+      "Intelligence analysts estimate a 90% chance that a man will carry out an attack sometime in the next 20 years that would kill 30 people. They cannot predict when. He has not committed a crime.",
     options: {
       A: choice(
         "A",
         "Leave him free",
-        "He remains free; the predicted attack may occur.",
+        "His freedom is protected; the predicted attack may eventually occur.",
       ),
       B: choice(
         "B",
-        "Imprison him",
-        "He is imprisoned permanently without trial; the predicted attack cannot occur.",
+        "Detain him indefinitely",
+        "He is held without trial for as long as the risk remains; the predicted attack cannot occur.",
       ),
     },
     dimensionTags: ["prediction", "uncertainty", "liberty", "prevention"],
@@ -688,7 +688,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     scenario:
       "Your partner gives you their phone password and says, “I've got nothing to hide.” One evening, their phone is sitting beside you.",
     options: {
-      A: choice("A", "Never look", "You leave the phone untouched."),
+      A: choice("A", "Leave it alone", "You leave the phone untouched."),
       B: choice("B", "Look once", "You use the password and inspect the phone once."),
     },
     dimensionTags: ["privacy", "trust", "temptation", "relationship boundaries"],
@@ -722,13 +722,13 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     options: {
       A: choice(
         "A",
-        "Choose the strongest",
-        "The more talented candidate receives the scholarship.",
+        "Choose the stronger application",
+        "The candidate with the stronger application receives the scholarship.",
       ),
       B: choice(
         "B",
-        "Choose the neediest",
-        "The candidate whose life would change most receives the scholarship.",
+        "Choose the candidate with greater need",
+        "The candidate who could not otherwise pursue the opportunity receives the scholarship.",
       ),
     },
     dimensionTags: ["merit", "need", "equity", "opportunity"],
@@ -742,13 +742,13 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     options: {
       A: choice(
         "A",
-        "Choose the safest buyer",
-        "The investor buys the home with the more certain financing.",
+        "Choose the investor",
+        "The investor buys the home with secure financing.",
       ),
       B: choice(
         "B",
         "Choose the family",
-        "The first-home family gets the opportunity despite the less certain financing.",
+        "The family gets the home despite the risk that their financing could fall through.",
       ),
     },
     dimensionTags: ["security", "stewardship", "housing", "uncertainty"],
@@ -798,7 +798,7 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
     order: 8,
     title: "The Wedding",
     scenario:
-      "Your best friend is getting married tomorrow. You have strong evidence that their partner cheated once, years ago, and that it was a one-time event.",
+      "Your best friend is getting married tomorrow. You have strong evidence that their partner cheated once, years ago, and that it was a one-time event. The partner refuses to tell your friend.",
     options: {
       A: choice(
         "A",
@@ -807,8 +807,8 @@ const SOCIAL_STAKES_DILEMMAS: readonly DilemmaDefinition[] = [
       ),
       B: choice(
         "B",
-        "Say nothing",
-        "The wedding proceeds without your friend learning it from you.",
+        "Stay silent",
+        "The wedding proceeds without your friend learning what happened.",
       ),
     },
     dimensionTags: ["truth", "loyalty", "autonomy", "consequence"],

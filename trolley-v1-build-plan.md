@@ -4,7 +4,7 @@
 **Version:** 1.12
 **Date:** August 13, 2026
 **Product owner:** Lance Jones
-**Product authority:** [Trolley V1 PRD, Version 1.23](trolley-v1-prd.md)
+**Product authority:** [Trolley V1 PRD, Version 1.24](trolley-v1-prd.md)
 **Companion tracker:** [Trolley V1 Build Ledger](trolley-v1-build-ledger.md)
 
 ---

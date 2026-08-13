@@ -4,7 +4,7 @@ import { CONTENT_CATALOG } from "./catalog";
 import { validateContentCatalog } from "./validate";
 import { LOCAL_FIXTURE_BASE_RATES, LOCAL_FIXTURE_VERSION } from "../lib/scoring/fixtures";
 
-export const CONTENT_BOOTSTRAP_VERSION = "trolley-v1-prd-1.23";
+export const CONTENT_BOOTSTRAP_VERSION = "trolley-v1-prd-1.24";
 
 export function getDatabaseContentSeed() {
   const catalog = validateContentCatalog(CONTENT_CATALOG);
