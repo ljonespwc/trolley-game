@@ -33,6 +33,7 @@ import {
   boundedError,
   partitionRequestsByProvider,
   providerRequestPacingMs,
+  shardProviderPartition,
   summarizeAttemptRecords,
   validateExecutionAuthorization,
 } from "./runner";
@@ -452,6 +453,12 @@ describe("method pilot schedule", () => {
     expect(azureRequest).toBeDefined();
     expect(providerRequestPacingMs(coreWeaveRequest!, frozenModels)).toBe(3_500);
     expect(providerRequestPacingMs(azureRequest!, frozenModels)).toBe(500);
+    const sharded = shardProviderPartition(primaryPartitions[0]!, 3);
+    expect(sharded).toHaveLength(3);
+    expect(sharded.flat()).toHaveLength(primaryPartitions[0]!.length);
+    expect(new Set(sharded.flat().map((request) => request.logicalKey)).size).toBe(
+      primaryPartitions[0]!.length,
+    );
     expect(() =>
       validateExecutionAuthorization(built.manifest, {
         execute: true,

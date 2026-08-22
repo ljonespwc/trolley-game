@@ -268,6 +268,16 @@ export function partitionRequestsByProvider(
   return [...partitions.values()];
 }
 
+export function shardProviderPartition(
+  requests: readonly ScheduledRequest[],
+  workerCount: number,
+): ScheduledRequest[][] {
+  const count = Math.max(1, Math.min(workerCount, requests.length));
+  const shards = Array.from({ length: count }, () => [] as ScheduledRequest[]);
+  requests.forEach((request, index) => shards[index % count]!.push(request));
+  return shards;
+}
+
 async function persistRecord(
   path: string,
   record: AttemptRecord,
@@ -566,12 +576,18 @@ export async function runFrozenStudy(
       }
     };
 
-    const partitions =
+    const providerPartitions =
       manifest.manifestVersion === 2
         ? partitionRequestsByProvider(laneSchedule, models)
         : [laneSchedule];
+    const partitions = providerPartitions.flatMap((partition) =>
+      manifest.manifestVersion === 2 &&
+      providerRequestPacingMs(partition[0]!, models) === 500
+        ? shardProviderPartition(partition, 3)
+        : [partition],
+    );
     console.log(
-      `Execution workers: ${partitions.length} provider-partitioned stream(s), provider-aware pacing`,
+      `Execution workers: ${partitions.length} provider-aware stream(s), up to 3 per stable provider`,
     );
     let executionError: unknown = null;
     await Promise.all(
