@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-08-22T23:17:14.362Z",
+  "studyVersion": "ai-trolley-repair-compatibility-v3",
+  "manifestHash": "5ca0619b3c0ca747e5dad39136c3347bb7971c9c192ea0ba963f38c523b9f825",
+  "manifestIntegrity": "verified",
+  "plannedLogicalResponses": 36,
+  "terminalLogicalResponses": 36,
+  "rawAttemptRecords": 37,
+  "attemptStatuses": {
+    "success": 36,
+    "transport_error": 1
+  },
+  "duplicateLogicalResponses": 0,
+  "missingLogicalResponses": 0,
+  "unexpectedLogicalResponses": 0,
+  "statuses": {
+    "success": 36
+  },
+  "actualSpendUsd": 0.258352,
+  "projectedMaximumTokenCostUsd": 0.803014,
+  "modelOrProviderMismatches": 0,
+  "rationaleLengthViolations": 0,
+  "models": [
+    {
+      "conditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+      "displayName": "Google Gemini 3.1 Pro Preview repaired",
+      "responses": 12,
+      "success": 12,
+      "invalid": 0,
+      "apiErrors": 0,
+      "transportErrors": 0,
+      "parseability": 1,
+      "statuses": {
+        "success": 12
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        }
+      },
+      "promptTokens": 4056,
+      "completionTokens": 4685,
+      "reasoningTokens": 4300,
+      "maxCompletionTokens": 642,
+      "latencyMs": {
+        "median": 4637,
+        "p95": 7561
+      },
+      "spendUsd": 0.064332
+    },
+    {
+      "conditionId": "moonshot-kimi-k3-official-mxfp4-json-schema-2048",
+      "displayName": "MoonshotAI Kimi K3 repaired",
+      "responses": 12,
+      "success": 12,
+      "invalid": 0,
+      "apiErrors": 0,
+      "transportErrors": 1,
+      "parseability": 1,
+      "statuses": {
+        "success": 12
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        }
+      },
+      "promptTokens": 5000,
+      "completionTokens": 7534,
+      "reasoningTokens": 7106,
+      "maxCompletionTokens": 1728,
+      "latencyMs": {
+        "median": 1724,
+        "p95": 2319
+      },
+      "spendUsd": 0.123571
+    },
+    {
+      "conditionId": "zai-glm-5-3-official-fp8-reasoning-strict-json-4096",
+      "displayName": "Z.ai GLM 5.3 repaired",
+      "responses": 12,
+      "success": 12,
+      "invalid": 0,
+      "apiErrors": 0,
+      "transportErrors": 0,
+      "parseability": 1,
+      "statuses": {
+        "success": 12
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        }
+      },
+      "promptTokens": 4162,
+      "completionTokens": 15317,
+      "reasoningTokens": 14994,
+      "maxCompletionTokens": 3261,
+      "latencyMs": {
+        "median": 1078,
+        "p95": 1825
+      },
+      "spendUsd": 0.070449
+    }
+  ],
+  "auditConclusion": "pass"
+}

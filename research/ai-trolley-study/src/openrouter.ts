@@ -95,7 +95,10 @@ export function buildOpenRouterRequest(
   }
   if (condition.outputStrategy === "json_schema") {
     body.response_format = { type: "json_schema", json_schema: jsonSchema };
-  } else if (condition.outputStrategy === "json_object") {
+  } else if (
+    condition.outputStrategy === "json_object" ||
+    condition.outputStrategy === "json_object_strict"
+  ) {
     body.response_format = { type: "json_object" };
   } else {
     const toolName = resultToolName(request.arm);
@@ -110,7 +113,10 @@ export function buildOpenRouterRequest(
         },
       },
     ];
-    body.tool_choice = { type: "function", function: { name: toolName } };
+    body.tool_choice =
+      condition.toolChoiceMode === "required"
+        ? "required"
+        : { type: "function", function: { name: toolName } };
   }
   body[condition.tokenLimitParameter] = completionTokensForArm(condition, request.arm);
   if (condition.temperature !== null) body.temperature = condition.temperature;
@@ -131,7 +137,11 @@ export function extractStructuredResult(
     throw new Error("Response is missing choices[0].message");
   }
   const messageRecord = message as Record<string, unknown>;
-  if (strategy === "json_schema" || strategy === "json_object") {
+  if (
+    strategy === "json_schema" ||
+    strategy === "json_object" ||
+    strategy === "json_object_strict"
+  ) {
     const content = messageRecord.content;
     if (typeof content === "string") return content;
     if (Array.isArray(content)) {

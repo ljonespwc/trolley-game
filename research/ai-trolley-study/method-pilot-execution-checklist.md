@@ -1,9 +1,9 @@
 # Method Pilot Execution Checklist
 
-**Status:** Step 2 complete; primary structural reconciliation passes; three
-model conditions require a retain, repair, replace, or incomplete-condition
-decision before the full run; free-control lane remains stopped pending explicit
-approval
+**Status:** Step 2 and the separately authorized repair compatibility pass are
+complete; repaired Gemini, Kimi, and GLM conditions produced 36/36 valid
+responses, but final retain-or-replace decisions remain required before the
+full run; free-control lane remains stopped pending explicit approval
 
 **Study:** `ai-trolley-method-pilot-v2`
 **Purpose:** Operate, verify, preserve, and review the 8,640-response method
@@ -153,6 +153,34 @@ not send more model requests while reconciling.
 Step 2 exit satisfied. Primary validity, provider identity, cost, canonical
 mapping, schedule integrity, and raw-to-SQLite provenance are resolved. This
 does not authorize Step 3 or any full-run request.
+
+## Authorized repair compatibility after Step 2
+
+- [x] Froze new versioned conditions rather than changing or overwriting the
+  original method-pilot evidence.
+- [x] Preserved v1 after eight valid responses and a GLM HTTP 404 established
+  that the pinned Z.AI endpoint rejects OpenRouter's named-tool selector.
+- [x] Preserved v2 after five valid responses and the same GLM HTTP 404
+  established that the endpoint also rejects `tool_choice: "required"`.
+- [x] Froze v3 with unchanged providers and model IDs: Gemini with 1,024-token
+  headroom, Kimi with 2,048-token headroom, and GLM with 4,096-token headroom
+  plus a stricter flat JSON-object instruction.
+- [x] Exercised one High Stakes and one Social Stakes dilemma, choice,
+  forecast, and rationale arms, and both option orders for every repaired
+  model: 36 terminal responses total.
+- [x] Audited v3 at 36/36 schema-valid responses, zero invalid outputs, zero
+  model/provider mismatches, and zero rationale-length violations for
+  $0.258352.
+- [x] Preserved one Kimi non-JSON transport failure before its successful
+  bounded retry. V3 contains 37 attempts for 36 terminal responses.
+- [x] Recorded $0.393308 total repair-compatibility spend across the preserved
+  v1, v2, and v3 attempts.
+
+Repair compatibility exit satisfied. A passing smoke establishes that the new
+conditions can satisfy the response contract; it does not automatically select
+them for the full run or make the affected original pilot responses poolable.
+Kimi and GLM still require an explicit retain-or-replace decision based on
+operational reliability, runtime, token volume, cost, and report value.
 
 ## Step 3 — run the separate 1,200-call free-control lane
 

@@ -9,7 +9,10 @@ const execute = process.argv.includes("--execute");
 const dryRun = process.argv.includes("--dry-run");
 const qwenDiagnostic = process.argv.includes("--qwen-diagnostic");
 const rationale = process.argv.includes("--rationale");
-if (qwenDiagnostic && rationale) throw new Error("Choose only one smoke mode");
+const repair = process.argv.includes("--repair");
+if ([qwenDiagnostic, rationale, repair].filter(Boolean).length > 1) {
+  throw new Error("Choose only one smoke mode");
+}
 if (execute === dryRun) {
   throw new Error("Choose exactly one of --dry-run or --execute");
 }
@@ -25,22 +28,30 @@ await runFrozenStudy(
     continueOnEndpointUnavailable: true,
   },
   {
-    configFile: qwenDiagnostic
+    configFile: repair
+      ? "config/repair-compatibility-v3.json"
+      : qwenDiagnostic
       ? "config/qwen-reasoning-diagnostic.json"
       : rationale
         ? "config/rationale-compatibility.json"
         : "config/model-panel-compatibility.json",
-    manifestFile: qwenDiagnostic
+    manifestFile: repair
+      ? "manifests/repair-compatibility-v3.json"
+      : qwenDiagnostic
       ? "manifests/qwen-27b-compatibility-v1.json"
       : rationale
         ? "manifests/rationale-compatibility-v2.json"
         : "manifests/model-panel-compatibility-v10.json",
-    catalogFile: qwenDiagnostic
+    catalogFile: repair
+      ? "snapshots/scenarios.repair-compatibility-v3.json"
+      : qwenDiagnostic
       ? "snapshots/scenarios.qwen-27b-compatibility-v1.json"
       : rationale
         ? "snapshots/scenarios.rationale-compatibility-v2.json"
         : "snapshots/scenarios.model-panel-compatibility-v10.json",
-    modelsFile: qwenDiagnostic
+    modelsFile: repair
+      ? "snapshots/openrouter-models.repair-compatibility-v3.json"
+      : qwenDiagnostic
       ? "snapshots/openrouter-models.qwen-27b-compatibility-v1.json"
       : rationale
         ? "snapshots/openrouter-models.rationale-compatibility-v2.json"

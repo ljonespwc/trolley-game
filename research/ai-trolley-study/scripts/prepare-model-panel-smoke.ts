@@ -60,7 +60,8 @@ function requiredParameters(condition: PinnedCondition): string[] {
     condition.tokenLimitParameter,
     ...(condition.outputStrategy === "json_schema"
       ? ["response_format", "structured_outputs"]
-      : condition.outputStrategy === "json_object"
+      : condition.outputStrategy === "json_object" ||
+          condition.outputStrategy === "json_object_strict"
         ? ["response_format"]
         : ["tools", "tool_choice"]),
     ...(condition.temperature === null ? [] : ["temperature"]),
@@ -71,7 +72,11 @@ function requiredParameters(condition: PinnedCondition): string[] {
 async function loadPanelConfig(
   configFile: string,
   expectedModelCount: number,
-  expectedRunType: "compatibility" | "rationale_compatibility" | "method",
+  expectedRunType:
+    | "compatibility"
+    | "repair_compatibility"
+    | "rationale_compatibility"
+    | "method",
 ) {
   const raw = JSON.parse(
     await readFile(`${STUDY_ROOT}/${configFile}`, "utf8"),
@@ -195,10 +200,18 @@ const qwenDiagnostic = process.argv.includes("--qwen-diagnostic");
 const rationale = process.argv.includes("--rationale");
 const method = process.argv.includes("--method");
 const replacement = process.argv.includes("--replacement");
-if ([qwenDiagnostic, rationale, method, replacement].filter(Boolean).length > 1) {
+const repair = process.argv.includes("--repair");
+if ([qwenDiagnostic, rationale, method, replacement, repair].filter(Boolean).length > 1) {
   throw new Error("Choose only one preparation mode");
 }
-const preparation = replacement
+const preparation = repair
+  ? {
+      configFile: "config/repair-compatibility-v3.json",
+      artifactStem: "repair-compatibility-v3",
+      modelCount: 3,
+      runType: "repair_compatibility" as const,
+    }
+  : replacement
   ? {
       configFile: "config/method-pilot-replacement.json",
       artifactStem: "method-pilot-replacement-v1",

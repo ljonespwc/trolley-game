@@ -36,10 +36,18 @@ async function main(): Promise<void> {
   const rationale = process.argv.includes("--rationale");
   const method = process.argv.includes("--method");
   const replacement = process.argv.includes("--replacement");
-  if ([panel, qwenDiagnostic, rationale, method, replacement].filter(Boolean).length > 1) {
+  const repair = process.argv.includes("--repair");
+  if ([panel, qwenDiagnostic, rationale, method, replacement, repair].filter(Boolean).length > 1) {
     throw new Error("Choose only one preflight mode");
   }
-  const artifacts = replacement
+  const artifacts = repair
+    ? {
+        configFile: "config/repair-compatibility-v3.json",
+        manifestFile: "manifests/repair-compatibility-v3.json",
+        catalogFile: "snapshots/scenarios.repair-compatibility-v3.json",
+        modelsFile: "snapshots/openrouter-models.repair-compatibility-v3.json",
+      }
+    : replacement
     ? {
         configFile: "config/method-pilot-replacement.json",
         manifestFile: "manifests/method-pilot-replacement-v1.json",
@@ -133,7 +141,8 @@ async function main(): Promise<void> {
       throw new Error("JSON-schema output contract missing from a prepared request");
     }
     if (
-      condition.outputStrategy === "json_object" &&
+      (condition.outputStrategy === "json_object" ||
+        condition.outputStrategy === "json_object_strict") &&
       (!body.response_format || typeof body.response_format !== "object")
     ) {
       throw new Error("JSON-object output contract missing from a prepared request");

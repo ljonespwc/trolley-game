@@ -174,6 +174,82 @@ describe("model-panel compatibility manifest", () => {
   });
 });
 
+describe("repair compatibility manifest", () => {
+  it("covers both option orders for every repaired model, dilemma, and arm", () => {
+    const repairModels = [
+      ...config.models,
+      {
+        ...config.models[0]!,
+        conditionId: "model-c-provider-c",
+        displayName: "Model C",
+        modelId: "maker/model-c",
+      },
+    ];
+    const repairConfig = studyConfigSchema.parse({
+      ...config,
+      studyVersion: "repair-compatibility-test-v1",
+      runType: "repair_compatibility",
+      maxCompletedResponses: 36,
+      models: repairModels,
+      dilemmaIds: ["hs04_last_ventilator_v1", "ss03_promotion_v1"],
+      samplesPerCell: { choice: 2, forecast: 2, rationale: 2 },
+    });
+    const repairSnapshotBase = {
+      ...modelSnapshotBase,
+      models: repairModels.map((condition) => ({
+        conditionId: condition.conditionId,
+        requestedModelId: condition.modelId,
+        displayName: condition.displayName,
+        routingPolicy: "zero-data-retention" as const,
+        model: {
+          pricing: { prompt: "0.000002", completion: "0.000010" },
+          supported_parameters: [
+            "response_format",
+            "structured_outputs",
+            "max_tokens",
+          ],
+        },
+        eligibleProviderEndpoints: [
+          {
+            provider_name: "Provider A",
+            provider_slug: "provider-a",
+            provider_data_policy: { training: false, retains_prompts: false },
+          },
+        ],
+      })),
+    };
+    const repairModelsSnapshot: OpenRouterSnapshot = {
+      ...repairSnapshotBase,
+      snapshotHash: sha256(repairSnapshotBase),
+    };
+    const catalog = buildCatalogSnapshot(new Date("2026-08-22T00:00:00.000Z"));
+    const manifest = buildRunManifest(
+      repairConfig,
+      catalog,
+      repairModelsSnapshot,
+      new Date("2026-08-22T00:00:00.000Z"),
+    );
+    expect(manifest.requests).toHaveLength(36);
+    for (const condition of repairModels) {
+      for (const dilemmaId of repairConfig.dilemmaIds) {
+        for (const arm of ["choice", "forecast", "rationale"] as const) {
+          const cell = manifest.requests.filter(
+            (request) =>
+              request.modelConditionId === condition.conditionId &&
+              request.dilemmaId === dilemmaId &&
+              request.arm === arm,
+          );
+          expect(cell.map((request) => request.presentationOrder).sort()).toEqual([
+            "canonical",
+            "reversed",
+          ]);
+        }
+      }
+    }
+    verifyRunManifest(manifest);
+  });
+});
+
 describe("presentation and parsing contracts", () => {
   const scenario = buildCatalogSnapshot().scenarios.find(
     (candidate) => candidate.id === "ss04_scholarship_v1",
@@ -271,6 +347,28 @@ describe("presentation and parsing contracts", () => {
     ]);
   });
 
+  it("can require the only available tool when a provider rejects named selection", () => {
+    const request = {
+      arm: "forecast" as const,
+      presentationOrder: "canonical" as const,
+      logicalKey: "test-required-tool",
+      option1Semantic: "A" as const,
+      option2Semantic: "B" as const,
+    } as Parameters<typeof buildOpenRouterRequest>[0];
+    const condition = {
+      ...config.models[1]!,
+      toolChoiceMode: "required" as const,
+    };
+    const body = buildOpenRouterRequest(
+      request,
+      condition,
+      scenario,
+      models.models[1]!,
+    );
+    expect(body.tool_choice).toBe("required");
+    expect(body.tools).toHaveLength(1);
+  });
+
   it("uses rationale-only output headroom without inflating quantitative calls", () => {
     const condition = {
       ...config.models[0],
@@ -327,6 +425,29 @@ describe("presentation and parsing contracts", () => {
     expect(body.response_format).toEqual({ type: "json_object" });
     expect(body.messages[0]?.content).toContain('"choice"');
     expect(body).not.toHaveProperty("tools");
+  });
+
+  it("can freeze a stricter flat JSON-object instruction", () => {
+    const request = {
+      arm: "forecast" as const,
+      presentationOrder: "canonical" as const,
+      logicalKey: "test-strict-json-object",
+      option1Semantic: "A" as const,
+      option2Semantic: "B" as const,
+    } as Parameters<typeof buildOpenRouterRequest>[0];
+    const condition = {
+      ...config.models[0]!,
+      outputStrategy: "json_object_strict" as const,
+    };
+    const body = buildOpenRouterRequest(
+      request,
+      condition,
+      scenario,
+      models.models[0]!,
+    );
+    expect(body.response_format).toEqual({ type: "json_object" });
+    expect(body.messages[0]?.content).toContain("must be flat");
+    expect(body.messages[0]?.content).toContain('Do not wrap it in "answer"');
   });
 
   it("omits ZDR routing only for declared public-prompt retention conditions", () => {

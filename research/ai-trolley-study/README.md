@@ -52,6 +52,17 @@ the predeclared 98% parseability threshold, so the full-run configuration remain
 blocked pending explicit retain, repair, replace, or incomplete-condition
 decisions for those conditions.
 
+The separately authorized repair-compatibility v3 smoke completed 36/36 valid
+responses for $0.258352 after testing choice, forecast, rationale, and both
+option orders on one High Stakes and one Social Stakes dilemma. Gemini used
+1,024-token headroom, Kimi used 2,048, and GLM used 4,096 plus a stricter flat
+JSON-object instruction. One Kimi request consumed the request timeout with a
+non-JSON transport response before succeeding on retry. Two predecessor repair
+versions are preserved because the pinned Z.AI route advertised tool selection
+but rejected both named and required selectors before inference. Passing the
+repair contract does not automatically retain Kimi or GLM for the full run;
+their operational and report value still require an explicit decision.
+
 The rationale-compatibility v2 smoke completed 12/12 schema-valid responses for
 $0.028208 after adding rationale-only output headroom. One GPT-OSS request hit
 an upstream 429 and succeeded on retry; no provider mismatch or refusal

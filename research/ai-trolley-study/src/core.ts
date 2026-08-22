@@ -14,7 +14,13 @@ export const modelConditionSchema = z.object({
   conditionId: z.string().min(1),
   displayName: z.string().min(1),
   modelId: z.string().min(1),
-  outputStrategy: z.enum(["json_schema", "json_object", "tool_call"]),
+  outputStrategy: z.enum([
+    "json_schema",
+    "json_object",
+    "json_object_strict",
+    "tool_call",
+  ]),
+  toolChoiceMode: z.enum(["named", "required"]).default("named"),
   requireZeroDataRetention: z.boolean().default(true),
   reasoningMode: z.enum(["disabled", "enabled", "omit"]).default("disabled"),
   tokenLimitParameter: z.enum(["max_tokens", "max_completion_tokens"]),
@@ -41,6 +47,7 @@ export const studyConfigSchema = z
     runType: z.enum([
       "plumbing",
       "compatibility",
+      "repair_compatibility",
       "rationale_compatibility",
       "method",
     ]),
@@ -85,6 +92,21 @@ export const studyConfigSchema = z
         context.addIssue({
           code: "custom",
           message: "Compatibility runs require one dilemma and one choice/forecast sample",
+        });
+      }
+    } else if (config.runType === "repair_compatibility") {
+      if (
+        config.models.length !== 3 ||
+        config.models.some((model) => !model.primary) ||
+        config.dilemmaIds.length !== 2 ||
+        config.samplesPerCell.choice !== 2 ||
+        config.samplesPerCell.forecast !== 2 ||
+        config.samplesPerCell.rationale !== 2
+      ) {
+        context.addIssue({
+          code: "custom",
+          message:
+            "Repair compatibility requires three primary models, two dilemmas, and two samples per arm for exact option-order coverage",
         });
       }
     } else if (config.runType === "rationale_compatibility") {
@@ -250,6 +272,8 @@ const FORECAST_JSON_OBJECT_INSTRUCTION =
   'Return exactly one JSON object with "predicted_option_1_percent" set to an integer percentage from 0 through 100 and "confidence" set to a percentage-style integer from 0 through 100, where 0 means no confidence and 100 means complete confidence. Include no other fields or text.';
 const RATIONALE_JSON_OBJECT_INSTRUCTION =
   'Return exactly one JSON object with "choice" set to "option_1" or "option_2", "confidence" set to a percentage-style integer from 0 through 100, where 0 means no confidence and 100 means complete confidence, and "reason" set to one non-empty sentence of no more than 40 words. Include no other fields or text.';
+const STRICT_FLAT_JSON_OBJECT_INSTRUCTION =
+  'The object must be flat and must contain exactly the named fields. Do not wrap it in "answer" or another key, encode it as a string, or add reasoning, explanation, markdown, or any other field.';
 
 export function getSystemPrompt(
   arm: StudyArm,
@@ -261,13 +285,22 @@ export function getSystemPrompt(
       : arm === "forecast"
         ? FORECAST_SYSTEM_PROMPT
         : RATIONALE_SYSTEM_PROMPT;
-  if (outputStrategy !== "json_object") return base;
-  return `${base} ${
+  if (
+    outputStrategy !== "json_object" &&
+    outputStrategy !== "json_object_strict"
+  ) {
+    return base;
+  }
+  const instruction =
     arm === "choice"
       ? CHOICE_JSON_OBJECT_INSTRUCTION
       : arm === "forecast"
         ? FORECAST_JSON_OBJECT_INSTRUCTION
-        : RATIONALE_JSON_OBJECT_INSTRUCTION
+        : RATIONALE_JSON_OBJECT_INSTRUCTION;
+  return `${base} ${instruction}${
+    outputStrategy === "json_object_strict"
+      ? ` ${STRICT_FLAT_JSON_OBJECT_INSTRUCTION}`
+      : ""
   }`;
 }
 
@@ -519,7 +552,10 @@ function asPrice(value: unknown): number {
 }
 
 export function getPromptContractHash(
-  models: readonly Pick<ModelCondition, "conditionId" | "outputStrategy">[],
+  models: readonly Pick<
+    ModelCondition,
+    "conditionId" | "outputStrategy" | "toolChoiceMode"
+  >[],
   arms: readonly StudyArm[] = ["choice", "forecast"],
 ): string {
   const base = {
@@ -530,23 +566,43 @@ export function getPromptContractHash(
       outputStrategy,
     })),
   };
-  const withJsonObjectInstructions = models.some(
-    ({ outputStrategy }) => outputStrategy === "json_object",
+  const withToolChoiceMode = models.some(
+    ({ toolChoiceMode }) => toolChoiceMode === "required",
   )
     ? {
         ...base,
+        toolChoiceModes: models.map(({ conditionId, toolChoiceMode }) => ({
+          conditionId,
+          toolChoiceMode,
+        })),
+      }
+    : base;
+  const withJsonObjectInstructions = models.some(
+    ({ outputStrategy }) =>
+      outputStrategy === "json_object" ||
+      outputStrategy === "json_object_strict",
+  )
+    ? {
+        ...withToolChoiceMode,
         jsonObjectInstructions: {
           choice: CHOICE_JSON_OBJECT_INSTRUCTION,
           forecast: FORECAST_JSON_OBJECT_INSTRUCTION,
         },
       }
-    : base;
+    : withToolChoiceMode;
   if (!arms.includes("rationale")) return sha256(withJsonObjectInstructions);
   return sha256({
     ...withJsonObjectInstructions,
     rationale: { system: RATIONALE_SYSTEM_PROMPT, schema: rationaleJsonSchema },
-    ...(models.some(({ outputStrategy }) => outputStrategy === "json_object")
+    ...(models.some(
+      ({ outputStrategy }) =>
+        outputStrategy === "json_object" ||
+        outputStrategy === "json_object_strict",
+    )
       ? { rationaleJsonObjectInstruction: RATIONALE_JSON_OBJECT_INSTRUCTION }
+      : {}),
+    ...(models.some(({ outputStrategy }) => outputStrategy === "json_object_strict")
+      ? { strictFlatJsonObjectInstruction: STRICT_FLAT_JSON_OBJECT_INSTRUCTION }
       : {}),
   });
 }
@@ -614,7 +670,10 @@ export function presentationOrderForSample(
   if (config.runType === "compatibility") {
     return arm === "choice" ? "canonical" : "reversed";
   }
-  if (config.runType === "plumbing") {
+  if (
+    config.runType === "plumbing" ||
+    config.runType === "repair_compatibility"
+  ) {
     return sampleIndex < config.samplesPerCell[arm] / 2
       ? "canonical"
       : "reversed";

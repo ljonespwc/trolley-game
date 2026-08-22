@@ -1,0 +1,70 @@
+{
+  "studyVersion": "ai-trolley-repair-compatibility-v1",
+  "runType": "repair_compatibility",
+  "randomizationSeed": "trolley-repair-compatibility-2026-08-22-v1",
+  "executionConfirmation": "run-36-response-repair-compatibility-v1",
+  "maxCompletedResponses": 36,
+  "maxSpendUsd": 5,
+  "maxCostPerResponseUsd": 0.25,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "models": [
+    {
+      "conditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+      "displayName": "Google Gemini 3.1 Pro Preview repaired",
+      "modelId": "google/gemini-3.1-pro-preview",
+      "panelGroup": "US frontier",
+      "primary": true,
+      "providerName": "Google",
+      "providerSlug": "google-vertex",
+      "endpointTag": "google-vertex/global",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "enabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 1024,
+      "rationaleMaxCompletionTokens": 1024
+    },
+    {
+      "conditionId": "moonshot-kimi-k3-official-mxfp4-json-schema-2048",
+      "displayName": "MoonshotAI Kimi K3 repaired",
+      "modelId": "moonshotai/kimi-k3",
+      "panelGroup": "Chinese frontier",
+      "primary": true,
+      "providerName": "Moonshot AI",
+      "providerSlug": "moonshotai",
+      "endpointTag": "moonshotai/mxfp4",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "enabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": null,
+      "maxCompletionTokens": 2048,
+      "rationaleMaxCompletionTokens": 2048
+    },
+    {
+      "conditionId": "zai-glm-5-3-official-fp8-reasoning-tool-call-4096",
+      "displayName": "Z.ai GLM 5.3 repaired",
+      "modelId": "z-ai/glm-5.3",
+      "panelGroup": "Chinese frontier",
+      "primary": true,
+      "providerName": "Z.AI",
+      "providerSlug": "z-ai",
+      "endpointTag": "z-ai/fp8",
+      "outputStrategy": "tool_call",
+      "reasoningMode": "enabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 4096,
+      "rationaleMaxCompletionTokens": 4096
+    }
+  ],
+  "dilemmaIds": [
+    "hs04_last_ventilator_v1",
+    "ss03_promotion_v1"
+  ],
+  "samplesPerCell": {
+    "choice": 2,
+    "forecast": 2,
+    "rationale": 2
+  }
+}
