@@ -1,6 +1,7 @@
 # Method Pilot Execution Checklist
 
-**Status:** Ready for pre-pilot review; no method-pilot requests have been sent
+**Status:** Gate 0 verified; awaiting explicit primary-lane approval; no
+method-pilot requests have been sent
 
 **Study:** `ai-trolley-method-pilot-v2`
 **Purpose:** Operate, verify, preserve, and review the 8,640-response method
@@ -38,24 +39,28 @@ silently replace this identity.
 
 ## Gate 0 — readiness before Lance authorizes the pilot
 
-- [ ] Lance confirms that the actual OpenRouter account credits have been
-  topped up. The `/key` endpoint reports key allowance, not account balance.
-- [ ] Confirm the working tree is clean and record the exact local commit:
-  `git status --short` and `git rev-parse HEAD`.
-- [ ] Confirm that the execution commit contains `d90d06e` and that the frozen
-  manifest hash above has not changed.
-- [ ] Run `pnpm study:ai:test`.
-- [ ] Run `pnpm check`.
-- [ ] Run `pnpm study:ai:method:preflight`. This authenticates and validates
+- [x] Lance confirmed $58 in actual OpenRouter credits on August 22, 2026. The
+  `/key` endpoint reports key allowance, not account balance.
+- [x] Confirmed the working tree was clean and recorded readiness commit
+  `4c2d7d442d34910e087d93412f92d32daee34c51`.
+- [x] Confirmed that the readiness commit contains `d90d06e` and that the
+  frozen manifest and schedule hashes above have not changed.
+- [x] Ran `pnpm study:ai:test`: 23/23 passed.
+- [x] Ran `pnpm check`: 127 passed, 4 intentionally skipped; lint, typecheck,
+  production build, client-secret scan, tracked-secret scan, and security audit
+  passed.
+- [x] Ran `pnpm study:ai:method:preflight`. This authenticated and validated
   8,640 request bodies but sends no model requests.
-- [ ] Run `pnpm study:ai:method:dry-run:primary` and confirm 7,440 selected
+  No chat-completion or paid model request was sent.
+- [x] Ran `pnpm study:ai:method:dry-run:primary` and confirmed 7,440 selected
   requests, the manifest hash above, and a $50 selected ceiling.
-- [ ] Confirm sufficient local disk space for raw JSONL, SQLite, and a second
-  local archive copy.
-- [ ] Confirm no existing `ai-trolley-method-pilot-v2` raw shards belong to a
-  different manifest. Never delete a legitimate partial run merely to restart.
-- [ ] Present the readiness result to Lance and obtain an explicit green light
-  for the 7,440-call primary lane.
+- [x] Confirmed 33 GiB of local disk space is available for raw JSONL, SQLite,
+  and a second local archive copy.
+- [x] Confirmed no existing `ai-trolley-method-pilot-v2` run directory or raw
+  shard conflicts with the frozen manifest.
+- [x] Prepared and presented the readiness result on August 22, 2026 at
+  12:26 PDT.
+- [ ] Obtain Lance's explicit green light for the 7,440-call primary lane.
 
 Stop here until that approval is given.
 
