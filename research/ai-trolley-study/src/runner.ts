@@ -46,6 +46,8 @@ export type FrozenStudyArtifacts = {
   modelsFile: string;
 };
 
+class ProviderCooldownRequiredError extends Error {}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object";
 }
@@ -507,7 +509,9 @@ export async function runFrozenStudy(
               );
               break;
             }
-            throw new Error(`Retry limit reached after HTTP ${result.response.status}`);
+            throw new ProviderCooldownRequiredError(
+              `Retry limit reached after HTTP ${result.response.status}`,
+            );
           }
           if (!result.response.ok) throw new Error(error ?? "OpenRouter request failed");
           if (status === "api_error") {
@@ -575,14 +579,24 @@ export async function runFrozenStudy(
         for (const request of partition) {
           if (executionError) return;
           if (completed.has(request.logicalKey)) continue;
-          try {
-            await executeRequest(request);
-            if (manifest.manifestVersion === 2) {
-              await sleep(providerRequestPacingMs(request, models));
+          while (!completed.has(request.logicalKey)) {
+            try {
+              await executeRequest(request);
+              if (manifest.manifestVersion === 2) {
+                await sleep(providerRequestPacingMs(request, models));
+              }
+            } catch (error) {
+              if (error instanceof ProviderCooldownRequiredError) {
+                console.warn(
+                  `Provider cooldown: ${request.modelConditionId}; retrying pending key in 300 seconds.`,
+                );
+                await sleep(300_000);
+                if (executionError) return;
+                continue;
+              }
+              executionError ??= error;
+              return;
             }
-          } catch (error) {
-            executionError ??= error;
-            return;
           }
         }
       }),
