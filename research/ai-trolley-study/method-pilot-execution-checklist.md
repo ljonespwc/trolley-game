@@ -1,7 +1,8 @@
 # Method Pilot Execution Checklist
 
-**Status:** Gate 0 verified; awaiting explicit primary-lane approval; no
-method-pilot requests have been sent
+**Status:** Step 1 complete; primary analytical lane contains 7,440 terminal
+responses; free-control lane remains stopped pending reconciliation and explicit
+approval
 
 **Study:** `ai-trolley-method-pilot-v2`
 **Purpose:** Operate, verify, preserve, and review the 8,640-response method
@@ -32,6 +33,13 @@ not start either paid lane until Lance explicitly authorizes that lane.
   `runs/ai-trolley-method-pilot-v2/raw/` (ignored, append-only JSONL shards)
 - [x] Analytical warehouse:
   `runs/ai-trolley-method-pilot-v2/study.sqlite` (ignored, rebuildable)
+- [x] Approved replacement manifest for the two unusable CoreWeave conditions:
+  `ai-trolley-method-pilot-replacement-v1`, hash
+  `49d26f974c0def934cf6e3f343cc16bbb88bc259ee4b3a925176e6771ddfc9b4`
+- [x] Replacement conditions preserve model family and quantization while using
+  stable pinned routes: Qwen 3.8 27B FP8 on Reka and GPT-OSS 120B FP4 on
+  BaseTen. The incomplete CoreWeave evidence remains preserved but is
+  superseded and excluded from the analytical composite.
 
 If any frozen hash, scenario, model/provider condition, prompt contract, or
 sampling setting changes, stop and create a newly versioned manifest. Do not
@@ -60,27 +68,43 @@ silently replace this identity.
   shard conflicts with the frozen manifest.
 - [x] Prepared and presented the readiness result on August 22, 2026 at
   12:26 PDT.
-- [ ] Obtain Lance's explicit green light for the 7,440-call primary lane.
+- [x] Lance explicitly authorized the 7,440-call primary lane on August 22,
+  2026.
 
-Stop here until that approval is given.
+Gate 0 exited after that approval.
 
 ## Step 1 — run the 7,440-call primary method-pilot lane
 
-- [ ] Start only the primary lane with
+- [x] Started only the primary lane with
   `pnpm study:ai:method:run:primary`.
-- [ ] Keep the free-control lane stopped while the primary lane is running.
-- [ ] Preserve the command output and monitor completed count, status, model,
+- [x] Kept the free-control lane stopped while the primary lane was running.
+- [x] Preserved the command output and monitored completed count, status, model,
   dilemma, and recorded cost without exposing the API key or raw environment.
-- [ ] If the process stops, diagnose the invariant or provider failure first;
-  resume the same command only when safe. Deterministic logical keys prevent
-  completed calls from being repeated.
-- [ ] Do not bypass the $50 lane ceiling, per-response ceiling, frozen provider
+- [x] Diagnosed each interruption before resuming. Deterministic logical keys
+  prevented completed calls from being repeated. The original CoreWeave routes
+  repeatedly hit shared-pool rate limits, so Lance approved a new versioned
+  two-condition replacement manifest rather than silently changing the frozen
+  primary manifest.
+- [x] Did not bypass the $50 lane ceiling, per-response ceiling, frozen provider
   routing, manifest validation, or provider-identity checks.
-- [ ] Record start/end timestamps, terminal count, attempt count, and total
-  recorded cost.
+- [x] Recorded execution window: August 22, 2026 from
+  `2026-08-22T19:28:02.528Z` through `2026-08-22T21:45:44.120Z`.
+- [x] Recorded exactly 7,440 analytical terminal responses: 6,200 retained from
+  the original manifest plus 1,240 from the approved replacement manifest.
+- [x] Recorded 7,751 total attempts and $16.613433 in total execution cost,
+  including 300 attempts and $0.022661 spent on the preserved, superseded
+  CoreWeave conditions. This remained below the $50 primary ceiling.
+- [x] Verified both SQLite databases report integrity `ok`; all 12 retained
+  conditions contain 620 terminal responses; composite arm totals are exactly
+  6,000 choice, 1,200 forecast, and 240 rationale; provider-mismatch attempts
+  are zero.
+- [x] Stopped the original runner immediately after the ten retained original
+  conditions reached 620 each. The superseded CoreWeave backlog was not allowed
+  to hold the primary exit open.
 
-Primary-lane exit: exactly 7,440 terminal logical responses are present, or the
-run is explicitly classified as incomplete with the reason preserved.
+Primary-lane exit satisfied: exactly 7,440 terminal logical responses are
+present in the approved analytical composite. Full Step 2 reconciliation is
+still required before any free-control execution.
 
 ## Step 2 — reconcile the primary lane before running free controls
 
