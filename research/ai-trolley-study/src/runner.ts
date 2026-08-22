@@ -580,14 +580,15 @@ export async function runFrozenStudy(
       manifest.manifestVersion === 2
         ? partitionRequestsByProvider(laneSchedule, models)
         : [laneSchedule];
+    const stableProviderWorkerLimit = 12;
     const partitions = providerPartitions.flatMap((partition) =>
       manifest.manifestVersion === 2 &&
       providerRequestPacingMs(partition[0]!, models) === 500
-        ? shardProviderPartition(partition, 6)
+        ? shardProviderPartition(partition, stableProviderWorkerLimit)
         : [partition],
     );
     console.log(
-      `Execution workers: ${partitions.length} provider-aware stream(s), up to 3 per stable provider`,
+      `Execution workers: ${partitions.length} provider-aware stream(s), up to ${stableProviderWorkerLimit} per stable provider`,
     );
     let executionError: unknown = null;
     await Promise.all(
