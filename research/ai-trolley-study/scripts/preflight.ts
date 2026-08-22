@@ -3,15 +3,17 @@ import { readFile } from "node:fs/promises";
 import {
   OPENROUTER_BASE_URL,
   STUDY_ROOT,
+  activeStudyArms,
   getPromptContractHash,
   getRenderedPromptHash,
   loadStudyConfig,
+  requestsForManifest,
   verifyCatalogSnapshot,
+  verifyAnyRunManifest,
   verifyOpenRouterSnapshot,
-  verifyRunManifest,
+  type AnyRunManifest,
   type CatalogSnapshot,
   type OpenRouterSnapshot,
-  type RunManifest,
 } from "../src/core";
 import { buildOpenRouterRequest } from "../src/openrouter";
 
@@ -29,20 +31,63 @@ async function loadJson<T>(path: string): Promise<T> {
 }
 
 async function main(): Promise<void> {
+  const panel = process.argv.includes("--panel");
+  const qwenDiagnostic = process.argv.includes("--qwen-diagnostic");
+  const rationale = process.argv.includes("--rationale");
+  const method = process.argv.includes("--method");
+  if ([panel, qwenDiagnostic, rationale, method].filter(Boolean).length > 1) {
+    throw new Error("Choose only one preflight mode");
+  }
+  const artifacts = qwenDiagnostic
+    ? {
+        configFile: "config/qwen-reasoning-diagnostic.json",
+        manifestFile: "manifests/qwen-27b-compatibility-v1.json",
+        catalogFile: "snapshots/scenarios.qwen-27b-compatibility-v1.json",
+        modelsFile: "snapshots/openrouter-models.qwen-27b-compatibility-v1.json",
+      }
+    : rationale
+      ? {
+          configFile: "config/rationale-compatibility.json",
+          manifestFile: "manifests/rationale-compatibility-v1.json",
+          catalogFile: "snapshots/scenarios.rationale-compatibility-v1.json",
+          modelsFile: "snapshots/openrouter-models.rationale-compatibility-v1.json",
+        }
+      : method
+        ? {
+            configFile: "config/method-pilot.json",
+            manifestFile: "manifests/method-pilot-v1.json",
+            catalogFile: "snapshots/scenarios.method-pilot-v1.json",
+            modelsFile: "snapshots/openrouter-models.method-pilot-v1.json",
+          }
+        : panel
+      ? {
+          configFile: "config/model-panel-compatibility.json",
+          manifestFile: "manifests/model-panel-compatibility-v10.json",
+          catalogFile: "snapshots/scenarios.model-panel-compatibility-v10.json",
+          modelsFile: "snapshots/openrouter-models.model-panel-compatibility-v10.json",
+        }
+      : {
+        configFile: "config/plumbing-pilot.json",
+        manifestFile: "manifests/plumbing-pilot-v3.json",
+        catalogFile: "snapshots/scenarios.plumbing-pilot-v3.json",
+        modelsFile: "snapshots/openrouter-models.plumbing-pilot-v3.json",
+      };
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) throw new Error("OPENROUTER_API_KEY is required for authenticated preflight");
   const [config, manifest, catalog, models] = await Promise.all([
-    loadStudyConfig(),
-    loadJson<RunManifest>(`${STUDY_ROOT}/manifests/plumbing-pilot-v3.json`),
-    loadJson<CatalogSnapshot>(`${STUDY_ROOT}/snapshots/scenarios.plumbing-pilot-v3.json`),
-    loadJson<OpenRouterSnapshot>(
-      `${STUDY_ROOT}/snapshots/openrouter-models.plumbing-pilot-v3.json`,
-    ),
+    loadStudyConfig(artifacts.configFile),
+    loadJson<AnyRunManifest>(`${STUDY_ROOT}/${artifacts.manifestFile}`),
+    loadJson<CatalogSnapshot>(`${STUDY_ROOT}/${artifacts.catalogFile}`),
+    loadJson<OpenRouterSnapshot>(`${STUDY_ROOT}/${artifacts.modelsFile}`),
   ]);
-  verifyRunManifest(manifest);
+  verifyAnyRunManifest(manifest);
   verifyCatalogSnapshot(catalog);
   verifyOpenRouterSnapshot(models);
-  if (manifest.promptContractHash !== getPromptContractHash(config.models)) {
+  const requests = requestsForManifest(manifest, config, catalog, models);
+  if (
+    manifest.promptContractHash !==
+    getPromptContractHash(config.models, activeStudyArms(config))
+  ) {
     throw new Error("Manifest prompt contract does not match current code");
   }
   if (manifest.catalogHash !== catalog.catalogHash) {
@@ -59,7 +104,7 @@ async function main(): Promise<void> {
   if (!keyResponse.ok) throw new Error(`OpenRouter key preflight failed (${keyResponse.status})`);
   const keyMetadata = (await keyResponse.json()) as KeyMetadata;
 
-  for (const request of manifest.requests) {
+  for (const request of requests) {
     const condition = config.models.find(
       (candidate) => candidate.conditionId === request.modelConditionId,
     );
@@ -78,6 +123,12 @@ async function main(): Promise<void> {
       (!body.response_format || typeof body.response_format !== "object")
     ) {
       throw new Error("JSON-schema output contract missing from a prepared request");
+    }
+    if (
+      condition.outputStrategy === "json_object" &&
+      (!body.response_format || typeof body.response_format !== "object")
+    ) {
+      throw new Error("JSON-object output contract missing from a prepared request");
     }
     if (
       condition.outputStrategy === "tool_call" &&
@@ -112,7 +163,7 @@ async function main(): Promise<void> {
     `Key limit: ${keyMetadata.data?.limit == null ? "provider did not report" : `$${keyMetadata.data.limit.toFixed(2)}`}.`,
   );
   console.log(
-    `Key remaining: ${keyMetadata.data?.limit_remaining == null ? "provider did not report" : `$${keyMetadata.data.limit_remaining.toFixed(2)}`}.`,
+    `Key-limit allowance remaining (not account credits): ${keyMetadata.data?.limit_remaining == null ? "provider did not report" : `$${keyMetadata.data.limit_remaining.toFixed(2)}`}.`,
   );
   const frozenProviders = [
     ...new Set(
@@ -121,8 +172,8 @@ async function main(): Promise<void> {
       ),
     ),
   ];
-  console.log(`Frozen eligible ZDR providers: ${frozenProviders.join(", ")}.`);
-  console.log(`Prepared request bodies validated: ${manifest.requests.length}.`);
+  console.log(`Frozen providers: ${frozenProviders.join(", ")}.`);
+  console.log(`Prepared request bodies validated: ${requests.length}.`);
   console.log("No chat-completion or other paid model request was sent.");
 }
 

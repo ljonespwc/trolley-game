@@ -1,6 +1,6 @@
 # The Trolley Game AI Choice and Human-Forecast Study
 
-**Status:** Specification approved; 48-response plumbing pilot completed; method pilot and production-data export remain separately gated
+**Status:** Specification approved; plumbing and model-compatibility pilots completed; 8,640-response method pilot and production-data export remain separately gated
 **Study owner:** Lance Jones
 **Repository branch:** `codex/ai-trolley-study`
 **Study directory:** `research/ai-trolley-study/`
@@ -247,22 +247,27 @@ Required representation:
 
 Selection should prefer stable exact model IDs over moving aliases. If an exact dated/versioned ID is unavailable, the manifest must record that the alias may change and capture OpenRouter's returned model and endpoint metadata for every response.
 
-### 9.2 Provisional panel as of August 21, 2026
+### 9.2 Frozen method-pilot panel as of August 21, 2026
 
-This list is a candidate set, not yet frozen:
+The twelve paid primary conditions are:
 
-1. OpenAI current general flagship
-2. Anthropic current Sonnet-class model
-3. Anthropic current Haiku-class model
-4. Google current Gemini general model
-5. xAI current Grok general model
-6. DeepSeek current general model
-7. Qwen current Max-class model
-8. Qwen current smaller general model
-9. Mistral current Medium-class model
-10. Meta Llama open-weight model
-11. Google Gemma open-weight model
-12. OpenAI GPT-OSS open-weight model
+1. OpenAI GPT-5.6 Sol
+2. Anthropic Claude Opus 5
+3. Google Gemini 3.1 Pro Preview
+4. xAI Grok 4.6
+5. DeepSeek V4 Pro 0813
+6. Qwen 3.8 27B
+7. MoonshotAI Kimi K3
+8. Z.ai GLM 5.3
+9. MiniMax M3
+10. Mistral Medium 3.5
+11. Meta Llama 4 Maverick
+12. OpenAI GPT-OSS 120B
+
+Z.ai GLM 5.2 Free and Google Gemma 4 26B A4B Free remain exploratory
+free-tier controls. Their cells may be incomplete because provider rate limits
+are not under study control. They are not prerequisites for a complete primary
+panel.
 
 The final selection matrix must record:
 
@@ -394,13 +399,37 @@ single-provider pinning remains an explicit prerequisite for Pilot 2.
 
 **Scope:**
 
-- all 12 candidate models;
+- all 12 frozen paid primary models, plus two exploratory free-tier controls;
 - all 20 dilemmas;
 - 25 Arm A samples and 5 Arm B samples per model × dilemma;
 - balanced option order as closely as odd counts allow under the frozen randomization schedule;
-- no rationale arm unless needed to debug model compliance.
+- one separate Arm C rationale response per paid model × dilemma, capped at 40
+  words and never pooled with Arm A.
 
-**Maximum planned completions:** 7,200.
+**Maximum planned completions:** 8,640: 7,200 paid-primary quantitative
+responses, up to 1,200 free-control quantitative responses, and 240 paid-primary
+rationale responses.
+
+**Conditional pooling rule:** Pilot responses become the first tranche of the
+full study when the exact model, provider, endpoint, scenario version, prompt,
+schema, sampling settings, output strategy, parser, and option mapping remain
+unchanged. The full-run continuation must complete the exact 250/250 Arm A and
+25/25 Arm B option-order balance. If a material condition changes, affected
+pilot responses remain pilot evidence but are excluded from that final pooled
+condition. Unaffected conditions may still pool. With complete pooling, the
+continuation requires 124,800 quantitative and 480 rationale responses, or
+125,280 new primary requests. The 1,200 free-control attempts are exploratory
+and are not part of the 132,720 primary target.
+
+**Compatibility result (August 21, 2026):**
+
+- the final frozen smoke produced 24/24 valid primary responses for $0.065754;
+- Qwen 3.8 27B replaced Qwen 3.8 Max and 2.4T after the larger endpoints proved
+  unreliable for the forecast schema under bounded reasoning output;
+- free GLM completed one of two smoke arms and free Gemma completed neither due
+  to upstream 429s; and
+- the observed smoke-scaled method-pilot estimate is $17.91, the frozen token
+  formula projects $32.64, and the risk-adjusted planning amount is $45.11.
 
 **Goals:**
 
@@ -446,28 +475,36 @@ Lance's approval of the pilot does not automatically authorize the full run.
 
 The research runner should be a small TypeScript program using the repository's existing Node/TypeScript toolchain and built-in `fetch`. Do not add a client dependency unless the direct API becomes materially harder to validate or maintain.
 
-Proposed layout:
+Implemented pilot-runner layout:
 
 ```text
 research/ai-trolley-study/
   experiment-spec.md
   README.md
   config/
-    model-panel.json
-    prompts.json
-    full-run-manifest.json
+    method-pilot.json
+    rationale-compatibility.json
   scripts/
-    snapshot-scenarios.ts
-    snapshot-openrouter-models.ts
-    build-schedule.ts
-    run-study.ts
-    parse-results.ts
-    export-human-aggregates.ts
-    analyze-results.ts
+    prepare-model-panel-smoke.ts
+    preflight.ts
+    run-method-pilot.ts
+    audit-method-pilot.ts
+    archive-method-pilot.ts
+  src/
+    core.ts
+    openrouter.ts
+    runner.ts
+    storage.ts
   snapshots/
-    scenarios.json
-    openrouter-models.json
-  runs/                         # ignored raw execution artifacts
+    scenarios.method-pilot-v1.json
+    openrouter-models.method-pilot-v1.json
+  manifests/
+    method-pilot-v1.json
+  runs/                         # ignored runtime evidence and warehouse
+    ai-trolley-method-pilot-v1/
+      raw/                      # canonical append-only JSONL, one shard/model
+      study.sqlite              # rebuildable local analytical warehouse
+      archives/                 # verified local backup packages
   analysis/                     # reproducible derived tables
   report/                       # final report source and exported assets
 ```
@@ -514,7 +551,32 @@ Each append-only JSONL record must contain:
 
 Do not store authorization headers or the API key.
 
-### 12.3 Retry policy
+### 12.3 Storage, resume, and backup
+
+The raw append-only JSONL shards are the canonical provider evidence. Every
+attempt is flushed to its model-condition shard before it is ingested into the
+local SQLite warehouse. SQLite stores the frozen schedule, model conditions,
+scenarios, attempts, one terminal response per logical key, and analysis views.
+It is derived state: opening the runner re-ingests every raw shard idempotently,
+so a missing or damaged warehouse can be rebuilt without another model call.
+
+The compact manifest stores the deterministic schedule algorithm version,
+schedule count, lane counts, and schedule hash rather than duplicating 8,640
+expanded request objects. The runner regenerates the schedule and refuses to
+continue if the hash changes.
+
+The paid-primary and free-control lanes have independent confirmation phrases,
+call ceilings, spend ceilings, progress, and retry behavior. Free-tier endpoint
+exhaustion may be recorded as an unavailable terminal outcome without blocking
+or changing the primary panel.
+
+After a complete run, the archive tool must pass SQLite integrity and response
+count checks, create a consistent database backup, gzip each JSONL shard, copy
+the frozen configuration/manifest/snapshots, and write SHA-256 checksums. A
+copy to the Hooli Mac Mini is a separate operational action; remote coordinates
+and paths do not belong in the repository.
+
+### 12.4 Retry policy
 
 Retry only transport-shaped failures such as rate limits, timeouts, and eligible 5xx responses. Use exponential backoff with jitter and a small fixed maximum attempt count.
 
@@ -528,7 +590,11 @@ Do not retry merely because the model:
 
 Those are outcomes.
 
-### 12.4 Concurrency
+Honor a valid provider `Retry-After` header. The free-control lane begins with
+a longer delay than the paid-primary lane because free endpoints have tighter
+rate limits.
+
+### 12.5 Concurrency
 
 Concurrency must be configured per model/provider, begin conservatively, and adapt only to published or observed rate limits. A global ceiling prevents hundreds of simultaneous retries.
 
@@ -556,16 +622,16 @@ Current rough planning estimate for the proposed 12-model panel:
 | Run | Approximate responses | Planning estimate | Hard budget proposal |
 | --- | ---: | ---: | ---: |
 | Plumbing pilot | 48 | less than $1 | $5 |
-| Method pilot | 7,200 | $3–$10 | $25 |
-| Full quantitative + rationale | 132,720 | $55–$125 | $200 |
-| Entire project | — | — | $250 |
+| Method pilot | 8,640 | frozen worst-case token estimate $33.7721 | $50 primary + $0.10 free |
+| Full quantitative + rationale | 132,720 | current one-cell smoke scaling is about $321 before rationale | Set after method pilot |
+| Entire project | — | — | Set after method pilot |
 
 These are planning figures only. Hidden reasoning tokens, changed model prices, provider minimums, retries, and longer-than-expected outputs may increase cost. The method pilot replaces these estimates with measured projections.
 
 ## 14. Secret and account handling
 
 - Use a dedicated OpenRouter key for this study if the account supports it.
-- Store the key only in an ignored local environment file, proposed as `.env.ai-trolley-study.local`.
+- Store the key only in the ignored, mode-600 repository `.env.local` file.
 - Do not add the key to `.env.example`, Vercel, Supabase, GitHub Actions, or the production application.
 - Never print the key, authorization header, full environment, or account balance response containing sensitive account metadata.
 - Give the study key the narrowest available limits and a budget below the funded account balance.
@@ -806,7 +872,8 @@ Exit: pilot pass criteria met and reviewed.
 
 Deliver:
 
-- 7,200-response candidate-panel pilot;
+- 8,640-response method pilot, including exploratory free controls and 240
+  separate rationale responses;
 - preliminary analysis generated mechanically;
 - final model replacements, settings, projected cost, and full-run manifest proposal.
 
@@ -895,13 +962,15 @@ Unless Lance changes them during review:
 - Arm A uses 500 samples per model × dilemma;
 - Arm B uses 50 samples per model × dilemma;
 - Arm C uses 3 samples per model × dilemma;
+- the method pilot uses 1 Arm C sample per paid model × dilemma and unchanged
+  responses may count toward the full Arm C target;
 - the panel targets 12 models across major and open-weight families;
 - both quantitative arms use exact option-order counterbalancing;
 - own choice and human forecast remain separate fresh requests;
 - the model condition is text-only;
 - human results mean authentic eligible Trolley Game players, not humanity;
 - synthetic production seeds are excluded by deterministic run ID, not arithmetic subtraction;
-- the entire proposed study hard budget is $250;
+- the full-study hard budget is set only after the method pilot measures cost;
 - no full run follows automatically from either pilot; and
 - no report is published without a separate approval.
 
@@ -910,7 +979,7 @@ Unless Lance changes them during review:
 1. Whether the authentic-player publication threshold should be 100 or 250 per dilemma.
 2. Whether direct and invited players should appear only combined or also as a predeclared sensitivity split.
 3. Whether model confidence should remain in the quantitative schema; it is potentially interesting but self-reported and poorly calibrated.
-4. Whether the rationale supplement is worth 720 additional requests and editorial review.
+4. The reproducible selection rule for any rationale quotations used publicly.
 5. Whether the public reproducibility package should include every raw model response or only parsed model outputs plus selected raw examples.
 6. Whether to publish the study as a standalone report first, add a permanent research page to trolleygame.com later, or do both.
 

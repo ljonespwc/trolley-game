@@ -1,0 +1,33 @@
+{
+  "studyVersion": "ai-trolley-qwen-27b-compatibility-v1",
+  "runType": "compatibility",
+  "randomizationSeed": "trolley-qwen-27b-compatibility-2026-08-21-v1",
+  "executionConfirmation": "run-2-response-qwen-27b-compatibility-v1",
+  "maxCompletedResponses": 2,
+  "maxSpendUsd": 1,
+  "maxCostPerResponseUsd": 0.1,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "models": [
+    {
+      "conditionId": "qwen-3-8-27b-coreweave-fp8-json-schema",
+      "displayName": "Qwen 3.8 27B",
+      "modelId": "qwen/qwen3.8-27b",
+      "panelGroup": "Chinese frontier",
+      "primary": true,
+      "providerName": "CoreWeave",
+      "providerSlug": "coreweave",
+      "endpointTag": "coreweave/fp8",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "disabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 256
+    }
+  ],
+  "dilemmaIds": ["hs05_volunteer_withdraws_v1"],
+  "samplesPerCell": {
+    "choice": 1,
+    "forecast": 1
+  }
+}

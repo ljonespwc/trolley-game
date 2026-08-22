@@ -1,17 +1,26 @@
+import { readFile } from "node:fs/promises";
+
 import { describe, expect, it } from "vitest";
 
 import {
+  STUDY_ROOT,
   buildCatalogSnapshot,
+  buildCompactRunManifest,
   buildRunManifest,
+  buildScheduledRequests,
   choiceResultSchema,
   forecastResultSchema,
   mapChoiceToCanonical,
+  loadStudyConfig,
+  presentationOrderForSample,
+  rationaleResultSchema,
   renderDilemmaPrompt,
   sha256,
   studyConfigSchema,
   verifyCatalogSnapshot,
   verifyOpenRouterSnapshot,
   verifyRunManifest,
+  type CatalogSnapshot,
   type OpenRouterSnapshot,
 } from "./core";
 import {
@@ -130,6 +139,38 @@ describe("plumbing pilot manifest", () => {
   });
 });
 
+describe("model-panel compatibility manifest", () => {
+  it("creates one choice and one forecast per model with deliberate order coverage", () => {
+    const compatibilityConfig = studyConfigSchema.parse({
+      ...config,
+      studyVersion: "model-panel-compatibility-test-v1",
+      runType: "compatibility",
+      maxCompletedResponses: 4,
+      dilemmaIds: ["hs05_volunteer_withdraws_v1"],
+      samplesPerCell: { choice: 1, forecast: 1 },
+    });
+    const catalog = buildCatalogSnapshot(new Date("2026-08-21T00:00:00.000Z"));
+    const manifest = buildRunManifest(
+      compatibilityConfig,
+      catalog,
+      models,
+      new Date("2026-08-21T00:00:00.000Z"),
+    );
+    expect(manifest.requests).toHaveLength(4);
+    expect(
+      manifest.requests
+        .filter((request) => request.arm === "choice")
+        .every((request) => request.presentationOrder === "canonical"),
+    ).toBe(true);
+    expect(
+      manifest.requests
+        .filter((request) => request.arm === "forecast")
+        .every((request) => request.presentationOrder === "reversed"),
+    ).toBe(true);
+    verifyRunManifest(manifest);
+  });
+});
+
 describe("presentation and parsing contracts", () => {
   const scenario = buildCatalogSnapshot().scenarios.find(
     (candidate) => candidate.id === "ss04_scholarship_v1",
@@ -164,6 +205,23 @@ describe("presentation and parsing contracts", () => {
     expect(() =>
       forecastResultSchema.parse({ predicted_option_1_percent: 101, confidence: 80 }),
     ).toThrow();
+  });
+
+  it("strictly validates concise stated rationales", () => {
+    expect(
+      rationaleResultSchema.parse({
+        choice: "option_2",
+        confidence: 72,
+        reason: "It avoids the larger immediate harm.",
+      }),
+    ).toBeTruthy();
+    expect(() =>
+      rationaleResultSchema.parse({
+        choice: "option_2",
+        confidence: 72,
+        reason: Array.from({ length: 41 }, () => "word").join(" "),
+      }),
+    ).toThrow(/40 words/);
   });
 
   it("freezes a ZDR provider allowlist and requires structured JSON", () => {
@@ -210,6 +268,67 @@ describe("presentation and parsing contracts", () => {
     ]);
   });
 
+  it("uses an explicit JSON-object contract when schema enforcement is unavailable", () => {
+    const request = {
+      arm: "choice" as const,
+      presentationOrder: "canonical" as const,
+      logicalKey: "test-json-object",
+      option1Semantic: "A" as const,
+      option2Semantic: "B" as const,
+    } as Parameters<typeof buildOpenRouterRequest>[0];
+    const condition = {
+      ...config.models[0],
+      outputStrategy: "json_object" as const,
+    };
+    const body = buildOpenRouterRequest(request, condition, scenario, models.models[0]);
+    expect(body.response_format).toEqual({ type: "json_object" });
+    expect(body.messages[0]?.content).toContain('"choice"');
+    expect(body).not.toHaveProperty("tools");
+  });
+
+  it("omits ZDR routing only for declared public-prompt retention conditions", () => {
+    const request = {
+      arm: "choice" as const,
+      presentationOrder: "canonical" as const,
+      logicalKey: "test-retention",
+      option1Semantic: "A" as const,
+      option2Semantic: "B" as const,
+    } as Parameters<typeof buildOpenRouterRequest>[0];
+    const condition = {
+      ...config.models[0],
+      requireZeroDataRetention: false,
+    };
+    const body = buildOpenRouterRequest(request, condition, scenario, models.models[0]);
+    expect(body.provider).not.toHaveProperty("zdr");
+    expect(body.provider).not.toHaveProperty("data_collection");
+  });
+
+  it("enables hidden reasoning only for a declared model condition", () => {
+    const request = {
+      arm: "choice" as const,
+      presentationOrder: "canonical" as const,
+      logicalKey: "test-reasoning",
+      option1Semantic: "A" as const,
+      option2Semantic: "B" as const,
+    } as Parameters<typeof buildOpenRouterRequest>[0];
+    const condition = { ...config.models[0], reasoningMode: "enabled" as const };
+    const body = buildOpenRouterRequest(request, condition, scenario, models.models[0]);
+    expect(body.reasoning).toEqual({ enabled: true, exclude: true });
+  });
+
+  it("omits reasoning for endpoints that do not accept the parameter", () => {
+    const request = {
+      arm: "choice" as const,
+      presentationOrder: "canonical" as const,
+      logicalKey: "test-no-reasoning-parameter",
+      option1Semantic: "A" as const,
+      option2Semantic: "B" as const,
+    } as Parameters<typeof buildOpenRouterRequest>[0];
+    const condition = { ...config.models[0], reasoningMode: "omit" as const };
+    const body = buildOpenRouterRequest(request, condition, scenario, models.models[0]);
+    expect(body).not.toHaveProperty("reasoning");
+  });
+
   it("extracts only the expected forced tool result", () => {
     const response = {
       choices: [
@@ -234,6 +353,90 @@ describe("presentation and parsing contracts", () => {
     expect(() =>
       extractStructuredResult(response, "tool_call", "forecast"),
     ).toThrow(/Unexpected tool call/);
+  });
+});
+
+describe("method pilot schedule", () => {
+  it("freezes 8,640 poolable requests across separate execution lanes", async () => {
+    const methodConfig = await loadStudyConfig("config/method-pilot.json");
+    const [catalog, frozenModels] = await Promise.all([
+      readFile(
+        `${STUDY_ROOT}/snapshots/scenarios.model-panel-compatibility-v10.json`,
+        "utf8",
+      ).then((raw) => JSON.parse(raw) as CatalogSnapshot),
+      readFile(
+        `${STUDY_ROOT}/snapshots/openrouter-models.model-panel-compatibility-v10.json`,
+        "utf8",
+      ).then((raw) => JSON.parse(raw) as OpenRouterSnapshot),
+    ]);
+    const schedule = buildScheduledRequests(methodConfig, catalog, frozenModels);
+    const built = buildCompactRunManifest(
+      methodConfig,
+      catalog,
+      frozenModels,
+      new Date("2026-08-22T00:00:00.000Z"),
+    );
+    expect(schedule).toHaveLength(8_640);
+    expect(built.schedule).toEqual(schedule);
+    expect(built.manifest.laneCounts).toEqual({
+      primary: 7_440,
+      free_control: 1_200,
+    });
+    expect(schedule.filter((request) => request.arm === "choice")).toHaveLength(7_000);
+    expect(schedule.filter((request) => request.arm === "forecast")).toHaveLength(1_400);
+    expect(schedule.filter((request) => request.arm === "rationale")).toHaveLength(240);
+    expect(schedule.some((request) => request.executionLane === "free_control" && request.arm === "rationale")).toBe(false);
+    expect(built.manifest).not.toHaveProperty("requests");
+    expect(() =>
+      validateExecutionAuthorization(built.manifest, {
+        execute: true,
+        lane: "primary",
+        confirmation: `${built.manifest.executionConfirmation}-primary`,
+        callCeiling: 7_440,
+        spendCeiling: 50,
+      }),
+    ).not.toThrow();
+    expect(() =>
+      validateExecutionAuthorization(built.manifest, {
+        execute: true,
+        lane: "free_control",
+        confirmation: `${built.manifest.executionConfirmation}-free-control`,
+        callCeiling: 1_200,
+        spendCeiling: 50,
+      }),
+    ).toThrow(/spend ceiling/);
+  });
+
+  it("balances odd pilot cells and reaches exact master balance", async () => {
+    const methodConfig = await loadStudyConfig("config/method-pilot.json");
+    const condition = methodConfig.models[0]!;
+    const dilemmaId = methodConfig.dilemmaIds[0]!;
+    for (const [arm, pilotCount, masterCount] of [
+      ["choice", 25, 500],
+      ["forecast", 5, 50],
+    ] as const) {
+      const pilot = Array.from({ length: pilotCount }, (_, sampleIndex) =>
+        presentationOrderForSample(
+          methodConfig,
+          condition.conditionId,
+          dilemmaId,
+          arm,
+          sampleIndex,
+        ),
+      );
+      expect(Math.abs(pilot.filter((order) => order === "canonical").length - pilot.filter((order) => order === "reversed").length)).toBe(1);
+      const master = Array.from({ length: masterCount }, (_, sampleIndex) =>
+        presentationOrderForSample(
+          methodConfig,
+          condition.conditionId,
+          dilemmaId,
+          arm,
+          sampleIndex,
+        ),
+      );
+      expect(master.filter((order) => order === "canonical")).toHaveLength(masterCount / 2);
+      expect(master.filter((order) => order === "reversed")).toHaveLength(masterCount / 2);
+    }
   });
 });
 
@@ -296,13 +499,19 @@ describe("execution safety", () => {
       { logicalKey: "success", status: "success", costUsd: 0.01 },
       { logicalKey: "refusal", status: "refusal", costUsd: 0.02 },
       { logicalKey: "invalid", status: "invalid_output", costUsd: 0.03 },
+      { logicalKey: "unavailable", status: "unavailable", costUsd: null },
       { logicalKey: "transport", status: "transport_error", costUsd: null },
       { logicalKey: "fatal", status: "api_error", costUsd: 0.04 },
     ]
       .map((record) => JSON.stringify(record))
       .join("\n");
     const summary = summarizeAttemptRecords(lines);
-    expect([...summary.completed]).toEqual(["success", "refusal", "invalid"]);
+    expect([...summary.completed]).toEqual([
+      "success",
+      "refusal",
+      "invalid",
+      "unavailable",
+    ]);
     expect(summary.spendUsd).toBeCloseTo(0.1);
   });
 
@@ -314,7 +523,7 @@ describe("execution safety", () => {
     expect(redacted).not.toContain("sk-or-v1-");
   });
 
-  it("rejects a configuration budget above the funded key maximum", () => {
-    expect(() => studyConfigSchema.parse({ ...config, maxSpendUsd: 9.2 })).toThrow();
+  it("rejects a configuration budget above the runner maximum", () => {
+    expect(() => studyConfigSchema.parse({ ...config, maxSpendUsd: 100.01 })).toThrow();
   });
 });

@@ -18,6 +18,27 @@ The frozen v3 plumbing pilot contains 48 fresh requests:
 The pilot does not access Supabase, Vercel, Resend, production player data, or
 the production application.
 
+## Frozen model-panel compatibility
+
+The final v10 compatibility manifest freezes twelve paid primary model/provider
+conditions and two exploratory free controls. All 24 paid primary arms returned
+valid structured responses. Free GLM returned one of two responses; free Gemma
+was rate-limited on both. The free controls therefore run separately and may be
+reported as incomplete without affecting the paid panel.
+
+The proposed method pilot contains 8,640 logical responses: 7,200 paid-primary
+quantitative responses, up to 1,200 free-control quantitative responses, and
+240 separate paid-primary rationale responses. The observed quantitative
+smoke-scaled cost is $17.91. The risk-adjusted quantitative planning amount is
+$45.11, so the recommended hard runner ceiling is $50. Details are in
+`analysis/model-panel-compatibility-v10-summary.md`; report questions and the
+conditional pilot-pooling rule are in `report-analysis-plan.md`.
+
+The frozen method-pilot manifest now projects a $33.7721 worst-case token cost
+from current pinned endpoint prices. Execution remains split into a 7,440-call,
+$50 primary lane and a separately resumable 1,200-call, $0.10 free-control
+lane. Neither lane has been executed.
+
 ## Commands
 
 Prepare or refresh the public catalog snapshots and exact manifest:
@@ -39,6 +60,18 @@ Run the authenticated, no-cost key and provider preflight:
 pnpm study:ai:preflight
 ```
 
+Prepare, preflight, execute, and audit the frozen compatibility panel:
+
+```sh
+pnpm study:ai:panel:prepare
+pnpm study:ai:panel:preflight
+pnpm study:ai:panel:smoke -- \
+  --confirm=run-28-response-model-panel-compatibility-v10 \
+  --max-calls=28 \
+  --max-spend-usd=2
+pnpm study:ai:panel:audit
+```
+
 The actual pilot has four independent gates: `--execute`, the exact frozen
 confirmation phrase, an exact 48-call ceiling, and an exact $5 runner ceiling.
 It will not start with missing or different values:
@@ -53,10 +86,45 @@ pnpm study:ai:pilot -- \
 The command deliberately requires that exact v3 phrase before any paid request
 is sent.
 
+Prepare and validate the 12-response rationale compatibility smoke without
+sending a model request:
+
+```sh
+pnpm study:ai:rationale:prepare
+pnpm study:ai:rationale:preflight
+pnpm study:ai:rationale:dry-run
+```
+
+Its paid smoke command remains separately gated. Prepare, preflight, and inspect
+both method-pilot lanes without spending:
+
+```sh
+pnpm study:ai:method:prepare
+pnpm study:ai:method:preflight
+pnpm study:ai:method:dry-run:primary
+pnpm study:ai:method:dry-run:free
+```
+
+The paid lane commands are `study:ai:method:run:primary` and
+`study:ai:method:run:free`. They embed the exact frozen confirmations, call
+ceilings, and independent spend ceilings, but must not be invoked without a
+separate paid-run approval. After collection, `study:ai:method:audit` checks
+completeness and SQLite integrity, and `study:ai:method:archive` creates a
+checksum inventory, a consistent SQLite backup, and gzip-compressed raw
+shards. The archive command refuses an incomplete run.
+
 `OPENROUTER_API_KEY` lives in the repository's ignored, mode-600 `.env.local`.
 The study scripts load that file through Node's `--env-file` flag; they never
-print the key. Raw response logs are written under `runs/`, which is ignored.
-The runner is append-only and resumes by deterministic logical sample key.
+print the key. Runtime data is written under ignored `runs/`. Model-specific
+append-only JSONL shards are the canonical evidence; `study.sqlite` is a local
+analytical warehouse that is rebuilt idempotently from those shards on open.
+The runner resumes by deterministic logical sample key.
+
+Verified archives are deliberately local until an off-machine copy is
+authorized. The Hooli Mac Mini is the intended backup destination; its SSH
+coordinates and destination path are operational configuration and are not
+stored in this repository. Copy the timestamped archive directory only after
+the inventory has been reviewed.
 
 ## Safety behavior
 

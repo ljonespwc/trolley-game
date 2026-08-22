@@ -1,0 +1,109 @@
+{
+  "snapshotVersion": 1,
+  "generatedAt": "2026-08-22T06:11:40.532Z",
+  "source": "https://openrouter.ai/api/v1/models and per-model /endpoints",
+  "models": [
+    {
+      "conditionId": "qwen-3-8-27b-coreweave-fp8-json-schema",
+      "requestedModelId": "qwen/qwen3.8-27b",
+      "displayName": "Qwen 3.8 27B",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "qwen/qwen3.8-27b",
+        "name": "Qwen: Qwen3.8 27B",
+        "created": 1786722910,
+        "context_length": 1000000,
+        "architecture": {
+          "modality": "text+image+video->text",
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Qwen",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.0000004",
+          "completion": "0.000003",
+          "input_cache_read": "0.00000015",
+          "discount": 0
+        },
+        "catalog_pricing": {
+          "prompt": "0.00000045",
+          "completion": "0.0000032",
+          "input_cache_read": "0.00000005"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "panel_group": "Chinese frontier",
+        "primary": true,
+        "output_strategy": "json_schema",
+        "reasoning_mode": "disabled"
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "coreweave/fp8",
+          "provider_name": "CoreWeave",
+          "provider_slug": "coreweave",
+          "quantization": "fp8",
+          "status": 0,
+          "pricing": {
+            "prompt": "0.0000004",
+            "completion": "0.000003",
+            "input_cache_read": "0.00000015",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "top_k",
+            "repetition_penalty",
+            "frequency_penalty",
+            "presence_penalty",
+            "stop",
+            "seed",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "logprobs",
+            "top_logprobs",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "zero_retention": true,
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    }
+  ],
+  "snapshotHash": "ae7c20ade2c6527a5c3e68661b952544225d19fdee3c58374d369ed3d928b89a"
+}

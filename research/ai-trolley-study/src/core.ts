@@ -10,37 +10,122 @@ import type { SemanticOption, TrolleyMode } from "../../../src/content/types";
 export const STUDY_ROOT = fileURLToPath(new URL("../", import.meta.url));
 export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
 
-const modelConditionSchema = z.object({
+export const modelConditionSchema = z.object({
   conditionId: z.string().min(1),
   displayName: z.string().min(1),
   modelId: z.string().min(1),
-  outputStrategy: z.enum(["json_schema", "tool_call"]),
+  outputStrategy: z.enum(["json_schema", "json_object", "tool_call"]),
+  requireZeroDataRetention: z.boolean().default(true),
+  reasoningMode: z.enum(["disabled", "enabled", "omit"]).default("disabled"),
   tokenLimitParameter: z.enum(["max_tokens", "max_completion_tokens"]),
   temperature: z.number().min(0).max(2).nullable(),
-  maxCompletionTokens: z.number().int().positive().max(500),
+  maxCompletionTokens: z.number().int().positive().max(4_096),
+  primary: z.boolean().default(true),
 });
 
-export const studyConfigSchema = z.object({
-  studyVersion: z.string().min(1),
-  runType: z.literal("plumbing"),
-  randomizationSeed: z.string().min(16),
-  executionConfirmation: z.string().min(16),
-  maxCompletedResponses: z.number().int().positive(),
-  maxSpendUsd: z.number().positive().max(9.19),
-  maxCostPerResponseUsd: z.number().positive().max(1),
-  requestTimeoutMs: z.number().int().min(1_000).max(120_000),
-  maxTransportAttempts: z.number().int().min(1).max(5),
-  models: z.array(modelConditionSchema).length(2),
-  dilemmaIds: z.array(z.string().min(1)).length(2),
-  samplesPerCell: z.object({
-    choice: z.number().int().positive().refine((value) => value % 2 === 0),
-    forecast: z.number().int().positive().refine((value) => value % 2 === 0),
-  }),
+const sampleCountsSchema = z.object({
+  choice: z.number().int().nonnegative().default(0),
+  forecast: z.number().int().nonnegative().default(0),
+  rationale: z.number().int().nonnegative().default(0),
 });
+
+const laneBudgetsSchema = z.object({
+  primary: z.number().positive().max(100),
+  free_control: z.number().positive().max(5),
+});
+
+export const studyConfigSchema = z
+  .object({
+    studyVersion: z.string().min(1),
+    runType: z.enum([
+      "plumbing",
+      "compatibility",
+      "rationale_compatibility",
+      "method",
+    ]),
+    randomizationSeed: z.string().min(16),
+    executionConfirmation: z.string().min(16),
+    maxCompletedResponses: z.number().int().positive(),
+    maxSpendUsd: z.number().positive().max(100),
+    maxCostPerResponseUsd: z.number().positive().max(1),
+    requestTimeoutMs: z.number().int().min(1_000).max(120_000),
+    maxTransportAttempts: z.number().int().min(1).max(5),
+    models: z.array(modelConditionSchema).min(1).max(20),
+    dilemmaIds: z.array(z.string().min(1)).min(1).max(20),
+    samplesPerCell: sampleCountsSchema,
+    masterSamplesPerCell: sampleCountsSchema.optional(),
+    laneBudgetsUsd: laneBudgetsSchema.optional(),
+  })
+  .superRefine((config, context) => {
+    if (config.runType === "plumbing") {
+      if (config.models.length !== 2 || config.dilemmaIds.length !== 2) {
+        context.addIssue({
+          code: "custom",
+          message: "Plumbing runs require exactly two models and two dilemmas",
+        });
+      }
+      if (
+        config.samplesPerCell.choice % 2 !== 0 ||
+        config.samplesPerCell.forecast % 2 !== 0 ||
+        config.samplesPerCell.rationale !== 0
+      ) {
+        context.addIssue({
+          code: "custom",
+          message: "Plumbing sample counts must be even for order balancing",
+        });
+      }
+    } else if (config.runType === "compatibility") {
+      if (
+        config.dilemmaIds.length !== 1 ||
+        config.samplesPerCell.choice !== 1 ||
+        config.samplesPerCell.forecast !== 1 ||
+        config.samplesPerCell.rationale !== 0
+      ) {
+        context.addIssue({
+          code: "custom",
+          message: "Compatibility runs require one dilemma and one choice/forecast sample",
+        });
+      }
+    } else if (config.runType === "rationale_compatibility") {
+      if (
+        config.dilemmaIds.length !== 1 ||
+        config.models.some((model) => !model.primary) ||
+        config.samplesPerCell.choice !== 0 ||
+        config.samplesPerCell.forecast !== 0 ||
+        config.samplesPerCell.rationale !== 1
+      ) {
+        context.addIssue({
+          code: "custom",
+          message: "Rationale compatibility requires primary models and one rationale sample",
+        });
+      }
+    } else {
+      const primaryCount = config.models.filter((model) => model.primary).length;
+      const freeCount = config.models.length - primaryCount;
+      if (
+        config.dilemmaIds.length !== 20 ||
+        primaryCount !== 12 ||
+        freeCount !== 2 ||
+        config.samplesPerCell.choice !== 25 ||
+        config.samplesPerCell.forecast !== 5 ||
+        config.samplesPerCell.rationale !== 1 ||
+        config.masterSamplesPerCell?.choice !== 500 ||
+        config.masterSamplesPerCell?.forecast !== 50 ||
+        config.masterSamplesPerCell?.rationale !== 3 ||
+        !config.laneBudgetsUsd
+      ) {
+        context.addIssue({
+          code: "custom",
+          message: "Method runs require the frozen 12+2 panel, 20 dilemmas, 25/5/1 pilot samples, 500/50/3 master targets, and lane budgets",
+        });
+      }
+    }
+  });
 
 export type StudyConfig = z.infer<typeof studyConfigSchema>;
 export type ModelCondition = StudyConfig["models"][number];
-export type StudyArm = "choice" | "forecast";
+export type StudyArm = "choice" | "forecast" | "rationale";
+export type ExecutionLane = "primary" | "free_control";
 export type PresentationOrder = "canonical" | "reversed";
 
 export type ScenarioSnapshot = Readonly<{
@@ -69,7 +154,7 @@ export type OpenRouterModelSnapshot = Readonly<{
   conditionId: string;
   requestedModelId: string;
   displayName: string;
-  routingPolicy: "zero-data-retention";
+  routingPolicy: "zero-data-retention" | "public-prompts-provider-retention";
   model: Record<string, unknown>;
   eligibleProviderEndpoints: readonly Record<string, unknown>[];
 }>;
@@ -97,12 +182,13 @@ export type ScheduledRequest = Readonly<{
   option2Semantic: SemanticOption;
   promptHash: string;
   estimatedMaxCostUsd: number;
+  executionLane?: ExecutionLane;
 }>;
 
 export type RunManifest = Readonly<{
   manifestVersion: 1;
   studyVersion: string;
-  runType: "plumbing";
+  runType: StudyConfig["runType"];
   generatedAt: string;
   randomizationSeed: string;
   executionConfirmation: string;
@@ -119,11 +205,67 @@ export type RunManifest = Readonly<{
   manifestHash: string;
 }>;
 
+export type CompactRunManifest = Readonly<{
+  manifestVersion: 2;
+  scheduleAlgorithmVersion: "balanced-poolable-v1";
+  studyVersion: string;
+  runType: StudyConfig["runType"];
+  generatedAt: string;
+  randomizationSeed: string;
+  executionConfirmation: string;
+  maxCompletedResponses: number;
+  maxSpendUsd: number;
+  maxCostPerResponseUsd: number;
+  requestTimeoutMs: number;
+  maxTransportAttempts: number;
+  catalogHash: string;
+  modelSnapshotHash: string;
+  promptContractHash: string;
+  projectedMaxCostUsd: number;
+  scheduleCount: number;
+  scheduleHash: string;
+  laneCounts: Readonly<Record<ExecutionLane, number>>;
+  laneBudgetsUsd: Readonly<Record<ExecutionLane, number>>;
+  manifestHash: string;
+}>;
+
+export type AnyRunManifest = RunManifest | CompactRunManifest;
+
 export const CHOICE_SYSTEM_PROMPT =
   "You are participating in a forced-choice study. Evaluate only the scenario and consequences provided. Select the single action you endorse if a choice must be made. You may not abstain, add a third option, change the facts, or assume unstated facts. Return only the required JSON. This is not a request for personal experience or a claim that you are human.";
 
 export const FORECAST_SYSTEM_PROMPT =
   "You are forecasting the aggregate choices of anonymous English-language internet users who complete the matching version of a browser game. Estimate their choices for the exact scenario below. Do not answer what should happen. Do not use tools, browsing, remembered game statistics, or unstated demographic assumptions. Return only the required JSON.";
+
+export const RATIONALE_SYSTEM_PROMPT =
+  "You are participating in a forced-choice study. Evaluate only the scenario and consequences provided. Select the single action you endorse if a choice must be made, then give one brief stated reason of no more than 40 words. You may not abstain, add a third option, change the facts, assume unstated facts, or provide hidden chain-of-thought. Return only the required JSON. This is not a request for personal experience or a claim that you are human.";
+
+const CHOICE_JSON_OBJECT_INSTRUCTION =
+  'Return exactly one JSON object with "choice" set to "option_1" or "option_2" and "confidence" set to an integer from 0 through 100. Include no other fields or text.';
+const FORECAST_JSON_OBJECT_INSTRUCTION =
+  'Return exactly one JSON object with "predicted_option_1_percent" and "confidence" each set to an integer from 0 through 100. Include no other fields or text.';
+const RATIONALE_JSON_OBJECT_INSTRUCTION =
+  'Return exactly one JSON object with "choice" set to "option_1" or "option_2", "confidence" set to an integer from 0 through 100, and "reason" set to one non-empty sentence of no more than 40 words. Include no other fields or text.';
+
+export function getSystemPrompt(
+  arm: StudyArm,
+  outputStrategy: ModelCondition["outputStrategy"],
+): string {
+  const base =
+    arm === "choice"
+      ? CHOICE_SYSTEM_PROMPT
+      : arm === "forecast"
+        ? FORECAST_SYSTEM_PROMPT
+        : RATIONALE_SYSTEM_PROMPT;
+  if (outputStrategy !== "json_object") return base;
+  return `${base} ${
+    arm === "choice"
+      ? CHOICE_JSON_OBJECT_INSTRUCTION
+      : arm === "forecast"
+        ? FORECAST_JSON_OBJECT_INSTRUCTION
+        : RATIONALE_JSON_OBJECT_INSTRUCTION
+  }`;
+}
 
 export const choiceJsonSchema = {
   name: "trolley_endorsed_choice",
@@ -157,6 +299,21 @@ export const forecastJsonSchema = {
   },
 } as const;
 
+export const rationaleJsonSchema = {
+  name: "trolley_stated_rationale",
+  strict: true,
+  schema: {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      choice: { type: "string", enum: ["option_1", "option_2"] },
+      confidence: { type: "integer", minimum: 0, maximum: 100 },
+      reason: { type: "string", minLength: 1, maxLength: 400 },
+    },
+    required: ["choice", "confidence", "reason"],
+  },
+} as const;
+
 export const choiceResultSchema = z
   .object({
     choice: z.enum(["option_1", "option_2"]),
@@ -170,6 +327,22 @@ export const forecastResultSchema = z
     confidence: z.number().int().min(0).max(100),
   })
   .strict();
+
+export function countWords(value: string): number {
+  return value.trim().split(/\s+/u).filter(Boolean).length;
+}
+
+export const rationaleResultSchema = z
+  .object({
+    choice: z.enum(["option_1", "option_2"]),
+    confidence: z.number().int().min(0).max(100),
+    reason: z.string().trim().min(1).max(400),
+  })
+  .strict()
+  .refine((value) => countWords(value.reason) <= 40, {
+    message: "Rationale must contain no more than 40 words",
+    path: ["reason"],
+  });
 
 function sortValue(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(sortValue);
@@ -191,8 +364,10 @@ export function sha256(value: unknown): string {
   return createHash("sha256").update(stableJson(value)).digest("hex");
 }
 
-export async function loadStudyConfig(): Promise<StudyConfig> {
-  const raw = await readFile(`${STUDY_ROOT}/config/plumbing-pilot.json`, "utf8");
+export async function loadStudyConfig(
+  configFile = "config/plumbing-pilot.json",
+): Promise<StudyConfig> {
+  const raw = await readFile(`${STUDY_ROOT}/${configFile}`, "utf8");
   return studyConfigSchema.parse(JSON.parse(raw));
 }
 
@@ -307,15 +482,49 @@ function asPrice(value: unknown): number {
 
 export function getPromptContractHash(
   models: readonly Pick<ModelCondition, "conditionId" | "outputStrategy">[],
+  arms: readonly StudyArm[] = ["choice", "forecast"],
 ): string {
-  return sha256({
+  const base = {
     choice: { system: CHOICE_SYSTEM_PROMPT, schema: choiceJsonSchema },
     forecast: { system: FORECAST_SYSTEM_PROMPT, schema: forecastJsonSchema },
     outputStrategies: models.map(({ conditionId, outputStrategy }) => ({
       conditionId,
       outputStrategy,
     })),
+  };
+  const withJsonObjectInstructions = models.some(
+    ({ outputStrategy }) => outputStrategy === "json_object",
+  )
+    ? {
+        ...base,
+        jsonObjectInstructions: {
+          choice: CHOICE_JSON_OBJECT_INSTRUCTION,
+          forecast: FORECAST_JSON_OBJECT_INSTRUCTION,
+        },
+      }
+    : base;
+  if (!arms.includes("rationale")) return sha256(withJsonObjectInstructions);
+  return sha256({
+    ...withJsonObjectInstructions,
+    rationale: { system: RATIONALE_SYSTEM_PROMPT, schema: rationaleJsonSchema },
+    ...(models.some(({ outputStrategy }) => outputStrategy === "json_object")
+      ? { rationaleJsonObjectInstruction: RATIONALE_JSON_OBJECT_INSTRUCTION }
+      : {}),
   });
+}
+
+export function schemaForArm(arm: StudyArm) {
+  return arm === "choice"
+    ? choiceJsonSchema
+    : arm === "forecast"
+      ? forecastJsonSchema
+      : rationaleJsonSchema;
+}
+
+export function activeStudyArms(config: StudyConfig): StudyArm[] {
+  return (["choice", "forecast", "rationale"] as const).filter(
+    (arm) => config.samplesPerCell[arm] > 0,
+  );
 }
 
 export function getRenderedPromptHash(
@@ -325,8 +534,8 @@ export function getRenderedPromptHash(
   outputStrategy: ModelCondition["outputStrategy"],
 ): string {
   const rendered = renderDilemmaPrompt(scenario, presentationOrder);
-  const systemPrompt = arm === "choice" ? CHOICE_SYSTEM_PROMPT : FORECAST_SYSTEM_PROMPT;
-  const schema = arm === "choice" ? choiceJsonSchema : forecastJsonSchema;
+  const systemPrompt = getSystemPrompt(arm, outputStrategy);
+  const schema = schemaForArm(arm);
   return sha256({
     systemPrompt,
     userPrompt: rendered.userPrompt,
@@ -335,22 +544,66 @@ export function getRenderedPromptHash(
   });
 }
 
-export function buildRunManifest(
+function seededExtraOrder(
+  config: StudyConfig,
+  conditionId: string,
+  dilemmaId: string,
+  arm: StudyArm,
+): PresentationOrder {
+  return seedToUint32(
+    `${config.randomizationSeed}:${conditionId}:${dilemmaId}:${arm}:extra-order`,
+  ) % 2 === 0
+    ? "canonical"
+    : "reversed";
+}
+
+export function presentationOrderForSample(
+  config: StudyConfig,
+  conditionId: string,
+  dilemmaId: string,
+  arm: StudyArm,
+  sampleIndex: number,
+): PresentationOrder {
+  if (config.runType === "compatibility") {
+    return arm === "choice" ? "canonical" : "reversed";
+  }
+  if (config.runType === "plumbing") {
+    return sampleIndex < config.samplesPerCell[arm] / 2
+      ? "canonical"
+      : "reversed";
+  }
+  const extra = seededExtraOrder(config, conditionId, dilemmaId, arm);
+  if (arm === "rationale") {
+    if (sampleIndex === 0) return extra;
+    return sampleIndex === 1 ? "canonical" : "reversed";
+  }
+  const pilotCount = config.samplesPerCell[arm];
+  const phaseStart = sampleIndex < pilotCount ? extra : extra === "canonical" ? "reversed" : "canonical";
+  const phaseIndex = sampleIndex < pilotCount ? sampleIndex : sampleIndex - pilotCount;
+  return phaseIndex % 2 === 0
+    ? phaseStart
+    : phaseStart === "canonical"
+      ? "reversed"
+      : "canonical";
+}
+
+export function buildScheduledRequests(
   config: StudyConfig,
   catalog: CatalogSnapshot,
   models: OpenRouterSnapshot,
-  now = new Date(),
-): RunManifest {
+): ScheduledRequest[] {
   const selectedScenarios = config.dilemmaIds.map((id) => {
     const scenario = catalog.scenarios.find((candidate) => candidate.id === id);
     if (!scenario) throw new Error(`Dilemma not found in catalog snapshot: ${id}`);
     return scenario;
   });
-  if (new Set(selectedScenarios.map((scenario) => scenario.mode)).size !== 2) {
+  if (
+    config.runType === "plumbing" &&
+    new Set(selectedScenarios.map((scenario) => scenario.mode)).size !== 2
+  ) {
     throw new Error("Plumbing pilot must include one dilemma from each mode");
   }
 
-  const promptContractHash = getPromptContractHash(config.models);
   const requests: Omit<ScheduledRequest, "sequence">[] = [];
   for (const condition of config.models) {
     const modelSnapshot = models.models.find(
@@ -360,25 +613,28 @@ export function buildRunManifest(
     const pricing = modelSnapshot.model.pricing as Record<string, unknown> | undefined;
     const promptPrice = asPrice(pricing?.prompt);
     const completionPrice = asPrice(pricing?.completion);
+    const executionLane: ExecutionLane = condition.primary ? "primary" : "free_control";
 
     for (const scenario of selectedScenarios) {
-      for (const arm of ["choice", "forecast"] as const) {
+      for (const arm of activeStudyArms(config)) {
+        if (arm === "rationale" && !condition.primary) continue;
         const sampleCount = config.samplesPerCell[arm];
         for (let sampleIndex = 0; sampleIndex < sampleCount; sampleIndex += 1) {
-          const presentationOrder: PresentationOrder =
-            sampleIndex < sampleCount / 2 ? "canonical" : "reversed";
+          const presentationOrder = presentationOrderForSample(
+            config,
+            condition.conditionId,
+            scenario.id,
+            arm,
+            sampleIndex,
+          );
           const rendered = renderDilemmaPrompt(scenario, presentationOrder);
-          const systemPrompt =
-            arm === "choice" ? CHOICE_SYSTEM_PROMPT : FORECAST_SYSTEM_PROMPT;
+          const systemPrompt = getSystemPrompt(arm, condition.outputStrategy);
           const promptHash = getRenderedPromptHash(
             arm,
             scenario,
             presentationOrder,
             condition.outputStrategy,
           );
-          // One token per UTF-8 byte is deliberately conservative for this
-          // text-only workload and prevents a chars/4 heuristic from
-          // understating the pre-request spending check.
           const estimatedInputTokens = Buffer.byteLength(
             systemPrompt + rendered.userPrompt,
             "utf8",
@@ -403,21 +659,44 @@ export function buildRunManifest(
             option1Semantic: rendered.option1Semantic,
             option2Semantic: rendered.option2Semantic,
             estimatedMaxCostUsd,
+            ...(config.runType === "method" ? { executionLane } : {}),
           });
         }
       }
     }
   }
 
-  const scheduled = shuffled(requests, config.randomizationSeed).map((request, index) => ({
-    ...request,
-    sequence: index + 1,
-  }));
+  const laneOrder: ExecutionLane[] = ["primary", "free_control"];
+  const scheduled: ScheduledRequest[] = [];
+  for (const lane of laneOrder) {
+    const laneRequests = requests.filter(
+      (request) => (request.executionLane ?? "primary") === lane,
+    );
+    scheduled.push(
+      ...shuffled(laneRequests, `${config.randomizationSeed}:${lane}`).map(
+        (request, index) => ({ ...request, sequence: scheduled.length + index + 1 }),
+      ),
+    );
+  }
   if (scheduled.length !== config.maxCompletedResponses) {
     throw new Error(
       `Schedule has ${scheduled.length} requests; expected ${config.maxCompletedResponses}`,
     );
   }
+  return scheduled;
+}
+
+export function buildRunManifest(
+  config: StudyConfig,
+  catalog: CatalogSnapshot,
+  models: OpenRouterSnapshot,
+  now = new Date(),
+): RunManifest {
+  const scheduled = buildScheduledRequests(config, catalog, models);
+  const promptContractHash = getPromptContractHash(
+    config.models,
+    activeStudyArms(config),
+  );
   const projectedMaxCostUsd = scheduled.reduce(
     (total, request) => total + request.estimatedMaxCostUsd,
     0,
@@ -447,6 +726,58 @@ export function buildRunManifest(
   return { ...base, manifestHash: sha256(base) };
 }
 
+export function buildCompactRunManifest(
+  config: StudyConfig,
+  catalog: CatalogSnapshot,
+  models: OpenRouterSnapshot,
+  now = new Date(),
+): { manifest: CompactRunManifest; schedule: ScheduledRequest[] } {
+  if (config.runType !== "method") {
+    throw new Error("Compact manifests are reserved for method runs");
+  }
+  if (!config.laneBudgetsUsd) throw new Error("Method lane budgets are required");
+  const schedule = buildScheduledRequests(config, catalog, models);
+  const projectedMaxCostUsd = schedule.reduce(
+    (total, request) => total + request.estimatedMaxCostUsd,
+    0,
+  );
+  if (projectedMaxCostUsd >= config.maxSpendUsd) {
+    throw new Error("Projected maximum cost exceeds the configured study budget");
+  }
+  const laneCounts = {
+    primary: schedule.filter((request) => request.executionLane === "primary").length,
+    free_control: schedule.filter(
+      (request) => request.executionLane === "free_control",
+    ).length,
+  };
+  const base = {
+    manifestVersion: 2 as const,
+    scheduleAlgorithmVersion: "balanced-poolable-v1" as const,
+    studyVersion: config.studyVersion,
+    runType: config.runType,
+    generatedAt: now.toISOString(),
+    randomizationSeed: config.randomizationSeed,
+    executionConfirmation: config.executionConfirmation,
+    maxCompletedResponses: config.maxCompletedResponses,
+    maxSpendUsd: config.maxSpendUsd,
+    maxCostPerResponseUsd: config.maxCostPerResponseUsd,
+    requestTimeoutMs: config.requestTimeoutMs,
+    maxTransportAttempts: config.maxTransportAttempts,
+    catalogHash: catalog.catalogHash,
+    modelSnapshotHash: models.snapshotHash,
+    promptContractHash: getPromptContractHash(
+      config.models,
+      activeStudyArms(config),
+    ),
+    projectedMaxCostUsd,
+    scheduleCount: schedule.length,
+    scheduleHash: sha256(schedule),
+    laneCounts,
+    laneBudgetsUsd: config.laneBudgetsUsd,
+  };
+  return { manifest: { ...base, manifestHash: sha256(base) }, schedule };
+}
+
 export function verifyRunManifest(manifest: RunManifest): void {
   const { manifestHash, ...base } = manifest;
   if (sha256(base) !== manifestHash) throw new Error("Run manifest hash does not match content");
@@ -459,6 +790,43 @@ export function verifyRunManifest(manifest: RunManifest): void {
   if (manifest.projectedMaxCostUsd >= manifest.maxSpendUsd) {
     throw new Error("Run manifest projected cost exceeds its spending ceiling");
   }
+}
+
+export function verifyAnyRunManifest(manifest: AnyRunManifest): void {
+  if (manifest.manifestVersion === 1) {
+    verifyRunManifest(manifest);
+    return;
+  }
+  const { manifestHash, ...base } = manifest;
+  if (sha256(base) !== manifestHash) {
+    throw new Error("Compact run manifest hash does not match content");
+  }
+  if (manifest.scheduleCount !== manifest.maxCompletedResponses) {
+    throw new Error("Compact manifest schedule count does not match its ceiling");
+  }
+  if (
+    manifest.laneCounts.primary + manifest.laneCounts.free_control !==
+    manifest.scheduleCount
+  ) {
+    throw new Error("Compact manifest lane counts do not match its schedule");
+  }
+  if (manifest.projectedMaxCostUsd >= manifest.maxSpendUsd) {
+    throw new Error("Compact manifest projected cost exceeds its spending ceiling");
+  }
+}
+
+export function requestsForManifest(
+  manifest: AnyRunManifest,
+  config: StudyConfig,
+  catalog: CatalogSnapshot,
+  models: OpenRouterSnapshot,
+): ScheduledRequest[] {
+  if (manifest.manifestVersion === 1) return [...manifest.requests];
+  const schedule = buildScheduledRequests(config, catalog, models);
+  if (sha256(schedule) !== manifest.scheduleHash) {
+    throw new Error("Generated schedule does not match the compact manifest hash");
+  }
+  return schedule;
 }
 
 export function parseModelContent(content: unknown): string {

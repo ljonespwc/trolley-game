@@ -1,0 +1,49 @@
+import { runFrozenStudy } from "../src/runner";
+
+function valueFor(name: string): string | undefined {
+  const prefix = `--${name}=`;
+  return process.argv.find((argument) => argument.startsWith(prefix))?.slice(prefix.length);
+}
+
+const execute = process.argv.includes("--execute");
+const dryRun = process.argv.includes("--dry-run");
+const qwenDiagnostic = process.argv.includes("--qwen-diagnostic");
+const rationale = process.argv.includes("--rationale");
+if (qwenDiagnostic && rationale) throw new Error("Choose only one smoke mode");
+if (execute === dryRun) {
+  throw new Error("Choose exactly one of --dry-run or --execute");
+}
+
+await runFrozenStudy(
+  {
+    execute,
+    confirmation: valueFor("confirm"),
+    callCeiling: valueFor("max-calls") ? Number(valueFor("max-calls")) : undefined,
+    spendCeiling: valueFor("max-spend-usd")
+      ? Number(valueFor("max-spend-usd"))
+      : undefined,
+    continueOnEndpointUnavailable: true,
+  },
+  {
+    configFile: qwenDiagnostic
+      ? "config/qwen-reasoning-diagnostic.json"
+      : rationale
+        ? "config/rationale-compatibility.json"
+        : "config/model-panel-compatibility.json",
+    manifestFile: qwenDiagnostic
+      ? "manifests/qwen-27b-compatibility-v1.json"
+      : rationale
+        ? "manifests/rationale-compatibility-v1.json"
+        : "manifests/model-panel-compatibility-v10.json",
+    catalogFile: qwenDiagnostic
+      ? "snapshots/scenarios.qwen-27b-compatibility-v1.json"
+      : rationale
+        ? "snapshots/scenarios.rationale-compatibility-v1.json"
+        : "snapshots/scenarios.model-panel-compatibility-v10.json",
+    modelsFile: qwenDiagnostic
+      ? "snapshots/openrouter-models.qwen-27b-compatibility-v1.json"
+      : rationale
+        ? "snapshots/openrouter-models.rationale-compatibility-v1.json"
+        : "snapshots/openrouter-models.model-panel-compatibility-v10.json",
+  },
+);

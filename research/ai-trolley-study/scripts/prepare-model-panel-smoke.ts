@@ -1,0 +1,274 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+
+import { z } from "zod";
+
+import {
+  OPENROUTER_BASE_URL,
+  STUDY_ROOT,
+  buildCatalogSnapshot,
+  buildCompactRunManifest,
+  buildRunManifest,
+  modelConditionSchema,
+  sha256,
+  studyConfigSchema,
+  type OpenRouterModelSnapshot,
+  type OpenRouterSnapshot,
+} from "../src/core";
+
+type ApiList<T> = { data: T[] };
+type ApiModel = Record<string, unknown> & {
+  id: string;
+  supported_parameters?: string[];
+};
+type ApiEndpointResponse = {
+  data?: { endpoints?: Array<Record<string, unknown> & { provider_name?: string }> };
+};
+type ApiProvider = {
+  displayName: string;
+  slug: string;
+  dataPolicy?: {
+    training?: boolean;
+    retainsPrompts?: boolean;
+    retentionDays?: number;
+  };
+};
+
+const pinnedConditionSchema = modelConditionSchema.extend({
+  panelGroup: z.string().min(1),
+  primary: z.boolean(),
+  providerName: z.string().min(1),
+  providerSlug: z.string().min(1),
+  endpointTag: z.string().min(1),
+});
+type PinnedCondition = z.infer<typeof pinnedConditionSchema>;
+
+function prettyJson(value: unknown): string {
+  return `${JSON.stringify(value, null, 2)}\n`;
+}
+
+async function fetchJson<T>(url: string): Promise<T> {
+  const response = await fetch(url, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!response.ok) throw new Error(`OpenRouter metadata request failed (${response.status})`);
+  return (await response.json()) as T;
+}
+
+function requiredParameters(condition: PinnedCondition): string[] {
+  return [
+    condition.tokenLimitParameter,
+    ...(condition.outputStrategy === "json_schema"
+      ? ["response_format", "structured_outputs"]
+      : condition.outputStrategy === "json_object"
+        ? ["response_format"]
+        : ["tools", "tool_choice"]),
+    ...(condition.temperature === null ? [] : ["temperature"]),
+    ...(condition.reasoningMode === "omit" ? [] : ["reasoning"]),
+  ];
+}
+
+async function loadPanelConfig(
+  configFile: string,
+  expectedModelCount: number,
+  expectedRunType: "compatibility" | "rationale_compatibility" | "method",
+) {
+  const raw = JSON.parse(
+    await readFile(`${STUDY_ROOT}/${configFile}`, "utf8"),
+  ) as Record<string, unknown>;
+  const base = studyConfigSchema.parse(raw);
+  if (base.runType !== expectedRunType) {
+    throw new Error(`Expected ${expectedRunType} mode in ${configFile}`);
+  }
+  const models = z
+    .array(pinnedConditionSchema)
+    .length(expectedModelCount)
+    .parse(raw.models);
+  return { ...base, models };
+}
+
+async function snapshotModels(
+  conditions: readonly PinnedCondition[],
+  now: Date,
+): Promise<OpenRouterSnapshot> {
+  const [catalog, providerCatalog] = await Promise.all([
+    fetchJson<ApiList<ApiModel>>(`${OPENROUTER_BASE_URL}/models`),
+    fetchJson<ApiList<ApiProvider>>("https://openrouter.ai/api/frontend/v1/all-providers"),
+  ]);
+  const models: OpenRouterModelSnapshot[] = [];
+
+  for (const condition of conditions) {
+    const model = catalog.data.find((candidate) => candidate.id === condition.modelId);
+    if (!model) throw new Error(`OpenRouter model is unavailable: ${condition.modelId}`);
+    const endpointResponse = await fetchJson<ApiEndpointResponse>(
+      `${OPENROUTER_BASE_URL}/models/${condition.modelId}/endpoints`,
+    );
+    const endpoint = (endpointResponse.data?.endpoints ?? []).find(
+      (candidate) =>
+        Number(candidate.status) === 0 &&
+        candidate.provider_name === condition.providerName &&
+        candidate.tag === condition.endpointTag,
+    );
+    if (!endpoint) {
+      throw new Error(
+        `Pinned endpoint is unavailable: ${condition.modelId} ${condition.endpointTag}`,
+      );
+    }
+    const provider = providerCatalog.data.find(
+      (candidate) => candidate.slug === condition.providerSlug,
+    );
+    if (!provider) throw new Error(`Provider metadata unavailable: ${condition.providerSlug}`);
+
+    const modelSupported = new Set(model.supported_parameters ?? []);
+    const endpointSupported = new Set(
+      Array.isArray(endpoint.supported_parameters)
+        ? endpoint.supported_parameters.map(String)
+        : [],
+    );
+    for (const parameter of requiredParameters(condition)) {
+      if (!modelSupported.has(parameter) || !endpointSupported.has(parameter)) {
+        throw new Error(
+          `${condition.conditionId} does not advertise ${parameter} at both model and endpoint level`,
+        );
+      }
+    }
+
+    const endpointZdr = condition.endpointTag.split("/").includes("zdr");
+    const zeroRetention =
+      endpointZdr ||
+      (provider.dataPolicy?.training === false &&
+        provider.dataPolicy?.retainsPrompts === false);
+    models.push({
+      conditionId: condition.conditionId,
+      requestedModelId: condition.modelId,
+      displayName: condition.displayName,
+      routingPolicy: zeroRetention
+        ? "zero-data-retention"
+        : "public-prompts-provider-retention",
+      model: {
+        id: model.id,
+        name: model.name,
+        created: model.created,
+        context_length: model.context_length,
+        architecture: model.architecture,
+        pricing: endpoint.pricing,
+        catalog_pricing: model.pricing,
+        supported_parameters: model.supported_parameters ?? [],
+        panel_group: condition.panelGroup,
+        primary: condition.primary,
+        output_strategy: condition.outputStrategy,
+        reasoning_mode: condition.reasoningMode,
+      },
+      eligibleProviderEndpoints: [
+        {
+          tag: endpoint.tag,
+          provider_name: endpoint.provider_name,
+          provider_slug: provider.slug,
+          quantization: endpoint.quantization,
+          status: endpoint.status,
+          pricing: endpoint.pricing,
+          supported_parameters: endpoint.supported_parameters,
+          zero_retention: zeroRetention,
+          provider_data_policy: {
+            training: provider.dataPolicy?.training,
+            retains_prompts: provider.dataPolicy?.retainsPrompts,
+            ...(provider.dataPolicy?.retentionDays === undefined
+              ? {}
+              : { retention_days: provider.dataPolicy.retentionDays }),
+          },
+        },
+      ],
+    });
+  }
+
+  const snapshotBase = {
+    snapshotVersion: 1 as const,
+    generatedAt: now.toISOString(),
+    source: `${OPENROUTER_BASE_URL}/models and per-model /endpoints`,
+    models,
+  };
+  return { ...snapshotBase, snapshotHash: sha256(snapshotBase) };
+}
+
+const now = new Date();
+const qwenDiagnostic = process.argv.includes("--qwen-diagnostic");
+const rationale = process.argv.includes("--rationale");
+const method = process.argv.includes("--method");
+if ([qwenDiagnostic, rationale, method].filter(Boolean).length > 1) {
+  throw new Error("Choose only one preparation mode");
+}
+const preparation = qwenDiagnostic
+  ? {
+      configFile: "config/qwen-reasoning-diagnostic.json",
+      artifactStem: "qwen-27b-compatibility-v1",
+      modelCount: 1,
+      runType: "compatibility" as const,
+    }
+  : rationale
+    ? {
+        configFile: "config/rationale-compatibility.json",
+        artifactStem: "rationale-compatibility-v1",
+        modelCount: 12,
+        runType: "rationale_compatibility" as const,
+      }
+    : method
+      ? {
+          configFile: "config/method-pilot.json",
+          artifactStem: "method-pilot-v1",
+          modelCount: 14,
+          runType: "method" as const,
+        }
+      : {
+          configFile: "config/model-panel-compatibility.json",
+          artifactStem: "model-panel-compatibility-v10",
+          modelCount: 14,
+          runType: "compatibility" as const,
+        };
+const config = await loadPanelConfig(
+  preparation.configFile,
+  preparation.modelCount,
+  preparation.runType,
+);
+const catalog = buildCatalogSnapshot(now);
+const models = await snapshotModels(config.models, now);
+const manifest = method
+  ? buildCompactRunManifest(config, catalog, models, now).manifest
+  : buildRunManifest(config, catalog, models, now);
+
+await Promise.all([
+  mkdir(`${STUDY_ROOT}/snapshots`, { recursive: true }),
+  mkdir(`${STUDY_ROOT}/manifests`, { recursive: true }),
+]);
+await Promise.all([
+  writeFile(
+    `${STUDY_ROOT}/snapshots/scenarios.${preparation.artifactStem}.json`,
+    prettyJson(catalog),
+  ),
+  writeFile(
+    `${STUDY_ROOT}/snapshots/openrouter-models.${preparation.artifactStem}.json`,
+    prettyJson(models),
+  ),
+  writeFile(
+    `${STUDY_ROOT}/manifests/${preparation.artifactStem}.json`,
+    prettyJson(manifest),
+  ),
+]);
+
+const zeroRetentionCount = models.models.filter((model) =>
+  model.eligibleProviderEndpoints.every((endpoint) => endpoint.zero_retention === true),
+).length;
+console.log(`Frozen model conditions: ${models.models.length}.`);
+console.log(`Zero-retention conditions: ${zeroRetentionCount}/${models.models.length}.`);
+console.log(
+  `Scheduled requests: ${
+    manifest.manifestVersion === 1 ? manifest.requests.length : manifest.scheduleCount
+  }.`,
+);
+if (manifest.manifestVersion === 2) {
+  console.log(
+    `Execution lanes: ${manifest.laneCounts.primary} primary, ${manifest.laneCounts.free_control} free-control.`,
+  );
+}
+console.log(`Projected maximum token cost: $${manifest.projectedMaxCostUsd.toFixed(4)}.`);
+console.log(`Hard runner ceiling: $${manifest.maxSpendUsd.toFixed(2)}.`);
+console.log(`Manifest hash: ${manifest.manifestHash}`);

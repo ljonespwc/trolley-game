@@ -1,9 +1,9 @@
 import {
-  CHOICE_SYSTEM_PROMPT,
-  FORECAST_SYSTEM_PROMPT,
   OPENROUTER_BASE_URL,
   choiceJsonSchema,
   forecastJsonSchema,
+  getSystemPrompt,
+  rationaleJsonSchema,
   renderDilemmaPrompt,
   type ModelCondition,
   type OpenRouterModelSnapshot,
@@ -17,7 +17,11 @@ export type OpenRouterRequestBody = Record<string, unknown> & {
 };
 
 function resultToolName(arm: ScheduledRequest["arm"]): string {
-  return arm === "choice" ? "submit_trolley_choice" : "submit_player_forecast";
+  return arm === "choice"
+    ? "submit_trolley_choice"
+    : arm === "forecast"
+      ? "submit_player_forecast"
+      : "submit_trolley_rationale";
 }
 
 export function buildOpenRouterRequest(
@@ -33,9 +37,13 @@ export function buildOpenRouterRequest(
   ) {
     throw new Error(`Option mapping mismatch for ${request.logicalKey}`);
   }
-  const systemPrompt =
-    request.arm === "choice" ? CHOICE_SYSTEM_PROMPT : FORECAST_SYSTEM_PROMPT;
-  const jsonSchema = request.arm === "choice" ? choiceJsonSchema : forecastJsonSchema;
+  const systemPrompt = getSystemPrompt(request.arm, condition.outputStrategy);
+  const jsonSchema =
+    request.arm === "choice"
+      ? choiceJsonSchema
+      : request.arm === "forecast"
+        ? forecastJsonSchema
+        : rationaleJsonSchema;
   const pricing = modelSnapshot.model.pricing as Record<string, unknown> | undefined;
   const promptPricePerToken = Number(pricing?.prompt);
   const completionPricePerToken = Number(pricing?.completion);
@@ -64,22 +72,30 @@ export function buildOpenRouterRequest(
       { role: "user", content: rendered.userPrompt },
     ],
     stream: false,
-    reasoning: { enabled: false, exclude: true },
     usage: { include: true },
     provider: {
       only: eligibleProviderSlugs,
       allow_fallbacks: false,
       require_parameters: true,
-      data_collection: "deny",
-      zdr: true,
+      ...(condition.requireZeroDataRetention
+        ? { data_collection: "deny", zdr: true }
+        : {}),
       max_price: {
         prompt: String(promptPricePerToken * 1_000_000),
         completion: String(completionPricePerToken * 1_000_000),
       },
     },
   };
+  if (condition.reasoningMode !== "omit") {
+    body.reasoning = {
+      enabled: condition.reasoningMode === "enabled",
+      exclude: true,
+    };
+  }
   if (condition.outputStrategy === "json_schema") {
     body.response_format = { type: "json_schema", json_schema: jsonSchema };
+  } else if (condition.outputStrategy === "json_object") {
+    body.response_format = { type: "json_object" };
   } else {
     const toolName = resultToolName(request.arm);
     body.tools = [
@@ -114,7 +130,7 @@ export function extractStructuredResult(
     throw new Error("Response is missing choices[0].message");
   }
   const messageRecord = message as Record<string, unknown>;
-  if (strategy === "json_schema") {
+  if (strategy === "json_schema" || strategy === "json_object") {
     const content = messageRecord.content;
     if (typeof content === "string") return content;
     if (Array.isArray(content)) {
@@ -174,7 +190,7 @@ export async function sendOpenRouterRequest(
   try {
     responseBody = await response.json();
   } catch {
-    responseBody = { error: { message: "OpenRouter returned a non-JSON body" } };
+    throw new TypeError("OpenRouter returned a non-JSON response body");
   }
   return { response, body: responseBody, latencyMs };
 }

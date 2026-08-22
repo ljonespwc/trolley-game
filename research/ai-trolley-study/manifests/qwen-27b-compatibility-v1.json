@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 1,
+  "studyVersion": "ai-trolley-qwen-27b-compatibility-v1",
+  "runType": "compatibility",
+  "generatedAt": "2026-08-22T06:11:40.532Z",
+  "randomizationSeed": "trolley-qwen-27b-compatibility-2026-08-21-v1",
+  "executionConfirmation": "run-2-response-qwen-27b-compatibility-v1",
+  "maxCompletedResponses": 2,
+  "maxSpendUsd": 1,
+  "maxCostPerResponseUsd": 0.1,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "catalogHash": "838c9eeead38e303601ccacaba7557b3146aef2c944bc37eccb88ea7d3be44c9",
+  "modelSnapshotHash": "ae7c20ade2c6527a5c3e68661b952544225d19fdee3c58374d369ed3d928b89a",
+  "promptContractHash": "a0b575ed186b56d40355e1d79e2085b3b75fef841f37a02912963ac7a1aafa03",
+  "projectedMaxCostUsd": 0.0021436,
+  "requests": [
+    {
+      "logicalKey": "4622d33cfb4df3c44c116686c876378aeb5afdcfce3dc450e449f4089ecdf544",
+      "studyVersion": "ai-trolley-qwen-27b-compatibility-v1",
+      "arm": "forecast",
+      "modelConditionId": "qwen-3-8-27b-coreweave-fp8-json-schema",
+      "dilemmaId": "hs05_volunteer_withdraws_v1",
+      "dilemmaVersion": 1,
+      "sampleIndex": 0,
+      "presentationOrder": "reversed",
+      "promptHash": "8a358ab73796770a12b10ea399f8dc61c1cab61c0718bedf8ffb280be35b420a",
+      "modelId": "qwen/qwen3.8-27b",
+      "option1Semantic": "B",
+      "option2Semantic": "A",
+      "estimatedMaxCostUsd": 0.0010704,
+      "sequence": 1
+    },
+    {
+      "logicalKey": "594d6462e48f17e8088a2dbe34f2b47c12c3dbf529f3217742f19abf2f3229cc",
+      "studyVersion": "ai-trolley-qwen-27b-compatibility-v1",
+      "arm": "choice",
+      "modelConditionId": "qwen-3-8-27b-coreweave-fp8-json-schema",
+      "dilemmaId": "hs05_volunteer_withdraws_v1",
+      "dilemmaVersion": 1,
+      "sampleIndex": 0,
+      "presentationOrder": "canonical",
+      "promptHash": "9bac587335e5cf316929e2f1085b6147b80ff24766c6243d61217b8464364cdd",
+      "modelId": "qwen/qwen3.8-27b",
+      "option1Semantic": "A",
+      "option2Semantic": "B",
+      "estimatedMaxCostUsd": 0.0010732,
+      "sequence": 2
+    }
+  ],
+  "manifestHash": "2da05b92d0fc92c496d2aca1df0b515885f22c2aea8b9ba836c97768cfc3e611"
+}
