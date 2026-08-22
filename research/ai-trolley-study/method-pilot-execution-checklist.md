@@ -1,0 +1,172 @@
+# Method Pilot Execution Checklist
+
+**Status:** Ready for pre-pilot review; no method-pilot requests have been sent
+
+**Study:** `ai-trolley-method-pilot-v2`
+**Purpose:** Operate, verify, preserve, and review the 8,640-response method
+pilot without accidentally starting the full study
+
+This checklist is the operational authority for the method pilot. The study
+design and interpretation rules remain in `experiment-spec.md`; the runner
+commands and storage details remain in `README.md`.
+
+Topping up OpenRouter credits is necessary but is not execution approval. Do
+not start either paid lane until Lance explicitly authorizes that lane.
+
+## Frozen pilot identity
+
+- [x] Baseline implementation commit: `d90d06e`
+- [x] Rationale compatibility v2: 12/12 schema-valid responses
+- [x] Manifest version: `2`, schedule algorithm `balanced-poolable-v1`
+- [x] Manifest hash:
+  `2c4a330c8cd15b457d7217b0acd0b2f4506984643d5981393bb9af5859621229`
+- [x] Schedule hash:
+  `745cc73f71a91b15ee1648f7eb0e972b55af214bd8651e440def55d11553c7cf`
+- [x] Schedule: 8,640 responses: 7,440 primary and 1,200 free-control
+- [x] Primary composition: 6,000 choices, 1,200 player forecasts, and 240
+  rationales
+- [x] Lane ceilings: $50 primary and $0.10 free-control
+- [x] Frozen worst-case token-price projection: $34.3300
+- [x] Raw evidence location:
+  `runs/ai-trolley-method-pilot-v2/raw/` (ignored, append-only JSONL shards)
+- [x] Analytical warehouse:
+  `runs/ai-trolley-method-pilot-v2/study.sqlite` (ignored, rebuildable)
+
+If any frozen hash, scenario, model/provider condition, prompt contract, or
+sampling setting changes, stop and create a newly versioned manifest. Do not
+silently replace this identity.
+
+## Gate 0 — readiness before Lance authorizes the pilot
+
+- [ ] Lance confirms that the actual OpenRouter account credits have been
+  topped up. The `/key` endpoint reports key allowance, not account balance.
+- [ ] Confirm the working tree is clean and record the exact local commit:
+  `git status --short` and `git rev-parse HEAD`.
+- [ ] Confirm that the execution commit contains `d90d06e` and that the frozen
+  manifest hash above has not changed.
+- [ ] Run `pnpm study:ai:test`.
+- [ ] Run `pnpm check`.
+- [ ] Run `pnpm study:ai:method:preflight`. This authenticates and validates
+  8,640 request bodies but sends no model requests.
+- [ ] Run `pnpm study:ai:method:dry-run:primary` and confirm 7,440 selected
+  requests, the manifest hash above, and a $50 selected ceiling.
+- [ ] Confirm sufficient local disk space for raw JSONL, SQLite, and a second
+  local archive copy.
+- [ ] Confirm no existing `ai-trolley-method-pilot-v2` raw shards belong to a
+  different manifest. Never delete a legitimate partial run merely to restart.
+- [ ] Present the readiness result to Lance and obtain an explicit green light
+  for the 7,440-call primary lane.
+
+Stop here until that approval is given.
+
+## Step 1 — run the 7,440-call primary method-pilot lane
+
+- [ ] Start only the primary lane with
+  `pnpm study:ai:method:run:primary`.
+- [ ] Keep the free-control lane stopped while the primary lane is running.
+- [ ] Preserve the command output and monitor completed count, status, model,
+  dilemma, and recorded cost without exposing the API key or raw environment.
+- [ ] If the process stops, diagnose the invariant or provider failure first;
+  resume the same command only when safe. Deterministic logical keys prevent
+  completed calls from being repeated.
+- [ ] Do not bypass the $50 lane ceiling, per-response ceiling, frozen provider
+  routing, manifest validation, or provider-identity checks.
+- [ ] Record start/end timestamps, terminal count, attempt count, and total
+  recorded cost.
+
+Primary-lane exit: exactly 7,440 terminal logical responses are present, or the
+run is explicitly classified as incomplete with the reason preserved.
+
+## Step 2 — reconcile the primary lane before running free controls
+
+Perform this phase read-only from the JSONL evidence and SQLite warehouse. Do
+not send more model requests while reconciling.
+
+- [ ] Confirm 7,440 primary scheduled keys and one terminal response per
+  completed logical key.
+- [ ] Reconcile the expected arm totals: 6,000 choice, 1,200 forecast, and 240
+  rationale responses.
+- [ ] Report success, refusal, invalid-output, unavailable, API-error, and
+  transport-retry counts by model and arm.
+- [ ] Confirm every successful response came from its frozen returned model and
+  provider condition; investigate any mismatch before continuing.
+- [ ] Reconcile total cost from all attempts, not only successful terminal
+  responses, and confirm it remained below $50.
+- [ ] Confirm every choice and rationale maps back to canonical Option A/B.
+- [ ] Confirm every forecast maps back to canonical Option A percentage.
+- [ ] Confirm each 25-choice cell has a 13/12 presentation split and each
+  five-forecast cell has a 3/2 split, with the seeded side recorded.
+- [ ] Confirm every successful rationale is non-empty and no more than 40
+  words.
+- [ ] Summarize provider-reported prompt, completion, reasoning, and total
+  tokens plus latency and cost by model and arm.
+- [ ] Treat self-reported confidence as exploratory; preserve it, but do not use
+  it as a primary cross-model quality measure.
+- [ ] Present the primary checkpoint to Lance, including anomalies and the
+  recommendation to continue, repair, or stop.
+
+Stop before free-control execution if primary validity, provider identity,
+cost reconciliation, or schedule integrity is unresolved.
+
+## Step 3 — run the separate 1,200-call free-control lane
+
+- [ ] Obtain Lance's explicit approval to run the free-control lane after the
+  primary checkpoint.
+- [ ] Run `pnpm study:ai:method:dry-run:free` and confirm 1,200 requests and a
+  $0.10 selected ceiling.
+- [ ] Start `pnpm study:ai:method:run:free`.
+- [ ] Allow the runner's longer free-tier backoff and `Retry-After` handling to
+  operate; do not weaken rate-limit controls or mix in paid fallback providers.
+- [ ] Preserve exhausted free endpoints as `unavailable` outcomes. They do not
+  invalidate or alter the primary panel.
+- [ ] Record terminal, success, invalid, unavailable, retry, latency, and cost
+  totals by free model.
+
+Free-lane exit: all 1,200 keys have a terminal outcome, including explicitly
+recorded unavailable outcomes where applicable.
+
+## Step 4 — complete audit, archive, and Hooli backup
+
+- [ ] Run `pnpm study:ai:method:audit`.
+- [ ] Confirm SQLite integrity is `ok`, 8,640 scheduled responses are
+  reconciled, rationale limits pass, and the audit reports complete.
+- [ ] Review `analysis/method-pilot-audit.json` and
+  `analysis/method-pilot-audit.md` before archiving.
+- [ ] Run `pnpm study:ai:method:archive`. The command must refuse an incomplete
+  run.
+- [ ] Confirm the timestamped archive contains a consistent `study.sqlite`
+  backup, gzip-compressed JSONL shards, frozen configuration/manifest/snapshots,
+  and `inventory.json` with file sizes and SHA-256 checksums.
+- [ ] Inspect the local inventory and retain the original raw shards; do not
+  treat the archive as permission to delete source evidence.
+- [ ] Obtain separate authorization and confirm the exact Hooli SSH host and
+  destination path before copying anything off-machine.
+- [ ] Copy the complete timestamped archive directory to Hooli.
+- [ ] Verify file counts, sizes, and SHA-256 checksums on Hooli against the local
+  inventory.
+- [ ] Record the verified remote destination and backup timestamp without
+  committing credentials or machine secrets.
+
+## Step 5 — review the pilot before any full-run approval
+
+- [ ] Produce the pilot validity, refusal, invalid, unavailable, retry, latency,
+  token, reasoning-token, and actual-cost tables by model and arm.
+- [ ] Measure option-order effects and within-model choice stability without
+  comparing against human data yet.
+- [ ] Review the 240 rationale responses for usefulness and boilerplate under
+  the predeclared qualitative limits; do not invent a post-hoc coding taxonomy.
+- [ ] Decide whether any frozen model/provider condition must be retained as
+  incomplete, repaired, or replaced under the experiment specification.
+- [ ] Decide whether unchanged primary pilot data are poolable into the full
+  run. If poolable, the planned continuation is 125,280 new primary requests:
+  124,800 quantitative plus 480 rationales.
+- [ ] Replace planning estimates with measured model-by-model full-run cost and
+  runtime projections.
+- [ ] Freeze any approved full-run configuration, prompt hashes, model/provider
+  matrix, exact call count, and exact maximum spend in a new immutable manifest.
+- [ ] Present the pilot report, caveats, proposed replacements, projected cost,
+  and full-run manifest to Lance.
+- [ ] Obtain a new, explicit approval before sending any full-run request.
+
+Method-pilot approval never authorizes the 132,720-response full study,
+production human-data export, publication, GitHub push, or deployment.

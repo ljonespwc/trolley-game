@@ -3,6 +3,10 @@
 This directory isolates the AI-choice study from the production game. The full
 method and authorization boundaries are in `experiment-spec.md`.
 
+The durable operational sequence for the paid method pilot, reconciliation,
+free-control lane, archive, Hooli backup, and full-run decision is in
+`method-pilot-execution-checklist.md`.
+
 ## Plumbing pilot
 
 The frozen v3 plumbing pilot contains 48 fresh requests:
