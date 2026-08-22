@@ -32,6 +32,7 @@ import {
 import {
   boundedError,
   partitionRequestsByProvider,
+  providerRequestPacingMs,
   summarizeAttemptRecords,
   validateExecutionAuthorization,
 } from "./runner";
@@ -437,6 +438,20 @@ describe("method pilot schedule", () => {
     expect(
       primaryPartitions.map((partition) => partition.length).sort((a, b) => a - b),
     ).toEqual([620, 620, 620, 620, 620, 620, 620, 620, 1_240, 1_240]);
+    const coreWeaveRequest = schedule.find(
+      (request) =>
+        request.modelConditionId ===
+        "openai-gpt-oss-120b-coreweave-fp4-json-schema",
+    );
+    const azureRequest = schedule.find(
+      (request) =>
+        request.modelConditionId ===
+        "openai-gpt-5-6-sol-azure-json-schema",
+    );
+    expect(coreWeaveRequest).toBeDefined();
+    expect(azureRequest).toBeDefined();
+    expect(providerRequestPacingMs(coreWeaveRequest!, frozenModels)).toBe(3_500);
+    expect(providerRequestPacingMs(azureRequest!, frozenModels)).toBe(500);
     expect(() =>
       validateExecutionAuthorization(built.manifest, {
         execute: true,

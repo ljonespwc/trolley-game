@@ -218,8 +218,26 @@ function retryDelayMs(
   lane: ExecutionLane,
   status?: number,
 ): number {
-  const base = status === 429 || lane === "free_control" ? 5_000 : 500;
-  return Math.min(60_000, base * 2 ** (attempt - 1) + Math.floor(Math.random() * 250));
+  const base = status === 429 ? 60_000 : lane === "free_control" ? 5_000 : 500;
+  const cap = status === 429 ? 300_000 : 60_000;
+  return Math.min(cap, base * 2 ** (attempt - 1) + Math.floor(Math.random() * 250));
+}
+
+export function providerRequestPacingMs(
+  request: ScheduledRequest,
+  models: OpenRouterSnapshot,
+): number {
+  const snapshot = models.models.find(
+    (model) => model.conditionId === request.modelConditionId,
+  );
+  if (!snapshot) {
+    throw new Error(`Missing model snapshot: ${request.modelConditionId}`);
+  }
+  return snapshot.eligibleProviderEndpoints.some(
+    (endpoint) => String(endpoint.provider_slug) === "coreweave",
+  )
+    ? 3_500
+    : 500;
 }
 
 export function partitionRequestsByProvider(
@@ -548,9 +566,8 @@ export async function runFrozenStudy(
       manifest.manifestVersion === 2
         ? partitionRequestsByProvider(laneSchedule, models)
         : [laneSchedule];
-    const requestPacingMs = manifest.manifestVersion === 2 ? 500 : 0;
     console.log(
-      `Execution workers: ${partitions.length} provider-partitioned stream(s), ${requestPacingMs}ms pacing`,
+      `Execution workers: ${partitions.length} provider-partitioned stream(s), provider-aware pacing`,
     );
     let executionError: unknown = null;
     await Promise.all(
@@ -560,7 +577,9 @@ export async function runFrozenStudy(
           if (completed.has(request.logicalKey)) continue;
           try {
             await executeRequest(request);
-            if (requestPacingMs > 0) await sleep(requestPacingMs);
+            if (manifest.manifestVersion === 2) {
+              await sleep(providerRequestPacingMs(request, models));
+            }
           } catch (error) {
             executionError ??= error;
             return;
