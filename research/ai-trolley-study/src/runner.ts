@@ -213,19 +213,37 @@ function retryAfterMs(response: Response): number | null {
   return Number.isFinite(date) ? Math.max(0, date - Date.now()) : null;
 }
 
-function retryDelayMs(attempt: number, lane: ExecutionLane): number {
-  const base = lane === "free_control" ? 5_000 : 500;
+function retryDelayMs(
+  attempt: number,
+  lane: ExecutionLane,
+  status?: number,
+): number {
+  const base = status === 429 || lane === "free_control" ? 5_000 : 500;
   return Math.min(60_000, base * 2 ** (attempt - 1) + Math.floor(Math.random() * 250));
 }
 
-export function partitionRequestsByModel(
+export function partitionRequestsByProvider(
   requests: readonly ScheduledRequest[],
+  models: OpenRouterSnapshot,
 ): ScheduledRequest[][] {
   const partitions = new Map<string, ScheduledRequest[]>();
   for (const request of requests) {
-    const partition = partitions.get(request.modelConditionId) ?? [];
+    const snapshot = models.models.find(
+      (model) => model.conditionId === request.modelConditionId,
+    );
+    if (!snapshot) {
+      throw new Error(`Missing model snapshot: ${request.modelConditionId}`);
+    }
+    const providerKey = snapshot.eligibleProviderEndpoints
+      .map((endpoint) => String(endpoint.provider_slug))
+      .sort()
+      .join("+");
+    if (!providerKey) {
+      throw new Error(`Missing frozen provider: ${request.modelConditionId}`);
+    }
+    const partition = partitions.get(providerKey) ?? [];
     partition.push(request);
-    partitions.set(request.modelConditionId, partition);
+    partitions.set(providerKey, partition);
   }
   return [...partitions.values()];
 }
@@ -456,7 +474,7 @@ export async function runFrozenStudy(
               }
               await sleep(
                 Math.max(
-                  retryDelayMs(attempt, lane),
+                  retryDelayMs(attempt, lane, result.response.status),
                   retryAfterMs(result.response) ?? 0,
                 ),
               );
@@ -528,16 +546,21 @@ export async function runFrozenStudy(
 
     const partitions =
       manifest.manifestVersion === 2
-        ? partitionRequestsByModel(laneSchedule)
+        ? partitionRequestsByProvider(laneSchedule, models)
         : [laneSchedule];
-    console.log(`Execution workers: ${partitions.length} model-partitioned stream(s)`);
+    const requestPacingMs = manifest.manifestVersion === 2 ? 500 : 0;
+    console.log(
+      `Execution workers: ${partitions.length} provider-partitioned stream(s), ${requestPacingMs}ms pacing`,
+    );
     let executionError: unknown = null;
     await Promise.all(
       partitions.map(async (partition) => {
         for (const request of partition) {
           if (executionError) return;
+          if (completed.has(request.logicalKey)) continue;
           try {
             await executeRequest(request);
+            if (requestPacingMs > 0) await sleep(requestPacingMs);
           } catch (error) {
             executionError ??= error;
             return;
