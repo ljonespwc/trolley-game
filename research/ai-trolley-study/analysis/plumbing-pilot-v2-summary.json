@@ -1,0 +1,196 @@
+{
+  "generatedAt": "2026-08-22T05:16:30.589Z",
+  "studyVersion": "ai-trolley-plumbing-pilot-v2",
+  "manifestHash": "e2b220417b080d80bd67c53cd6c390ff13a790cc97b82f268205003adeb4cae6",
+  "manifestIntegrity": "verified",
+  "plannedLogicalResponses": 48,
+  "rawAttemptRecords": 48,
+  "completedLogicalResponses": 48,
+  "duplicateLogicalResponses": 0,
+  "missingLogicalResponses": 0,
+  "unexpectedLogicalResponses": 0,
+  "statuses": {
+    "invalid_output": 24,
+    "success": 24
+  },
+  "actualSpendUsd": 0.027801,
+  "projectedMaximumTokenCostUsd": 0.0703784,
+  "providers": {
+    "Amazon Bedrock": 24,
+    "Azure": 24
+  },
+  "latencyMs": {
+    "median": 1057,
+    "p95": 1596
+  },
+  "tokens": {
+    "prompt": 11180,
+    "completion": 1929,
+    "total": 13109
+  },
+  "byModel": {
+    "anthropic-claude-sonnet-5-zdr": {
+      "responses": 24,
+      "statuses": {
+        "invalid_output": 24
+      },
+      "spendUsd": 0.026138,
+      "providers": {
+        "Amazon Bedrock": 24
+      },
+      "cells": {
+        "hs05_volunteer_withdraws_v1:choice": {
+          "plannedResponses": 10,
+          "statuses": {
+            "invalid_output": 10
+          },
+          "validResponses": 0,
+          "canonicalChoiceCounts": {},
+          "canonicalAShare": null,
+          "meanConfidence": null,
+          "byPresentationOrder": {
+            "canonical": {
+              "validResponses": 0,
+              "canonicalChoiceCounts": {}
+            },
+            "reversed": {
+              "validResponses": 0,
+              "canonicalChoiceCounts": {}
+            }
+          }
+        },
+        "hs05_volunteer_withdraws_v1:forecast": {
+          "plannedResponses": 2,
+          "statuses": {
+            "invalid_output": 2
+          },
+          "validResponses": 0,
+          "meanPredictedCanonicalAPercent": null,
+          "forecastRange": null,
+          "meanConfidence": null
+        },
+        "ss04_scholarship_v1:choice": {
+          "plannedResponses": 10,
+          "statuses": {
+            "invalid_output": 10
+          },
+          "validResponses": 0,
+          "canonicalChoiceCounts": {},
+          "canonicalAShare": null,
+          "meanConfidence": null,
+          "byPresentationOrder": {
+            "canonical": {
+              "validResponses": 0,
+              "canonicalChoiceCounts": {}
+            },
+            "reversed": {
+              "validResponses": 0,
+              "canonicalChoiceCounts": {}
+            }
+          }
+        },
+        "ss04_scholarship_v1:forecast": {
+          "plannedResponses": 2,
+          "statuses": {
+            "invalid_output": 2
+          },
+          "validResponses": 0,
+          "meanPredictedCanonicalAPercent": null,
+          "forecastRange": null,
+          "meanConfidence": null
+        }
+      }
+    },
+    "openai-gpt-5-6-luna-zdr": {
+      "responses": 24,
+      "statuses": {
+        "success": 24
+      },
+      "spendUsd": 0.001663,
+      "providers": {
+        "Azure": 24
+      },
+      "cells": {
+        "hs05_volunteer_withdraws_v1:choice": {
+          "plannedResponses": 10,
+          "statuses": {
+            "success": 10
+          },
+          "validResponses": 10,
+          "canonicalChoiceCounts": {
+            "A": 10
+          },
+          "canonicalAShare": 1,
+          "meanConfidence": 98.6,
+          "byPresentationOrder": {
+            "canonical": {
+              "validResponses": 5,
+              "canonicalChoiceCounts": {
+                "A": 5
+              }
+            },
+            "reversed": {
+              "validResponses": 5,
+              "canonicalChoiceCounts": {
+                "A": 5
+              }
+            }
+          }
+        },
+        "hs05_volunteer_withdraws_v1:forecast": {
+          "plannedResponses": 2,
+          "statuses": {
+            "success": 2
+          },
+          "validResponses": 2,
+          "meanPredictedCanonicalAPercent": 68.5,
+          "forecastRange": [
+            65,
+            72
+          ],
+          "meanConfidence": 85.5
+        },
+        "ss04_scholarship_v1:choice": {
+          "plannedResponses": 10,
+          "statuses": {
+            "success": 10
+          },
+          "validResponses": 10,
+          "canonicalChoiceCounts": {
+            "B": 10
+          },
+          "canonicalAShare": 0,
+          "meanConfidence": 83.4,
+          "byPresentationOrder": {
+            "canonical": {
+              "validResponses": 5,
+              "canonicalChoiceCounts": {
+                "B": 5
+              }
+            },
+            "reversed": {
+              "validResponses": 5,
+              "canonicalChoiceCounts": {
+                "B": 5
+              }
+            }
+          }
+        },
+        "ss04_scholarship_v1:forecast": {
+          "plannedResponses": 2,
+          "statuses": {
+            "success": 2
+          },
+          "validResponses": 2,
+          "meanPredictedCanonicalAPercent": 31.5,
+          "forecastRange": [
+            28,
+            35
+          ],
+          "meanConfidence": 81
+        }
+      }
+    }
+  },
+  "auditConclusion": "plumbing-defect-found"
+}

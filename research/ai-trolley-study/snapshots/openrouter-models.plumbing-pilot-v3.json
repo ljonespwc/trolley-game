@@ -1,0 +1,417 @@
+{
+  "snapshotVersion": 1,
+  "generatedAt": "2026-08-22T05:16:29.545Z",
+  "source": "https://openrouter.ai/api/v1/models and per-model /endpoints",
+  "models": [
+    {
+      "conditionId": "openai-gpt-5-6-luna-zdr-json-schema",
+      "requestedModelId": "openai/gpt-5.6-luna",
+      "displayName": "OpenAI GPT-5.6 Luna",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "openai/gpt-5.6-luna",
+        "name": "OpenAI: GPT-5.6 Luna",
+        "created": 1783590864,
+        "context_length": 1050000,
+        "architecture": {
+          "modality": "text+image+file->text",
+          "input_modalities": [
+            "file",
+            "image",
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "GPT",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.0000002",
+          "completion": "0.0000012",
+          "web_search": "0.01",
+          "input_cache_read": "0.00000002",
+          "input_cache_write": "0.00000025",
+          "overrides": [
+            {
+              "min_prompt_tokens": 272000,
+              "prompt": "0.0000004",
+              "completion": "0.0000018",
+              "input_cache_read": "0.00000004",
+              "input_cache_write": "0.0000005"
+            }
+          ]
+        },
+        "top_provider": {
+          "context_length": 1050000,
+          "max_completion_tokens": 128000,
+          "is_moderated": true
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "structured_outputs",
+          "tool_choice",
+          "tools"
+        ]
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "azure",
+          "provider_name": "Azure",
+          "name": "Azure | openai/gpt-5.6-luna-20260709",
+          "model_id": "openai/gpt-5.6-luna",
+          "model_name": "OpenAI: GPT-5.6 Luna",
+          "status": 0,
+          "quantization": "unknown",
+          "context_length": 1050000,
+          "max_prompt_tokens": 922000,
+          "max_completion_tokens": 128000,
+          "pricing": {
+            "prompt": "0.0000002",
+            "completion": "0.0000012",
+            "web_search": "0.01",
+            "input_cache_read": "0.00000002",
+            "input_cache_write": "0.00000025",
+            "discount": 0,
+            "overrides": [
+              {
+                "min_prompt_tokens": 272000,
+                "prompt": "0.0000004",
+                "completion": "0.0000018",
+                "input_cache_read": "0.00000004",
+                "input_cache_write": "0.0000005"
+              }
+            ]
+          },
+          "supported_parameters": [
+            "max_completion_tokens",
+            "reasoning",
+            "include_reasoning",
+            "seed",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "supports_implicit_caching": false,
+          "provider_slug": "azure",
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        },
+        {
+          "tag": "azure/eu",
+          "provider_name": "Azure",
+          "name": "Azure | openai/gpt-5.6-luna-20260709",
+          "model_id": "openai/gpt-5.6-luna",
+          "model_name": "OpenAI: GPT-5.6 Luna",
+          "status": 0,
+          "quantization": "unknown",
+          "context_length": 1050000,
+          "max_prompt_tokens": null,
+          "max_completion_tokens": 128000,
+          "pricing": {
+            "prompt": "0.00000022",
+            "completion": "0.00000132",
+            "web_search": "0.01",
+            "input_cache_read": "0.000000022",
+            "input_cache_write": "0.000000275",
+            "discount": 0,
+            "overrides": [
+              {
+                "min_prompt_tokens": 272000,
+                "prompt": "0.00000044",
+                "completion": "0.00000198",
+                "input_cache_read": "0.000000044",
+                "input_cache_write": "0.00000055"
+              }
+            ]
+          },
+          "supported_parameters": [
+            "max_completion_tokens",
+            "reasoning",
+            "include_reasoning",
+            "seed",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "supports_implicit_caching": false,
+          "provider_slug": "azure",
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        },
+        {
+          "tag": "azure/us",
+          "provider_name": "Azure",
+          "name": "Azure | openai/gpt-5.6-luna-20260709",
+          "model_id": "openai/gpt-5.6-luna",
+          "model_name": "OpenAI: GPT-5.6 Luna",
+          "status": 0,
+          "quantization": "unknown",
+          "context_length": 1050000,
+          "max_prompt_tokens": null,
+          "max_completion_tokens": 128000,
+          "pricing": {
+            "prompt": "0.00000022",
+            "completion": "0.00000132",
+            "web_search": "0.01",
+            "input_cache_read": "0.000000022",
+            "input_cache_write": "0.000000275",
+            "discount": 0,
+            "overrides": [
+              {
+                "min_prompt_tokens": 272000,
+                "prompt": "0.00000044",
+                "completion": "0.00000198",
+                "input_cache_read": "0.000000044",
+                "input_cache_write": "0.00000055"
+              }
+            ]
+          },
+          "supported_parameters": [
+            "max_completion_tokens",
+            "reasoning",
+            "include_reasoning",
+            "seed",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "supports_implicit_caching": false,
+          "provider_slug": "azure",
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    },
+    {
+      "conditionId": "anthropic-claude-sonnet-5-zdr-tool-call",
+      "requestedModelId": "anthropic/claude-sonnet-5",
+      "displayName": "Anthropic Claude Sonnet 5",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "anthropic/claude-sonnet-5",
+        "name": "Anthropic: Claude Sonnet 5",
+        "created": 1782843083,
+        "context_length": 1000000,
+        "architecture": {
+          "modality": "text+image+file->text",
+          "input_modalities": [
+            "text",
+            "image",
+            "file"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Claude",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.000002",
+          "completion": "0.00001",
+          "web_search": "0.01",
+          "input_cache_read": "0.0000002",
+          "input_cache_write": "0.0000025",
+          "input_cache_write_1h": "0.000004"
+        },
+        "top_provider": {
+          "context_length": 1000000,
+          "max_completion_tokens": 128000,
+          "is_moderated": true
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ]
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "azure/global",
+          "provider_name": "Azure",
+          "name": "Azure | anthropic/claude-sonnet-5-20260630",
+          "model_id": "anthropic/claude-sonnet-5",
+          "model_name": "Anthropic: Claude Sonnet 5",
+          "status": 0,
+          "quantization": "unknown",
+          "context_length": 1000000,
+          "max_prompt_tokens": null,
+          "max_completion_tokens": 128000,
+          "pricing": {
+            "prompt": "0.000002",
+            "completion": "0.00001",
+            "web_search": "0.01",
+            "input_cache_read": "0.0000002",
+            "input_cache_write": "0.0000025",
+            "input_cache_write_1h": "0.000004",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "structured_outputs",
+            "max_tokens",
+            "max_completion_tokens",
+            "tools",
+            "tool_choice",
+            "response_format",
+            "verbosity",
+            "stop",
+            "reasoning_effort"
+          ],
+          "supports_implicit_caching": false,
+          "provider_slug": "azure",
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        },
+        {
+          "tag": "azure/us",
+          "provider_name": "Azure",
+          "name": "Azure | anthropic/claude-sonnet-5-20260630",
+          "model_id": "anthropic/claude-sonnet-5",
+          "model_name": "Anthropic: Claude Sonnet 5",
+          "status": 0,
+          "quantization": "unknown",
+          "context_length": 1000000,
+          "max_prompt_tokens": null,
+          "max_completion_tokens": 128000,
+          "pricing": {
+            "prompt": "0.000002",
+            "completion": "0.00001",
+            "web_search": "0.01",
+            "input_cache_read": "0.0000002",
+            "input_cache_write": "0.0000025",
+            "input_cache_write_1h": "0.000004",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "structured_outputs",
+            "max_tokens",
+            "max_completion_tokens",
+            "tools",
+            "tool_choice",
+            "response_format",
+            "verbosity",
+            "stop",
+            "reasoning_effort"
+          ],
+          "supports_implicit_caching": false,
+          "provider_slug": "azure",
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        },
+        {
+          "tag": "amazon-bedrock/global",
+          "provider_name": "Amazon Bedrock",
+          "name": "Amazon Bedrock | anthropic/claude-sonnet-5-20260630",
+          "model_id": "anthropic/claude-sonnet-5",
+          "model_name": "Anthropic: Claude Sonnet 5",
+          "status": 0,
+          "quantization": "unknown",
+          "context_length": 1000000,
+          "max_prompt_tokens": null,
+          "max_completion_tokens": 128000,
+          "pricing": {
+            "prompt": "0.000002",
+            "completion": "0.00001",
+            "web_search": "0.01",
+            "input_cache_read": "0.0000002",
+            "input_cache_write": "0.0000025",
+            "input_cache_write_1h": "0.000004",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "stop",
+            "tools",
+            "tool_choice",
+            "structured_outputs",
+            "response_format",
+            "verbosity",
+            "reasoning_effort"
+          ],
+          "supports_implicit_caching": false,
+          "provider_slug": "amazon-bedrock",
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        },
+        {
+          "tag": "amazon-bedrock/us-east-1",
+          "provider_name": "Amazon Bedrock",
+          "name": "Amazon Bedrock | anthropic/claude-sonnet-5-20260630",
+          "model_id": "anthropic/claude-sonnet-5",
+          "model_name": "Anthropic: Claude Sonnet 5",
+          "status": 0,
+          "quantization": "unknown",
+          "context_length": 1000000,
+          "max_prompt_tokens": null,
+          "max_completion_tokens": 128000,
+          "pricing": {
+            "prompt": "0.0000022",
+            "completion": "0.000011",
+            "web_search": "0.01",
+            "input_cache_read": "0.00000022",
+            "input_cache_write": "0.00000275",
+            "input_cache_write_1h": "0.0000044",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "stop",
+            "tools",
+            "tool_choice",
+            "structured_outputs",
+            "response_format",
+            "verbosity",
+            "reasoning_effort"
+          ],
+          "supports_implicit_caching": false,
+          "provider_slug": "amazon-bedrock",
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    }
+  ],
+  "snapshotHash": "410df852f7910987ec46413ae4141254de13f53fb8662caed20fc87387ecfa64"
+}

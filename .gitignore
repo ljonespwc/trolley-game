@@ -22,3 +22,6 @@
 .vercel/
 .herenow/
 .sound-production/
+
+# Local AI study execution artifacts
+/research/ai-trolley-study/runs/

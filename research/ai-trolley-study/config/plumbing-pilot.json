@@ -1,0 +1,39 @@
+{
+  "studyVersion": "ai-trolley-plumbing-pilot-v3",
+  "runType": "plumbing",
+  "randomizationSeed": "trolley-plumbing-2026-08-21-v2",
+  "executionConfirmation": "run-48-response-plumbing-pilot-v3",
+  "maxCompletedResponses": 48,
+  "maxSpendUsd": 5,
+  "maxCostPerResponseUsd": 0.25,
+  "requestTimeoutMs": 60000,
+  "maxTransportAttempts": 3,
+  "models": [
+    {
+      "conditionId": "openai-gpt-5-6-luna-zdr-json-schema",
+      "displayName": "OpenAI GPT-5.6 Luna",
+      "modelId": "openai/gpt-5.6-luna",
+      "outputStrategy": "json_schema",
+      "tokenLimitParameter": "max_completion_tokens",
+      "temperature": null,
+      "maxCompletionTokens": 100
+    },
+    {
+      "conditionId": "anthropic-claude-sonnet-5-zdr-tool-call",
+      "displayName": "Anthropic Claude Sonnet 5",
+      "modelId": "anthropic/claude-sonnet-5",
+      "outputStrategy": "tool_call",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": null,
+      "maxCompletionTokens": 100
+    }
+  ],
+  "dilemmaIds": [
+    "hs05_volunteer_withdraws_v1",
+    "ss04_scholarship_v1"
+  ],
+  "samplesPerCell": {
+    "choice": 10,
+    "forecast": 2
+  }
+}
