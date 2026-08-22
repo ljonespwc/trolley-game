@@ -1,0 +1,161 @@
+{
+  "generatedAt": "2026-08-22T23:22:45.156Z",
+  "studyVersion": "ai-trolley-candidate-compatibility-v1",
+  "manifestHash": "edcc2abf4713d3de2afb49858ba59699b4bc06a7897128cbb56a1563101d11b2",
+  "manifestIntegrity": "verified",
+  "plannedLogicalResponses": 24,
+  "terminalLogicalResponses": 24,
+  "rawAttemptRecords": 24,
+  "attemptStatuses": {
+    "invalid_output": 1,
+    "success": 23
+  },
+  "duplicateLogicalResponses": 0,
+  "missingLogicalResponses": 0,
+  "unexpectedLogicalResponses": 0,
+  "statuses": {
+    "invalid_output": 1,
+    "success": 23
+  },
+  "actualSpendUsd": 0.004177,
+  "projectedMaximumTokenCostUsd": 0.013143,
+  "modelOrProviderMismatches": 0,
+  "rationaleLengthViolations": 0,
+  "models": [
+    {
+      "conditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema",
+      "displayName": "ByteDance Seed 2.1 Turbo",
+      "responses": 12,
+      "success": 11,
+      "invalid": 1,
+      "apiErrors": 0,
+      "transportErrors": 0,
+      "parseability": 0.9167,
+      "statuses": {
+        "invalid_output": 1,
+        "success": 11
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 1,
+          "statuses": {
+            "invalid_output": 1,
+            "success": 1
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        }
+      },
+      "promptTokens": 5212,
+      "completionTokens": 382,
+      "reasoningTokens": 0,
+      "maxCompletionTokens": 128,
+      "latencyMs": {
+        "median": 1139,
+        "p95": 3829
+      },
+      "spendUsd": 0.003561
+    },
+    {
+      "conditionId": "tencent-hy3-official-fp8-strict-json",
+      "displayName": "Tencent Hy3",
+      "responses": 12,
+      "success": 12,
+      "invalid": 0,
+      "apiErrors": 0,
+      "transportErrors": 0,
+      "parseability": 1,
+      "statuses": {
+        "success": 12
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        }
+      },
+      "promptTokens": 3482,
+      "completionTokens": 321,
+      "reasoningTokens": 0,
+      "maxCompletionTokens": 49,
+      "latencyMs": {
+        "median": 1179,
+        "p95": 1499
+      },
+      "spendUsd": 0.000616
+    }
+  ],
+  "auditConclusion": "candidate-needs-revision"
+}

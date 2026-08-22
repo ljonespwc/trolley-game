@@ -63,6 +63,16 @@ but rejected both named and required selectors before inference. Passing the
 repair contract does not automatically retain Kimi or GLM for the full run;
 their operational and report value still require an explicit decision.
 
+The subsequent replacement decision selected Tencent Hy3 on Tencent's
+official zero-retention FP8 endpoint to replace GLM 5.3. Hy3 completed 12/12
+candidate responses with no retries or invalid outputs for $0.000616. A Seed
+v2 matrix then selected ByteDance Seed 2.1 Turbo on Seed's official
+zero-retention FP8 endpoint with native JSON schema, disabled reasoning, and
+256-token completion headroom to replace Kimi K3. That condition completed
+12/12 valid responses; the competing strict JSON-object condition completed
+11/12. These selections apply only to the next newly versioned full-run
+manifest and do not rewrite or pool with earlier evidence.
+
 The rationale-compatibility v2 smoke completed 12/12 schema-valid responses for
 $0.028208 after adding rationale-only output headroom. One GPT-OSS request hit
 an upstream 429 and succeeded on retry; no provider mismatch or refusal

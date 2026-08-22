@@ -47,6 +47,7 @@ export const studyConfigSchema = z
     runType: z.enum([
       "plumbing",
       "compatibility",
+      "candidate_compatibility",
       "repair_compatibility",
       "rationale_compatibility",
       "method",
@@ -92,6 +93,21 @@ export const studyConfigSchema = z
         context.addIssue({
           code: "custom",
           message: "Compatibility runs require one dilemma and one choice/forecast sample",
+        });
+      }
+    } else if (config.runType === "candidate_compatibility") {
+      if (
+        config.models.length !== 2 ||
+        config.models.some((model) => !model.primary) ||
+        config.dilemmaIds.length !== 2 ||
+        config.samplesPerCell.choice !== 2 ||
+        config.samplesPerCell.forecast !== 2 ||
+        config.samplesPerCell.rationale !== 2
+      ) {
+        context.addIssue({
+          code: "custom",
+          message:
+            "Candidate compatibility requires two primary models, two dilemmas, and two samples per arm for exact option-order coverage",
         });
       }
     } else if (config.runType === "repair_compatibility") {
@@ -672,6 +688,7 @@ export function presentationOrderForSample(
   }
   if (
     config.runType === "plumbing" ||
+    config.runType === "candidate_compatibility" ||
     config.runType === "repair_compatibility"
   ) {
     return sampleIndex < config.samplesPerCell[arm] / 2

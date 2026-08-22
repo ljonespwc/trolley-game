@@ -1,0 +1,54 @@
+{
+  "studyVersion": "ai-trolley-seed-condition-compatibility-v2",
+  "runType": "candidate_compatibility",
+  "randomizationSeed": "trolley-seed-condition-compatibility-2026-08-22-v2",
+  "executionConfirmation": "run-24-response-seed-condition-compatibility-v2",
+  "maxCompletedResponses": 24,
+  "maxSpendUsd": 0.1,
+  "maxCostPerResponseUsd": 0.01,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "models": [
+    {
+      "conditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+      "displayName": "ByteDance Seed 2.1 Turbo — native JSON schema",
+      "modelId": "bytedance-seed/seed-2-1-turbo",
+      "panelGroup": "Chinese frontier",
+      "primary": true,
+      "providerName": "Seed",
+      "providerSlug": "seed",
+      "endpointTag": "seed/fp8",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "disabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 256,
+      "rationaleMaxCompletionTokens": 256
+    },
+    {
+      "conditionId": "bytedance-seed-2-1-turbo-seed-fp8-strict-json-256",
+      "displayName": "ByteDance Seed 2.1 Turbo — strict JSON object",
+      "modelId": "bytedance-seed/seed-2-1-turbo",
+      "panelGroup": "Chinese frontier",
+      "primary": true,
+      "providerName": "Seed",
+      "providerSlug": "seed",
+      "endpointTag": "seed/fp8",
+      "outputStrategy": "json_object_strict",
+      "reasoningMode": "disabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 256,
+      "rationaleMaxCompletionTokens": 256
+    }
+  ],
+  "dilemmaIds": [
+    "hs04_last_ventilator_v1",
+    "ss03_promotion_v1"
+  ],
+  "samplesPerCell": {
+    "choice": 2,
+    "forecast": 2,
+    "rationale": 2
+  }
+}

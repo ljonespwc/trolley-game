@@ -74,6 +74,7 @@ async function loadPanelConfig(
   expectedModelCount: number,
   expectedRunType:
     | "compatibility"
+    | "candidate_compatibility"
     | "repair_compatibility"
     | "rationale_compatibility"
     | "method",
@@ -201,10 +202,26 @@ const rationale = process.argv.includes("--rationale");
 const method = process.argv.includes("--method");
 const replacement = process.argv.includes("--replacement");
 const repair = process.argv.includes("--repair");
-if ([qwenDiagnostic, rationale, method, replacement, repair].filter(Boolean).length > 1) {
+const candidates = process.argv.includes("--candidates");
+const seedV2 = process.argv.includes("--seed-v2");
+if ([qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2].filter(Boolean).length > 1) {
   throw new Error("Choose only one preparation mode");
 }
-const preparation = repair
+const preparation = seedV2
+  ? {
+      configFile: "config/seed-condition-compatibility-v2.json",
+      artifactStem: "seed-condition-compatibility-v2",
+      modelCount: 2,
+      runType: "candidate_compatibility" as const,
+    }
+  : candidates
+  ? {
+      configFile: "config/candidate-compatibility-v1.json",
+      artifactStem: "candidate-compatibility-v1",
+      modelCount: 2,
+      runType: "candidate_compatibility" as const,
+    }
+  : repair
   ? {
       configFile: "config/repair-compatibility-v3.json",
       artifactStem: "repair-compatibility-v3",

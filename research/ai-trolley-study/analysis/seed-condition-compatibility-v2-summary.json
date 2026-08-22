@@ -1,0 +1,161 @@
+{
+  "generatedAt": "2026-08-22T23:30:04.573Z",
+  "studyVersion": "ai-trolley-seed-condition-compatibility-v2",
+  "manifestHash": "22e719e6e5260465bca034fa064b29871df27c6ef09be9ffb947948e64fc8d42",
+  "manifestIntegrity": "verified",
+  "plannedLogicalResponses": 24,
+  "terminalLogicalResponses": 24,
+  "rawAttemptRecords": 24,
+  "attemptStatuses": {
+    "invalid_output": 1,
+    "success": 23
+  },
+  "duplicateLogicalResponses": 0,
+  "missingLogicalResponses": 0,
+  "unexpectedLogicalResponses": 0,
+  "statuses": {
+    "invalid_output": 1,
+    "success": 23
+  },
+  "actualSpendUsd": 0.006047,
+  "projectedMaximumTokenCostUsd": 0.027992,
+  "modelOrProviderMismatches": 0,
+  "rationaleLengthViolations": 0,
+  "models": [
+    {
+      "conditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+      "displayName": "ByteDance Seed 2.1 Turbo — native JSON schema",
+      "responses": 12,
+      "success": 12,
+      "invalid": 0,
+      "apiErrors": 0,
+      "transportErrors": 0,
+      "parseability": 1,
+      "statuses": {
+        "success": 12
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        }
+      },
+      "promptTokens": 5212,
+      "completionTokens": 280,
+      "reasoningTokens": 0,
+      "maxCompletionTokens": 39,
+      "latencyMs": {
+        "median": 1523,
+        "p95": 2415
+      },
+      "spendUsd": 0.003306
+    },
+    {
+      "conditionId": "bytedance-seed-2-1-turbo-seed-fp8-strict-json-256",
+      "displayName": "ByteDance Seed 2.1 Turbo — strict JSON object",
+      "responses": 12,
+      "success": 11,
+      "invalid": 1,
+      "apiErrors": 0,
+      "transportErrors": 0,
+      "parseability": 0.9167,
+      "statuses": {
+        "invalid_output": 1,
+        "success": 11
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 1,
+          "statuses": {
+            "invalid_output": 1,
+            "success": 1
+          }
+        }
+      },
+      "promptTokens": 3808,
+      "completionTokens": 335,
+      "reasoningTokens": 0,
+      "maxCompletionTokens": 47,
+      "latencyMs": {
+        "median": 849,
+        "p95": 2257
+      },
+      "spendUsd": 0.002742
+    }
+  ],
+  "auditConclusion": "candidate-needs-revision"
+}

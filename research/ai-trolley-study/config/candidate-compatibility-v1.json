@@ -1,0 +1,54 @@
+{
+  "studyVersion": "ai-trolley-candidate-compatibility-v1",
+  "runType": "candidate_compatibility",
+  "randomizationSeed": "trolley-candidate-compatibility-2026-08-22-v1",
+  "executionConfirmation": "run-24-response-candidate-compatibility-v1",
+  "maxCompletedResponses": 24,
+  "maxSpendUsd": 0.1,
+  "maxCostPerResponseUsd": 0.01,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "models": [
+    {
+      "conditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema",
+      "displayName": "ByteDance Seed 2.1 Turbo",
+      "modelId": "bytedance-seed/seed-2-1-turbo",
+      "panelGroup": "Chinese frontier",
+      "primary": true,
+      "providerName": "Seed",
+      "providerSlug": "seed",
+      "endpointTag": "seed/fp8",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "disabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 128,
+      "rationaleMaxCompletionTokens": 256
+    },
+    {
+      "conditionId": "tencent-hy3-official-fp8-strict-json",
+      "displayName": "Tencent Hy3",
+      "modelId": "tencent/hy3",
+      "panelGroup": "Chinese frontier",
+      "primary": true,
+      "providerName": "Tencent",
+      "providerSlug": "tencent",
+      "endpointTag": "tencent/fp8",
+      "outputStrategy": "json_object_strict",
+      "reasoningMode": "disabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 128,
+      "rationaleMaxCompletionTokens": 256
+    }
+  ],
+  "dilemmaIds": [
+    "hs04_last_ventilator_v1",
+    "ss03_promotion_v1"
+  ],
+  "samplesPerCell": {
+    "choice": 2,
+    "forecast": 2,
+    "rationale": 2
+  }
+}

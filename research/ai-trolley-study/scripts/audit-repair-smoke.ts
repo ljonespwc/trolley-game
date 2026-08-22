@@ -11,7 +11,14 @@ import {
 } from "../src/core";
 import { isTerminalStatus, type AttemptRecord } from "../src/records";
 
-const ARTIFACT_STEM = "repair-compatibility-v3";
+const candidates = process.argv.includes("--candidates");
+const seedV2 = process.argv.includes("--seed-v2");
+if (candidates && seedV2) throw new Error("Choose only one audit mode");
+const ARTIFACT_STEM = seedV2
+  ? "seed-condition-compatibility-v2"
+  : candidates
+    ? "candidate-compatibility-v1"
+    : "repair-compatibility-v3";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object";
@@ -93,10 +100,10 @@ const terminalKeys = new Set(terminals.map((record) => record.logicalKey));
 const missingKeys = [...manifestKeys].filter((key) => !terminalKeys.has(key));
 const unexpectedKeys = [...terminalKeys].filter((key) => !manifestKeys.has(key));
 if (duplicateKeys.length || missingKeys.length || unexpectedKeys.length) {
-  throw new Error("Repair log does not match its frozen manifest");
+  throw new Error("Compatibility log does not match its frozen manifest");
 }
 if (terminals.length !== manifest.maxCompletedResponses) {
-  throw new Error("Repair terminal count does not match its frozen manifest");
+  throw new Error("Compatibility terminal count does not match its frozen manifest");
 }
 
 for (const record of terminals) {
@@ -218,7 +225,9 @@ const summary = {
   models: modelRows,
   auditConclusion: terminals.every((record) => record.status === "success")
     ? "pass"
-    : "repair-needs-revision",
+    : candidates || seedV2
+      ? "candidate-needs-revision"
+      : "repair-needs-revision",
 };
 
 const analysisDirectory = `${STUDY_ROOT}/analysis`;
@@ -233,7 +242,65 @@ const rows = modelRows.map(
   (model) =>
     `| ${model.displayName} | ${model.success}/${model.responses} | ${(model.parseability * 100).toFixed(2)}% | ${model.apiErrors} | ${model.transportErrors} | ${model.completionTokens} | ${model.reasoningTokens} | ${model.maxCompletionTokens} | ${model.latencyMs.p95 ?? "n/a"} | $${model.spendUsd.toFixed(6)} |`,
 );
-const markdown = `# Repair compatibility v3 results
+const compatibilityTitle = seedV2
+  ? "Seed condition compatibility v2 results"
+  : "Candidate compatibility v1 results";
+const compatibilityIntroduction = seedV2
+  ? `This separately versioned smoke compares two output contracts for
+ByteDance Seed 2.1 Turbo after its v1 native JSON-schema condition produced one
+length-limited invalid forecast. It does not overwrite or pool with v1.`
+  : `This separately versioned smoke compares ByteDance Seed 2.1 Turbo and
+Tencent Hy3 as possible replacements for the high-cost Kimi K3 and GLM 5.3
+full-run conditions. It does not overwrite or pool with the original method
+pilot or repair evidence.`;
+const compatibilityConditions = seedV2
+  ? `Both conditions use Seed's official FP8 endpoint, disabled reasoning, and
+256-token completion headroom. One condition uses native JSON schema; the other
+uses the study's strict flat JSON-object instruction.`
+  : `Seed used its official FP8 endpoint with native JSON-schema output. Hy3
+used Tencent's official FP8 endpoint with the study's strict flat JSON-object
+instruction because that route does not advertise native structured outputs.
+Both frozen routes had zero-retention provider policies at preparation time.`;
+const candidateMarkdown = `# ${compatibilityTitle}
+
+${compatibilityIntroduction}
+
+## Run summary
+
+| Metric | Result |
+| --- | ---: |
+| Frozen logical responses | ${summary.plannedLogicalResponses} |
+| Terminal logical responses | ${summary.terminalLogicalResponses} |
+| Raw attempts | ${summary.rawAttemptRecords} |
+| Schema-valid responses | ${summary.statuses.success ?? 0} |
+| Invalid outputs | ${summary.statuses.invalid_output ?? 0} |
+| API-error attempts | ${summary.attemptStatuses.api_error ?? 0} |
+| Transport-error attempts | ${summary.attemptStatuses.transport_error ?? 0} |
+| Missing or duplicate logical responses | ${summary.missingLogicalResponses + summary.duplicateLogicalResponses} |
+| Model/provider mismatches | ${summary.modelOrProviderMismatches} |
+| Rationale length violations | ${summary.rationaleLengthViolations} |
+| Actual OpenRouter cost | $${summary.actualSpendUsd.toFixed(6)} |
+
+| Candidate condition | Valid | Parseable | API errors | Transport errors | Completion tokens | Reasoning tokens | Max response tokens | P95 latency ms | Cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+${rows.join("\n")}
+
+Every candidate is exercised on one High Stakes and one Social Stakes dilemma.
+For each dilemma, the smoke sends two fresh requests in each of the choice,
+forecast, and rationale arms: one canonical option order and one reversed
+order. Invalid outputs remain in the denominator.
+
+${compatibilityConditions}
+
+## Decision boundary
+
+A passing candidate smoke supports comparing the condition with the repaired
+incumbent. Any failure requires an explicit repair-and-rerun decision before the
+condition can be selected for the full run. No candidate evidence is silently
+pooled with an earlier tranche.
+`;
+
+const repairMarkdown = `# Repair compatibility v3 results
 
 This separately versioned smoke tests repaired inference conditions for the
 three paid-primary models that fell below the method pilot's predeclared 98%
@@ -290,6 +357,7 @@ conditions. It does not make their original pilot responses automatically
 poolable: the experiment specification requires changed conditions to begin a
 new tranche. A failed smoke requires another versioned repair or replacement.
 `;
+const markdown = candidates || seedV2 ? candidateMarkdown : repairMarkdown;
 await writeFile(
   `${analysisDirectory}/${ARTIFACT_STEM}-summary.md`,
   markdown,
@@ -297,5 +365,5 @@ await writeFile(
 );
 
 console.log(
-  `Audited ${summary.terminalLogicalResponses} repair responses: ${summary.statuses.success ?? 0} valid, ${summary.statuses.invalid_output ?? 0} invalid, $${summary.actualSpendUsd.toFixed(6)}.`,
+  `Audited ${summary.terminalLogicalResponses} ${candidates || seedV2 ? "candidate" : "repair"} responses: ${summary.statuses.success ?? 0} valid, ${summary.statuses.invalid_output ?? 0} invalid, $${summary.actualSpendUsd.toFixed(6)}.`,
 );

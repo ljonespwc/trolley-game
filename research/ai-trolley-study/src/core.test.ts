@@ -250,6 +250,44 @@ describe("repair compatibility manifest", () => {
   });
 });
 
+describe("candidate compatibility manifest", () => {
+  it("covers both option orders for every candidate, dilemma, and arm", () => {
+    const candidateConfig = studyConfigSchema.parse({
+      ...config,
+      studyVersion: "candidate-compatibility-test-v1",
+      runType: "candidate_compatibility",
+      maxCompletedResponses: 24,
+      dilemmaIds: ["hs04_last_ventilator_v1", "ss03_promotion_v1"],
+      samplesPerCell: { choice: 2, forecast: 2, rationale: 2 },
+    });
+    const catalog = buildCatalogSnapshot(new Date("2026-08-22T00:00:00.000Z"));
+    const manifest = buildRunManifest(
+      candidateConfig,
+      catalog,
+      models,
+      new Date("2026-08-22T00:00:00.000Z"),
+    );
+    expect(manifest.requests).toHaveLength(24);
+    for (const condition of candidateConfig.models) {
+      for (const dilemmaId of candidateConfig.dilemmaIds) {
+        for (const arm of ["choice", "forecast", "rationale"] as const) {
+          const cell = manifest.requests.filter(
+            (request) =>
+              request.modelConditionId === condition.conditionId &&
+              request.dilemmaId === dilemmaId &&
+              request.arm === arm,
+          );
+          expect(cell.map((request) => request.presentationOrder).sort()).toEqual([
+            "canonical",
+            "reversed",
+          ]);
+        }
+      }
+    }
+    verifyRunManifest(manifest);
+  });
+});
+
 describe("presentation and parsing contracts", () => {
   const scenario = buildCatalogSnapshot().scenarios.find(
     (candidate) => candidate.id === "ss04_scholarship_v1",

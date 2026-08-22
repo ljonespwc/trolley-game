@@ -1,9 +1,10 @@
 # Method Pilot Execution Checklist
 
-**Status:** Step 2 and the separately authorized repair compatibility pass are
-complete; repaired Gemini, Kimi, and GLM conditions produced 36/36 valid
-responses, but final retain-or-replace decisions remain required before the
-full run; free-control lane remains stopped pending explicit approval
+**Status:** Step 2 and the separately authorized repair and replacement
+compatibility passes are complete; Hy3 is selected to replace GLM 5.3 and Seed
+2.1 Turbo is selected to replace Kimi K3 for the next full-run manifest;
+Gemini's final retain-or-replace decision remains required; free-control lane
+remains stopped pending explicit approval
 
 **Study:** `ai-trolley-method-pilot-v2`
 **Purpose:** Operate, verify, preserve, and review the 8,640-response method
@@ -179,8 +180,37 @@ does not authorize Step 3 or any full-run request.
 Repair compatibility exit satisfied. A passing smoke establishes that the new
 conditions can satisfy the response contract; it does not automatically select
 them for the full run or make the affected original pilot responses poolable.
-Kimi and GLM still require an explicit retain-or-replace decision based on
-operational reliability, runtime, token volume, cost, and report value.
+Kimi and GLM subsequently received explicit replacement decisions based on the
+separately versioned candidate evidence below.
+
+## Authorized replacement compatibility after repair
+
+- [x] Froze candidate v1 with Seed 2.1 Turbo and Tencent Hy3 on their official
+  zero-retention FP8 endpoints, disabled reasoning, two dilemmas, all three
+  arms, and both option orders: 24 terminal responses total.
+- [x] Audited Hy3 at 12/12 valid responses with zero errors, retries, provider
+  mismatches, or rationale-length violations for $0.000616 and selected it to
+  replace GLM 5.3 in the next full-run manifest.
+- [x] Preserved Seed candidate v1 at 11/12 after one native JSON-schema
+  forecast padded with whitespace and reached the 128-token limit without a
+  closing brace.
+- [x] Predeclared the Seed v2 selection rule before execution: select the sole
+  12/12 condition; if both qualify, prefer a clean run and then native JSON
+  schema; if neither qualifies, do not select Seed.
+- [x] Froze and ran Seed v2 with two 256-token conditions on the same official
+  endpoint: native JSON schema and strict JSON object, 12 responses each.
+- [x] Audited native JSON schema at 12/12 and strict JSON object at 11/12. The
+  strict condition emitted one malformed rationale with a normal stop.
+- [x] Applied the predeclared rule and selected
+  `bytedance-seed-2-1-turbo-seed-fp8-json-schema-256` to replace Kimi K3 in the
+  next full-run manifest.
+- [x] Recorded $0.004177 for candidate v1 and $0.006047 for Seed v2, with no
+  missing, duplicate, unexpected, model-mismatched, or provider-mismatched
+  terminal responses.
+
+Replacement compatibility exit satisfied for Kimi and GLM. Their original
+pilot, repair, and candidate evidence remains immutable and is not silently
+pooled. The future master manifest must begin new Seed and Hy3 tranches.
 
 ## Step 3 — run the separate 1,200-call free-control lane
 

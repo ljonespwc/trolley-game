@@ -10,7 +10,9 @@ const dryRun = process.argv.includes("--dry-run");
 const qwenDiagnostic = process.argv.includes("--qwen-diagnostic");
 const rationale = process.argv.includes("--rationale");
 const repair = process.argv.includes("--repair");
-if ([qwenDiagnostic, rationale, repair].filter(Boolean).length > 1) {
+const candidates = process.argv.includes("--candidates");
+const seedV2 = process.argv.includes("--seed-v2");
+if ([qwenDiagnostic, rationale, repair, candidates, seedV2].filter(Boolean).length > 1) {
   throw new Error("Choose only one smoke mode");
 }
 if (execute === dryRun) {
@@ -28,28 +30,44 @@ await runFrozenStudy(
     continueOnEndpointUnavailable: true,
   },
   {
-    configFile: repair
+    configFile: seedV2
+      ? "config/seed-condition-compatibility-v2.json"
+      : candidates
+      ? "config/candidate-compatibility-v1.json"
+      : repair
       ? "config/repair-compatibility-v3.json"
       : qwenDiagnostic
       ? "config/qwen-reasoning-diagnostic.json"
       : rationale
         ? "config/rationale-compatibility.json"
         : "config/model-panel-compatibility.json",
-    manifestFile: repair
+    manifestFile: seedV2
+      ? "manifests/seed-condition-compatibility-v2.json"
+      : candidates
+      ? "manifests/candidate-compatibility-v1.json"
+      : repair
       ? "manifests/repair-compatibility-v3.json"
       : qwenDiagnostic
       ? "manifests/qwen-27b-compatibility-v1.json"
       : rationale
         ? "manifests/rationale-compatibility-v2.json"
         : "manifests/model-panel-compatibility-v10.json",
-    catalogFile: repair
+    catalogFile: seedV2
+      ? "snapshots/scenarios.seed-condition-compatibility-v2.json"
+      : candidates
+      ? "snapshots/scenarios.candidate-compatibility-v1.json"
+      : repair
       ? "snapshots/scenarios.repair-compatibility-v3.json"
       : qwenDiagnostic
       ? "snapshots/scenarios.qwen-27b-compatibility-v1.json"
       : rationale
         ? "snapshots/scenarios.rationale-compatibility-v2.json"
         : "snapshots/scenarios.model-panel-compatibility-v10.json",
-    modelsFile: repair
+    modelsFile: seedV2
+      ? "snapshots/openrouter-models.seed-condition-compatibility-v2.json"
+      : candidates
+      ? "snapshots/openrouter-models.candidate-compatibility-v1.json"
+      : repair
       ? "snapshots/openrouter-models.repair-compatibility-v3.json"
       : qwenDiagnostic
       ? "snapshots/openrouter-models.qwen-27b-compatibility-v1.json"

@@ -37,10 +37,26 @@ async function main(): Promise<void> {
   const method = process.argv.includes("--method");
   const replacement = process.argv.includes("--replacement");
   const repair = process.argv.includes("--repair");
-  if ([panel, qwenDiagnostic, rationale, method, replacement, repair].filter(Boolean).length > 1) {
+  const candidates = process.argv.includes("--candidates");
+  const seedV2 = process.argv.includes("--seed-v2");
+  if ([panel, qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2].filter(Boolean).length > 1) {
     throw new Error("Choose only one preflight mode");
   }
-  const artifacts = repair
+  const artifacts = seedV2
+    ? {
+        configFile: "config/seed-condition-compatibility-v2.json",
+        manifestFile: "manifests/seed-condition-compatibility-v2.json",
+        catalogFile: "snapshots/scenarios.seed-condition-compatibility-v2.json",
+        modelsFile: "snapshots/openrouter-models.seed-condition-compatibility-v2.json",
+      }
+    : candidates
+    ? {
+        configFile: "config/candidate-compatibility-v1.json",
+        manifestFile: "manifests/candidate-compatibility-v1.json",
+        catalogFile: "snapshots/scenarios.candidate-compatibility-v1.json",
+        modelsFile: "snapshots/openrouter-models.candidate-compatibility-v1.json",
+      }
+    : repair
     ? {
         configFile: "config/repair-compatibility-v3.json",
         manifestFile: "manifests/repair-compatibility-v3.json",

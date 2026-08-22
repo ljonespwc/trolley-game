@@ -1,0 +1,182 @@
+{
+  "snapshotVersion": 1,
+  "generatedAt": "2026-08-22T23:20:22.566Z",
+  "source": "https://openrouter.ai/api/v1/models and per-model /endpoints",
+  "models": [
+    {
+      "conditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema",
+      "requestedModelId": "bytedance-seed/seed-2-1-turbo",
+      "displayName": "ByteDance Seed 2.1 Turbo",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "bytedance-seed/seed-2-1-turbo",
+        "name": "ByteDance Seed: Seed 2.1 Turbo",
+        "created": 1786552176,
+        "context_length": 262144,
+        "architecture": {
+          "modality": "text+image+video->text",
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.0000005",
+          "completion": "0.0000025",
+          "discount": 0
+        },
+        "catalog_pricing": {
+          "prompt": "0.0000005",
+          "completion": "0.0000025"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "max_tokens",
+          "reasoning",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_p"
+        ],
+        "panel_group": "Chinese frontier",
+        "primary": true,
+        "output_strategy": "json_schema",
+        "reasoning_mode": "disabled"
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "seed/fp8",
+          "provider_name": "Seed",
+          "provider_slug": "seed",
+          "quantization": "fp8",
+          "status": 0,
+          "pricing": {
+            "prompt": "0.0000005",
+            "completion": "0.0000025",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "frequency_penalty",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "tools",
+            "response_format",
+            "structured_outputs",
+            "tool_choice"
+          ],
+          "zero_retention": true,
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    },
+    {
+      "conditionId": "tencent-hy3-official-fp8-strict-json",
+      "requestedModelId": "tencent/hy3",
+      "displayName": "Tencent Hy3",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "tencent/hy3",
+        "name": "Tencent: Hy3",
+        "created": 1783344048,
+        "context_length": 262144,
+        "architecture": {
+          "modality": "text->text",
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.000000132",
+          "completion": "0.000000528",
+          "input_cache_read": "0.000000033",
+          "discount": 0
+        },
+        "catalog_pricing": {
+          "prompt": "0.000000132",
+          "completion": "0.000000528",
+          "input_cache_read": "0.000000033"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "panel_group": "Chinese frontier",
+        "primary": true,
+        "output_strategy": "json_object_strict",
+        "reasoning_mode": "disabled"
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "tencent/fp8",
+          "provider_name": "Tencent",
+          "provider_slug": "tencent",
+          "quantization": "fp8",
+          "status": 0,
+          "pricing": {
+            "prompt": "0.000000132",
+            "completion": "0.000000528",
+            "input_cache_read": "0.000000033",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "temperature",
+            "stop",
+            "max_completion_tokens",
+            "max_tokens",
+            "response_format",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "zero_retention": true,
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    }
+  ],
+  "snapshotHash": "f4bf143b2c6fb2b0add3d85a3eed3bb56d87172c28ed5f8b0fe15497e1fb504f"
+}
