@@ -194,10 +194,18 @@ const now = new Date();
 const qwenDiagnostic = process.argv.includes("--qwen-diagnostic");
 const rationale = process.argv.includes("--rationale");
 const method = process.argv.includes("--method");
-if ([qwenDiagnostic, rationale, method].filter(Boolean).length > 1) {
+const replacement = process.argv.includes("--replacement");
+if ([qwenDiagnostic, rationale, method, replacement].filter(Boolean).length > 1) {
   throw new Error("Choose only one preparation mode");
 }
-const preparation = qwenDiagnostic
+const preparation = replacement
+  ? {
+      configFile: "config/method-pilot-replacement.json",
+      artifactStem: "method-pilot-replacement-v1",
+      modelCount: 2,
+      runType: "method" as const,
+    }
+  : qwenDiagnostic
   ? {
       configFile: "config/qwen-reasoning-diagnostic.json",
       artifactStem: "qwen-27b-compatibility-v1",
@@ -231,7 +239,7 @@ const config = await loadPanelConfig(
 );
 const catalog = buildCatalogSnapshot(now);
 const models = await snapshotModels(config.models, now);
-const manifest = method
+const manifest = method || replacement
   ? buildCompactRunManifest(config, catalog, models, now).manifest
   : buildRunManifest(config, catalog, models, now);
 

@@ -35,10 +35,18 @@ async function main(): Promise<void> {
   const qwenDiagnostic = process.argv.includes("--qwen-diagnostic");
   const rationale = process.argv.includes("--rationale");
   const method = process.argv.includes("--method");
-  if ([panel, qwenDiagnostic, rationale, method].filter(Boolean).length > 1) {
+  const replacement = process.argv.includes("--replacement");
+  if ([panel, qwenDiagnostic, rationale, method, replacement].filter(Boolean).length > 1) {
     throw new Error("Choose only one preflight mode");
   }
-  const artifacts = qwenDiagnostic
+  const artifacts = replacement
+    ? {
+        configFile: "config/method-pilot-replacement.json",
+        manifestFile: "manifests/method-pilot-replacement-v1.json",
+        catalogFile: "snapshots/scenarios.method-pilot-replacement-v1.json",
+        modelsFile: "snapshots/openrouter-models.method-pilot-replacement-v1.json",
+      }
+    : qwenDiagnostic
     ? {
         configFile: "config/qwen-reasoning-diagnostic.json",
         manifestFile: "manifests/qwen-27b-compatibility-v1.json",

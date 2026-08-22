@@ -472,6 +472,15 @@ describe("method pilot schedule", () => {
     ).toThrow(/spend ceiling/);
   });
 
+  it("accepts the versioned two-condition replacement panel only", async () => {
+    const replacementConfig = await loadStudyConfig(
+      "config/method-pilot-replacement.json",
+    );
+    expect(replacementConfig.models).toHaveLength(2);
+    expect(replacementConfig.models.every((model) => model.primary)).toBe(true);
+    expect(replacementConfig.maxCompletedResponses).toBe(1_240);
+  });
+
   it("balances odd pilot cells and reaches exact master balance", async () => {
     const methodConfig = await loadStudyConfig("config/method-pilot.json");
     const condition = methodConfig.models[0]!;

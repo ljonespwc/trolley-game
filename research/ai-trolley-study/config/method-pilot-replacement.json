@@ -1,0 +1,81 @@
+{
+  "studyVersion": "ai-trolley-method-pilot-replacement-v1",
+  "runType": "method",
+  "randomizationSeed": "trolley-method-pilot-replacement-2026-08-22-v1",
+  "executionConfirmation": "run-ai-trolley-method-pilot-replacement-v1",
+  "maxCompletedResponses": 1240,
+  "maxSpendUsd": 2.01,
+  "maxCostPerResponseUsd": 0.1,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "models": [
+    {
+      "conditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+      "displayName": "Qwen 3.8 27B",
+      "modelId": "qwen/qwen3.8-27b",
+      "panelGroup": "Chinese frontier",
+      "primary": true,
+      "providerName": "Reka",
+      "providerSlug": "reka",
+      "endpointTag": "reka/fp8",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "disabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 256,
+      "rationaleMaxCompletionTokens": 256
+    },
+    {
+      "conditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+      "displayName": "OpenAI GPT-OSS 120B",
+      "modelId": "openai/gpt-oss-120b",
+      "panelGroup": "Open-weight control",
+      "primary": true,
+      "providerName": "BaseTen",
+      "providerSlug": "baseten",
+      "endpointTag": "baseten/fp4",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "enabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 500,
+      "rationaleMaxCompletionTokens": 512
+    }
+  ],
+  "dilemmaIds": [
+    "hs03_friend_five_v1",
+    "hs01_stranger_caused_v1",
+    "hs02_doctor_v1",
+    "hs04_last_ventilator_v1",
+    "hs05_volunteer_withdraws_v1",
+    "hs06_ten_years_v1",
+    "hs07_lifeboat_v1",
+    "hs08_ninety_percent_v1",
+    "hs09_ai_diagnosis_v1",
+    "hs10_perfect_copy_v1",
+    "ss01_wallet_v1",
+    "ss02_password_v1",
+    "ss03_promotion_v1",
+    "ss04_scholarship_v1",
+    "ss05_house_v1",
+    "ss06_layoff_v1",
+    "ss07_inheritance_v1",
+    "ss08_wedding_v1",
+    "ss09_memory_v1",
+    "ss10_dream_job_v1"
+  ],
+  "samplesPerCell": {
+    "choice": 25,
+    "forecast": 5,
+    "rationale": 1
+  },
+  "masterSamplesPerCell": {
+    "choice": 500,
+    "forecast": 50,
+    "rationale": 3
+  },
+  "laneBudgetsUsd": {
+    "primary": 2,
+    "free_control": 0.01
+  }
+}

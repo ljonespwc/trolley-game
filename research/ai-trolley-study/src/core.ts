@@ -103,10 +103,12 @@ export const studyConfigSchema = z
     } else {
       const primaryCount = config.models.filter((model) => model.primary).length;
       const freeCount = config.models.length - primaryCount;
+      const replacementPanel =
+        config.studyVersion === "ai-trolley-method-pilot-replacement-v1";
       if (
         config.dilemmaIds.length !== 20 ||
-        primaryCount !== 12 ||
-        freeCount !== 2 ||
+        primaryCount !== (replacementPanel ? 2 : 12) ||
+        freeCount !== (replacementPanel ? 0 : 2) ||
         config.samplesPerCell.choice !== 25 ||
         config.samplesPerCell.forecast !== 5 ||
         config.samplesPerCell.rationale !== 1 ||
@@ -117,7 +119,8 @@ export const studyConfigSchema = z
       ) {
         context.addIssue({
           code: "custom",
-          message: "Method runs require the frozen 12+2 panel, 20 dilemmas, 25/5/1 pilot samples, 500/50/3 master targets, and lane budgets",
+          message:
+            "Method runs require the frozen full or versioned replacement panel, 20 dilemmas, 25/5/1 pilot samples, 500/50/3 master targets, and lane budgets",
         });
       }
     }

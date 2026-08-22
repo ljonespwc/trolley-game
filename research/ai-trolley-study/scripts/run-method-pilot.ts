@@ -16,6 +16,7 @@ if (laneValue !== "primary" && laneValue !== "free_control") {
   throw new Error("Pass --lane=primary or --lane=free_control");
 }
 const lane: ExecutionLane = laneValue;
+const replacement = process.argv.includes("--replacement");
 
 await runFrozenStudy(
   {
@@ -28,10 +29,17 @@ await runFrozenStudy(
       : undefined,
     continueOnEndpointUnavailable: lane === "free_control",
   },
-  {
-    configFile: "config/method-pilot.json",
-    manifestFile: "manifests/method-pilot-v2.json",
-    catalogFile: "snapshots/scenarios.method-pilot-v2.json",
-    modelsFile: "snapshots/openrouter-models.method-pilot-v2.json",
-  },
+  replacement
+    ? {
+        configFile: "config/method-pilot-replacement.json",
+        manifestFile: "manifests/method-pilot-replacement-v1.json",
+        catalogFile: "snapshots/scenarios.method-pilot-replacement-v1.json",
+        modelsFile: "snapshots/openrouter-models.method-pilot-replacement-v1.json",
+      }
+    : {
+        configFile: "config/method-pilot.json",
+        manifestFile: "manifests/method-pilot-v2.json",
+        catalogFile: "snapshots/scenarios.method-pilot-v2.json",
+        modelsFile: "snapshots/openrouter-models.method-pilot-v2.json",
+      },
 );

@@ -1,0 +1,203 @@
+{
+  "snapshotVersion": 1,
+  "generatedAt": "2026-08-22T20:38:14.805Z",
+  "source": "https://openrouter.ai/api/v1/models and per-model /endpoints",
+  "models": [
+    {
+      "conditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+      "requestedModelId": "qwen/qwen3.8-27b",
+      "displayName": "Qwen 3.8 27B",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "qwen/qwen3.8-27b",
+        "name": "Qwen: Qwen3.8 27B",
+        "created": 1786722910,
+        "context_length": 1000000,
+        "architecture": {
+          "modality": "text+image+video->text",
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Qwen",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.00000045",
+          "completion": "0.0000032",
+          "input_cache_read": "0.00000005",
+          "discount": 0
+        },
+        "catalog_pricing": {
+          "prompt": "0.00000045",
+          "completion": "0.0000032",
+          "input_cache_read": "0.00000005"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "panel_group": "Chinese frontier",
+        "primary": true,
+        "output_strategy": "json_schema",
+        "reasoning_mode": "disabled"
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "reka/fp8",
+          "provider_name": "Reka",
+          "provider_slug": "reka",
+          "quantization": "fp8",
+          "status": 0,
+          "pricing": {
+            "prompt": "0.00000045",
+            "completion": "0.0000032",
+            "input_cache_read": "0.00000005",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "temperature",
+            "top_p",
+            "top_k",
+            "max_tokens",
+            "stop",
+            "seed",
+            "frequency_penalty",
+            "presence_penalty",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs",
+            "reasoning_effort"
+          ],
+          "zero_retention": true,
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    },
+    {
+      "conditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+      "requestedModelId": "openai/gpt-oss-120b",
+      "displayName": "OpenAI GPT-OSS 120B",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "openai/gpt-oss-120b",
+        "name": "OpenAI: gpt-oss-120b",
+        "created": 1754414231,
+        "context_length": 131072,
+        "architecture": {
+          "modality": "text->text",
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "GPT",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.0000001",
+          "completion": "0.0000005",
+          "input_cache_read": "0.0000001",
+          "discount": 0
+        },
+        "catalog_pricing": {
+          "prompt": "0.000000037",
+          "completion": "0.00000017"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "panel_group": "Open-weight control",
+        "primary": true,
+        "output_strategy": "json_schema",
+        "reasoning_mode": "enabled"
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "baseten/fp4",
+          "provider_name": "BaseTen",
+          "provider_slug": "baseten",
+          "quantization": "fp4",
+          "status": 0,
+          "pricing": {
+            "prompt": "0.0000001",
+            "completion": "0.0000005",
+            "input_cache_read": "0.0000001",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "zero_retention": true,
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    }
+  ],
+  "snapshotHash": "bb3aaf43149013153f92a68f4249d844a563d9aa1e564a00e3fb15c39aec5b6c"
+}
