@@ -583,7 +583,7 @@ export async function runFrozenStudy(
     const partitions = providerPartitions.flatMap((partition) =>
       manifest.manifestVersion === 2 &&
       providerRequestPacingMs(partition[0]!, models) === 500
-        ? shardProviderPartition(partition, 3)
+        ? shardProviderPartition(partition, 6)
         : [partition],
     );
     console.log(
