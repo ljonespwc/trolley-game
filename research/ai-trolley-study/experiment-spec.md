@@ -496,12 +496,12 @@ research/ai-trolley-study/
     runner.ts
     storage.ts
   snapshots/
-    scenarios.method-pilot-v1.json
-    openrouter-models.method-pilot-v1.json
+    scenarios.method-pilot-v2.json
+    openrouter-models.method-pilot-v2.json
   manifests/
-    method-pilot-v1.json
+    method-pilot-v2.json
   runs/                         # ignored runtime evidence and warehouse
-    ai-trolley-method-pilot-v1/
+    ai-trolley-method-pilot-v2/
       raw/                      # canonical append-only JSONL, one shard/model
       study.sqlite              # rebuildable local analytical warehouse
       archives/                 # verified local backup packages

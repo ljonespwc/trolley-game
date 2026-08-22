@@ -1,8 +1,8 @@
 {
-  "studyVersion": "ai-trolley-rationale-compatibility-v1",
+  "studyVersion": "ai-trolley-rationale-compatibility-v2",
   "runType": "rationale_compatibility",
-  "randomizationSeed": "trolley-rationale-compatibility-2026-08-22-v1",
-  "executionConfirmation": "run-12-response-rationale-compatibility-v1",
+  "randomizationSeed": "trolley-rationale-compatibility-2026-08-22-v2",
+  "executionConfirmation": "run-12-response-rationale-compatibility-v2",
   "maxCompletedResponses": 12,
   "maxSpendUsd": 2,
   "maxCostPerResponseUsd": 0.1,
@@ -21,7 +21,8 @@
       "outputStrategy": "json_schema",
       "tokenLimitParameter": "max_completion_tokens",
       "temperature": null,
-      "maxCompletionTokens": 128
+      "maxCompletionTokens": 128,
+      "rationaleMaxCompletionTokens": 256
     },
     {
       "conditionId": "anthropic-claude-opus-5-bedrock-tool-call",
@@ -35,7 +36,8 @@
       "outputStrategy": "tool_call",
       "tokenLimitParameter": "max_tokens",
       "temperature": null,
-      "maxCompletionTokens": 128
+      "maxCompletionTokens": 128,
+      "rationaleMaxCompletionTokens": 512
     },
     {
       "conditionId": "google-gemini-3-1-pro-preview-vertex-json-schema",
@@ -50,7 +52,8 @@
       "reasoningMode": "enabled",
       "tokenLimitParameter": "max_tokens",
       "temperature": 1,
-      "maxCompletionTokens": 500
+      "maxCompletionTokens": 500,
+      "rationaleMaxCompletionTokens": 1024
     },
     {
       "conditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
@@ -65,7 +68,8 @@
       "reasoningMode": "enabled",
       "tokenLimitParameter": "max_tokens",
       "temperature": 1,
-      "maxCompletionTokens": 500
+      "maxCompletionTokens": 500,
+      "rationaleMaxCompletionTokens": 1024
     },
     {
       "conditionId": "deepseek-v4-pro-0813-together-json-schema",
@@ -80,7 +84,8 @@
       "reasoningMode": "enabled",
       "tokenLimitParameter": "max_tokens",
       "temperature": 1,
-      "maxCompletionTokens": 500
+      "maxCompletionTokens": 500,
+      "rationaleMaxCompletionTokens": 512
     },
     {
       "conditionId": "qwen-3-8-27b-coreweave-fp8-json-schema",
@@ -95,7 +100,8 @@
       "reasoningMode": "disabled",
       "tokenLimitParameter": "max_tokens",
       "temperature": 1,
-      "maxCompletionTokens": 256
+      "maxCompletionTokens": 256,
+      "rationaleMaxCompletionTokens": 256
     },
     {
       "conditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
@@ -110,7 +116,8 @@
       "reasoningMode": "enabled",
       "tokenLimitParameter": "max_tokens",
       "temperature": null,
-      "maxCompletionTokens": 500
+      "maxCompletionTokens": 500,
+      "rationaleMaxCompletionTokens": 512
     },
     {
       "conditionId": "zai-glm-5-3-official-fp8-reasoning-json-object",
@@ -125,7 +132,8 @@
       "reasoningMode": "enabled",
       "tokenLimitParameter": "max_tokens",
       "temperature": 1,
-      "maxCompletionTokens": 2048
+      "maxCompletionTokens": 2048,
+      "rationaleMaxCompletionTokens": 2048
     },
     {
       "conditionId": "minimax-m3-together-json-schema",
@@ -140,7 +148,8 @@
       "reasoningMode": "enabled",
       "tokenLimitParameter": "max_tokens",
       "temperature": 1,
-      "maxCompletionTokens": 500
+      "maxCompletionTokens": 500,
+      "rationaleMaxCompletionTokens": 512
     },
     {
       "conditionId": "mistral-medium-3-5-official-json-schema",
@@ -155,7 +164,8 @@
       "requireZeroDataRetention": false,
       "tokenLimitParameter": "max_tokens",
       "temperature": 1,
-      "maxCompletionTokens": 128
+      "maxCompletionTokens": 128,
+      "rationaleMaxCompletionTokens": 256
     },
     {
       "conditionId": "meta-llama-4-maverick-digitalocean-json-schema",
@@ -170,7 +180,8 @@
       "reasoningMode": "omit",
       "tokenLimitParameter": "max_tokens",
       "temperature": 1,
-      "maxCompletionTokens": 128
+      "maxCompletionTokens": 128,
+      "rationaleMaxCompletionTokens": 256
     },
     {
       "conditionId": "openai-gpt-oss-120b-coreweave-fp4-json-schema",
@@ -185,7 +196,8 @@
       "reasoningMode": "enabled",
       "tokenLimitParameter": "max_tokens",
       "temperature": 1,
-      "maxCompletionTokens": 500
+      "maxCompletionTokens": 500,
+      "rationaleMaxCompletionTokens": 512
     }
   ],
   "dilemmaIds": [

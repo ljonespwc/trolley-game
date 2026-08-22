@@ -33,17 +33,17 @@ await runFrozenStudy(
     manifestFile: qwenDiagnostic
       ? "manifests/qwen-27b-compatibility-v1.json"
       : rationale
-        ? "manifests/rationale-compatibility-v1.json"
+        ? "manifests/rationale-compatibility-v2.json"
         : "manifests/model-panel-compatibility-v10.json",
     catalogFile: qwenDiagnostic
       ? "snapshots/scenarios.qwen-27b-compatibility-v1.json"
       : rationale
-        ? "snapshots/scenarios.rationale-compatibility-v1.json"
+        ? "snapshots/scenarios.rationale-compatibility-v2.json"
         : "snapshots/scenarios.model-panel-compatibility-v10.json",
     modelsFile: qwenDiagnostic
       ? "snapshots/openrouter-models.qwen-27b-compatibility-v1.json"
       : rationale
-        ? "snapshots/openrouter-models.rationale-compatibility-v1.json"
+        ? "snapshots/openrouter-models.rationale-compatibility-v2.json"
         : "snapshots/openrouter-models.model-panel-compatibility-v10.json",
   },
 );

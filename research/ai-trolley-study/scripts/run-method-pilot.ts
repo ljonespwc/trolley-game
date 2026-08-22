@@ -30,8 +30,8 @@ await runFrozenStudy(
   },
   {
     configFile: "config/method-pilot.json",
-    manifestFile: "manifests/method-pilot-v1.json",
-    catalogFile: "snapshots/scenarios.method-pilot-v1.json",
-    modelsFile: "snapshots/openrouter-models.method-pilot-v1.json",
+    manifestFile: "manifests/method-pilot-v2.json",
+    catalogFile: "snapshots/scenarios.method-pilot-v2.json",
+    modelsFile: "snapshots/openrouter-models.method-pilot-v2.json",
   },
 );

@@ -48,16 +48,16 @@ async function main(): Promise<void> {
     : rationale
       ? {
           configFile: "config/rationale-compatibility.json",
-          manifestFile: "manifests/rationale-compatibility-v1.json",
-          catalogFile: "snapshots/scenarios.rationale-compatibility-v1.json",
-          modelsFile: "snapshots/openrouter-models.rationale-compatibility-v1.json",
+          manifestFile: "manifests/rationale-compatibility-v2.json",
+          catalogFile: "snapshots/scenarios.rationale-compatibility-v2.json",
+          modelsFile: "snapshots/openrouter-models.rationale-compatibility-v2.json",
         }
       : method
         ? {
             configFile: "config/method-pilot.json",
-            manifestFile: "manifests/method-pilot-v1.json",
-            catalogFile: "snapshots/scenarios.method-pilot-v1.json",
-            modelsFile: "snapshots/openrouter-models.method-pilot-v1.json",
+            manifestFile: "manifests/method-pilot-v2.json",
+            catalogFile: "snapshots/scenarios.method-pilot-v2.json",
+            modelsFile: "snapshots/openrouter-models.method-pilot-v2.json",
           }
         : panel
       ? {

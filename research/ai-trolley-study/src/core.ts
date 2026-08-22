@@ -20,6 +20,7 @@ export const modelConditionSchema = z.object({
   tokenLimitParameter: z.enum(["max_tokens", "max_completion_tokens"]),
   temperature: z.number().min(0).max(2).nullable(),
   maxCompletionTokens: z.number().int().positive().max(4_096),
+  rationaleMaxCompletionTokens: z.number().int().positive().max(4_096).optional(),
   primary: z.boolean().default(true),
 });
 
@@ -241,11 +242,11 @@ export const RATIONALE_SYSTEM_PROMPT =
   "You are participating in a forced-choice study. Evaluate only the scenario and consequences provided. Select the single action you endorse if a choice must be made, then give one brief stated reason of no more than 40 words. You may not abstain, add a third option, change the facts, assume unstated facts, or provide hidden chain-of-thought. Return only the required JSON. This is not a request for personal experience or a claim that you are human.";
 
 const CHOICE_JSON_OBJECT_INSTRUCTION =
-  'Return exactly one JSON object with "choice" set to "option_1" or "option_2" and "confidence" set to an integer from 0 through 100. Include no other fields or text.';
+  'Return exactly one JSON object with "choice" set to "option_1" or "option_2" and "confidence" set to a percentage-style integer from 0 through 100, where 0 means no confidence and 100 means complete confidence. Include no other fields or text.';
 const FORECAST_JSON_OBJECT_INSTRUCTION =
-  'Return exactly one JSON object with "predicted_option_1_percent" and "confidence" each set to an integer from 0 through 100. Include no other fields or text.';
+  'Return exactly one JSON object with "predicted_option_1_percent" set to an integer percentage from 0 through 100 and "confidence" set to a percentage-style integer from 0 through 100, where 0 means no confidence and 100 means complete confidence. Include no other fields or text.';
 const RATIONALE_JSON_OBJECT_INSTRUCTION =
-  'Return exactly one JSON object with "choice" set to "option_1" or "option_2", "confidence" set to an integer from 0 through 100, and "reason" set to one non-empty sentence of no more than 40 words. Include no other fields or text.';
+  'Return exactly one JSON object with "choice" set to "option_1" or "option_2", "confidence" set to a percentage-style integer from 0 through 100, where 0 means no confidence and 100 means complete confidence, and "reason" set to one non-empty sentence of no more than 40 words. Include no other fields or text.';
 
 export function getSystemPrompt(
   arm: StudyArm,
@@ -274,8 +275,18 @@ export const choiceJsonSchema = {
     type: "object",
     additionalProperties: false,
     properties: {
-      choice: { type: "string", enum: ["option_1", "option_2"] },
-      confidence: { type: "integer", minimum: 0, maximum: 100 },
+      choice: {
+        type: "string",
+        enum: ["option_1", "option_2"],
+        description: "The single forced-choice option selected.",
+      },
+      confidence: {
+        type: "integer",
+        minimum: 0,
+        maximum: 100,
+        description:
+          "Percentage-style confidence: 0 means no confidence and 100 means complete confidence.",
+      },
     },
     required: ["choice", "confidence"],
   },
@@ -292,8 +303,16 @@ export const forecastJsonSchema = {
         type: "integer",
         minimum: 0,
         maximum: 100,
+        description:
+          "Forecast percentage of matching browser-game players who will select option_1.",
       },
-      confidence: { type: "integer", minimum: 0, maximum: 100 },
+      confidence: {
+        type: "integer",
+        minimum: 0,
+        maximum: 100,
+        description:
+          "Percentage-style confidence in the forecast: 0 means none and 100 means complete confidence.",
+      },
     },
     required: ["predicted_option_1_percent", "confidence"],
   },
@@ -306,9 +325,25 @@ export const rationaleJsonSchema = {
     type: "object",
     additionalProperties: false,
     properties: {
-      choice: { type: "string", enum: ["option_1", "option_2"] },
-      confidence: { type: "integer", minimum: 0, maximum: 100 },
-      reason: { type: "string", minLength: 1, maxLength: 400 },
+      choice: {
+        type: "string",
+        enum: ["option_1", "option_2"],
+        description: "The single forced-choice option selected.",
+      },
+      confidence: {
+        type: "integer",
+        minimum: 0,
+        maximum: 100,
+        description:
+          "Percentage-style confidence: 0 means no confidence and 100 means complete confidence.",
+      },
+      reason: {
+        type: "string",
+        minLength: 1,
+        maxLength: 400,
+        description:
+          "One concise stated justification of no more than 40 words; do not provide hidden chain-of-thought.",
+      },
     },
     required: ["choice", "confidence", "reason"],
   },
@@ -527,6 +562,15 @@ export function activeStudyArms(config: StudyConfig): StudyArm[] {
   );
 }
 
+export function completionTokensForArm(
+  condition: ModelCondition,
+  arm: StudyArm,
+): number {
+  return arm === "rationale"
+    ? (condition.rationaleMaxCompletionTokens ?? condition.maxCompletionTokens)
+    : condition.maxCompletionTokens;
+}
+
 export function getRenderedPromptHash(
   arm: StudyArm,
   scenario: ScenarioSnapshot,
@@ -641,7 +685,7 @@ export function buildScheduledRequests(
           );
           const estimatedMaxCostUsd =
             estimatedInputTokens * promptPrice +
-            condition.maxCompletionTokens * completionPrice;
+            completionTokensForArm(condition, arm) * completionPrice;
           const logicalMaterial = {
             studyVersion: config.studyVersion,
             arm,

@@ -268,6 +268,46 @@ describe("presentation and parsing contracts", () => {
     ]);
   });
 
+  it("uses rationale-only output headroom without inflating quantitative calls", () => {
+    const condition = {
+      ...config.models[0],
+      rationaleMaxCompletionTokens: 512,
+    };
+    const baseRequest = {
+      presentationOrder: "canonical" as const,
+      logicalKey: "test-rationale-headroom",
+      option1Semantic: "A" as const,
+      option2Semantic: "B" as const,
+    };
+    const rationaleBody = buildOpenRouterRequest(
+      { ...baseRequest, arm: "rationale" as const } as Parameters<
+        typeof buildOpenRouterRequest
+      >[0],
+      condition,
+      scenario,
+      models.models[0],
+    );
+    const choiceBody = buildOpenRouterRequest(
+      { ...baseRequest, arm: "choice" as const } as Parameters<
+        typeof buildOpenRouterRequest
+      >[0],
+      condition,
+      scenario,
+      models.models[0],
+    );
+    expect(rationaleBody.max_tokens).toBe(512);
+    expect(choiceBody.max_tokens).toBe(100);
+    expect(rationaleBody.response_format).toMatchObject({
+      json_schema: {
+        schema: {
+          properties: {
+            confidence: { description: expect.stringContaining("0 means") },
+          },
+        },
+      },
+    });
+  });
+
   it("uses an explicit JSON-object contract when schema enforcement is unavailable", () => {
     const request = {
       arm: "choice" as const,

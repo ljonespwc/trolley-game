@@ -459,7 +459,7 @@ export async function runFrozenStudy(
           completed.add(request.logicalKey);
           completedThisRequest = true;
           console.log(
-            `[${completedCount}/${completedCeiling}] ${request.arm} ${request.modelConditionId} ${request.dilemmaId} $${costUsd.toFixed(6)}`,
+            `[${completedCount}/${completedCeiling}] ${status} ${request.arm} ${request.modelConditionId} ${request.dilemmaId} $${costUsd.toFixed(6)}`,
           );
           break;
         } catch (error) {

@@ -15,7 +15,7 @@ import { createGzip } from "node:zlib";
 
 import { STUDY_ROOT } from "../src/core";
 
-const studyVersion = "ai-trolley-method-pilot-v1";
+const studyVersion = "ai-trolley-method-pilot-v2";
 const runDirectory = `${STUDY_ROOT}/runs/${studyVersion}`;
 const databasePath = `${runDirectory}/study.sqlite`;
 const rawDirectory = `${runDirectory}/raw`;
@@ -59,9 +59,9 @@ try {
 
   const frozenArtifacts = [
     "config/method-pilot.json",
-    "manifests/method-pilot-v1.json",
-    "snapshots/scenarios.method-pilot-v1.json",
-    "snapshots/openrouter-models.method-pilot-v1.json",
+    "manifests/method-pilot-v2.json",
+    "snapshots/scenarios.method-pilot-v2.json",
+    "snapshots/openrouter-models.method-pilot-v2.json",
   ];
   for (const relativePath of frozenArtifacts) {
     const name = relativePath.replaceAll("/", "__");

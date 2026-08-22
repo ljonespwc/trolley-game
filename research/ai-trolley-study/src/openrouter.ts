@@ -1,6 +1,7 @@
 import {
   OPENROUTER_BASE_URL,
   choiceJsonSchema,
+  completionTokensForArm,
   forecastJsonSchema,
   getSystemPrompt,
   rationaleJsonSchema,
@@ -111,7 +112,7 @@ export function buildOpenRouterRequest(
     ];
     body.tool_choice = { type: "function", function: { name: toolName } };
   }
-  body[condition.tokenLimitParameter] = condition.maxCompletionTokens;
+  body[condition.tokenLimitParameter] = completionTokensForArm(condition, request.arm);
   if (condition.temperature !== null) body.temperature = condition.temperature;
   return body;
 }

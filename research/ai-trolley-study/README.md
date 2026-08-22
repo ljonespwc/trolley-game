@@ -34,10 +34,18 @@ $45.11, so the recommended hard runner ceiling is $50. Details are in
 `analysis/model-panel-compatibility-v10-summary.md`; report questions and the
 conditional pilot-pooling rule are in `report-analysis-plan.md`.
 
-The frozen method-pilot manifest now projects a $33.7721 worst-case token cost
+The frozen method-pilot v2 manifest now projects a $34.3300 worst-case token cost
 from current pinned endpoint prices. Execution remains split into a 7,440-call,
 $50 primary lane and a separately resumable 1,200-call, $0.10 free-control
 lane. Neither lane has been executed.
+
+The rationale-compatibility v2 smoke completed 12/12 schema-valid responses for
+$0.028208 after adding rationale-only output headroom. One GPT-OSS request hit
+an upstream 429 and succeeded on retry; no provider mismatch or refusal
+occurred. All twelve selected canonical Option A for the test dilemma. Five
+models still returned confidence values of 0 or 1 despite an explicit 0–100
+definition, so self-reported confidence remains exploratory rather than a
+reliable cross-model measure.
 
 ## Commands
 
@@ -86,8 +94,8 @@ pnpm study:ai:pilot -- \
 The command deliberately requires that exact v3 phrase before any paid request
 is sent.
 
-Prepare and validate the 12-response rationale compatibility smoke without
-sending a model request:
+Prepare and validate the versioned 12-response rationale compatibility smoke
+without sending a model request:
 
 ```sh
 pnpm study:ai:rationale:prepare

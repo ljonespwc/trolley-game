@@ -207,14 +207,14 @@ const preparation = qwenDiagnostic
   : rationale
     ? {
         configFile: "config/rationale-compatibility.json",
-        artifactStem: "rationale-compatibility-v1",
+        artifactStem: "rationale-compatibility-v2",
         modelCount: 12,
         runType: "rationale_compatibility" as const,
       }
     : method
       ? {
           configFile: "config/method-pilot.json",
-          artifactStem: "method-pilot-v1",
+          artifactStem: "method-pilot-v2",
           modelCount: 14,
           runType: "method" as const,
         }

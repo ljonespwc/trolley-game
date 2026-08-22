@@ -15,7 +15,7 @@ type CountRow = {
   cost_usd: number;
 };
 
-const studyVersion = "ai-trolley-method-pilot-v1";
+const studyVersion = "ai-trolley-method-pilot-v2";
 const databasePath = `${STUDY_ROOT}/runs/${studyVersion}/study.sqlite`;
 await access(databasePath);
 const database = new DatabaseSync(databasePath, { readOnly: true });
