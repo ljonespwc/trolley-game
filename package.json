@@ -80,6 +80,7 @@
     "study:ai:replacement:dry-run": "node --import tsx research/ai-trolley-study/scripts/run-method-pilot.ts --replacement --dry-run --lane=primary",
     "study:ai:replacement:run": "node --env-file=.env.local --import tsx research/ai-trolley-study/scripts/run-method-pilot.ts --replacement --execute --lane=primary --confirm=run-ai-trolley-method-pilot-replacement-v1-primary --max-calls=1240 --max-spend-usd=2",
     "study:ai:method:run:free": "node --env-file=.env.local --import tsx research/ai-trolley-study/scripts/run-method-pilot.ts --execute --lane=free_control --confirm=run-ai-trolley-method-pilot-v2-free-control --max-calls=1200 --max-spend-usd=0.1",
+    "study:ai:method:audit:primary": "node --import tsx research/ai-trolley-study/scripts/audit-primary-method-pilot.ts",
     "study:ai:method:audit": "node --import tsx research/ai-trolley-study/scripts/audit-method-pilot.ts",
     "study:ai:method:archive": "node --import tsx research/ai-trolley-study/scripts/archive-method-pilot.ts",
     "backup:verify": "sh scripts/verify-local-backup.sh",

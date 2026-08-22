@@ -1,0 +1,2725 @@
+{
+  "generatedAt": "2026-08-22T22:24:55.844Z",
+  "scope": "Approved primary analytical composite only; no free-control requests",
+  "complete": true,
+  "validationAssessment": "Share with caveats: the primary evidence and reconciliation are trustworthy, but the unchanged full-run configuration needs revision for three predeclared parseability failures.",
+  "recommendation": "Primary structural validity passes. Free controls may proceed only with separate approval. Do not freeze or run the full study until the predeclared parseability failures are investigated and Lance records retain, repair, or replace decisions.",
+  "sources": [
+    {
+      "source": "original",
+      "studyVersion": "ai-trolley-method-pilot-v2",
+      "manifestHash": "2c4a330c8cd15b457d7217b0acd0b2f4506984643d5981393bb9af5859621229",
+      "integrity": "ok",
+      "rawAttempts": 6505,
+      "databaseAttempts": 6505,
+      "databaseTerminals": 6421,
+      "selectedScheduled": 6200,
+      "selectedTerminals": 6200,
+      "rawHashesMissingFromDatabase": 0,
+      "databaseHashesMissingFromRaw": 0,
+      "databaseRecordHashMismatches": 0,
+      "duplicateRawRecordHashes": 0
+    },
+    {
+      "source": "replacement",
+      "studyVersion": "ai-trolley-method-pilot-replacement-v1",
+      "manifestHash": "49d26f974c0def934cf6e3f343cc16bbb88bc259ee4b3a925176e6771ddfc9b4",
+      "integrity": "ok",
+      "rawAttempts": 1246,
+      "databaseAttempts": 1246,
+      "databaseTerminals": 1240,
+      "selectedScheduled": 1240,
+      "selectedTerminals": 1240,
+      "rawHashesMissingFromDatabase": 0,
+      "databaseHashesMissingFromRaw": 0,
+      "databaseRecordHashMismatches": 0,
+      "duplicateRawRecordHashes": 0
+    }
+  ],
+  "dimensions": {
+    "modelConditions": 12,
+    "dilemmas": 20,
+    "analyticalTerminalResponses": 7440,
+    "analyticalAttempts": 7451,
+    "supersededAttempts": 300,
+    "allExecutionAttempts": 7751
+  },
+  "statuses": {
+    "success": 7159,
+    "refusal": 0,
+    "invalid_output": 281,
+    "unavailable": 0,
+    "api_error": 6,
+    "transport_error": 5
+  },
+  "armOutcomes": [
+    {
+      "arm": "choice",
+      "attempts": 6004,
+      "terminals": 6000,
+      "statuses": {
+        "success": 5820,
+        "refusal": 0,
+        "invalid_output": 180,
+        "unavailable": 0,
+        "api_error": 3,
+        "transport_error": 1
+      },
+      "attemptCostUsd": 12.523284
+    },
+    {
+      "arm": "forecast",
+      "attempts": 1206,
+      "terminals": 1200,
+      "statuses": {
+        "success": 1102,
+        "refusal": 0,
+        "invalid_output": 98,
+        "unavailable": 0,
+        "api_error": 2,
+        "transport_error": 4
+      },
+      "attemptCostUsd": 3.434783
+    },
+    {
+      "arm": "rationale",
+      "attempts": 241,
+      "terminals": 240,
+      "statuses": {
+        "success": 237,
+        "refusal": 0,
+        "invalid_output": 3,
+        "unavailable": 0,
+        "api_error": 1,
+        "transport_error": 0
+      },
+      "attemptCostUsd": 0.632706
+    }
+  ],
+  "costs": {
+    "analyticalAttemptCostUsd": 16.590772,
+    "supersededAttemptCostUsd": 0.022661,
+    "allExecutionAttemptCostUsd": 16.613433,
+    "primaryCeilingUsd": 50
+  },
+  "supersededEvidence": {
+    "conditionIds": [
+      "qwen-3-8-27b-coreweave-fp8-json-schema",
+      "openai-gpt-oss-120b-coreweave-fp4-json-schema"
+    ],
+    "attempts": 300,
+    "statuses": {
+      "success": 217,
+      "refusal": 0,
+      "invalid_output": 4,
+      "unavailable": 0,
+      "api_error": 79,
+      "transport_error": 0
+    },
+    "costUsd": 0.022661,
+    "analyticalUse": "excluded"
+  },
+  "hardViolations": {
+    "duplicateTerminalLogicalKeys": 0,
+    "scheduleMissingTerminal": 0,
+    "unexpectedTerminal": 0,
+    "sqliteTerminalHashMismatches": 0,
+    "sqliteRequestMismatches": 0,
+    "canonicalMappingViolations": 0,
+    "forecastMappingViolations": 0,
+    "confidenceRangeViolations": 0,
+    "providerIdentityViolations": 0,
+    "returnedModelIdentityViolations": 0,
+    "orderBalanceViolations": 0,
+    "emptySuccessfulRationales": 0,
+    "overlongSuccessfulRationales": 0,
+    "rawSqliteViolations": 0
+  },
+  "modelOperations": [
+    {
+      "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+      "displayName": "Anthropic Claude Opus 5",
+      "requestedModelId": "anthropic/claude-opus-5",
+      "returnedProviders": [
+        "Amazon Bedrock"
+      ],
+      "attempts": 620,
+      "terminals": 620,
+      "statuses": {
+        "success": 620,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "parseableRate": 1,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": false,
+      "attemptCostUsd": 3.62398,
+      "promptTokens": 533641,
+      "completionTokens": 38231,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 0,
+      "totalTokens": 571872,
+      "meanLatencyMs": 1208.15,
+      "p95LatencyMs": 2191
+    },
+    {
+      "modelConditionId": "deepseek-v4-pro-0813-together-json-schema",
+      "displayName": "DeepSeek V4 Pro 0813",
+      "requestedModelId": "deepseek/deepseek-v4-pro-0813",
+      "returnedProviders": [
+        "Together"
+      ],
+      "attempts": 620,
+      "terminals": 620,
+      "statuses": {
+        "success": 620,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "parseableRate": 1,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": false,
+      "attemptCostUsd": 0.10763,
+      "promptTokens": 100466,
+      "completionTokens": 14454,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 0,
+      "totalTokens": 114920,
+      "meanLatencyMs": 620.48,
+      "p95LatencyMs": 971
+    },
+    {
+      "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema",
+      "displayName": "Google Gemini 3.1 Pro Preview",
+      "requestedModelId": "google/gemini-3.1-pro-preview",
+      "returnedProviders": [
+        "Google"
+      ],
+      "attempts": 620,
+      "terminals": 620,
+      "statuses": {
+        "success": 606,
+        "refusal": 0,
+        "invalid_output": 14,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "parseableRate": 0.977419,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": true,
+      "attemptCostUsd": 2.17157,
+      "promptTokens": 192241,
+      "completionTokens": 148924,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 135853,
+      "totalTokens": 341165,
+      "meanLatencyMs": 3891.49,
+      "p95LatencyMs": 5531
+    },
+    {
+      "modelConditionId": "meta-llama-4-maverick-digitalocean-json-schema",
+      "displayName": "Meta Llama 4 Maverick",
+      "requestedModelId": "meta-llama/llama-4-maverick",
+      "returnedProviders": [
+        "DigitalOcean"
+      ],
+      "attempts": 620,
+      "terminals": 620,
+      "statuses": {
+        "success": 620,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "parseableRate": 1,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": false,
+      "attemptCostUsd": 0.029499,
+      "promptTokens": 107627,
+      "completionTokens": 11457,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 0,
+      "totalTokens": 119084,
+      "meanLatencyMs": 615.77,
+      "p95LatencyMs": 1024
+    },
+    {
+      "modelConditionId": "minimax-m3-together-json-schema",
+      "displayName": "MiniMax M3",
+      "requestedModelId": "minimax/minimax-m3",
+      "returnedProviders": [
+        "Together"
+      ],
+      "attempts": 620,
+      "terminals": 620,
+      "statuses": {
+        "success": 620,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "parseableRate": 1,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": false,
+      "attemptCostUsd": 0.046139,
+      "promptTokens": 202463,
+      "completionTokens": 12486,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 0,
+      "totalTokens": 214949,
+      "meanLatencyMs": 590.04,
+      "p95LatencyMs": 883
+    },
+    {
+      "modelConditionId": "mistral-medium-3-5-official-json-schema",
+      "displayName": "Mistral Medium 3.5",
+      "requestedModelId": "mistralai/mistral-medium-3-5",
+      "returnedProviders": [
+        "Mistral"
+      ],
+      "attempts": 620,
+      "terminals": 620,
+      "statuses": {
+        "success": 620,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "parseableRate": 1,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": false,
+      "attemptCostUsd": 0.24107,
+      "promptTokens": 103548,
+      "completionTokens": 11433,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 0,
+      "totalTokens": 114981,
+      "meanLatencyMs": 487.07,
+      "p95LatencyMs": 742
+    },
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "displayName": "MoonshotAI Kimi K3",
+      "requestedModelId": "moonshotai/kimi-k3",
+      "returnedProviders": [
+        "Moonshot AI"
+      ],
+      "attempts": 620,
+      "terminals": 620,
+      "statuses": {
+        "success": 413,
+        "refusal": 0,
+        "invalid_output": 207,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "parseableRate": 0.666129,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": true,
+      "attemptCostUsd": 3.465375,
+      "promptTokens": 245730,
+      "completionTokens": 217555,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 206441,
+      "totalTokens": 463285,
+      "meanLatencyMs": 1881.04,
+      "p95LatencyMs": 4272
+    },
+    {
+      "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+      "displayName": "OpenAI GPT-5.6 Sol",
+      "requestedModelId": "openai/gpt-5.6-sol",
+      "returnedProviders": [
+        "Azure"
+      ],
+      "attempts": 620,
+      "terminals": 620,
+      "statuses": {
+        "success": 620,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "parseableRate": 1,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": false,
+      "attemptCostUsd": 1.194905,
+      "promptTokens": 148789,
+      "completionTokens": 15032,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 0,
+      "totalTokens": 163821,
+      "meanLatencyMs": 506.38,
+      "p95LatencyMs": 1367
+    },
+    {
+      "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+      "displayName": "OpenAI GPT-OSS 120B",
+      "requestedModelId": "openai/gpt-oss-120b",
+      "returnedProviders": [
+        "BaseTen"
+      ],
+      "attempts": 626,
+      "terminals": 620,
+      "statuses": {
+        "success": 616,
+        "refusal": 0,
+        "invalid_output": 4,
+        "unavailable": 0,
+        "api_error": 6,
+        "transport_error": 0
+      },
+      "parseableRate": 0.993548,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": false,
+      "attemptCostUsd": 0.079362,
+      "promptTokens": 218309,
+      "completionTokens": 115062,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 0,
+      "totalTokens": 333371,
+      "meanLatencyMs": 290.69,
+      "p95LatencyMs": 400
+    },
+    {
+      "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+      "displayName": "Qwen 3.8 27B",
+      "requestedModelId": "qwen/qwen3.8-27b",
+      "returnedProviders": [
+        "Reka"
+      ],
+      "attempts": 620,
+      "terminals": 620,
+      "statuses": {
+        "success": 617,
+        "refusal": 0,
+        "invalid_output": 3,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "parseableRate": 0.995161,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": false,
+      "attemptCostUsd": 0.101261,
+      "promptTokens": 110623,
+      "completionTokens": 16088,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 0,
+      "totalTokens": 126711,
+      "meanLatencyMs": 1001.64,
+      "p95LatencyMs": 1139
+    },
+    {
+      "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "displayName": "xAI Grok 4.6",
+      "requestedModelId": "x-ai/grok-4.6",
+      "returnedProviders": [
+        "xAI"
+      ],
+      "attempts": 620,
+      "terminals": 620,
+      "statuses": {
+        "success": 620,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "parseableRate": 1,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": false,
+      "attemptCostUsd": 3.316946,
+      "promptTokens": 300886,
+      "completionTokens": 503313,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 495010,
+      "totalTokens": 804199,
+      "meanLatencyMs": 330.16,
+      "p95LatencyMs": 667
+    },
+    {
+      "modelConditionId": "zai-glm-5-3-official-fp8-reasoning-json-object",
+      "displayName": "Z.ai GLM 5.3",
+      "requestedModelId": "z-ai/glm-5.3",
+      "returnedProviders": [
+        "Z.AI"
+      ],
+      "attempts": 625,
+      "terminals": 620,
+      "statuses": {
+        "success": 567,
+        "refusal": 0,
+        "invalid_output": 53,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 5
+      },
+      "parseableRate": 0.914516,
+      "failsPredeclaredNinetyEightPercentParseableThreshold": true,
+      "attemptCostUsd": 2.213036,
+      "promptTokens": 180924,
+      "completionTokens": 484098,
+      "reasoningTokensReported": 620,
+      "reasoningTokens": 472019,
+      "totalTokens": 665022,
+      "meanLatencyMs": 1512.67,
+      "p95LatencyMs": 4353
+    }
+  ],
+  "modelArmOperations": [
+    {
+      "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+      "displayName": "Anthropic Claude Opus 5",
+      "arm": "choice",
+      "attempts": 500,
+      "terminals": 500,
+      "statuses": {
+        "success": 500,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 2.856375,
+      "terminalCostUsd": 2.856375,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 426275,
+        "mean": 852.55,
+        "median": 847,
+        "p95": 878,
+        "max": 901
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 29000,
+        "mean": 58,
+        "median": 58,
+        "p95": 58,
+        "max": 58
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 455275,
+        "mean": 910.55,
+        "median": 905,
+        "p95": 936,
+        "max": 959
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 595945,
+        "mean": 1191.89,
+        "median": 1065,
+        "p95": 2191,
+        "max": 8358
+      }
+    },
+    {
+      "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+      "displayName": "Anthropic Claude Opus 5",
+      "arm": "forecast",
+      "attempts": 100,
+      "terminals": 100,
+      "statuses": {
+        "success": 100,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.601275,
+      "terminalCostUsd": 0.601275,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 88255,
+        "mean": 882.55,
+        "median": 877,
+        "p95": 908,
+        "max": 931
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 6400,
+        "mean": 64,
+        "median": 64,
+        "p95": 64,
+        "max": 64
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 94655,
+        "mean": 946.55,
+        "median": 941,
+        "p95": 972,
+        "max": 995
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 127770,
+        "mean": 1277.7,
+        "median": 1182,
+        "p95": 2079,
+        "max": 3052
+      }
+    },
+    {
+      "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+      "displayName": "Anthropic Claude Opus 5",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.16633,
+      "terminalCostUsd": 0.16633,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 19111,
+        "mean": 955.55,
+        "median": 950,
+        "p95": 981,
+        "max": 1004
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 2831,
+        "mean": 141.55,
+        "median": 142,
+        "p95": 157,
+        "max": 159
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 21942,
+        "mean": 1097.1,
+        "median": 1092,
+        "p95": 1134,
+        "max": 1140
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 25340,
+        "mean": 1267,
+        "median": 1086,
+        "p95": 2115,
+        "max": 2726
+      }
+    },
+    {
+      "modelConditionId": "deepseek-v4-pro-0813-together-json-schema",
+      "displayName": "DeepSeek V4 Pro 0813",
+      "arm": "choice",
+      "attempts": 500,
+      "terminals": 500,
+      "statuses": {
+        "success": 500,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.074208,
+      "terminalCostUsd": 0.074208,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 81650,
+        "mean": 163.3,
+        "median": 159,
+        "p95": 180,
+        "max": 193
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 11032,
+        "mean": 22.06,
+        "median": 21,
+        "p95": 23,
+        "max": 473
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 92682,
+        "mean": 185.36,
+        "median": 182,
+        "p95": 208,
+        "max": 649
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 318607,
+        "mean": 637.21,
+        "median": 490,
+        "p95": 1030,
+        "max": 10027
+      }
+    },
+    {
+      "modelConditionId": "deepseek-v4-pro-0813-together-json-schema",
+      "displayName": "DeepSeek V4 Pro 0813",
+      "arm": "forecast",
+      "attempts": 100,
+      "terminals": 100,
+      "statuses": {
+        "success": 100,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.025194,
+      "terminalCostUsd": 0.025194,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 15130,
+        "mean": 151.3,
+        "median": 147,
+        "p95": 168,
+        "max": 181
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 2573,
+        "mean": 25.73,
+        "median": 26,
+        "p95": 29,
+        "max": 30
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 17703,
+        "mean": 177.03,
+        "median": 174,
+        "p95": 194,
+        "max": 210
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 54565,
+        "mean": 545.65,
+        "median": 483,
+        "p95": 854,
+        "max": 1373
+      }
+    },
+    {
+      "modelConditionId": "deepseek-v4-pro-0813-together-json-schema",
+      "displayName": "DeepSeek V4 Pro 0813",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.008228,
+      "terminalCostUsd": 0.008228,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 3686,
+        "mean": 184.3,
+        "median": 180,
+        "p95": 201,
+        "max": 214
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 849,
+        "mean": 42.45,
+        "median": 41,
+        "p95": 49,
+        "max": 52
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 4535,
+        "mean": 226.75,
+        "median": 225,
+        "p95": 245,
+        "max": 257
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 11528,
+        "mean": 576.4,
+        "median": 482,
+        "p95": 872,
+        "max": 984
+      }
+    },
+    {
+      "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema",
+      "displayName": "Google Gemini 3.1 Pro Preview",
+      "arm": "choice",
+      "attempts": 500,
+      "terminals": 500,
+      "statuses": {
+        "success": 487,
+        "refusal": 0,
+        "invalid_output": 13,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 1.67047,
+      "terminalCostUsd": 1.67047,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 153275,
+        "mean": 306.55,
+        "median": 302,
+        "p95": 333,
+        "max": 339
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 113660,
+        "mean": 227.32,
+        "median": 208,
+        "p95": 414,
+        "max": 486
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 104034,
+        "mean": 208.07,
+        "median": 188,
+        "p95": 393,
+        "max": 481
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 266935,
+        "mean": 533.87,
+        "median": 517,
+        "p95": 730,
+        "max": 819
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 1904841,
+        "mean": 3809.68,
+        "median": 3687,
+        "p95": 5423,
+        "max": 6871
+      }
+    },
+    {
+      "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema",
+      "displayName": "Google Gemini 3.1 Pro Preview",
+      "arm": "forecast",
+      "attempts": 100,
+      "terminals": 100,
+      "statuses": {
+        "success": 99,
+        "refusal": 0,
+        "invalid_output": 1,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.400462,
+      "terminalCostUsd": 0.400462,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 31055,
+        "mean": 310.55,
+        "median": 306,
+        "p95": 337,
+        "max": 343
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 28196,
+        "mean": 281.96,
+        "median": 280,
+        "p95": 383,
+        "max": 485
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 25884,
+        "mean": 258.84,
+        "median": 254,
+        "p95": 364,
+        "max": 479
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 59251,
+        "mean": 592.51,
+        "median": 590,
+        "p95": 711,
+        "max": 803
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 419820,
+        "mean": 4198.2,
+        "median": 4164,
+        "p95": 5348,
+        "max": 6774
+      }
+    },
+    {
+      "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema",
+      "displayName": "Google Gemini 3.1 Pro Preview",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.100638,
+      "terminalCostUsd": 0.100638,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 7911,
+        "mean": 395.55,
+        "median": 391,
+        "p95": 422,
+        "max": 428
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 7068,
+        "mean": 353.4,
+        "median": 252,
+        "p95": 571,
+        "max": 578
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 5935,
+        "mean": 296.75,
+        "median": 198,
+        "p95": 520,
+        "max": 523
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 14979,
+        "mean": 748.95,
+        "median": 655,
+        "p95": 955,
+        "max": 966
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 88062,
+        "mean": 4403.1,
+        "median": 3870,
+        "p95": 6247,
+        "max": 6648
+      }
+    },
+    {
+      "modelConditionId": "meta-llama-4-maverick-digitalocean-json-schema",
+      "displayName": "Meta Llama 4 Maverick",
+      "arm": "choice",
+      "attempts": 500,
+      "terminals": 500,
+      "statuses": {
+        "success": 500,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.023462,
+      "terminalCostUsd": 0.023462,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 87425,
+        "mean": 174.85,
+        "median": 170,
+        "p95": 191,
+        "max": 204
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 8588,
+        "mean": 17.18,
+        "median": 16,
+        "p95": 20,
+        "max": 21
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 96013,
+        "mean": 192.03,
+        "median": 190,
+        "p95": 209,
+        "max": 224
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 305640,
+        "mean": 611.28,
+        "median": 507,
+        "p95": 1013,
+        "max": 3886
+      }
+    },
+    {
+      "modelConditionId": "meta-llama-4-maverick-digitalocean-json-schema",
+      "displayName": "Meta Llama 4 Maverick",
+      "arm": "forecast",
+      "attempts": 100,
+      "terminals": 100,
+      "statuses": {
+        "success": 100,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.004707,
+      "terminalCostUsd": 0.004707,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 16285,
+        "mean": 162.85,
+        "median": 158,
+        "p95": 179,
+        "max": 192
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 2084,
+        "mean": 20.84,
+        "median": 21,
+        "p95": 22,
+        "max": 22
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 18369,
+        "mean": 183.69,
+        "median": 180,
+        "p95": 200,
+        "max": 213
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 61513,
+        "mean": 615.13,
+        "median": 517,
+        "p95": 1068,
+        "max": 2862
+      }
+    },
+    {
+      "modelConditionId": "meta-llama-4-maverick-digitalocean-json-schema",
+      "displayName": "Meta Llama 4 Maverick",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.00133,
+      "terminalCostUsd": 0.00133,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 3917,
+        "mean": 195.85,
+        "median": 191,
+        "p95": 212,
+        "max": 225
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 785,
+        "mean": 39.25,
+        "median": 38,
+        "p95": 48,
+        "max": 52
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 4702,
+        "mean": 235.1,
+        "median": 236,
+        "p95": 261,
+        "max": 262
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 14625,
+        "mean": 731.25,
+        "median": 537,
+        "p95": 734,
+        "max": 4233
+      }
+    },
+    {
+      "modelConditionId": "minimax-m3-together-json-schema",
+      "displayName": "MiniMax M3",
+      "arm": "choice",
+      "attempts": 500,
+      "terminals": 500,
+      "statuses": {
+        "success": 500,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.035011,
+      "terminalCostUsd": 0.035011,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 163825,
+        "mean": 327.65,
+        "median": 323,
+        "p95": 345,
+        "max": 355
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 9058,
+        "mean": 18.12,
+        "median": 19,
+        "p95": 21,
+        "max": 29
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 172883,
+        "mean": 345.77,
+        "median": 343,
+        "p95": 366,
+        "max": 379
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 291238,
+        "mean": 582.48,
+        "median": 465,
+        "p95": 864,
+        "max": 6916
+      }
+    },
+    {
+      "modelConditionId": "minimax-m3-together-json-schema",
+      "displayName": "MiniMax M3",
+      "arm": "forecast",
+      "attempts": 100,
+      "terminals": 100,
+      "statuses": {
+        "success": 100,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.008826,
+      "terminalCostUsd": 0.008826,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 31665,
+        "mean": 316.65,
+        "median": 312,
+        "p95": 334,
+        "max": 344
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 2485,
+        "mean": 24.85,
+        "median": 25,
+        "p95": 28,
+        "max": 30
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 34150,
+        "mean": 341.5,
+        "median": 339,
+        "p95": 361,
+        "max": 372
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 54385,
+        "mean": 543.85,
+        "median": 457,
+        "p95": 767,
+        "max": 3874
+      }
+    },
+    {
+      "modelConditionId": "minimax-m3-together-json-schema",
+      "displayName": "MiniMax M3",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.002302,
+      "terminalCostUsd": 0.002302,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 6973,
+        "mean": 348.65,
+        "median": 344,
+        "p95": 366,
+        "max": 376
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 943,
+        "mean": 47.15,
+        "median": 47,
+        "p95": 58,
+        "max": 66
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 7916,
+        "mean": 395.8,
+        "median": 392,
+        "p95": 421,
+        "max": 422
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 20204,
+        "mean": 1010.2,
+        "median": 488,
+        "p95": 1913,
+        "max": 2982
+      }
+    },
+    {
+      "modelConditionId": "mistral-medium-3-5-official-json-schema",
+      "displayName": "Mistral Medium 3.5",
+      "arm": "choice",
+      "attempts": 500,
+      "terminals": 500,
+      "statuses": {
+        "success": 500,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.19086,
+      "terminalCostUsd": 0.19086,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 84200,
+        "mean": 168.4,
+        "median": 163,
+        "p95": 199,
+        "max": 201
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 8608,
+        "mean": 17.22,
+        "median": 17,
+        "p95": 18,
+        "max": 18
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 92808,
+        "mean": 185.62,
+        "median": 181,
+        "p95": 217,
+        "max": 218
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 243305,
+        "mean": 486.61,
+        "median": 438,
+        "p95": 770,
+        "max": 1648
+      }
+    },
+    {
+      "modelConditionId": "mistral-medium-3-5-official-json-schema",
+      "displayName": "Mistral Medium 3.5",
+      "arm": "forecast",
+      "attempts": 100,
+      "terminals": 100,
+      "statuses": {
+        "success": 100,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.03906,
+      "terminalCostUsd": 0.03906,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 15540,
+        "mean": 155.4,
+        "median": 150,
+        "p95": 186,
+        "max": 188
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 2100,
+        "mean": 21,
+        "median": 21,
+        "p95": 21,
+        "max": 21
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 17640,
+        "mean": 176.4,
+        "median": 171,
+        "p95": 207,
+        "max": 209
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 47970,
+        "mean": 479.7,
+        "median": 442,
+        "p95": 700,
+        "max": 1025
+      }
+    },
+    {
+      "modelConditionId": "mistral-medium-3-5-official-json-schema",
+      "displayName": "Mistral Medium 3.5",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.01115,
+      "terminalCostUsd": 0.01115,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 3808,
+        "mean": 190.4,
+        "median": 185,
+        "p95": 221,
+        "max": 223
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 725,
+        "mean": 36.25,
+        "median": 34,
+        "p95": 43,
+        "max": 50
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 4533,
+        "mean": 226.65,
+        "median": 222,
+        "p95": 254,
+        "max": 273
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 10709,
+        "mean": 535.45,
+        "median": 448,
+        "p95": 926,
+        "max": 1225
+      }
+    },
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "displayName": "MoonshotAI Kimi K3",
+      "arm": "choice",
+      "attempts": 500,
+      "terminals": 500,
+      "statuses": {
+        "success": 364,
+        "refusal": 0,
+        "invalid_output": 136,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 2.617069,
+      "terminalCostUsd": 2.617069,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 196750,
+        "mean": 393.5,
+        "median": 389,
+        "p95": 410,
+        "max": 423
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 167635,
+        "mean": 335.27,
+        "median": 343,
+        "p95": 500,
+        "max": 500
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 158561,
+        "mean": 317.12,
+        "median": 318,
+        "p95": 500,
+        "max": 500
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 364385,
+        "mean": 728.77,
+        "median": 736,
+        "p95": 909,
+        "max": 923
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 953985,
+        "mean": 1907.97,
+        "median": 1490,
+        "p95": 4659,
+        "max": 10029
+      }
+    },
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "displayName": "MoonshotAI Kimi K3",
+      "arm": "forecast",
+      "attempts": 100,
+      "terminals": 100,
+      "statuses": {
+        "success": 32,
+        "refusal": 0,
+        "invalid_output": 68,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.727661,
+      "terminalCostUsd": 0.727661,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 39850,
+        "mean": 398.5,
+        "median": 394,
+        "p95": 415,
+        "max": 428
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 43703,
+        "mean": 437.03,
+        "median": 500,
+        "p95": 500,
+        "max": 500
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 42750,
+        "mean": 427.5,
+        "median": 500,
+        "p95": 500,
+        "max": 500
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 83553,
+        "mean": 835.53,
+        "median": 891,
+        "p95": 915,
+        "max": 928
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 180893,
+        "mean": 1808.93,
+        "median": 1498,
+        "p95": 3827,
+        "max": 8786
+      }
+    },
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "displayName": "MoonshotAI Kimi K3",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 17,
+        "refusal": 0,
+        "invalid_output": 3,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.120645,
+      "terminalCostUsd": 0.120645,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 9130,
+        "mean": 456.5,
+        "median": 452,
+        "p95": 473,
+        "max": 486
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 6217,
+        "mean": 310.85,
+        "median": 256,
+        "p95": 512,
+        "max": 512
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 5130,
+        "mean": 256.5,
+        "median": 203,
+        "p95": 512,
+        "max": 512
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 15347,
+        "mean": 767.35,
+        "median": 720,
+        "p95": 982,
+        "max": 985
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 31366,
+        "mean": 1568.3,
+        "median": 1526,
+        "p95": 2033,
+        "max": 2082
+      }
+    },
+    {
+      "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+      "displayName": "OpenAI GPT-5.6 Sol",
+      "arm": "choice",
+      "attempts": 500,
+      "terminals": 500,
+      "statuses": {
+        "success": 500,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.944875,
+      "terminalCostUsd": 0.944875,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 119975,
+        "mean": 239.95,
+        "median": 235,
+        "p95": 257,
+        "max": 268
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 11500,
+        "mean": 23,
+        "median": 23,
+        "p95": 23,
+        "max": 23
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 131475,
+        "mean": 262.95,
+        "median": 258,
+        "p95": 280,
+        "max": 291
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 257154,
+        "mean": 514.31,
+        "median": 374,
+        "p95": 1367,
+        "max": 5513
+      }
+    },
+    {
+      "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+      "displayName": "OpenAI GPT-5.6 Sol",
+      "arm": "forecast",
+      "attempts": 100,
+      "terminals": 100,
+      "statuses": {
+        "success": 100,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.189975,
+      "terminalCostUsd": 0.189975,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 22995,
+        "mean": 229.95,
+        "median": 225,
+        "p95": 247,
+        "max": 258
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 2500,
+        "mean": 25,
+        "median": 25,
+        "p95": 25,
+        "max": 25
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 25495,
+        "mean": 254.95,
+        "median": 250,
+        "p95": 272,
+        "max": 283
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 46737,
+        "mean": 467.37,
+        "median": 358,
+        "p95": 981,
+        "max": 2992
+      }
+    },
+    {
+      "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+      "displayName": "OpenAI GPT-5.6 Sol",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.060055,
+      "terminalCostUsd": 0.060055,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 5819,
+        "mean": 290.95,
+        "median": 286,
+        "p95": 308,
+        "max": 319
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 1032,
+        "mean": 51.6,
+        "median": 51,
+        "p95": 57,
+        "max": 60
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 6851,
+        "mean": 342.55,
+        "median": 341,
+        "p95": 362,
+        "max": 370
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 10066,
+        "mean": 503.3,
+        "median": 346,
+        "p95": 1118,
+        "max": 2246
+      }
+    },
+    {
+      "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+      "displayName": "OpenAI GPT-OSS 120B",
+      "arm": "choice",
+      "attempts": 503,
+      "terminals": 500,
+      "statuses": {
+        "success": 497,
+        "refusal": 0,
+        "invalid_output": 3,
+        "unavailable": 0,
+        "api_error": 3,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 3,
+      "attemptCostUsd": 0.062863,
+      "terminalCostUsd": 0.062863,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 174475,
+        "mean": 348.95,
+        "median": 344,
+        "p95": 366,
+        "max": 377
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 90830,
+        "mean": 181.66,
+        "median": 166,
+        "p95": 333,
+        "max": 500
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 265305,
+        "mean": 530.61,
+        "median": 517,
+        "p95": 692,
+        "max": 842
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 136744,
+        "mean": 273.49,
+        "median": 246,
+        "p95": 360,
+        "max": 1546
+      }
+    },
+    {
+      "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+      "displayName": "OpenAI GPT-OSS 120B",
+      "arm": "forecast",
+      "attempts": 102,
+      "terminals": 100,
+      "statuses": {
+        "success": 99,
+        "refusal": 0,
+        "invalid_output": 1,
+        "unavailable": 0,
+        "api_error": 2,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 2,
+      "attemptCostUsd": 0.013663,
+      "terminalCostUsd": 0.013663,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 35395,
+        "mean": 353.95,
+        "median": 349,
+        "p95": 371,
+        "max": 382
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 20247,
+        "mean": 202.47,
+        "median": 190,
+        "p95": 334,
+        "max": 500
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 55642,
+        "mean": 556.42,
+        "median": 545,
+        "p95": 682,
+        "max": 882
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 29583,
+        "mean": 295.83,
+        "median": 244,
+        "p95": 379,
+        "max": 1689
+      }
+    },
+    {
+      "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+      "displayName": "OpenAI GPT-OSS 120B",
+      "arm": "rationale",
+      "attempts": 21,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 1,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 1,
+      "attemptCostUsd": 0.002836,
+      "terminalCostUsd": 0.002836,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 8439,
+        "mean": 421.95,
+        "median": 417,
+        "p95": 439,
+        "max": 450
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 3985,
+        "mean": 199.25,
+        "median": 184,
+        "p95": 284,
+        "max": 311
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 12424,
+        "mean": 621.2,
+        "median": 609,
+        "p95": 700,
+        "max": 727
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 13902,
+        "mean": 695.1,
+        "median": 251,
+        "p95": 1379,
+        "max": 1426
+      }
+    },
+    {
+      "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+      "displayName": "Qwen 3.8 27B",
+      "arm": "choice",
+      "attempts": 500,
+      "terminals": 500,
+      "statuses": {
+        "success": 497,
+        "refusal": 0,
+        "invalid_output": 3,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.080309,
+      "terminalCostUsd": 0.080309,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 89825,
+        "mean": 179.65,
+        "median": 175,
+        "p95": 208,
+        "max": 213
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 12465,
+        "mean": 24.93,
+        "median": 23,
+        "p95": 30,
+        "max": 256
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 102290,
+        "mean": 204.58,
+        "median": 202,
+        "p95": 234,
+        "max": 445
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 494617,
+        "mean": 989.23,
+        "median": 982,
+        "p95": 1096,
+        "max": 3344
+      }
+    },
+    {
+      "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+      "displayName": "Qwen 3.8 27B",
+      "arm": "forecast",
+      "attempts": 100,
+      "terminals": 100,
+      "statuses": {
+        "success": 100,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.015275,
+      "terminalCostUsd": 0.015275,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 16765,
+        "mean": 167.65,
+        "median": 163,
+        "p95": 196,
+        "max": 201
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 2416,
+        "mean": 24.16,
+        "median": 24,
+        "p95": 25,
+        "max": 25
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 19181,
+        "mean": 191.81,
+        "median": 188,
+        "p95": 220,
+        "max": 226
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 100946,
+        "mean": 1009.46,
+        "median": 979,
+        "p95": 1221,
+        "max": 1977
+      }
+    },
+    {
+      "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+      "displayName": "Qwen 3.8 27B",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.005677,
+      "terminalCostUsd": 0.005677,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 4033,
+        "mean": 201.65,
+        "median": 197,
+        "p95": 230,
+        "max": 235
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 1207,
+        "mean": 60.35,
+        "median": 60,
+        "p95": 68,
+        "max": 69
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 5240,
+        "mean": 262,
+        "median": 256,
+        "p95": 294,
+        "max": 296
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 25453,
+        "mean": 1272.65,
+        "median": 1031,
+        "p95": 1799,
+        "max": 1976
+      }
+    },
+    {
+      "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "displayName": "xAI Grok 4.6",
+      "arm": "choice",
+      "attempts": 500,
+      "terminals": 500,
+      "statuses": {
+        "success": 500,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 2.244164,
+      "terminalCostUsd": 2.244164,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 241150,
+        "mean": 482.3,
+        "median": 478,
+        "p95": 499,
+        "max": 518
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 337324,
+        "mean": 674.65,
+        "median": 620,
+        "p95": 1143,
+        "max": 2220
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 331322,
+        "mean": 662.64,
+        "median": 608,
+        "p95": 1131,
+        "max": 2208
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 578474,
+        "mean": 1156.95,
+        "median": 1106,
+        "p95": 1633,
+        "max": 2710
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 150507,
+        "mean": 301.01,
+        "median": 228,
+        "p95": 629,
+        "max": 1668
+      }
+    },
+    {
+      "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "displayName": "xAI Grok 4.6",
+      "arm": "forecast",
+      "attempts": 100,
+      "terminals": 100,
+      "statuses": {
+        "success": 100,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.971348,
+      "terminalCostUsd": 0.971348,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 48730,
+        "mean": 487.3,
+        "median": 483,
+        "p95": 504,
+        "max": 523
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 151920,
+        "mean": 1519.2,
+        "median": 1366,
+        "p95": 2278,
+        "max": 4485
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 150399,
+        "mean": 1503.99,
+        "median": 1351,
+        "p95": 2263,
+        "max": 4470
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 200650,
+        "mean": 2006.5,
+        "median": 1866,
+        "p95": 2756,
+        "max": 4984
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 43695,
+        "mean": 436.95,
+        "median": 439,
+        "p95": 690,
+        "max": 800
+      }
+    },
+    {
+      "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "displayName": "xAI Grok 4.6",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.101434,
+      "terminalCostUsd": 0.101434,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 11006,
+        "mean": 550.3,
+        "median": 546,
+        "p95": 567,
+        "max": 586
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 14069,
+        "mean": 703.45,
+        "median": 655,
+        "p95": 1028,
+        "max": 1123
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 13289,
+        "mean": 664.45,
+        "median": 616,
+        "p95": 985,
+        "max": 1082
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 25075,
+        "mean": 1253.75,
+        "median": 1189,
+        "p95": 1573,
+        "max": 1667
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 10500,
+        "mean": 525,
+        "median": 468,
+        "p95": 837,
+        "max": 839
+      }
+    },
+    {
+      "modelConditionId": "zai-glm-5-3-official-fp8-reasoning-json-object",
+      "displayName": "Z.ai GLM 5.3",
+      "arm": "choice",
+      "attempts": 501,
+      "terminals": 500,
+      "statuses": {
+        "success": 475,
+        "refusal": 0,
+        "invalid_output": 25,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 1
+      },
+      "retryLogicalKeys": 1,
+      "attemptCostUsd": 1.723619,
+      "terminalCostUsd": 1.723619,
+      "promptTokens": {
+        "reported": 500,
+        "sum": 146100,
+        "mean": 292.2,
+        "median": 287,
+        "p95": 309,
+        "max": 322
+      },
+      "completionTokens": {
+        "reported": 500,
+        "sum": 377331,
+        "mean": 754.66,
+        "median": 625,
+        "p95": 2021,
+        "max": 2048
+      },
+      "reasoningTokens": {
+        "reported": 500,
+        "sum": 368425,
+        "mean": 736.85,
+        "median": 607,
+        "p95": 2004,
+        "max": 2048
+      },
+      "totalTokens": {
+        "reported": 500,
+        "sum": 523431,
+        "mean": 1046.86,
+        "median": 914,
+        "p95": 2315,
+        "max": 2370
+      },
+      "latencyMs": {
+        "reported": 500,
+        "sum": 751167,
+        "mean": 1502.33,
+        "median": 1040,
+        "p95": 3882,
+        "max": 10032
+      }
+    },
+    {
+      "modelConditionId": "zai-glm-5-3-official-fp8-reasoning-json-object",
+      "displayName": "Z.ai GLM 5.3",
+      "arm": "forecast",
+      "attempts": 104,
+      "terminals": 100,
+      "statuses": {
+        "success": 72,
+        "refusal": 0,
+        "invalid_output": 28,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 4
+      },
+      "retryLogicalKeys": 4,
+      "attemptCostUsd": 0.437336,
+      "terminalCostUsd": 0.437336,
+      "promptTokens": {
+        "reported": 100,
+        "sum": 28220,
+        "mean": 282.2,
+        "median": 277,
+        "p95": 299,
+        "max": 312
+      },
+      "completionTokens": {
+        "reported": 100,
+        "sum": 96103,
+        "mean": 961.03,
+        "median": 757,
+        "p95": 2048,
+        "max": 2048
+      },
+      "reasoningTokens": {
+        "reported": 100,
+        "sum": 94057,
+        "mean": 940.57,
+        "median": 734,
+        "p95": 2048,
+        "max": 2048
+      },
+      "totalTokens": {
+        "reported": 100,
+        "sum": 124323,
+        "mean": 1243.23,
+        "median": 1039,
+        "p95": 2340,
+        "max": 2360
+      },
+      "latencyMs": {
+        "reported": 100,
+        "sum": 160398,
+        "mean": 1603.98,
+        "median": 1040,
+        "p95": 7190,
+        "max": 10030
+      }
+    },
+    {
+      "modelConditionId": "zai-glm-5-3-official-fp8-reasoning-json-object",
+      "displayName": "Z.ai GLM 5.3",
+      "arm": "rationale",
+      "attempts": 20,
+      "terminals": 20,
+      "statuses": {
+        "success": 20,
+        "refusal": 0,
+        "invalid_output": 0,
+        "unavailable": 0,
+        "api_error": 0,
+        "transport_error": 0
+      },
+      "retryLogicalKeys": 0,
+      "attemptCostUsd": 0.052081,
+      "terminalCostUsd": 0.052081,
+      "promptTokens": {
+        "reported": 20,
+        "sum": 6604,
+        "mean": 330.2,
+        "median": 325,
+        "p95": 347,
+        "max": 360
+      },
+      "completionTokens": {
+        "reported": 20,
+        "sum": 10664,
+        "mean": 533.2,
+        "median": 412,
+        "p95": 896,
+        "max": 2001
+      },
+      "reasoningTokens": {
+        "reported": 20,
+        "sum": 9537,
+        "mean": 476.85,
+        "median": 349,
+        "p95": 843,
+        "max": 1943
+      },
+      "totalTokens": {
+        "reported": 20,
+        "sum": 17268,
+        "mean": 863.4,
+        "median": 747,
+        "p95": 1219,
+        "max": 2341
+      },
+      "latencyMs": {
+        "reported": 20,
+        "sum": 26291,
+        "mean": 1314.55,
+        "median": 1059,
+        "p95": 2315,
+        "max": 4378
+      }
+    }
+  ],
+  "invalidOutputCategories": [
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "arm": "choice",
+      "category": "no_text_content",
+      "finishReason": "length",
+      "count": 132
+    },
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "arm": "forecast",
+      "category": "no_text_content",
+      "finishReason": "length",
+      "count": 67
+    },
+    {
+      "modelConditionId": "zai-glm-5-3-official-fp8-reasoning-json-object",
+      "arm": "choice",
+      "category": "no_text_content",
+      "finishReason": "length",
+      "count": 25
+    },
+    {
+      "modelConditionId": "zai-glm-5-3-official-fp8-reasoning-json-object",
+      "arm": "forecast",
+      "category": "no_text_content",
+      "finishReason": "length",
+      "count": 17
+    },
+    {
+      "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema",
+      "arm": "choice",
+      "category": "malformed_json",
+      "finishReason": "stop",
+      "count": 11
+    },
+    {
+      "modelConditionId": "zai-glm-5-3-official-fp8-reasoning-json-object",
+      "arm": "forecast",
+      "category": "schema_validation",
+      "finishReason": "stop",
+      "count": 11
+    },
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "arm": "choice",
+      "category": "malformed_json",
+      "finishReason": "length",
+      "count": 4
+    },
+    {
+      "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+      "arm": "choice",
+      "category": "malformed_json",
+      "finishReason": "length",
+      "count": 3
+    },
+    {
+      "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema",
+      "arm": "choice",
+      "category": "malformed_json",
+      "finishReason": "length",
+      "count": 2
+    },
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "arm": "rationale",
+      "category": "no_text_content",
+      "finishReason": "length",
+      "count": 2
+    },
+    {
+      "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+      "arm": "choice",
+      "category": "no_text_content",
+      "finishReason": "length",
+      "count": 2
+    },
+    {
+      "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema",
+      "arm": "forecast",
+      "category": "malformed_json",
+      "finishReason": "stop",
+      "count": 1
+    },
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "arm": "forecast",
+      "category": "malformed_json",
+      "finishReason": "length",
+      "count": 1
+    },
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "arm": "rationale",
+      "category": "malformed_json",
+      "finishReason": "length",
+      "count": 1
+    },
+    {
+      "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+      "arm": "choice",
+      "category": "malformed_json",
+      "finishReason": "length",
+      "count": 1
+    },
+    {
+      "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+      "arm": "forecast",
+      "category": "no_text_content",
+      "finishReason": "length",
+      "count": 1
+    }
+  ],
+  "orderBalance": {
+    "cells": 720,
+    "auditedCellMapHash": "2119ad8c84116b06eaede1c6d3bf4b58d85ffe3731246bea21fa4f6e25f67448",
+    "violations": 0,
+    "choiceSeededExtraSideCells": {
+      "canonical": 133,
+      "reversed": 107
+    },
+    "forecastSeededExtraSideCells": {
+      "canonical": 116,
+      "reversed": 124
+    }
+  },
+  "rationaleAudit": {
+    "planned": 240,
+    "successful": 237,
+    "invalid": 3,
+    "emptySuccessful": 0,
+    "overFortyWords": 0,
+    "maximumSuccessfulWordCount": 39
+  },
+  "confidenceHandling": "Confidence is preserved and range-validated, but excluded from primary cross-model comparisons because it is self-reported and not calibrated consistently across conditions.",
+  "predeclaredParseabilityThresholdFailures": [
+    {
+      "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema",
+      "displayName": "Google Gemini 3.1 Pro Preview",
+      "parseableRate": 0.977419,
+      "success": 606,
+      "invalidOutput": 14
+    },
+    {
+      "modelConditionId": "moonshot-kimi-k3-official-mxfp4-json-schema",
+      "displayName": "MoonshotAI Kimi K3",
+      "parseableRate": 0.666129,
+      "success": 413,
+      "invalidOutput": 207
+    },
+    {
+      "modelConditionId": "zai-glm-5-3-official-fp8-reasoning-json-object",
+      "displayName": "Z.ai GLM 5.3",
+      "parseableRate": 0.914516,
+      "success": 567,
+      "invalidOutput": 53
+    }
+  ]
+}

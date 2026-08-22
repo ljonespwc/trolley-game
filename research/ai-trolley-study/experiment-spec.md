@@ -1,6 +1,6 @@
 # The Trolley Game AI Choice and Human-Forecast Study
 
-**Status:** Specification approved; plumbing and model-compatibility pilots completed; 8,640-response method pilot and production-data export remain separately gated
+**Status:** Specification approved; primary method-pilot lane completed and structurally reconciled; exploratory free controls, full run, and production-data export remain separately gated
 **Study owner:** Lance Jones
 **Repository branch:** `codex/ai-trolley-study`
 **Study directory:** `research/ai-trolley-study/`

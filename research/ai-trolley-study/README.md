@@ -38,10 +38,19 @@ $45.11, so the recommended hard runner ceiling is $50. Details are in
 `analysis/model-panel-compatibility-v10-summary.md`; report questions and the
 conditional pilot-pooling rule are in `report-analysis-plan.md`.
 
-The frozen method-pilot v2 manifest now projects a $34.3300 worst-case token cost
-from current pinned endpoint prices. Execution remains split into a 7,440-call,
-$50 primary lane and a separately resumable 1,200-call, $0.10 free-control
-lane. Neither lane has been executed.
+The frozen method-pilot v2 manifest projects a $34.3300 worst-case token cost
+from current pinned endpoint prices. The approved primary analytical composite
+completed 7,440 terminal responses for $16.613433 across all execution attempts,
+including preserved superseded CoreWeave evidence. Its structural reconciliation
+passes. The separately resumable 1,200-call, $0.10 free-control lane has not been
+executed.
+
+The primary checkpoint is in
+`analysis/method-pilot-primary-checkpoint.md` with complete machine-readable
+evidence in the adjacent JSON file. Gemini 3.1 Pro, Kimi K3, and GLM 5.3 crossed
+the predeclared 98% parseability threshold, so the full-run configuration remains
+blocked pending explicit retain, repair, replace, or incomplete-condition
+decisions for those conditions.
 
 The rationale-compatibility v2 smoke completed 12/12 schema-valid responses for
 $0.028208 after adding rationale-only output headroom. One GPT-OSS request hit
@@ -120,10 +129,13 @@ pnpm study:ai:method:dry-run:free
 The paid lane commands are `study:ai:method:run:primary` and
 `study:ai:method:run:free`. They embed the exact frozen confirmations, call
 ceilings, and independent spend ceilings, but must not be invoked without a
-separate paid-run approval. After collection, `study:ai:method:audit` checks
-completeness and SQLite integrity, and `study:ai:method:archive` creates a
-checksum inventory, a consistent SQLite backup, and gzip-compressed raw
-shards. The archive command refuses an incomplete run.
+separate paid-run approval. `study:ai:method:audit:primary` performs the
+composite, read-only primary checkpoint across the original and approved
+replacement manifests. After both lanes are collected,
+`study:ai:method:audit` checks full completeness and SQLite integrity, and
+`study:ai:method:archive` creates a checksum inventory, a consistent SQLite
+backup, and gzip-compressed raw shards. The archive command refuses an
+incomplete run.
 
 `OPENROUTER_API_KEY` lives in the repository's ignored, mode-600 `.env.local`.
 The study scripts load that file through Node's `--env-file` flag; they never

@@ -1,7 +1,8 @@
 # Method Pilot Execution Checklist
 
-**Status:** Step 1 complete; primary analytical lane contains 7,440 terminal
-responses; free-control lane remains stopped pending reconciliation and explicit
+**Status:** Step 2 complete; primary structural reconciliation passes; three
+model conditions require a retain, repair, replace, or incomplete-condition
+decision before the full run; free-control lane remains stopped pending explicit
 approval
 
 **Study:** `ai-trolley-method-pilot-v2`
@@ -111,31 +112,47 @@ still required before any free-control execution.
 Perform this phase read-only from the JSONL evidence and SQLite warehouse. Do
 not send more model requests while reconciling.
 
-- [ ] Confirm 7,440 primary scheduled keys and one terminal response per
+- [x] Confirmed 7,440 primary scheduled keys and one terminal response per
   completed logical key.
-- [ ] Reconcile the expected arm totals: 6,000 choice, 1,200 forecast, and 240
+- [x] Reconciled the expected arm totals: 6,000 choice, 1,200 forecast, and 240
   rationale responses.
-- [ ] Report success, refusal, invalid-output, unavailable, API-error, and
-  transport-retry counts by model and arm.
-- [ ] Confirm every successful response came from its frozen returned model and
-  provider condition; investigate any mismatch before continuing.
-- [ ] Reconcile total cost from all attempts, not only successful terminal
-  responses, and confirm it remained below $50.
-- [ ] Confirm every choice and rationale maps back to canonical Option A/B.
-- [ ] Confirm every forecast maps back to canonical Option A percentage.
-- [ ] Confirm each 25-choice cell has a 13/12 presentation split and each
+- [x] Reported success, refusal, invalid-output, unavailable, API-error, and
+  transport-retry counts by model and arm in
+  `analysis/method-pilot-primary-checkpoint.md` and its machine-readable JSON
+  companion.
+- [x] Confirmed every successful response came from its frozen returned model
+  and provider condition, with zero mismatches.
+- [x] Reconciled total cost from all 7,751 attempts, including the superseded
+  CoreWeave evidence: $16.613433, below $50.
+- [x] Confirmed every successful choice and rationale maps back to canonical
+  Option A/B with zero violations.
+- [x] Confirmed every successful forecast maps back to canonical Option A
+  percentage with zero violations.
+- [x] Confirmed each 25-choice cell has a 13/12 presentation split and each
   five-forecast cell has a 3/2 split, with the seeded side recorded.
-- [ ] Confirm every successful rationale is non-empty and no more than 40
-  words.
-- [ ] Summarize provider-reported prompt, completion, reasoning, and total
+- [x] Confirmed all 237 successful rationales are non-empty and no more than 40
+  words; the maximum is 39 words. Three rationale requests are preserved as
+  invalid outputs.
+- [x] Summarized provider-reported prompt, completion, reasoning, and total
   tokens plus latency and cost by model and arm.
-- [ ] Treat self-reported confidence as exploratory; preserve it, but do not use
-  it as a primary cross-model quality measure.
-- [ ] Present the primary checkpoint to Lance, including anomalies and the
-  recommendation to continue, repair, or stop.
+- [x] Treated self-reported confidence as exploratory: values are preserved and
+  range-validated, but not used as a primary cross-model quality measure.
+- [x] Reconciled canonical raw JSONL evidence against SQLite by SHA-256 record
+  hash in both directions. Both databases pass integrity checks, with no
+  missing, extra, duplicate, or altered attempt records.
+- [x] Identified three predeclared parseability-threshold failures: Gemini 3.1
+  Pro at 97.74%, Kimi K3 at 66.61%, and GLM 5.3 at 91.45%. Kimi's 207 invalids
+  were all length-limited; 42 of GLM's 53 invalids were length-limited, and 11
+  were schema-invalid forecasts; Gemini had 12 stopped malformed outputs and
+  two length-limited outputs.
+- [x] Presented the primary checkpoint to Lance. Recommendation: structural
+  reconciliation passes and separately approved free controls may proceed, but
+  the full-run configuration must stop until the three threshold failures
+  receive recorded retain, repair, replace, or incomplete-condition decisions.
 
-Stop before free-control execution if primary validity, provider identity,
-cost reconciliation, or schedule integrity is unresolved.
+Step 2 exit satisfied. Primary validity, provider identity, cost, canonical
+mapping, schedule integrity, and raw-to-SQLite provenance are resolved. This
+does not authorize Step 3 or any full-run request.
 
 ## Step 3 — run the separate 1,200-call free-control lane
 
