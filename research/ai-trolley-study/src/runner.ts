@@ -218,6 +218,18 @@ function retryDelayMs(attempt: number, lane: ExecutionLane): number {
   return Math.min(60_000, base * 2 ** (attempt - 1) + Math.floor(Math.random() * 250));
 }
 
+export function partitionRequestsByModel(
+  requests: readonly ScheduledRequest[],
+): ScheduledRequest[][] {
+  const partitions = new Map<string, ScheduledRequest[]>();
+  for (const request of requests) {
+    const partition = partitions.get(request.modelConditionId) ?? [];
+    partition.push(request);
+    partitions.set(request.modelConditionId, partition);
+  }
+  return [...partitions.values()];
+}
+
 async function persistRecord(
   path: string,
   record: AttemptRecord,
@@ -314,47 +326,59 @@ export async function runFrozenStudy(
   }
 
   try {
-    for (const request of laneSchedule) {
-      if (completed.has(request.logicalKey)) continue;
-      if (completedCount >= completedCeiling) {
+    let reservedUsd = 0;
+    let inFlight = 0;
+    const executeRequest = async (request: ScheduledRequest): Promise<void> => {
+      if (completed.has(request.logicalKey)) return;
+      if (completedCount + inFlight >= completedCeiling) {
         throw new Error("Completed-response ceiling reached");
       }
-      if (spendUsd + request.estimatedMaxCostUsd >= spendCeiling) {
+      if (
+        spendUsd + reservedUsd + request.estimatedMaxCostUsd >=
+        spendCeiling
+      ) {
         throw new Error("Next request would cross the spending ceiling");
       }
-      const condition = config.models.find(
-        (candidate) => candidate.conditionId === request.modelConditionId,
-      );
-      const scenario = catalog.scenarios.find(
-        (candidate) => candidate.id === request.dilemmaId,
-      );
-      const modelSnapshot = models.models.find(
-        (candidate) => candidate.conditionId === request.modelConditionId,
-      );
-      if (!condition || !scenario || !modelSnapshot) {
-        throw new Error(`Manifest dependency missing for ${request.logicalKey}`);
-      }
-      const requestBody = buildOpenRouterRequest(
-        request,
-        condition,
-        scenario,
-        modelSnapshot,
-      );
-      const eligibleReturnedProviders = new Set(
-        modelSnapshot.eligibleProviderEndpoints.map((endpoint) =>
-          String(endpoint.provider_name),
-        ),
-      );
-      const requestedProvider = `${
-        condition.requireZeroDataRetention ? "ZDR " : ""
-      }pinned routing: ${[...eligibleReturnedProviders].join(", ")}`;
-      const logPath = storage
-        ? (await import("./storage")).rawShardPath(storage, request)
-        : `${runDirectory}/responses.jsonl`;
+      reservedUsd += request.estimatedMaxCostUsd;
+      inFlight += 1;
+      try {
+        const condition = config.models.find(
+          (candidate) => candidate.conditionId === request.modelConditionId,
+        );
+        const scenario = catalog.scenarios.find(
+          (candidate) => candidate.id === request.dilemmaId,
+        );
+        const modelSnapshot = models.models.find(
+          (candidate) => candidate.conditionId === request.modelConditionId,
+        );
+        if (!condition || !scenario || !modelSnapshot) {
+          throw new Error(`Manifest dependency missing for ${request.logicalKey}`);
+        }
+        const requestBody = buildOpenRouterRequest(
+          request,
+          condition,
+          scenario,
+          modelSnapshot,
+        );
+        const eligibleReturnedProviders = new Set(
+          modelSnapshot.eligibleProviderEndpoints.map((endpoint) =>
+            String(endpoint.provider_name),
+          ),
+        );
+        const requestedProvider = `${
+          condition.requireZeroDataRetention ? "ZDR " : ""
+        }pinned routing: ${[...eligibleReturnedProviders].join(", ")}`;
+        const logPath = storage
+          ? (await import("./storage")).rawShardPath(storage, request)
+          : `${runDirectory}/responses.jsonl`;
 
-      let completedThisRequest = false;
-      for (let attempt = 1; attempt <= manifest.maxTransportAttempts; attempt += 1) {
-        try {
+        let completedThisRequest = false;
+        for (
+          let attempt = 1;
+          attempt <= manifest.maxTransportAttempts;
+          attempt += 1
+        ) {
+          try {
           const result = await sendOpenRouterRequest(
             apiKey,
             requestBody,
@@ -427,7 +451,7 @@ export async function runFrozenStudy(
 
           if (!result.response.ok && isRetryableStatus(result.response.status)) {
             if (attempt < manifest.maxTransportAttempts) {
-              if (spendUsd + request.estimatedMaxCostUsd >= spendCeiling) {
+              if (spendUsd + reservedUsd >= spendCeiling) {
                 throw new Error("A retry would cross the spending ceiling");
               }
               await sleep(
@@ -462,9 +486,9 @@ export async function runFrozenStudy(
             `[${completedCount}/${completedCeiling}] ${status} ${request.arm} ${request.modelConditionId} ${request.dilemmaId} $${costUsd.toFixed(6)}`,
           );
           break;
-        } catch (error) {
-          if (isRetryableTransportError(error)) {
-            const record: AttemptRecord = {
+          } catch (error) {
+            if (isRetryableTransportError(error)) {
+              const record: AttemptRecord = {
               recordedAt: new Date().toISOString(),
               manifestHash: manifest.manifestHash,
               logicalKey: request.logicalKey,
@@ -483,20 +507,45 @@ export async function runFrozenStudy(
               canonicalChoice: null,
               rawResponse: null,
               error: boundedError(error),
-            };
-            await persistRecord(logPath, record, storage);
-            if (attempt < manifest.maxTransportAttempts) {
-              await sleep(retryDelayMs(attempt, lane));
-              continue;
+              };
+              await persistRecord(logPath, record, storage);
+              if (attempt < manifest.maxTransportAttempts) {
+                await sleep(retryDelayMs(attempt, lane));
+                continue;
+              }
             }
+            throw error;
           }
-          throw error;
         }
+        if (!completedThisRequest) {
+          throw new Error(`Request did not complete: ${request.logicalKey}`);
+        }
+      } finally {
+        reservedUsd -= request.estimatedMaxCostUsd;
+        inFlight -= 1;
       }
-      if (!completedThisRequest) {
-        throw new Error(`Request did not complete: ${request.logicalKey}`);
-      }
-    }
+    };
+
+    const partitions =
+      manifest.manifestVersion === 2
+        ? partitionRequestsByModel(laneSchedule)
+        : [laneSchedule];
+    console.log(`Execution workers: ${partitions.length} model-partitioned stream(s)`);
+    let executionError: unknown = null;
+    await Promise.all(
+      partitions.map(async (partition) => {
+        for (const request of partition) {
+          if (executionError) return;
+          try {
+            await executeRequest(request);
+          } catch (error) {
+            executionError ??= error;
+            return;
+          }
+        }
+      }),
+    );
+    if (executionError) throw executionError;
     console.log(
       `Run complete: ${completedCount} logical responses, $${spendUsd.toFixed(6)}.`,
     );

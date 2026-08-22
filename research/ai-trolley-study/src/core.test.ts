@@ -31,6 +31,7 @@ import {
 } from "./openrouter";
 import {
   boundedError,
+  partitionRequestsByModel,
   summarizeAttemptRecords,
   validateExecutionAuthorization,
 } from "./runner";
@@ -427,6 +428,18 @@ describe("method pilot schedule", () => {
     expect(schedule.filter((request) => request.arm === "rationale")).toHaveLength(240);
     expect(schedule.some((request) => request.executionLane === "free_control" && request.arm === "rationale")).toBe(false);
     expect(built.manifest).not.toHaveProperty("requests");
+    const primaryPartitions = partitionRequestsByModel(
+      schedule.filter((request) => request.executionLane === "primary"),
+    );
+    expect(primaryPartitions).toHaveLength(12);
+    expect(primaryPartitions.flat()).toHaveLength(7_440);
+    expect(
+      primaryPartitions.every(
+        (partition) =>
+          partition.length === 620 &&
+          new Set(partition.map((request) => request.modelConditionId)).size === 1,
+      ),
+    ).toBe(true);
     expect(() =>
       validateExecutionAuthorization(built.manifest, {
         execute: true,
