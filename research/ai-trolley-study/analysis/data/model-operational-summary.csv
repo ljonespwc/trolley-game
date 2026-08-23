@@ -1,0 +1,13 @@
+model_condition_id,display_name,terminal_responses,valid_responses,invalid_outputs,refusals,unavailable,prompt_tokens,completion_tokens,reasoning_tokens,total_tokens,mean_latency_ms,total_cost_usd,validity_rate
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,4560,4560,0,0,0,3908808,272598,0,4181406,1221.6243421052632,26.35899,1.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,4560,4556,4,0,0,1868104,64443,0,1932547,1034.0583333333334,1.0951595,0.9991228070175439
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,4560,4549,11,0,0,739908,105023,0,844931,856.5578947368421,0.59219111,0.9975877192982456
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,4560,4560,0,0,0,1405208,1082572,990099,2487780,3716.1717105263156,15.80128,1.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,4560,4560,0,0,0,792576,81699,0,874275,545.4050438596491,0.215377704,1.0
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,4560,4559,1,0,0,1430564,57380,0,1487944,163.66644736842105,0.5587014,0.9997807017543859
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,4560,4560,0,0,0,762724,81755,0,844479,484.3168859649123,1.7572485,1.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,4560,4560,0,0,0,1092232,107598,0,1199830,539.0752192982457,8.6891,1.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,4560,4549,11,0,0,1598092,833372,0,2431464,285.1592105263158,0.5764952,0.9975877192982456
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,4560,4532,28,0,0,814524,116308,0,930832,920.0160087719298,0.7387214,0.993859649122807
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,4560,4560,0,0,0,1268424,76147,0,1344571,1264.3149122807017,0.12400238400000001,1.0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,4560,4560,0,0,0,2205868,3463163,3405229,5669031,293.50394736842105,22.691642,1.0

@@ -1,9 +1,10 @@
 # The Trolley Game AI Choice and Human-Forecast Study
 
-**Status:** Specification approved; primary method-pilot lane completed and
-structurally reconciled; Trolley master v2 and Neal.fun master v1 prepared;
-exploratory free controls, both paid master runs, and production-data export
-remain separately gated
+**Status:** Specification approved; primary method-pilot lane and Trolley
+master v2 completed and structurally reconciled; pooled analysis warehouse,
+read-only production-human snapshot, and first AI-only findings report
+completed; the authentic player sample remains below the reporting threshold;
+exploratory free controls and the Neal.fun paid master remain separately gated
 **Study owner:** Lance Jones
 **Repository branch:** `codex/ai-trolley-study`
 **Study directory:** `research/ai-trolley-study/`

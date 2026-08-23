@@ -77,8 +77,11 @@ worker cap increased from 8 to 24. Neither change altered prompts, conditions,
 sample assignment, model routing, or terminal evidence.
 
 The local run evidence occupies approximately 571 MB under
-`runs/ai-trolley-master-v2/` and remains ignored by Git. No off-machine copy has
-been made; that requires a separately authorized backup action and destination.
+`runs/ai-trolley-master-v2/` and remains ignored by Git. A complete 516 MB
+compressed evidence archive containing the master, original-pilot, and
+replacement-pilot sources was copied to the Hooli Mac Mini on August 22, 2026.
+All 45 local and remote files matched by SHA-256; the canonical local evidence
+was retained.
 
 Neal.fun remains stopped and requires a new credit check and explicit paid-run
 approval.

@@ -1,0 +1,13 @@
+model_condition_id,display_name,panel_group,mean_majority_concentration,mean_binary_entropy,minimum_majority_concentration,unstable_dilemmas,invalid_choice_outputs
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,0.992,0.03789240974762523,0.865,0,0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,0.921,0.262209741914153,0.65,3,0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,0.8401256281407035,0.37854896038597374,0.52,7,11
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,0.8872500000000001,0.32328900620993484,0.505,5,0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,0.925,0.15,0.5,3,0
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,0.7755,0.5939376337329596,0.51,10,0
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,0.91175,0.31677638894144633,0.645,2,0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,0.9637499999999999,0.12370678940205541,0.675,1,0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,0.9307234810822125,0.2637832433035478,0.73,2,9
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,0.7732876024629435,0.6804757301476761,0.5202020202020202,9,28
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,0.9557499999999999,0.13143284214922749,0.515,1,0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,0.933,0.25475129842854727,0.6,1,0

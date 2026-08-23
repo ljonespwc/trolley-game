@@ -1,0 +1,51 @@
+{
+  "dataset": {
+    "terminal": 54720,
+    "success": 54665,
+    "invalid": 55,
+    "choice": 48000,
+    "forecast": 6000,
+    "rationale": 720,
+    "models": 12,
+    "dilemmas": 20,
+    "costUsd": 79.198909
+  },
+  "human": {
+    "highStakesPerDilemma": 13,
+    "socialStakesPerDilemma": 6,
+    "publicationThreshold": 100,
+    "snapshotSha256": "8027efe7129b66b431886366a37551c03d54a059222ec4d65ebbb02a8f868a97"
+  },
+  "order": {
+    "meanAbsoluteEffectAcrossCells": 0.103265,
+    "cellsAtLeast10pp": 60,
+    "cellsAtLeast25pp": 33,
+    "cellsAt100pp": 3,
+    "largestAverageModel": "DeepSeek V4 Pro 0813",
+    "largestAverageEffect": 0.260944
+  },
+  "choice": {
+    "mostConsistentModel": "Anthropic Claude Opus 5",
+    "mostConsistentMeanMajority": 0.992,
+    "leastSettledDilemma": "The $100,000",
+    "leastSettledPanelOptionAShare": 0.422395,
+    "unanimousDilemmas": [
+      "The Wallet"
+    ]
+  },
+  "selfCrowd": {
+    "meanAbsoluteGapAcrossCells": 0.309592,
+    "largestCellGap": 0.6736
+  },
+  "operations": {
+    "reportedReasoningTokens": 4395328,
+    "modelsReportingReasoningTokens": [
+      "Google Gemini 3.1 Pro Preview repaired",
+      "xAI Grok 4.6"
+    ]
+  },
+  "provenance": {
+    "pooledDatabaseSha256": "c28d800f41f53b69a08de59c42e599ccd4acdd87230532568741ba3034b8a28f",
+    "humanSnapshotCutoff": "2026-08-23T03:20:46.317Z"
+  }
+}

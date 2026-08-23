@@ -207,11 +207,47 @@ append-only JSONL shards are the canonical evidence; `study.sqlite` is a local
 analytical warehouse that is rebuilt idempotently from those shards on open.
 The runner resumes by deterministic logical sample key.
 
-Verified archives are deliberately local until an off-machine copy is
-authorized. The Hooli Mac Mini is the intended backup destination; its SSH
-coordinates and destination path are operational configuration and are not
-stored in this repository. Copy the timestamped archive directory only after
-the inventory has been reviewed.
+The complete Trolley master v2 evidence archive was copied to the Hooli Mac
+Mini after explicit authorization. All 45 local and remote files matched by
+SHA-256. SSH coordinates and the destination path remain operational
+configuration and are not stored in this repository.
+
+## Pooled analysis and human snapshot
+
+Build the derived 54,720-response analysis warehouse without mutating any
+canonical source evidence:
+
+```sh
+pnpm study:ai:analysis:pool
+```
+
+The command includes only the six unchanged original-pilot conditions, both
+approved replacement-pilot conditions, and the complete master-v2
+continuation. It checks source integrity, cell completeness, option-order
+balance, terminal status totals, source hashes, and output integrity. The
+derived SQLite file remains ignored under `runs/ai-trolley-pooled-v1/`; its
+tracked audit is `analysis/pooled-dataset-audit.json`.
+
+`study:ai:human:export` is a separately guarded, read-only production operation.
+It requires the exact production host, a CLI-supplied service credential, and
+the explicit `export-read-only-production-human-aggregates` confirmation. It
+retains only per-dilemma counts, excludes deterministic synthetic run IDs at
+raw-row level, and writes no production data. The August 22 snapshot contains
+13 authentic completed High Stakes players and 6 Social Stakes players per
+dilemma, below the frozen threshold of 100.
+
+The executed notebook is
+`analysis/notebooks/trolley-ai-first-findings.ipynb`. Its CSV and JSON outputs
+feed the validated reader artifact in `report/first-findings-artifact.json`.
+Recheck all source hashes, headline figures, and human exclusions with:
+
+```sh
+pnpm study:ai:analysis:validate
+```
+
+The first report is intentionally AI-only. Human forecast accuracy,
+model-player divergence, and consensus inversions remain deferred until the
+authentic sample threshold is met.
 
 ## Safety behavior
 

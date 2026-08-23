@@ -1,0 +1,45 @@
+{
+  "validationVersion": 1,
+  "validatedAt": "2026-08-23T03:26:56.497294Z",
+  "status": "passed",
+  "checks": {
+    "pooledDatabaseSha256": "c28d800f41f53b69a08de59c42e599ccd4acdd87230532568741ba3034b8a28f",
+    "sourceDatabaseHashes": 3,
+    "sqliteIntegrity": "ok",
+    "order": {
+      "mean_effect": 0.10326452945543521,
+      "cells_10": 60,
+      "cells_25": 33,
+      "cells_100": 3,
+      "deepseek_mean": 0.2609444444444444
+    },
+    "choice": {
+      "inheritance_panel_a": 0.4223953098827471,
+      "inheritance_min": 0,
+      "inheritance_max": 1,
+      "wallet_min": 1,
+      "wallet_max": 1
+    },
+    "selfCrowd": {
+      "mean_gap": 0.30959153947102147,
+      "maximum_gap": 0.6736
+    },
+    "reportedReasoningTokens": 4395328,
+    "humanModes": [
+      {
+        "mode": "high_stakes",
+        "authenticCountPerDilemma": 13,
+        "dilemmas": 10,
+        "syntheticExcludedPerDilemma": 25
+      },
+      {
+        "mode": "social_stakes",
+        "authenticCountPerDilemma": 6,
+        "dilemmas": 10,
+        "syntheticExcludedPerDilemma": 25
+      }
+    ],
+    "artifactValidation": "passed through Data Analytics validate_artifact before render",
+    "artifactDatasetsReconciledToSourceSql": 5
+  }
+}

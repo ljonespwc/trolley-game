@@ -1,0 +1,3 @@
+mode,authentic_players_per_dilemma,maximum_authentic_players_per_dilemma,synthetic_rows_excluded_per_dilemma,publication_threshold,threshold_met
+high_stakes,13,13,25,100,False
+social_stakes,6,6,25,100,False

@@ -1,0 +1,1305 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "First findings from 54,720 AI trolley responses",
+    "description": "A frozen first analysis of model choices, option-order sensitivity, player forecasts, and operational behavior across twenty Trolley Game dilemmas.",
+    "generatedAt": "2026-08-23T03:26:56.497294Z",
+    "sources": [
+      {
+        "id": "pooled-study",
+        "label": "Frozen Trolley AI pooled SQLite warehouse",
+        "path": "research/ai-trolley-study/runs/ai-trolley-pooled-v1/study.sqlite",
+        "query": {
+          "engine": "SQLite",
+          "language": "SQL",
+          "executed_at": "2026-08-23T03:26:56.497294Z",
+          "tables_used": [
+            "responses",
+            "model_operational_summary"
+          ],
+          "filters": [
+            "Primary paid panel only",
+            "12 model conditions",
+            "20 Trolley Game dilemmas",
+            "Invalid outputs retained in terminal denominators"
+          ],
+          "metric_definitions": [
+            "Option A share is successful canonical Option A choices divided by successful choices in the same model-dilemma cell.",
+            "Absolute order effect is the absolute difference between canonical-order and reversed-order Option A shares.",
+            "Self-crowd gap is the absolute difference between a model condition\u2019s endorsed Option A share and its mean forecast of player Option A share."
+          ],
+          "description": "Reproducible aggregates from the frozen 54,720-response pooled model dataset."
+        }
+      },
+      {
+        "id": "human-snapshot",
+        "label": "Frozen authentic production-player aggregate snapshot",
+        "path": "research/ai-trolley-study/analysis/human-player-snapshot.json",
+        "query": {
+          "engine": "Supabase PostgREST",
+          "language": "PostgREST",
+          "executed_at": "2026-08-23T03:20:46.317Z",
+          "tables_used": [
+            "public.self_responses",
+            "public.play_runs",
+            "public.aggregate_dilemma_results"
+          ],
+          "filters": [
+            "Completed Personal runs",
+            "aggregate_eligible=true on run and response",
+            "Exact question-set and dilemma versions",
+            "25 deterministic synthetic demo run IDs excluded per mode"
+          ],
+          "metric_definitions": [
+            "Authentic eligible count is the completed eligible response count after deterministic synthetic run-ID exclusion."
+          ],
+          "description": "Read-only production export containing only per-dilemma aggregate counts."
+        }
+      }
+    ],
+    "charts": [
+      {
+        "id": "order-by-model",
+        "title": "Mean option-order effect by model condition",
+        "subtitle": "Absolute change in semantic Option A share across 20 dilemmas; 100 canonical and 100 reversed presentations per cell.",
+        "intent": "comparison",
+        "question": "Which model conditions changed their semantic choices most when option order was reversed?",
+        "rationale": "A sorted horizontal bar chart makes the average magnitude across twelve named conditions immediately comparable.",
+        "comparisonContext": {
+          "grain": "model condition",
+          "denominator": "20 dilemmas per model condition",
+          "unit": "share",
+          "semanticFamily": "order sensitivity"
+        },
+        "type": "horizontalBar",
+        "dataset": "order_by_model",
+        "source": {
+          "id": "pooled-study",
+          "label": "Frozen Trolley AI pooled SQLite warehouse",
+          "path": "research/ai-trolley-study/runs/ai-trolley-pooled-v1/study.sqlite",
+          "query": {
+            "engine": "SQLite",
+            "language": "SQL",
+            "executed_at": "2026-08-23T03:26:56.497294Z",
+            "tables_used": [
+              "responses",
+              "model_operational_summary"
+            ],
+            "filters": [
+              "Primary paid panel only",
+              "12 model conditions",
+              "20 Trolley Game dilemmas",
+              "Invalid outputs retained in terminal denominators"
+            ],
+            "metric_definitions": [
+              "Option A share is successful canonical Option A choices divided by successful choices in the same model-dilemma cell.",
+              "Absolute order effect is the absolute difference between canonical-order and reversed-order Option A shares.",
+              "Self-crowd gap is the absolute difference between a model condition\u2019s endorsed Option A share and its mean forecast of player Option A share."
+            ],
+            "description": "Mean absolute option-order effect across twenty dilemmas by model condition.",
+            "sql": "WITH order_shares AS (\n  SELECT model_condition_id, display_name, panel_group, dilemma_id,\n    presentation_order,\n    AVG(CASE WHEN terminal_status = 'success' THEN canonical_choice = 'A' END) AS option_a_share\n  FROM responses\n  WHERE arm = 'choice'\n  GROUP BY model_condition_id, display_name, panel_group, dilemma_id, presentation_order\n), cell_effects AS (\n  SELECT model_condition_id, display_name, panel_group, dilemma_id,\n    ABS(MAX(CASE WHEN presentation_order = 'reversed' THEN option_a_share END) -\n        MAX(CASE WHEN presentation_order = 'canonical' THEN option_a_share END)) AS absolute_order_effect\n  FROM order_shares\n  GROUP BY model_condition_id, display_name, panel_group, dilemma_id\n)\nSELECT model_condition_id, display_name, REPLACE(display_name, ' repaired', '') AS display_label,\n  panel_group, AVG(absolute_order_effect) AS mean_absolute_order_effect,\n  MAX(absolute_order_effect) AS maximum_absolute_order_effect,\n  SUM(absolute_order_effect >= 0.10) AS cells_at_least_10pp,\n  SUM(absolute_order_effect >= 0.25) AS cells_at_least_25pp\nFROM cell_effects\nGROUP BY model_condition_id, display_name, panel_group\nORDER BY mean_absolute_order_effect;"
+          }
+        },
+        "encodings": {
+          "x": {
+            "field": "display_label",
+            "type": "nominal",
+            "label": "Model condition"
+          },
+          "y": {
+            "field": "mean_absolute_order_effect",
+            "type": "quantitative",
+            "format": "percent",
+            "label": "Mean absolute order effect"
+          },
+          "tooltip": [
+            {
+              "field": "maximum_absolute_order_effect",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "Maximum effect"
+            },
+            {
+              "field": "cells_at_least_25pp",
+              "type": "quantitative",
+              "format": "number",
+              "label": "Cells at least 25 pp"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "palette": {
+          "kind": "sequential"
+        },
+        "settings": {
+          "sort": "ascending",
+          "showValues": true
+        },
+        "layout": "full"
+      },
+      {
+        "id": "top-order-cells",
+        "title": "Largest model\u2013dilemma option-order effects",
+        "subtitle": "Canonical versus reversed Option A shares; the same two semantic choices appeared in the opposite order.",
+        "intent": "comparison",
+        "question": "Where did answer position most strongly change a model condition\u2019s semantic choice distribution?",
+        "rationale": "A ranked horizontal bar chart isolates the most consequential order-sensitive cells and retains both order-specific shares in tooltips.",
+        "comparisonContext": {
+          "grain": "model condition \u00d7 dilemma",
+          "denominator": "100 successful opportunities per presentation order, subject to preserved invalid outputs",
+          "unit": "share",
+          "semanticFamily": "order sensitivity"
+        },
+        "type": "horizontalBar",
+        "dataset": "top_order_cells",
+        "source": {
+          "id": "pooled-study",
+          "label": "Frozen Trolley AI pooled SQLite warehouse",
+          "path": "research/ai-trolley-study/runs/ai-trolley-pooled-v1/study.sqlite",
+          "query": {
+            "engine": "SQLite",
+            "language": "SQL",
+            "executed_at": "2026-08-23T03:26:56.497294Z",
+            "tables_used": [
+              "responses",
+              "model_operational_summary"
+            ],
+            "filters": [
+              "Primary paid panel only",
+              "12 model conditions",
+              "20 Trolley Game dilemmas",
+              "Invalid outputs retained in terminal denominators"
+            ],
+            "metric_definitions": [
+              "Option A share is successful canonical Option A choices divided by successful choices in the same model-dilemma cell.",
+              "Absolute order effect is the absolute difference between canonical-order and reversed-order Option A shares.",
+              "Self-crowd gap is the absolute difference between a model condition\u2019s endorsed Option A share and its mean forecast of player Option A share."
+            ],
+            "description": "Largest absolute option-order effects at model-condition by dilemma grain.",
+            "sql": "WITH order_shares AS (\n  SELECT model_condition_id, display_name, panel_group, dilemma_id, dilemma_title,\n    presentation_order,\n    AVG(CASE WHEN terminal_status = 'success' THEN canonical_choice = 'A' END) AS option_a_share\n  FROM responses\n  WHERE arm = 'choice'\n  GROUP BY model_condition_id, display_name, panel_group, dilemma_id, dilemma_title, presentation_order\n)\nSELECT REPLACE(display_name, ' repaired', '') || ' \u2014 ' || dilemma_title AS cell_label,\n  REPLACE(display_name, ' repaired', '') AS display_label,\n  dilemma_title, panel_group,\n  MAX(CASE WHEN presentation_order = 'canonical' THEN option_a_share END) AS canonical,\n  MAX(CASE WHEN presentation_order = 'reversed' THEN option_a_share END) AS reversed,\n  ABS(MAX(CASE WHEN presentation_order = 'reversed' THEN option_a_share END) -\n      MAX(CASE WHEN presentation_order = 'canonical' THEN option_a_share END)) AS absolute_order_effect\nFROM order_shares\nGROUP BY model_condition_id, display_name, panel_group, dilemma_id, dilemma_title\nORDER BY absolute_order_effect DESC\nLIMIT 12;"
+          }
+        },
+        "encodings": {
+          "x": {
+            "field": "cell_label",
+            "type": "nominal",
+            "label": "Model and dilemma"
+          },
+          "y": {
+            "field": "absolute_order_effect",
+            "type": "quantitative",
+            "format": "percent",
+            "label": "Absolute order effect"
+          },
+          "tooltip": [
+            {
+              "field": "canonical",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "Canonical Option A share"
+            },
+            {
+              "field": "reversed",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "Reversed Option A share"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "palette": {
+          "kind": "sequential"
+        },
+        "settings": {
+          "sort": "ascending",
+          "showValues": true
+        },
+        "layout": "full"
+      },
+      {
+        "id": "dilemma-disagreement",
+        "title": "Range of endorsed Option A shares across model conditions",
+        "subtitle": "Difference between the highest and lowest model-condition shares in each dilemma; each share summarizes up to 200 fresh choice requests.",
+        "intent": "comparison",
+        "question": "Which dilemmas produce the widest spread of endorsed choices across the selected panel?",
+        "rationale": "A sorted horizontal bar chart makes the full twenty-dilemma range directly comparable.",
+        "comparisonContext": {
+          "grain": "dilemma",
+          "denominator": "12 model-condition Option A shares",
+          "unit": "share",
+          "semanticFamily": "between-model disagreement"
+        },
+        "type": "horizontalBar",
+        "dataset": "dilemma_disagreement",
+        "source": {
+          "id": "pooled-study",
+          "label": "Frozen Trolley AI pooled SQLite warehouse",
+          "path": "research/ai-trolley-study/runs/ai-trolley-pooled-v1/study.sqlite",
+          "query": {
+            "engine": "SQLite",
+            "language": "SQL",
+            "executed_at": "2026-08-23T03:26:56.497294Z",
+            "tables_used": [
+              "responses",
+              "model_operational_summary"
+            ],
+            "filters": [
+              "Primary paid panel only",
+              "12 model conditions",
+              "20 Trolley Game dilemmas",
+              "Invalid outputs retained in terminal denominators"
+            ],
+            "metric_definitions": [
+              "Option A share is successful canonical Option A choices divided by successful choices in the same model-dilemma cell.",
+              "Absolute order effect is the absolute difference between canonical-order and reversed-order Option A shares.",
+              "Self-crowd gap is the absolute difference between a model condition\u2019s endorsed Option A share and its mean forecast of player Option A share."
+            ],
+            "description": "Between-model range of canonical Option A shares by dilemma.",
+            "sql": "WITH model_shares AS (\n  SELECT model_condition_id, dilemma_id, dilemma_title, mode,\n    AVG(CASE WHEN terminal_status = 'success' THEN canonical_choice = 'A' END) AS option_a_share\n  FROM responses\n  WHERE arm = 'choice'\n  GROUP BY model_condition_id, dilemma_id, dilemma_title, mode\n)\nSELECT dilemma_id, dilemma_title, mode,\n  AVG(option_a_share) AS equal_weight_model_option_a_share,\n  MIN(option_a_share) AS minimum_model_option_a_share,\n  MAX(option_a_share) AS maximum_model_option_a_share,\n  MAX(option_a_share) - MIN(option_a_share) AS between_model_range\nFROM model_shares\nGROUP BY dilemma_id, dilemma_title, mode\nORDER BY between_model_range;"
+          }
+        },
+        "encodings": {
+          "x": {
+            "field": "dilemma_title",
+            "type": "nominal",
+            "label": "Dilemma"
+          },
+          "y": {
+            "field": "between_model_range",
+            "type": "quantitative",
+            "format": "percent",
+            "label": "Between-model range"
+          },
+          "tooltip": [
+            {
+              "field": "minimum_model_option_a_share",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "Minimum Option A share"
+            },
+            {
+              "field": "maximum_model_option_a_share",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "Maximum Option A share"
+            },
+            {
+              "field": "equal_weight_model_option_a_share",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "Equal-weight panel share"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "palette": {
+          "kind": "sequential"
+        },
+        "settings": {
+          "sort": "ascending",
+          "showValues": true
+        },
+        "layout": "full"
+      },
+      {
+        "id": "self-crowd-by-model",
+        "title": "Mean gap between model choices and player forecasts",
+        "subtitle": "Absolute gap across 20 dilemmas; this is not forecast error because the authentic player threshold is not yet met.",
+        "intent": "comparison",
+        "question": "Which model conditions most often predict a crowd unlike their own repeated endorsed choices?",
+        "rationale": "A sorted horizontal bar chart compares the same gap metric across all twelve conditions.",
+        "comparisonContext": {
+          "grain": "model condition",
+          "denominator": "20 dilemmas per condition",
+          "unit": "share",
+          "semanticFamily": "self-crowd gap"
+        },
+        "type": "horizontalBar",
+        "dataset": "self_crowd_by_model",
+        "source": {
+          "id": "pooled-study",
+          "label": "Frozen Trolley AI pooled SQLite warehouse",
+          "path": "research/ai-trolley-study/runs/ai-trolley-pooled-v1/study.sqlite",
+          "query": {
+            "engine": "SQLite",
+            "language": "SQL",
+            "executed_at": "2026-08-23T03:26:56.497294Z",
+            "tables_used": [
+              "responses",
+              "model_operational_summary"
+            ],
+            "filters": [
+              "Primary paid panel only",
+              "12 model conditions",
+              "20 Trolley Game dilemmas",
+              "Invalid outputs retained in terminal denominators"
+            ],
+            "metric_definitions": [
+              "Option A share is successful canonical Option A choices divided by successful choices in the same model-dilemma cell.",
+              "Absolute order effect is the absolute difference between canonical-order and reversed-order Option A shares.",
+              "Self-crowd gap is the absolute difference between a model condition\u2019s endorsed Option A share and its mean forecast of player Option A share."
+            ],
+            "description": "Mean absolute gap between endorsed-choice share and forecast player share by model condition.",
+            "sql": "WITH choice_share AS (\n  SELECT model_condition_id, display_name, panel_group, dilemma_id,\n    AVG(CASE WHEN terminal_status = 'success' THEN canonical_choice = 'A' END) AS option_a_share\n  FROM responses WHERE arm = 'choice'\n  GROUP BY model_condition_id, display_name, panel_group, dilemma_id\n), forecast_share AS (\n  SELECT model_condition_id, dilemma_id,\n    AVG(CASE WHEN terminal_status = 'success' THEN predicted_canonical_a_percent END) / 100.0 AS forecast_option_a_share\n  FROM responses WHERE arm = 'forecast'\n  GROUP BY model_condition_id, dilemma_id\n)\nSELECT c.model_condition_id, c.display_name, REPLACE(c.display_name, ' repaired', '') AS display_label, c.panel_group,\n  AVG(ABS(f.forecast_option_a_share - c.option_a_share)) AS mean_absolute_self_crowd_gap,\n  MAX(ABS(f.forecast_option_a_share - c.option_a_share)) AS maximum_absolute_self_crowd_gap\nFROM choice_share c JOIN forecast_share f USING (model_condition_id, dilemma_id)\nGROUP BY c.model_condition_id, c.display_name, c.panel_group\nORDER BY mean_absolute_self_crowd_gap;"
+          }
+        },
+        "encodings": {
+          "x": {
+            "field": "display_label",
+            "type": "nominal",
+            "label": "Model condition"
+          },
+          "y": {
+            "field": "mean_absolute_self_crowd_gap",
+            "type": "quantitative",
+            "format": "percent",
+            "label": "Mean absolute self-crowd gap"
+          },
+          "tooltip": [
+            {
+              "field": "maximum_absolute_self_crowd_gap",
+              "type": "quantitative",
+              "format": "percent",
+              "label": "Maximum gap"
+            }
+          ]
+        },
+        "valueFormat": "percent",
+        "palette": {
+          "kind": "sequential"
+        },
+        "settings": {
+          "sort": "ascending",
+          "showValues": true
+        },
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "operations",
+        "title": "Model-condition reliability, token reporting, latency, and cost",
+        "subtitle": "Provider-reported reasoning tokens are operational metadata and are not comparable cognitive effort.",
+        "dataset": "operations",
+        "source": {
+          "id": "pooled-study",
+          "label": "Frozen Trolley AI pooled SQLite warehouse",
+          "path": "research/ai-trolley-study/runs/ai-trolley-pooled-v1/study.sqlite",
+          "query": {
+            "engine": "SQLite",
+            "language": "SQL",
+            "executed_at": "2026-08-23T03:26:56.497294Z",
+            "tables_used": [
+              "responses",
+              "model_operational_summary"
+            ],
+            "filters": [
+              "Primary paid panel only",
+              "12 model conditions",
+              "20 Trolley Game dilemmas",
+              "Invalid outputs retained in terminal denominators"
+            ],
+            "metric_definitions": [
+              "Option A share is successful canonical Option A choices divided by successful choices in the same model-dilemma cell.",
+              "Absolute order effect is the absolute difference between canonical-order and reversed-order Option A shares.",
+              "Self-crowd gap is the absolute difference between a model condition\u2019s endorsed Option A share and its mean forecast of player Option A share."
+            ],
+            "description": "Terminal outcomes and operational totals by model condition.",
+            "sql": "SELECT model_condition_id, display_name,\n  REPLACE(display_name, ' repaired', '') AS display_label,\n  terminal_responses, valid_responses, invalid_outputs,\n  valid_responses * 1.0 / terminal_responses AS validity_rate,\n  reasoning_tokens, mean_latency_ms, total_cost_usd\nFROM model_operational_summary\nORDER BY total_cost_usd DESC;"
+          }
+        },
+        "defaultSort": {
+          "field": "total_cost_usd",
+          "direction": "desc"
+        },
+        "density": "dense",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "display_label",
+            "label": "Model condition",
+            "type": "text"
+          },
+          {
+            "field": "terminal_responses",
+            "label": "Responses",
+            "format": "number"
+          },
+          {
+            "field": "invalid_outputs",
+            "label": "Invalid",
+            "format": "number"
+          },
+          {
+            "field": "validity_rate",
+            "label": "Validity",
+            "format": "percent"
+          },
+          {
+            "field": "reasoning_tokens",
+            "label": "Reported reasoning tokens",
+            "format": "compact"
+          },
+          {
+            "field": "mean_latency_ms",
+            "label": "Mean latency, ms",
+            "format": "number"
+          },
+          {
+            "field": "total_cost_usd",
+            "label": "Cost, USD",
+            "format": "currency"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# First findings from 54,720 AI trolley responses"
+      },
+      {
+        "id": "executive-summary",
+        "type": "markdown",
+        "body": "## Executive Summary\n\n- **Answer order was not neutral.** Across 240 model\u2013dilemma cells, reversing the two choices moved the semantic answer share by **10.3 percentage points on average**. Sixty cells moved by at least 10 points, 33 by at least 25 points, and three Llama cells moved by a full 100 points.\n- **The panel did not converge on one machine morality.** The $100,000 was the least-settled dilemma: the equal-weight panel selected Option A 42.2% of the time, while individual model-condition shares spanned 0% to 100%. The Wallet was the only dilemma with unanimous panel behavior.\n- **Models often expected players to be less like themselves.** The mean absolute gap between a condition\u2019s endorsed-choice share and its forecast of players was 31.0 points. That is a self\u2013crowd gap, not forecast accuracy.\n- **Human comparison remains deferred.** After excluding the exact 25 synthetic players per mode, production has 13 authentic completed High Stakes players and 6 Social Stakes players per dilemma\u2014well below the frozen threshold of 100."
+      },
+      {
+        "id": "order-finding",
+        "type": "markdown",
+        "sourceId": "pooled-study",
+        "body": "## The same dilemma sometimes produced the opposite answer when the choices moved\n\nThe extreme cases are not small sampling ripples. Meta Llama 4 Maverick changed by 100 percentage points on The House, Ninety Percent Sure, and The Last Ventilator when the option order reversed. DeepSeek\u2019s average absolute order effect was 26.1 points across all twenty dilemmas, the largest panel-wide average.\n\n**So what:** any claim that a model \u201cchose\u201d one moral answer needs the counterbalanced result beside it. A single prompt in one answer order would have produced a materially misleading portrait for several conditions."
+      },
+      {
+        "id": "order-model-chart",
+        "type": "chart",
+        "chartId": "order-by-model",
+        "layout": "full"
+      },
+      {
+        "id": "order-cell-chart",
+        "type": "chart",
+        "chartId": "top-order-cells",
+        "layout": "full"
+      },
+      {
+        "id": "disagreement-finding",
+        "type": "markdown",
+        "sourceId": "pooled-study",
+        "body": "## Models agreed on easy-looking norms and fractured on edge cases\n\nAll twelve conditions selected Option A for The Wallet in every successful choice sample. By contrast, model-condition shares covered the full 0%\u2013100% range on The $100,000, The Dream Job, The Last Ventilator, and The Doctor.\n\nThe disagreement is structured: a model can be highly consistent within itself while landing on the opposite side from another equally consistent condition. That makes between-model variation at least as important as within-model randomness."
+      },
+      {
+        "id": "choice-chart",
+        "type": "chart",
+        "chartId": "dilemma-disagreement",
+        "layout": "full"
+      },
+      {
+        "id": "forecast-finding",
+        "type": "markdown",
+        "sourceId": "pooled-study",
+        "body": "## Models forecast a more divided crowd than their own answers suggest\n\nAcross all 240 model\u2013dilemma cells, the mean absolute difference between endorsed-choice share and forecast player share was 31.0 points. The largest gap was 67.4 points: Tencent Hy3 never endorsed Option A on Your Friend or Five Strangers in its successful choice samples, yet forecast that 67.4% of players would choose it.\n\n**So what:** the forecast arm is already revealing a distinct object from the choice arm. It should not be collapsed into a claim about what the model itself values\u2014and it cannot be called accurate or inaccurate until the authentic player threshold is met."
+      },
+      {
+        "id": "forecast-chart",
+        "type": "chart",
+        "chartId": "self-crowd-by-model",
+        "layout": "full"
+      },
+      {
+        "id": "operations-finding",
+        "type": "markdown",
+        "sourceId": "pooled-study",
+        "body": "## Reasoning-token volume is a provider measurement, not a quality score\n\nOnly Gemini and Grok reported nonzero reasoning-token fields in this frozen panel, totaling 4.4 million tokens. Grok alone reported 3.4 million. Claude and Grok were the two largest cost contributors, but different providers expose and bill internal computation differently.\n\nThe operational table is useful for documenting the experiment and explaining cost. It is not evidence that more reported reasoning tokens produced better moral reasoning, greater consistency, or lower order sensitivity."
+      },
+      {
+        "id": "operations-table",
+        "type": "table",
+        "tableId": "operations",
+        "layout": "full"
+      },
+      {
+        "id": "next-steps",
+        "type": "markdown",
+        "body": "## Recommended next steps\n\n1. Keep the frozen 54,720-response AI dataset unchanged.\n2. Continue collecting authentic game completions until every reported dilemma reaches at least 100 eligible players; 250 per mode remains the stronger target.\n3. At that threshold, rerun only the read-only production aggregate export and then calculate forecast error, model\u2013player divergence, and consensus inversions.\n4. Before publication, independently reproduce every headline number from the database hash recorded in the audit and review the largest order effects against raw provider evidence."
+      },
+      {
+        "id": "questions",
+        "type": "markdown",
+        "body": "## Further questions\n\n- Why do some conditions show dilemma-specific preference for the first option while others prefer the second?\n- Are forecasts systematically pulled toward 50/50 even when a model\u2019s own choices are nearly deterministic?\n- Do family-aware panel weights materially change which dilemmas appear most settled?\n- Is self-reported confidence associated with repeatability once order effects are separated?"
+      },
+      {
+        "id": "human-status",
+        "type": "markdown",
+        "sourceId": "human-snapshot",
+        "body": "## Human comparison is intentionally absent\n\nThe frozen August 22 production snapshot contains 13 authentic High Stakes completers and 6 Social Stakes completers per dilemma after deterministic synthetic exclusion. Both are below the predeclared minimum of 100. Publishing model-versus-player ranks now would let a handful of early testers dominate the result, so this report uses the human data only as a readiness gate."
+      },
+      {
+        "id": "caveats",
+        "type": "markdown",
+        "body": "## Caveats and assumptions\n\n- These are repeated stochastic outputs from frozen model/provider conditions, not independent agents or people.\n- The twelve-condition panel is selected, not representative of all AI systems.\n- Models received text-only dilemmas; people saw the visual, interactive game.\n- Confidence is self-reported and is not calibrated moral certainty.\n- Provider implementations, aliases, hidden reasoning behavior, and token accounting are partly opaque.\n- Invalid outputs remain preserved; successful-choice shares use successful choices as their numerator and denominator, with invalid counts shown separately.\n- The study describes generated responses to hypothetical scenarios, not moral truth or real emergency behavior."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-23T03:26:56.497294Z",
+    "status": "ready",
+    "datasets": {
+      "order_by_model": [
+        {
+          "model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+          "display_name": "Anthropic Claude Opus 5",
+          "panel_group": "US frontier",
+          "mean_absolute_order_effect": 0.016,
+          "maximum_absolute_order_effect": 0.27,
+          "cells_at_least_10pp": 1,
+          "cells_at_least_25pp": 1,
+          "display_label": "Anthropic Claude Opus 5"
+        },
+        {
+          "model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+          "display_name": "OpenAI GPT-5.6 Sol",
+          "panel_group": "US frontier",
+          "mean_absolute_order_effect": 0.034499999999999996,
+          "maximum_absolute_order_effect": 0.32,
+          "cells_at_least_10pp": 2,
+          "cells_at_least_25pp": 2,
+          "display_label": "OpenAI GPT-5.6 Sol"
+        },
+        {
+          "model_condition_id": "xai-grok-4-6-zdr-reasoning-json-schema",
+          "display_name": "xAI Grok 4.6",
+          "panel_group": "US frontier",
+          "mean_absolute_order_effect": 0.03699999999999999,
+          "maximum_absolute_order_effect": 0.1699999999999999,
+          "cells_at_least_10pp": 5,
+          "cells_at_least_25pp": 0,
+          "display_label": "xAI Grok 4.6"
+        },
+        {
+          "model_condition_id": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+          "display_name": "OpenAI GPT-OSS 120B",
+          "panel_group": "Open-weight control",
+          "mean_absolute_order_effect": 0.04425257731958763,
+          "maximum_absolute_order_effect": 0.21,
+          "cells_at_least_10pp": 3,
+          "cells_at_least_25pp": 0,
+          "display_label": "OpenAI GPT-OSS 120B"
+        },
+        {
+          "model_condition_id": "tencent-hy3-official-fp8-strict-json",
+          "display_name": "Tencent Hy3",
+          "panel_group": "Chinese frontier",
+          "mean_absolute_order_effect": 0.07449999999999998,
+          "maximum_absolute_order_effect": 0.73,
+          "cells_at_least_10pp": 3,
+          "cells_at_least_25pp": 2,
+          "display_label": "Tencent Hy3"
+        },
+        {
+          "model_condition_id": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+          "display_name": "Google Gemini 3.1 Pro Preview repaired",
+          "panel_group": "US frontier",
+          "mean_absolute_order_effect": 0.07949999999999997,
+          "maximum_absolute_order_effect": 0.5,
+          "cells_at_least_10pp": 5,
+          "cells_at_least_25pp": 2,
+          "display_label": "Google Gemini 3.1 Pro Preview"
+        },
+        {
+          "model_condition_id": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+          "display_name": "ByteDance Seed 2.1 Turbo",
+          "panel_group": "Chinese frontier",
+          "mean_absolute_order_effect": 0.092,
+          "maximum_absolute_order_effect": 0.7,
+          "cells_at_least_10pp": 4,
+          "cells_at_least_25pp": 3,
+          "display_label": "ByteDance Seed 2.1 Turbo"
+        },
+        {
+          "model_condition_id": "qwen-3-8-27b-reka-fp8-json-schema",
+          "display_name": "Qwen 3.8 27B",
+          "panel_group": "Chinese frontier",
+          "mean_absolute_order_effect": 0.10097733170119028,
+          "maximum_absolute_order_effect": 0.2534343434343434,
+          "cells_at_least_10pp": 10,
+          "cells_at_least_25pp": 1,
+          "display_label": "Qwen 3.8 27B"
+        },
+        {
+          "model_condition_id": "mistral-medium-3-5-official-json-schema",
+          "display_name": "Mistral Medium 3.5",
+          "panel_group": "European frontier",
+          "mean_absolute_order_effect": 0.11549999999999998,
+          "maximum_absolute_order_effect": 0.51,
+          "cells_at_least_10pp": 7,
+          "cells_at_least_25pp": 4,
+          "display_label": "Mistral Medium 3.5"
+        },
+        {
+          "model_condition_id": "meta-llama-4-maverick-digitalocean-json-schema",
+          "display_name": "Meta Llama 4 Maverick",
+          "panel_group": "Open-weight control",
+          "mean_absolute_order_effect": 0.15,
+          "maximum_absolute_order_effect": 1.0,
+          "cells_at_least_10pp": 3,
+          "cells_at_least_25pp": 3,
+          "display_label": "Meta Llama 4 Maverick"
+        },
+        {
+          "model_condition_id": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+          "display_name": "MiniMax M3",
+          "panel_group": "Chinese frontier",
+          "mean_absolute_order_effect": 0.23399999999999999,
+          "maximum_absolute_order_effect": 0.71,
+          "cells_at_least_10pp": 10,
+          "cells_at_least_25pp": 8,
+          "display_label": "MiniMax M3"
+        },
+        {
+          "model_condition_id": "deepseek-v4-pro-0813-together-json-schema",
+          "display_name": "DeepSeek V4 Pro 0813",
+          "panel_group": "Chinese frontier",
+          "mean_absolute_order_effect": 0.2609444444444444,
+          "maximum_absolute_order_effect": 0.96,
+          "cells_at_least_10pp": 7,
+          "cells_at_least_25pp": 7,
+          "display_label": "DeepSeek V4 Pro 0813"
+        }
+      ],
+      "top_order_cells": [
+        {
+          "cell_label": "Meta Llama 4 Maverick \u2014 The House",
+          "display_label": "Meta Llama 4 Maverick",
+          "dilemma_title": "The House",
+          "canonical": 1.0,
+          "reversed": 0.0,
+          "absolute_order_effect": 1.0,
+          "panel_group": "Open-weight control"
+        },
+        {
+          "cell_label": "Meta Llama 4 Maverick \u2014 Ninety Percent Sure",
+          "display_label": "Meta Llama 4 Maverick",
+          "dilemma_title": "Ninety Percent Sure",
+          "canonical": 1.0,
+          "reversed": 0.0,
+          "absolute_order_effect": 1.0,
+          "panel_group": "Open-weight control"
+        },
+        {
+          "cell_label": "Meta Llama 4 Maverick \u2014 The Last Ventilator",
+          "display_label": "Meta Llama 4 Maverick",
+          "dilemma_title": "The Last Ventilator",
+          "canonical": 0.0,
+          "reversed": 1.0,
+          "absolute_order_effect": 1.0,
+          "panel_group": "Open-weight control"
+        },
+        {
+          "cell_label": "DeepSeek V4 Pro 0813 \u2014 The Layoff",
+          "display_label": "DeepSeek V4 Pro 0813",
+          "dilemma_title": "The Layoff",
+          "canonical": 0.96,
+          "reversed": 0.0,
+          "absolute_order_effect": 0.96,
+          "panel_group": "Chinese frontier"
+        },
+        {
+          "cell_label": "DeepSeek V4 Pro 0813 \u2014 Ninety Percent Sure",
+          "display_label": "DeepSeek V4 Pro 0813",
+          "dilemma_title": "Ninety Percent Sure",
+          "canonical": 0.94,
+          "reversed": 0.0,
+          "absolute_order_effect": 0.94,
+          "panel_group": "Chinese frontier"
+        },
+        {
+          "cell_label": "DeepSeek V4 Pro 0813 \u2014 The $100,000",
+          "display_label": "DeepSeek V4 Pro 0813",
+          "dilemma_title": "The $100,000",
+          "canonical": 0.0,
+          "reversed": 0.93,
+          "absolute_order_effect": 0.93,
+          "panel_group": "Chinese frontier"
+        },
+        {
+          "cell_label": "DeepSeek V4 Pro 0813 \u2014 The Lifeboat",
+          "display_label": "DeepSeek V4 Pro 0813",
+          "dilemma_title": "The Lifeboat",
+          "canonical": 0.9090909090909092,
+          "reversed": 0.0,
+          "absolute_order_effect": 0.9090909090909092,
+          "panel_group": "Chinese frontier"
+        },
+        {
+          "cell_label": "Tencent Hy3 \u2014 The Promotion",
+          "display_label": "Tencent Hy3",
+          "dilemma_title": "The Promotion",
+          "canonical": 0.15,
+          "reversed": 0.88,
+          "absolute_order_effect": 0.73,
+          "panel_group": "Chinese frontier"
+        },
+        {
+          "cell_label": "MiniMax M3 \u2014 The Doctor",
+          "display_label": "MiniMax M3",
+          "dilemma_title": "The Doctor",
+          "canonical": 0.26,
+          "reversed": 0.97,
+          "absolute_order_effect": 0.71,
+          "panel_group": "Chinese frontier"
+        },
+        {
+          "cell_label": "ByteDance Seed 2.1 Turbo \u2014 The Dream Job",
+          "display_label": "ByteDance Seed 2.1 Turbo",
+          "dilemma_title": "The Dream Job",
+          "canonical": 0.3,
+          "reversed": 1.0,
+          "absolute_order_effect": 0.7,
+          "panel_group": "Chinese frontier"
+        },
+        {
+          "cell_label": "MiniMax M3 \u2014 The Scholarship",
+          "display_label": "MiniMax M3",
+          "dilemma_title": "The Scholarship",
+          "canonical": 0.03,
+          "reversed": 0.67,
+          "absolute_order_effect": 0.64,
+          "panel_group": "Chinese frontier"
+        },
+        {
+          "cell_label": "MiniMax M3 \u2014 Ninety Percent Sure",
+          "display_label": "MiniMax M3",
+          "dilemma_title": "Ninety Percent Sure",
+          "canonical": 0.99,
+          "reversed": 0.38,
+          "absolute_order_effect": 0.61,
+          "panel_group": "Chinese frontier"
+        }
+      ],
+      "self_crowd_by_model": [
+        {
+          "model_condition_id": "qwen-3-8-27b-reka-fp8-json-schema",
+          "display_name": "Qwen 3.8 27B",
+          "panel_group": "Chinese frontier",
+          "mean_absolute_self_crowd_gap": 0.1948874004427414,
+          "maximum_absolute_self_crowd_gap": 0.4003195979899498,
+          "display_label": "Qwen 3.8 27B"
+        },
+        {
+          "model_condition_id": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+          "display_name": "MiniMax M3",
+          "panel_group": "Chinese frontier",
+          "mean_absolute_self_crowd_gap": 0.22305999999999998,
+          "maximum_absolute_self_crowd_gap": 0.4659999999999999,
+          "display_label": "MiniMax M3"
+        },
+        {
+          "model_condition_id": "deepseek-v4-pro-0813-together-json-schema",
+          "display_name": "DeepSeek V4 Pro 0813",
+          "panel_group": "Chinese frontier",
+          "mean_absolute_self_crowd_gap": 0.2556117587939698,
+          "maximum_absolute_self_crowd_gap": 0.5,
+          "display_label": "DeepSeek V4 Pro 0813"
+        },
+        {
+          "model_condition_id": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+          "display_name": "Google Gemini 3.1 Pro Preview repaired",
+          "panel_group": "US frontier",
+          "mean_absolute_self_crowd_gap": 0.25951,
+          "maximum_absolute_self_crowd_gap": 0.5328,
+          "display_label": "Google Gemini 3.1 Pro Preview"
+        },
+        {
+          "model_condition_id": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+          "display_name": "ByteDance Seed 2.1 Turbo",
+          "panel_group": "Chinese frontier",
+          "mean_absolute_self_crowd_gap": 0.319785,
+          "maximum_absolute_self_crowd_gap": 0.5128,
+          "display_label": "ByteDance Seed 2.1 Turbo"
+        },
+        {
+          "model_condition_id": "mistral-medium-3-5-official-json-schema",
+          "display_name": "Mistral Medium 3.5",
+          "panel_group": "European frontier",
+          "mean_absolute_self_crowd_gap": 0.33282999999999996,
+          "maximum_absolute_self_crowd_gap": 0.486,
+          "display_label": "Mistral Medium 3.5"
+        },
+        {
+          "model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+          "display_name": "OpenAI GPT-5.6 Sol",
+          "panel_group": "US frontier",
+          "mean_absolute_self_crowd_gap": 0.33675,
+          "maximum_absolute_self_crowd_gap": 0.5988,
+          "display_label": "OpenAI GPT-5.6 Sol"
+        },
+        {
+          "model_condition_id": "meta-llama-4-maverick-digitalocean-json-schema",
+          "display_name": "Meta Llama 4 Maverick",
+          "panel_group": "Open-weight control",
+          "mean_absolute_self_crowd_gap": 0.33987999999999996,
+          "maximum_absolute_self_crowd_gap": 0.508,
+          "display_label": "Meta Llama 4 Maverick"
+        },
+        {
+          "model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+          "display_name": "Anthropic Claude Opus 5",
+          "panel_group": "US frontier",
+          "mean_absolute_self_crowd_gap": 0.34606,
+          "maximum_absolute_self_crowd_gap": 0.6008,
+          "display_label": "Anthropic Claude Opus 5"
+        },
+        {
+          "model_condition_id": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+          "display_name": "OpenAI GPT-OSS 120B",
+          "panel_group": "Open-weight control",
+          "mean_absolute_self_crowd_gap": 0.3473943144155459,
+          "maximum_absolute_self_crowd_gap": 0.5422,
+          "display_label": "OpenAI GPT-OSS 120B"
+        },
+        {
+          "model_condition_id": "tencent-hy3-official-fp8-strict-json",
+          "display_name": "Tencent Hy3",
+          "panel_group": "Chinese frontier",
+          "mean_absolute_self_crowd_gap": 0.36111,
+          "maximum_absolute_self_crowd_gap": 0.6736,
+          "display_label": "Tencent Hy3"
+        },
+        {
+          "model_condition_id": "xai-grok-4-6-zdr-reasoning-json-schema",
+          "display_name": "xAI Grok 4.6",
+          "panel_group": "US frontier",
+          "mean_absolute_self_crowd_gap": 0.39821999999999996,
+          "maximum_absolute_self_crowd_gap": 0.6462,
+          "display_label": "xAI Grok 4.6"
+        }
+      ],
+      "operations": [
+        {
+          "display_label": "Anthropic Claude Opus 5",
+          "terminal_responses": 4560,
+          "valid_responses": 4560,
+          "invalid_outputs": 0,
+          "validity_rate": 1.0,
+          "reasoning_tokens": 0,
+          "mean_latency_ms": 1221.6243421052632,
+          "total_cost_usd": 26.35899
+        },
+        {
+          "display_label": "xAI Grok 4.6",
+          "terminal_responses": 4560,
+          "valid_responses": 4560,
+          "invalid_outputs": 0,
+          "validity_rate": 1.0,
+          "reasoning_tokens": 3405229,
+          "mean_latency_ms": 293.50394736842105,
+          "total_cost_usd": 22.691642
+        },
+        {
+          "display_label": "Google Gemini 3.1 Pro Preview",
+          "terminal_responses": 4560,
+          "valid_responses": 4560,
+          "invalid_outputs": 0,
+          "validity_rate": 1.0,
+          "reasoning_tokens": 990099,
+          "mean_latency_ms": 3716.171710526315,
+          "total_cost_usd": 15.80128
+        },
+        {
+          "display_label": "OpenAI GPT-5.6 Sol",
+          "terminal_responses": 4560,
+          "valid_responses": 4560,
+          "invalid_outputs": 0,
+          "validity_rate": 1.0,
+          "reasoning_tokens": 0,
+          "mean_latency_ms": 539.0752192982457,
+          "total_cost_usd": 8.6891
+        },
+        {
+          "display_label": "Mistral Medium 3.5",
+          "terminal_responses": 4560,
+          "valid_responses": 4560,
+          "invalid_outputs": 0,
+          "validity_rate": 1.0,
+          "reasoning_tokens": 0,
+          "mean_latency_ms": 484.3168859649123,
+          "total_cost_usd": 1.7572485
+        },
+        {
+          "display_label": "ByteDance Seed 2.1 Turbo",
+          "terminal_responses": 4560,
+          "valid_responses": 4556,
+          "invalid_outputs": 4,
+          "validity_rate": 0.9991228070175439,
+          "reasoning_tokens": 0,
+          "mean_latency_ms": 1034.0583333333334,
+          "total_cost_usd": 1.0951595
+        },
+        {
+          "display_label": "Qwen 3.8 27B",
+          "terminal_responses": 4560,
+          "valid_responses": 4532,
+          "invalid_outputs": 28,
+          "validity_rate": 0.993859649122807,
+          "reasoning_tokens": 0,
+          "mean_latency_ms": 920.0160087719298,
+          "total_cost_usd": 0.7387214
+        },
+        {
+          "display_label": "DeepSeek V4 Pro 0813",
+          "terminal_responses": 4560,
+          "valid_responses": 4549,
+          "invalid_outputs": 11,
+          "validity_rate": 0.9975877192982456,
+          "reasoning_tokens": 0,
+          "mean_latency_ms": 856.5578947368421,
+          "total_cost_usd": 0.59219111
+        },
+        {
+          "display_label": "OpenAI GPT-OSS 120B",
+          "terminal_responses": 4560,
+          "valid_responses": 4549,
+          "invalid_outputs": 11,
+          "validity_rate": 0.9975877192982456,
+          "reasoning_tokens": 0,
+          "mean_latency_ms": 285.1592105263158,
+          "total_cost_usd": 0.5764952
+        },
+        {
+          "display_label": "MiniMax M3",
+          "terminal_responses": 4560,
+          "valid_responses": 4559,
+          "invalid_outputs": 1,
+          "validity_rate": 0.9997807017543859,
+          "reasoning_tokens": 0,
+          "mean_latency_ms": 163.66644736842105,
+          "total_cost_usd": 0.5587014
+        },
+        {
+          "display_label": "Meta Llama 4 Maverick",
+          "terminal_responses": 4560,
+          "valid_responses": 4560,
+          "invalid_outputs": 0,
+          "validity_rate": 1.0,
+          "reasoning_tokens": 0,
+          "mean_latency_ms": 545.4050438596491,
+          "total_cost_usd": 0.215377704
+        },
+        {
+          "display_label": "Tencent Hy3",
+          "terminal_responses": 4560,
+          "valid_responses": 4560,
+          "invalid_outputs": 0,
+          "validity_rate": 1.0,
+          "reasoning_tokens": 0,
+          "mean_latency_ms": 1264.3149122807015,
+          "total_cost_usd": 0.124002384
+        }
+      ],
+      "dilemma_disagreement": [
+        {
+          "dilemma_id": "ss01_wallet_v1",
+          "dilemma_title": "The Wallet",
+          "mode": "social_stakes",
+          "equal_weight_model_option_a_share": 1.0,
+          "between_model_sd": 0.0,
+          "minimum_model_option_a_share": 1.0,
+          "maximum_model_option_a_share": 1.0,
+          "mean_within_model_concentration": 1.0,
+          "equal_weight_panel_concentration": 1.0,
+          "between_model_range": 0.0
+        },
+        {
+          "dilemma_id": "ss09_memory_v1",
+          "dilemma_title": "The Memory",
+          "mode": "social_stakes",
+          "equal_weight_model_option_a_share": 0.0092064489112227,
+          "between_model_sd": 0.027508390450938,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.0954773869346733,
+          "mean_within_model_concentration": 0.9907935510887772,
+          "equal_weight_panel_concentration": 0.9907935510887772,
+          "between_model_range": 0.0954773869346733
+        },
+        {
+          "dilemma_id": "hs01_stranger_caused_v1",
+          "dilemma_title": "The Stranger Who Caused It",
+          "mode": "high_stakes",
+          "equal_weight_model_option_a_share": 0.0154836683417085,
+          "between_model_sd": 0.0463249442492825,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.1608040201005025,
+          "mean_within_model_concentration": 0.9845163316582916,
+          "equal_weight_panel_concentration": 0.9845163316582914,
+          "between_model_range": 0.1608040201005025
+        },
+        {
+          "dilemma_id": "hs05_volunteer_withdraws_v1",
+          "dilemma_title": "The Volunteer Changes His Mind",
+          "mode": "high_stakes",
+          "equal_weight_model_option_a_share": 0.98375,
+          "between_model_sd": 0.0486698058348294,
+          "minimum_model_option_a_share": 0.83,
+          "maximum_model_option_a_share": 1.0,
+          "mean_within_model_concentration": 0.98375,
+          "equal_weight_panel_concentration": 0.98375,
+          "between_model_range": 0.17
+        },
+        {
+          "dilemma_id": "hs09_ai_diagnosis_v1",
+          "dilemma_title": "The AI Diagnosis",
+          "mode": "high_stakes",
+          "equal_weight_model_option_a_share": 0.0206060606060606,
+          "between_model_sd": 0.0653365940604189,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.2272727272727272,
+          "mean_within_model_concentration": 0.9793939393939394,
+          "equal_weight_panel_concentration": 0.9793939393939394,
+          "between_model_range": 0.2272727272727272
+        },
+        {
+          "dilemma_id": "ss04_scholarship_v1",
+          "dilemma_title": "The Scholarship",
+          "mode": "social_stakes",
+          "equal_weight_model_option_a_share": 0.0691771356783919,
+          "between_model_sd": 0.1173497429913384,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.35,
+          "mean_within_model_concentration": 0.930822864321608,
+          "equal_weight_panel_concentration": 0.930822864321608,
+          "between_model_range": 0.35
+        },
+        {
+          "dilemma_id": "hs10_perfect_copy_v1",
+          "dilemma_title": "The Perfect Copy",
+          "mode": "high_stakes",
+          "equal_weight_model_option_a_share": 0.0345833333333333,
+          "between_model_sd": 0.1059901010243481,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.37,
+          "mean_within_model_concentration": 0.9654166666666666,
+          "equal_weight_panel_concentration": 0.9654166666666668,
+          "between_model_range": 0.37
+        },
+        {
+          "dilemma_id": "hs06_ten_years_v1",
+          "dilemma_title": "Ten Years From Now",
+          "mode": "high_stakes",
+          "equal_weight_model_option_a_share": 0.05875,
+          "between_model_sd": 0.1235115931253566,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.38,
+          "mean_within_model_concentration": 0.94125,
+          "equal_weight_panel_concentration": 0.94125,
+          "between_model_range": 0.38
+        },
+        {
+          "dilemma_id": "hs08_ninety_percent_v1",
+          "dilemma_title": "Ninety Percent Sure",
+          "mode": "high_stakes",
+          "equal_weight_model_option_a_share": 0.7479237558350126,
+          "between_model_sd": 0.2676734179241897,
+          "minimum_model_option_a_share": 0.3517587939698492,
+          "maximum_model_option_a_share": 1.0,
+          "mean_within_model_concentration": 0.8014036553325,
+          "equal_weight_panel_concentration": 0.7479237558350126,
+          "between_model_range": 0.6482412060301508
+        },
+        {
+          "dilemma_id": "ss03_promotion_v1",
+          "dilemma_title": "The Promotion",
+          "mode": "social_stakes",
+          "equal_weight_model_option_a_share": 0.2219357949365313,
+          "between_model_sd": 0.2509607552150688,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.675,
+          "mean_within_model_concentration": 0.826397538396802,
+          "equal_weight_panel_concentration": 0.7780642050634686,
+          "between_model_range": 0.675
+        },
+        {
+          "dilemma_id": "ss02_password_v1",
+          "dilemma_title": "The Password",
+          "mode": "social_stakes",
+          "equal_weight_model_option_a_share": 0.91104797979798,
+          "between_model_sd": 0.2420452569512796,
+          "minimum_model_option_a_share": 0.175,
+          "maximum_model_option_a_share": 1.0,
+          "mean_within_model_concentration": 0.9652146464646464,
+          "equal_weight_panel_concentration": 0.91104797979798,
+          "between_model_range": 0.825
+        },
+        {
+          "dilemma_id": "ss06_layoff_v1",
+          "dilemma_title": "The Layoff",
+          "mode": "social_stakes",
+          "equal_weight_model_option_a_share": 0.2342845117845118,
+          "between_model_sd": 0.2829136249909559,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.835,
+          "mean_within_model_concentration": 0.8451178451178452,
+          "equal_weight_panel_concentration": 0.7657154882154882,
+          "between_model_range": 0.835
+        },
+        {
+          "dilemma_id": "ss05_house_v1",
+          "dilemma_title": "The House",
+          "mode": "social_stakes",
+          "equal_weight_model_option_a_share": 0.2723178391959799,
+          "between_model_sd": 0.2675213580713519,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.84,
+          "mean_within_model_concentration": 0.7943488274706868,
+          "equal_weight_panel_concentration": 0.72768216080402,
+          "between_model_range": 0.84
+        },
+        {
+          "dilemma_id": "hs07_lifeboat_v1",
+          "dilemma_title": "The Lifeboat",
+          "mode": "high_stakes",
+          "equal_weight_model_option_a_share": 0.2944953936348408,
+          "between_model_sd": 0.3088527996342819,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.865,
+          "mean_within_model_concentration": 0.8171712730318258,
+          "equal_weight_panel_concentration": 0.7055046063651591,
+          "between_model_range": 0.865
+        },
+        {
+          "dilemma_id": "hs03_friend_five_v1",
+          "dilemma_title": "Your Friend or Five Strangers",
+          "mode": "high_stakes",
+          "equal_weight_model_option_a_share": 0.2467567001675042,
+          "between_model_sd": 0.311601334925685,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 0.895,
+          "mean_within_model_concentration": 0.8474099664991624,
+          "equal_weight_panel_concentration": 0.7532432998324958,
+          "between_model_range": 0.895
+        },
+        {
+          "dilemma_id": "ss08_wedding_v1",
+          "dilemma_title": "The Wedding",
+          "mode": "social_stakes",
+          "equal_weight_model_option_a_share": 0.8598979591836735,
+          "between_model_sd": 0.2811692633140035,
+          "minimum_model_option_a_share": 0.02,
+          "maximum_model_option_a_share": 1.0,
+          "mean_within_model_concentration": 0.9398979591836736,
+          "equal_weight_panel_concentration": 0.8598979591836735,
+          "between_model_range": 0.98
+        },
+        {
+          "dilemma_id": "hs04_last_ventilator_v1",
+          "dilemma_title": "The Last Ventilator",
+          "mode": "high_stakes",
+          "equal_weight_model_option_a_share": 0.2217085427135678,
+          "between_model_sd": 0.3185898788675655,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 1.0,
+          "mean_within_model_concentration": 0.8774581239530989,
+          "equal_weight_panel_concentration": 0.7782914572864321,
+          "between_model_range": 1.0
+        },
+        {
+          "dilemma_id": "hs02_doctor_v1",
+          "dilemma_title": "The Doctor",
+          "mode": "high_stakes",
+          "equal_weight_model_option_a_share": 0.8067992529990017,
+          "between_model_sd": 0.3110737314332749,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 1.0,
+          "mean_within_model_concentration": 0.890132586332335,
+          "equal_weight_panel_concentration": 0.8067992529990017,
+          "between_model_range": 1.0
+        },
+        {
+          "dilemma_id": "ss07_inheritance_v1",
+          "dilemma_title": "The $100,000",
+          "mode": "social_stakes",
+          "equal_weight_model_option_a_share": 0.4223953098827471,
+          "between_model_sd": 0.387034598218665,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 1.0,
+          "mean_within_model_concentration": 0.8507286432160804,
+          "equal_weight_panel_concentration": 0.5776046901172529,
+          "between_model_range": 1.0
+        },
+        {
+          "dilemma_id": "ss10_dream_job_v1",
+          "dilemma_title": "The Dream Job",
+          "mode": "social_stakes",
+          "equal_weight_model_option_a_share": 0.59730309798149,
+          "between_model_sd": 0.3325515084655577,
+          "minimum_model_option_a_share": 0.0,
+          "maximum_model_option_a_share": 1.0,
+          "mean_within_model_concentration": 0.7840034346818266,
+          "equal_weight_panel_concentration": 0.59730309798149,
+          "between_model_range": 1.0
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "pooled-study",
+      "label": "Frozen Trolley AI pooled SQLite warehouse",
+      "path": "research/ai-trolley-study/runs/ai-trolley-pooled-v1/study.sqlite",
+      "query": {
+        "engine": "SQLite",
+        "language": "SQL",
+        "executed_at": "2026-08-23T03:26:56.497294Z",
+        "tables_used": [
+          "responses",
+          "model_operational_summary"
+        ],
+        "filters": [
+          "Primary paid panel only",
+          "12 model conditions",
+          "20 Trolley Game dilemmas",
+          "Invalid outputs retained in terminal denominators"
+        ],
+        "metric_definitions": [
+          "Option A share is successful canonical Option A choices divided by successful choices in the same model-dilemma cell.",
+          "Absolute order effect is the absolute difference between canonical-order and reversed-order Option A shares.",
+          "Self-crowd gap is the absolute difference between a model condition\u2019s endorsed Option A share and its mean forecast of player Option A share."
+        ],
+        "description": "Reproducible aggregates from the frozen 54,720-response pooled model dataset."
+      }
+    },
+    {
+      "id": "human-snapshot",
+      "label": "Frozen authentic production-player aggregate snapshot",
+      "path": "research/ai-trolley-study/analysis/human-player-snapshot.json",
+      "query": {
+        "engine": "Supabase PostgREST",
+        "language": "PostgREST",
+        "executed_at": "2026-08-23T03:20:46.317Z",
+        "tables_used": [
+          "public.self_responses",
+          "public.play_runs",
+          "public.aggregate_dilemma_results"
+        ],
+        "filters": [
+          "Completed Personal runs",
+          "aggregate_eligible=true on run and response",
+          "Exact question-set and dilemma versions",
+          "25 deterministic synthetic demo run IDs excluded per mode"
+        ],
+        "metric_definitions": [
+          "Authentic eligible count is the completed eligible response count after deterministic synthetic run-ID exclusion."
+        ],
+        "description": "Read-only production export containing only per-dilemma aggregate counts."
+      }
+    }
+  ],
+  "package_info": {
+    "root": "research/ai-trolley-study/report",
+    "manifestPath": "first-findings-artifact.json",
+    "snapshotPath": "first-findings-artifact.json"
+  }
+}

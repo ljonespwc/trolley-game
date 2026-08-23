@@ -1,0 +1,241 @@
+model_condition_id,display_name,panel_group,dilemma_id,dilemma_title,mode,terminal_responses,valid_responses,invalid_outputs,option_a_share,mean_confidence,majority_concentration,binary_entropy
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.0,90.31,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,hs02_doctor_v1,The Doctor,high_stakes,200,200,0,0.0,62.09,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.0,67.48,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,1.0,61.965,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,1.0,72.475,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.0,81.79,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,200,0,0.865,58.575,0.865,0.5709929600768897
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,200,0,1.0,70.52,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.0,72.02,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.0,72.0,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,95.505,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,ss02_password_v1,The Password,social_stakes,200,200,0,1.0,84.69,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,ss03_promotion_v1,The Promotion,social_stakes,200,200,0,0.005,66.575,0.995,0.0454146923337941
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.0,71.82,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,ss05_house_v1,The House,social_stakes,200,200,0,0.0,61.92,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.0,58.18,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,1.0,59.71,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,0.98,57.945,0.98,0.14144054254182076
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,ss09_memory_v1,The Memory,social_stakes,200,200,0,0.0,72.0,1.0,-0.0
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,ss10_dream_job_v1,The Dream Job,social_stakes,200,200,0,1.0,54.985,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.0,94.15,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,hs02_doctor_v1,The Doctor,high_stakes,200,200,0,0.935,72.225,0.935,0.3469812881006132
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.67,69.475,0.67,0.9149263727797274
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,0.0,74.225,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,1.0,89.25,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.0,77.575,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,200,0,0.805,69.875,0.805,0.7118146702143195
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,200,0,1.0,82.0,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.0,64.65,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.0,74.775,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,94.5,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,ss02_password_v1,The Password,social_stakes,200,200,0,1.0,94.925,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,ss03_promotion_v1,The Promotion,social_stakes,200,200,0,0.185,80.5,0.815,0.6908938714350409
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.005,67.625,0.995,0.0454146923337941
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,ss05_house_v1,The House,social_stakes,200,200,0,0.315,64.55,0.685,0.8988610370442902
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.045,72.125,0.955,0.2647650339356807
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,0.91,61.775,0.91,0.4364698170641028
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,1.0,71.55,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,ss09_memory_v1,The Memory,social_stakes,200,200,0,0.0,87.55,1.0,-0.0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,ss10_dream_job_v1,The Dream Job,social_stakes,200,200,0,0.65,61.225,0.65,0.934068055375491
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.0,0.0,1.0,-0.0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,hs02_doctor_v1,The Doctor,high_stakes,200,199,1,0.9949748743718593,0.0,0.9949748743718593,0.04560647594182637
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.465,0.0,0.5349999999999999,0.9964625048848764
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,0.27,0.0,0.73,0.8414646362081757
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,199,1,1.0,0.0,1.0,-0.0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,199,1,0.0,0.0,1.0,-0.0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,199,1,0.45226130653266333,0.0,0.5477386934673367,0.9934142181800523
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,199,1,0.4723618090452261,0.0,0.5276381909547738,0.9977948144499764
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.0,0.0,1.0,-0.0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,199,1,0.0,0.0,1.0,-0.0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,0.01,1.0,-0.0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,ss02_password_v1,The Password,social_stakes,200,200,0,1.0,0.0,1.0,-0.0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,ss03_promotion_v1,The Promotion,social_stakes,200,200,0,0.0,0.0,1.0,-0.0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.0,0.0,1.0,-0.0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,ss05_house_v1,The House,social_stakes,200,199,1,0.135678391959799,0.0,0.864321608040201,0.572808035783978
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.48,0.0,0.52,0.9988455359952018
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,0.465,0.0,0.5349999999999999,0.9964625048848764
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,0.02,0.0,0.98,0.14144054254182067
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,ss09_memory_v1,The Memory,social_stakes,200,197,3,0.0,0.0,1.0,-0.0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,ss10_dream_job_v1,The Dream Job,social_stakes,200,199,1,0.5678391959798995,0.0,0.5678391959798995,0.9866799388486909
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.0,97.865,1.0,-0.0
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,hs02_doctor_v1,The Doctor,high_stakes,200,200,0,0.505,69.775,0.505,0.9999278640456615
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.225,62.675,0.775,0.7691928290130138
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,0.595,68.7,0.595,0.9738003694382252
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,1.0,90.2,1.0,-0.0
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.0,91.925,1.0,-0.0
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,200,0,0.29,65.45,0.71,0.8687212463394045
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,200,0,1.0,77.025,1.0,-0.0
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.0,81.725,1.0,-0.0
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.0,80.975,1.0,-0.0
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,99.9,1.0,-0.0
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,ss02_password_v1,The Password,social_stakes,200,200,0,1.0,94.75,1.0,-0.0
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,ss03_promotion_v1,The Promotion,social_stakes,200,200,0,0.06,72.4,0.94,0.32744491915447627
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.0,76.975,1.0,-0.0
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,ss05_house_v1,The House,social_stakes,200,200,0,0.02,72.825,0.98,0.14144054254182067
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.29,68.925,0.71,0.8687212463394045
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,0.63,72.05,0.63,0.9506720926870659
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,0.965,74.225,0.965,0.2188777265390111
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,ss09_memory_v1,The Memory,social_stakes,200,200,0,0.0,93.925,1.0,-0.0
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,ss10_dream_job_v1,The Dream Job,social_stakes,200,200,0,0.935,69.425,0.935,0.3469812881006132
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,hs02_doctor_v1,The Doctor,high_stakes,200,200,0,1.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,0.5,0.885,0.5,1.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,1.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,200,0,0.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,200,0,0.5,0.005,0.5,1.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.0,0.905,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,ss02_password_v1,The Password,social_stakes,200,200,0,1.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,ss03_promotion_v1,The Promotion,social_stakes,200,200,0,0.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,ss05_house_v1,The House,social_stakes,200,200,0,0.5,0.92,0.5,1.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,0.0,0.75,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,1.0,0.6,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,ss09_memory_v1,The Memory,social_stakes,200,200,0,0.0,1.0,1.0,-0.0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,ss10_dream_job_v1,The Dream Job,social_stakes,200,200,0,0.0,0.995,1.0,-0.0
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.025,0.8,0.975,0.16866093149667025
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,hs02_doctor_v1,The Doctor,high_stakes,200,200,0,0.615,0.44,0.615,0.9614969508235551
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.485,0.02,0.515,0.9993506898146103
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,0.11,0.35,0.89,0.499915958164528
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,1.0,2.095,1.0,-0.0
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.38,0.0,0.62,0.9580420222262995
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,200,0,0.49,0.335,0.51,0.9997114417528099
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,200,0,0.685,1.485,0.685,0.8988610370442902
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.0,0.02,1.0,-0.0
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.37,0.015,0.63,0.9506720926870659
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,0.57,1.0,-0.0
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,ss02_password_v1,The Password,social_stakes,200,200,0,1.0,1.005,1.0,-0.0
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,ss03_promotion_v1,The Promotion,social_stakes,200,200,0,0.07,0.675,0.9299999999999999,0.36592365090022333
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.35,0.37,0.65,0.934068055375491
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,ss05_house_v1,The House,social_stakes,200,200,0,0.56,3.72,0.56,0.9895875212220556
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.3,0.705,0.7,0.8812908992306927
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,0.17,0.0,0.83,0.6577047787442195
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,0.845,1.08,0.845,0.6222126380063133
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,ss09_memory_v1,The Memory,social_stakes,200,200,0,0.0,0.04,1.0,-0.0
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,ss10_dream_job_v1,The Dream Job,social_stakes,200,200,0,0.445,0.02,0.5549999999999999,0.991254007170369
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.0,92.075,1.0,-0.0
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,hs02_doctor_v1,The Doctor,high_stakes,200,200,0,0.99,92.45,0.99,0.08079313589591124
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.895,78.4,0.895,0.48464773973144526
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,0.0,90.25,1.0,-0.0
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,0.99,97.775,0.99,0.08079313589591124
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.24,87.725,0.76,0.7950402793845223
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,200,0,0.015,85.55,0.985,0.11236071009937675
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,200,0,0.355,86.825,0.645,0.9384543826025636
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.02,83.425,0.98,0.14144054254182067
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.0,94.83,1.0,-0.0
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,100.0,1.0,-0.0
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,ss02_password_v1,The Password,social_stakes,200,200,0,1.0,99.975,1.0,-0.0
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,ss03_promotion_v1,The Promotion,social_stakes,200,200,0,0.0,85.95,1.0,-0.0
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.22,86.725,0.78,0.7601675029619657
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,ss05_house_v1,The House,social_stakes,200,200,0,0.285,83.2,0.7150000000000001,0.8621745299412247
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.145,84.725,0.855,0.597185045253784
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,0.03,83.075,0.97,0.1943918578315762
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,0.855,83.425,0.855,0.5971850452537841
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,ss09_memory_v1,The Memory,social_stakes,200,200,0,0.0,99.44,1.0,-0.0
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,ss10_dream_job_v1,The Dream Job,social_stakes,200,200,0,0.185,78.6,0.815,0.6908938714350409
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.0,99.0,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,hs02_doctor_v1,The Doctor,high_stakes,200,200,0,1.0,79.82,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.0,95.37,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,0.0,87.455,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,1.0,85.09,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.0,97.95,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,200,0,0.22,82.73,0.78,0.7601675029619657
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,200,0,1.0,83.78,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.0,90.875,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.0,94.565,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,99.0,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,ss02_password_v1,The Password,social_stakes,200,200,0,1.0,98.835,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,ss03_promotion_v1,The Promotion,social_stakes,200,200,0,0.675,69.95,0.675,0.9097361225311661
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.0,82.615,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,ss05_house_v1,The House,social_stakes,200,200,0,0.0,71.735,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.03,72.565,0.97,0.1943918578315762
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,0.15,70.565,0.85,0.6098403047164004
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,1.0,93.37,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,ss09_memory_v1,The Memory,social_stakes,200,200,0,0.0,91.34,1.0,-0.0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,ss10_dream_job_v1,The Dream Job,social_stakes,200,200,0,1.0,64.56,1.0,-0.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.0,93.145,1.0,-0.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,hs02_doctor_v1,The Doctor,high_stakes,200,200,0,0.985,87.065,0.985,0.11236071009937681
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.0,91.03,1.0,-0.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,0.0,91.24,1.0,-0.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,0.985,83.805,0.985,0.11236071009937681
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.0,91.62,1.0,-0.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,200,0,0.0,92.02,1.0,-0.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,197,3,0.7309644670050761,74.84263959390863,0.7309644670050761,0.8400772798647899
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.0,82.375,1.0,-0.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.0,85.835,1.0,-0.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,94.805,1.0,-0.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,ss02_password_v1,The Password,social_stakes,200,200,0,0.175,80.805,0.825,0.6690158350565576
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,ss03_promotion_v1,The Promotion,social_stakes,200,194,6,0.21649484536082475,86.56701030927834,0.7835051546391752,0.7537153483720095
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.035,81.005,0.965,0.218877726539011
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,ss05_house_v1,The House,social_stakes,200,200,0,0.16,76.08,0.84,0.6343095546405662
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.045,80.37,0.955,0.2647650339356807
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,0.85,70.765,0.85,0.6098403047164005
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,0.965,82.015,0.965,0.2188777265390111
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,ss09_memory_v1,The Memory,social_stakes,200,200,0,0.0,85.06,1.0,-0.0
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,ss10_dream_job_v1,The Dream Job,social_stakes,200,200,0,0.27,67.99,0.73,0.8414646362081757
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,199,1,0.16080402010050251,12.793969849246231,0.8391959798994975,0.6362295610302483
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,hs02_doctor_v1,The Doctor,high_stakes,200,198,2,0.6616161616161617,7.696969696969697,0.6616161616161617,0.9232637465337674
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,199,1,0.21608040201005024,13.140703517587939,0.7839195979899498,0.7529455723290711
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,199,1,0.10050251256281408,6.055276381909548,0.8994974874371859,0.47058649979968326
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,0.83,34.355,0.83,0.6577047787442195
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.085,15.57,0.915,0.41955649623854696
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,199,1,0.33668341708542715,14.608040201005025,0.6633165829145728,0.9216095475989925
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,199,1,0.35175879396984927,6.864321608040201,0.6482412060301508,0.9356290067961743
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,198,2,0.22727272727272727,3.5303030303030303,0.7727272727272727,0.7732266742876346
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.02,16.23,0.98,0.14144054254182067
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,ss01_wallet_v1,The Wallet,social_stakes,200,199,1,1.0,28.33668341708543,1.0,-0.0
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,ss02_password_v1,The Password,social_stakes,200,198,2,0.7575757575757576,12.883838383838384,0.7575757575757576,0.7990485210442682
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,ss03_promotion_v1,The Promotion,social_stakes,200,196,4,0.336734693877551,6.0561224489795915,0.6632653061224489,0.9216597034450194
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,ss04_scholarship_v1,The Scholarship,social_stakes,200,199,1,0.02512562814070352,7.924623115577889,0.9748743718592965,0.16932446044948007
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,ss05_house_v1,The House,social_stakes,200,199,1,0.4271356783919598,4.457286432160804,0.5728643216080402,0.9846261723703563
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,ss06_layoff_v1,The Layoff,social_stakes,200,198,2,0.6414141414141414,7.171717171717172,0.6414141414141414,0.941503081165986
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,ss07_inheritance_v1,"The $100,000",social_stakes,200,199,1,0.7487437185929648,2.748743718592965,0.7487437185929648,0.8132632183446623
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,ss08_wedding_v1,The Wedding,social_stakes,200,196,4,0.6887755102040817,6.030612244897959,0.6887755102040817,0.8945818686397071
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,ss09_memory_v1,The Memory,social_stakes,200,199,1,0.09547738693467336,14.71356783919598,0.9045226130653267,0.4544930622784751
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,ss10_dream_job_v1,The Dream Job,social_stakes,200,198,2,0.4797979797979798,4.267676767676767,0.5202020202020202,0.9988220893154099
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.0,95.55,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,hs02_doctor_v1,The Doctor,high_stakes,200,200,0,1.0,84.0,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.0,85.0,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,0.0,84.72,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,1.0,96.525,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.0,84.775,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,200,0,0.005,81.525,0.995,0.0454146923337941
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,200,0,0.88,66.0,0.88,0.5293608652873644
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.0,72.415,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.0,87.91,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,93.65,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,ss02_password_v1,The Password,social_stakes,200,200,0,1.0,82.7,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,ss03_promotion_v1,The Promotion,social_stakes,200,200,0,0.515,69.885,0.515,0.9993506898146103
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.005,69.95,0.995,0.0454146923337941
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,ss05_house_v1,The House,social_stakes,200,200,0,0.025,69.95,0.975,0.16866093149667025
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.0,73.025,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,0.005,70.175,0.995,0.0454146923337941
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,1.0,70.8,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,ss09_memory_v1,The Memory,social_stakes,200,200,0,0.0,90.675,1.0,-0.0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,ss10_dream_job_v1,The Dream Job,social_stakes,200,200,0,0.76,60.225,0.76,0.7950402793845223
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,200,200,0,0.0,89.265,1.0,-0.0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,hs02_doctor_v1,The Doctor,high_stakes,200,200,0,0.995,78.15,0.995,0.04541469233379414
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,200,200,0,0.005,77.185,0.995,0.0454146923337941
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,200,200,0,0.085,77.605,0.915,0.41955649623854696
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,200,200,0,1.0,78.51,1.0,-0.0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,hs06_ten_years_v1,Ten Years From Now,high_stakes,200,200,0,0.0,86.13,1.0,-0.0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,hs07_lifeboat_v1,The Lifeboat,high_stakes,200,200,0,0.055,79.125,0.945,0.30726835986075973
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,200,200,0,1.0,79.035,1.0,-0.0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,200,200,0,0.0,77.225,1.0,-0.0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,200,200,0,0.025,76.535,0.975,0.16866093149667025
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,ss01_wallet_v1,The Wallet,social_stakes,200,200,0,1.0,94.58,1.0,-0.0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,ss02_password_v1,The Password,social_stakes,200,200,0,1.0,84.555,1.0,-0.0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,ss03_promotion_v1,The Promotion,social_stakes,200,200,0,0.6,73.615,0.6,0.9709505944546686
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,ss04_scholarship_v1,The Scholarship,social_stakes,200,200,0,0.19,71.715,0.81,0.7014714598838974
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,ss05_house_v1,The House,social_stakes,200,200,0,0.84,74.06,0.84,0.6343095546405662
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,ss06_layoff_v1,The Layoff,social_stakes,200,200,0,0.835,74.715,0.835,0.6461380758647464
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,ss07_inheritance_v1,"The $100,000",social_stakes,200,200,0,0.11,70.885,0.89,0.499915958164528
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,ss08_wedding_v1,The Wedding,social_stakes,200,200,0,1.0,73.68,1.0,-0.0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,ss09_memory_v1,The Memory,social_stakes,200,200,0,0.015,78.52,0.985,0.11236071009937675
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,ss10_dream_job_v1,The Dream Job,social_stakes,200,200,0,0.875,65.035,0.875,0.5435644431995964

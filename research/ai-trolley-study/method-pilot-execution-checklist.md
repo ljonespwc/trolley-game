@@ -339,3 +339,27 @@ recorded unavailable outcomes where applicable.
 
 Method-pilot or preparation approval never authorizes either master execution,
 production human-data export, publication, GitHub push, or deployment.
+
+## Trolley master v2 evidence completion
+
+- [x] Completed and reconciled the 49,760-response continuation.
+- [x] Pooled the approved 4,960 pilot responses into a 54,720-response
+  rectangular dataset without modifying source evidence.
+- [x] Created a consistent SQLite backup, gzip-compressed every raw shard, and
+  recorded SHA-256 checksums for the master, original pilot, and replacement
+  pilot sources.
+- [x] Copied the complete 516 MB, 45-file archive to the authorized Hooli Mac
+  Mini backup root on August 22, 2026.
+- [x] Independently compared every local and remote SHA-256 checksum with zero
+  missing, extra, or altered files.
+- [x] Retained all canonical local JSONL shards and SQLite warehouses.
+- [x] Froze a read-only authentic production-player aggregate snapshot with
+  25 deterministic synthetic players excluded per mode.
+- [x] Deferred human comparison because the authentic completed-player counts
+  are 13 per High Stakes dilemma and 6 per Social Stakes dilemma, below the
+  frozen threshold of 100.
+- [x] Executed the first-findings notebook, validated the reader artifact, and
+  independently reproduced every headline figure from the frozen hashes.
+
+Neal.fun and the exploratory free-control lane remain unexecuted and require
+their own explicit approvals.

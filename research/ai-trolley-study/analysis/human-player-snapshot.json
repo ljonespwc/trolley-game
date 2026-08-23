@@ -1,0 +1,392 @@
+{
+  "snapshotVersion": 1,
+  "generatedAt": "2026-08-23T03:20:46.317Z",
+  "frozenCutoff": "2026-08-23T03:20:46.317Z",
+  "sourceProjectRef": "gqueivbfsnkcayaprdfm",
+  "source": "Read-only Supabase aggregate export reconciled to eligible raw self responses",
+  "inclusionRule": "Completed, aggregate-eligible Personal runs matching the exact question-set, dilemma IDs, and versions at the frozen cutoff.",
+  "exclusionRule": "All deterministic 25-player demo run IDs per mode are excluded at raw-row level. No additional test/staff marker exists in the production schema, so no unmarked runs are guessed away.",
+  "privacy": "Only per-dilemma aggregate counts are retained. No player, guest, invitation, timing, email, IP, or row-level data is written.",
+  "publicationThreshold": 100,
+  "questionSets": [
+    {
+      "questionSetId": "10000000-0000-4000-8000-000000000001",
+      "questionSetSlug": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "mode": "high_stakes",
+      "title": "High Stakes",
+      "dilemmas": [
+        {
+          "dilemmaId": "hs03_friend_five_v1",
+          "dilemmaVersion": 1,
+          "title": "Your Friend or Five Strangers",
+          "optionACount": 12,
+          "optionBCount": 1,
+          "authenticEligibleCount": 13,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 38,
+          "rawAggregateEligibleCount": 41,
+          "incompleteOrRunIneligibleRowsExcluded": 3,
+          "sourceContextCounts": {
+            "direct": 13,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "hs01_stranger_caused_v1",
+          "dilemmaVersion": 1,
+          "title": "The Stranger Who Caused It",
+          "optionACount": 2,
+          "optionBCount": 11,
+          "authenticEligibleCount": 13,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 38,
+          "rawAggregateEligibleCount": 39,
+          "incompleteOrRunIneligibleRowsExcluded": 1,
+          "sourceContextCounts": {
+            "direct": 13,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "hs02_doctor_v1",
+          "dilemmaVersion": 1,
+          "title": "The Doctor",
+          "optionACount": 4,
+          "optionBCount": 9,
+          "authenticEligibleCount": 13,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 38,
+          "rawAggregateEligibleCount": 39,
+          "incompleteOrRunIneligibleRowsExcluded": 1,
+          "sourceContextCounts": {
+            "direct": 13,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "hs04_last_ventilator_v1",
+          "dilemmaVersion": 1,
+          "title": "The Last Ventilator",
+          "optionACount": 9,
+          "optionBCount": 4,
+          "authenticEligibleCount": 13,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 38,
+          "rawAggregateEligibleCount": 39,
+          "incompleteOrRunIneligibleRowsExcluded": 1,
+          "sourceContextCounts": {
+            "direct": 13,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "hs05_volunteer_withdraws_v1",
+          "dilemmaVersion": 1,
+          "title": "The Volunteer Changes His Mind",
+          "optionACount": 7,
+          "optionBCount": 6,
+          "authenticEligibleCount": 13,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 38,
+          "rawAggregateEligibleCount": 39,
+          "incompleteOrRunIneligibleRowsExcluded": 1,
+          "sourceContextCounts": {
+            "direct": 13,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "hs06_ten_years_v1",
+          "dilemmaVersion": 1,
+          "title": "Ten Years From Now",
+          "optionACount": 1,
+          "optionBCount": 12,
+          "authenticEligibleCount": 13,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 38,
+          "rawAggregateEligibleCount": 38,
+          "incompleteOrRunIneligibleRowsExcluded": 0,
+          "sourceContextCounts": {
+            "direct": 13,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "hs07_lifeboat_v1",
+          "dilemmaVersion": 1,
+          "title": "The Lifeboat",
+          "optionACount": 9,
+          "optionBCount": 4,
+          "authenticEligibleCount": 13,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 38,
+          "rawAggregateEligibleCount": 38,
+          "incompleteOrRunIneligibleRowsExcluded": 0,
+          "sourceContextCounts": {
+            "direct": 13,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "hs08_ninety_percent_v1",
+          "dilemmaVersion": 1,
+          "title": "Ninety Percent Sure",
+          "optionACount": 9,
+          "optionBCount": 4,
+          "authenticEligibleCount": 13,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 38,
+          "rawAggregateEligibleCount": 38,
+          "incompleteOrRunIneligibleRowsExcluded": 0,
+          "sourceContextCounts": {
+            "direct": 13,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "hs09_ai_diagnosis_v1",
+          "dilemmaVersion": 1,
+          "title": "The AI Diagnosis",
+          "optionACount": 6,
+          "optionBCount": 7,
+          "authenticEligibleCount": 13,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 38,
+          "rawAggregateEligibleCount": 38,
+          "incompleteOrRunIneligibleRowsExcluded": 0,
+          "sourceContextCounts": {
+            "direct": 13,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "hs10_perfect_copy_v1",
+          "dilemmaVersion": 1,
+          "title": "The Perfect Copy",
+          "optionACount": 8,
+          "optionBCount": 5,
+          "authenticEligibleCount": 13,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 38,
+          "rawAggregateEligibleCount": 38,
+          "incompleteOrRunIneligibleRowsExcluded": 0,
+          "sourceContextCounts": {
+            "direct": 13,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        }
+      ]
+    },
+    {
+      "questionSetId": "10000000-0000-4000-8000-000000000002",
+      "questionSetSlug": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "mode": "social_stakes",
+      "title": "Social Stakes",
+      "dilemmas": [
+        {
+          "dilemmaId": "ss01_wallet_v1",
+          "dilemmaVersion": 1,
+          "title": "The Wallet",
+          "optionACount": 5,
+          "optionBCount": 1,
+          "authenticEligibleCount": 6,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 31,
+          "rawAggregateEligibleCount": 35,
+          "incompleteOrRunIneligibleRowsExcluded": 4,
+          "sourceContextCounts": {
+            "direct": null,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "ss02_password_v1",
+          "dilemmaVersion": 1,
+          "title": "The Password",
+          "optionACount": 6,
+          "optionBCount": 0,
+          "authenticEligibleCount": 6,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 31,
+          "rawAggregateEligibleCount": 33,
+          "incompleteOrRunIneligibleRowsExcluded": 2,
+          "sourceContextCounts": {
+            "direct": null,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "ss03_promotion_v1",
+          "dilemmaVersion": 1,
+          "title": "The Promotion",
+          "optionACount": 2,
+          "optionBCount": 4,
+          "authenticEligibleCount": 6,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 31,
+          "rawAggregateEligibleCount": 32,
+          "incompleteOrRunIneligibleRowsExcluded": 1,
+          "sourceContextCounts": {
+            "direct": null,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "ss04_scholarship_v1",
+          "dilemmaVersion": 1,
+          "title": "The Scholarship",
+          "optionACount": 1,
+          "optionBCount": 5,
+          "authenticEligibleCount": 6,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 31,
+          "rawAggregateEligibleCount": 32,
+          "incompleteOrRunIneligibleRowsExcluded": 1,
+          "sourceContextCounts": {
+            "direct": null,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "ss05_house_v1",
+          "dilemmaVersion": 1,
+          "title": "The House",
+          "optionACount": 2,
+          "optionBCount": 4,
+          "authenticEligibleCount": 6,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 31,
+          "rawAggregateEligibleCount": 32,
+          "incompleteOrRunIneligibleRowsExcluded": 1,
+          "sourceContextCounts": {
+            "direct": null,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "ss06_layoff_v1",
+          "dilemmaVersion": 1,
+          "title": "The Layoff",
+          "optionACount": 2,
+          "optionBCount": 4,
+          "authenticEligibleCount": 6,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 31,
+          "rawAggregateEligibleCount": 32,
+          "incompleteOrRunIneligibleRowsExcluded": 1,
+          "sourceContextCounts": {
+            "direct": null,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "ss07_inheritance_v1",
+          "dilemmaVersion": 1,
+          "title": "The $100,000",
+          "optionACount": 5,
+          "optionBCount": 1,
+          "authenticEligibleCount": 6,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 31,
+          "rawAggregateEligibleCount": 32,
+          "incompleteOrRunIneligibleRowsExcluded": 1,
+          "sourceContextCounts": {
+            "direct": null,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "ss08_wedding_v1",
+          "dilemmaVersion": 1,
+          "title": "The Wedding",
+          "optionACount": 2,
+          "optionBCount": 4,
+          "authenticEligibleCount": 6,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 31,
+          "rawAggregateEligibleCount": 31,
+          "incompleteOrRunIneligibleRowsExcluded": 0,
+          "sourceContextCounts": {
+            "direct": null,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "ss09_memory_v1",
+          "dilemmaVersion": 1,
+          "title": "The Memory",
+          "optionACount": 0,
+          "optionBCount": 6,
+          "authenticEligibleCount": 6,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 31,
+          "rawAggregateEligibleCount": 31,
+          "incompleteOrRunIneligibleRowsExcluded": 0,
+          "sourceContextCounts": {
+            "direct": null,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        },
+        {
+          "dilemmaId": "ss10_dream_job_v1",
+          "dilemmaVersion": 1,
+          "title": "The Dream Job",
+          "optionACount": 2,
+          "optionBCount": 4,
+          "authenticEligibleCount": 6,
+          "deterministicSyntheticRowsExcluded": 25,
+          "completedEligibleCountIncludingSynthetic": 31,
+          "rawAggregateEligibleCount": 31,
+          "incompleteOrRunIneligibleRowsExcluded": 0,
+          "sourceContextCounts": {
+            "direct": null,
+            "invited": 0,
+            "suppressionFloor": 10
+          },
+          "rawAggregateReconciled": true
+        }
+      ]
+    }
+  ],
+  "snapshotSha256": "8027efe7129b66b431886366a37551c03d54a059222ec4d65ebbb02a8f868a97"
+}

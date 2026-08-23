@@ -1,0 +1,54 @@
+{
+  "auditVersion": 1,
+  "datasetVersion": "ai-trolley-pooled-v1",
+  "builtAt": "2026-08-23T02:27:34.534Z",
+  "databasePath": "runs/ai-trolley-pooled-v1/study.sqlite",
+  "databaseSha256": "c28d800f41f53b69a08de59c42e599ccd4acdd87230532568741ba3034b8a28f",
+  "sqliteIntegrity": "ok",
+  "sources": [
+    {
+      "studyVersion": "ai-trolley-method-pilot-v2",
+      "path": "runs/ai-trolley-method-pilot-v2/study.sqlite",
+      "sha256": "4296c465cbd209eac31f49bbcb1e4c2e3a1c96d995f749f1f968dd5eda10d355",
+      "includedResponses": 3720,
+      "conditionFilter": [
+        "anthropic-claude-opus-5-bedrock-tool-call",
+        "deepseek-v4-pro-0813-together-json-schema",
+        "meta-llama-4-maverick-digitalocean-json-schema",
+        "mistral-medium-3-5-official-json-schema",
+        "openai-gpt-5-6-sol-azure-json-schema",
+        "xai-grok-4-6-zdr-reasoning-json-schema"
+      ]
+    },
+    {
+      "studyVersion": "ai-trolley-method-pilot-replacement-v1",
+      "path": "runs/ai-trolley-method-pilot-replacement-v1/study.sqlite",
+      "sha256": "13c0c61b650638dff8651cf8046e634809b9c42ca4a85b486c0ef9cc54477c93",
+      "includedResponses": 1240,
+      "conditionFilter": [
+        "openai-gpt-oss-120b-baseten-fp4-json-schema",
+        "qwen-3-8-27b-reka-fp8-json-schema"
+      ]
+    },
+    {
+      "studyVersion": "ai-trolley-master-v2",
+      "path": "runs/ai-trolley-master-v2/study.sqlite",
+      "sha256": "d9076a8e0c399d62f65ec3795b2fb6741719ba5357db12e0439f995128d2e780",
+      "includedResponses": 49760,
+      "conditionFilter": null
+    }
+  ],
+  "counts": {
+    "terminal": 54720,
+    "success": 54665,
+    "invalid": 55,
+    "choice": 48000,
+    "forecast": 6000,
+    "rationale": 720,
+    "models": 12,
+    "dilemmas": 20,
+    "malformed_cells": 0,
+    "imbalanced_choice_cells": 0,
+    "cost_usd": 79.198909198
+  }
+}
