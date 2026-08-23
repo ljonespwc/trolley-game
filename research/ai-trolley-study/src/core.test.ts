@@ -612,14 +612,23 @@ describe("method pilot schedule", () => {
         request.modelConditionId ===
         "openai-gpt-5-6-sol-azure-json-schema",
     );
+    const xaiRequest = schedule.find(
+      (request) =>
+        request.modelConditionId === "xai-grok-4-6-zdr-reasoning-json-schema",
+    );
     expect(coreWeaveRequest).toBeDefined();
     expect(azureRequest).toBeDefined();
+    expect(xaiRequest).toBeDefined();
     expect(providerRequestPacingMs(coreWeaveRequest!, frozenModels)).toBe(3_500);
     expect(providerWorkerLimit(coreWeaveRequest!, frozenModels)).toBe(1);
     expect(providerRequestPacingMs(azureRequest!, frozenModels)).toBe(500);
     expect(providerWorkerLimit(azureRequest!, frozenModels)).toBe(12);
     expect(providerExecutionProfile(azureRequest!, frozenModels)).toEqual({
       workerLimit: 12,
+      pacingMs: 500,
+    });
+    expect(providerExecutionProfile(xaiRequest!, frozenModels)).toEqual({
+      workerLimit: 24,
       pacingMs: 500,
     });
     const sharded = shardProviderPartition(primaryPartitions[0]!, 3);

@@ -252,7 +252,7 @@ const PROVIDER_EXECUTION_PROFILES: Readonly<
   azure: { workerLimit: 12, pacingMs: 500 },
   "amazon-bedrock": { workerLimit: 12, pacingMs: 500 },
   "google-vertex": { workerLimit: 6, pacingMs: 750 },
-  xai: { workerLimit: 8, pacingMs: 500 },
+  xai: { workerLimit: 24, pacingMs: 500 },
   together: { workerLimit: 8, pacingMs: 500 },
   reka: { workerLimit: 8, pacingMs: 500 },
   seed: { workerLimit: 6, pacingMs: 750 },
