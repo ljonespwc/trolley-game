@@ -1,8 +1,8 @@
 # Two-corpus master freeze
 
 **Status:** Both masters are frozen, dry-run, and authenticated-preflighted.
-Lance authorized the Trolley Game continuation on August 22, 2026. Neal.fun
-remains separately stopped.
+The authorized Trolley Game continuation is complete and reconciled. Neal.fun
+remains separately stopped and unauthorized.
 
 **Decision date:** August 22, 2026 (America/Vancouver)
 
@@ -89,7 +89,7 @@ The hard circuit breakers are intentionally above the observed projection plus
 
 ## Verification completed
 
-- `pnpm study:ai:test`: 30/30 passed.
+- `pnpm study:ai:test`: 31/31 passed.
 - Both preparation commands confirmed all twelve frozen model endpoints.
 - Both dry runs reproduced their exact manifest and schedule counts.
 - Both authenticated preflights validated all 126,368 new request bodies.
@@ -97,6 +97,26 @@ The hard circuit breakers are intentionally above the observed projection plus
 - Immediately before the authorized Trolley run, OpenRouter reported a $300 key
   limit and $282.41 of key-limit allowance remaining. Lance separately confirmed
   $101.60 in actual available credits.
+
+## Trolley Game execution result
+
+- Execution window: `2026-08-23T00:54:29.167Z` through
+  `2026-08-23T02:27:34.534Z`.
+- Continuation: 49,760 terminal responses from 49,841 attempts for $70.504257.
+- Outcomes: 49,712 valid, 48 invalid output, zero refusal, and zero
+  unavailable.
+- Exact arm totals: 44,000 choice, 5,200 forecast, and 560 rationale.
+- Pooled final dataset: 54,720 terminal responses, 54,665 valid, and 55
+  invalid output for 99.899% validity. Included pooled cost is $79.198909.
+- Every pooled model-dilemma cell contains exactly 200 choice, 25 forecast, and
+  three rationale responses with no duplicate sample index.
+- Choice presentation order is exactly 100/100 per cell; forecast is 12/13;
+  rationale is 1/2.
+- All 49,841 canonical JSONL attempt records match SQLite by SHA-256 in both
+  directions. SQLite integrity is `ok`; all returned model and provider
+  identities match their frozen conditions.
+- Full evidence: `runs/ai-trolley-master-v2/` (ignored, 571 MB). Durable audit:
+  `analysis/master-v2-execution-summary.md` and its JSON companion.
 
 ## Frozen provider execution plan
 
@@ -109,7 +129,7 @@ after every completed request in each worker.
 | Azure | 12 | 500 ms |
 | Amazon Bedrock | 12 | 500 ms |
 | Google Vertex | 6 | 750 ms |
-| xAI | 8 | 500 ms |
+| xAI | 24 | 500 ms |
 | Together | 8 | 500 ms |
 | Reka | 8 | 500 ms |
 | Seed | 6 | 750 ms |
@@ -119,19 +139,18 @@ after every completed request in each worker.
 | DigitalOcean | 8 | 500 ms |
 | BaseTen | 6 | 750 ms |
 
-This creates 94 provider-aware streams. The slower or newly selected routes
-receive six workers; routes already exercised at pilot scale receive eight or
-twelve. A retryable provider exhaustion pauses only its affected logical key for
-five minutes. General fallback remains disabled. Under observed latency, the
-normal completion window is approximately one to three hours, but provider
-cooldowns can extend it.
+The run began with 94 provider-aware streams. After all other partitions
+finished, xAI had completed more than 2,000 calls without a 429 but was the sole
+slow tail, so its operational worker cap increased from 8 to 24. That produced
+110 total streams without changing prompts, sampling, routing, treatment
+assignment, or the manifest. A retryable provider exhaustion pauses only its
+affected logical key for five minutes. General fallback remained disabled.
 
 ## Remaining execution gates
 
-1. Complete and reconcile the authorized Trolley Game continuation.
-2. Before Neal.fun, manually confirm sufficient actual credits for its separate
+1. Before Neal.fun, manually confirm sufficient actual credits for its separate
    $155 ceiling.
-3. Obtain a separate explicit paid-run approval for Neal.fun.
+2. Obtain a separate explicit paid-run approval for Neal.fun.
 
 There is no package-level master execution command. The Trolley execution uses
 the exact manifest confirmation and ceilings directly; that authorization does

@@ -1,0 +1,58 @@
+{
+  "studyVersion": "ai-trolley-master-v2",
+  "status": "complete_reconciled",
+  "manifestHash": "3ae0787035f1a7f274a5e7e57312048a3cd6f7eaf1823c4ffd57788f00a41e33",
+  "scheduleHash": "31b58711d2663edcaab4fde765c96ea3d501a61840644961d20dc48b41a025b3",
+  "executionWindow": {
+    "firstAttempt": "2026-08-23T00:54:29.167Z",
+    "lastAttempt": "2026-08-23T02:27:34.534Z"
+  },
+  "continuation": {
+    "scheduled": 49760,
+    "terminal": 49760,
+    "success": 49712,
+    "invalidOutput": 48,
+    "refusal": 0,
+    "unavailable": 0,
+    "attempts": 49841,
+    "apiErrorAttempts": 78,
+    "transportErrorAttempts": 3,
+    "arms": {
+      "choice": { "terminal": 44000, "success": 43958, "invalidOutput": 42 },
+      "forecast": { "terminal": 5200, "success": 5195, "invalidOutput": 5 },
+      "rationale": { "terminal": 560, "success": 559, "invalidOutput": 1 }
+    },
+    "costUsd": 70.504257,
+    "hardCeilingUsd": 100
+  },
+  "pooledFinal": {
+    "terminal": 54720,
+    "success": 54665,
+    "invalidOutput": 55,
+    "validPercent": 99.899,
+    "includedCostUsd": 79.198909,
+    "arms": { "choice": 48000, "forecast": 6000, "rationale": 720 },
+    "perModelDilemmaCell": { "choice": 200, "forecast": 25, "rationale": 3 },
+    "presentationOrderPerCell": {
+      "choice": [100, 100],
+      "forecast": [12, 13],
+      "rationale": [1, 2]
+    },
+    "duplicateSampleCells": 0
+  },
+  "evidence": {
+    "sqliteIntegrity": "ok",
+    "rawShardCount": 12,
+    "jsonlAttemptRecords": 49841,
+    "sqliteAttemptRecords": 49841,
+    "uniqueJsonlHashes": 49841,
+    "missingFromSqlite": 0,
+    "missingFromJsonl": 0,
+    "rawPayloadMismatches": 0,
+    "providerIdentityMismatches": 0,
+    "modelIdentityMismatches": 0,
+    "runDirectoryBytesApproximate": 598736896,
+    "sqliteSha256": "d9076a8e0c399d62f65ec3795b2fb6741719ba5357db12e0439f995128d2e780"
+  },
+  "nealExecutionAuthorized": false
+}

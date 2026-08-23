@@ -676,8 +676,13 @@ export async function runFrozenStudy(
           )
         : [partition],
     );
+    const maximumProviderWorkers = Math.max(
+      ...providerPartitions.map((partition) =>
+        providerWorkerLimit(partition[0]!, models),
+      ),
+    );
     console.log(
-      `Execution workers: ${partitions.length} provider-aware stream(s), 1–12 per frozen provider`,
+      `Execution workers: ${partitions.length} provider-aware stream(s), up to ${maximumProviderWorkers} per frozen provider`,
     );
     let executionError: unknown = null;
     await Promise.all(

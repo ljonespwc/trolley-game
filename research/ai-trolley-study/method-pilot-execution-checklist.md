@@ -1,10 +1,9 @@
 # Method Pilot Execution Checklist
 
 **Status:** Step 2 and all authorized repair, replacement, and route
-compatibility passes are complete. The revised Trolley Game master v2 and the
-separate Neal.fun master v1 are frozen, dry-run, and preflighted. No master
-generation request is authorized. The free-control lane remains stopped pending
-explicit approval.
+compatibility passes are complete. Trolley Game master v2 is executed and
+reconciled. The separate Neal.fun master v1 is frozen, dry-run, preflighted, and
+not authorized. The free-control lane remains stopped pending explicit approval.
 
 **Study:** `ai-trolley-method-pilot-v2`
 **Purpose:** Operate, verify, preserve, and review the 8,640-response method
@@ -236,8 +235,8 @@ pooled. The frozen master v2 begins new Seed and Hy3 tranches as required.
   $155.
 - [x] Lance raised the OpenRouter key limit to $300 and confirmed $101.60 in
   actual credits for the Trolley Game continuation.
-- [x] Froze the `provider-aware-v2` concurrency, pacing, retry, and expected
-  runtime plan in the local checkpoint.
+- [x] Froze the initial `provider-aware-v2` concurrency, pacing, retry, and
+  expected runtime plan in the local checkpoint.
 - [x] Lance explicitly authorized the Trolley Game continuation on August 22,
   2026.
 - [ ] Obtain a new, explicit paid-run approval for Neal.fun. The Trolley Game
@@ -245,6 +244,38 @@ pooled. The frozen master v2 begins new Seed and Hy3 tranches as required.
 
 The exact hashes, cost envelope, corpus provenance, and execution boundary are
 recorded in `analysis/two-corpus-master-freeze.md`.
+
+## Trolley Game master v2 execution and reconciliation
+
+- [x] Committed the immutable two-corpus master checkpoint before execution.
+- [x] Ran only the 49,760-call Trolley Game primary continuation with the exact
+  manifest confirmation, $100 hard ceiling, pinned providers, and fallback
+  disabled.
+- [x] Preserved and resumed deterministic logical keys across one embedded
+  OpenRouter 502 diagnosis and two deliberate throughput checkpoints without
+  repeating any terminal response.
+- [x] Hardened HTTP-200 envelopes containing numeric upstream error codes so
+  408/409/429/5xx responses use the bounded retry and provider cooldown path.
+- [x] Batched SQLite analytical ingestion in 100-record transactions while
+  retaining append-only JSONL as the canonical crash-recovery source.
+- [x] Increased only xAI's operational worker cap from 8 to 24 after more than
+  2,000 pinned Grok responses and zero 429s demonstrated unused route capacity.
+  No prompt, treatment, sampling, model, or provider identity changed.
+- [x] Completed exactly 49,760 terminal responses from 49,841 attempts for
+  $70.504257: 49,712 valid, 48 invalid, zero refusal, and zero unavailable.
+- [x] Reconciled the final pool at exactly 54,720 responses: 48,000 choices,
+  6,000 forecasts, and 720 rationales; 54,665 are valid and 55 invalid.
+- [x] Verified every final model-dilemma cell contains 200/25/3 responses,
+  choice order is 100/100, forecast order is 12/13, rationale order is 1/2,
+  and duplicate sample cells are zero.
+- [x] Verified SQLite integrity `ok`, exact JSONL/SQLite parity for all 49,841
+  continuation attempts, and zero returned-model or returned-provider
+  mismatches.
+- [x] Recorded the durable result in
+  `analysis/master-v2-execution-summary.md` and its JSON companion.
+
+Trolley master exit satisfied. This does not authorize Neal.fun or the separate
+free-control lane.
 
 ## Step 3 — run the separate 1,200-call free-control lane
 
