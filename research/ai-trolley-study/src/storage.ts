@@ -14,6 +14,7 @@ import {
 import { isTerminalStatus, type AttemptRecord } from "./records";
 
 const SCHEMA_VERSION = 1;
+const ATTEMPT_TRANSACTION_BATCH_SIZE = 100;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object";
@@ -257,7 +258,15 @@ export type StudyStorage = {
   database: DatabaseSync;
   databasePath: string;
   rawDirectory: string;
+  pendingAttemptRecords: number;
 };
+
+function finishAttemptRecord(storage: StudyStorage): void {
+  storage.pendingAttemptRecords += 1;
+  if (storage.pendingAttemptRecords < ATTEMPT_TRANSACTION_BATCH_SIZE) return;
+  storage.database.exec("COMMIT");
+  storage.pendingAttemptRecords = 0;
+}
 
 export async function openStudyStorage(
   manifest: AnyRunManifest,
@@ -414,7 +423,12 @@ export async function openStudyStorage(
     throw error;
   }
 
-  const storage = { database, databasePath, rawDirectory };
+  const storage: StudyStorage = {
+    database,
+    databasePath,
+    rawDirectory,
+    pendingAttemptRecords: 0,
+  };
   try {
     await importRawShards(storage);
     return storage;
@@ -436,72 +450,80 @@ export function ingestAttemptRecord(
   if (!run || run.manifest_hash !== record.manifestHash) {
     throw new Error(`Attempt record does not belong to the open study manifest`);
   }
-  const recordHash = sha256(record);
-  const rawRecord = JSON.stringify(record);
-  storage.database.prepare(`
-    INSERT OR IGNORE INTO attempts (
-      record_hash, logical_key, manifest_hash, attempt_number, recorded_at,
-      status, requested_model_id, returned_model_id, requested_provider,
-      returned_provider, request_id, latency_ms, cost_usd, error, raw_record_json
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(
-    recordHash,
-    record.logicalKey,
-    record.manifestHash,
-    record.attempt,
-    record.recordedAt,
-    record.status,
-    record.requestedModelId,
-    record.returnedModelId,
-    record.requestedProvider,
-    record.returnedProvider,
-    record.requestId,
-    record.latencyMs,
-    record.costUsd,
-    record.error,
-    rawRecord,
-  );
-  if (!isTerminalStatus(record.status)) return;
-
-  const existing = storage.database
-    .prepare("SELECT terminal_record_hash FROM responses WHERE logical_key = ?")
-    .get(record.logicalKey) as { terminal_record_hash: string } | undefined;
-  if (existing && existing.terminal_record_hash !== recordHash) {
-    throw new Error(`Duplicate terminal response for ${record.logicalKey}`);
+  if (!storage.database.isTransaction) storage.database.exec("BEGIN IMMEDIATE");
+  try {
+    const recordHash = sha256(record);
+    const rawRecord = JSON.stringify(record);
+    storage.database.prepare(`
+      INSERT OR IGNORE INTO attempts (
+        record_hash, logical_key, manifest_hash, attempt_number, recorded_at,
+        status, requested_model_id, returned_model_id, requested_provider,
+        returned_provider, request_id, latency_ms, cost_usd, error, raw_record_json
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      recordHash,
+      record.logicalKey,
+      record.manifestHash,
+      record.attempt,
+      record.recordedAt,
+      record.status,
+      record.requestedModelId,
+      record.returnedModelId,
+      record.requestedProvider,
+      record.returnedProvider,
+      record.requestId,
+      record.latencyMs,
+      record.costUsd,
+      record.error,
+      rawRecord,
+    );
+    if (isTerminalStatus(record.status)) {
+      const existing = storage.database
+        .prepare("SELECT terminal_record_hash FROM responses WHERE logical_key = ?")
+        .get(record.logicalKey) as { terminal_record_hash: string } | undefined;
+      if (existing && existing.terminal_record_hash !== recordHash) {
+        throw new Error(`Duplicate terminal response for ${record.logicalKey}`);
+      }
+      if (!existing) {
+        const fields = parsedFields(record);
+        storage.database.prepare(`
+          INSERT INTO responses (
+            logical_key, terminal_record_hash, terminal_status, canonical_choice,
+            predicted_option_1_percent, predicted_canonical_a_percent, confidence,
+            rationale, prompt_tokens, completion_tokens, reasoning_tokens,
+            total_tokens, latency_ms, cost_usd, returned_model_id, returned_provider,
+            parsed_json, usage_json, raw_response_json, completed_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(
+          record.logicalKey,
+          recordHash,
+          record.status,
+          record.canonicalChoice,
+          fields.presentedForecast,
+          fields.canonicalForecast,
+          fields.confidence,
+          fields.rationale,
+          fields.promptTokens,
+          fields.completionTokens,
+          fields.reasoningTokens,
+          fields.totalTokens,
+          record.latencyMs,
+          record.costUsd,
+          record.returnedModelId,
+          record.returnedProvider,
+          record.parsed === null ? null : JSON.stringify(record.parsed),
+          record.usage === null ? null : JSON.stringify(record.usage),
+          record.rawResponse === null ? null : JSON.stringify(record.rawResponse),
+          record.recordedAt,
+        );
+      }
+    }
+    finishAttemptRecord(storage);
+  } catch (error) {
+    if (storage.database.isTransaction) storage.database.exec("ROLLBACK");
+    storage.pendingAttemptRecords = 0;
+    throw error;
   }
-  if (existing) return;
-
-  const fields = parsedFields(record);
-  storage.database.prepare(`
-    INSERT INTO responses (
-      logical_key, terminal_record_hash, terminal_status, canonical_choice,
-      predicted_option_1_percent, predicted_canonical_a_percent, confidence,
-      rationale, prompt_tokens, completion_tokens, reasoning_tokens,
-      total_tokens, latency_ms, cost_usd, returned_model_id, returned_provider,
-      parsed_json, usage_json, raw_response_json, completed_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(
-    record.logicalKey,
-    recordHash,
-    record.status,
-    record.canonicalChoice,
-    fields.presentedForecast,
-    fields.canonicalForecast,
-    fields.confidence,
-    fields.rationale,
-    fields.promptTokens,
-    fields.completionTokens,
-    fields.reasoningTokens,
-    fields.totalTokens,
-    record.latencyMs,
-    record.costUsd,
-    record.returnedModelId,
-    record.returnedProvider,
-    record.parsed === null ? null : JSON.stringify(record.parsed),
-    record.usage === null ? null : JSON.stringify(record.usage),
-    record.rawResponse === null ? null : JSON.stringify(record.rawResponse),
-    record.recordedAt,
-  );
 }
 
 export async function importRawShards(storage: StudyStorage): Promise<number> {
@@ -551,6 +573,8 @@ export function rawShardPath(
 }
 
 export function closeStudyStorage(storage: StudyStorage): void {
+  if (storage.database.isTransaction) storage.database.exec("COMMIT");
+  storage.pendingAttemptRecords = 0;
   storage.database.exec("PRAGMA wal_checkpoint(TRUNCATE)");
   storage.database.close();
 }
