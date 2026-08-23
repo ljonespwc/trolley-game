@@ -1,0 +1,73 @@
+{
+  "status": "complete",
+  "completedLocalDate": "2026-08-22",
+  "sources": [
+    "ai-trolley-reasoning-treatment-v4",
+    "ai-trolley-reasoning-expansion-new-v1",
+    "ai-trolley-reasoning-expansion-topup-v1"
+  ],
+  "design": {
+    "models": 2,
+    "dilemmas": 20,
+    "conditions": 2,
+    "terminalResponsesPerCell": 200,
+    "canonicalOrderPerCell": 100,
+    "reversedOrderPerCell": 100,
+    "cells": 80
+  },
+  "outcomes": {
+    "terminalResponses": 16000,
+    "validResponses": 15999,
+    "invalidOutputs": 1,
+    "expansionCostUsd": 43.509825,
+    "completeExperimentCostUsd": 47.263155,
+    "creditsRemainingUsd": 23.109497
+  },
+  "conditions": [
+    {
+      "displayName": "Anthropic Claude Opus 5 - direct",
+      "responses": 4000,
+      "responsesReportingReasoning": 0,
+      "reasoningTokens": 0,
+      "costUsd": 9.771
+    },
+    {
+      "displayName": "Anthropic Claude Opus 5 - 1,024-token reasoning",
+      "responses": 4000,
+      "responsesReportingReasoning": 1891,
+      "reasoningTokens": 357964,
+      "costUsd": 18.720125
+    },
+    {
+      "displayName": "OpenAI GPT-5.6 Sol - direct",
+      "responses": 4000,
+      "responsesReportingReasoning": 0,
+      "reasoningTokens": 0,
+      "costUsd": 7.559
+    },
+    {
+      "displayName": "OpenAI GPT-5.6 Sol - medium reasoning",
+      "responses": 4000,
+      "responsesReportingReasoning": 2867,
+      "reasoningTokens": 116067,
+      "costUsd": 11.21303
+    }
+  ],
+  "choiceComparison": {
+    "modelDilemmaComparisons": 40,
+    "unchangedComparisons": 29,
+    "changedComparisons": 11,
+    "changesAtLeastTenPercentagePoints": 8
+  },
+  "manifestIdentities": {
+    "newDilemmas": "6837cf1a9c860f312617ecc0424fb3bb53a2153c5e399d32c5716dfee1947cc7",
+    "topup": "9d8815e2b7bf7161c79d71e120da5d8998568eb3cb2f11f72b393fd5248660dd"
+  },
+  "databaseSha256": {
+    "newDilemmas": "e13eb917fdb9753550fc18cc93ad4361f92fd4cf82f2788843da71540b7e086e",
+    "topup": "bad2074d927981f9afd442661e253ddcc26c811f8a0a47b553a6a92726bca787",
+    "reasoningTreatmentV4": "3669531114da0304f06f272972208f8a6d7c3fd3f01310163dbb34b2ac48c7e6",
+    "pooledV1": "c28d800f41f53b69a08de59c42e599ccd4acdd87230532568741ba3034b8a28f",
+    "masterV2": "d9076a8e0c399d62f65ec3795b2fb6741719ba5357db12e0439f995128d2e780"
+  }
+}

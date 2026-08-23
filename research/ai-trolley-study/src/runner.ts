@@ -35,6 +35,7 @@ export type ExecutionOptions = {
   confirmation?: string;
   callCeiling?: number;
   spendCeiling?: number;
+  batchCallLimit?: number;
   continueOnEndpointUnavailable?: boolean;
   lane?: ExecutionLane;
 };
@@ -126,6 +127,12 @@ export function validateExecutionAuthorization(
   options: ExecutionOptions,
 ): void {
   if (!options.execute) return;
+  if (
+    options.batchCallLimit !== undefined &&
+    (!Number.isInteger(options.batchCallLimit) || options.batchCallLimit <= 0)
+  ) {
+    throw new Error("Batch call limit must be a positive integer");
+  }
   if (manifest.manifestVersion === 1) {
     if (options.confirmation !== manifest.executionConfirmation) {
       throw new Error("Execution confirmation does not match the frozen manifest");
@@ -436,6 +443,18 @@ export async function runFrozenStudy(
   }
 
   try {
+    const pendingSchedule = laneSchedule.filter(
+      (request) => !completed.has(request.logicalKey),
+    );
+    const executionSchedule =
+      options.batchCallLimit === undefined
+        ? pendingSchedule
+        : pendingSchedule.slice(0, options.batchCallLimit);
+    if (options.batchCallLimit !== undefined) {
+      console.log(
+        `This invocation is limited to ${executionSchedule.length} new logical responses.`,
+      );
+    }
     let reservedUsd = 0;
     let inFlight = 0;
     const executeRequest = async (request: ScheduledRequest): Promise<void> => {
@@ -666,8 +685,8 @@ export async function runFrozenStudy(
 
     const providerPartitions =
       manifest.manifestVersion === 2
-        ? partitionRequestsByProvider(laneSchedule, models)
-        : [laneSchedule];
+        ? partitionRequestsByProvider(executionSchedule, models)
+        : [executionSchedule];
     const partitions = providerPartitions.flatMap((partition) =>
       manifest.manifestVersion === 2
         ? shardProviderPartition(
@@ -714,7 +733,7 @@ export async function runFrozenStudy(
     );
     if (executionError) throw executionError;
     console.log(
-      `Run complete: ${completedCount} logical responses, $${spendUsd.toFixed(6)}.`,
+      `Invocation complete: ${completedCount} cumulative logical responses, $${spendUsd.toFixed(6)} cumulative.`,
     );
   } finally {
     if (storage) (await import("./storage")).closeStudyStorage(storage);

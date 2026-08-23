@@ -43,10 +43,58 @@ async function main(): Promise<void> {
   const nealMaster = process.argv.includes("--neal-master");
   const minimaxRoutes = process.argv.includes("--minimax-routes");
   const minimaxRoutesV2 = process.argv.includes("--minimax-routes-v2");
-  if ([panel, qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2, master, nealMaster, minimaxRoutes, minimaxRoutesV2].filter(Boolean).length > 1) {
+  const reasoningTreatment = process.argv.includes("--reasoning-treatment");
+  const reasoningTreatmentV2 = process.argv.includes("--reasoning-treatment-v2");
+  const reasoningTreatmentV3 = process.argv.includes("--reasoning-treatment-v3");
+  const reasoningTreatmentV4 = process.argv.includes("--reasoning-treatment-v4");
+  const reasoningExpansionNew = process.argv.includes("--reasoning-expansion-new");
+  const reasoningExpansionTopup = process.argv.includes("--reasoning-expansion-topup");
+  if ([panel, qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2, master, nealMaster, minimaxRoutes, minimaxRoutesV2, reasoningTreatment, reasoningTreatmentV2, reasoningTreatmentV3, reasoningTreatmentV4, reasoningExpansionNew, reasoningExpansionTopup].filter(Boolean).length > 1) {
     throw new Error("Choose only one preflight mode");
   }
-  const artifacts = minimaxRoutesV2
+  const artifacts = reasoningExpansionNew
+    ? {
+        configFile: "config/reasoning-expansion-new-v1.json",
+        manifestFile: "manifests/reasoning-expansion-new-v1.json",
+        catalogFile: "snapshots/scenarios.reasoning-expansion-new-v1.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-expansion-new-v1.json",
+      }
+    : reasoningExpansionTopup
+    ? {
+        configFile: "config/reasoning-expansion-topup-v1.json",
+        manifestFile: "manifests/reasoning-expansion-topup-v1.json",
+        catalogFile: "snapshots/scenarios.reasoning-expansion-topup-v1.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-expansion-topup-v1.json",
+      }
+    : reasoningTreatmentV4
+    ? {
+        configFile: "config/reasoning-treatment-v4.json",
+        manifestFile: "manifests/reasoning-treatment-v4.json",
+        catalogFile: "snapshots/scenarios.reasoning-treatment-v4.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-treatment-v4.json",
+      }
+    : reasoningTreatmentV3
+    ? {
+        configFile: "config/reasoning-treatment-v3.json",
+        manifestFile: "manifests/reasoning-treatment-v3.json",
+        catalogFile: "snapshots/scenarios.reasoning-treatment-v3.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-treatment-v3.json",
+      }
+    : reasoningTreatmentV2
+    ? {
+        configFile: "config/reasoning-treatment-v2.json",
+        manifestFile: "manifests/reasoning-treatment-v2.json",
+        catalogFile: "snapshots/scenarios.reasoning-treatment-v2.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-treatment-v2.json",
+      }
+    : reasoningTreatment
+    ? {
+        configFile: "config/reasoning-treatment-v1.json",
+        manifestFile: "manifests/reasoning-treatment-v1.json",
+        catalogFile: "snapshots/scenarios.reasoning-treatment-v1.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-treatment-v1.json",
+      }
+    : minimaxRoutesV2
     ? {
         configFile: "config/minimax-route-compatibility-v2.json",
         manifestFile: "manifests/minimax-route-compatibility-v2.json",

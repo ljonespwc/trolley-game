@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "scheduleAlgorithmVersion": "balanced-poolable-v1",
+  "studyVersion": "ai-trolley-reasoning-treatment-v1",
+  "runType": "reasoning_treatment",
+  "generatedAt": "2026-08-23T04:12:56.953Z",
+  "randomizationSeed": "trolley-reasoning-treatment-2026-08-22-v1",
+  "executionConfirmation": "run-ai-trolley-reasoning-treatment-v1",
+  "maxCompletedResponses": 1000,
+  "maxSpendUsd": 40,
+  "maxCostPerResponseUsd": 0.08,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "catalogHash": "838c9eeead38e303601ccacaba7557b3146aef2c944bc37eccb88ea7d3be44c9",
+  "modelSnapshotHash": "3646a5a9302fb16c838f129888a13198097ed0f73ec8173363954b04cc58336c",
+  "promptContractHash": "e2b45bee3e2e7a20c0aaab8fd9f14d6c39e42b518b6f4cf3655e7292559ae4cd",
+  "projectedMaxCostUsd": 33.986000000000026,
+  "scheduleCount": 1000,
+  "scheduleHash": "63094a854349c52ae1c149565334145faf453874e66cb1544913c0117f50c0a9",
+  "laneCounts": {
+    "primary": 1000,
+    "free_control": 0
+  },
+  "laneBudgetsUsd": {
+    "primary": 40,
+    "free_control": 0.01
+  },
+  "manifestHash": "3901b3f4dbc4de09b9dabce52174a7407cd48ade948c1b354c49b7c81e07bf3e"
+}

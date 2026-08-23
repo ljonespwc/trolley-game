@@ -1,0 +1,52 @@
+{
+  "studyVersion": "ai-trolley-reasoning-treatment-v4",
+  "manifestHash": "0e3a2dfba341c7bcaa563ad0bf24c321e81a1182d02c3fac13c0c7ac2f2c4430",
+  "status": "complete",
+  "scheduledResponses": 1000,
+  "terminalResponses": 1000,
+  "validResponses": 1000,
+  "invalidResponses": 0,
+  "sqliteIntegrity": "ok",
+  "v4SpendUsd": 3.75333,
+  "compatibilitySpendUsd": 0.7263,
+  "totalTreatmentProgramSpendUsd": 4.47963,
+  "originalFrozenArtifactHashesChecked": 102,
+  "originalFrozenArtifactsUnchanged": true,
+  "conditions": [
+    {
+      "conditionId": "openai-gpt-5-6-sol-azure-json-schema-direct",
+      "responses": 250,
+      "responsesWithReportedReasoning": 0,
+      "reportedReasoningTokens": 0,
+      "costUsd": 0.4905
+    },
+    {
+      "conditionId": "openai-gpt-5-6-sol-azure-json-schema-medium-reasoning",
+      "responses": 250,
+      "responsesWithReportedReasoning": 250,
+      "reportedReasoningTokens": 12151,
+      "costUsd": 0.87003
+    },
+    {
+      "conditionId": "anthropic-claude-opus-5-bedrock-strict-json-direct",
+      "responses": 250,
+      "responsesWithReportedReasoning": 0,
+      "reportedReasoningTokens": 0,
+      "costUsd": 0.633
+    },
+    {
+      "conditionId": "anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024",
+      "responses": 250,
+      "responsesWithReportedReasoning": 156,
+      "reportedReasoningTokens": 45072,
+      "costUsd": 1.7598
+    }
+  ],
+  "artifactHashes": {
+    "config": "ac376d689eb78fb65a3e4fcf8216764c519d10b7575010062a826655ed25be36",
+    "manifest": "25f2766995b8abc083ef603e601e9a23690529c892fffe98d2392ff76310a7fc",
+    "scenarioSnapshot": "ee29c31ba6d78ab386eebe693f847bc686a3ae74c30066dd02bbc1158cd6769a",
+    "modelSnapshot": "829b111e45dd618318a0652b7a0ab131e62f323beee6d75a12c545114a11ceee",
+    "sqlite": "3669531114da0304f06f272972208f8a6d7c3fd3f01310163dbb34b2ac48c7e6"
+  }
+}

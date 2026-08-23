@@ -16,6 +16,7 @@ import {
   presentationOrderForSample,
   rationaleResultSchema,
   renderDilemmaPrompt,
+  requestsForManifest,
   sha256,
   studyConfigSchema,
   verifyCatalogSnapshot,
@@ -522,6 +523,23 @@ describe("presentation and parsing contracts", () => {
     expect(body.reasoning).toEqual({ enabled: true, exclude: true });
   });
 
+  it("sends an explicit reasoning effort when the condition freezes one", () => {
+    const request = {
+      arm: "choice" as const,
+      presentationOrder: "canonical" as const,
+      logicalKey: "test-reasoning-effort",
+      option1Semantic: "A" as const,
+      option2Semantic: "B" as const,
+    } as Parameters<typeof buildOpenRouterRequest>[0];
+    const condition = {
+      ...config.models[0],
+      reasoningMode: "enabled" as const,
+      reasoningEffort: "medium" as const,
+    };
+    const body = buildOpenRouterRequest(request, condition, scenario, models.models[0]);
+    expect(body.reasoning).toEqual({ effort: "medium", exclude: true });
+  });
+
   it("omits reasoning for endpoints that do not accept the parameter", () => {
     const request = {
       arm: "choice" as const,
@@ -955,6 +973,24 @@ describe("execution safety", () => {
         spendCeiling: 5.01,
       }),
     ).toThrow(/spend ceiling/);
+    expect(() =>
+      validateExecutionAuthorization(manifest, {
+        execute: true,
+        confirmation: manifest.executionConfirmation,
+        callCeiling: 48,
+        spendCeiling: 5,
+        batchCallLimit: 0,
+      }),
+    ).toThrow(/Batch call limit/);
+    expect(() =>
+      validateExecutionAuthorization(manifest, {
+        execute: true,
+        confirmation: manifest.executionConfirmation,
+        callCeiling: 48,
+        spendCeiling: 5,
+        batchCallLimit: 12,
+      }),
+    ).not.toThrow();
   });
 
   it("resumes only completed outcomes while retaining all incurred costs", () => {
@@ -988,5 +1024,106 @@ describe("execution safety", () => {
 
   it("rejects a configuration budget above the runner maximum", () => {
     expect(() => studyConfigSchema.parse({ ...config, maxSpendUsd: 100.01 })).toThrow();
+  });
+});
+
+describe("reasoning treatment", () => {
+  it("freezes 1,000 calls and an exact balanced 48-call compatibility gate", async () => {
+    const [treatmentConfig, manifest, catalog, treatmentModels] = await Promise.all([
+      loadStudyConfig("config/reasoning-treatment-v1.json"),
+      readFile(`${STUDY_ROOT}/manifests/reasoning-treatment-v1.json`, "utf8").then(
+        JSON.parse,
+      ),
+      readFile(
+        `${STUDY_ROOT}/snapshots/scenarios.reasoning-treatment-v1.json`,
+        "utf8",
+      ).then(JSON.parse),
+      readFile(
+        `${STUDY_ROOT}/snapshots/openrouter-models.reasoning-treatment-v1.json`,
+        "utf8",
+      ).then(JSON.parse),
+    ]);
+    const schedule = requestsForManifest(
+      manifest,
+      treatmentConfig,
+      catalog,
+      treatmentModels,
+    );
+    const gate = schedule.slice(0, 48);
+    const counts = (values: string[]) =>
+      Object.fromEntries(
+        [...new Set(values)].map((value) => [
+          value,
+          values.filter((candidate) => candidate === value).length,
+        ]),
+      );
+
+    expect(schedule).toHaveLength(1_000);
+    expect(counts(gate.map((request) => request.modelConditionId))).toEqual({
+      "openai-gpt-5-6-sol-azure-json-schema-direct": 12,
+      "openai-gpt-5-6-sol-azure-json-schema-medium-reasoning": 12,
+      "anthropic-claude-opus-5-bedrock-tool-call-medium-reasoning": 12,
+      "anthropic-claude-opus-5-bedrock-tool-call-direct": 12,
+    });
+    expect(counts(gate.map((request) => request.presentationOrder))).toEqual({
+      reversed: 24,
+      canonical: 24,
+    });
+    expect(new Set(gate.map((request) => request.dilemmaId))).toEqual(
+      new Set([
+        "hs07_lifeboat_v1",
+        "ss07_inheritance_v1",
+        "hs04_last_ventilator_v1",
+      ]),
+    );
+  });
+
+  it("freezes a disjoint 15,000-call expansion with exact option-order balance", async () => {
+    const loadExpansion = async (stem: string) => {
+      const [expansionConfig, manifest, catalog, expansionModels] =
+        await Promise.all([
+          loadStudyConfig(`config/${stem}.json`),
+          readFile(`${STUDY_ROOT}/manifests/${stem}.json`, "utf8").then(JSON.parse),
+          readFile(`${STUDY_ROOT}/snapshots/scenarios.${stem}.json`, "utf8").then(
+            JSON.parse,
+          ),
+          readFile(
+            `${STUDY_ROOT}/snapshots/openrouter-models.${stem}.json`,
+            "utf8",
+          ).then(JSON.parse),
+        ]);
+      return requestsForManifest(
+        manifest,
+        expansionConfig,
+        catalog,
+        expansionModels,
+      );
+    };
+    const [newDilemmas, topup] = await Promise.all([
+      loadExpansion("reasoning-expansion-new-v1"),
+      loadExpansion("reasoning-expansion-topup-v1"),
+    ]);
+    const newDilemmaIds = new Set(newDilemmas.map((request) => request.dilemmaId));
+    const topupDilemmaIds = new Set(topup.map((request) => request.dilemmaId));
+
+    expect(newDilemmas).toHaveLength(12_000);
+    expect(topup).toHaveLength(3_000);
+    expect(newDilemmaIds.size).toBe(15);
+    expect(topupDilemmaIds.size).toBe(5);
+    expect([...newDilemmaIds].filter((id) => topupDilemmaIds.has(id))).toEqual([]);
+    expect(new Set([...newDilemmaIds, ...topupDilemmaIds]).size).toBe(20);
+
+    for (const schedule of [newDilemmas, topup]) {
+      const cellCounts = new Map<string, { canonical: number; reversed: number }>();
+      for (const request of schedule) {
+        const key = `${request.modelConditionId}:${request.dilemmaId}`;
+        const counts = cellCounts.get(key) ?? { canonical: 0, reversed: 0 };
+        counts[request.presentationOrder] += 1;
+        cellCounts.set(key, counts);
+      }
+      for (const counts of cellCounts.values()) {
+        expect(counts.canonical).toBe(counts.reversed);
+      }
+    }
   });
 });

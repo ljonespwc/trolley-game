@@ -91,11 +91,19 @@ export function buildOpenRouterRequest(
       },
     },
   };
-  if (condition.reasoningMode !== "omit") {
-    body.reasoning = {
-      enabled: condition.reasoningMode === "enabled",
-      exclude: true,
-    };
+  if (
+    condition.reasoningMode !== "omit" &&
+    condition.reasoningMode !== "provider_default"
+  ) {
+    body.reasoning =
+      condition.reasoningMode === "enabled" && condition.reasoningBudgetTokens
+        ? { max_tokens: condition.reasoningBudgetTokens, exclude: true }
+        : condition.reasoningMode === "enabled" && condition.reasoningEffort
+        ? { effort: condition.reasoningEffort, exclude: true }
+        : {
+            enabled: condition.reasoningMode === "enabled",
+            exclude: true,
+          };
   }
   if (condition.outputStrategy === "json_schema") {
     body.response_format = { type: "json_schema", json_schema: jsonSchema };

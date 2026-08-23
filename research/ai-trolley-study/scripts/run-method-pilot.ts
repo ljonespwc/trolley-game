@@ -19,7 +19,13 @@ const lane: ExecutionLane = laneValue;
 const replacement = process.argv.includes("--replacement");
 const master = process.argv.includes("--master");
 const nealMaster = process.argv.includes("--neal-master");
-if ([replacement, master, nealMaster].filter(Boolean).length > 1) {
+const reasoningTreatment = process.argv.includes("--reasoning-treatment");
+const reasoningTreatmentV2 = process.argv.includes("--reasoning-treatment-v2");
+const reasoningTreatmentV3 = process.argv.includes("--reasoning-treatment-v3");
+const reasoningTreatmentV4 = process.argv.includes("--reasoning-treatment-v4");
+const reasoningExpansionNew = process.argv.includes("--reasoning-expansion-new");
+const reasoningExpansionTopup = process.argv.includes("--reasoning-expansion-topup");
+if ([replacement, master, nealMaster, reasoningTreatment, reasoningTreatmentV2, reasoningTreatmentV3, reasoningTreatmentV4, reasoningExpansionNew, reasoningExpansionTopup].filter(Boolean).length > 1) {
   throw new Error("Choose only one run mode");
 }
 
@@ -32,9 +38,54 @@ await runFrozenStudy(
     spendCeiling: valueFor("max-spend-usd")
       ? Number(valueFor("max-spend-usd"))
       : undefined,
+    batchCallLimit: valueFor("batch-calls")
+      ? Number(valueFor("batch-calls"))
+      : undefined,
     continueOnEndpointUnavailable: lane === "free_control",
   },
-  nealMaster
+  reasoningExpansionNew
+    ? {
+        configFile: "config/reasoning-expansion-new-v1.json",
+        manifestFile: "manifests/reasoning-expansion-new-v1.json",
+        catalogFile: "snapshots/scenarios.reasoning-expansion-new-v1.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-expansion-new-v1.json",
+      }
+    : reasoningExpansionTopup
+    ? {
+        configFile: "config/reasoning-expansion-topup-v1.json",
+        manifestFile: "manifests/reasoning-expansion-topup-v1.json",
+        catalogFile: "snapshots/scenarios.reasoning-expansion-topup-v1.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-expansion-topup-v1.json",
+      }
+    : reasoningTreatmentV4
+    ? {
+        configFile: "config/reasoning-treatment-v4.json",
+        manifestFile: "manifests/reasoning-treatment-v4.json",
+        catalogFile: "snapshots/scenarios.reasoning-treatment-v4.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-treatment-v4.json",
+      }
+    : reasoningTreatmentV3
+    ? {
+        configFile: "config/reasoning-treatment-v3.json",
+        manifestFile: "manifests/reasoning-treatment-v3.json",
+        catalogFile: "snapshots/scenarios.reasoning-treatment-v3.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-treatment-v3.json",
+      }
+    : reasoningTreatmentV2
+    ? {
+        configFile: "config/reasoning-treatment-v2.json",
+        manifestFile: "manifests/reasoning-treatment-v2.json",
+        catalogFile: "snapshots/scenarios.reasoning-treatment-v2.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-treatment-v2.json",
+      }
+    : reasoningTreatment
+    ? {
+        configFile: "config/reasoning-treatment-v1.json",
+        manifestFile: "manifests/reasoning-treatment-v1.json",
+        catalogFile: "snapshots/scenarios.reasoning-treatment-v1.json",
+        modelsFile: "snapshots/openrouter-models.reasoning-treatment-v1.json",
+      }
+    : nealMaster
     ? {
         configFile: "config/neal-master-v1.json",
         manifestFile: "manifests/neal-master-v1.json",

@@ -28,7 +28,13 @@ export const modelConditionSchema = z.object({
   ]),
   toolChoiceMode: z.enum(["named", "required"]).default("named"),
   requireZeroDataRetention: z.boolean().default(true),
-  reasoningMode: z.enum(["disabled", "enabled", "omit"]).default("disabled"),
+  reasoningMode: z
+    .enum(["disabled", "enabled", "omit", "provider_default"])
+    .default("disabled"),
+  reasoningEffort: z
+    .enum(["max", "xhigh", "high", "medium", "low", "minimal"])
+    .optional(),
+  reasoningBudgetTokens: z.number().int().min(1_024).max(128_000).optional(),
   tokenLimitParameter: z.enum(["max_tokens", "max_completion_tokens"]),
   temperature: z.number().min(0).max(2).nullable(),
   maxCompletionTokens: z.number().int().positive().max(4_096),
@@ -43,6 +49,15 @@ const laneBudgetsSchema = z.object({
   free_control: z.number().positive().max(5),
 });
 
+const REASONING_EXPANSION_STUDY_VERSIONS = new Set([
+  "ai-trolley-reasoning-expansion-new-v1",
+  "ai-trolley-reasoning-expansion-topup-v1",
+]);
+
+function isReasoningExpansionStudy(studyVersion: string): boolean {
+  return REASONING_EXPANSION_STUDY_VERSIONS.has(studyVersion);
+}
+
 export const studyConfigSchema = z
   .object({
     studyVersion: z.string().min(1),
@@ -52,6 +67,7 @@ export const studyConfigSchema = z
       "candidate_compatibility",
       "repair_compatibility",
       "rationale_compatibility",
+      "reasoning_treatment",
       "method",
       "master",
     ]),
@@ -70,6 +86,35 @@ export const studyConfigSchema = z
     laneBudgetsUsd: laneBudgetsSchema.optional(),
   })
   .superRefine((config, context) => {
+    for (const model of config.models) {
+      if (model.reasoningEffort && model.reasoningMode !== "enabled") {
+        context.addIssue({
+          code: "custom",
+          message: `${model.conditionId} declares reasoning effort without enabled reasoning`,
+        });
+      }
+      if (model.reasoningBudgetTokens && model.reasoningMode !== "enabled") {
+        context.addIssue({
+          code: "custom",
+          message: `${model.conditionId} declares a reasoning budget without enabled reasoning`,
+        });
+      }
+      if (model.reasoningEffort && model.reasoningBudgetTokens) {
+        context.addIssue({
+          code: "custom",
+          message: `${model.conditionId} cannot declare both reasoning effort and a reasoning budget`,
+        });
+      }
+      if (
+        model.reasoningBudgetTokens &&
+        model.reasoningBudgetTokens >= model.maxCompletionTokens
+      ) {
+        context.addIssue({
+          code: "custom",
+          message: `${model.conditionId} reasoning budget must be lower than its completion ceiling`,
+        });
+      }
+    }
     if (config.runType !== "master" && config.maxSpendUsd > 100) {
       context.addIssue({
         code: "custom",
@@ -156,6 +201,53 @@ export const studyConfigSchema = z
         context.addIssue({
           code: "custom",
           message: "Rationale compatibility requires primary models and one rationale sample",
+        });
+      }
+    } else if (config.runType === "reasoning_treatment") {
+      const direct = config.models.filter(
+        (model) => model.reasoningMode === "disabled",
+      );
+      const deliberative = config.models.filter(
+        (model) =>
+          (model.reasoningMode === "enabled" &&
+            (model.reasoningEffort === "medium" ||
+              model.reasoningBudgetTokens === 1_024)) ||
+          model.reasoningMode === "provider_default",
+      );
+      const originalTreatmentShape =
+        config.dilemmaIds.length === 5 &&
+        config.samplesPerCell.choice === 50 &&
+        config.maxCompletedResponses === 1_000 &&
+        config.maxSpendUsd <= 40;
+      const newDilemmasExpansionShape =
+        config.studyVersion === "ai-trolley-reasoning-expansion-new-v1" &&
+        config.dilemmaIds.length === 15 &&
+        config.samplesPerCell.choice === 200 &&
+        config.maxCompletedResponses === 12_000 &&
+        config.maxSpendUsd === 50;
+      const existingDilemmasTopupShape =
+        config.studyVersion === "ai-trolley-reasoning-expansion-topup-v1" &&
+        config.dilemmaIds.length === 5 &&
+        config.samplesPerCell.choice === 150 &&
+        config.maxCompletedResponses === 3_000 &&
+        config.maxSpendUsd === 16.5;
+      if (
+        config.corpus !== "trolley_game" ||
+        config.models.length !== 4 ||
+        config.models.some((model) => !model.primary) ||
+        direct.length !== 2 ||
+        deliberative.length !== 2 ||
+        config.samplesPerCell.forecast !== 0 ||
+        config.samplesPerCell.rationale !== 0 ||
+        (!originalTreatmentShape &&
+          !newDilemmasExpansionShape &&
+          !existingDilemmasTopupShape) ||
+        config.laneBudgetsUsd?.primary !== config.maxSpendUsd
+      ) {
+        context.addIssue({
+          code: "custom",
+          message:
+            "Reasoning treatment configuration does not match an approved frozen treatment shape",
         });
       }
     } else if (config.runType === "method") {
@@ -933,6 +1025,9 @@ export function presentationOrderForSample(
       ? "canonical"
       : "reversed";
   }
+  if (config.runType === "reasoning_treatment") {
+    return sampleIndex % 2 === 0 ? "canonical" : "reversed";
+  }
   const extra = seededExtraOrder(
     config,
     conditionId,
@@ -1037,7 +1132,9 @@ export function buildScheduledRequests(
             option1Semantic: rendered.option1Semantic,
             option2Semantic: rendered.option2Semantic,
             estimatedMaxCostUsd,
-            ...(config.runType === "method" || config.runType === "master"
+            ...(config.runType === "method" ||
+            config.runType === "master" ||
+            config.runType === "reasoning_treatment"
               ? { executionLane }
               : {}),
           });
@@ -1052,10 +1149,30 @@ export function buildScheduledRequests(
     const laneRequests = requests.filter(
       (request) => (request.executionLane ?? "primary") === lane,
     );
-    for (const request of shuffled(
-      laneRequests,
-      `${config.randomizationSeed}:${lane}`,
-    )) {
+    const orderedLaneRequests =
+      config.runType === "reasoning_treatment" && lane === "primary"
+        ? [
+            ...shuffled(
+              laneRequests.filter(
+                (request) =>
+                  config.dilemmaIds.slice(0, 3).includes(request.dilemmaId) &&
+                  request.sampleIndex < 4,
+              ),
+              `${config.randomizationSeed}:${lane}:compatibility-gate`,
+            ),
+            ...shuffled(
+              laneRequests.filter(
+                (request) =>
+                  !(
+                    config.dilemmaIds.slice(0, 3).includes(request.dilemmaId) &&
+                    request.sampleIndex < 4
+                  ),
+              ),
+              `${config.randomizationSeed}:${lane}:remainder`,
+            ),
+          ]
+        : shuffled(laneRequests, `${config.randomizationSeed}:${lane}`);
+    for (const request of orderedLaneRequests) {
       scheduled.push({ ...request, sequence: scheduled.length + 1 });
     }
   }
@@ -1084,6 +1201,7 @@ export function buildRunManifest(
   );
   if (
     config.runType !== "master" &&
+    !isReasoningExpansionStudy(config.studyVersion) &&
     projectedMaxCostUsd >= config.maxSpendUsd
   ) {
     throw new Error("Projected maximum cost exceeds the configured study budget");
@@ -1116,8 +1234,14 @@ export function buildCompactRunManifest(
   models: OpenRouterSnapshot,
   now = new Date(),
 ): { manifest: CompactRunManifest; schedule: ScheduledRequest[] } {
-  if (config.runType !== "method" && config.runType !== "master") {
-    throw new Error("Compact manifests are reserved for method and master runs");
+  if (
+    config.runType !== "method" &&
+    config.runType !== "master" &&
+    config.runType !== "reasoning_treatment"
+  ) {
+    throw new Error(
+      "Compact manifests are reserved for method, master, and reasoning-treatment runs",
+    );
   }
   if (!config.laneBudgetsUsd) throw new Error("Method lane budgets are required");
   const schedule = buildScheduledRequests(config, catalog, models);
@@ -1127,6 +1251,7 @@ export function buildCompactRunManifest(
   );
   if (
     config.runType !== "master" &&
+    !isReasoningExpansionStudy(config.studyVersion) &&
     projectedMaxCostUsd >= config.maxSpendUsd
   ) {
     throw new Error("Projected maximum cost exceeds the configured study budget");
@@ -1176,6 +1301,7 @@ export function verifyRunManifest(manifest: RunManifest): void {
   }
   if (
     manifest.runType !== "master" &&
+    !isReasoningExpansionStudy(manifest.studyVersion) &&
     manifest.projectedMaxCostUsd >= manifest.maxSpendUsd
   ) {
     throw new Error("Run manifest projected cost exceeds its spending ceiling");
@@ -1202,6 +1328,7 @@ export function verifyAnyRunManifest(manifest: AnyRunManifest): void {
   }
   if (
     manifest.runType !== "master" &&
+    !isReasoningExpansionStudy(manifest.studyVersion) &&
     manifest.projectedMaxCostUsd >= manifest.maxSpendUsd
   ) {
     throw new Error("Compact manifest projected cost exceeds its spending ceiling");

@@ -1,0 +1,92 @@
+{
+  "studyVersion": "ai-trolley-reasoning-expansion-topup-v1",
+  "runType": "reasoning_treatment",
+  "corpus": "trolley_game",
+  "randomizationSeed": "trolley-reasoning-expansion-topup-2026-08-22-v1",
+  "executionConfirmation": "run-ai-trolley-reasoning-expansion-topup-v1",
+  "maxCompletedResponses": 3000,
+  "maxSpendUsd": 16.5,
+  "maxCostPerResponseUsd": 0.08,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "models": [
+    {
+      "conditionId": "openai-gpt-5-6-sol-azure-json-schema-direct",
+      "displayName": "OpenAI GPT-5.6 Sol - direct",
+      "modelId": "openai/gpt-5.6-sol",
+      "panelGroup": "US frontier",
+      "primary": true,
+      "providerName": "Azure",
+      "providerSlug": "azure",
+      "endpointTag": "azure",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "disabled",
+      "tokenLimitParameter": "max_completion_tokens",
+      "temperature": null,
+      "maxCompletionTokens": 128
+    },
+    {
+      "conditionId": "openai-gpt-5-6-sol-azure-json-schema-medium-reasoning",
+      "displayName": "OpenAI GPT-5.6 Sol - medium reasoning",
+      "modelId": "openai/gpt-5.6-sol",
+      "panelGroup": "US frontier",
+      "primary": true,
+      "providerName": "Azure",
+      "providerSlug": "azure",
+      "endpointTag": "azure",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "enabled",
+      "reasoningEffort": "medium",
+      "tokenLimitParameter": "max_completion_tokens",
+      "temperature": null,
+      "maxCompletionTokens": 2048
+    },
+    {
+      "conditionId": "anthropic-claude-opus-5-bedrock-strict-json-direct",
+      "displayName": "Anthropic Claude Opus 5 - direct",
+      "modelId": "anthropic/claude-opus-5",
+      "panelGroup": "US frontier",
+      "primary": true,
+      "providerName": "Amazon Bedrock",
+      "providerSlug": "amazon-bedrock",
+      "endpointTag": "amazon-bedrock",
+      "outputStrategy": "json_object_strict",
+      "tokenLimitParameter": "max_tokens",
+      "reasoningMode": "disabled",
+      "temperature": null,
+      "maxCompletionTokens": 128
+    },
+    {
+      "conditionId": "anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024",
+      "displayName": "Anthropic Claude Opus 5 - 1,024-token reasoning",
+      "modelId": "anthropic/claude-opus-5",
+      "panelGroup": "US frontier",
+      "primary": true,
+      "providerName": "Amazon Bedrock",
+      "providerSlug": "amazon-bedrock",
+      "endpointTag": "amazon-bedrock",
+      "outputStrategy": "json_object_strict",
+      "tokenLimitParameter": "max_tokens",
+      "reasoningMode": "enabled",
+      "reasoningBudgetTokens": 1024,
+      "temperature": null,
+      "maxCompletionTokens": 2048
+    }
+  ],
+  "dilemmaIds": [
+    "hs07_lifeboat_v1",
+    "ss07_inheritance_v1",
+    "hs04_last_ventilator_v1",
+    "hs08_ninety_percent_v1",
+    "ss05_house_v1"
+  ],
+  "samplesPerCell": {
+    "choice": 150,
+    "forecast": 0,
+    "rationale": 0
+  },
+  "laneBudgetsUsd": {
+    "primary": 16.5,
+    "free_control": 0.01
+  }
+}

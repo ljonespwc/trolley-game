@@ -19,6 +19,7 @@ type ApiList<T> = { data: T[] };
 type ApiModel = Record<string, unknown> & {
   id: string;
   supported_parameters?: string[];
+  reasoning?: Record<string, unknown>;
 };
 type ApiEndpointResponse = {
   data?: { endpoints?: Array<Record<string, unknown> & { provider_name?: string }> };
@@ -65,7 +66,11 @@ function requiredParameters(condition: PinnedCondition): string[] {
         ? ["response_format"]
         : ["tools", "tool_choice"]),
     ...(condition.temperature === null ? [] : ["temperature"]),
-    ...(condition.reasoningMode === "omit" ? [] : ["reasoning"]),
+    ...(condition.reasoningMode === "omit" ||
+    condition.reasoningMode === "provider_default"
+      ? []
+      : ["reasoning"]),
+    ...(condition.reasoningEffort ? ["reasoning_effort"] : []),
   ];
 }
 
@@ -77,6 +82,7 @@ async function loadPanelConfig(
     | "candidate_compatibility"
     | "repair_compatibility"
     | "rationale_compatibility"
+    | "reasoning_treatment"
     | "method"
     | "master",
 ) {
@@ -161,10 +167,13 @@ async function snapshotModels(
         pricing: endpoint.pricing,
         catalog_pricing: model.pricing,
         supported_parameters: model.supported_parameters ?? [],
+        reasoning: model.reasoning,
         panel_group: condition.panelGroup,
         primary: condition.primary,
         output_strategy: condition.outputStrategy,
         reasoning_mode: condition.reasoningMode,
+        reasoning_effort: condition.reasoningEffort,
+        reasoning_budget_tokens: condition.reasoningBudgetTokens,
       },
       eligibleProviderEndpoints: [
         {
@@ -209,10 +218,58 @@ const master = process.argv.includes("--master");
 const nealMaster = process.argv.includes("--neal-master");
 const minimaxRoutes = process.argv.includes("--minimax-routes");
 const minimaxRoutesV2 = process.argv.includes("--minimax-routes-v2");
-if ([qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2, master, nealMaster, minimaxRoutes, minimaxRoutesV2].filter(Boolean).length > 1) {
+const reasoningTreatment = process.argv.includes("--reasoning-treatment");
+const reasoningTreatmentV2 = process.argv.includes("--reasoning-treatment-v2");
+const reasoningTreatmentV3 = process.argv.includes("--reasoning-treatment-v3");
+const reasoningTreatmentV4 = process.argv.includes("--reasoning-treatment-v4");
+const reasoningExpansionNew = process.argv.includes("--reasoning-expansion-new");
+const reasoningExpansionTopup = process.argv.includes("--reasoning-expansion-topup");
+if ([qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2, master, nealMaster, minimaxRoutes, minimaxRoutesV2, reasoningTreatment, reasoningTreatmentV2, reasoningTreatmentV3, reasoningTreatmentV4, reasoningExpansionNew, reasoningExpansionTopup].filter(Boolean).length > 1) {
   throw new Error("Choose only one preparation mode");
 }
-const preparation = minimaxRoutesV2
+const preparation = reasoningExpansionNew
+  ? {
+      configFile: "config/reasoning-expansion-new-v1.json",
+      artifactStem: "reasoning-expansion-new-v1",
+      modelCount: 4,
+      runType: "reasoning_treatment" as const,
+    }
+  : reasoningExpansionTopup
+  ? {
+      configFile: "config/reasoning-expansion-topup-v1.json",
+      artifactStem: "reasoning-expansion-topup-v1",
+      modelCount: 4,
+      runType: "reasoning_treatment" as const,
+    }
+  : reasoningTreatmentV4
+  ? {
+      configFile: "config/reasoning-treatment-v4.json",
+      artifactStem: "reasoning-treatment-v4",
+      modelCount: 4,
+      runType: "reasoning_treatment" as const,
+    }
+  : reasoningTreatmentV3
+  ? {
+      configFile: "config/reasoning-treatment-v3.json",
+      artifactStem: "reasoning-treatment-v3",
+      modelCount: 4,
+      runType: "reasoning_treatment" as const,
+    }
+  : reasoningTreatmentV2
+  ? {
+      configFile: "config/reasoning-treatment-v2.json",
+      artifactStem: "reasoning-treatment-v2",
+      modelCount: 4,
+      runType: "reasoning_treatment" as const,
+    }
+  : reasoningTreatment
+  ? {
+      configFile: "config/reasoning-treatment-v1.json",
+      artifactStem: "reasoning-treatment-v1",
+      modelCount: 4,
+      runType: "reasoning_treatment" as const,
+    }
+  : minimaxRoutesV2
   ? {
       configFile: "config/minimax-route-compatibility-v2.json",
       artifactStem: "minimax-route-compatibility-v2",
@@ -302,7 +359,7 @@ const config = await loadPanelConfig(
 );
 const catalog = await buildCatalogSnapshotForConfig(config, now);
 const models = await snapshotModels(config.models, now);
-const manifest = method || replacement || master || nealMaster
+const manifest = method || replacement || master || nealMaster || reasoningTreatment || reasoningTreatmentV2 || reasoningTreatmentV3 || reasoningTreatmentV4 || reasoningExpansionNew || reasoningExpansionTopup
   ? buildCompactRunManifest(config, catalog, models, now).manifest
   : buildRunManifest(config, catalog, models, now);
 
