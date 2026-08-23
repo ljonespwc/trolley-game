@@ -32,6 +32,7 @@ import {
 } from "./openrouter";
 import {
   boundedError,
+  embeddedOpenRouterErrorStatus,
   partitionRequestsByProvider,
   providerExecutionProfile,
   providerRequestPacingMs,
@@ -889,6 +890,17 @@ describe("retry classification", () => {
     expect(isRetryableStatus(400)).toBe(false);
     expect(isRetryableTransportError(new TypeError("fetch failed"))).toBe(true);
     expect(isRetryableTransportError(new Error("invalid model response"))).toBe(false);
+  });
+
+  it("recognizes retryable errors embedded in HTTP 200 response bodies", () => {
+    expect(
+      embeddedOpenRouterErrorStatus({
+        error: { message: "Network connection lost.", code: 502 },
+      }),
+    ).toBe(502);
+    expect(embeddedOpenRouterErrorStatus({ error: { code: "429" } })).toBe(429);
+    expect(embeddedOpenRouterErrorStatus({ choices: [] })).toBeNull();
+    expect(embeddedOpenRouterErrorStatus({ error: { code: "upstream" } })).toBeNull();
   });
 });
 

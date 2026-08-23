@@ -52,6 +52,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object";
 }
 
+export function embeddedOpenRouterErrorStatus(
+  responseBody: Record<string, unknown>,
+): number | null {
+  if (!isRecord(responseBody.error)) return null;
+  const code = responseBody.error.code;
+  const numericCode =
+    typeof code === "number"
+      ? code
+      : typeof code === "string" && /^\d+$/.test(code)
+        ? Number(code)
+        : Number.NaN;
+  return Number.isInteger(numericCode) ? numericCode : null;
+}
+
 async function loadJson<T>(path: string): Promise<T> {
   return JSON.parse(await readFile(path, "utf8")) as T;
 }
@@ -489,19 +503,34 @@ export async function runFrozenStudy(
             typeof responseBody.provider === "string" ? responseBody.provider : null;
           const usage = isRecord(responseBody.usage) ? responseBody.usage : null;
           const costUsd = usage && typeof usage.cost === "number" ? usage.cost : null;
+          const embeddedErrorStatus = result.response.ok
+            ? embeddedOpenRouterErrorStatus(responseBody)
+            : null;
+          const effectiveErrorStatus = result.response.ok
+            ? embeddedErrorStatus
+            : result.response.status;
           let status: AttemptStatus;
           let parsed: unknown = null;
           let canonicalChoice: "A" | "B" | null = null;
           let error: string | null = null;
 
-          if (!result.response.ok) {
+          if (effectiveErrorStatus !== null) {
             status =
               options.continueOnEndpointUnavailable &&
-              isRetryableStatus(result.response.status) &&
+              isRetryableStatus(effectiveErrorStatus) &&
               attempt === manifest.maxTransportAttempts
                 ? "unavailable"
                 : "api_error";
-            error = `OpenRouter HTTP ${result.response.status}`;
+            const embeddedMessage = isRecord(responseBody.error)
+              ? responseBody.error.message
+              : null;
+            error = result.response.ok
+              ? `OpenRouter embedded ${effectiveErrorStatus}${
+                  typeof embeddedMessage === "string"
+                    ? `: ${boundedError(embeddedMessage)}`
+                    : ""
+                }`
+              : `OpenRouter HTTP ${effectiveErrorStatus}`;
           } else {
             ({ status, parsed, canonicalChoice, error } = parseOutcome(
               request,
@@ -541,18 +570,21 @@ export async function runFrozenStudy(
           };
           await persistRecord(logPath, record, storage);
 
-          if (!result.response.ok && costUsd !== null) {
+          if (effectiveErrorStatus !== null && costUsd !== null) {
             spendUsd += costUsd;
           }
 
-          if (!result.response.ok && isRetryableStatus(result.response.status)) {
+          if (
+            effectiveErrorStatus !== null &&
+            isRetryableStatus(effectiveErrorStatus)
+          ) {
             if (attempt < manifest.maxTransportAttempts) {
               if (spendUsd + reservedUsd >= spendCeiling) {
                 throw new Error("A retry would cross the spending ceiling");
               }
               await sleep(
                 Math.max(
-                  retryDelayMs(attempt, lane, result.response.status),
+                  retryDelayMs(attempt, lane, effectiveErrorStatus),
                   retryAfterMs(result.response) ?? 0,
                 ),
               );
@@ -568,10 +600,12 @@ export async function runFrozenStudy(
               break;
             }
             throw new ProviderCooldownRequiredError(
-              `Retry limit reached after HTTP ${result.response.status}`,
+              `Retry limit reached after OpenRouter status ${effectiveErrorStatus}`,
             );
           }
-          if (!result.response.ok) throw new Error(error ?? "OpenRouter request failed");
+          if (effectiveErrorStatus !== null) {
+            throw new Error(error ?? "OpenRouter request failed");
+          }
           if (status === "api_error") {
             throw new Error(error ?? "Response safety check failed");
           }
