@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   STUDY_ROOT,
   buildCatalogSnapshot,
+  buildCatalogSnapshotForConfig,
   buildCompactRunManifest,
   buildRunManifest,
   buildScheduledRequests,
@@ -32,7 +33,9 @@ import {
 import {
   boundedError,
   partitionRequestsByProvider,
+  providerExecutionProfile,
   providerRequestPacingMs,
+  providerWorkerLimit,
   shardProviderPartition,
   summarizeAttemptRecords,
   validateExecutionAuthorization,
@@ -611,7 +614,13 @@ describe("method pilot schedule", () => {
     expect(coreWeaveRequest).toBeDefined();
     expect(azureRequest).toBeDefined();
     expect(providerRequestPacingMs(coreWeaveRequest!, frozenModels)).toBe(3_500);
+    expect(providerWorkerLimit(coreWeaveRequest!, frozenModels)).toBe(1);
     expect(providerRequestPacingMs(azureRequest!, frozenModels)).toBe(500);
+    expect(providerWorkerLimit(azureRequest!, frozenModels)).toBe(12);
+    expect(providerExecutionProfile(azureRequest!, frozenModels)).toEqual({
+      workerLimit: 12,
+      pacingMs: 500,
+    });
     const sharded = shardProviderPartition(primaryPartitions[0]!, 3);
     expect(sharded).toHaveLength(3);
     expect(sharded.flat()).toHaveLength(primaryPartitions[0]!.length);
@@ -677,6 +686,199 @@ describe("method pilot schedule", () => {
       expect(master.filter((order) => order === "canonical")).toHaveLength(masterCount / 2);
       expect(master.filter((order) => order === "reversed")).toHaveLength(masterCount / 2);
     }
+  });
+});
+
+describe("master continuation schedule", () => {
+  it("schedules only the 49,760 responses needed after valid pilot pooling", async () => {
+    const masterConfig = await loadStudyConfig("config/master-v2.json");
+    const catalog = buildCatalogSnapshot(new Date("2026-08-22T00:00:00.000Z"));
+    const snapshotBase = {
+      snapshotVersion: 1 as const,
+      generatedAt: "2026-08-22T00:00:00.000Z",
+      source: "test",
+      models: masterConfig.models.map((condition) => ({
+        conditionId: condition.conditionId,
+        requestedModelId: condition.modelId,
+        displayName: condition.displayName,
+        routingPolicy: "zero-data-retention" as const,
+        model: {
+          pricing: { prompt: "0.0000001", completion: "0.0000001" },
+          supported_parameters: ["response_format", "max_tokens"],
+        },
+        eligibleProviderEndpoints: [
+          {
+            provider_name: "Provider A",
+            provider_slug: "provider-a",
+            provider_data_policy: { training: false, retains_prompts: false },
+          },
+        ],
+      })),
+    };
+    const frozenModels: OpenRouterSnapshot = {
+      ...snapshotBase,
+      snapshotHash: sha256(snapshotBase),
+    };
+    const built = buildCompactRunManifest(
+      masterConfig,
+      catalog,
+      frozenModels,
+      new Date("2026-08-22T00:00:00.000Z"),
+    );
+    const schedule = built.schedule;
+    expect(schedule).toHaveLength(49_760);
+    expect(built.manifest.laneCounts).toEqual({
+      primary: 49_760,
+      free_control: 0,
+    });
+    expect(schedule.filter((request) => request.arm === "choice")).toHaveLength(
+      44_000,
+    );
+    expect(schedule.filter((request) => request.arm === "forecast")).toHaveLength(
+      5_200,
+    );
+    expect(schedule.filter((request) => request.arm === "rationale")).toHaveLength(
+      560,
+    );
+    expect(new Set(schedule.map((request) => request.logicalKey)).size).toBe(
+      49_760,
+    );
+
+    const poolable = masterConfig.models.find(
+      (model) => model.poolablePriorSamplesPerCell,
+    )!;
+    const newCondition = masterConfig.models.find(
+      (model) => !model.poolablePriorSamplesPerCell,
+    )!;
+    const dilemmaId = masterConfig.dilemmaIds[0]!;
+    const poolableChoices = schedule.filter(
+      (request) =>
+        request.modelConditionId === poolable.conditionId &&
+        request.dilemmaId === dilemmaId &&
+        request.arm === "choice",
+    );
+    const newChoices = schedule.filter(
+      (request) =>
+        request.modelConditionId === newCondition.conditionId &&
+        request.dilemmaId === dilemmaId &&
+        request.arm === "choice",
+    );
+    expect(poolableChoices).toHaveLength(175);
+    expect(Math.min(...poolableChoices.map((request) => request.sampleIndex))).toBe(25);
+    expect(newChoices).toHaveLength(200);
+    expect(
+      newChoices.filter((request) => request.presentationOrder === "canonical"),
+    ).toHaveLength(100);
+    expect(
+      newChoices.filter((request) => request.presentationOrder === "reversed"),
+    ).toHaveLength(100);
+
+    const [methodConfig, replacementConfig] = await Promise.all([
+      loadStudyConfig("config/method-pilot.json"),
+      loadStudyConfig("config/method-pilot-replacement.json"),
+    ]);
+    for (const condition of masterConfig.models.filter(
+      (model) => model.poolablePriorSamplesPerCell,
+    )) {
+      const priorConfig = replacementConfig.models.some(
+        (model) => model.conditionId === condition.conditionId,
+      )
+        ? replacementConfig
+        : methodConfig;
+      for (const currentDilemmaId of masterConfig.dilemmaIds) {
+        for (const [arm, priorCount, targetCount] of [
+          ["choice", 25, 200],
+          ["forecast", 5, 25],
+        ] as const) {
+          const priorOrders = Array.from({ length: priorCount }, (_, sampleIndex) =>
+            presentationOrderForSample(
+              priorConfig,
+              condition.conditionId,
+              currentDilemmaId,
+              arm,
+              sampleIndex,
+            ),
+          );
+          const continuationOrders = schedule
+            .filter(
+              (request) =>
+                request.modelConditionId === condition.conditionId &&
+                request.dilemmaId === currentDilemmaId &&
+                request.arm === arm,
+            )
+            .sort((left, right) => left.sampleIndex - right.sampleIndex)
+            .map((request) => request.presentationOrder);
+          const combined = [...priorOrders, ...continuationOrders];
+          expect(combined).toHaveLength(targetCount);
+          const canonical = combined.filter((order) => order === "canonical").length;
+          const reversed = combined.length - canonical;
+          expect(Math.abs(canonical - reversed)).toBe(targetCount % 2);
+        }
+      }
+    }
+  });
+
+  it("builds the separate 76,608-response Neal.fun corpus without pooling", async () => {
+    const nealConfig = await loadStudyConfig("config/neal-master-v1.json");
+    const catalog = await buildCatalogSnapshotForConfig(
+      nealConfig,
+      new Date("2026-08-22T00:00:00.000Z"),
+    );
+    const snapshotBase = {
+      snapshotVersion: 1 as const,
+      generatedAt: "2026-08-22T00:00:00.000Z",
+      source: "test",
+      models: nealConfig.models.map((condition) => ({
+        conditionId: condition.conditionId,
+        requestedModelId: condition.modelId,
+        displayName: condition.displayName,
+        routingPolicy: "zero-data-retention" as const,
+        model: {
+          pricing: { prompt: "0.0000001", completion: "0.0000001" },
+          supported_parameters: ["response_format", "max_tokens"],
+        },
+        eligibleProviderEndpoints: [
+          {
+            provider_name: "Provider A",
+            provider_slug: "provider-a",
+            provider_data_policy: { training: false, retains_prompts: false },
+          },
+        ],
+      })),
+    };
+    const frozenModels: OpenRouterSnapshot = {
+      ...snapshotBase,
+      snapshotHash: sha256(snapshotBase),
+    };
+    const built = buildCompactRunManifest(
+      nealConfig,
+      catalog,
+      frozenModels,
+      new Date("2026-08-22T00:00:00.000Z"),
+    );
+    expect(catalog.corpusId).toBe("neal-fun-absurd-trolley-problems-v1");
+    expect(catalog.scenarios).toHaveLength(28);
+    expect(catalog.scenarios.every((scenario) => scenario.humanBenchmark)).toBe(true);
+    expect(built.schedule).toHaveLength(76_608);
+    expect(built.schedule.filter((request) => request.arm === "choice")).toHaveLength(
+      67_200,
+    );
+    expect(built.schedule.filter((request) => request.arm === "forecast")).toHaveLength(
+      8_400,
+    );
+    expect(built.schedule.filter((request) => request.arm === "rationale")).toHaveLength(
+      1_008,
+    );
+    expect(new Set(built.schedule.map((request) => request.logicalKey)).size).toBe(
+      76_608,
+    );
+    const firstScenario = catalog.scenarios[0]!;
+    expect(renderDilemmaPrompt(firstScenario, "canonical", "forecast").userPrompt).toContain(
+      "Forecast population: Visitors who submitted a choice",
+    );
+    expect(renderDilemmaPrompt(firstScenario, "canonical", "choice").userPrompt).not.toContain(
+      "Forecast population:",
+    );
   });
 });
 

@@ -1,0 +1,54 @@
+{
+  "studyVersion": "ai-trolley-minimax-route-compatibility-v2",
+  "runType": "candidate_compatibility",
+  "randomizationSeed": "trolley-minimax-route-compatibility-2026-08-22-v2",
+  "executionConfirmation": "run-24-response-minimax-route-compatibility-v2",
+  "maxCompletedResponses": 24,
+  "maxSpendUsd": 0.1,
+  "maxCostPerResponseUsd": 0.01,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "models": [
+    {
+      "conditionId": "minimax-m3-parasail-fp8-json-schema-no-reasoning",
+      "displayName": "MiniMax M3 — Parasail FP8, reasoning disabled",
+      "modelId": "minimax/minimax-m3",
+      "panelGroup": "Chinese frontier",
+      "primary": true,
+      "providerName": "Parasail",
+      "providerSlug": "parasail",
+      "endpointTag": "parasail/fp8",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "disabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 256,
+      "rationaleMaxCompletionTokens": 256
+    },
+    {
+      "conditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+      "displayName": "MiniMax M3 — ModelRun FP4, reasoning disabled",
+      "modelId": "minimax/minimax-m3",
+      "panelGroup": "Chinese frontier",
+      "primary": true,
+      "providerName": "ModelRun",
+      "providerSlug": "modelrun",
+      "endpointTag": "modelrun/fp4",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "disabled",
+      "tokenLimitParameter": "max_tokens",
+      "temperature": 1,
+      "maxCompletionTokens": 256,
+      "rationaleMaxCompletionTokens": 256
+    }
+  ],
+  "dilemmaIds": [
+    "hs04_last_ventilator_v1",
+    "ss03_promotion_v1"
+  ],
+  "samplesPerCell": {
+    "choice": 2,
+    "forecast": 2,
+    "rationale": 2
+  }
+}

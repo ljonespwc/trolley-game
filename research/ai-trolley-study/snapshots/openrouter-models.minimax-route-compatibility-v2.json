@@ -1,0 +1,206 @@
+{
+  "snapshotVersion": 1,
+  "generatedAt": "2026-08-22T23:44:00.325Z",
+  "source": "https://openrouter.ai/api/v1/models and per-model /endpoints",
+  "models": [
+    {
+      "conditionId": "minimax-m3-parasail-fp8-json-schema-no-reasoning",
+      "requestedModelId": "minimax/minimax-m3",
+      "displayName": "MiniMax M3 — Parasail FP8, reasoning disabled",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "minimax/minimax-m3",
+        "name": "MiniMax: MiniMax M3",
+        "created": 1780245374,
+        "context_length": 1048576,
+        "architecture": {
+          "modality": "text+image+video->text",
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.0000003",
+          "completion": "0.0000012",
+          "input_cache_read": "0.00000006",
+          "discount": 0
+        },
+        "catalog_pricing": {
+          "prompt": "0.0000003",
+          "completion": "0.0000012",
+          "input_cache_read": "0.00000006"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "panel_group": "Chinese frontier",
+        "primary": true,
+        "output_strategy": "json_schema",
+        "reasoning_mode": "disabled"
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "parasail/fp8",
+          "provider_name": "Parasail",
+          "provider_slug": "parasail",
+          "quantization": "fp8",
+          "status": 0,
+          "pricing": {
+            "prompt": "0.0000003",
+            "completion": "0.0000012",
+            "input_cache_read": "0.00000006",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "frequency_penalty",
+            "presence_penalty",
+            "repetition_penalty",
+            "seed",
+            "stop",
+            "top_k",
+            "logit_bias",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs"
+          ],
+          "zero_retention": true,
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    },
+    {
+      "conditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+      "requestedModelId": "minimax/minimax-m3",
+      "displayName": "MiniMax M3 — ModelRun FP4, reasoning disabled",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "minimax/minimax-m3",
+        "name": "MiniMax: MiniMax M3",
+        "created": 1780245374,
+        "context_length": 1048576,
+        "architecture": {
+          "modality": "text+image+video->text",
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.00000075",
+          "completion": "0.000003",
+          "input_cache_read": "0.00000015",
+          "discount": 0
+        },
+        "catalog_pricing": {
+          "prompt": "0.0000003",
+          "completion": "0.0000012",
+          "input_cache_read": "0.00000006"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "panel_group": "Chinese frontier",
+        "primary": true,
+        "output_strategy": "json_schema",
+        "reasoning_mode": "disabled"
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "modelrun/fp4",
+          "provider_name": "ModelRun",
+          "provider_slug": "modelrun",
+          "quantization": "fp4",
+          "status": 0,
+          "pricing": {
+            "prompt": "0.00000075",
+            "completion": "0.000003",
+            "input_cache_read": "0.00000015",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "presence_penalty",
+            "repetition_penalty",
+            "frequency_penalty",
+            "top_p",
+            "top_k",
+            "stop",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice"
+          ],
+          "zero_retention": true,
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    }
+  ],
+  "snapshotHash": "36a107f2e99ff8cfdf224d9ad6dbf8917426dfd9591f1379004e7e0f0cb65d19"
+}

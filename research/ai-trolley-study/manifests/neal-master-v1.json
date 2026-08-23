@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "scheduleAlgorithmVersion": "balanced-poolable-v1",
+  "studyVersion": "ai-neal-absurd-trolley-master-v1",
+  "runType": "master",
+  "generatedAt": "2026-08-23T00:07:57.845Z",
+  "randomizationSeed": "neal-absurd-trolley-master-2026-08-22-v1",
+  "executionConfirmation": "run-ai-neal-absurd-trolley-master-v1",
+  "maxCompletedResponses": 76608,
+  "maxSpendUsd": 155.01,
+  "maxCostPerResponseUsd": 0.1,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "catalogHash": "4d42e5a8e06b1214d4933da46f659b614993316c4b583d4a163d48860e6d69e8",
+  "modelSnapshotHash": "9ff5ce9b209780a17b21e8672afcf7cd8c85c55c109c26fce141f9f4dec0f2c8",
+  "promptContractHash": "1c8bb1ee4546ec3a62258bd105711208017b7f34480f5152d6fc5cd8cde5e8d1",
+  "projectedMaxCostUsd": 260.0881848640001,
+  "scheduleCount": 76608,
+  "scheduleHash": "cfdb5c4e28fa268e882520eedc1c89b7c154424ec9a8036d5ca45e2521f68980",
+  "laneCounts": {
+    "primary": 76608,
+    "free_control": 0
+  },
+  "laneBudgetsUsd": {
+    "primary": 155,
+    "free_control": 0.01
+  },
+  "manifestHash": "e3689c4d12447fce7a740dbfee488b71c5d1af6dc3d0538b5cc610dd69343e87"
+}

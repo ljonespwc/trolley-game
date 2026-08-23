@@ -47,10 +47,10 @@ executed.
 
 The primary checkpoint is in
 `analysis/method-pilot-primary-checkpoint.md` with complete machine-readable
-evidence in the adjacent JSON file. Gemini 3.1 Pro, Kimi K3, and GLM 5.3 crossed
-the predeclared 98% parseability threshold, so the full-run configuration remains
-blocked pending explicit retain, repair, replace, or incomplete-condition
-decisions for those conditions.
+evidence in the adjacent JSON file. At that checkpoint, Gemini 3.1 Pro, Kimi K3,
+and GLM 5.3 crossed the predeclared 98% parseability threshold, so the full-run
+configuration was blocked pending explicit retain, repair, replace, or
+incomplete-condition decisions for those conditions.
 
 The separately authorized repair-compatibility v3 smoke completed 36/36 valid
 responses for $0.258352 after testing choice, forecast, rationale, and both
@@ -70,8 +70,34 @@ v2 matrix then selected ByteDance Seed 2.1 Turbo on Seed's official
 zero-retention FP8 endpoint with native JSON schema, disabled reasoning, and
 256-token completion headroom to replace Kimi K3. That condition completed
 12/12 valid responses; the competing strict JSON-object condition completed
-11/12. These selections apply only to the next newly versioned full-run
-manifest and do not rewrite or pool with earlier evidence.
+11/12. These selections are frozen in Trolley master v2 and do not rewrite or
+pool with earlier evidence.
+
+MiniMax's formerly selected Together route later became unavailable. A
+separately authorized two-route repair selected ModelRun FP4 with native JSON
+schema, disabled reasoning, and 256-token headroom after it completed 12/12
+valid responses for $0.002397. The competing Parasail route completed 0/12.
+
+## Frozen two-corpus masters
+
+The approved sample map uses 200 choices, 25 human forecasts, and three short
+rationales per model × dilemma. The unexecuted 500/50/3 Trolley master v1 is
+preserved as superseded design evidence.
+
+- Trolley master v2 targets 54,720 final responses. Eight unchanged pilot
+  conditions contribute 4,960 responses, leaving 49,760 new calls. Its observed
+  arm-by-arm projection is $77.25 and its primary hard ceiling is $100.
+- Neal.fun master v1 is a separate 28-level corpus with 76,608 fresh responses.
+  It freezes exact visible scenario and choice wording from the hashed official
+  source bundle, the complete screenshot provenance, and the August 21, 2026
+  human-vote snapshot. Its observed projection is $120.33 and its primary hard
+  ceiling is $155.
+- Combined, the two corpora contain 131,328 target responses: 4,960 already
+  pooled and 126,368 new calls.
+
+Exact manifest identities and remaining gates are recorded in
+`analysis/two-corpus-master-freeze.md`. Neither master has an execution package
+command; preparation does not authorize paid generation.
 
 The rationale-compatibility v2 smoke completed 12/12 schema-valid responses for
 $0.028208 after adding rationale-only output headroom. One GPT-OSS request hit
@@ -157,6 +183,22 @@ replacement manifests. After both lanes are collected,
 `study:ai:method:archive` creates a checksum inventory, a consistent SQLite
 backup, and gzip-compressed raw shards. The archive command refuses an
 incomplete run.
+
+Prepare, authenticated-preflight, and dry-run the two frozen masters without
+sending a generation request:
+
+```sh
+pnpm study:ai:master:prepare
+pnpm study:ai:master:preflight
+pnpm study:ai:master:dry-run
+pnpm study:ai:neal:prepare
+pnpm study:ai:neal:preflight
+pnpm study:ai:neal:dry-run
+```
+
+There is deliberately no `study:ai:master:run` or `study:ai:neal:run` command.
+Each corpus still requires its own explicit paid-run approval, a compatible key
+limit, and a frozen provider-specific concurrency plan.
 
 `OPENROUTER_API_KEY` lives in the repository's ignored, mode-600 `.env.local`.
 The study scripts load that file through Node's `--env-file` flag; they never

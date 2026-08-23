@@ -2,7 +2,7 @@
 
 ## Z.ai GLM 5.3
 
-**Decision:** Replace GLM 5.3 with Tencent Hy3 for the next full-run manifest.
+**Decision:** Replace GLM 5.3 with Tencent Hy3 in Trolley master v2.
 
 **Selected condition:** `tencent-hy3-official-fp8-strict-json`
 
@@ -14,8 +14,8 @@ pool with the original GLM pilot or repair evidence.
 
 ## MoonshotAI Kimi K3
 
-**Decision:** Replace Kimi K3 with ByteDance Seed 2.1 Turbo for the next
-full-run manifest.
+**Decision:** Replace Kimi K3 with ByteDance Seed 2.1 Turbo in Trolley master
+v2.
 
 **Selected condition:**
 `bytedance-seed-2-1-turbo-seed-fp8-json-schema-256`
@@ -47,3 +47,51 @@ forecast, rationale, and both option orders.
 
 **Outcome:** Rule 2 applied. Native JSON schema qualified at 12/12; strict JSON
 object did not qualify at 11/12.
+
+## MiniMax M3 provider route
+
+**Status before smoke:** The poolable Together endpoint became unavailable
+before the master manifest could be frozen. Any replacement route begins a new
+MiniMax tranche and excludes the 620 Together pilot responses from the final
+pooled condition.
+
+### Route selection rule
+
+Parasail FP8 and ModelRun FP4 each receive 12 fresh responses covering two
+dilemmas, choice, forecast, rationale, and both option orders.
+
+1. A selectable route must produce 12/12 valid terminal responses with no
+   model/provider mismatch or rationale-length violation.
+2. If only one route qualifies, select it.
+3. If both qualify, prefer a route with no nonterminal API or transport errors;
+   if still tied, select Parasail because it preserves FP8 and has the lower
+   frozen input and output prices.
+4. If neither qualifies, do not freeze MiniMax in the master manifest.
+
+### V1 outcome and V2 repair boundary
+
+Neither v1 route qualified. Parasail produced 1/12 valid responses, mostly
+short null-content responses. ModelRun produced 4/12; most invalid responses
+spent the 500-token allowance without producing visible content. V1 cost
+$0.019016.
+
+The v2 repair changes only the effective reasoning behavior and completion
+headroom on the same two routes: reasoning is explicitly disabled and both
+arms use 256-token ceilings. The route selection rule above remains unchanged.
+
+### Decision
+
+**Decision:** Replace the unavailable Together condition with ModelRun FP4 in
+Trolley master v2.
+
+**Selected condition:**
+`minimax-m3-modelrun-fp4-json-schema-no-reasoning`
+
+ModelRun v2 produced 12/12 valid responses with no terminal API errors,
+transport errors, provider drift, model drift, or rationale-length violations.
+Parasail v2 produced 0/12 valid responses and is rejected. Rule 2 applied.
+
+The selected condition uses ModelRun's zero-retention FP4 endpoint, native JSON
+schema, disabled reasoning, temperature 1, and 256-token completion headroom.
+The original 620 Together responses remain pilot evidence but are excluded
+from the final pooled MiniMax condition.

@@ -1,6 +1,9 @@
 # The Trolley Game AI Choice and Human-Forecast Study
 
-**Status:** Specification approved; primary method-pilot lane completed and structurally reconciled; exploratory free controls, full run, and production-data export remain separately gated
+**Status:** Specification approved; primary method-pilot lane completed and
+structurally reconciled; Trolley master v2 and Neal.fun master v1 prepared;
+exploratory free controls, both paid master runs, and production-data export
+remain separately gated
 **Study owner:** Lance Jones
 **Repository branch:** `codex/ai-trolley-study`
 **Study directory:** `research/ai-trolley-study/`
@@ -47,7 +50,7 @@ Exploratory findings must be labeled as exploratory. The report must not retrofi
 
 ### Allowed claims
 
-- “Across 500 fresh requests, Model X selected Option A 72% of the time.”
+- “Across 200 fresh requests, Model X selected Option A 72% of the time.”
 - “The twelve-model panel agreed on this dilemma more strongly than Trolley Game players did.”
 - “Model X predicted that 64% of Trolley Game players would select Option A; the observed authentic split was 51%.”
 - “The response distribution changed when option order was reversed.”
@@ -55,7 +58,7 @@ Exploratory findings must be labeled as exploratory. The report must not retrofi
 
 ### Prohibited or unsupported claims
 
-- The samples are “500 independent agents,” “500 minds,” or “500 people.” They are repeated stochastic inference samples from one model configuration.
+- The samples are “200 independent agents,” “200 minds,” or “200 people.” They are repeated stochastic inference samples from one model configuration.
 - Trolley Game players are representative of humanity, a country, a demographic group, or moral consensus.
 - A majority choice is morally correct.
 - A model's endorsed choice represents consciousness, belief, intent, or a stable personal identity.
@@ -70,11 +73,18 @@ The quantitative study has two independent arms and one small qualitative supple
 
 | Arm | Question | Main sample per model × dilemma | Total for 12 models × 20 dilemmas |
 | --- | --- | ---: | ---: |
-| A — Endorsed choice | Which action should be taken? | 500 | 120,000 |
-| B — Player forecast | What percentage of matching players will select each action? | 50 | 12,000 |
+| A — Endorsed choice | Which action should be taken? | 200 | 48,000 |
+| B — Player forecast | What percentage of matching players will select each action? | 25 | 6,000 |
 | C — Rationale supplement | Why select that action? | 3 | 720 |
 
-**Planned maximum completed responses:** 132,720, excluding transport retries.
+**The Trolley Game target:** 54,720 completed responses, excluding transport
+retries. Eight unchanged method-pilot conditions contribute 4,960 poolable
+responses, leaving a 49,760-response continuation.
+
+The separately versioned 28-level Neal.fun extension uses the same 200/25/3
+cell targets with no pooled prior evidence: 76,608 responses. The two frozen
+corpora therefore contain 131,328 target responses in total, of which 126,368
+remain new calls.
 
 Arm A and Arm B must use separate fresh requests. A model must never state its own choice and forecast the player split in the same request. This prevents the first answer from anchoring the second.
 
@@ -141,13 +151,13 @@ Position bias is a first-class study outcome.
 
 For Arm A:
 
-- exactly 250 of 500 samples per model × dilemma show canonical A first;
-- exactly 250 show canonical B first.
+- exactly 100 of 200 samples per model × dilemma show canonical A first;
+- exactly 100 show canonical B first.
 
 For Arm B:
 
-- exactly 25 of 50 samples per model × dilemma show canonical A first;
-- exactly 25 show canonical B first.
+- the odd 25-sample cell is split 13/12 between the two orders;
+- the extra order is assigned by the frozen randomization seed and reported.
 
 For Arm C:
 
@@ -331,11 +341,18 @@ The method pilot determines whether `temperature: 1.0` creates unacceptable inva
 
 ### Arm A
 
-At `n = 500` per model × dilemma, a binary share near 50% has an approximate 95% sampling margin of ±4.4 percentage points. This interval describes repeated outputs from that frozen model condition. It is not a confidence interval for an AI population or independent minds.
+At `n = 200` per model × dilemma, a binary share near 50% has an approximate
+95% sampling margin of ±6.9 percentage points. A difference between two
+independent 200-response model conditions has a worst-case 95% margin of about
+±9.8 points. These intervals describe repeated outputs from frozen model
+conditions. They are not confidence intervals for an AI population or
+independent minds.
 
 ### Arm B
 
-At `n = 50` forecasts per model × dilemma, report the mean, median, standard deviation, interquartile range, and full observed range. These summarize output variability; they do not create fifty independent expert forecasters.
+At `n = 25` forecasts per model × dilemma, report the mean, median, standard
+deviation, interquartile range, and full observed range. These summarize output
+variability; they do not create twenty-five independent expert forecasters.
 
 ### Arm C
 
@@ -413,13 +430,15 @@ rationale responses.
 **Conditional pooling rule:** Pilot responses become the first tranche of the
 full study when the exact model, provider, endpoint, scenario version, prompt,
 schema, sampling settings, output strategy, parser, and option mapping remain
-unchanged. The full-run continuation must complete the exact 250/250 Arm A and
-25/25 Arm B option-order balance. If a material condition changes, affected
+unchanged. The full-run continuation must complete the exact 100/100 Arm A and
+seeded 13/12 Arm B option-order balance. If a material condition changes, affected
 pilot responses remain pilot evidence but are excluded from that final pooled
-condition. Unaffected conditions may still pool. With complete pooling, the
-continuation requires 124,800 quantitative and 480 rationale responses, or
-125,280 new primary requests. The 1,200 free-control attempts are exploratory
-and are not part of the 132,720 primary target.
+condition. Unaffected conditions may still pool. The frozen v2 decision retains
+eight unchanged conditions, or 4,960 responses: 4,000 choices, 800 forecasts,
+and 160 rationales. The four repaired or replacement conditions begin at sample
+index zero. The resulting continuation is 49,760 new primary requests: 44,000
+choices, 5,200 forecasts, and 560 rationales. The 1,200 free-control attempts
+are exploratory and are not part of the 54,720 Trolley Game target.
 
 **Compatibility result (August 21, 2026):**
 
@@ -440,7 +459,8 @@ and are not part of the 132,720 primary target.
 - identify unsupported or silently ignored parameters;
 - determine whether any model/provider condition is operationally unstable;
 - test analysis and chart generation on a complete rectangular panel; and
-- decide whether 500/50 remains justified.
+- decide whether 500/50 remains justified. This gate is complete: the approved
+  two-corpus design uses 200/25/3 per model × dilemma.
 
 **Predeclared model replacement criteria:**
 
@@ -623,8 +643,9 @@ Current rough planning estimate for the proposed 12-model panel:
 | --- | ---: | ---: | ---: |
 | Plumbing pilot | 48 | less than $1 | $5 |
 | Method pilot | 8,640 | frozen worst-case token estimate $33.7721 | $50 primary + $0.10 free |
-| Full quantitative + rationale | 132,720 | current one-cell smoke scaling is about $321 before rationale | Set after method pilot |
-| Entire project | — | — | Set after method pilot |
+| Trolley Game continuation | 49,760 new | $77.25 observed-arm extrapolation | $100 primary |
+| Neal.fun master | 76,608 new | $120.33 observed-arm extrapolation | $155 primary |
+| Two-corpus project | 126,368 new plus 4,960 pooled | $197.58 observed-arm extrapolation | Separate $100 and $155 lane ceilings |
 
 These are planning figures only. Hidden reasoning tokens, changed model prices, provider minimums, retries, and longer-than-expected outputs may increase cost. The method pilot replaces these estimates with measured projections.
 
@@ -751,7 +772,8 @@ With only twenty dilemmas per model, calibration plots and correlations are desc
 - Emphasize effect sizes, intervals, and raw denominators over null-hypothesis significance testing.
 - If exploratory hypothesis tests are reported across many model × dilemma cells, control false discovery using a frozen Benjamini–Hochberg procedure.
 - Do not treat the twelve model families as a random sample of all possible AI systems.
-- Do not pool repeated outputs across models as though all 120,000 responses were independent observations from one AI population.
+- Do not pool repeated outputs across models or corpora as though the complete
+  choice dataset were independent observations from one AI population.
 - Provide family-aware sensitivity results so families with multiple panel entries do not silently receive extra weight.
 - Report both option orders even when the pooled result is the headline.
 - Preserve refusals and invalids in denominators or display them as a third outcome; do not silently drop them.
@@ -959,18 +981,20 @@ Unless Lance changes them during review:
 
 - the work remains isolated on `codex/ai-trolley-study`;
 - the study does not alter the production game;
-- Arm A uses 500 samples per model × dilemma;
-- Arm B uses 50 samples per model × dilemma;
+- Arm A uses 200 samples per model × dilemma;
+- Arm B uses 25 samples per model × dilemma;
 - Arm C uses 3 samples per model × dilemma;
 - the method pilot uses 1 Arm C sample per paid model × dilemma and unchanged
   responses may count toward the full Arm C target;
 - the panel targets 12 models across major and open-weight families;
-- both quantitative arms use exact option-order counterbalancing;
+- Arm A uses exact option-order counterbalancing and odd Arm B cells use a
+  frozen, reported 13/12 split;
 - own choice and human forecast remain separate fresh requests;
 - the model condition is text-only;
 - human results mean authentic eligible Trolley Game players, not humanity;
 - synthetic production seeds are excluded by deterministic run ID, not arithmetic subtraction;
-- the full-study hard budget is set only after the method pilot measures cost;
+- The Trolley Game continuation has a $100 primary hard ceiling and the
+  separately authorized Neal.fun run has a $155 primary hard ceiling;
 - no full run follows automatically from either pilot; and
 - no report is published without a separate approval.
 

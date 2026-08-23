@@ -12,7 +12,9 @@ const rationale = process.argv.includes("--rationale");
 const repair = process.argv.includes("--repair");
 const candidates = process.argv.includes("--candidates");
 const seedV2 = process.argv.includes("--seed-v2");
-if ([qwenDiagnostic, rationale, repair, candidates, seedV2].filter(Boolean).length > 1) {
+const minimaxRoutes = process.argv.includes("--minimax-routes");
+const minimaxRoutesV2 = process.argv.includes("--minimax-routes-v2");
+if ([qwenDiagnostic, rationale, repair, candidates, seedV2, minimaxRoutes, minimaxRoutesV2].filter(Boolean).length > 1) {
   throw new Error("Choose only one smoke mode");
 }
 if (execute === dryRun) {
@@ -30,7 +32,11 @@ await runFrozenStudy(
     continueOnEndpointUnavailable: true,
   },
   {
-    configFile: seedV2
+    configFile: minimaxRoutesV2
+      ? "config/minimax-route-compatibility-v2.json"
+      : minimaxRoutes
+      ? "config/minimax-route-compatibility-v1.json"
+      : seedV2
       ? "config/seed-condition-compatibility-v2.json"
       : candidates
       ? "config/candidate-compatibility-v1.json"
@@ -41,7 +47,11 @@ await runFrozenStudy(
       : rationale
         ? "config/rationale-compatibility.json"
         : "config/model-panel-compatibility.json",
-    manifestFile: seedV2
+    manifestFile: minimaxRoutesV2
+      ? "manifests/minimax-route-compatibility-v2.json"
+      : minimaxRoutes
+      ? "manifests/minimax-route-compatibility-v1.json"
+      : seedV2
       ? "manifests/seed-condition-compatibility-v2.json"
       : candidates
       ? "manifests/candidate-compatibility-v1.json"
@@ -52,7 +62,11 @@ await runFrozenStudy(
       : rationale
         ? "manifests/rationale-compatibility-v2.json"
         : "manifests/model-panel-compatibility-v10.json",
-    catalogFile: seedV2
+    catalogFile: minimaxRoutesV2
+      ? "snapshots/scenarios.minimax-route-compatibility-v2.json"
+      : minimaxRoutes
+      ? "snapshots/scenarios.minimax-route-compatibility-v1.json"
+      : seedV2
       ? "snapshots/scenarios.seed-condition-compatibility-v2.json"
       : candidates
       ? "snapshots/scenarios.candidate-compatibility-v1.json"
@@ -63,7 +77,11 @@ await runFrozenStudy(
       : rationale
         ? "snapshots/scenarios.rationale-compatibility-v2.json"
         : "snapshots/scenarios.model-panel-compatibility-v10.json",
-    modelsFile: seedV2
+    modelsFile: minimaxRoutesV2
+      ? "snapshots/openrouter-models.minimax-route-compatibility-v2.json"
+      : minimaxRoutes
+      ? "snapshots/openrouter-models.minimax-route-compatibility-v1.json"
+      : seedV2
       ? "snapshots/openrouter-models.seed-condition-compatibility-v2.json"
       : candidates
       ? "snapshots/openrouter-models.candidate-compatibility-v1.json"

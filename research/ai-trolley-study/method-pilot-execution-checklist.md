@@ -1,10 +1,10 @@
 # Method Pilot Execution Checklist
 
-**Status:** Step 2 and the separately authorized repair and replacement
-compatibility passes are complete; Hy3 is selected to replace GLM 5.3 and Seed
-2.1 Turbo is selected to replace Kimi K3 for the next full-run manifest;
-Gemini's final retain-or-replace decision remains required; free-control lane
-remains stopped pending explicit approval
+**Status:** Step 2 and all authorized repair, replacement, and route
+compatibility passes are complete. The revised Trolley Game master v2 and the
+separate Neal.fun master v1 are frozen, dry-run, and preflighted. No master
+generation request is authorized. The free-control lane remains stopped pending
+explicit approval.
 
 **Study:** `ai-trolley-method-pilot-v2`
 **Purpose:** Operate, verify, preserve, and review the 8,640-response method
@@ -210,7 +210,41 @@ separately versioned candidate evidence below.
 
 Replacement compatibility exit satisfied for Kimi and GLM. Their original
 pilot, repair, and candidate evidence remains immutable and is not silently
-pooled. The future master manifest must begin new Seed and Hy3 tranches.
+pooled. The frozen master v2 begins new Seed and Hy3 tranches as required.
+
+## Frozen two-corpus master preparation
+
+- [x] Retained repaired Gemini on Google Vertex with 1,024-token headroom.
+- [x] Selected Seed 2.1 Turbo for Kimi, Tencent Hy3 for GLM, and MiniMax M3 on
+  ModelRun FP4 for the unavailable Together route.
+- [x] Superseded the unexecuted 500/50/3 Trolley master v1 with the approved
+  200/25/3 Trolley master v2; preserved all v1 artifacts as design evidence.
+- [x] Froze Trolley master v2 at 54,720 final responses: 4,960 pooled plus a
+  49,760-call continuation containing 44,000 choices, 5,200 forecasts, and 560
+  rationales.
+- [x] Recorded each pooled condition's original pilot randomization seed and
+  verified the combined pilot-plus-continuation cells finish at 100/100 choice
+  order balance and a seeded 13/12 forecast split.
+- [x] Froze the 28-level Neal.fun corpus from the hashed official source bundle,
+  the complete screenshot set, and the August 21, 2026 human-vote snapshot.
+- [x] Froze Neal.fun master v1 at 76,608 fresh responses: 67,200 choices, 8,400
+  forecasts, and 1,008 rationales.
+- [x] Dry-run and authenticated-preflighted both manifests, validating all
+  126,368 prepared request bodies without sending a generation request.
+- [x] Recorded observed-arm projections of $77.25 for the Trolley continuation
+  and $120.33 for Neal.fun, with separate primary hard ceilings of $100 and
+  $155.
+- [x] Lance raised the OpenRouter key limit to $300 and confirmed $101.60 in
+  actual credits for the Trolley Game continuation.
+- [x] Froze the `provider-aware-v2` concurrency, pacing, retry, and expected
+  runtime plan in the local checkpoint.
+- [x] Lance explicitly authorized the Trolley Game continuation on August 22,
+  2026.
+- [ ] Obtain a new, explicit paid-run approval for Neal.fun. The Trolley Game
+  authorization does not authorize it.
+
+The exact hashes, cost envelope, corpus provenance, and execution boundary are
+recorded in `analysis/two-corpus-master-freeze.md`.
 
 ## Step 3 — run the separate 1,200-call free-control lane
 
@@ -261,16 +295,16 @@ recorded unavailable outcomes where applicable.
   the predeclared qualitative limits; do not invent a post-hoc coding taxonomy.
 - [ ] Decide whether any frozen model/provider condition must be retained as
   incomplete, repaired, or replaced under the experiment specification.
-- [ ] Decide whether unchanged primary pilot data are poolable into the full
-  run. If poolable, the planned continuation is 125,280 new primary requests:
-  124,800 quantitative plus 480 rationales.
-- [ ] Replace planning estimates with measured model-by-model full-run cost and
-  runtime projections.
-- [ ] Freeze any approved full-run configuration, prompt hashes, model/provider
-  matrix, exact call count, and exact maximum spend in a new immutable manifest.
-- [ ] Present the pilot report, caveats, proposed replacements, projected cost,
-  and full-run manifest to Lance.
+- [x] Decide whether unchanged primary pilot data are poolable. Eight unchanged
+  conditions contribute 4,960 responses; four changed conditions begin fresh.
+- [x] Replace planning estimates with measured model-by-model projections and
+  freeze separate $100 and $155 execution ceilings.
+- [x] Freeze the approved Trolley Game and Neal.fun configurations, prompt
+  hashes, model/provider matrix, exact call counts, and maximum spend in new
+  immutable manifests.
+- [x] Present the revised two-corpus sample map and receive Lance's approval to
+  prepare both runs.
 - [ ] Obtain a new, explicit approval before sending any full-run request.
 
-Method-pilot approval never authorizes the 132,720-response full study,
+Method-pilot or preparation approval never authorizes either master execution,
 production human-data export, publication, GitHub push, or deployment.

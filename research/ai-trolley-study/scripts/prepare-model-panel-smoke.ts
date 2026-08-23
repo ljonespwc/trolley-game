@@ -5,7 +5,7 @@ import { z } from "zod";
 import {
   OPENROUTER_BASE_URL,
   STUDY_ROOT,
-  buildCatalogSnapshot,
+  buildCatalogSnapshotForConfig,
   buildCompactRunManifest,
   buildRunManifest,
   modelConditionSchema,
@@ -77,7 +77,8 @@ async function loadPanelConfig(
     | "candidate_compatibility"
     | "repair_compatibility"
     | "rationale_compatibility"
-    | "method",
+    | "method"
+    | "master",
 ) {
   const raw = JSON.parse(
     await readFile(`${STUDY_ROOT}/${configFile}`, "utf8"),
@@ -204,10 +205,42 @@ const replacement = process.argv.includes("--replacement");
 const repair = process.argv.includes("--repair");
 const candidates = process.argv.includes("--candidates");
 const seedV2 = process.argv.includes("--seed-v2");
-if ([qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2].filter(Boolean).length > 1) {
+const master = process.argv.includes("--master");
+const nealMaster = process.argv.includes("--neal-master");
+const minimaxRoutes = process.argv.includes("--minimax-routes");
+const minimaxRoutesV2 = process.argv.includes("--minimax-routes-v2");
+if ([qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2, master, nealMaster, minimaxRoutes, minimaxRoutesV2].filter(Boolean).length > 1) {
   throw new Error("Choose only one preparation mode");
 }
-const preparation = seedV2
+const preparation = minimaxRoutesV2
+  ? {
+      configFile: "config/minimax-route-compatibility-v2.json",
+      artifactStem: "minimax-route-compatibility-v2",
+      modelCount: 2,
+      runType: "candidate_compatibility" as const,
+    }
+  : minimaxRoutes
+  ? {
+      configFile: "config/minimax-route-compatibility-v1.json",
+      artifactStem: "minimax-route-compatibility-v1",
+      modelCount: 2,
+      runType: "candidate_compatibility" as const,
+    }
+  : nealMaster
+  ? {
+      configFile: "config/neal-master-v1.json",
+      artifactStem: "neal-master-v1",
+      modelCount: 12,
+      runType: "master" as const,
+    }
+  : master
+  ? {
+      configFile: "config/master-v2.json",
+      artifactStem: "master-v2",
+      modelCount: 12,
+      runType: "master" as const,
+    }
+  : seedV2
   ? {
       configFile: "config/seed-condition-compatibility-v2.json",
       artifactStem: "seed-condition-compatibility-v2",
@@ -267,9 +300,9 @@ const config = await loadPanelConfig(
   preparation.modelCount,
   preparation.runType,
 );
-const catalog = buildCatalogSnapshot(now);
+const catalog = await buildCatalogSnapshotForConfig(config, now);
 const models = await snapshotModels(config.models, now);
-const manifest = method || replacement
+const manifest = method || replacement || master || nealMaster
   ? buildCompactRunManifest(config, catalog, models, now).manifest
   : buildRunManifest(config, catalog, models, now);
 

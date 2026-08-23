@@ -43,7 +43,7 @@ For every model × dilemma cell, report:
 - response validity, refusal, and moderation rates; and
 - results split by canonical versus reversed option order.
 
-The key distinction is between a model that selects the same option 500 times
+The key distinction is between a model that selects the same option 200 times
 and one that divides 55/45 under identical fresh-context requests.
 
 ### 2.2 Human–model divergence
@@ -294,40 +294,41 @@ conditions remain unchanged:
 - parser and canonical option mapping; and
 - eligibility and analysis rules.
 
-The final schedule must also preserve exact full-run option-order balance. The
-odd 25/5 pilot allocation becomes the first part of the 500/50 master schedule;
-the continuation schedule supplies the complementary orders needed to finish at
-250/250 choices and 25/25 forecasts per paid model × dilemma.
+The final schedule must also preserve the predeclared full-run option-order
+balance. The odd 25/5 pilot allocation becomes the first part of the 200/25
+master schedule; the continuation inherits each pooled condition's original
+pilot randomization seed. The combined cell finishes at 100/100 choices and a
+seeded, reported 13/12 forecast split per paid model × dilemma.
 
 If a material condition changes after the pilot, responses from that affected
 condition remain pilot evidence but do not enter the final pooled estimate.
 Unaffected models or arms may still pool when their hashes and settings match.
 This rule is fixed before method-pilot results are inspected.
 
-Under complete pooling:
+Under the frozen v2 selection:
 
-- the method pilot collects 7,200 paid quantitative responses and 240 paid
-  rationale responses that count toward the primary full study;
+- eight unchanged method-pilot conditions contribute 4,960 poolable responses:
+  4,000 choices, 800 forecasts, and 160 rationales;
+- repaired Gemini plus replacement Seed, Hy3, and MiniMax conditions begin new
+  tranches and do not pool their predecessor evidence;
 - the 1,200 free-control attempts remain exploratory and are not part of the
-  132,720 primary target;
-- the full primary target remains 132,000 quantitative plus 720 rationale
-  responses; and
-- the continuation requires 124,800 quantitative plus 480 rationale responses,
-  or 125,280 new primary requests.
+  54,720-response Trolley Game target; and
+- the continuation requires 44,000 choices, 5,200 forecasts, and 560
+  rationales, or 49,760 new primary requests.
 
 ## 8. Neal.fun extension
 
-The 28 Neal.fun *Absurd Trolley Problems* levels can be run through the same
-general infrastructure, but they must remain a separately versioned corpus and
-study condition rather than being merged silently with the twenty canonical
-Trolley Game dilemmas.
+The 28 Neal.fun *Absurd Trolley Problems* levels are frozen as the separate
+`neal-fun-absurd-trolley-problems-v1` corpus. Its master uses the same twelve
+model conditions and 200/25/3 cell targets, producing 76,608 fresh responses.
+It must not be merged silently with the twenty canonical Trolley Game dilemmas.
 
 For a defensible cross-experiment comparison:
 
 - preserve the same model panel, provider pins, fresh-context rule, and sampling
   settings where possible;
-- freeze Neal.fun scenario wording, options, source provenance, and a timestamped
-  human-vote snapshot;
+- use the exact scenario and visible choice wording extracted from the hashed
+  official source bundle, plus the frozen August 21, 2026 human-vote snapshot;
 - disclose that Neal.fun voters and Trolley Game completers are different,
   self-selected populations;
 - disclose that people saw each site's visual and interactive presentation while

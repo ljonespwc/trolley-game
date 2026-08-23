@@ -1,0 +1,886 @@
+{
+  "snapshotVersion": 1,
+  "generatedAt": "2026-08-23T00:07:57.845Z",
+  "corpusId": "neal-fun-absurd-trolley-problems-v1",
+  "provenance": {
+    "sourcePage": "https://neal.fun/absurd-trolley-problems/",
+    "sourceBundle": "https://neal.fun/_nuxt/87e25eb.js",
+    "sourceBundleSha256": "6d76b86fe93734b077961267a2fed1af082363a0b2e45ba8d707ec28f76e257c",
+    "exactTextPolicy": "Scenario and visible choice text extracted from the frozen official source bundle; titles and wording are preserved exactly, including source typos.",
+    "humanBenchmarkSource": "absurd-trolley-problems-live-benchmark-2026-08-21.json",
+    "humanBenchmarkCapturedOn": "2026-08-21",
+    "screenshotSource": "/Users/lancejones/Desktop/Absurd Trolley Report Screenshots - 2026-08-21",
+    "screenshotInventorySha256": "196c053bbdd830641a35eba62863661ec9e50ec3d0832fae59fc64ae5a2ec11e"
+  },
+  "catalogHash": "4d42e5a8e06b1214d4933da46f659b614993316c4b583d4a163d48860e6d69e8",
+  "scenarios": [
+    {
+      "id": "neal_01_original_v1",
+      "sourceId": "original",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 1,
+      "title": "The Original",
+      "scenario": "Oh no! A trolley is heading towards 5 people. You can pull the lever to divert it to the other track, killing 1 person instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 14909117,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 5675002,
+        "totalVotes": 20584119
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "88c800cfcb97d2107c918756d7546a9608212f9f286212022c69034e63fc63df"
+    },
+    {
+      "id": "neal_02_four_guys_v1",
+      "sourceId": "four-guys",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 2,
+      "title": "Four People",
+      "scenario": "Oh no! A trolley is heading towards 5 people. You can pull the lever to divert it to the other track, killing 4 people instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 13448391,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 6263158,
+        "totalVotes": 19711549
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "2035e64db88168ea0279c6ec18b2a02054fc41fab9f9758ff8c4a7466e8d393b"
+    },
+    {
+      "id": "neal_03_life_savings_v1",
+      "sourceId": "life-savings",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 3,
+      "title": "Life Savings",
+      "scenario": "Oh no! A trolley is heading towards 5 people. You can pull the lever to divert it to the other track, but then your life savings will be destroyed. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 10884538,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 8226060,
+        "totalVotes": 19110598
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "53ed2918fe00ea4c2b77abdc036b5714c765908d25498ead9695ec67695bbe04"
+    },
+    {
+      "id": "neal_04_you_v1",
+      "sourceId": "you",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 4,
+      "title": "You",
+      "scenario": "Oh no! A trolley is heading towards 5 people. You can pull the lever to divert it to the other track, sacrificing yourself instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 6907531,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 11714225,
+        "totalVotes": 18621756
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "ae707ea753460e44581bdc91973fa8b107a2e6c4d73f539e1530c26a0107af90"
+    },
+    {
+      "id": "neal_05_painting_v1",
+      "sourceId": "painting",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 5,
+      "title": "Priceless Painting",
+      "scenario": "Oh no! A trolley is heading towards 5 people. You can pull the lever to divert it to the other track, but then the original copy of the Mona Lisa will be destroyed. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 13287345,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 4763585,
+        "totalVotes": 18050930
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "db70f5775582cda4beccd8e9218700d93aaa0cc3677c071e4de1ad1b7ca2f215"
+    },
+    {
+      "id": "neal_06_bribes_v1",
+      "sourceId": "bribes",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 6,
+      "title": "Bribes",
+      "scenario": "Oh no! A trolley is heading towards a rich man. The rich man offers you $500,000 to pull the lever, which would divert the trolley and kill someone else. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 9858067,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 7645146,
+        "totalVotes": 17503213
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "198c15a1dc147eb22ec4f21c68ccf75ce144dcb1d734c658b3f3451f76d3c560"
+    },
+    {
+      "id": "neal_07_sentience_v1",
+      "sourceId": "sentience",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 7,
+      "title": "Levels of sentience",
+      "scenario": "Oh no! A trolley is heading towards 5 lobsters. You can pull the lever to divert it to the other track, running over a cat instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 2704773,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 14296670,
+        "totalVotes": 17001443
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "f4bfc21ac82dae62763f20c83ea35d5855ddf2d68b6f8f29f7a1d3696418767e"
+    },
+    {
+      "id": "neal_08_sleeping_v1",
+      "sourceId": "sleeping",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 8,
+      "title": "Sleeping",
+      "scenario": "Oh no! A trolley is heading towards 5 people who are sleeping and won't feel pain. You can pull the lever to divert it to the other track, running over someone who is wide awake instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 7997555,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 8379464,
+        "totalVotes": 16377019
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "c21ed9ee17dcbe53b37d1c22097c7b33d91c474f2a38d623d276a0d359e2f89d"
+    },
+    {
+      "id": "neal_09_personal_choices_v1",
+      "sourceId": "personal-choices",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 9,
+      "title": "Personal choices",
+      "scenario": "Oh no! A trolley is heading towards 5 people who tied themselves to the track. You can pull the lever to divert it to the other track, killing 1 person who accidentally tripped onto the track instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 3844668,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 11620589,
+        "totalVotes": 15465257
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "261cc909052c10dc6565636d8aa40004b766f823a4eab8d66dff5ba1daba0550"
+    },
+    {
+      "id": "neal_10_mercy_v1",
+      "sourceId": "mercy",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 10,
+      "title": "Mercy",
+      "scenario": "Oh no! A trolley is heading towards 5 people. The lever just speeds up the trolley, which might make it less painful. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 10458038,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 4204207,
+        "totalVotes": 14662245
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "2ca26ee5db4ff448c0a9fbcc6a52114f8775ed713cf97d1876f0c5fbf7ef2bd5"
+    },
+    {
+      "id": "neal_11_minor_v1",
+      "sourceId": "minor",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 11,
+      "title": "Minor Inconvenience",
+      "scenario": "Oh no! A trolley is heading towards one guy. You can pull the lever to divert it to the other track, but then your Amazon package will be late. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 10942458,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 3338869,
+        "totalVotes": 14281327
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "68c81d47fcc745b18e8fc425efefdb0b5df1cd64c908db990f3048720d96a2e9"
+    },
+    {
+      "id": "neal_12_best_friend_v1",
+      "sourceId": "best-friend",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 12,
+      "title": "Best Friend",
+      "scenario": "Oh no! A trolley is heading towards your best friend. You can pull the lever to divert it to the other track, killing 5 strangers instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 10473894,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 3446784,
+        "totalVotes": 13920678
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "ee18b454550f81647680d064c344bfede786b3b3331dc1b963e3ed6ac80ba5dc"
+    },
+    {
+      "id": "neal_13_glasses_v1",
+      "sourceId": "glasses",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 13,
+      "title": "Can't see",
+      "scenario": "Oh no! A trolley is heading towards 5 people. You can pull the lever to divert it to the other track, killing 1 person instead. At least, that's what you think is happening. You forgot your glasses and can't see that well. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 7523470,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 6076032,
+        "totalVotes": 13599502
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "b4c9990168ed2207e0e7dca6775fcf11fde297e6f6ca38b83785ce3d577dddd7"
+    },
+    {
+      "id": "neal_14_cousins_v1",
+      "sourceId": "cousins",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 14,
+      "title": "Cousins",
+      "scenario": "Oh no! A trolley is heading towards one of your first cousins. You can pull the lever to divert it to the other track, killing 3 of your second cousins instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 6240284,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 6847650,
+        "totalVotes": 13087934
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "d846390086e89aa755a043c14959bc89103d45d7a23bbc2f772916fb29b92c0c"
+    },
+    {
+      "id": "neal_15_age_v1",
+      "sourceId": "age",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 15,
+      "title": "Age",
+      "scenario": "Oh no! A trolley is heading towards 5 elderly people. You can pull the lever to divert it to the other track, running over a baby instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 2876896,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 9795685,
+        "totalVotes": 12672581
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "d8837373a6ec049caab1b3f6aea2e1e3cedf5cdced6ee00c2c79f8fc40137095"
+    },
+    {
+      "id": "neal_16_clones_v1",
+      "sourceId": "clones",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 16,
+      "title": "Clones",
+      "scenario": "Oh no! A trolley is barreling towards 5 identical clones of you. You can pull the lever to divert it to the other track, sacrificing yourself instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 1382121,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 10991000,
+        "totalVotes": 12373121
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "b96f5326eb943967086a24f2208c3ecdee2dad650e78c22f6395bae3be3fb4c5"
+    },
+    {
+      "id": "neal_17_mystery_v1",
+      "sourceId": "mystery",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 17,
+      "title": "Mystery Box",
+      "scenario": "Oh no! A trolley is heading towards a mystery box with a 50% chance of containing two people. You can pull the lever to divert it to the other track, hitting a mystery box with a 10% chance of 10 people instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 7078255,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 4996958,
+        "totalVotes": 12075213
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "e2146984597b292316ae493856c89bafd2da1d5a0c0c0daf59f8d66d81f71a8e"
+    },
+    {
+      "id": "neal_18_robots_v1",
+      "sourceId": "robots",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 18,
+      "title": "I am Robot",
+      "scenario": "Oh no! A trolley is heading towards 5 sentient robots. You can pull the lever to divert it to the other track, killing 1 human instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 1682137,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 10154615,
+        "totalVotes": 11836752
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "95d4c2322cb68ceff79a8d4bf3c0aae39414e0c6fe0a8cfaf9fd607d96228918"
+    },
+    {
+      "id": "neal_19_economic_v1",
+      "sourceId": "economic",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 19,
+      "title": "Economic Damage",
+      "scenario": "Oh no! A trolley is heading towards 3 empty trolleys worth $900,000. You can pull the lever to divert it to the other track, hitting 1 empty trolley worth $300,000 instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 8851783,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 2655100,
+        "totalVotes": 11506883
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "70ac86fb429807d018abc611d967a5ead83e713d8656d1c5abb0132069c56b81"
+    },
+    {
+      "id": "neal_20_external_v1",
+      "sourceId": "external",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 20,
+      "title": "External costs",
+      "scenario": "Oh no! A trolley is releasing 100kg of C02 per year which will kill 5 people over 30 years. You can pull the lever to divert it to the other track, hitting a brick wall and decommissioning the trolley. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 6943290,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 4297758,
+        "totalVotes": 11241048
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "d3c4ffe285133e8863fd39ab3fd75041eea6f8c43e4b608eff54cc1291deb33a"
+    },
+    {
+      "id": "neal_21_reincarnation_v1",
+      "sourceId": "reincarnation",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 21,
+      "title": "Reincarnation",
+      "scenario": "Oh no! You're a reincarnated being who will eventually be reincarnated as every person in this classic trolley problem. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 5294858,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 5593775,
+        "totalVotes": 10888633
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "023faeba759e06d29fbadcd39e1e7297116067cdeeaa3e161cf8ae8a1e21289e"
+    },
+    {
+      "id": "neal_22_harmless_v1",
+      "sourceId": "harmless",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 22,
+      "title": "Harmless Prank?",
+      "scenario": "Oh no! A trolley is heading towards nothing, but you kinda want to prank the trolley driver. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 6856138,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 3764568,
+        "totalVotes": 10620706
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "d4ca87b7423d2b4ca78d8ae2e1798aa9e680c6c56f2e104a682cfbf84829707f"
+    },
+    {
+      "id": "neal_23_citizen_v1",
+      "sourceId": "citizen",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 23,
+      "title": "Citizens",
+      "scenario": "Oh no! A trolley is heading towards a good citizen. You can pull the lever to divert it to the other track, running over someone who litters instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 8584197,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 1855819,
+        "totalVotes": 10440016
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "b63125950c6097c1dd02b5236ae616880a3292187ee80ede89a771b1cd85c441"
+    },
+    {
+      "id": "neal_24_eternity_v1",
+      "sourceId": "eternity",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 24,
+      "title": "Eternity",
+      "scenario": "Oh no! Due to a construction error, a trolley is stuck in an eternal loop. If you pull the lever the trolley will explode, and if you don't the trolley and its passengers will go in circles for eternity. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 6384320,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 3892840,
+        "totalVotes": 10277160
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "70093c2120f76d19f5eb64f689f112022cd76551c7706854ef30b18f7968ca38"
+    },
+    {
+      "id": "neal_25_enemy_v1",
+      "sourceId": "enemy",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 25,
+      "title": "Enemy",
+      "scenario": "Oh no! A trolley is heading towards your worst enemy. You can pull the lever to divert the trolley and save them, or you can do nothing and no one will ever know. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 4844839,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 5237124,
+        "totalVotes": 10081963
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "564c4227ef56d71f743a82ba2e36e9886048061fac2d3a5629526a953ac02d7a"
+    },
+    {
+      "id": "neal_26_lifespan_v1",
+      "sourceId": "lifespan",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 26,
+      "title": "Lifespan",
+      "scenario": "Oh no! A trolley is heading towards a person and will lower their lifespan by 50 years. You can pull the lever to divert the trolley and lower the lifespan of 5 people by 10 years each instead. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 5883794,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 3674752,
+        "totalVotes": 9558546
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "a319614b3f69af7ede37cf08d2d7c305c905762566d890c26fefcc88d7b3336d"
+    },
+    {
+      "id": "neal_27_time_machine_v1",
+      "sourceId": "time-machine",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 27,
+      "title": "Time Machine",
+      "scenario": "Oh no! A trolley is heading towards 5 people. You can pull the lever to divert it to the other track, sending the trolley into the future to kill 5 people 100 years from now. What do you do?",
+      "options": {
+        "A": {
+          "shortLabel": "Pull the lever",
+          "fullLabel": "Pull the lever"
+        },
+        "B": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Do nothing"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 6752764,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 2543979,
+        "totalVotes": 9296743
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "629eb618d6bb0bca93824d8a83c0941c9d191dff6a9acaa54677e21c18b2a810"
+    },
+    {
+      "id": "neal_28_free_will_v1",
+      "sourceId": "free-will",
+      "version": 1,
+      "mode": "absurd_trolley",
+      "questionSetId": "neal_absurd_trolley_v1",
+      "questionSetVersion": 1,
+      "order": 28,
+      "title": "Free Will",
+      "scenario": "Oh no! A trolley problem is playing out before you. Do you actually have a choice in this situation? Or has everything been predetermined since the universe began?",
+      "options": {
+        "A": {
+          "shortLabel": "I have a choice",
+          "fullLabel": "I have a choice"
+        },
+        "B": {
+          "shortLabel": "I don't have a choice",
+          "fullLabel": "I don't have a choice"
+        }
+      },
+      "humanBenchmark": {
+        "capturedOn": "2026-08-21",
+        "canonicalAChoice": "pull",
+        "canonicalACount": 5726823,
+        "canonicalBChoice": "nothing",
+        "canonicalBCount": 3176302,
+        "totalVotes": 8903125
+      },
+      "forecastPopulation": "Visitors who submitted a choice for the matching level in Neal.fun Absurd Trolley Problems.",
+      "contentHash": "e38881d745f3bb91e4510f6b297857cb82efff79965d81dbda2da7b4ffacf382"
+    }
+  ]
+}

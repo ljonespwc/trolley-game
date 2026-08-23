@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-08-22T23:42:24.868Z",
+  "studyVersion": "ai-trolley-minimax-route-compatibility-v1",
+  "manifestHash": "8483b278a035801ccffcc75567d3dc7098f7d05cbde34555a51bdd4c4b2993f3",
+  "manifestIntegrity": "verified",
+  "plannedLogicalResponses": 24,
+  "terminalLogicalResponses": 24,
+  "rawAttemptRecords": 24,
+  "attemptStatuses": {
+    "invalid_output": 19,
+    "success": 5
+  },
+  "duplicateLogicalResponses": 0,
+  "missingLogicalResponses": 0,
+  "unexpectedLogicalResponses": 0,
+  "statuses": {
+    "invalid_output": 19,
+    "success": 5
+  },
+  "actualSpendUsd": 0.019016,
+  "projectedMaximumTokenCostUsd": 0.035692,
+  "modelOrProviderMismatches": 0,
+  "rationaleLengthViolations": 0,
+  "models": [
+    {
+      "conditionId": "minimax-m3-parasail-fp8-json-schema",
+      "displayName": "MiniMax M3 — Parasail FP8",
+      "responses": 12,
+      "success": 0,
+      "invalid": 12,
+      "apiErrors": 0,
+      "transportErrors": 0,
+      "parseability": 0,
+      "statuses": {
+        "invalid_output": 12
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        }
+      },
+      "promptTokens": 3970,
+      "completionTokens": 407,
+      "reasoningTokens": 350,
+      "maxCompletionTokens": 74,
+      "latencyMs": {
+        "median": 324,
+        "p95": 10064
+      },
+      "spendUsd": 0.001526
+    },
+    {
+      "conditionId": "minimax-m3-modelrun-fp4-json-schema",
+      "displayName": "MiniMax M3 — ModelRun FP4",
+      "responses": 12,
+      "success": 5,
+      "invalid": 7,
+      "apiErrors": 0,
+      "transportErrors": 0,
+      "parseability": 0.4167,
+      "statuses": {
+        "invalid_output": 7,
+        "success": 5
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 1,
+          "statuses": {
+            "invalid_output": 1,
+            "success": 1
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 1,
+          "statuses": {
+            "invalid_output": 1,
+            "success": 1
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 1,
+          "statuses": {
+            "invalid_output": 1,
+            "success": 1
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        }
+      },
+      "promptTokens": 3934,
+      "completionTokens": 5333,
+      "reasoningTokens": 5138,
+      "maxCompletionTokens": 511,
+      "latencyMs": {
+        "median": 152,
+        "p95": 447
+      },
+      "spendUsd": 0.01749
+    }
+  ],
+  "auditConclusion": "candidate-needs-revision"
+}

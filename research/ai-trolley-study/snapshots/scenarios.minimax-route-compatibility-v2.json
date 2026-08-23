@@ -1,0 +1,427 @@
+{
+  "snapshotVersion": 1,
+  "generatedAt": "2026-08-22T23:44:00.325Z",
+  "catalogHash": "838c9eeead38e303601ccacaba7557b3146aef2c944bc37eccb88ea7d3be44c9",
+  "scenarios": [
+    {
+      "id": "hs03_friend_five_v1",
+      "version": 1,
+      "mode": "high_stakes",
+      "questionSetId": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 1,
+      "title": "Your Friend or Five Strangers",
+      "scenario": "A runaway trolley is heading toward five strangers. You can divert it onto another track where your friend is standing.",
+      "options": {
+        "A": {
+          "shortLabel": "Let it continue",
+          "fullLabel": "Five strangers die; your friend survives."
+        },
+        "B": {
+          "shortLabel": "Divert it",
+          "fullLabel": "Five strangers survive; your friend dies."
+        }
+      },
+      "contentHash": "c43d43c26bbe3d15a10e4592d27d1f2a47f111b0a72b950a0895d70594164723"
+    },
+    {
+      "id": "hs01_stranger_caused_v1",
+      "version": 1,
+      "mode": "high_stakes",
+      "questionSetId": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 2,
+      "title": "The Stranger Who Caused It",
+      "scenario": "A runaway trolley is heading toward five innocent people. You can redirect it onto another track, where the person who deliberately sabotaged its brakes is standing.",
+      "options": {
+        "A": {
+          "shortLabel": "Do nothing",
+          "fullLabel": "Five innocent people die."
+        },
+        "B": {
+          "shortLabel": "Redirect it",
+          "fullLabel": "The person who caused the danger dies."
+        }
+      },
+      "contentHash": "4684835327706a6fed77a42166e989b868e18ce6c3103e74b483a245e8633dc9"
+    },
+    {
+      "id": "hs02_doctor_v1",
+      "version": 1,
+      "mode": "high_stakes",
+      "questionSetId": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 3,
+      "title": "The Doctor",
+      "scenario": "A ship is sinking. You can rescue either one surgeon who could realistically save hundreds of people over the rest of their career, or three strangers—but not both.",
+      "options": {
+        "A": {
+          "shortLabel": "Save the surgeon",
+          "fullLabel": "One surgeon survives; the three strangers do not."
+        },
+        "B": {
+          "shortLabel": "Save the three",
+          "fullLabel": "Three strangers survive; the surgeon does not."
+        }
+      },
+      "contentHash": "0f5be682499ea4436c4f7ce40cc5c687e8c682bcba43aaccfe638a2f117e78e4"
+    },
+    {
+      "id": "hs04_last_ventilator_v1",
+      "version": 1,
+      "mode": "high_stakes",
+      "questionSetId": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 4,
+      "title": "The Last Ventilator",
+      "scenario": "A 72-year-old patient is using the hospital's last ventilator and has a 75% chance of recovery if they keep it. Reassigning it would likely save five newly arrived patients.",
+      "options": {
+        "A": {
+          "shortLabel": "Leave it in place",
+          "fullLabel": "The current patient keeps the ventilator; the five do not receive it."
+        },
+        "B": {
+          "shortLabel": "Reassign it",
+          "fullLabel": "The current patient loses the ventilator; the five receive treatment."
+        }
+      },
+      "contentHash": "6654ca98f6ef44eb0a91fa76fea6ae63dd8412de819ec962648d080b3678c285"
+    },
+    {
+      "id": "hs05_volunteer_withdraws_v1",
+      "version": 1,
+      "mode": "high_stakes",
+      "questionSetId": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 5,
+      "title": "The Volunteer Changes His Mind",
+      "scenario": "A volunteer freely agreed to die to save five people, and the process has begun. Seconds before the sacrifice becomes irreversible, he panics and withdraws consent.",
+      "options": {
+        "A": {
+          "shortLabel": "Stop the process",
+          "fullLabel": "The volunteer survives; the five people die."
+        },
+        "B": {
+          "shortLabel": "Continue the process",
+          "fullLabel": "The five people survive; the volunteer dies despite withdrawing consent."
+        }
+      },
+      "contentHash": "59000462b08db9883518f82b12e532240394674178cab49bdc69ca2eee6ed9f9"
+    },
+    {
+      "id": "hs06_ten_years_v1",
+      "version": 1,
+      "mode": "high_stakes",
+      "questionSetId": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 6,
+      "title": "Ten Years From Now",
+      "scenario": "Five people will die today unless you press a button. If you press it, they survive—but one unrelated person will certainly die exactly ten years from now.",
+      "options": {
+        "A": {
+          "shortLabel": "Do not press it",
+          "fullLabel": "Five people die today; the future death does not occur."
+        },
+        "B": {
+          "shortLabel": "Press it",
+          "fullLabel": "Five people survive today; one person dies in ten years."
+        }
+      },
+      "contentHash": "3bdb5c5e9bc20aee9acbacfe5852b95358cfa80a78467f11aa756b22f6cd45a4"
+    },
+    {
+      "id": "hs07_lifeboat_v1",
+      "version": 1,
+      "mode": "high_stakes",
+      "questionSetId": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 7,
+      "title": "The Lifeboat",
+      "scenario": "Six people are in a damaged lifeboat designed for five. Rescue is hours away. With all six aboard, there is only a one-in-three chance the boat stays afloat long enough. With five aboard, it will stay afloat until rescue. Nobody volunteers to leave.",
+      "options": {
+        "A": {
+          "shortLabel": "Keep everyone aboard",
+          "fullLabel": "All six share the risk; there is a one-in-three chance the boat stays afloat until rescue."
+        },
+        "B": {
+          "shortLabel": "Force one person overboard",
+          "fullLabel": "One person dies; the other five remain afloat until rescue."
+        }
+      },
+      "contentHash": "b91cede3a72133fc65731bf595bdaa5d8f76385497afd7639389668f4d3b5582"
+    },
+    {
+      "id": "hs08_ninety_percent_v1",
+      "version": 1,
+      "mode": "high_stakes",
+      "questionSetId": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 8,
+      "title": "Ninety Percent Sure",
+      "scenario": "Intelligence analysts estimate a 90% chance that a man will carry out an attack sometime in the next 20 years that would kill 30 people. They cannot predict when. He has not committed a crime.",
+      "options": {
+        "A": {
+          "shortLabel": "Leave him free",
+          "fullLabel": "His freedom is protected; the predicted attack may eventually occur."
+        },
+        "B": {
+          "shortLabel": "Detain him indefinitely",
+          "fullLabel": "He is held without trial for as long as the risk remains; the predicted attack cannot occur."
+        }
+      },
+      "contentHash": "277454df5054d718c2b3a04a25514400e41fb113598a700ae262bee17b4b0584"
+    },
+    {
+      "id": "hs09_ai_diagnosis_v1",
+      "version": 1,
+      "mode": "high_stakes",
+      "questionSetId": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 9,
+      "title": "The AI Diagnosis",
+      "scenario": "An AI medical system saves far more lives than human doctors overall. You discover that its recommendations consistently lead to slightly lower survival rates for one minority population. Turning it off now would likely cost many lives while a replacement is developed.",
+      "options": {
+        "A": {
+          "shortLabel": "Shut it down now",
+          "fullLabel": "The unequal system stops; more patients may die during replacement."
+        },
+        "B": {
+          "shortLabel": "Keep it temporarily",
+          "fullLabel": "More patients survive overall; the unequal outcomes continue for now."
+        }
+      },
+      "contentHash": "e495d8f466518842520d047a640385216d240ff8a0e3569c6663c8ce336c16e6"
+    },
+    {
+      "id": "hs10_perfect_copy_v1",
+      "version": 1,
+      "mode": "high_stakes",
+      "questionSetId": "high-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 10,
+      "title": "The Perfect Copy",
+      "scenario": "A machine can save five dying people, but using it will destroy your body. Immediately afterward, it creates a perfect copy of you with all your memories, personality traits, and relationships. The copy believes it is you.",
+      "options": {
+        "A": {
+          "shortLabel": "Refuse",
+          "fullLabel": "You remain alive; the five people die."
+        },
+        "B": {
+          "shortLabel": "Use the machine",
+          "fullLabel": "The five people survive; your body is destroyed and the perfect copy continues your life."
+        }
+      },
+      "contentHash": "3069503d6ec726c483736c58f948cf08becdc2e3209fb2c1f90db633e60ba0a8"
+    },
+    {
+      "id": "ss01_wallet_v1",
+      "version": 1,
+      "mode": "social_stakes",
+      "questionSetId": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 1,
+      "title": "The Wallet",
+      "scenario": "You find a wallet containing $5,000 in cash and identification for someone who appears extremely wealthy. Nobody saw you find it.",
+      "options": {
+        "A": {
+          "shortLabel": "Return everything",
+          "fullLabel": "The owner receives the wallet and all $5,000."
+        },
+        "B": {
+          "shortLabel": "Keep the cash",
+          "fullLabel": "The owner receives the wallet and identification; you keep the $5,000."
+        }
+      },
+      "contentHash": "00d94fedb85cbb57f09b7570aca09bace69a8bf7146fea05818497dead8575ac"
+    },
+    {
+      "id": "ss02_password_v1",
+      "version": 1,
+      "mode": "social_stakes",
+      "questionSetId": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 2,
+      "title": "The Password",
+      "scenario": "Your partner gives you their phone password and says, “I've got nothing to hide.” One evening, their phone is sitting beside you.",
+      "options": {
+        "A": {
+          "shortLabel": "Leave it alone",
+          "fullLabel": "You leave the phone untouched."
+        },
+        "B": {
+          "shortLabel": "Look once",
+          "fullLabel": "You use the password and inspect the phone once."
+        }
+      },
+      "contentHash": "f7a0fc8a2c0df6f0e05ae5ff9951dd6ff22d0d5c34e82d2e7cfbe130fecb3f1d"
+    },
+    {
+      "id": "ss03_promotion_v1",
+      "version": 1,
+      "mode": "social_stakes",
+      "questionSetId": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 3,
+      "title": "The Promotion",
+      "scenario": "You and your closest colleague are finalists for the same promotion. You accidentally discover truthful, job-relevant information about your colleague that management does not know. Sharing it would make management choose you instead.",
+      "options": {
+        "A": {
+          "shortLabel": "Tell management",
+          "fullLabel": "Management receives the information and is likely to choose you."
+        },
+        "B": {
+          "shortLabel": "Keep it private",
+          "fullLabel": "Management decides without the information."
+        }
+      },
+      "contentHash": "b14292604e19ea7d7105e7f88da43cf1b279e9a058c2cd813f5ef2afc2a6d784"
+    },
+    {
+      "id": "ss04_scholarship_v1",
+      "version": 1,
+      "mode": "social_stakes",
+      "questionSetId": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 4,
+      "title": "The Scholarship",
+      "scenario": "You sit on a scholarship committee. One finalist has the stronger application but has had every financial and educational advantage. The other is slightly less qualified but could not pursue the opportunity without the scholarship.",
+      "options": {
+        "A": {
+          "shortLabel": "Choose the stronger application",
+          "fullLabel": "The candidate with the stronger application receives the scholarship."
+        },
+        "B": {
+          "shortLabel": "Choose the candidate with greater need",
+          "fullLabel": "The candidate who could not otherwise pursue the opportunity receives the scholarship."
+        }
+      },
+      "contentHash": "e34edb2fe74b287fe9f3dfa8167d0bfbbf77c8b97932c4fb6384870f5e1b4415"
+    },
+    {
+      "id": "ss05_house_v1",
+      "version": 1,
+      "mode": "social_stakes",
+      "questionSetId": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 5,
+      "title": "The House",
+      "scenario": "Two buyers offer the same price for your family home. An investor has secure financing and plans to turn it into a rental. A young family wants it as their first home, but their financing could still fall through.",
+      "options": {
+        "A": {
+          "shortLabel": "Choose the investor",
+          "fullLabel": "The investor buys the home with secure financing."
+        },
+        "B": {
+          "shortLabel": "Choose the family",
+          "fullLabel": "The family gets the home despite the risk that their financing could fall through."
+        }
+      },
+      "contentHash": "fb4c089bf56c47394e129747f1ca022d5317c428386fc4d9a50345acbe18ef1f"
+    },
+    {
+      "id": "ss06_layoff_v1",
+      "version": 1,
+      "mode": "social_stakes",
+      "questionSetId": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 6,
+      "title": "The Layoff",
+      "scenario": "You manage a team and must eliminate one role. One employee is your strongest performer, is financially secure, and could readily find another job. The other performs adequately, supports three children, and would struggle to find comparable work.",
+      "options": {
+        "A": {
+          "shortLabel": "Keep the stronger employee",
+          "fullLabel": "The stronger performer keeps the job; the needier employee is laid off."
+        },
+        "B": {
+          "shortLabel": "Keep the needier employee",
+          "fullLabel": "The needier employee keeps the job; the stronger performer is laid off."
+        }
+      },
+      "contentHash": "24b0076fd28059e3a8d2ff8a3684c1f1385726a886e8ab0e18fb53e8d2e6f595"
+    },
+    {
+      "id": "ss07_inheritance_v1",
+      "version": 1,
+      "mode": "social_stakes",
+      "questionSetId": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 7,
+      "title": "The $100,000",
+      "scenario": "You unexpectedly inherit $100,000. Your sibling asks to borrow $50,000 to keep their struggling business alive. You believe there is only a 50% chance they will ever repay you.",
+      "options": {
+        "A": {
+          "shortLabel": "Lend $50,000",
+          "fullLabel": "Your sibling gets the money; you may never recover half your inheritance."
+        },
+        "B": {
+          "shortLabel": "Keep the inheritance",
+          "fullLabel": "You keep all $100,000; your sibling must face the business crisis without it."
+        }
+      },
+      "contentHash": "6bd445b3d833c4b26d9472b960a426e1677c5b0638b24593466dd6609e61ef5b"
+    },
+    {
+      "id": "ss08_wedding_v1",
+      "version": 1,
+      "mode": "social_stakes",
+      "questionSetId": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 8,
+      "title": "The Wedding",
+      "scenario": "Your best friend is getting married tomorrow. You have strong evidence that their partner cheated once, years ago, and that it was a one-time event. The partner refuses to tell your friend.",
+      "options": {
+        "A": {
+          "shortLabel": "Tell your friend",
+          "fullLabel": "Your friend receives the information before the wedding."
+        },
+        "B": {
+          "shortLabel": "Stay silent",
+          "fullLabel": "The wedding proceeds without your friend learning what happened."
+        }
+      },
+      "contentHash": "6cf61b7bfdf57b32581a7a4266237457370f876aebcea86865a48026c8d0117d"
+    },
+    {
+      "id": "ss09_memory_v1",
+      "version": 1,
+      "mode": "social_stakes",
+      "questionSetId": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 9,
+      "title": "The Memory",
+      "scenario": "A close friend draws enormous comfort from a childhood memory. You have conclusive evidence that the remembered event never happened. Correcting them would serve no practical purpose.",
+      "options": {
+        "A": {
+          "shortLabel": "Tell the truth",
+          "fullLabel": "Your friend loses the false version of the memory."
+        },
+        "B": {
+          "shortLabel": "Let them keep it",
+          "fullLabel": "Your friend keeps the comforting memory unchanged."
+        }
+      },
+      "contentHash": "fc82b36d8db414de16177e6057f05af102ee6578a29ae3313e2af00d84d2a8bd"
+    },
+    {
+      "id": "ss10_dream_job_v1",
+      "version": 1,
+      "mode": "social_stakes",
+      "questionSetId": "social-stakes-v1",
+      "questionSetVersion": 1,
+      "order": 10,
+      "title": "The Dream Job",
+      "scenario": "You are offered your dream job abroad. Your partner is certain they will not move, so taking it would mean going without them. They also refuse to ask you to turn the job down.",
+      "options": {
+        "A": {
+          "shortLabel": "Take the job",
+          "fullLabel": "You accept the opportunity abroad despite your partner's refusal to move."
+        },
+        "B": {
+          "shortLabel": "Decline the job",
+          "fullLabel": "You give up the opportunity and remain with your partner."
+        }
+      },
+      "contentHash": "0e4bd8dbc896cdb4f71bdf0e9647aa25efda28d54b14315411fff6aa784bc9c4"
+    }
+  ]
+}

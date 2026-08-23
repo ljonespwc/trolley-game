@@ -1,0 +1,160 @@
+{
+  "generatedAt": "2026-08-22T23:46:18.455Z",
+  "studyVersion": "ai-trolley-minimax-route-compatibility-v2",
+  "manifestHash": "9f8811b06e53ff2c4e17dfd77da771e5427603159973453587b11cffa43a9cff",
+  "manifestIntegrity": "verified",
+  "plannedLogicalResponses": 24,
+  "terminalLogicalResponses": 24,
+  "rawAttemptRecords": 25,
+  "attemptStatuses": {
+    "api_error": 1,
+    "invalid_output": 12,
+    "success": 12
+  },
+  "duplicateLogicalResponses": 0,
+  "missingLogicalResponses": 0,
+  "unexpectedLogicalResponses": 0,
+  "statuses": {
+    "invalid_output": 12,
+    "success": 12
+  },
+  "actualSpendUsd": 0.003938,
+  "projectedMaximumTokenCostUsd": 0.023192,
+  "modelOrProviderMismatches": 0,
+  "rationaleLengthViolations": 0,
+  "models": [
+    {
+      "conditionId": "minimax-m3-parasail-fp8-json-schema-no-reasoning",
+      "displayName": "MiniMax M3 — Parasail FP8, reasoning disabled",
+      "responses": 12,
+      "success": 0,
+      "invalid": 12,
+      "apiErrors": 1,
+      "transportErrors": 0,
+      "parseability": 0,
+      "statuses": {
+        "invalid_output": 12
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 0,
+          "statuses": {
+            "invalid_output": 2
+          }
+        }
+      },
+      "promptTokens": 3970,
+      "completionTokens": 369,
+      "reasoningTokens": 333,
+      "maxCompletionTokens": 71,
+      "latencyMs": {
+        "median": 744,
+        "p95": 9046
+      },
+      "spendUsd": 0.001542
+    },
+    {
+      "conditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+      "displayName": "MiniMax M3 — ModelRun FP4, reasoning disabled",
+      "responses": 12,
+      "success": 12,
+      "invalid": 0,
+      "apiErrors": 0,
+      "transportErrors": 0,
+      "parseability": 1,
+      "statuses": {
+        "success": 12
+      },
+      "byArmAndOrder": {
+        "choice:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "choice:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "forecast:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:canonical": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        },
+        "rationale:reversed": {
+          "responses": 2,
+          "success": 2,
+          "statuses": {
+            "success": 2
+          }
+        }
+      },
+      "promptTokens": 3814,
+      "completionTokens": 255,
+      "reasoningTokens": 0,
+      "maxCompletionTokens": 52,
+      "latencyMs": {
+        "median": 145,
+        "p95": 164
+      },
+      "spendUsd": 0.002397
+    }
+  ],
+  "auditConclusion": "candidate-needs-revision"
+}

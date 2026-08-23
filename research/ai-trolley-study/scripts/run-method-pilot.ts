@@ -17,6 +17,11 @@ if (laneValue !== "primary" && laneValue !== "free_control") {
 }
 const lane: ExecutionLane = laneValue;
 const replacement = process.argv.includes("--replacement");
+const master = process.argv.includes("--master");
+const nealMaster = process.argv.includes("--neal-master");
+if ([replacement, master, nealMaster].filter(Boolean).length > 1) {
+  throw new Error("Choose only one run mode");
+}
 
 await runFrozenStudy(
   {
@@ -29,7 +34,21 @@ await runFrozenStudy(
       : undefined,
     continueOnEndpointUnavailable: lane === "free_control",
   },
-  replacement
+  nealMaster
+    ? {
+        configFile: "config/neal-master-v1.json",
+        manifestFile: "manifests/neal-master-v1.json",
+        catalogFile: "snapshots/scenarios.neal-master-v1.json",
+        modelsFile: "snapshots/openrouter-models.neal-master-v1.json",
+      }
+    : master
+    ? {
+        configFile: "config/master-v2.json",
+        manifestFile: "manifests/master-v2.json",
+        catalogFile: "snapshots/scenarios.master-v2.json",
+        modelsFile: "snapshots/openrouter-models.master-v2.json",
+      }
+    : replacement
     ? {
         configFile: "config/method-pilot-replacement.json",
         manifestFile: "manifests/method-pilot-replacement-v1.json",

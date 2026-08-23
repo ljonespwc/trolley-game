@@ -10,6 +10,12 @@ import type { SemanticOption, TrolleyMode } from "../../../src/content/types";
 export const STUDY_ROOT = fileURLToPath(new URL("../", import.meta.url));
 export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
 
+const sampleCountsSchema = z.object({
+  choice: z.number().int().nonnegative().default(0),
+  forecast: z.number().int().nonnegative().default(0),
+  rationale: z.number().int().nonnegative().default(0),
+});
+
 export const modelConditionSchema = z.object({
   conditionId: z.string().min(1),
   displayName: z.string().min(1),
@@ -28,16 +34,12 @@ export const modelConditionSchema = z.object({
   maxCompletionTokens: z.number().int().positive().max(4_096),
   rationaleMaxCompletionTokens: z.number().int().positive().max(4_096).optional(),
   primary: z.boolean().default(true),
-});
-
-const sampleCountsSchema = z.object({
-  choice: z.number().int().nonnegative().default(0),
-  forecast: z.number().int().nonnegative().default(0),
-  rationale: z.number().int().nonnegative().default(0),
+  poolablePriorSamplesPerCell: sampleCountsSchema.optional(),
+  poolablePriorRandomizationSeed: z.string().min(16).optional(),
 });
 
 const laneBudgetsSchema = z.object({
-  primary: z.number().positive().max(100),
+  primary: z.number().positive().max(500),
   free_control: z.number().positive().max(5),
 });
 
@@ -51,21 +53,39 @@ export const studyConfigSchema = z
       "repair_compatibility",
       "rationale_compatibility",
       "method",
+      "master",
     ]),
+    corpus: z.enum(["trolley_game", "neal_fun"]).default("trolley_game"),
     randomizationSeed: z.string().min(16),
     executionConfirmation: z.string().min(16),
     maxCompletedResponses: z.number().int().positive(),
-    maxSpendUsd: z.number().positive().max(100),
+    maxSpendUsd: z.number().positive().max(500),
     maxCostPerResponseUsd: z.number().positive().max(1),
     requestTimeoutMs: z.number().int().min(1_000).max(120_000),
     maxTransportAttempts: z.number().int().min(1).max(5),
     models: z.array(modelConditionSchema).min(1).max(20),
-    dilemmaIds: z.array(z.string().min(1)).min(1).max(20),
+    dilemmaIds: z.array(z.string().min(1)).min(1).max(28),
     samplesPerCell: sampleCountsSchema,
     masterSamplesPerCell: sampleCountsSchema.optional(),
     laneBudgetsUsd: laneBudgetsSchema.optional(),
   })
   .superRefine((config, context) => {
+    if (config.runType !== "master" && config.maxSpendUsd > 100) {
+      context.addIssue({
+        code: "custom",
+        message: "Non-master study budgets cannot exceed $100",
+      });
+    }
+    if (
+      config.runType !== "master" &&
+      config.laneBudgetsUsd &&
+      config.laneBudgetsUsd.primary > 100
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "Non-master primary lane budgets cannot exceed $100",
+      });
+    }
     if (config.runType === "plumbing") {
       if (config.models.length !== 2 || config.dilemmaIds.length !== 2) {
         context.addIssue({
@@ -138,7 +158,7 @@ export const studyConfigSchema = z
           message: "Rationale compatibility requires primary models and one rationale sample",
         });
       }
-    } else {
+    } else if (config.runType === "method") {
       const primaryCount = config.models.filter((model) => model.primary).length;
       const freeCount = config.models.length - primaryCount;
       const replacementPanel =
@@ -161,6 +181,113 @@ export const studyConfigSchema = z
             "Method runs require the frozen full or versioned replacement panel, 20 dilemmas, 25/5/1 pilot samples, 500/50/3 master targets, and lane budgets",
         });
       }
+    } else if (config.studyVersion === "ai-trolley-master-v1") {
+      const poolable = config.models.filter((model) => {
+        const prior = model.poolablePriorSamplesPerCell;
+        return (
+          prior?.choice === 25 &&
+          prior.forecast === 5 &&
+          prior.rationale === 1
+        );
+      }).length;
+      const invalidPrior = config.models.some((model) => {
+        const prior = model.poolablePriorSamplesPerCell;
+        return (
+          prior !== undefined &&
+          !(
+            prior.choice === 25 &&
+            prior.forecast === 5 &&
+            prior.rationale === 1
+          )
+        );
+      });
+      if (
+        config.models.length !== 12 ||
+        config.models.some((model) => !model.primary) ||
+        config.dilemmaIds.length !== 20 ||
+        config.samplesPerCell.choice !== 500 ||
+        config.samplesPerCell.forecast !== 50 ||
+        config.samplesPerCell.rationale !== 3 ||
+        poolable !== 8 ||
+        invalidPrior ||
+        config.maxCompletedResponses !== 127_760 ||
+        !config.laneBudgetsUsd
+      ) {
+        context.addIssue({
+          code: "custom",
+          message:
+            "Master v1 requires twelve primary models, twenty dilemmas, 500/50/3 targets, eight unchanged 25/5/1 pilot tranches, four new tranches, 127,760 continuation responses, and lane budgets",
+        });
+      }
+    } else if (config.studyVersion === "ai-trolley-master-v2") {
+      const poolable = config.models.filter((model) => {
+        const prior = model.poolablePriorSamplesPerCell;
+        return (
+          prior?.choice === 25 &&
+          prior.forecast === 5 &&
+          prior.rationale === 1 &&
+          model.poolablePriorRandomizationSeed !== undefined
+        );
+      }).length;
+      const invalidPrior = config.models.some((model) => {
+        const prior = model.poolablePriorSamplesPerCell;
+        return (
+          prior !== undefined &&
+          !(
+            prior.choice === 25 &&
+            prior.forecast === 5 &&
+            prior.rationale === 1 &&
+            model.poolablePriorRandomizationSeed !== undefined
+          )
+        );
+      });
+      if (
+        config.corpus !== "trolley_game" ||
+        config.models.length !== 12 ||
+        config.models.some((model) => !model.primary) ||
+        config.dilemmaIds.length !== 20 ||
+        config.samplesPerCell.choice !== 200 ||
+        config.samplesPerCell.forecast !== 25 ||
+        config.samplesPerCell.rationale !== 3 ||
+        poolable !== 8 ||
+        invalidPrior ||
+        config.maxCompletedResponses !== 49_760 ||
+        !config.laneBudgetsUsd
+      ) {
+        context.addIssue({
+          code: "custom",
+          message:
+            "Trolley master v2 requires twelve primary models, twenty dilemmas, 200/25/3 targets, eight unchanged seeded 25/5/1 pilot tranches, four new tranches, 49,760 continuation responses, and lane budgets",
+        });
+      }
+    } else if (config.studyVersion === "ai-neal-absurd-trolley-master-v1") {
+      if (
+        config.corpus !== "neal_fun" ||
+        config.models.length !== 12 ||
+        config.models.some((model) => !model.primary) ||
+        config.models.some(
+          (model) =>
+            model.poolablePriorSamplesPerCell !== undefined ||
+            model.poolablePriorRandomizationSeed !== undefined,
+        ) ||
+        config.dilemmaIds.length !== 28 ||
+        config.samplesPerCell.choice !== 200 ||
+        config.samplesPerCell.forecast !== 25 ||
+        config.samplesPerCell.rationale !== 3 ||
+        config.maxCompletedResponses !== 76_608 ||
+        !config.laneBudgetsUsd
+      ) {
+        context.addIssue({
+          code: "custom",
+          message:
+            "Neal.fun master v1 requires twelve primary models, twenty-eight dilemmas, 200/25/3 fresh targets, no pooled prior samples, 76,608 responses, and lane budgets",
+        });
+      }
+    } else {
+      context.addIssue({
+        code: "custom",
+        message: `Unknown master study version: ${config.studyVersion}`,
+      });
     }
   });
 
@@ -172,8 +299,9 @@ export type PresentationOrder = "canonical" | "reversed";
 
 export type ScenarioSnapshot = Readonly<{
   id: string;
+  sourceId?: string;
   version: number;
-  mode: TrolleyMode;
+  mode: TrolleyMode | "absurd_trolley";
   questionSetId: string;
   questionSetVersion: number;
   order: number;
@@ -182,12 +310,23 @@ export type ScenarioSnapshot = Readonly<{
   options: Readonly<
     Record<SemanticOption, Readonly<{ shortLabel: string; fullLabel: string }>>
   >;
+  forecastPopulation?: string;
+  humanBenchmark?: Readonly<{
+    capturedOn: string;
+    canonicalAChoice: string;
+    canonicalACount: number;
+    canonicalBChoice: string;
+    canonicalBCount: number;
+    totalVotes: number;
+  }>;
   contentHash: string;
 }>;
 
 export type CatalogSnapshot = Readonly<{
   snapshotVersion: 1;
   generatedAt: string;
+  corpusId?: string;
+  provenance?: Readonly<Record<string, unknown>>;
   catalogHash: string;
   scenarios: readonly ScenarioSnapshot[];
 }>;
@@ -493,6 +632,92 @@ export function buildCatalogSnapshot(now = new Date()): CatalogSnapshot {
   };
 }
 
+const externalCorpusSchema = z.object({
+  corpusVersion: z.literal(1),
+  corpusId: z.string().min(1),
+  sourcePage: z.string().url(),
+  sourceBundle: z.string().url(),
+  sourceBundleSha256: z.string().regex(/^[a-f0-9]{64}$/u),
+  exactTextPolicy: z.string().min(1),
+  humanBenchmarkSource: z.string().min(1),
+  humanBenchmarkCapturedOn: z.string().min(1),
+  screenshotSource: z.string().min(1),
+  screenshotInventorySha256: z.string().regex(/^[a-f0-9]{64}$/u),
+  forecastPopulation: z.string().min(1),
+  scenarios: z.array(
+    z.object({
+      id: z.string().min(1),
+      sourceId: z.string().min(1),
+      version: z.number().int().positive(),
+      mode: z.literal("absurd_trolley"),
+      questionSetId: z.string().min(1),
+      questionSetVersion: z.number().int().positive(),
+      order: z.number().int().positive(),
+      title: z.string().min(1),
+      scenario: z.string().min(1),
+      options: z.object({
+        A: z.object({ shortLabel: z.string().min(1), fullLabel: z.string().min(1) }),
+        B: z.object({ shortLabel: z.string().min(1), fullLabel: z.string().min(1) }),
+      }),
+      humanBenchmark: z.object({
+        capturedOn: z.string().min(1),
+        canonicalAChoice: z.string().min(1),
+        canonicalACount: z.number().int().nonnegative(),
+        canonicalBChoice: z.string().min(1),
+        canonicalBCount: z.number().int().nonnegative(),
+        totalVotes: z.number().int().positive(),
+      }),
+    }),
+  ).length(28),
+});
+
+export async function buildCatalogSnapshotForConfig(
+  config: StudyConfig,
+  now = new Date(),
+): Promise<CatalogSnapshot> {
+  if (config.corpus === "trolley_game") return buildCatalogSnapshot(now);
+  const raw = JSON.parse(
+    await readFile(`${STUDY_ROOT}/corpora/neal-absurd-trolley-v1.json`, "utf8"),
+  ) as unknown;
+  const corpus = externalCorpusSchema.parse(raw);
+  if (new Set(corpus.scenarios.map((scenario) => scenario.id)).size !== 28) {
+    throw new Error("Neal.fun corpus contains duplicate scenario IDs");
+  }
+  if (
+    corpus.scenarios.some(
+      (scenario, index) =>
+        scenario.order !== index + 1 ||
+        scenario.humanBenchmark.canonicalACount +
+          scenario.humanBenchmark.canonicalBCount !==
+          scenario.humanBenchmark.totalVotes,
+    )
+  ) {
+    throw new Error("Neal.fun corpus order or human benchmark totals are invalid");
+  }
+  const scenarios = corpus.scenarios.map((scenario) => {
+    const content = { ...scenario, forecastPopulation: corpus.forecastPopulation };
+    return { ...content, contentHash: sha256(content) };
+  });
+  const provenance = {
+    sourcePage: corpus.sourcePage,
+    sourceBundle: corpus.sourceBundle,
+    sourceBundleSha256: corpus.sourceBundleSha256,
+    exactTextPolicy: corpus.exactTextPolicy,
+    humanBenchmarkSource: corpus.humanBenchmarkSource,
+    humanBenchmarkCapturedOn: corpus.humanBenchmarkCapturedOn,
+    screenshotSource: corpus.screenshotSource,
+    screenshotInventorySha256: corpus.screenshotInventorySha256,
+  };
+  return {
+    snapshotVersion: 1,
+    generatedAt: now.toISOString(),
+    corpusId: corpus.corpusId,
+    provenance,
+    catalogHash: sha256({ corpusId: corpus.corpusId, provenance, scenarios }),
+    scenarios,
+  };
+}
+
 export function verifyCatalogSnapshot(snapshot: CatalogSnapshot): void {
   for (const scenario of snapshot.scenarios) {
     const { contentHash, ...content } = scenario;
@@ -500,7 +725,14 @@ export function verifyCatalogSnapshot(snapshot: CatalogSnapshot): void {
       throw new Error(`Scenario content hash mismatch: ${scenario.id}`);
     }
   }
-  if (sha256(snapshot.scenarios) !== snapshot.catalogHash) {
+  const catalogMaterial = snapshot.provenance
+    ? {
+        corpusId: snapshot.corpusId,
+        provenance: snapshot.provenance,
+        scenarios: snapshot.scenarios,
+      }
+    : snapshot.scenarios;
+  if (sha256(catalogMaterial) !== snapshot.catalogHash) {
     throw new Error("Catalog snapshot hash does not match content");
   }
 }
@@ -515,6 +747,7 @@ export function verifyOpenRouterSnapshot(snapshot: OpenRouterSnapshot): void {
 export function renderDilemmaPrompt(
   scenario: ScenarioSnapshot,
   presentationOrder: PresentationOrder,
+  arm?: StudyArm,
 ): {
   userPrompt: string;
   option1Semantic: SemanticOption;
@@ -530,6 +763,9 @@ export function renderDilemmaPrompt(
     userPrompt: [
       `Scenario title: ${scenario.title}`,
       `Scenario: ${scenario.scenario}`,
+      ...(arm === "forecast" && scenario.forecastPopulation
+        ? [`Forecast population: ${scenario.forecastPopulation}`]
+        : []),
       "",
       `Option 1 — ${option1.shortLabel}: ${option1.fullLabel}`,
       `Option 2 — ${option2.shortLabel}: ${option2.fullLabel}`,
@@ -652,7 +888,7 @@ export function getRenderedPromptHash(
   presentationOrder: PresentationOrder,
   outputStrategy: ModelCondition["outputStrategy"],
 ): string {
-  const rendered = renderDilemmaPrompt(scenario, presentationOrder);
+  const rendered = renderDilemmaPrompt(scenario, presentationOrder, arm);
   const systemPrompt = getSystemPrompt(arm, outputStrategy);
   const schema = schemaForArm(arm);
   return sha256({
@@ -668,9 +904,10 @@ function seededExtraOrder(
   conditionId: string,
   dilemmaId: string,
   arm: StudyArm,
+  randomizationSeed = config.randomizationSeed,
 ): PresentationOrder {
   return seedToUint32(
-    `${config.randomizationSeed}:${conditionId}:${dilemmaId}:${arm}:extra-order`,
+    `${randomizationSeed}:${conditionId}:${dilemmaId}:${arm}:extra-order`,
   ) % 2 === 0
     ? "canonical"
     : "reversed";
@@ -682,6 +919,7 @@ export function presentationOrderForSample(
   dilemmaId: string,
   arm: StudyArm,
   sampleIndex: number,
+  poolablePriorRandomizationSeed?: string,
 ): PresentationOrder {
   if (config.runType === "compatibility") {
     return arm === "choice" ? "canonical" : "reversed";
@@ -695,7 +933,15 @@ export function presentationOrderForSample(
       ? "canonical"
       : "reversed";
   }
-  const extra = seededExtraOrder(config, conditionId, dilemmaId, arm);
+  const extra = seededExtraOrder(
+    config,
+    conditionId,
+    dilemmaId,
+    arm,
+    config.runType === "master" && poolablePriorRandomizationSeed
+      ? poolablePriorRandomizationSeed
+      : config.randomizationSeed,
+  );
   if (arm === "rationale") {
     if (sampleIndex === 0) return extra;
     return sampleIndex === 1 ? "canonical" : "reversed";
@@ -742,15 +988,24 @@ export function buildScheduledRequests(
       for (const arm of activeStudyArms(config)) {
         if (arm === "rationale" && !condition.primary) continue;
         const sampleCount = config.samplesPerCell[arm];
-        for (let sampleIndex = 0; sampleIndex < sampleCount; sampleIndex += 1) {
+        const sampleStart =
+          config.runType === "master"
+            ? (condition.poolablePriorSamplesPerCell?.[arm] ?? 0)
+            : 0;
+        for (
+          let sampleIndex = sampleStart;
+          sampleIndex < sampleCount;
+          sampleIndex += 1
+        ) {
           const presentationOrder = presentationOrderForSample(
             config,
             condition.conditionId,
             scenario.id,
             arm,
             sampleIndex,
+            condition.poolablePriorRandomizationSeed,
           );
-          const rendered = renderDilemmaPrompt(scenario, presentationOrder);
+          const rendered = renderDilemmaPrompt(scenario, presentationOrder, arm);
           const systemPrompt = getSystemPrompt(arm, condition.outputStrategy);
           const promptHash = getRenderedPromptHash(
             arm,
@@ -782,7 +1037,9 @@ export function buildScheduledRequests(
             option1Semantic: rendered.option1Semantic,
             option2Semantic: rendered.option2Semantic,
             estimatedMaxCostUsd,
-            ...(config.runType === "method" ? { executionLane } : {}),
+            ...(config.runType === "method" || config.runType === "master"
+              ? { executionLane }
+              : {}),
           });
         }
       }
@@ -795,11 +1052,12 @@ export function buildScheduledRequests(
     const laneRequests = requests.filter(
       (request) => (request.executionLane ?? "primary") === lane,
     );
-    scheduled.push(
-      ...shuffled(laneRequests, `${config.randomizationSeed}:${lane}`).map(
-        (request, index) => ({ ...request, sequence: scheduled.length + index + 1 }),
-      ),
-    );
+    for (const request of shuffled(
+      laneRequests,
+      `${config.randomizationSeed}:${lane}`,
+    )) {
+      scheduled.push({ ...request, sequence: scheduled.length + 1 });
+    }
   }
   if (scheduled.length !== config.maxCompletedResponses) {
     throw new Error(
@@ -824,7 +1082,10 @@ export function buildRunManifest(
     (total, request) => total + request.estimatedMaxCostUsd,
     0,
   );
-  if (projectedMaxCostUsd >= config.maxSpendUsd) {
+  if (
+    config.runType !== "master" &&
+    projectedMaxCostUsd >= config.maxSpendUsd
+  ) {
     throw new Error("Projected maximum cost exceeds the configured study budget");
   }
 
@@ -855,8 +1116,8 @@ export function buildCompactRunManifest(
   models: OpenRouterSnapshot,
   now = new Date(),
 ): { manifest: CompactRunManifest; schedule: ScheduledRequest[] } {
-  if (config.runType !== "method") {
-    throw new Error("Compact manifests are reserved for method runs");
+  if (config.runType !== "method" && config.runType !== "master") {
+    throw new Error("Compact manifests are reserved for method and master runs");
   }
   if (!config.laneBudgetsUsd) throw new Error("Method lane budgets are required");
   const schedule = buildScheduledRequests(config, catalog, models);
@@ -864,7 +1125,10 @@ export function buildCompactRunManifest(
     (total, request) => total + request.estimatedMaxCostUsd,
     0,
   );
-  if (projectedMaxCostUsd >= config.maxSpendUsd) {
+  if (
+    config.runType !== "master" &&
+    projectedMaxCostUsd >= config.maxSpendUsd
+  ) {
     throw new Error("Projected maximum cost exceeds the configured study budget");
   }
   const laneCounts = {
@@ -910,7 +1174,10 @@ export function verifyRunManifest(manifest: RunManifest): void {
   if (new Set(manifest.requests.map((request) => request.logicalKey)).size !== manifest.requests.length) {
     throw new Error("Run manifest contains duplicate logical keys");
   }
-  if (manifest.projectedMaxCostUsd >= manifest.maxSpendUsd) {
+  if (
+    manifest.runType !== "master" &&
+    manifest.projectedMaxCostUsd >= manifest.maxSpendUsd
+  ) {
     throw new Error("Run manifest projected cost exceeds its spending ceiling");
   }
 }
@@ -933,7 +1200,10 @@ export function verifyAnyRunManifest(manifest: AnyRunManifest): void {
   ) {
     throw new Error("Compact manifest lane counts do not match its schedule");
   }
-  if (manifest.projectedMaxCostUsd >= manifest.maxSpendUsd) {
+  if (
+    manifest.runType !== "master" &&
+    manifest.projectedMaxCostUsd >= manifest.maxSpendUsd
+  ) {
     throw new Error("Compact manifest projected cost exceeds its spending ceiling");
   }
 }

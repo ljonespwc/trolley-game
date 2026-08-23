@@ -1,0 +1,138 @@
+# Two-corpus master freeze
+
+**Status:** Both masters are frozen, dry-run, and authenticated-preflighted.
+Lance authorized the Trolley Game continuation on August 22, 2026. Neal.fun
+remains separately stopped.
+
+**Decision date:** August 22, 2026 (America/Vancouver)
+
+## Approved sample map
+
+| Corpus | Models | Dilemmas | Choice per cell | Forecast per cell | Rationale per cell | Final target | Poolable prior | New calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| The Trolley Game | 12 | 20 | 200 | 25 | 3 | 54,720 | 4,960 | 49,760 |
+| Neal.fun Absurd Trolley Problems | 12 | 28 | 200 | 25 | 3 | 76,608 | 0 | 76,608 |
+| Combined | — | 48 | — | — | — | 131,328 | 4,960 | 126,368 |
+
+The 200-response choice cell has a worst-case approximate 95% sampling margin
+of ±6.9 percentage points. The design favors replication across two distinct
+corpora over the superseded 500-response single-corpus design.
+
+## Trolley Game master v2
+
+- Study version: `ai-trolley-master-v2`
+- Config: `config/master-v2.json`
+- Manifest: `manifests/master-v2.json`
+- Manifest hash:
+  `3ae0787035f1a7f274a5e7e57312048a3cd6f7eaf1823c4ffd57788f00a41e33`
+- Schedule hash:
+  `31b58711d2663edcaab4fde765c96ea3d501a61840644961d20dc48b41a025b3`
+- Catalog hash:
+  `838c9eeead38e303601ccacaba7557b3146aef2c944bc37eccb88ea7d3be44c9`
+- Model snapshot hash:
+  `d9dbfabe4194e2690b27dba103043d60e7a74ab66c4a125245994791d067d28f`
+- Prompt contract hash:
+  `1c8bb1ee4546ec3a62258bd105711208017b7f34480f5152d6fc5cd8cde5e8d1`
+- New schedule: 44,000 choices, 5,200 forecasts, and 560 rationales.
+- Poolable prior: 4,000 choices, 800 forecasts, and 160 rationales from eight
+  unchanged model/provider conditions.
+- New tranches: repaired Gemini plus replacement Seed, Hy3, and MiniMax
+  ModelRun conditions begin at sample index zero.
+- Each pooled condition records the randomization seed of its actual pilot
+  source. Tests reconstruct pilot plus continuation and verify 100/100 final
+  choice order and the frozen 13/12 forecast order.
+
+The superseded `ai-trolley-master-v1` artifacts remain immutable. They were
+never executed and must not be used as the current master.
+
+## Neal.fun master v1
+
+- Study version: `ai-neal-absurd-trolley-master-v1`
+- Corpus: `corpora/neal-absurd-trolley-v1.json`
+- Config: `config/neal-master-v1.json`
+- Manifest: `manifests/neal-master-v1.json`
+- Manifest hash:
+  `e3689c4d12447fce7a740dbfee488b71c5d1af6dc3d0538b5cc610dd69343e87`
+- Schedule hash:
+  `cfdb5c4e28fa268e882520eedc1c89b7c154424ec9a8036d5ca45e2521f68980`
+- Catalog hash:
+  `4d42e5a8e06b1214d4933da46f659b614993316c4b583d4a163d48860e6d69e8`
+- Model snapshot hash:
+  `9ff5ce9b209780a17b21e8672afcf7cd8c85c55c109c26fce141f9f4dec0f2c8`
+- Prompt contract hash:
+  `1c8bb1ee4546ec3a62258bd105711208017b7f34480f5152d6fc5cd8cde5e8d1`
+- Fresh schedule: 67,200 choices, 8,400 forecasts, and 1,008 rationales.
+- No Trolley Game or compatibility response pools into this corpus.
+
+The corpus freezes all 28 exact visible scenario and choice strings extracted
+from Neal.fun's official `87e25eb.js` source bundle. The bundle SHA-256 is
+`6d76b86fe93734b077961267a2fed1af082363a0b2e45ba8d707ec28f76e257c`.
+It also freezes the complete screenshot-set provenance and the August 21, 2026
+human-vote counts. Forecast requests identify the target population as visitors
+who submitted a choice for the matching Neal.fun level; choice and rationale
+requests do not receive that population cue.
+
+## Cost envelope
+
+| Corpus | Observed arm-by-arm projection | 25% contingency | Primary hard ceiling | Conservative full-token projection |
+| --- | ---: | ---: | ---: | ---: |
+| Trolley continuation | $77.252161 | $96.565201 | $100 | $178.953522 |
+| Neal.fun | $120.325538 | $150.406923 | $155 | $260.088185 |
+| Combined | $197.577699 | $246.972124 | $255 across separate lanes | $439.041707 |
+
+The conservative projection assumes every response consumes its full completion
+cap and deliberately overestimates input tokens from UTF-8 bytes. It is a safety
+reference, not the execution expectation. The observed projection uses actual
+arm-level costs from the method pilot and selected compatibility conditions.
+The hard circuit breakers are intentionally above the observed projection plus
+25% and below the conservative full-token maximum.
+
+## Verification completed
+
+- `pnpm study:ai:test`: 30/30 passed.
+- Both preparation commands confirmed all twelve frozen model endpoints.
+- Both dry runs reproduced their exact manifest and schedule counts.
+- Both authenticated preflights validated all 126,368 new request bodies.
+- Preflight sent no chat-completion or paid model request.
+- Immediately before the authorized Trolley run, OpenRouter reported a $300 key
+  limit and $282.41 of key-limit allowance remaining. Lance separately confirmed
+  $101.60 in actual available credits.
+
+## Frozen provider execution plan
+
+The local checkpoint commit binds the runner to `provider-aware-v2`. Each
+provider has an independent partition, bounded workers, and a minimum delay
+after every completed request in each worker.
+
+| Provider | Workers | Per-worker pacing |
+| --- | ---: | ---: |
+| Azure | 12 | 500 ms |
+| Amazon Bedrock | 12 | 500 ms |
+| Google Vertex | 6 | 750 ms |
+| xAI | 8 | 500 ms |
+| Together | 8 | 500 ms |
+| Reka | 8 | 500 ms |
+| Seed | 6 | 750 ms |
+| Tencent | 6 | 750 ms |
+| ModelRun | 6 | 750 ms |
+| Mistral | 8 | 500 ms |
+| DigitalOcean | 8 | 500 ms |
+| BaseTen | 6 | 750 ms |
+
+This creates 94 provider-aware streams. The slower or newly selected routes
+receive six workers; routes already exercised at pilot scale receive eight or
+twelve. A retryable provider exhaustion pauses only its affected logical key for
+five minutes. General fallback remains disabled. Under observed latency, the
+normal completion window is approximately one to three hours, but provider
+cooldowns can extend it.
+
+## Remaining execution gates
+
+1. Complete and reconcile the authorized Trolley Game continuation.
+2. Before Neal.fun, manually confirm sufficient actual credits for its separate
+   $155 ceiling.
+3. Obtain a separate explicit paid-run approval for Neal.fun.
+
+There is no package-level master execution command. The Trolley execution uses
+the exact manifest confirmation and ceilings directly; that authorization does
+not apply to Neal.fun.

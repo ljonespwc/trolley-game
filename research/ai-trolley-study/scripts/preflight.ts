@@ -39,10 +39,42 @@ async function main(): Promise<void> {
   const repair = process.argv.includes("--repair");
   const candidates = process.argv.includes("--candidates");
   const seedV2 = process.argv.includes("--seed-v2");
-  if ([panel, qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2].filter(Boolean).length > 1) {
+  const master = process.argv.includes("--master");
+  const nealMaster = process.argv.includes("--neal-master");
+  const minimaxRoutes = process.argv.includes("--minimax-routes");
+  const minimaxRoutesV2 = process.argv.includes("--minimax-routes-v2");
+  if ([panel, qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2, master, nealMaster, minimaxRoutes, minimaxRoutesV2].filter(Boolean).length > 1) {
     throw new Error("Choose only one preflight mode");
   }
-  const artifacts = seedV2
+  const artifacts = minimaxRoutesV2
+    ? {
+        configFile: "config/minimax-route-compatibility-v2.json",
+        manifestFile: "manifests/minimax-route-compatibility-v2.json",
+        catalogFile: "snapshots/scenarios.minimax-route-compatibility-v2.json",
+        modelsFile: "snapshots/openrouter-models.minimax-route-compatibility-v2.json",
+      }
+    : minimaxRoutes
+    ? {
+        configFile: "config/minimax-route-compatibility-v1.json",
+        manifestFile: "manifests/minimax-route-compatibility-v1.json",
+        catalogFile: "snapshots/scenarios.minimax-route-compatibility-v1.json",
+        modelsFile: "snapshots/openrouter-models.minimax-route-compatibility-v1.json",
+      }
+    : nealMaster
+    ? {
+        configFile: "config/neal-master-v1.json",
+        manifestFile: "manifests/neal-master-v1.json",
+        catalogFile: "snapshots/scenarios.neal-master-v1.json",
+        modelsFile: "snapshots/openrouter-models.neal-master-v1.json",
+      }
+    : master
+    ? {
+        configFile: "config/master-v2.json",
+        manifestFile: "manifests/master-v2.json",
+        catalogFile: "snapshots/scenarios.master-v2.json",
+        modelsFile: "snapshots/openrouter-models.master-v2.json",
+      }
+    : seedV2
     ? {
         configFile: "config/seed-condition-compatibility-v2.json",
         manifestFile: "manifests/seed-condition-compatibility-v2.json",

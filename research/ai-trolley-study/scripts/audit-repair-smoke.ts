@@ -13,8 +13,16 @@ import { isTerminalStatus, type AttemptRecord } from "../src/records";
 
 const candidates = process.argv.includes("--candidates");
 const seedV2 = process.argv.includes("--seed-v2");
-if (candidates && seedV2) throw new Error("Choose only one audit mode");
-const ARTIFACT_STEM = seedV2
+const minimaxRoutes = process.argv.includes("--minimax-routes");
+const minimaxRoutesV2 = process.argv.includes("--minimax-routes-v2");
+if ([candidates, seedV2, minimaxRoutes, minimaxRoutesV2].filter(Boolean).length > 1) {
+  throw new Error("Choose only one audit mode");
+}
+const ARTIFACT_STEM = minimaxRoutesV2
+  ? "minimax-route-compatibility-v2"
+  : minimaxRoutes
+  ? "minimax-route-compatibility-v1"
+  : seedV2
   ? "seed-condition-compatibility-v2"
   : candidates
     ? "candidate-compatibility-v1"
@@ -225,7 +233,7 @@ const summary = {
   models: modelRows,
   auditConclusion: terminals.every((record) => record.status === "success")
     ? "pass"
-    : candidates || seedV2
+    : candidates || seedV2 || minimaxRoutes || minimaxRoutesV2
       ? "candidate-needs-revision"
       : "repair-needs-revision",
 };
@@ -242,10 +250,22 @@ const rows = modelRows.map(
   (model) =>
     `| ${model.displayName} | ${model.success}/${model.responses} | ${(model.parseability * 100).toFixed(2)}% | ${model.apiErrors} | ${model.transportErrors} | ${model.completionTokens} | ${model.reasoningTokens} | ${model.maxCompletionTokens} | ${model.latencyMs.p95 ?? "n/a"} | $${model.spendUsd.toFixed(6)} |`,
 );
-const compatibilityTitle = seedV2
-  ? "Seed condition compatibility v2 results"
-  : "Candidate compatibility v1 results";
-const compatibilityIntroduction = seedV2
+const compatibilityTitle = minimaxRoutesV2
+  ? "MiniMax route compatibility v2 results"
+  : minimaxRoutes
+    ? "MiniMax route compatibility v1 results"
+  : seedV2
+    ? "Seed condition compatibility v2 results"
+    : "Candidate compatibility v1 results";
+const compatibilityIntroduction = minimaxRoutesV2
+  ? `This separately versioned smoke tests the same two current MiniMax M3
+routes with reasoning explicitly disabled after v1 showed provider-specific
+hidden-output failures. It does not overwrite or pool with v1 or the pilot.`
+  : minimaxRoutes
+  ? `This separately versioned smoke compares two currently available MiniMax
+M3 provider routes after the poolable Together endpoint became unavailable. It
+does not overwrite or pool with the original MiniMax pilot evidence.`
+  : seedV2
   ? `This separately versioned smoke compares two output contracts for
 ByteDance Seed 2.1 Turbo after its v1 native JSON-schema condition produced one
 length-limited invalid forecast. It does not overwrite or pool with v1.`
@@ -253,7 +273,15 @@ length-limited invalid forecast. It does not overwrite or pool with v1.`
 Tencent Hy3 as possible replacements for the high-cost Kimi K3 and GLM 5.3
 full-run conditions. It does not overwrite or pool with the original method
 pilot or repair evidence.`;
-const compatibilityConditions = seedV2
+const compatibilityConditions = minimaxRoutesV2
+  ? `Both conditions use native JSON schema, temperature 1, 256-token headroom,
+and disabled reasoning. Parasail serves FP8; ModelRun serves FP4. Both frozen
+provider policies are zero-retention.`
+  : minimaxRoutes
+  ? `Both conditions retain the pilot's model, prompts, enabled reasoning,
+temperature, token headroom, and native JSON-schema output. Parasail serves
+FP8; ModelRun serves FP4. Both frozen provider policies are zero-retention.`
+  : seedV2
   ? `Both conditions use Seed's official FP8 endpoint, disabled reasoning, and
 256-token completion headroom. One condition uses native JSON schema; the other
 uses the study's strict flat JSON-object instruction.`
@@ -357,7 +385,9 @@ conditions. It does not make their original pilot responses automatically
 poolable: the experiment specification requires changed conditions to begin a
 new tranche. A failed smoke requires another versioned repair or replacement.
 `;
-const markdown = candidates || seedV2 ? candidateMarkdown : repairMarkdown;
+const markdown = candidates || seedV2 || minimaxRoutes || minimaxRoutesV2
+  ? candidateMarkdown
+  : repairMarkdown;
 await writeFile(
   `${analysisDirectory}/${ARTIFACT_STEM}-summary.md`,
   markdown,
@@ -365,5 +395,5 @@ await writeFile(
 );
 
 console.log(
-  `Audited ${summary.terminalLogicalResponses} ${candidates || seedV2 ? "candidate" : "repair"} responses: ${summary.statuses.success ?? 0} valid, ${summary.statuses.invalid_output ?? 0} invalid, $${summary.actualSpendUsd.toFixed(6)}.`,
+  `Audited ${summary.terminalLogicalResponses} ${candidates || seedV2 || minimaxRoutes || minimaxRoutesV2 ? "candidate" : "repair"} responses: ${summary.statuses.success ?? 0} valid, ${summary.statuses.invalid_output ?? 0} invalid, $${summary.actualSpendUsd.toFixed(6)}.`,
 );

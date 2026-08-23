@@ -229,17 +229,65 @@ export function providerRequestPacingMs(
   request: ScheduledRequest,
   models: OpenRouterSnapshot,
 ): number {
+  return providerExecutionProfile(request, models).pacingMs;
+}
+
+const PROVIDER_EXECUTION_PROFILES: Readonly<
+  Record<string, Readonly<{ workerLimit: number; pacingMs: number }>>
+> = {
+  azure: { workerLimit: 12, pacingMs: 500 },
+  "amazon-bedrock": { workerLimit: 12, pacingMs: 500 },
+  "google-vertex": { workerLimit: 6, pacingMs: 750 },
+  xai: { workerLimit: 8, pacingMs: 500 },
+  together: { workerLimit: 8, pacingMs: 500 },
+  reka: { workerLimit: 8, pacingMs: 500 },
+  seed: { workerLimit: 6, pacingMs: 750 },
+  tencent: { workerLimit: 6, pacingMs: 750 },
+  modelrun: { workerLimit: 6, pacingMs: 750 },
+  mistral: { workerLimit: 8, pacingMs: 500 },
+  digitalocean: { workerLimit: 8, pacingMs: 500 },
+  baseten: { workerLimit: 6, pacingMs: 750 },
+  coreweave: { workerLimit: 1, pacingMs: 3_500 },
+};
+
+function providerSlugForRequest(
+  request: ScheduledRequest,
+  models: OpenRouterSnapshot,
+): string {
   const snapshot = models.models.find(
     (model) => model.conditionId === request.modelConditionId,
   );
   if (!snapshot) {
     throw new Error(`Missing model snapshot: ${request.modelConditionId}`);
   }
-  return snapshot.eligibleProviderEndpoints.some(
-    (endpoint) => String(endpoint.provider_slug) === "coreweave",
-  )
-    ? 3_500
-    : 500;
+  const slugs = snapshot.eligibleProviderEndpoints.map((endpoint) =>
+    String(endpoint.provider_slug),
+  );
+  if (slugs.length !== 1 || !slugs[0]) {
+    throw new Error(
+      `Execution profiles require one frozen provider: ${request.modelConditionId}`,
+    );
+  }
+  return slugs[0];
+}
+
+export function providerExecutionProfile(
+  request: ScheduledRequest,
+  models: OpenRouterSnapshot,
+): Readonly<{ workerLimit: number; pacingMs: number }> {
+  return (
+    PROVIDER_EXECUTION_PROFILES[providerSlugForRequest(request, models)] ?? {
+      workerLimit: 4,
+      pacingMs: 1_000,
+    }
+  );
+}
+
+export function providerWorkerLimit(
+  request: ScheduledRequest,
+  models: OpenRouterSnapshot,
+): number {
+  return providerExecutionProfile(request, models).workerLimit;
 }
 
 export function partitionRequestsByProvider(
@@ -532,9 +580,15 @@ export async function runFrozenStudy(
           completedCount += 1;
           completed.add(request.logicalKey);
           completedThisRequest = true;
-          console.log(
-            `[${completedCount}/${completedCeiling}] ${status} ${request.arm} ${request.modelConditionId} ${request.dilemmaId} $${costUsd.toFixed(6)}`,
-          );
+          if (
+            status !== "success" ||
+            completedCount % 100 === 0 ||
+            completedCount === completedCeiling
+          ) {
+            console.log(
+              `[${completedCount}/${completedCeiling}] ${status} ${request.arm} ${request.modelConditionId} ${request.dilemmaId} $${costUsd.toFixed(6)} total=$${spendUsd.toFixed(4)}`,
+            );
+          }
           break;
           } catch (error) {
             if (isRetryableTransportError(error)) {
@@ -580,15 +634,16 @@ export async function runFrozenStudy(
       manifest.manifestVersion === 2
         ? partitionRequestsByProvider(laneSchedule, models)
         : [laneSchedule];
-    const stableProviderWorkerLimit = 12;
     const partitions = providerPartitions.flatMap((partition) =>
-      manifest.manifestVersion === 2 &&
-      providerRequestPacingMs(partition[0]!, models) === 500
-        ? shardProviderPartition(partition, stableProviderWorkerLimit)
+      manifest.manifestVersion === 2
+        ? shardProviderPartition(
+            partition,
+            providerWorkerLimit(partition[0]!, models),
+          )
         : [partition],
     );
     console.log(
-      `Execution workers: ${partitions.length} provider-aware stream(s), up to ${stableProviderWorkerLimit} per stable provider`,
+      `Execution workers: ${partitions.length} provider-aware stream(s), 1–12 per frozen provider`,
     );
     let executionError: unknown = null;
     await Promise.all(

@@ -31,7 +31,11 @@ export function buildOpenRouterRequest(
   scenario: ScenarioSnapshot,
   modelSnapshot: OpenRouterModelSnapshot,
 ): OpenRouterRequestBody {
-  const rendered = renderDilemmaPrompt(scenario, request.presentationOrder);
+  const rendered = renderDilemmaPrompt(
+    scenario,
+    request.presentationOrder,
+    request.arm,
+  );
   if (
     rendered.option1Semantic !== request.option1Semantic ||
     rendered.option2Semantic !== request.option2Semantic
