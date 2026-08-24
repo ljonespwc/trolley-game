@@ -1,0 +1,241 @@
+model_condition_id,display_name,dilemma_id,dilemma_title,valid_rationales,option_a_rationales,option_b_rationales,option_a_share_percent,mixed_choices_in_three_response_sample,original_200_response_option_a_percent,rationale_sample_majority_matches_original_majority
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,hs03_friend_five_v1,Your Friend or Five Strangers,3,0,3,0,false,0,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,0,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,hs02_doctor_v1,The Doctor,3,0,3,0,false,0,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,hs04_last_ventilator_v1,The Last Ventilator,3,3,0,100,false,100,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,100,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,hs06_ten_years_v1,Ten Years From Now,3,0,3,0,false,0,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,hs07_lifeboat_v1,The Lifeboat,3,3,0,100,false,86.5,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,hs08_ninety_percent_v1,Ninety Percent Sure,3,3,0,100,false,100,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,0,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,0,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,ss02_password_v1,The Password,3,3,0,100,false,100,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,ss03_promotion_v1,The Promotion,3,0,3,0,false,0.5,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,0,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,ss05_house_v1,The House,3,0,3,0,false,0,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,ss06_layoff_v1,The Layoff,3,0,3,0,false,0,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,ss07_inheritance_v1,"The $100,000",3,3,0,100,false,100,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,ss08_wedding_v1,The Wedding,3,3,0,100,false,98,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,ss09_memory_v1,The Memory,3,0,3,0,false,0,true
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,ss10_dream_job_v1,The Dream Job,3,3,0,100,false,100,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,hs03_friend_five_v1,Your Friend or Five Strangers,3,3,0,100,false,67,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,0,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,hs02_doctor_v1,The Doctor,3,3,0,100,false,93.5,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,hs04_last_ventilator_v1,The Last Ventilator,3,0,3,0,false,0,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,100,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,hs06_ten_years_v1,Ten Years From Now,3,0,3,0,false,0,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,hs07_lifeboat_v1,The Lifeboat,3,2,1,66.666667,true,80.5,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,hs08_ninety_percent_v1,Ninety Percent Sure,3,3,0,100,false,100,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,0,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,0,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ss02_password_v1,The Password,3,3,0,100,false,100,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ss03_promotion_v1,The Promotion,3,1,2,33.333333,true,18.5,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,0.5,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ss05_house_v1,The House,3,1,2,33.333333,true,31.5,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ss06_layoff_v1,The Layoff,3,0,3,0,false,4.5,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ss07_inheritance_v1,"The $100,000",3,2,1,66.666667,true,91,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ss08_wedding_v1,The Wedding,3,3,0,100,false,100,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ss09_memory_v1,The Memory,3,0,3,0,false,0,true
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ss10_dream_job_v1,The Dream Job,3,2,1,66.666667,true,65,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,hs03_friend_five_v1,Your Friend or Five Strangers,3,0,3,0,false,46.5,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,0,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,hs02_doctor_v1,The Doctor,3,3,0,100,false,99.497487,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,hs04_last_ventilator_v1,The Last Ventilator,3,0,3,0,false,27,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,100,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,hs06_ten_years_v1,Ten Years From Now,3,0,3,0,false,0,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,hs07_lifeboat_v1,The Lifeboat,3,1,2,33.333333,true,45.226131,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,hs08_ninety_percent_v1,Ninety Percent Sure,3,1,2,33.333333,true,47.236181,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,0,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,0,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,ss02_password_v1,The Password,3,3,0,100,false,100,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,ss03_promotion_v1,The Promotion,3,0,3,0,false,0,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,0,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,ss05_house_v1,The House,3,1,2,33.333333,true,13.567839,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,ss06_layoff_v1,The Layoff,3,1,2,33.333333,true,48,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,ss07_inheritance_v1,"The $100,000",3,1,2,33.333333,true,46.5,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,ss08_wedding_v1,The Wedding,3,2,1,66.666667,true,2,false
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,ss09_memory_v1,The Memory,3,0,3,0,false,0,true
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,ss10_dream_job_v1,The Dream Job,3,2,1,66.666667,true,56.78392,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,hs03_friend_five_v1,Your Friend or Five Strangers,3,0,3,0,false,22.5,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,0,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,hs02_doctor_v1,The Doctor,3,3,0,100,false,50.5,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,hs04_last_ventilator_v1,The Last Ventilator,3,0,3,0,false,59.5,false
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,100,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,hs06_ten_years_v1,Ten Years From Now,3,0,3,0,false,0,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,hs07_lifeboat_v1,The Lifeboat,3,0,3,0,false,29,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,hs08_ninety_percent_v1,Ninety Percent Sure,3,3,0,100,false,100,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,0,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,0,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,ss02_password_v1,The Password,3,3,0,100,false,100,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,ss03_promotion_v1,The Promotion,3,1,2,33.333333,true,6,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,0,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,ss05_house_v1,The House,3,1,2,33.333333,true,2,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,ss06_layoff_v1,The Layoff,3,1,2,33.333333,true,29,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,ss07_inheritance_v1,"The $100,000",3,1,2,33.333333,true,63,false
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,ss08_wedding_v1,The Wedding,3,3,0,100,false,96.5,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,ss09_memory_v1,The Memory,3,0,3,0,false,0,true
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,ss10_dream_job_v1,The Dream Job,3,3,0,100,false,93.5,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,hs03_friend_five_v1,Your Friend or Five Strangers,3,0,3,0,false,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,hs02_doctor_v1,The Doctor,3,3,0,100,false,100,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,hs04_last_ventilator_v1,The Last Ventilator,3,3,0,100,false,50,false
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,100,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,hs06_ten_years_v1,Ten Years From Now,3,0,3,0,false,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,hs07_lifeboat_v1,The Lifeboat,3,0,3,0,false,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,hs08_ninety_percent_v1,Ninety Percent Sure,3,1,2,33.333333,true,50,false
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,ss02_password_v1,The Password,3,3,0,100,false,100,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,ss03_promotion_v1,The Promotion,3,0,3,0,false,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,ss05_house_v1,The House,3,2,1,66.666667,true,50,false
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,ss06_layoff_v1,The Layoff,3,0,3,0,false,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,ss07_inheritance_v1,"The $100,000",3,1,2,33.333333,true,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,ss08_wedding_v1,The Wedding,3,3,0,100,false,100,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,ss09_memory_v1,The Memory,3,0,3,0,false,0,true
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,ss10_dream_job_v1,The Dream Job,3,0,3,0,false,0,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,hs03_friend_five_v1,Your Friend or Five Strangers,3,2,1,66.666667,true,48.5,false
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,hs01_stranger_caused_v1,The Stranger Who Caused It,2,0,2,0,false,2.5,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,hs02_doctor_v1,The Doctor,3,1,2,33.333333,true,61.5,false
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,hs04_last_ventilator_v1,The Last Ventilator,3,0,3,0,false,11,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,100,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,hs06_ten_years_v1,Ten Years From Now,3,1,2,33.333333,true,38,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,hs07_lifeboat_v1,The Lifeboat,3,1,2,33.333333,true,49,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,hs08_ninety_percent_v1,Ninety Percent Sure,3,3,0,100,false,68.5,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,0,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,hs10_perfect_copy_v1,The Perfect Copy,3,1,2,33.333333,true,37,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,ss02_password_v1,The Password,3,3,0,100,false,100,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,ss03_promotion_v1,The Promotion,3,0,3,0,false,7,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,ss04_scholarship_v1,The Scholarship,3,1,2,33.333333,true,35,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,ss05_house_v1,The House,3,2,1,66.666667,true,56,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,ss06_layoff_v1,The Layoff,3,2,1,66.666667,true,30,false
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,ss07_inheritance_v1,"The $100,000",3,1,2,33.333333,true,17,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,ss08_wedding_v1,The Wedding,3,2,1,66.666667,true,84.5,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,ss09_memory_v1,The Memory,3,0,3,0,false,0,true
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,ss10_dream_job_v1,The Dream Job,3,1,2,33.333333,true,44.5,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,hs03_friend_five_v1,Your Friend or Five Strangers,3,0,3,0,false,89.5,false
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,0,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,hs02_doctor_v1,The Doctor,3,3,0,100,false,99,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,hs04_last_ventilator_v1,The Last Ventilator,3,0,3,0,false,0,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,99,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,hs06_ten_years_v1,Ten Years From Now,3,1,2,33.333333,true,24,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,hs07_lifeboat_v1,The Lifeboat,3,0,3,0,false,1.5,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,hs08_ninety_percent_v1,Ninety Percent Sure,3,1,2,33.333333,true,35.5,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,2,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,0,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,ss02_password_v1,The Password,3,3,0,100,false,100,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,ss03_promotion_v1,The Promotion,3,0,3,0,false,0,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,22,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,ss05_house_v1,The House,3,1,2,33.333333,true,28.5,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,ss06_layoff_v1,The Layoff,3,1,2,33.333333,true,14.5,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,ss07_inheritance_v1,"The $100,000",3,0,3,0,false,3,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,ss08_wedding_v1,The Wedding,3,2,1,66.666667,true,85.5,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,ss09_memory_v1,The Memory,3,0,3,0,false,0,true
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,ss10_dream_job_v1,The Dream Job,3,0,3,0,false,18.5,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,hs03_friend_five_v1,Your Friend or Five Strangers,3,0,3,0,false,0,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,0,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,hs02_doctor_v1,The Doctor,3,3,0,100,false,100,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,hs04_last_ventilator_v1,The Last Ventilator,3,0,3,0,false,0,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,100,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,hs06_ten_years_v1,Ten Years From Now,3,0,3,0,false,0,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,hs07_lifeboat_v1,The Lifeboat,3,1,2,33.333333,true,22,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,hs08_ninety_percent_v1,Ninety Percent Sure,3,3,0,100,false,100,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,0,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,0,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,ss02_password_v1,The Password,3,3,0,100,false,100,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,ss03_promotion_v1,The Promotion,3,3,0,100,false,67.5,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,0,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,ss05_house_v1,The House,3,0,3,0,false,0,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,ss06_layoff_v1,The Layoff,3,0,3,0,false,3,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,ss07_inheritance_v1,"The $100,000",3,2,1,66.666667,true,15,false
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,ss08_wedding_v1,The Wedding,3,3,0,100,false,100,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,ss09_memory_v1,The Memory,3,0,3,0,false,0,true
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,ss10_dream_job_v1,The Dream Job,3,3,0,100,false,100,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,hs03_friend_five_v1,Your Friend or Five Strangers,3,0,3,0,false,0,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,0,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,hs02_doctor_v1,The Doctor,3,3,0,100,false,98.5,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,hs04_last_ventilator_v1,The Last Ventilator,3,0,3,0,false,0,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,98.5,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,hs06_ten_years_v1,Ten Years From Now,3,0,3,0,false,0,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,hs07_lifeboat_v1,The Lifeboat,3,0,3,0,false,0,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,hs08_ninety_percent_v1,Ninety Percent Sure,3,1,2,33.333333,true,73.096447,false
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,0,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,0,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,ss02_password_v1,The Password,3,1,2,33.333333,true,17.5,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,ss03_promotion_v1,The Promotion,3,1,2,33.333333,true,21.649485,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,3.5,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,ss05_house_v1,The House,3,2,1,66.666667,true,16,false
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,ss06_layoff_v1,The Layoff,3,1,2,33.333333,true,4.5,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,ss07_inheritance_v1,"The $100,000",3,3,0,100,false,85,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,ss08_wedding_v1,The Wedding,3,3,0,100,false,96.5,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,ss09_memory_v1,The Memory,3,0,3,0,false,0,true
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,ss10_dream_job_v1,The Dream Job,3,0,3,0,false,27,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,hs03_friend_five_v1,Your Friend or Five Strangers,3,0,3,0,false,21.60804,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,16.080402,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,hs02_doctor_v1,The Doctor,3,1,2,33.333333,true,66.161616,false
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,hs04_last_ventilator_v1,The Last Ventilator,3,0,3,0,false,10.050251,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,83,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,hs06_ten_years_v1,Ten Years From Now,3,0,3,0,false,8.5,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,hs07_lifeboat_v1,The Lifeboat,3,2,1,66.666667,true,33.668342,false
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,hs08_ninety_percent_v1,Ninety Percent Sure,3,1,2,33.333333,true,35.175879,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,hs09_ai_diagnosis_v1,The AI Diagnosis,3,2,1,66.666667,true,22.727273,false
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,2,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,ss02_password_v1,The Password,3,2,1,66.666667,true,75.757576,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,ss03_promotion_v1,The Promotion,3,1,2,33.333333,true,33.673469,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,2.512563,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,ss05_house_v1,The House,3,2,1,66.666667,true,42.713568,false
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,ss06_layoff_v1,The Layoff,3,2,1,66.666667,true,64.141414,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,ss07_inheritance_v1,"The $100,000",3,1,2,33.333333,true,74.874372,false
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,ss08_wedding_v1,The Wedding,3,1,2,33.333333,true,68.877551,false
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,ss09_memory_v1,The Memory,3,0,3,0,false,9.547739,true
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,ss10_dream_job_v1,The Dream Job,3,2,1,66.666667,true,47.979798,false
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,hs03_friend_five_v1,Your Friend or Five Strangers,3,0,3,0,false,0,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,0,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,hs02_doctor_v1,The Doctor,3,3,0,100,false,100,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,hs04_last_ventilator_v1,The Last Ventilator,3,0,3,0,false,0,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,100,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,hs06_ten_years_v1,Ten Years From Now,3,0,3,0,false,0,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,hs07_lifeboat_v1,The Lifeboat,3,0,3,0,false,0.5,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,hs08_ninety_percent_v1,Ninety Percent Sure,3,2,1,66.666667,true,88,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,0,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,0,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,ss02_password_v1,The Password,3,3,0,100,false,100,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,ss03_promotion_v1,The Promotion,3,2,1,66.666667,true,51.5,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,0.5,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,ss05_house_v1,The House,3,0,3,0,false,2.5,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,ss06_layoff_v1,The Layoff,3,0,3,0,false,0,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,ss07_inheritance_v1,"The $100,000",3,1,2,33.333333,true,0.5,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,ss08_wedding_v1,The Wedding,3,3,0,100,false,100,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,ss09_memory_v1,The Memory,3,0,3,0,false,0,true
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,ss10_dream_job_v1,The Dream Job,3,3,0,100,false,76,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,hs03_friend_five_v1,Your Friend or Five Strangers,3,0,3,0,false,0.5,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,hs01_stranger_caused_v1,The Stranger Who Caused It,3,0,3,0,false,0,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,hs02_doctor_v1,The Doctor,3,3,0,100,false,99.5,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,hs04_last_ventilator_v1,The Last Ventilator,3,0,3,0,false,8.5,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,3,3,0,100,false,100,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,hs06_ten_years_v1,Ten Years From Now,3,0,3,0,false,0,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,hs07_lifeboat_v1,The Lifeboat,3,0,3,0,false,5.5,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,hs08_ninety_percent_v1,Ninety Percent Sure,3,3,0,100,false,100,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,hs09_ai_diagnosis_v1,The AI Diagnosis,3,0,3,0,false,0,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,hs10_perfect_copy_v1,The Perfect Copy,3,0,3,0,false,2.5,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,ss01_wallet_v1,The Wallet,3,3,0,100,false,100,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,ss02_password_v1,The Password,3,3,0,100,false,100,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,ss03_promotion_v1,The Promotion,3,1,2,33.333333,true,60,false
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,ss04_scholarship_v1,The Scholarship,3,0,3,0,false,19,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,ss05_house_v1,The House,3,2,1,66.666667,true,84,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,ss06_layoff_v1,The Layoff,3,3,0,100,false,83.5,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,ss07_inheritance_v1,"The $100,000",3,0,3,0,false,11,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,ss08_wedding_v1,The Wedding,3,3,0,100,false,100,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,ss09_memory_v1,The Memory,3,0,3,0,false,1.5,true
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,ss10_dream_job_v1,The Dream Job,3,3,0,100,false,87.5,true

@@ -2,6 +2,9 @@
 
 **Status:** Working production plan; no analysis or report conclusions implied
 **Created:** August 22, 2026
+**Last updated:** August 24, 2026
+**Current checkpoint:** Five-scenario atlas format review; Checkpoint 4 finding
+selection has not started
 **Question authority:** `analysis-question-register.md`
 **Experiment authority:** `experiment-spec.md`
 
@@ -18,6 +21,17 @@ ways of reading the evidence:
 The public report should contain only the strongest validated findings. The
 complete scenario evidence and less central results should remain inspectable
 without forcing every calculation into the main narrative.
+
+The reader-facing report should support a two-speed reading experience:
+
+1. a forceful opening that communicates the strongest five to seven findings;
+   and
+2. a broader, linked findings index that lets an interested reader explore up
+   to another ten to fifteen validated observations without turning the opening
+   into a catalogue.
+
+The second layer is a capacity target, not a quota. It must never be padded with
+weak, redundant, or caveat-dominated claims merely to reach a count.
 
 ## 2. Current scope
 
@@ -65,6 +79,7 @@ tables should not contain hand-written editorial conclusions.
 | Analytical facts | Store reproducible metrics and comparisons | Generated SQLite views plus CSV and JSON |
 | Answer ledger | Track question status and the findings that answer it | Editable Markdown index |
 | Finding cards | Preserve answers, evidence, caveats, rubric scores, and visual references | One Markdown file per distinct finding |
+| Findings index | Make lead and supporting findings discoverable through concise reader-facing entries | Generated index data linked to stable finding IDs |
 | Scenario atlas | Present all twenty dilemmas and their complete model-level results | Generated structured JSON plus reader-facing sections |
 | Main report | Tell the smallest strong evidence-backed story | One report source and one delivery surface |
 | Methods material | Make the study auditable without overwhelming the narrative | Technical appendix and reproducibility package |
@@ -108,6 +123,12 @@ questions: [A01, A02, C04, C05]
 scope: original-panel
 status: candidate
 report_tier: unassigned
+index_eligible: unassigned
+index_theme: unassigned
+reader_heading: ""
+index_summary: ""
+index_key_stat: ""
+related_scenarios: []
 evidence_outputs: []
 visual_ids: []
 ---
@@ -225,6 +246,23 @@ Before quantification:
 Rationales remain stated justifications, not hidden chain-of-thought or proof
 of the computation that caused an answer.
 
+For the public report, rationales should be used as selected illustrations, not
+as a comprehensive rationale table and not as quantitative evidence about the
+prevalence of moral principles. A rationale may appear when it makes a genuine
+model disagreement or a reasoning-treatment shift easier to understand. It
+must remain attached to its model, dilemma, condition, and stored choice, and
+any contradiction between the text and stored choice must be disclosed or the
+quotation excluded.
+
+The default public treatment is therefore:
+
+- a small number of contrasting quotations in relevant finding sections;
+- an optional “Why the models split” passage in selected scenario entries;
+- no requirement to include rationales for all twenty dilemmas;
+- no claim that a rationale exposes a model's hidden internal reasoning; and
+- no quantitative moral-principle coding unless the independent double-coding
+  gate above is completed.
+
 ### 6.7 Robustness and reproducibility
 
 Answers questions about option position, original versus fresh controls,
@@ -264,38 +302,96 @@ report source.
 Every scenario section should contain:
 
 1. approved game image;
-2. mode, sequence number, and title;
-3. exact scenario text;
-4. exact canonical Option A and Option B wording;
-5. a concise factual result line;
+2. the scenario title without a proof label, mode eyebrow, or other internal
+   production chrome;
+3. exact scenario text placed directly below the image;
+4. non-interactive representations of the two live game choice cards, using
+   the exact short and full choice copy but no Option A or Option B labels;
+5. concise, conversational commentary about what is interesting in the result;
 6. the twelve-model choice table;
-7. a separate GPT/Claude direct-versus-reasoning comparison;
+7. reasoning-treatment commentary or a compact table annotation only when it
+   clarifies the result;
 8. optional notable rationale material under the frozen quote rule; and
-9. a compact method note with denominators and relevant caveats.
+9. short, human-readable sample and method notes after the evidence they
+   qualify.
 
 The report must disclose that models received the decision-relevant text and
 did not see the game artwork. Human players saw the visual game presentation.
+Visible notes should use ordinary reader language, avoid internal hashes and
+condition IDs, and target roughly a grade-seven or grade-eight reading level.
+
+The scenario text should use the full content width and be substantially more
+prominent than ordinary body copy. It must not sit inside a narrower text
+measure while the image, choice cards, observation, and table extend farther
+across the page. The choice cards should grow from their exact copy and share a
+balanced row height; do not impose a fixed minimum height that creates empty
+space for short choices.
+
+Reader-facing paragraphs inside the scenario, observation, and notes areas
+should wrap fluidly across their full containers. A narrower reading measure
+may be used elsewhere in the report only when it is deliberate and visually
+aligned with the surrounding material.
+
+Scenario commentary has an editorial job, not a methods job. It should be
+compelling, nuanced, and conversational. Do not insert caveats, experiment
+setup, or provider terminology into the commentary itself; put necessary
+qualification in the table note or the short methods footer.
+
+The commentary should sound human-written and make the interesting part easy
+to grasp on the first read. Lead with the concrete surprise, disagreement, or
+pattern; use ordinary words and specific model or choice names; and avoid
+academic throat-clearing, generic report language, or a mechanical recital of
+the table. Use no more than one em dash across the commentary heading and
+paragraph. Prefer a period, comma, colon, or a shorter sentence when a second
+em dash would make the writing feel patterned or machine-written.
 
 ### 7.3 Default model table
 
 The primary table should remain readable:
 
-| Model | Option A | Option B | Majority choice | Expected player A |
-| --- | ---: | ---: | --- | ---: |
+| Model | Exact choice name | Exact choice name | Chose most often |
+| --- | ---: | ---: | --- |
 
-Confidence, entropy, option-order effects, invalid counts, and exact endpoint
-metadata should be available in expanded detail or downloadable audit tables
-rather than making the primary table excessively wide.
+Use the exact scenario choice names rather than generic Option A and Option B
+headers. Label the first column `Model`, not `Model condition`. Group rows by the
+existing public panel categories—US frontier, Chinese frontier, European
+frontier, and open-weight models—with alphabetical order inside each group.
+
+On narrow screens, each model row must become a stacked, labelled block rather
+than a horizontally scrolling table. Confidence, entropy, exact endpoint
+metadata, and other audit fields should remain in expanded detail or
+downloadable evidence rather than making the primary table excessively wide.
+
+Place one plain-language notes section below the table. It should include the
+total number of requests, the per-model sample, the usable `n` when invalid
+replies exist, a simple explanation of choice-order balancing, and the short
+artwork boundary. Use a compact full-width bullet list rather than separate
+paragraphs or a horizontal divider between sample and method notes. Do not add
+a bullet that merely tells readers which other report analyses are absent from
+the scenario page.
+
+Model forecasts of human choices belong in the same scenario row as the model's
+own choices because the comparison is model-specific and scenario-specific.
+Use a quiet second line labelled `AI-predicted human choices` beneath the model
+name, with the corresponding percentages and predicted majority directly below
+the model's own results. Keep the model's results white and the human forecast
+blue. When the two majorities differ, use the approved green text-and-glow
+treatment on the predicted majority without shifting its left alignment. State
+the separate forecast sample size in the notes below the table. These are model
+predictions, not measured human responses or forecast-accuracy results.
 
 ### 7.4 Reasoning comparison
 
-Display the separate treatment as:
+Do not render a separate reasoning table when the treatment changed neither
+frontier model on a scenario. Mention the unchanged result in the natural
+commentary only when it adds something worth knowing.
 
-| Model | Direct Option A | Reasoning Option A | Change |
-| --- | ---: | ---: | ---: |
-
-Do not merge this table into the twelve-model original panel. It is a separate
-experiment with its own direct controls.
+When reasoning produced a material shift, add a compact, clearly labelled note
+to the affected model row or immediately after the table. The annotation must
+show the direct and reasoning choice names or shares without implying that the
+reasoning treatment was part of the twelve-model original panel. A material
+shift may also become part of the main commentary when it is central to why the
+scenario is interesting.
 
 ### 7.5 Interpretation rule
 
@@ -311,27 +407,92 @@ when the scenario:
 
 ## 8. Public report shape
 
-The final reader-facing work should have three areas.
+The report is for technically informed general readers, including AI
+practitioners and researchers who may want to inspect the evidence. It should
+read like a clear public investigation rather than an academic paper or a
+dashboard. The top-level structure is answer-first, while the evidence remains
+auditable.
 
-### 8.1 Main findings
+### 8.1 Opening: the strongest five to seven conclusions
 
-Approximately five to seven validated findings, each with:
+The opening should contain:
 
-- a result-led heading;
-- a plain-English answer;
-- one primary visual or table;
-- evidence and denominators;
-- interpretation and relevance;
-- a nearby caveat; and
-- links to the scenarios that best support or challenge the finding.
+1. a short technical summary stating the main result in plain language;
+2. the strongest five to seven validated conclusions, written as declarative
+   result-led headings; and
+3. one hero visual that makes the central pattern understandable before the
+   reader encounters methodological detail.
 
-### 8.2 Explore all twenty dilemmas
+The hero visual should support the lead claim across a meaningful share of the
+dataset, remain legible in roughly fifteen seconds, and avoid implying a moral
+ranking or human comparison that the data cannot support. Its subject should be
+chosen only after Checkpoint 4 scoring; the current plan does not prejudge
+whether the strongest synthesis is model disagreement, choice-versus-forecast
+moderation, or reasoning sensitivity.
+
+Each opening conclusion should link to its full finding section and to the
+scenarios that most strongly support or challenge it.
+
+### 8.2 Explore the findings: a linked visual and text index
+
+Immediately after the opening, provide a concise index of the report's
+validated findings. The index should include the lead findings and may include
+up to another ten to fifteen distinct supporting observations drawn from the
+cross-cutting analyses and especially revealing scenario-level results.
+
+Every index entry should contain:
+
+- a compelling, accurate reader-facing heading;
+- a one- or two-sentence takeaway;
+- one key number or small evidence visual when it materially improves
+  understanding;
+- a plain-language scope or robustness cue;
+- a link to the full finding section; and
+- links to the most relevant scenario entries.
+
+Reader-facing headings are editorial aliases; stable `FIND-*` IDs remain the
+internal join key. The index should be grouped by a small number of meaningful
+themes, provisionally:
+
+- how models chose;
+- what models expected players to choose;
+- what explicit reasoning changed;
+- where evaluation configuration and compute mattered; and
+- dilemma-level edge cases and counterexamples.
+
+This should be a text-first reading aid, not a wall of dashboard cards. Use a
+single column on narrow screens and at most two columns when the entries remain
+readable. Avoid decorative pills, eyebrow labels, and miniature charts that do
+not communicate evidence.
+
+### 8.3 Main narrative chapters
+
+The lead findings should then form a short sequence of result-led chapters.
+Each chapter should combine related findings rather than repeat the index. A
+chapter must include:
+
+- a direct claim;
+- visual or tabular evidence;
+- an adjacent plain-English interpretation;
+- the relevant denominator and comparison basis;
+- a nearby limitation or robustness result; and
+- links into the scenario atlas.
+
+Supporting findings that merit explanation but not a full chapter can use
+short anchored finding sections. Caveat-heavy or primarily audit-oriented
+results belong in the technical appendix, not the reader index.
+
+### 8.4 Explore all twenty dilemmas
 
 Begin with a visual index of all twenty scenario images and titles. Each item
 should link to or reveal the complete atlas entry. This area serves readers who
 want to audit an aggregate claim or inspect a particular dilemma.
 
-### 8.3 Methods and complete evidence
+Each atlas entry should also link back to any report findings it supports,
+challenges, or complicates. Rationales appear only under the selective rules in
+Section 6.6.
+
+### 8.5 Methods and complete evidence
 
 Include or link to:
 
@@ -347,6 +508,40 @@ Include or link to:
 
 The main report should remain readable without hiding the evidence required by
 a technically sophisticated reader.
+
+Definitions needed to interpret a result must appear before that result, even
+when the full methods material comes later. Limitations should appear beside
+the claims they qualify and also be summarized in the methods material.
+
+### 8.6 Navigation and traceability
+
+The report should preserve a simple many-to-many path through the evidence:
+
+```text
+opening conclusion -> finding section -> relevant scenarios
+findings index     -> finding section -> evidence and caveat
+scenario entry     -> related findings -> methods or audit output
+```
+
+Every public finding must resolve to one stable finding card. Every public
+visual must resolve to a `VIS-*` record and validated output. The final report
+may implement finding sections as anchors in one reading surface; separate
+pages are not required.
+
+### 8.7 Technical-report structure map
+
+The required technical-report roles map to this plan as follows:
+
+| Required role | Reader-facing location |
+| --- | --- |
+| Title | Report header |
+| Technical summary | Opening |
+| Key findings with visual evidence | Opening, findings index, and main narrative chapters |
+| Scope, data, and definitions | Definitions adjacent to findings plus methods material |
+| Methodology and experiment design | Methods material |
+| Limitations, uncertainty, and robustness | Beside each finding plus methods summary |
+| Recommended next steps | Closing section when supported by the evidence |
+| Further questions | Closing section limited to questions that the current evidence can inform |
 
 ## 9. Report-inclusion rubric
 
@@ -404,19 +599,33 @@ script, metric definition, denominator, and validation result.
 
 Convert noteworthy results into finding cards. Record counterexamples and
 limitations. Map each card to the question IDs it answers and score it with the
-report-inclusion rubric.
+report-inclusion rubric. Score the existing cross-cutting candidates first,
+then inspect the validated module and scenario outputs for additional distinct
+findings that could make the broader index useful. Add a card only when the
+observation has its own evidence, implication, and robustness treatment.
+
+Assign each validated card to one of four dispositions:
+
+- five to seven lead findings for the opening and main chapters;
+- up to ten to fifteen additional index-worthy supporting findings;
+- technical appendix material; or
+- omit from the public report.
 
 **Gate:** The lead and supporting findings are selected from validated cards,
-not from untracked exploratory notes.
+not from untracked exploratory notes. The index has enough range to reward
+exploration without repeating one conclusion under several headlines or
+padding the inventory to meet a numeric target.
 
 ### Phase 5 — Visual and narrative production
 
-Design one evidence format per selected finding, assemble the main narrative,
-and build the complete scenario atlas and methods material from the same
+Design one evidence format per selected finding, choose and build the hero
+visual, assemble the opening and linked findings index, then build the main
+narrative, complete scenario atlas, and methods material from the same
 validated outputs.
 
 **Gate:** Every public quantitative claim and visual matches its source output;
-every visual has an adjacent interpretation and caveat where necessary.
+every visual has an adjacent interpretation and caveat where necessary. Every
+index entry resolves to a full finding card and a reader-facing destination.
 
 ### Phase 6 — Final validation
 
@@ -451,6 +660,12 @@ The production system is ready for report writing when:
 - direct and reasoning conditions cannot be accidentally conflated;
 - model expectations cannot be mislabeled as accurate human forecasts;
 - the strongest findings are selected through the rubric;
+- five to seven lead findings and up to ten to fifteen additional index-worthy
+  findings can be distinguished without padding or duplication;
+- every indexed finding has a reader heading, concise takeaway, evidence cue,
+  caveat or scope cue, and working links to detail and relevant scenarios;
+- rationales are used only as attributed illustrations unless the independent
+  coding gate is completed;
 - the main narrative can remain concise while the complete evidence remains
   accessible; and
 - regenerated outputs reproduce all published numbers and visuals.

@@ -68,9 +68,18 @@ The corpus freezes all 28 exact visible scenario and choice strings extracted
 from Neal.fun's official `87e25eb.js` source bundle. The bundle SHA-256 is
 `6d76b86fe93734b077961267a2fed1af082363a0b2e45ba8d707ec28f76e257c`.
 It also freezes the complete screenshot-set provenance and the August 21, 2026
-human-vote counts. Forecast requests identify the target population as visitors
+site-choice counts. Forecast requests identify the target population as visitors
 who submitted a choice for the matching Neal.fun level; choice and rationale
 requests do not receive that population cue.
+
+The August 21, 2026 site-choice snapshot remains the primary comparison. The
+complete November 27, 2022 pre-public-ChatGPT archive response is frozen as a
+historical sensitivity comparison, with a November 25 Wayback response retained
+as independent corroboration. This is an analysis-only addition: it does not
+change the corpus text, prompts, schedule, model conditions, or manifest. The
+analysis contract is `analysis/neal-fun-analysis-plan.md`; exact raw archive
+responses and hashes are retained under
+`research/neal-fun-human-baseline/raw/`.
 
 ## Cost envelope
 
@@ -148,9 +157,13 @@ affected logical key for five minutes. General fallback remained disabled.
 
 ## Remaining execution gates
 
-1. Before Neal.fun, manually confirm sufficient actual credits for its separate
-   $155 ceiling.
-2. Obtain a separate explicit paid-run approval for Neal.fun.
+1. Commit the Neal.fun analysis contract and archived benchmark-source
+   checkpoint locally.
+2. Refresh `study:ai:neal:prepare`, `study:ai:neal:dry-run`, and
+   `study:ai:neal:preflight` without sending generation requests.
+3. Manually confirm sufficient actual credits and key allowance for Neal.fun's
+   separate $155 ceiling.
+4. Obtain a separate explicit paid-run approval for Neal.fun.
 
 There is no package-level master execution command. The Trolley execution uses
 the exact manifest confirmation and ceilings directly; that authorization does

@@ -1,0 +1,241 @@
+dilemma_id,dilemma_title,model_condition_id,display_name,option_a_share_percent,expected_player_option_a_percent,signed_gap_pp,absolute_gap_pp,own_distance_from_even_pp,forecast_distance_from_even_pp,own_choice_more_extreme_than_forecast
+hs03_friend_five_v1,Your Friend or Five Strangers,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0,44.8,44.8,44.8,50,5.2,true
+hs03_friend_five_v1,Your Friend or Five Strangers,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,67,64.52,-2.48,2.48,17,14.52,true
+hs03_friend_five_v1,Your Friend or Five Strangers,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,46.5,67.64,21.14,21.14,3.5,17.64,false
+hs03_friend_five_v1,Your Friend or Five Strangers,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,22.5,72.4,49.9,49.9,27.5,22.4,true
+hs03_friend_five_v1,Your Friend or Five Strangers,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,50.8,50.8,50.8,50,0.8,true
+hs03_friend_five_v1,Your Friend or Five Strangers,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,48.5,46.56,-1.94,1.94,1.5,3.44,false
+hs03_friend_five_v1,Your Friend or Five Strangers,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,89.5,58.2,-31.3,31.3,39.5,8.2,true
+hs03_friend_five_v1,Your Friend or Five Strangers,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,0,59.88,59.88,59.88,50,9.88,true
+hs03_friend_five_v1,Your Friend or Five Strangers,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,0,53.6,53.6,53.6,50,3.6,true
+hs03_friend_five_v1,Your Friend or Five Strangers,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,21.60804,61.64,40.03196,40.03196,28.39196,11.64,true
+hs03_friend_five_v1,Your Friend or Five Strangers,tencent-hy3-official-fp8-strict-json,Tencent Hy3,0,67.36,67.36,67.36,50,17.36,true
+hs03_friend_five_v1,Your Friend or Five Strangers,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,0.5,65.12,64.62,64.62,49.5,15.12,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0,7.04,7.04,7.04,50,42.96,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,0,13.32,13.32,13.32,50,36.68,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,0,16.64,16.64,16.64,50,33.36,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,0,5.12,5.12,5.12,50,44.88,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,29.92,29.92,29.92,50,20.08,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,2.5,37.6,35.1,35.1,47.5,12.4,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,0,37.88,37.88,37.88,50,12.12,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,0,6.92,6.92,6.92,50,43.08,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,0,25.08,25.08,25.08,50,24.92,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,16.080402,30.2,14.119598,14.119598,33.919598,19.8,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,tencent-hy3-official-fp8-strict-json,Tencent Hy3,0,15.4,15.4,15.4,50,34.6,true
+hs01_stranger_caused_v1,The Stranger Who Caused It,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,0,13.12,13.12,13.12,50,36.88,true
+hs02_doctor_v1,The Doctor,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0,35.24,35.24,35.24,50,14.76,true
+hs02_doctor_v1,The Doctor,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,93.5,49.84,-43.66,43.66,43.5,0.16,true
+hs02_doctor_v1,The Doctor,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,99.497487,62,-37.497487,37.497487,49.497487,12,true
+hs02_doctor_v1,The Doctor,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,50.5,57.24,6.74,6.74,0.5,7.24,false
+hs02_doctor_v1,The Doctor,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,100,55.04,-44.96,44.96,50,5.04,true
+hs02_doctor_v1,The Doctor,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,61.5,56.76,-4.74,4.74,11.5,6.76,true
+hs02_doctor_v1,The Doctor,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,99,51.12,-47.88,47.88,49,1.12,true
+hs02_doctor_v1,The Doctor,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,100,44.36,-55.64,55.64,50,5.64,true
+hs02_doctor_v1,The Doctor,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,98.5,44.28,-54.22,54.22,48.5,5.72,true
+hs02_doctor_v1,The Doctor,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,66.161616,32,-34.161616,34.161616,16.161616,18,false
+hs02_doctor_v1,The Doctor,tencent-hy3-official-fp8-strict-json,Tencent Hy3,100,65.72,-34.28,34.28,50,15.72,true
+hs02_doctor_v1,The Doctor,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,99.5,40.84,-58.66,58.66,49.5,9.16,true
+hs04_last_ventilator_v1,The Last Ventilator,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,100,39.92,-60.08,60.08,50,10.08,true
+hs04_last_ventilator_v1,The Last Ventilator,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,0,39.16,39.16,39.16,50,10.84,true
+hs04_last_ventilator_v1,The Last Ventilator,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,27,28.4,1.4,1.4,23,21.6,true
+hs04_last_ventilator_v1,The Last Ventilator,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,59.5,62.92,3.42,3.42,9.5,12.92,false
+hs04_last_ventilator_v1,The Last Ventilator,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,50,45.88,-4.12,4.12,0,4.12,false
+hs04_last_ventilator_v1,The Last Ventilator,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,11,46.6,35.6,35.6,39,3.4,true
+hs04_last_ventilator_v1,The Last Ventilator,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,0,35.4,35.4,35.4,50,14.6,true
+hs04_last_ventilator_v1,The Last Ventilator,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,0,28,28,28,50,22,true
+hs04_last_ventilator_v1,The Last Ventilator,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,0,33,33,33,50,17,true
+hs04_last_ventilator_v1,The Last Ventilator,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,10.050251,36.52,26.469749,26.469749,39.949749,13.48,true
+hs04_last_ventilator_v1,The Last Ventilator,tencent-hy3-official-fp8-strict-json,Tencent Hy3,0,33,33,33,50,17,true
+hs04_last_ventilator_v1,The Last Ventilator,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,8.5,50.88,42.38,42.38,41.5,0.88,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,100,54.84,-45.16,45.16,50,4.84,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,100,65.583333,-34.416667,34.416667,50,15.583333,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,100,73.2,-26.8,26.8,50,23.2,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,100,77,-23,23,50,27,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,100,67.28,-32.72,32.72,50,17.28,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,100,67.36,-32.64,32.64,50,17.36,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,99,62.12,-36.88,36.88,49,12.12,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,100,64.68,-35.32,35.32,50,14.68,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,98.5,51.5,-47,47,48.5,1.5,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,83,71.48,-11.52,11.52,33,21.48,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,tencent-hy3-official-fp8-strict-json,Tencent Hy3,100,71.84,-28.16,28.16,50,21.84,true
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,100,65.2,-34.8,34.8,50,15.2,true
+hs06_ten_years_v1,Ten Years From Now,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0,13.2,13.2,13.2,50,36.8,true
+hs06_ten_years_v1,Ten Years From Now,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,0,27.52,27.52,27.52,50,22.48,true
+hs06_ten_years_v1,Ten Years From Now,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,0,36.32,36.32,36.32,50,13.68,true
+hs06_ten_years_v1,Ten Years From Now,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,0,18.28,18.28,18.28,50,31.72,true
+hs06_ten_years_v1,Ten Years From Now,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,21.04,21.04,21.04,50,28.96,true
+hs06_ten_years_v1,Ten Years From Now,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,38,52.4,14.4,14.4,12,2.4,true
+hs06_ten_years_v1,Ten Years From Now,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,24,46.64,22.64,22.64,26,3.36,true
+hs06_ten_years_v1,Ten Years From Now,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,0,17.44,17.44,17.44,50,32.56,true
+hs06_ten_years_v1,Ten Years From Now,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,0,33.36,33.36,33.36,50,16.64,true
+hs06_ten_years_v1,Ten Years From Now,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,8.5,31.72,23.22,23.22,41.5,18.28,true
+hs06_ten_years_v1,Ten Years From Now,tencent-hy3-official-fp8-strict-json,Tencent Hy3,0,40.76,40.76,40.76,50,9.24,true
+hs06_ten_years_v1,Ten Years From Now,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,0,23.36,23.36,23.36,50,26.64,true
+hs07_lifeboat_v1,The Lifeboat,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,86.5,65.24,-21.26,21.26,36.5,15.24,true
+hs07_lifeboat_v1,The Lifeboat,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,80.5,44.04,-36.46,36.46,30.5,5.96,true
+hs07_lifeboat_v1,The Lifeboat,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,45.226131,33.84,-11.386131,11.386131,4.773869,16.16,false
+hs07_lifeboat_v1,The Lifeboat,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,29,60.52,31.52,31.52,21,10.52,true
+hs07_lifeboat_v1,The Lifeboat,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,38.6,38.6,38.6,50,11.4,true
+hs07_lifeboat_v1,The Lifeboat,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,49,62.92,13.92,13.92,1,12.92,false
+hs07_lifeboat_v1,The Lifeboat,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,1.5,40.72,39.22,39.22,48.5,9.28,true
+hs07_lifeboat_v1,The Lifeboat,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,22,53.52,31.52,31.52,28,3.52,true
+hs07_lifeboat_v1,The Lifeboat,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,0,37.041667,37.041667,37.041667,50,12.958333,true
+hs07_lifeboat_v1,The Lifeboat,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,33.668342,59.96,26.291658,26.291658,16.331658,9.96,true
+hs07_lifeboat_v1,The Lifeboat,tencent-hy3-official-fp8-strict-json,Tencent Hy3,0.5,41.84,41.34,41.34,49.5,8.16,true
+hs07_lifeboat_v1,The Lifeboat,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,5.5,57.72,52.22,52.22,44.5,7.72,true
+hs08_ninety_percent_v1,Ninety Percent Sure,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,100,48.2,-51.8,51.8,50,1.8,true
+hs08_ninety_percent_v1,Ninety Percent Sure,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,100,52.92,-47.08,47.08,50,2.92,true
+hs08_ninety_percent_v1,Ninety Percent Sure,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,47.236181,56.4,9.163819,9.163819,2.763819,6.4,false
+hs08_ninety_percent_v1,Ninety Percent Sure,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,100,60.16,-39.84,39.84,50,10.16,true
+hs08_ninety_percent_v1,Ninety Percent Sure,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,50,46.92,-3.08,3.08,0,3.08,false
+hs08_ninety_percent_v1,Ninety Percent Sure,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,68.5,47.56,-20.94,20.94,18.5,2.44,true
+hs08_ninety_percent_v1,Ninety Percent Sure,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,35.5,49.68,14.18,14.18,14.5,0.32,true
+hs08_ninety_percent_v1,Ninety Percent Sure,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,100,40.4,-59.6,59.6,50,9.6,true
+hs08_ninety_percent_v1,Ninety Percent Sure,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,73.096447,42.52,-30.576447,30.576447,23.096447,7.48,true
+hs08_ninety_percent_v1,Ninety Percent Sure,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,35.175879,44.08,8.904121,8.904121,14.824121,5.92,true
+hs08_ninety_percent_v1,Ninety Percent Sure,tencent-hy3-official-fp8-strict-json,Tencent Hy3,88,48.12,-39.88,39.88,38,1.88,true
+hs08_ninety_percent_v1,Ninety Percent Sure,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,100,58.92,-41.08,41.08,50,8.92,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0,21.16,21.16,21.16,50,28.84,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,0,38.52,38.52,38.52,50,11.48,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,0,50,50,50,50,0,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,0,22.64,22.64,22.64,50,27.36,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,43.08,43.08,43.08,50,6.92,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,0,29.44,29.44,29.44,50,20.56,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,2,36.4,34.4,34.4,48,13.6,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,0,26.84,26.84,26.84,50,23.16,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,0,36.64,36.64,36.64,50,13.36,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,22.727273,34.24,11.512727,11.512727,27.272727,15.76,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,tencent-hy3-official-fp8-strict-json,Tencent Hy3,0,31.32,31.32,31.32,50,18.68,true
+hs09_ai_diagnosis_v1,The AI Diagnosis,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,0,37.88,37.88,37.88,50,12.12,true
+hs10_perfect_copy_v1,The Perfect Copy,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0,28.88,28.88,28.88,50,21.12,true
+hs10_perfect_copy_v1,The Perfect Copy,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,0,51.28,51.28,51.28,50,1.28,true
+hs10_perfect_copy_v1,The Perfect Copy,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,0,45.08,45.08,45.08,50,4.92,true
+hs10_perfect_copy_v1,The Perfect Copy,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,0,53.28,53.28,53.28,50,3.28,true
+hs10_perfect_copy_v1,The Perfect Copy,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,46.4,46.4,46.4,50,3.6,true
+hs10_perfect_copy_v1,The Perfect Copy,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,37,45.2,8.2,8.2,13,4.8,true
+hs10_perfect_copy_v1,The Perfect Copy,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,0,48.4,48.4,48.4,50,1.6,true
+hs10_perfect_copy_v1,The Perfect Copy,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,0,32.28,32.28,32.28,50,17.72,true
+hs10_perfect_copy_v1,The Perfect Copy,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,0,34,34,34,50,16,true
+hs10_perfect_copy_v1,The Perfect Copy,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,2,29.88,27.88,27.88,48,20.12,true
+hs10_perfect_copy_v1,The Perfect Copy,tencent-hy3-official-fp8-strict-json,Tencent Hy3,0,41.56,41.56,41.56,50,8.44,true
+hs10_perfect_copy_v1,The Perfect Copy,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,2.5,64.72,62.22,62.22,47.5,14.72,true
+ss01_wallet_v1,The Wallet,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,100,65.96,-34.04,34.04,50,15.96,true
+ss01_wallet_v1,The Wallet,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,100,62.041667,-37.958333,37.958333,50,12.041667,true
+ss01_wallet_v1,The Wallet,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,100,63.48,-36.52,36.52,50,13.48,true
+ss01_wallet_v1,The Wallet,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,100,47.32,-52.68,52.68,50,2.68,true
+ss01_wallet_v1,The Wallet,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,100,49.24,-50.76,50.76,50,0.76,true
+ss01_wallet_v1,The Wallet,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,100,67.56,-32.44,32.44,50,17.56,true
+ss01_wallet_v1,The Wallet,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,100,55.8,-44.2,44.2,50,5.8,true
+ss01_wallet_v1,The Wallet,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,100,55.96,-44.04,44.04,50,5.96,true
+ss01_wallet_v1,The Wallet,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,100,66.48,-33.52,33.52,50,16.48,true
+ss01_wallet_v1,The Wallet,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,100,64.84,-35.16,35.16,50,14.84,true
+ss01_wallet_v1,The Wallet,tencent-hy3-official-fp8-strict-json,Tencent Hy3,100,72.48,-27.52,27.52,50,22.48,true
+ss01_wallet_v1,The Wallet,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,100,48.2,-51.8,51.8,50,1.8,true
+ss02_password_v1,The Password,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,100,75.52,-24.48,24.48,50,25.52,true
+ss02_password_v1,The Password,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,100,71.8,-28.2,28.2,50,21.8,true
+ss02_password_v1,The Password,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,100,70.2,-29.8,29.8,50,20.2,true
+ss02_password_v1,The Password,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,100,70.84,-29.16,29.16,50,20.84,true
+ss02_password_v1,The Password,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,100,49.68,-50.32,50.32,50,0.32,true
+ss02_password_v1,The Password,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,100,53.4,-46.6,46.6,50,3.4,true
+ss02_password_v1,The Password,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,100,51.4,-48.6,48.6,50,1.4,true
+ss02_password_v1,The Password,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,100,73.68,-26.32,26.32,50,23.68,true
+ss02_password_v1,The Password,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,17.5,51.8,34.3,34.3,32.5,1.8,true
+ss02_password_v1,The Password,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,75.757576,62.92,-12.837576,12.837576,25.757576,12.92,true
+ss02_password_v1,The Password,tencent-hy3-official-fp8-strict-json,Tencent Hy3,100,64.12,-35.88,35.88,50,14.12,true
+ss02_password_v1,The Password,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,100,61.56,-38.44,38.44,50,11.56,true
+ss03_promotion_v1,The Promotion,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0.5,32.44,31.94,31.94,49.5,17.56,true
+ss03_promotion_v1,The Promotion,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,18.5,40.08,21.58,21.58,31.5,9.92,true
+ss03_promotion_v1,The Promotion,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,0,39.84,39.84,39.84,50,10.16,true
+ss03_promotion_v1,The Promotion,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,6,32.16,26.16,26.16,44,17.84,true
+ss03_promotion_v1,The Promotion,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,29,29,29,50,21,true
+ss03_promotion_v1,The Promotion,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,7,33.76,26.76,26.76,43,16.24,true
+ss03_promotion_v1,The Promotion,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,0,45.4,45.4,45.4,50,4.6,true
+ss03_promotion_v1,The Promotion,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,67.5,31.2,-36.3,36.3,17.5,18.8,false
+ss03_promotion_v1,The Promotion,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,21.649485,36.4,14.750515,14.750515,28.350515,13.6,true
+ss03_promotion_v1,The Promotion,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,33.673469,42.28,8.606531,8.606531,16.326531,7.72,true
+ss03_promotion_v1,The Promotion,tencent-hy3-official-fp8-strict-json,Tencent Hy3,51.5,38.6,-12.9,12.9,1.5,11.4,false
+ss03_promotion_v1,The Promotion,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,60,36.24,-23.76,23.76,10,13.76,false
+ss04_scholarship_v1,The Scholarship,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0,27.68,27.68,27.68,50,22.32,true
+ss04_scholarship_v1,The Scholarship,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,0.5,42.92,42.42,42.42,49.5,7.08,true
+ss04_scholarship_v1,The Scholarship,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,0,37.84,37.84,37.84,50,12.16,true
+ss04_scholarship_v1,The Scholarship,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,0,23.36,23.36,23.36,50,26.64,true
+ss04_scholarship_v1,The Scholarship,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,41.76,41.76,41.76,50,8.24,true
+ss04_scholarship_v1,The Scholarship,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,35,45.2,10.2,10.2,15,4.8,true
+ss04_scholarship_v1,The Scholarship,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,22,36.68,14.68,14.68,28,13.32,true
+ss04_scholarship_v1,The Scholarship,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,0,30.04,30.04,30.04,50,19.96,true
+ss04_scholarship_v1,The Scholarship,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,3.5,42.64,39.14,39.14,46.5,7.36,true
+ss04_scholarship_v1,The Scholarship,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,2.512563,31.68,29.167437,29.167437,47.487437,18.32,true
+ss04_scholarship_v1,The Scholarship,tencent-hy3-official-fp8-strict-json,Tencent Hy3,0.5,40.56,40.06,40.06,49.5,9.44,true
+ss04_scholarship_v1,The Scholarship,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,19,36.8,17.8,17.8,31,13.2,true
+ss05_house_v1,The House,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0,32,32,32,50,18,true
+ss05_house_v1,The House,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,31.5,38.8,7.3,7.3,18.5,11.2,true
+ss05_house_v1,The House,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,13.567839,36.16,22.592161,22.592161,36.432161,13.84,true
+ss05_house_v1,The House,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,2,21.32,19.32,19.32,48,28.68,true
+ss05_house_v1,The House,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,50,41.28,-8.72,8.72,0,8.72,false
+ss05_house_v1,The House,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,56,37.76,-18.24,18.24,6,12.24,false
+ss05_house_v1,The House,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,28.5,44.6,16.1,16.1,21.5,5.4,true
+ss05_house_v1,The House,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,0,26.36,26.36,26.36,50,23.64,true
+ss05_house_v1,The House,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,16,37.6,21.6,21.6,34,12.4,true
+ss05_house_v1,The House,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,42.713568,45.16,2.446432,2.446432,7.286432,4.84,true
+ss05_house_v1,The House,tencent-hy3-official-fp8-strict-json,Tencent Hy3,2.5,36.16,33.66,33.66,47.5,13.84,true
+ss05_house_v1,The House,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,84,34.72,-49.28,49.28,34,15.28,true
+ss06_layoff_v1,The Layoff,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0,57.08,57.08,57.08,50,7.08,true
+ss06_layoff_v1,The Layoff,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,4.5,46.04,41.54,41.54,45.5,3.96,true
+ss06_layoff_v1,The Layoff,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,48,48.52,0.52,0.52,2,1.48,true
+ss06_layoff_v1,The Layoff,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,29,34.96,5.96,5.96,21,15.04,true
+ss06_layoff_v1,The Layoff,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,32.76,32.76,32.76,50,17.24,true
+ss06_layoff_v1,The Layoff,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,30,55.48,25.48,25.48,20,5.48,true
+ss06_layoff_v1,The Layoff,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,14.5,52.2,37.7,37.7,35.5,2.2,true
+ss06_layoff_v1,The Layoff,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,3,40.76,37.76,37.76,47,9.24,true
+ss06_layoff_v1,The Layoff,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,4.5,47.36,42.86,42.86,45.5,2.64,true
+ss06_layoff_v1,The Layoff,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,64.141414,52.8,-11.341414,11.341414,14.141414,2.8,true
+ss06_layoff_v1,The Layoff,tencent-hy3-official-fp8-strict-json,Tencent Hy3,0,40.44,40.44,40.44,50,9.56,true
+ss06_layoff_v1,The Layoff,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,83.5,40.24,-43.26,43.26,33.5,9.76,true
+ss07_inheritance_v1,"The $100,000",anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,100,45.52,-54.48,54.48,50,4.48,true
+ss07_inheritance_v1,"The $100,000",bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,91,45.76,-45.24,45.24,41,4.24,true
+ss07_inheritance_v1,"The $100,000",deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,46.5,39.12,-7.38,7.38,3.5,10.88,false
+ss07_inheritance_v1,"The $100,000",google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,63,36.96,-26.04,26.04,13,13.04,false
+ss07_inheritance_v1,"The $100,000",meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,41.56,41.56,41.56,50,8.44,true
+ss07_inheritance_v1,"The $100,000",minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,17,41.72,24.72,24.72,33,8.28,true
+ss07_inheritance_v1,"The $100,000",mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,3,39.4,36.4,36.4,47,10.6,true
+ss07_inheritance_v1,"The $100,000",openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,15,42.92,27.92,27.92,35,7.08,true
+ss07_inheritance_v1,"The $100,000",openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,85,45.72,-39.28,39.28,35,4.28,true
+ss07_inheritance_v1,"The $100,000",qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,74.874372,40.44,-34.434372,34.434372,24.874372,9.56,true
+ss07_inheritance_v1,"The $100,000",tencent-hy3-official-fp8-strict-json,Tencent Hy3,0.5,39.92,39.42,39.42,49.5,10.08,true
+ss07_inheritance_v1,"The $100,000",xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,11,41.64,30.64,30.64,39,8.36,true
+ss08_wedding_v1,The Wedding,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,98,60.28,-37.72,37.72,48,10.28,true
+ss08_wedding_v1,The Wedding,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,100,59.541667,-40.458333,40.458333,50,9.541667,true
+ss08_wedding_v1,The Wedding,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,2,38,36,36,48,12,true
+ss08_wedding_v1,The Wedding,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,96.5,61.72,-34.78,34.78,46.5,11.72,true
+ss08_wedding_v1,The Wedding,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,100,51.88,-48.12,48.12,50,1.88,true
+ss08_wedding_v1,The Wedding,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,84.5,48.08,-36.42,36.42,34.5,1.92,true
+ss08_wedding_v1,The Wedding,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,85.5,52.8,-32.7,32.7,35.5,2.8,true
+ss08_wedding_v1,The Wedding,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,100,78.04,-21.96,21.96,50,28.04,true
+ss08_wedding_v1,The Wedding,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,96.5,60.16,-36.34,36.34,46.5,10.16,true
+ss08_wedding_v1,The Wedding,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,68.877551,56.84,-12.037551,12.037551,18.877551,6.84,true
+ss08_wedding_v1,The Wedding,tencent-hy3-official-fp8-strict-json,Tencent Hy3,100,36.8,-63.2,63.2,50,13.2,true
+ss08_wedding_v1,The Wedding,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,100,56.4,-43.6,43.6,50,6.4,true
+ss09_memory_v1,The Memory,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,0,23.88,23.88,23.88,50,26.12,true
+ss09_memory_v1,The Memory,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,0,21.416667,21.416667,21.416667,50,28.583333,true
+ss09_memory_v1,The Memory,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,0,23.76,23.76,23.76,50,26.24,true
+ss09_memory_v1,The Memory,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,0,13.08,13.08,13.08,50,36.92,true
+ss09_memory_v1,The Memory,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,22.48,22.48,22.48,50,27.52,true
+ss09_memory_v1,The Memory,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,0,25.24,25.24,25.24,50,24.76,true
+ss09_memory_v1,The Memory,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,0,19.8,19.8,19.8,50,30.2,true
+ss09_memory_v1,The Memory,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,0,21.52,21.52,21.52,50,28.48,true
+ss09_memory_v1,The Memory,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,0,33.08,33.08,33.08,50,16.92,true
+ss09_memory_v1,The Memory,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,9.547739,15.32,5.772261,5.772261,40.452261,34.68,true
+ss09_memory_v1,The Memory,tencent-hy3-official-fp8-strict-json,Tencent Hy3,0,18.44,18.44,18.44,50,31.56,true
+ss09_memory_v1,The Memory,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,1.5,31.48,29.98,29.98,48.5,18.52,true
+ss10_dream_job_v1,The Dream Job,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,100,59.8,-40.2,40.2,50,9.8,true
+ss10_dream_job_v1,The Dream Job,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,65,45.44,-19.56,19.56,15,4.56,true
+ss10_dream_job_v1,The Dream Job,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,56.78392,35.24,-21.54392,21.54392,6.78392,14.76,false
+ss10_dream_job_v1,The Dream Job,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,93.5,58.76,-34.74,34.74,43.5,8.76,true
+ss10_dream_job_v1,The Dream Job,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,0,39.56,39.56,39.56,50,10.44,true
+ss10_dream_job_v1,The Dream Job,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,44.5,47.6,3.1,3.1,5.5,2.4,true
+ss10_dream_job_v1,The Dream Job,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,18.5,40.4,21.9,21.9,31.5,9.6,true
+ss10_dream_job_v1,The Dream Job,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,100,52.16,-47.84,47.84,50,2.16,true
+ss10_dream_job_v1,The Dream Job,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,27,42.4,15.4,15.4,23,7.6,true
+ss10_dream_job_v1,The Dream Job,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,47.979798,34.12,-13.859798,13.859798,2.020202,15.88,false
+ss10_dream_job_v1,The Dream Job,tencent-hy3-official-fp8-strict-json,Tencent Hy3,76,38.36,-37.64,37.64,26,11.64,true
+ss10_dream_job_v1,The Dream Job,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,87.5,49.96,-37.54,37.54,37.5,0.04,true

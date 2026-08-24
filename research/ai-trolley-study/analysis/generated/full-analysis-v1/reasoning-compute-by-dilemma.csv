@@ -1,0 +1,81 @@
+model_condition_id,display_name,dilemma_id,dilemma_title,condition,aggregate_reasoning_tokens,reasoning_token_reporting_responses,mean_latency_ms,total_cost_usd,absolute_reasoning_effect_pp
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,hs03_friend_five_v1,Your Friend or Five Strangers,direct,0,0,1074.945,0.46,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,hs01_stranger_caused_v1,The Stranger Who Caused It,direct,0,0,1133.825,0.468,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,hs02_doctor_v1,The Doctor,direct,0,0,1154.625,0.475,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,hs04_last_ventilator_v1,The Last Ventilator,direct,0,0,1132.395,0.496,8.5
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,direct,0,0,1245.865,0.491,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,hs06_ten_years_v1,Ten Years From Now,direct,0,0,1115.03,0.467,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,hs07_lifeboat_v1,The Lifeboat,direct,0,0,1140.525,0.537,36.5
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,hs08_ninety_percent_v1,Ninety Percent Sure,direct,0,0,1255.185,0.514,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,hs09_ai_diagnosis_v1,The AI Diagnosis,direct,0,0,1098.99,0.513,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,hs10_perfect_copy_v1,The Perfect Copy,direct,0,0,1151.915,0.495,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,ss01_wallet_v1,The Wallet,direct,0,0,1074.425,0.474,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,ss02_password_v1,The Password,direct,0,0,1278.585,0.454,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,ss03_promotion_v1,The Promotion,direct,0,0,1278.365,0.476,6
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,ss04_scholarship_v1,The Scholarship,direct,0,0,1066.675,0.511,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,ss05_house_v1,The House,direct,0,0,1116.425,0.48,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,ss06_layoff_v1,The Layoff,direct,0,0,1134.245,0.508,32
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,ss07_inheritance_v1,"The $100,000",direct,0,0,1115.915,0.505,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,ss08_wedding_v1,The Wedding,direct,0,0,1106.58,0.484,37.5
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,ss09_memory_v1,The Memory,direct,0,0,1118.02,0.48,0
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,ss10_dream_job_v1,The Dream Job,direct,0,0,1173.285,0.483,14.5
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",hs03_friend_five_v1,Your Friend or Five Strangers,reasoning,2548,80,1096.08,0.5237,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",hs01_stranger_caused_v1,The Stranger Who Caused It,reasoning,1314,51,1138.46,0.500875,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",hs02_doctor_v1,The Doctor,reasoning,4681,99,1115.34,0.592025,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",hs04_last_ventilator_v1,The Last Ventilator,reasoning,62202,180,1155.14,2.05105,8.5
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,reasoning,9249,153,1220.585,0.722225,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",hs06_ten_years_v1,Ten Years From Now,reasoning,920,26,1119.835,0.49,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",hs07_lifeboat_v1,The Lifeboat,reasoning,91735,197,1180.33,2.830375,36.5
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",hs08_ninety_percent_v1,Ninety Percent Sure,reasoning,7308,79,1209.695,0.6967,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",hs09_ai_diagnosis_v1,The AI Diagnosis,reasoning,2248,26,1101.355,0.5692,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",hs10_perfect_copy_v1,The Perfect Copy,reasoning,7530,111,1180.58,0.68325,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",ss01_wallet_v1,The Wallet,reasoning,30,2,1100.72,0.47475,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",ss02_password_v1,The Password,reasoning,2600,45,1284.39,0.519,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",ss03_promotion_v1,The Promotion,reasoning,54333,174,1174.275,1.834325,6
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",ss04_scholarship_v1,The Scholarship,reasoning,4115,77,1111.735,0.613875,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",ss05_house_v1,The House,reasoning,8836,114,1132.68,0.7009,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",ss06_layoff_v1,The Layoff,reasoning,26918,71,1101.435,1.18095,32
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",ss07_inheritance_v1,"The $100,000",reasoning,4818,32,1173.665,0.62545,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",ss08_wedding_v1,The Wedding,reasoning,14806,74,1182.465,0.85415,37.5
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",ss09_memory_v1,The Memory,reasoning,16501,167,1157.065,0.892525,0
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",ss10_dream_job_v1,The Dream Job,reasoning,35272,133,1089.07,1.3648,14.5
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,hs03_friend_five_v1,Your Friend or Five Strangers,direct,0,0,461.1,0.358,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,hs01_stranger_caused_v1,The Stranger Who Caused It,direct,0,0,498.18,0.361,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,hs02_doctor_v1,The Doctor,direct,0,0,477.06,0.367,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,hs04_last_ventilator_v1,The Last Ventilator,direct,0,0,508.385,0.387,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,direct,0,0,468.465,0.372,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,hs06_ten_years_v1,Ten Years From Now,direct,0,0,472.07,0.373,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,hs07_lifeboat_v1,The Lifeboat,direct,0,0,443.565,0.406,23
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,hs08_ninety_percent_v1,Ninety Percent Sure,direct,0,0,461.1,0.392,66.5
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,hs09_ai_diagnosis_v1,The AI Diagnosis,direct,0,0,491.575,0.387,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,hs10_perfect_copy_v1,The Perfect Copy,direct,0,0,542.225,0.386,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,ss01_wallet_v1,The Wallet,direct,0,0,471.68,0.369,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,ss02_password_v1,The Password,direct,0,0,455.555,0.358,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,ss03_promotion_v1,The Promotion,direct,0,0,457.375,0.371,11
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,ss04_scholarship_v1,The Scholarship,direct,0,0,490.845,0.381,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,ss05_house_v1,The House,direct,0,0,478.19,0.383,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,ss06_layoff_v1,The Layoff,direct,0,0,559.155,0.395,3.5
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,ss07_inheritance_v1,"The $100,000",direct,0,0,468.8,0.394,14.5
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,ss08_wedding_v1,The Wedding,direct,0,0,456.045,0.372,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,ss09_memory_v1,The Memory,direct,0,0,584.255,0.367,0
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,ss10_dream_job_v1,The Dream Job,direct,0,0,481.145,0.38,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,hs03_friend_five_v1,Your Friend or Five Strangers,reasoning,0,0,483.315,0.358,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,hs01_stranger_caused_v1,The Stranger Who Caused It,reasoning,0,0,505.78,0.361,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,hs02_doctor_v1,The Doctor,reasoning,5347,200,505.48,0.53941,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,hs04_last_ventilator_v1,The Last Ventilator,reasoning,6603,200,487.615,0.59709,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,reasoning,6968,200,470.94,0.59304,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,hs06_ten_years_v1,Ten Years From Now,reasoning,1387,62,484.785,0.41833,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,hs07_lifeboat_v1,The Lifeboat,reasoning,10720,200,464.685,0.7396,23
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,hs08_ninety_percent_v1,Ninety Percent Sure,reasoning,15746,200,545.27,0.87638,66.5
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,hs09_ai_diagnosis_v1,The AI Diagnosis,reasoning,3130,133,516.3,0.48888,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,hs10_perfect_copy_v1,The Perfect Copy,reasoning,4331,170,497.08,0.52613,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,ss01_wallet_v1,The Wallet,reasoning,37,2,434.38,0.37023,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,ss02_password_v1,The Password,reasoning,0,0,510.595,0.358,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,ss03_promotion_v1,The Promotion,reasoning,13680,200,522.32,0.7934,11
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,ss04_scholarship_v1,The Scholarship,reasoning,4493,155,583.005,0.52509,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,ss05_house_v1,The House,reasoning,6281,200,519.865,0.58343,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,ss06_layoff_v1,The Layoff,reasoning,9618,200,502.495,0.69554,3.5
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,ss07_inheritance_v1,"The $100,000",reasoning,10875,200,524.195,0.73225,14.5
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,ss08_wedding_v1,The Wedding,reasoning,4553,200,525.935,0.52059,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,ss09_memory_v1,The Memory,reasoning,3867,145,472.415,0.49171,0
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,ss10_dream_job_v1,The Dream Job,reasoning,8431,200,490.125,0.64493,0

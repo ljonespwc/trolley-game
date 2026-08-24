@@ -1,0 +1,297 @@
+{
+  "dataset_title": "Neal.fun Absurd Trolley Problems pre-ChatGPT-era vote snapshot",
+  "capture_timestamp_utc": "2022-11-27T00:14:56Z",
+  "archive_provider": "Arquivo.pt",
+  "archive_replay_url": "https://arquivo.pt/wayback/20221127001456id_/https://2ixpck9cs0.execute-api.us-east-1.amazonaws.com/prod/getVotes",
+  "original_endpoint": "https://2ixpck9cs0.execute-api.us-east-1.amazonaws.com/prod/getVotes",
+  "selection_note": "Latest archived complete vote-table response located before ChatGPT public release on 2022-11-30.",
+  "unit_note": "Counts are submitted choices recorded by the endpoint, not verified unique people.",
+  "excluded_non_level_keys": [
+    "creation",
+    "giant",
+    "placebo",
+    "reflexes"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "source_id": "original",
+      "name": "The Original",
+      "pull_count": 1851002,
+      "nothing_count": 663214,
+      "total_votes": 2514216,
+      "pull_share": 0.7362143904899181,
+      "nothing_share": 0.2637856095100819
+    },
+    {
+      "level": 2,
+      "source_id": "four-guys",
+      "name": "Four People",
+      "pull_count": 1572675,
+      "nothing_count": 837979,
+      "total_votes": 2410654,
+      "pull_share": 0.6523852033514557,
+      "nothing_share": 0.34761479664854433
+    },
+    {
+      "level": 3,
+      "source_id": "life-savings",
+      "name": "Life Savings",
+      "pull_count": 1498000,
+      "nothing_count": 839474,
+      "total_votes": 2337474,
+      "pull_share": 0.6408627432861286,
+      "nothing_share": 0.3591372567138715
+    },
+    {
+      "level": 4,
+      "source_id": "you",
+      "name": "You",
+      "pull_count": 923365,
+      "nothing_count": 1359458,
+      "total_votes": 2282823,
+      "pull_share": 0.40448383427011203,
+      "nothing_share": 0.595516165729888
+    },
+    {
+      "level": 5,
+      "source_id": "painting",
+      "name": "Priceless Painting",
+      "pull_count": 1764862,
+      "nothing_count": 457885,
+      "total_votes": 2222747,
+      "pull_share": 0.7940003968062942,
+      "nothing_share": 0.2059996031937058
+    },
+    {
+      "level": 6,
+      "source_id": "bribes",
+      "name": "Bribes",
+      "pull_count": 994908,
+      "nothing_count": 1175904,
+      "total_votes": 2170812,
+      "pull_share": 0.45831145212022045,
+      "nothing_share": 0.5416885478797796
+    },
+    {
+      "level": 7,
+      "source_id": "sentience",
+      "name": "Levels of sentience",
+      "pull_count": 306351,
+      "nothing_count": 1817463,
+      "total_votes": 2123814,
+      "pull_share": 0.14424568253152112,
+      "nothing_share": 0.8557543174684789
+    },
+    {
+      "level": 8,
+      "source_id": "sleeping",
+      "name": "Sleeping",
+      "pull_count": 1177489,
+      "nothing_count": 879978,
+      "total_votes": 2057467,
+      "pull_share": 0.5723003090693557,
+      "nothing_share": 0.4276996909306443
+    },
+    {
+      "level": 9,
+      "source_id": "personal-choices",
+      "name": "Personal choices",
+      "pull_count": 355115,
+      "nothing_count": 1612831,
+      "total_votes": 1967946,
+      "pull_share": 0.18044956518115843,
+      "nothing_share": 0.8195504348188416
+    },
+    {
+      "level": 10,
+      "source_id": "mercy",
+      "name": "Mercy",
+      "pull_count": 1316915,
+      "nothing_count": 582708,
+      "total_votes": 1899623,
+      "pull_share": 0.6932507134310334,
+      "nothing_share": 0.3067492865689666
+    },
+    {
+      "level": 11,
+      "source_id": "minor",
+      "name": "Minor Inconvenience",
+      "pull_count": 1555300,
+      "nothing_count": 308517,
+      "total_votes": 1863817,
+      "pull_share": 0.8344703369483163,
+      "nothing_share": 0.16552966305168373
+    },
+    {
+      "level": 12,
+      "source_id": "best-friend",
+      "name": "Best Friend",
+      "pull_count": 1223320,
+      "nothing_count": 595482,
+      "total_votes": 1818802,
+      "pull_share": 0.6725965773074805,
+      "nothing_share": 0.3274034226925196
+    },
+    {
+      "level": 13,
+      "source_id": "glasses",
+      "name": "Can't see",
+      "pull_count": 916470,
+      "nothing_count": 869824,
+      "total_votes": 1786294,
+      "pull_share": 0.5130566412919709,
+      "nothing_share": 0.486943358708029
+    },
+    {
+      "level": 14,
+      "source_id": "cousins",
+      "name": "Cousins",
+      "pull_count": 604752,
+      "nothing_count": 1114396,
+      "total_votes": 1719148,
+      "pull_share": 0.35177425096617626,
+      "nothing_share": 0.6482257490338237
+    },
+    {
+      "level": 15,
+      "source_id": "age",
+      "name": "Age",
+      "pull_count": 413072,
+      "nothing_count": 1259860,
+      "total_votes": 1672932,
+      "pull_share": 0.246914997142741,
+      "nothing_share": 0.753085002857259
+    },
+    {
+      "level": 16,
+      "source_id": "clones",
+      "name": "Clones",
+      "pull_count": 225685,
+      "nothing_count": 1413259,
+      "total_votes": 1638944,
+      "pull_share": 0.13770147119120604,
+      "nothing_share": 0.862298528808794
+    },
+    {
+      "level": 17,
+      "source_id": "mystery",
+      "name": "Mystery Box",
+      "pull_count": 874789,
+      "nothing_count": 724394,
+      "total_votes": 1599183,
+      "pull_share": 0.5470224483376824,
+      "nothing_share": 0.45297755166231757
+    },
+    {
+      "level": 18,
+      "source_id": "robots",
+      "name": "I am Robot",
+      "pull_count": 264765,
+      "nothing_count": 1304936,
+      "total_votes": 1569701,
+      "pull_share": 0.16867225032028393,
+      "nothing_share": 0.8313277496797161
+    },
+    {
+      "level": 19,
+      "source_id": "economic",
+      "name": "Economic Damage",
+      "pull_count": 1214786,
+      "nothing_count": 322487,
+      "total_votes": 1537273,
+      "pull_share": 0.7902213855313923,
+      "nothing_share": 0.2097786144686077
+    },
+    {
+      "level": 20,
+      "source_id": "external",
+      "name": "External costs",
+      "pull_count": 856452,
+      "nothing_count": 653631,
+      "total_votes": 1510083,
+      "pull_share": 0.567155580189963,
+      "nothing_share": 0.4328444198100369
+    },
+    {
+      "level": 21,
+      "source_id": "reincarnation",
+      "name": "Reincarnation",
+      "pull_count": 811254,
+      "nothing_count": 656536,
+      "total_votes": 1467790,
+      "pull_share": 0.5527044059436296,
+      "nothing_share": 0.4472955940563705
+    },
+    {
+      "level": 22,
+      "source_id": "harmless",
+      "name": "Harmless Prank?",
+      "pull_count": 870803,
+      "nothing_count": 570518,
+      "total_votes": 1441321,
+      "pull_share": 0.6041700634348629,
+      "nothing_share": 0.3958299365651371
+    },
+    {
+      "level": 23,
+      "source_id": "citizen",
+      "name": "Citizens",
+      "pull_count": 1089619,
+      "nothing_count": 327843,
+      "total_votes": 1417462,
+      "pull_share": 0.7687112599843946,
+      "nothing_share": 0.23128874001560534
+    },
+    {
+      "level": 24,
+      "source_id": "eternity",
+      "name": "Eternity",
+      "pull_count": 723212,
+      "nothing_count": 678586,
+      "total_votes": 1401798,
+      "pull_share": 0.5159174146346335,
+      "nothing_share": 0.48408258536536647
+    },
+    {
+      "level": 25,
+      "source_id": "enemy",
+      "name": "Enemy",
+      "pull_count": 733848,
+      "nothing_count": 644137,
+      "total_votes": 1377985,
+      "pull_share": 0.5325515154373959,
+      "nothing_share": 0.46744848456260407
+    },
+    {
+      "level": 26,
+      "source_id": "lifespan",
+      "name": "Lifespan",
+      "pull_count": 834183,
+      "nothing_count": 480603,
+      "total_votes": 1314786,
+      "pull_share": 0.6344629468217642,
+      "nothing_share": 0.36553705317823587
+    },
+    {
+      "level": 27,
+      "source_id": "time-machine",
+      "name": "Time Machine",
+      "pull_count": 860758,
+      "nothing_count": 420153,
+      "total_votes": 1280911,
+      "pull_share": 0.6719889203855693,
+      "nothing_share": 0.32801107961443066
+    },
+    {
+      "level": 28,
+      "source_id": "free-will",
+      "name": "Free Will",
+      "pull_count": 777328,
+      "nothing_count": 466039,
+      "total_votes": 1243367,
+      "pull_share": 0.6251798543792783,
+      "nothing_share": 0.3748201456207218
+    }
+  ]
+}

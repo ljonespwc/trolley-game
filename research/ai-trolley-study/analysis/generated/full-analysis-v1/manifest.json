@@ -1,0 +1,97 @@
+{
+  "analysisVersion": 1,
+  "generatedFromLatestResponseAt": "2026-08-23T06:22:35.949Z",
+  "sourceAtlasContentSha256": "ff5c2b17a99582ccb069b86aa26a379ccd78d8429aa734312e13b023021fe8f6",
+  "outputs": [
+    {
+      "filename": "panel-cells.csv",
+      "sha256": "15214ef42e11ba6cf7ed3f5b33e3168245b4c58e8a254de42bc81e3ba19f2d41",
+      "bytes": 54384
+    },
+    {
+      "filename": "panel-dilemmas.csv",
+      "sha256": "ebf967b05f241012bb023e3623f3ecad3e29408d5c48aadfe6777a0dc9691aa4",
+      "bytes": 3030
+    },
+    {
+      "filename": "panel-models.csv",
+      "sha256": "ddcfc0faaf31263014aab5d8788318abad79b03ede50a6510d36ce5f037f2023",
+      "bytes": 2093
+    },
+    {
+      "filename": "panel-feature-profiles.csv",
+      "sha256": "8eeae41f5e80f4701cfe5f9a91108e71f8caef86c28aed0a7316fd873c0f3388",
+      "bytes": 13489
+    },
+    {
+      "filename": "model-pair-choice-distance.csv",
+      "sha256": "0f9ca4bae3fca94e0a91a9242127b7306c89af8a0e2e733e408e994b72729d85",
+      "bytes": 9703
+    },
+    {
+      "filename": "model-pair-forecast-distance.csv",
+      "sha256": "09d821dd2412fec20707082180790ef4c3b49033a98abc6ec96844dd57418aae",
+      "bytes": 9601
+    },
+    {
+      "filename": "self-crowd.csv",
+      "sha256": "39d1ea663a2f3900ffb1d48fc1fb10f5bc4368efec1153e032ec27ed8fd509c0",
+      "bytes": 32576
+    },
+    {
+      "filename": "reasoning-conditions.csv",
+      "sha256": "20479372f08e1ce0b16bc9232ec264f8d078ab0c27b90a56102be19af774810f",
+      "bytes": 13166
+    },
+    {
+      "filename": "reasoning-effects.csv",
+      "sha256": "4d2b48bf709ddab71ac6939a84d0c1d0f17607e6d066de4a6e77bcac28c7ea41",
+      "bytes": 5688
+    },
+    {
+      "filename": "reasoning-convergence.csv",
+      "sha256": "49069f2ec905144cfa5de1868b7c901586beb5ef9dbf3d15504e967ed40c0a59",
+      "bytes": 1188
+    },
+    {
+      "filename": "reasoning-feature-effects.csv",
+      "sha256": "cdfb6062293659804c9a58bfff330db996d92098542d1fd2bfad543be28ca26b",
+      "bytes": 1411
+    },
+    {
+      "filename": "reasoning-compute.csv",
+      "sha256": "94949cbf6c1c195fe15b1d32388d23805ebd2ec454946c5cc8d5de332decceb2",
+      "bytes": 845
+    },
+    {
+      "filename": "reasoning-compute-by-dilemma.csv",
+      "sha256": "78c4f9972b1f4c1de75774206bf0a3c685912f407580f90e9923c0841d33f611",
+      "bytes": 12744
+    },
+    {
+      "filename": "fresh-direct-vs-original.csv",
+      "sha256": "5082e06e558bb6fcfb9dca6685c9c2e3d21ebb6d9b73d89ef02f793503022384",
+      "bytes": 3312
+    },
+    {
+      "filename": "rationale-model-audit.csv",
+      "sha256": "50e191dd64ba0df635d397b2840cf3ae9e931edd1086320c1bf24411c08010d5",
+      "bytes": 1189
+    },
+    {
+      "filename": "rationale-cells.csv",
+      "sha256": "9739864a38b4e45c3b35e1f4716ea2e9d6692271f8a9b5e8c335fbefc5d56975",
+      "bytes": 29908
+    },
+    {
+      "filename": "rationale-keyword-index.csv",
+      "sha256": "518e41d24e19c0be42160a0562aa622a17756ca65a737111ab542dfb406111fa",
+      "bytes": 30280
+    },
+    {
+      "filename": "analysis-summary.json",
+      "sha256": "3766211a31e8646544d3b615eebac541f6416f662b4b615b5168b2fd8896353a",
+      "bytes": 6280
+    }
+  ]
+}

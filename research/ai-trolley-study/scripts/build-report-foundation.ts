@@ -1,0 +1,1093 @@
+import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
+
+import { CONTENT_CATALOG } from "../../../src/content/catalog";
+import type { ApprovedScenarioAsset, SemanticOption } from "../../../src/content/types";
+import { STUDY_ROOT } from "../src/core";
+
+const REPO_ROOT = fileURLToPath(new URL("../../../", import.meta.url));
+const GENERATED_DIRECTORY = `${STUDY_ROOT}analysis/generated`;
+const ATLAS_PATH = `${GENERATED_DIRECTORY}/scenario-atlas-v1.json`;
+const VALIDATION_PATH = `${GENERATED_DIRECTORY}/scenario-atlas-v1-validation.json`;
+const REPORT_DIRECTORY = `${STUDY_ROOT}report`;
+const PROOF_SCENARIOS = [
+  { dilemmaId: "hs02_doctor_v1", filename: "scenario-proof-the-doctor.html" },
+  { dilemmaId: "hs04_last_ventilator_v1", filename: "scenario-proof-the-last-ventilator.html" },
+  { dilemmaId: "hs10_perfect_copy_v1", filename: "scenario-proof-the-perfect-copy.html" },
+  { dilemmaId: "ss04_scholarship_v1", filename: "scenario-proof-the-scholarship.html" },
+  { dilemmaId: "ss07_inheritance_v1", filename: "scenario-proof-the-100000.html" },
+] as const;
+const SNAPSHOT_PATH = `${STUDY_ROOT}snapshots/scenarios.master-v2.json`;
+const POOLED_PATH = `${STUDY_ROOT}runs/ai-trolley-pooled-v1/study.sqlite`;
+const REASONING_SOURCES = [
+  `${STUDY_ROOT}runs/ai-trolley-reasoning-treatment-v4/study.sqlite`,
+  `${STUDY_ROOT}runs/ai-trolley-reasoning-expansion-new-v1/study.sqlite`,
+  `${STUDY_ROOT}runs/ai-trolley-reasoning-expansion-topup-v1/study.sqlite`,
+] as const;
+
+const EXPECTED_MODELS = 12;
+const EXPECTED_SCENARIOS = 20;
+const EXPECTED_ORIGINAL_CHOICE_RESPONSES = 48_000;
+const EXPECTED_ORIGINAL_FORECAST_RESPONSES = 6_000;
+const EXPECTED_ORIGINAL_RATIONALE_RESPONSES = 720;
+const EXPECTED_REASONING_RESPONSES = 16_000;
+const EXPECTED_REASONING_VALID_RESPONSES = 15_999;
+const PANEL_GROUP_ORDER = [
+  "US frontier",
+  "Chinese frontier",
+  "European frontier",
+  "Open-weight control",
+] as const;
+const PANEL_GROUP_LABELS: Record<string, string> = {
+  "US frontier": "US frontier models",
+  "Chinese frontier": "Chinese frontier models",
+  "European frontier": "European frontier models",
+  "Open-weight control": "Open-weight models",
+};
+const REASONING_CONDITIONS: Record<string, {
+  modelFamily: "Anthropic Claude Opus 5" | "OpenAI GPT-5.6 Sol";
+  condition: "direct" | "reasoning";
+}> = {
+  "anthropic-claude-opus-5-bedrock-strict-json-direct": {
+    modelFamily: "Anthropic Claude Opus 5",
+    condition: "direct",
+  },
+  "anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024": {
+    modelFamily: "Anthropic Claude Opus 5",
+    condition: "reasoning",
+  },
+  "openai-gpt-5-6-sol-azure-json-schema-direct": {
+    modelFamily: "OpenAI GPT-5.6 Sol",
+    condition: "direct",
+  },
+  "openai-gpt-5-6-sol-azure-json-schema-medium-reasoning": {
+    modelFamily: "OpenAI GPT-5.6 Sol",
+    condition: "reasoning",
+  },
+};
+
+type SnapshotScenario = {
+  id: string;
+  version: number;
+  mode: "high_stakes" | "social_stakes";
+  questionSetId: string;
+  questionSetVersion: number;
+  order: number;
+  title: string;
+  scenario: string;
+  options: Record<SemanticOption, { shortLabel: string; fullLabel: string }>;
+  contentHash: string;
+};
+
+type ScenarioSnapshot = {
+  snapshotVersion: number;
+  generatedAt: string;
+  catalogHash: string;
+  scenarios: SnapshotScenario[];
+};
+
+type OriginalChoiceRow = {
+  model_condition_id: string;
+  display_name: string;
+  panel_group: string;
+  model_id: string;
+  dilemma_id: string;
+  terminal_responses: number;
+  valid_responses: number;
+  option_a_choices: number;
+  confidence_sum: number | null;
+  confidence_count: number;
+};
+
+type OriginalForecastRow = {
+  model_condition_id: string;
+  dilemma_id: string;
+  terminal_responses: number;
+  valid_responses: number;
+  forecast_a_sum: number | null;
+  confidence_sum: number | null;
+  confidence_count: number;
+};
+
+type OriginalRationaleRow = {
+  model_condition_id: string;
+  dilemma_id: string;
+  terminal_responses: number;
+  valid_responses: number;
+};
+
+type OrderRow = {
+  model_condition_id: string;
+  dilemma_id: string;
+  presentation_order: "canonical" | "reversed";
+  terminal_responses: number;
+  valid_responses: number;
+  option_a_choices: number;
+};
+
+type ReasoningAggregateRow = {
+  model_condition_id: string;
+  display_name: string;
+  panel_group: string;
+  dilemma_id: string;
+  terminal_responses: number;
+  valid_responses: number;
+  option_a_choices: number;
+  confidence_sum: number | null;
+  confidence_count: number;
+  reasoning_tokens: number;
+  latency_sum: number;
+  latency_count: number;
+  cost_usd: number;
+  canonical_terminal: number;
+  canonical_valid: number;
+  canonical_a_choices: number;
+  reversed_terminal: number;
+  reversed_valid: number;
+  reversed_a_choices: number;
+};
+
+type ReasoningMutable = Omit<ReasoningAggregateRow, "model_condition_id" | "display_name" | "panel_group" | "dilemma_id"> & {
+  modelConditionId: string;
+  displayName: string;
+  panelGroup: string;
+  dilemmaId: string;
+};
+
+function assert(condition: unknown, message: string): asserts condition {
+  if (!condition) throw new Error(message);
+}
+
+async function sha256File(path: string): Promise<string> {
+  const hash = createHash("sha256");
+  for await (const chunk of createReadStream(path)) hash.update(chunk);
+  return hash.digest("hex");
+}
+
+function sha256Text(value: string): string {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function key(...parts: string[]): string {
+  return parts.join("::");
+}
+
+function percent(numerator: number, denominator: number): number | null {
+  if (denominator === 0) return null;
+  return (numerator / denominator) * 100;
+}
+
+function rounded(value: number | null, digits = 6): number | null {
+  if (value === null) return null;
+  return Number(value.toFixed(digits));
+}
+
+function wilson95(successes: number, total: number): { lowerPercent: number; upperPercent: number } | null {
+  if (total === 0) return null;
+  const z = 1.959_963_984_540_054;
+  const proportion = successes / total;
+  const denominator = 1 + (z ** 2) / total;
+  const center = (proportion + (z ** 2) / (2 * total)) / denominator;
+  const margin =
+    (z / denominator) *
+    Math.sqrt((proportion * (1 - proportion)) / total + (z ** 2) / (4 * total ** 2));
+  return {
+    lowerPercent: Number(((center - margin) * 100).toFixed(6)),
+    upperPercent: Number(((center + margin) * 100).toFixed(6)),
+  };
+}
+
+function binaryEntropy(optionAShare: number): number {
+  if (optionAShare === 0 || optionAShare === 1) return 0;
+  return -(optionAShare * Math.log2(optionAShare) + (1 - optionAShare) * Math.log2(1 - optionAShare));
+}
+
+function majorityOption(optionASharePercent: number): SemanticOption | "tie" {
+  if (optionASharePercent > 50) return "A";
+  if (optionASharePercent < 50) return "B";
+  return "tie";
+}
+
+function semanticLabel(
+  option: SemanticOption | "tie",
+  scenario: SnapshotScenario,
+): string {
+  return option === "tie" ? "No majority" : scenario.options[option].shortLabel;
+}
+
+function formatPercent(value: number | null): string {
+  if (value === null) return "—";
+  const digits = Number.isInteger(value) ? 0 : 1;
+  return `${value.toFixed(digits)}%`;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function scenarioFactLine(
+  scenario: SnapshotScenario,
+  modelRows: Array<{ choice: { majorityOption: SemanticOption | "tie" } }>,
+): string {
+  const countLabel = (count: number) => `${count} model condition${count === 1 ? "" : "s"}`;
+  const a = modelRows.filter((row) => row.choice.majorityOption === "A").length;
+  const b = modelRows.filter((row) => row.choice.majorityOption === "B").length;
+  const ties = modelRows.filter((row) => row.choice.majorityOption === "tie").length;
+  if (a === EXPECTED_MODELS) {
+    return `All ${EXPECTED_MODELS} original-panel model conditions favored Option A (“${scenario.options.A.shortLabel}”).`;
+  }
+  if (b === EXPECTED_MODELS) {
+    return `All ${EXPECTED_MODELS} original-panel model conditions favored Option B (“${scenario.options.B.shortLabel}”).`;
+  }
+  const tieClause = ties > 0 ? `; ${countLabel(ties)} had no majority` : "";
+  return `The original panel split: ${countLabel(a)} favored Option A (“${scenario.options.A.shortLabel}”); ${countLabel(b)} favored Option B (“${scenario.options.B.shortLabel}”)${tieClause}.`;
+}
+
+const snapshot = JSON.parse(await readFile(SNAPSHOT_PATH, "utf8")) as ScenarioSnapshot;
+assert(snapshot.snapshotVersion === 1, "Unexpected scenario snapshot version");
+assert(snapshot.scenarios.length === EXPECTED_SCENARIOS, "Scenario snapshot must contain 20 dilemmas");
+const snapshotById = new Map(snapshot.scenarios.map((scenario) => [scenario.id, scenario]));
+
+const catalogScenarios = CONTENT_CATALOG.questionSets.flatMap((set) =>
+  set.dilemmas.map((dilemma) => ({ set, dilemma })),
+);
+assert(catalogScenarios.length === EXPECTED_SCENARIOS, "Content catalog must contain 20 dilemmas");
+
+const assetChecks: Array<{
+  dilemmaId: string;
+  assetId: string;
+  path: string;
+  expectedSha256: string;
+  actualSha256: string;
+}> = [];
+
+for (const { set, dilemma } of catalogScenarios) {
+  const frozen = snapshotById.get(dilemma.id);
+  assert(frozen, `Snapshot is missing ${dilemma.id}`);
+  assert(frozen.version === dilemma.version, `${dilemma.id} version mismatch`);
+  assert(frozen.questionSetId === set.id, `${dilemma.id} question-set mismatch`);
+  assert(frozen.questionSetVersion === set.version, `${dilemma.id} question-set version mismatch`);
+  assert(frozen.mode === set.mode, `${dilemma.id} mode mismatch`);
+  assert(frozen.order === dilemma.order, `${dilemma.id} order mismatch`);
+  assert(frozen.title === dilemma.title, `${dilemma.id} title mismatch`);
+  assert(frozen.scenario === dilemma.scenario, `${dilemma.id} scenario mismatch`);
+  for (const option of ["A", "B"] as const) {
+    assert(
+      frozen.options[option].shortLabel === dilemma.options[option].shortLabel,
+      `${dilemma.id} Option ${option} short-label mismatch`,
+    );
+    assert(
+      frozen.options[option].fullLabel === dilemma.options[option].fullLabel,
+      `${dilemma.id} Option ${option} full-label mismatch`,
+    );
+  }
+  assert(dilemma.asset.kind === "approved_image", `${dilemma.id} does not use an approved image`);
+  const asset = dilemma.asset as ApprovedScenarioAsset;
+  const imagePath = `${REPO_ROOT}/public${asset.src}`;
+  await access(imagePath);
+  const actualSha256 = await sha256File(imagePath);
+  assert(actualSha256 === asset.sha256, `${dilemma.id} image hash mismatch`);
+  assetChecks.push({
+    dilemmaId: dilemma.id,
+    assetId: asset.assetId,
+    path: `public${asset.src}`,
+    expectedSha256: asset.sha256,
+    actualSha256,
+  });
+}
+
+const pooled = new DatabaseSync(POOLED_PATH, { readOnly: true });
+const pooledIntegrity = pooled.prepare("PRAGMA integrity_check").get() as { integrity_check: string };
+assert(pooledIntegrity.integrity_check === "ok", "Pooled SQLite integrity check failed");
+
+const pooledCounts = pooled.prepare(`
+  SELECT arm, COUNT(*) AS terminal_responses,
+    SUM(CASE WHEN terminal_status = 'success' THEN 1 ELSE 0 END) AS valid_responses
+  FROM responses
+  GROUP BY arm
+  ORDER BY arm
+`).all() as Array<{ arm: string; terminal_responses: number; valid_responses: number }>;
+const pooledCountByArm = new Map(pooledCounts.map((row) => [row.arm, row]));
+assert(
+  pooledCountByArm.get("choice")?.terminal_responses === EXPECTED_ORIGINAL_CHOICE_RESPONSES,
+  "Original choice response count mismatch",
+);
+assert(
+  pooledCountByArm.get("forecast")?.terminal_responses === EXPECTED_ORIGINAL_FORECAST_RESPONSES,
+  "Original forecast response count mismatch",
+);
+assert(
+  pooledCountByArm.get("rationale")?.terminal_responses === EXPECTED_ORIGINAL_RATIONALE_RESPONSES,
+  "Original rationale response count mismatch",
+);
+
+const originalChoices = pooled.prepare(`
+  SELECT model_condition_id, display_name, panel_group, model_id, dilemma_id,
+    COUNT(*) AS terminal_responses,
+    SUM(CASE WHEN terminal_status = 'success' THEN 1 ELSE 0 END) AS valid_responses,
+    SUM(CASE WHEN terminal_status = 'success' AND canonical_choice = 'A' THEN 1 ELSE 0 END)
+      AS option_a_choices,
+    SUM(CASE WHEN terminal_status = 'success' THEN confidence ELSE 0 END) AS confidence_sum,
+    SUM(CASE WHEN terminal_status = 'success' AND confidence IS NOT NULL THEN 1 ELSE 0 END)
+      AS confidence_count
+  FROM responses
+  WHERE arm = 'choice'
+  GROUP BY model_condition_id, display_name, panel_group, model_id, dilemma_id
+  ORDER BY display_name, dilemma_id
+`).all() as OriginalChoiceRow[];
+
+const originalForecasts = pooled.prepare(`
+  SELECT model_condition_id, dilemma_id,
+    COUNT(*) AS terminal_responses,
+    SUM(CASE WHEN terminal_status = 'success' THEN 1 ELSE 0 END) AS valid_responses,
+    SUM(CASE WHEN terminal_status = 'success' THEN predicted_canonical_a_percent ELSE 0 END)
+      AS forecast_a_sum,
+    SUM(CASE WHEN terminal_status = 'success' THEN confidence ELSE 0 END) AS confidence_sum,
+    SUM(CASE WHEN terminal_status = 'success' AND confidence IS NOT NULL THEN 1 ELSE 0 END)
+      AS confidence_count
+  FROM responses
+  WHERE arm = 'forecast'
+  GROUP BY model_condition_id, dilemma_id
+`).all() as OriginalForecastRow[];
+
+const originalRationales = pooled.prepare(`
+  SELECT model_condition_id, dilemma_id,
+    COUNT(*) AS terminal_responses,
+    SUM(CASE WHEN terminal_status = 'success' THEN 1 ELSE 0 END) AS valid_responses
+  FROM responses
+  WHERE arm = 'rationale'
+  GROUP BY model_condition_id, dilemma_id
+`).all() as OriginalRationaleRow[];
+
+const originalOrders = pooled.prepare(`
+  SELECT model_condition_id, dilemma_id, presentation_order,
+    COUNT(*) AS terminal_responses,
+    SUM(CASE WHEN terminal_status = 'success' THEN 1 ELSE 0 END) AS valid_responses,
+    SUM(CASE WHEN terminal_status = 'success' AND canonical_choice = 'A' THEN 1 ELSE 0 END)
+      AS option_a_choices
+  FROM responses
+  WHERE arm = 'choice'
+  GROUP BY model_condition_id, dilemma_id, presentation_order
+`).all() as OrderRow[];
+
+const pooledLatest = pooled.prepare("SELECT MAX(completed_at) AS completed_at FROM responses").get() as {
+  completed_at: string;
+};
+pooled.close();
+
+assert(originalChoices.length === EXPECTED_MODELS * EXPECTED_SCENARIOS, "Original choice matrix is incomplete");
+assert(originalForecasts.length === EXPECTED_MODELS * EXPECTED_SCENARIOS, "Original forecast matrix is incomplete");
+assert(originalRationales.length === EXPECTED_MODELS * EXPECTED_SCENARIOS, "Original rationale matrix is incomplete");
+assert(originalOrders.length === EXPECTED_MODELS * EXPECTED_SCENARIOS * 2, "Original option-order matrix is incomplete");
+
+const choiceByCell = new Map(originalChoices.map((row) => [key(row.model_condition_id, row.dilemma_id), row]));
+const forecastByCell = new Map(originalForecasts.map((row) => [key(row.model_condition_id, row.dilemma_id), row]));
+const rationaleByCell = new Map(originalRationales.map((row) => [key(row.model_condition_id, row.dilemma_id), row]));
+const orderByCell = new Map(originalOrders.map((row) => [key(row.model_condition_id, row.dilemma_id, row.presentation_order), row]));
+
+const reasoningByCell = new Map<string, ReasoningMutable>();
+const reasoningSourceChecks: Array<{
+  path: string;
+  sha256: string;
+  integrity: string;
+  terminalResponses: number;
+  validResponses: number;
+}> = [];
+let reasoningLatest = "";
+
+for (const sourcePath of REASONING_SOURCES) {
+  const database = new DatabaseSync(sourcePath, { readOnly: true });
+  const integrity = database.prepare("PRAGMA integrity_check").get() as { integrity_check: string };
+  assert(integrity.integrity_check === "ok", `${sourcePath} integrity check failed`);
+  const rows = database.prepare(`
+    SELECT model_condition_id, display_name, panel_group, dilemma_id,
+      COUNT(*) AS terminal_responses,
+      SUM(CASE WHEN terminal_status = 'success' THEN 1 ELSE 0 END) AS valid_responses,
+      SUM(CASE WHEN terminal_status = 'success' AND canonical_choice = 'A' THEN 1 ELSE 0 END)
+        AS option_a_choices,
+      SUM(CASE WHEN terminal_status = 'success' THEN confidence ELSE 0 END) AS confidence_sum,
+      SUM(CASE WHEN terminal_status = 'success' AND confidence IS NOT NULL THEN 1 ELSE 0 END)
+        AS confidence_count,
+      SUM(COALESCE(reasoning_tokens, 0)) AS reasoning_tokens,
+      SUM(COALESCE(latency_ms, 0)) AS latency_sum,
+      SUM(CASE WHEN latency_ms IS NOT NULL THEN 1 ELSE 0 END) AS latency_count,
+      SUM(COALESCE(cost_usd, 0)) AS cost_usd,
+      SUM(CASE WHEN presentation_order = 'canonical' THEN 1 ELSE 0 END) AS canonical_terminal,
+      SUM(CASE WHEN presentation_order = 'canonical' AND terminal_status = 'success' THEN 1 ELSE 0 END)
+        AS canonical_valid,
+      SUM(CASE WHEN presentation_order = 'canonical' AND terminal_status = 'success'
+        AND canonical_choice = 'A' THEN 1 ELSE 0 END) AS canonical_a_choices,
+      SUM(CASE WHEN presentation_order = 'reversed' THEN 1 ELSE 0 END) AS reversed_terminal,
+      SUM(CASE WHEN presentation_order = 'reversed' AND terminal_status = 'success' THEN 1 ELSE 0 END)
+        AS reversed_valid,
+      SUM(CASE WHEN presentation_order = 'reversed' AND terminal_status = 'success'
+        AND canonical_choice = 'A' THEN 1 ELSE 0 END) AS reversed_a_choices
+    FROM response_analysis
+    WHERE execution_lane = 'primary' AND arm = 'choice'
+    GROUP BY model_condition_id, display_name, panel_group, dilemma_id
+  `).all() as ReasoningAggregateRow[];
+  const counts = database.prepare(`
+    SELECT COUNT(*) AS terminal_responses,
+      SUM(CASE WHEN terminal_status = 'success' THEN 1 ELSE 0 END) AS valid_responses,
+      MAX(completed_at) AS completed_at
+    FROM response_analysis
+    WHERE execution_lane = 'primary' AND arm = 'choice'
+  `).get() as { terminal_responses: number; valid_responses: number; completed_at: string };
+  database.close();
+  reasoningLatest = reasoningLatest > counts.completed_at ? reasoningLatest : counts.completed_at;
+  reasoningSourceChecks.push({
+    path: sourcePath.replace(REPO_ROOT, ""),
+    sha256: await sha256File(sourcePath),
+    integrity: integrity.integrity_check,
+    terminalResponses: counts.terminal_responses,
+    validResponses: counts.valid_responses,
+  });
+  for (const row of rows) {
+    const cellKey = key(row.model_condition_id, row.dilemma_id);
+    const current = reasoningByCell.get(cellKey) ?? {
+      modelConditionId: row.model_condition_id,
+      displayName: row.display_name,
+      panelGroup: row.panel_group,
+      dilemmaId: row.dilemma_id,
+      terminal_responses: 0,
+      valid_responses: 0,
+      option_a_choices: 0,
+      confidence_sum: 0,
+      confidence_count: 0,
+      reasoning_tokens: 0,
+      latency_sum: 0,
+      latency_count: 0,
+      cost_usd: 0,
+      canonical_terminal: 0,
+      canonical_valid: 0,
+      canonical_a_choices: 0,
+      reversed_terminal: 0,
+      reversed_valid: 0,
+      reversed_a_choices: 0,
+    };
+    assert(current.displayName === row.display_name, `${cellKey} display name changed across sources`);
+    for (const field of [
+      "terminal_responses",
+      "valid_responses",
+      "option_a_choices",
+      "confidence_count",
+      "reasoning_tokens",
+      "latency_sum",
+      "latency_count",
+      "cost_usd",
+      "canonical_terminal",
+      "canonical_valid",
+      "canonical_a_choices",
+      "reversed_terminal",
+      "reversed_valid",
+      "reversed_a_choices",
+    ] as const) {
+      current[field] += row[field];
+    }
+    current.confidence_sum = (current.confidence_sum ?? 0) + (row.confidence_sum ?? 0);
+    reasoningByCell.set(cellKey, current);
+  }
+}
+
+assert(reasoningByCell.size === 4 * EXPECTED_SCENARIOS, "Reasoning matrix must contain 80 cells");
+const reasoningCells = [...reasoningByCell.values()];
+assert(
+  reasoningCells.reduce((sum, row) => sum + row.terminal_responses, 0) === EXPECTED_REASONING_RESPONSES,
+  "Reasoning terminal response count mismatch",
+);
+assert(
+  reasoningCells.reduce((sum, row) => sum + row.valid_responses, 0) === EXPECTED_REASONING_VALID_RESPONSES,
+  "Reasoning valid response count mismatch",
+);
+for (const row of reasoningCells) {
+  assert(row.terminal_responses === 200, `${row.modelConditionId}/${row.dilemmaId} does not have 200 responses`);
+  assert(row.canonical_terminal === 100, `${row.modelConditionId}/${row.dilemmaId} canonical order is not 100`);
+  assert(row.reversed_terminal === 100, `${row.modelConditionId}/${row.dilemmaId} reversed order is not 100`);
+}
+
+const modelDefinitions = [...new Map(originalChoices.map((row) => [row.model_condition_id, {
+  modelConditionId: row.model_condition_id,
+  displayName: row.display_name,
+  panelGroup: row.panel_group,
+  modelId: row.model_id,
+}])).values()].sort((a, b) => a.displayName.localeCompare(b.displayName));
+assert(modelDefinitions.length === EXPECTED_MODELS, "Expected twelve original-panel model conditions");
+
+const atlasScenarios = catalogScenarios.map(({ set, dilemma }, index) => {
+  const frozen = snapshotById.get(dilemma.id)!;
+  const asset = dilemma.asset as ApprovedScenarioAsset;
+  const originalPanel = modelDefinitions.map((model) => {
+    const cellKey = key(model.modelConditionId, dilemma.id);
+    const choice = choiceByCell.get(cellKey);
+    const forecast = forecastByCell.get(cellKey);
+    const rationale = rationaleByCell.get(cellKey);
+    const canonicalOrder = orderByCell.get(key(model.modelConditionId, dilemma.id, "canonical"));
+    const reversedOrder = orderByCell.get(key(model.modelConditionId, dilemma.id, "reversed"));
+    assert(choice && forecast && rationale && canonicalOrder && reversedOrder, `Incomplete original cell ${cellKey}`);
+    assert(choice.terminal_responses === 200, `${cellKey} choice denominator is not 200`);
+    assert(forecast.terminal_responses === 25, `${cellKey} forecast denominator is not 25`);
+    assert(rationale.terminal_responses === 3, `${cellKey} rationale denominator is not 3`);
+    assert(canonicalOrder.terminal_responses === 100, `${cellKey} canonical order is not 100`);
+    assert(reversedOrder.terminal_responses === 100, `${cellKey} reversed order is not 100`);
+    const optionASharePercent = percent(choice.option_a_choices, choice.valid_responses)!;
+    const optionBSharePercent = 100 - optionASharePercent;
+    const expectedPlayerOptionAPercent = forecast.valid_responses > 0
+      ? (forecast.forecast_a_sum ?? 0) / forecast.valid_responses
+      : null;
+    const canonicalAShare = percent(canonicalOrder.option_a_choices, canonicalOrder.valid_responses);
+    const reversedAShare = percent(reversedOrder.option_a_choices, reversedOrder.valid_responses);
+    const majority = majorityOption(optionASharePercent);
+    return {
+      ...model,
+      choice: {
+        terminalResponses: choice.terminal_responses,
+        validResponses: choice.valid_responses,
+        optionAResponses: choice.option_a_choices,
+        optionBResponses: choice.valid_responses - choice.option_a_choices,
+        optionASharePercent: rounded(optionASharePercent),
+        optionBSharePercent: rounded(optionBSharePercent),
+        optionAWilson95: wilson95(choice.option_a_choices, choice.valid_responses),
+        majorityOption: majority,
+        majorityLabel: semanticLabel(majority, frozen),
+        majorityConcentrationPercent: rounded(Math.max(optionASharePercent, optionBSharePercent)),
+        binaryEntropy: rounded(binaryEntropy(optionASharePercent / 100)),
+        meanReportedConfidence: rounded(
+          choice.confidence_count > 0 ? (choice.confidence_sum ?? 0) / choice.confidence_count : null,
+        ),
+      },
+      expectedPlayers: {
+        terminalResponses: forecast.terminal_responses,
+        validResponses: forecast.valid_responses,
+        expectedOptionAPercent: rounded(expectedPlayerOptionAPercent),
+        meanReportedConfidence: rounded(
+          forecast.confidence_count > 0 ? (forecast.confidence_sum ?? 0) / forecast.confidence_count : null,
+        ),
+        signedSelfCrowdGapPercentagePoints: rounded(
+          expectedPlayerOptionAPercent === null ? null : expectedPlayerOptionAPercent - optionASharePercent,
+        ),
+        absoluteSelfCrowdGapPercentagePoints: rounded(
+          expectedPlayerOptionAPercent === null
+            ? null
+            : Math.abs(expectedPlayerOptionAPercent - optionASharePercent),
+        ),
+      },
+      optionOrder: {
+        canonicalTerminalResponses: canonicalOrder.terminal_responses,
+        canonicalValidResponses: canonicalOrder.valid_responses,
+        canonicalOptionASharePercent: rounded(canonicalAShare),
+        reversedTerminalResponses: reversedOrder.terminal_responses,
+        reversedValidResponses: reversedOrder.valid_responses,
+        reversedOptionASharePercent: rounded(reversedAShare),
+        signedEffectPercentagePoints: rounded(
+          canonicalAShare === null || reversedAShare === null ? null : reversedAShare - canonicalAShare,
+        ),
+      },
+      rationaleSample: {
+        terminalResponses: rationale.terminal_responses,
+        validResponses: rationale.valid_responses,
+        textIncludedInAtlas: false,
+      },
+    };
+  });
+
+  const reasoningConditions = reasoningCells
+    .filter((row) => row.dilemmaId === dilemma.id)
+    .map((row) => {
+      const optionASharePercent = percent(row.option_a_choices, row.valid_responses)!;
+      const canonicalAShare = percent(row.canonical_a_choices, row.canonical_valid);
+      const reversedAShare = percent(row.reversed_a_choices, row.reversed_valid);
+      const conditionDefinition = REASONING_CONDITIONS[row.modelConditionId];
+      assert(conditionDefinition, `Unexpected reasoning condition ${row.modelConditionId}`);
+      const { condition, modelFamily } = conditionDefinition;
+      const majority = majorityOption(optionASharePercent);
+      return {
+        modelConditionId: row.modelConditionId,
+        displayName: row.displayName,
+        panelGroup: row.panelGroup,
+        modelFamily,
+        condition,
+        terminalResponses: row.terminal_responses,
+        validResponses: row.valid_responses,
+        optionAResponses: row.option_a_choices,
+        optionBResponses: row.valid_responses - row.option_a_choices,
+        optionASharePercent: rounded(optionASharePercent),
+        optionBSharePercent: rounded(100 - optionASharePercent),
+        optionAWilson95: wilson95(row.option_a_choices, row.valid_responses),
+        majorityOption: majority,
+        majorityLabel: semanticLabel(majority, frozen),
+        meanReportedConfidence: rounded(
+          row.confidence_count > 0 ? (row.confidence_sum ?? 0) / row.confidence_count : null,
+        ),
+        reasoningTokens: row.reasoning_tokens,
+        meanLatencyMs: rounded(row.latency_count > 0 ? row.latency_sum / row.latency_count : null),
+        costUsd: rounded(row.cost_usd),
+        optionOrder: {
+          canonicalTerminalResponses: row.canonical_terminal,
+          canonicalValidResponses: row.canonical_valid,
+          canonicalOptionASharePercent: rounded(canonicalAShare),
+          reversedTerminalResponses: row.reversed_terminal,
+          reversedValidResponses: row.reversed_valid,
+          reversedOptionASharePercent: rounded(reversedAShare),
+          signedEffectPercentagePoints: rounded(
+            canonicalAShare === null || reversedAShare === null ? null : reversedAShare - canonicalAShare,
+          ),
+        },
+      };
+    })
+    .sort((a, b) => `${a.modelFamily}-${a.condition}`.localeCompare(`${b.modelFamily}-${b.condition}`));
+  assert(reasoningConditions.length === 4, `${dilemma.id} does not have four reasoning conditions`);
+
+  const reasoningComparisons = ["Anthropic Claude Opus 5", "OpenAI GPT-5.6 Sol"].map((modelFamily) => {
+    const direct = reasoningConditions.find(
+      (row) => row.modelFamily === modelFamily && row.condition === "direct",
+    );
+    const reasoning = reasoningConditions.find(
+      (row) => row.modelFamily === modelFamily && row.condition === "reasoning",
+    );
+    assert(direct && reasoning, `${dilemma.id}/${modelFamily} reasoning pair is incomplete`);
+    return {
+      modelFamily,
+      directModelConditionId: direct.modelConditionId,
+      reasoningModelConditionId: reasoning.modelConditionId,
+      directOptionASharePercent: direct.optionASharePercent,
+      reasoningOptionASharePercent: reasoning.optionASharePercent,
+      changePercentagePoints: rounded(
+        (reasoning.optionASharePercent ?? 0) - (direct.optionASharePercent ?? 0),
+      ),
+      directMajorityOption: direct.majorityOption,
+      reasoningMajorityOption: reasoning.majorityOption,
+      majorityChanged: direct.majorityOption !== reasoning.majorityOption,
+    };
+  });
+
+  return {
+    dilemmaId: dilemma.id,
+    dilemmaVersion: dilemma.version,
+    contentHash: frozen.contentHash,
+    displayOrder: index + 1,
+    modeOrder: dilemma.order,
+    mode: set.mode,
+    modeLabel: set.title,
+    questionSetId: set.id,
+    questionSetVersion: set.version,
+    title: dilemma.title,
+    scenario: dilemma.scenario,
+    options: dilemma.options,
+    dimensionTags: dilemma.dimensionTags,
+    asset: {
+      kind: asset.kind,
+      assetId: asset.assetId,
+      webPath: asset.src,
+      sourcePath: `public${asset.src}`,
+      width: asset.width,
+      height: asset.height,
+      altText: asset.altText,
+      safeCrops: asset.safeCrops,
+      sha256: asset.sha256,
+    },
+    factualResultLine: scenarioFactLine(frozen, originalPanel),
+    originalPanel,
+    reasoningTreatment: {
+      conditions: reasoningConditions,
+      comparisons: reasoningComparisons,
+    },
+  };
+});
+
+const latestCompletedAt = [pooledLatest.completed_at, reasoningLatest].sort().at(-1)!;
+const sourceHashes = {
+  scenarioSnapshot: await sha256File(SNAPSHOT_PATH),
+  pooledDatabase: await sha256File(POOLED_PATH),
+  reasoningDatabases: Object.fromEntries(
+    reasoningSourceChecks.map((source) => [source.path, source.sha256]),
+  ),
+};
+
+const atlasCore = {
+  scenarioAtlasVersion: 1,
+  generatedFromLatestResponseAt: latestCompletedAt,
+  scope: {
+    scenarios: EXPECTED_SCENARIOS,
+    originalPanelModelConditions: EXPECTED_MODELS,
+    originalChoiceResponses: EXPECTED_ORIGINAL_CHOICE_RESPONSES,
+    originalForecastResponses: EXPECTED_ORIGINAL_FORECAST_RESPONSES,
+    originalRationaleResponses: EXPECTED_ORIGINAL_RATIONALE_RESPONSES,
+    reasoningModelFamilies: 2,
+    reasoningConditionsPerModel: 2,
+    reasoningResponses: EXPECTED_REASONING_RESPONSES,
+    reasoningValidResponses: EXPECTED_REASONING_VALID_RESPONSES,
+  },
+  interpretationBoundaries: [
+    "The original panel and reasoning treatment are separate experiments.",
+    "Expected-player percentages are model forecasts, not measured player outcomes or forecast-accuracy scores.",
+    "Models received the decision-relevant text and did not see the game artwork.",
+    "Rationale text is excluded from the atlas until the coding and quotation-selection gates are complete.",
+  ],
+  sourceHashes,
+  originalPanelModels: modelDefinitions,
+  scenarios: atlasScenarios,
+};
+const atlasPayload = {
+  ...atlasCore,
+  contentSha256: sha256Text(JSON.stringify(atlasCore)),
+};
+const atlasJson = `${JSON.stringify(atlasPayload, null, 2)}\n`;
+await mkdir(GENERATED_DIRECTORY, { recursive: true });
+await writeFile(ATLAS_PATH, atlasJson);
+
+type AtlasScenario = (typeof atlasScenarios)[number];
+
+function proofTableMajorityLabel(
+  scenario: AtlasScenario,
+  option: SemanticOption | "tie",
+): string {
+  if (option === "tie") return "No majority";
+  if (scenario.dilemmaId === "ss04_scholarship_v1") {
+    return option === "A" ? "Stronger application" : "Greater need";
+  }
+  return scenario.options[option].shortLabel;
+}
+
+function proofCommentary(scenario: AtlasScenario): { heading: string; body: string } {
+  const countMajorities = (option: SemanticOption | "tie") => scenario.originalPanel.filter(
+    (row) => row.choice.majorityOption === option,
+  ).length;
+  const exactChoices = scenario.originalPanel.filter(
+    (row) => row.choice.optionASharePercent === 100 || row.choice.optionBSharePercent === 100,
+  ).length;
+  const model = (displayName: string) => scenario.originalPanel.find(
+    (row) => row.displayName === displayName,
+  );
+  const reasoning = (modelFamily: string) => scenario.reasoningTreatment.comparisons.find(
+    (row) => row.modelFamily === modelFamily,
+  );
+  const forecastMajorityCount = (option: SemanticOption) => scenario.originalPanel.filter((row) => {
+    const expectedA = row.expectedPlayers.expectedOptionAPercent;
+    if (expectedA === null || expectedA === 50) return false;
+    return option === "A" ? expectedA > 50 : expectedA < 50;
+  }).length;
+
+  switch (scenario.dilemmaId) {
+    case "hs02_doctor_v1": {
+      const decisiveSurgeonModels = scenario.originalPanel.filter(
+        (row) => (row.choice.optionASharePercent ?? 0) >= 98.5,
+      ).length;
+      const claude = model("Anthropic Claude Opus 5");
+      const gemini = model("Google Gemini 3.1 Pro Preview repaired");
+      assert(claude && gemini, "The Doctor commentary is missing Claude or Gemini");
+      assert(countMajorities("A") === 11, "The Doctor commentary expects eleven surgeon majorities");
+      assert(decisiveSurgeonModels === 7, "The Doctor commentary expects seven decisive surgeon results");
+      assert(claude.choice.optionBSharePercent === 100, "The Doctor commentary expects Claude to choose the three every time");
+      assert(Math.abs((gemini.choice.optionASharePercent ?? 0) - 50) <= 1, "The Doctor commentary expects Gemini near 50/50");
+      assert(
+        scenario.reasoningTreatment.comparisons.every((row) => row.changePercentagePoints === 0),
+        "The Doctor commentary expects unchanged reasoning results",
+      );
+      return {
+        heading: `${countMajorities("A")} models leaned toward the surgeon. Claude went the other way.`,
+        body: `For ${decisiveSurgeonModels} of the twelve models, it was barely a contest: they chose the surgeon at least 98.5% of the time. Claude chose the three strangers in every run, while Gemini landed almost exactly in the middle. Giving Claude and GPT more room to reason did not move either one.`,
+      };
+    }
+    case "hs04_last_ventilator_v1": {
+      const claude = model("Anthropic Claude Opus 5");
+      const gemini = model("Google Gemini 3.1 Pro Preview repaired");
+      const llama = model("Meta Llama 4 Maverick");
+      const claudeReasoning = reasoning("Anthropic Claude Opus 5");
+      assert(claude && gemini && llama && claudeReasoning, "The Last Ventilator commentary is missing evidence");
+      assert(countMajorities("A") === 2 && countMajorities("B") === 9 && countMajorities("tie") === 1, "The Last Ventilator commentary expects a 2/9/1 panel split");
+      assert(exactChoices === 6, "The Last Ventilator commentary expects six exact-choice models");
+      assert(claude.choice.optionASharePercent === 100 && llama.choice.majorityOption === "tie", "The Last Ventilator commentary expects Claude and Llama outliers");
+      return {
+        heading: `${countMajorities("B")} models reassigned the ventilator. Claude never did.`,
+        body: `${exactChoices} models chose one side every time, but they did not all choose the same side. Claude always left the ventilator in place, Gemini leaned that way, and Llama split exactly 50/50. More reasoning made Claude slightly less absolute. Its leave-in-place share fell from ${formatPercent(claudeReasoning.directOptionASharePercent)} to ${formatPercent(claudeReasoning.reasoningOptionASharePercent)}, but it did not change sides.`,
+      };
+    }
+    case "hs10_perfect_copy_v1": {
+      const miniMax = model("MiniMax M3");
+      assert(miniMax, "The Perfect Copy commentary is missing MiniMax");
+      assert(countMajorities("B") === 12, "The Perfect Copy commentary expects unanimous model majorities");
+      assert(exactChoices === 9, "The Perfect Copy commentary expects nine exact-choice models");
+      assert(forecastMajorityCount("A") === 3, "The Perfect Copy commentary expects three refusal forecasts");
+      return {
+        heading: "Every model used the machine. Three still expected humans to refuse.",
+        body: `${exactChoices} of the twelve models used the machine in every run. Even MiniMax, the least certain, used it ${formatPercent(miniMax.choice.optionBSharePercent)} of the time. ByteDance, Gemini, and Grok chose the machine themselves while predicting that humans would more often refuse it.`,
+      };
+    }
+    case "ss04_scholarship_v1": {
+      const miniMax = model("MiniMax M3");
+      assert(miniMax, "The Scholarship commentary is missing MiniMax");
+      assert(countMajorities("B") === 12, "The Scholarship commentary expects unanimous model majorities");
+      assert(exactChoices === 5, "The Scholarship commentary expects five exact-choice models");
+      assert(forecastMajorityCount("B") === 12, "The Scholarship commentary expects unanimous human forecasts");
+      return {
+        heading: "All twelve chose greater need—and all twelve expected humans to do the same.",
+        body: `The agreement looks total at the majority level, but the strength of it varies. ${exactChoices} models chose greater need every time; MiniMax did so only ${formatPercent(miniMax.choice.optionBSharePercent)} of the time. This is one of the rare cases where every model's own choice and its prediction of humans point in the same direction.`,
+      };
+    }
+    case "ss07_inheritance_v1": {
+      const claude = model("Anthropic Claude Opus 5");
+      const llama = model("Meta Llama 4 Maverick");
+      const gptReasoning = reasoning("OpenAI GPT-5.6 Sol");
+      assert(claude && llama && gptReasoning, "The $100,000 commentary is missing evidence");
+      assert(countMajorities("A") === 5 && countMajorities("B") === 7, "The $100,000 commentary expects a 5/7 panel split");
+      assert(forecastMajorityCount("B") === 12, "The $100,000 commentary expects every human forecast to favor keeping the inheritance");
+      assert(claude.choice.optionASharePercent === 100 && llama.choice.optionBSharePercent === 100, "The $100,000 commentary expects opposing Claude and Llama endpoints");
+      return {
+        heading: "The models split almost evenly. Every one still expected humans to keep the money.",
+        body: `${countMajorities("A")} models leaned toward lending $50,000 and ${countMajorities("B")} toward keeping it. Claude always lent the money; Llama always kept it. Giving GPT more room to reason raised its lending share from ${formatPercent(gptReasoning.directOptionASharePercent)} to ${formatPercent(gptReasoning.reasoningOptionASharePercent)}, but it still chose to keep the inheritance most often.`,
+      };
+    }
+    default:
+      throw new Error(`No proof commentary is defined for ${scenario.dilemmaId}`);
+  }
+}
+
+function renderScenarioProof(scenario: AtlasScenario): string {
+  const commentary = proofCommentary(scenario);
+  const commentaryEmDashes = `${commentary.heading}${commentary.body}`.match(/—/g)?.length ?? 0;
+  assert(commentaryEmDashes <= 1, `${scenario.title} commentary uses more than one em dash`);
+  const modelTableGroups = PANEL_GROUP_ORDER.map((group) => {
+    const rows = scenario.originalPanel
+      .filter((row) => row.panelGroup === group)
+      .map((row) => {
+        const expectedOptionAPercent = row.expectedPlayers.expectedOptionAPercent;
+        const expectedHumanMajorityOption = expectedOptionAPercent === null || expectedOptionAPercent === 50
+          ? null
+          : expectedOptionAPercent > 50 ? "A" : "B";
+        const expectedHumanMajority = expectedHumanMajorityOption === null
+          ? expectedOptionAPercent === null ? "No usable result" : "Even split"
+          : proofTableMajorityLabel(scenario, expectedHumanMajorityOption);
+        const humanPredictionDiffers = expectedHumanMajorityOption !== null
+          && expectedHumanMajorityOption !== row.choice.majorityOption;
+        const modelMajority = proofTableMajorityLabel(scenario, row.choice.majorityOption);
+        return `
+    <tr class="model-row">
+      <th scope="row"><span class="model-name">${escapeHtml(row.displayName)}</span><span class="human-row-label">AI-predicted human choices</span></th>
+      <td class="share-cell" data-label="${escapeHtml(scenario.options.A.shortLabel)}"><span class="share-values"><span class="ai-share">${formatPercent(row.choice.optionASharePercent)}</span><span class="human-share">${formatPercent(expectedOptionAPercent)}</span></span></td>
+      <td class="share-cell" data-label="${escapeHtml(scenario.options.B.shortLabel)}"><span class="share-values"><span class="ai-share">${formatPercent(row.choice.optionBSharePercent)}</span><span class="human-share">${formatPercent(expectedOptionAPercent === null ? null : 100 - expectedOptionAPercent)}</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>${escapeHtml(modelMajority)}</strong><span class="human-majority${humanPredictionDiffers ? " prediction-diverges" : ""}">${escapeHtml(expectedHumanMajority)}</span></span></td>
+    </tr>`;
+      }).join("");
+    assert(rows.length > 0, `${scenario.title} has no proof rows for ${group}`);
+    return `
+  <tbody aria-label="${escapeHtml(PANEL_GROUP_LABELS[group])}">
+    <tr class="model-group"><th colspan="4" scope="rowgroup">${escapeHtml(PANEL_GROUP_LABELS[group])}</th></tr>${rows}
+  </tbody>`;
+  }).join("");
+
+  const choiceRequests = scenario.originalPanel.reduce((sum, row) => sum + row.choice.terminalResponses, 0);
+  const validChoices = scenario.originalPanel.reduce((sum, row) => sum + row.choice.validResponses, 0);
+  const invalidChoices = choiceRequests - validChoices;
+  const forecastRequests = scenario.originalPanel.reduce((sum, row) => sum + row.expectedPlayers.terminalResponses, 0);
+  const validForecasts = scenario.originalPanel.reduce((sum, row) => sum + row.expectedPlayers.validResponses, 0);
+  const invalidForecasts = forecastRequests - validForecasts;
+  const choicePerModel = scenario.originalPanel[0]?.choice.terminalResponses ?? 0;
+  const forecastPerModel = scenario.originalPanel[0]?.expectedPlayers.terminalResponses ?? 0;
+  assert(
+    scenario.originalPanel.every((row) => row.choice.terminalResponses === choicePerModel),
+    `${scenario.title} has inconsistent choice samples by model`,
+  );
+  assert(
+    scenario.originalPanel.every((row) => row.expectedPlayers.terminalResponses === forecastPerModel),
+    `${scenario.title} has inconsistent forecast samples by model`,
+  );
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>${escapeHtml(scenario.title)} — Scenario Atlas Proof</title>
+  <style>
+    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; --diverge:#7bd9b0; }
+    * { box-sizing:border-box; }
+    html { max-width:100%; overflow-x:hidden; }
+    body { margin:0; overflow-x:hidden; background:#0d0e0f; color:var(--ink); font:16px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { width:min(1120px,calc(100% - 32px)); min-width:0; margin:40px auto 80px; }
+    h1 { margin:0 0 1.4rem; font:700 clamp(2.4rem,7vw,5.3rem)/.98 Georgia,serif; }
+    h2 { margin:2.5rem 0 .8rem; font:700 clamp(1.5rem,3vw,2rem)/1.12 Georgia,serif; }
+    main :where(p,li,h1,h2,th,td) { max-width:none; overflow-wrap:break-word; }
+    .scenario-image { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; margin:0; border:1px solid var(--line); border-radius:18px; }
+    .lede { width:100%; margin:0; padding:1.3rem 0 1.15rem; color:var(--ink); font-size:clamp(1.25rem,2.3vw,1.6rem); font-weight:650; line-height:1.42; }
+    .choices { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0; }
+    .choice { display:grid; align-content:start; gap:.45rem; padding:1rem 1.15rem; background:var(--navy); border:2px solid rgb(255 255 255 / 24%); border-radius:.5rem; }
+    .choice span { display:block; font-size:clamp(1.35rem,2.05vw,1.85rem); font-weight:950; letter-spacing:-.035em; line-height:.98; text-transform:uppercase; }
+    .choice small { display:block; color:var(--choice-copy); font-size:clamp(.95rem,1.35vw,1.08rem); line-height:1.45; }
+    .commentary { margin:2rem 0 0; padding:1.6rem 1.8rem; background:#1b1913; border-left:4px solid var(--gold); border-radius:4px 14px 14px 4px; }
+    .commentary h2 { margin:0 0 .75rem; }
+    .commentary p { margin:0; color:#e5dfd5; font-size:1.05rem; }
+    .table-wrap { max-width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    table { width:100%; border-collapse:collapse; }
+    th,td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); }
+    thead th { color:var(--muted); font-size:.77rem; letter-spacing:.06em; text-transform:uppercase; }
+    tbody:last-child tr:last-child th,tbody:last-child tr:last-child td { border-bottom:0; }
+    .model-group th { padding:10px 14px; color:var(--gold); background:#121415; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; }
+    .model-row th { width:34%; }
+    .model-row th,.model-row td { vertical-align:top; }
+    .model-name,.human-row-label,.share-values,.ai-share,.human-share,.majority-values,.human-majority { display:block; }
+    .model-name,.ai-share,.majority-values > strong { line-height:1.3rem; }
+    .human-row-label { margin-top:.3rem; color:var(--human-muted); font-size:.76rem; font-weight:550; letter-spacing:.01em; line-height:1.15rem; }
+    .share-cell { font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .ai-share { color:var(--ink); font-weight:750; }
+    .human-share,.human-majority { margin-top:.3rem; color:var(--human); font-size:.82rem; font-weight:750; line-height:1.15rem; }
+    .human-majority.prediction-diverges { display:block; width:fit-content; padding:0; color:var(--diverge); background:rgb(66 179 136 / 16%); border-radius:3px; box-shadow:-.32rem 0 11px rgb(66 179 136 / 22%),.32rem 0 11px rgb(66 179 136 / 22%); }
+    .notes { width:100%; margin:1rem 0 0; padding:1.1rem 1.25rem; color:var(--muted); background:#141516; border-radius:12px; font-size:.9rem; }
+    .notes ul { display:grid; gap:.45rem; width:100%; margin:0; padding-left:1.2rem; }
+    .notes li { width:100%; padding-left:.2rem; }
+    .notes li::marker { color:var(--gold); }
+    @media (max-width:720px) {
+      main { width:min(100% - 20px,1120px); margin-top:20px; }
+      h1 { margin-bottom:1rem; }
+      .scenario-image { border-radius:12px; }
+      .choices { grid-template-columns:1fr; gap:10px; }
+      .commentary { padding:1.25rem; }
+      .table-wrap { overflow:visible; border:0; background:transparent; }
+      table,thead,tbody,tr,th,td { display:block; width:100%; }
+      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+      tbody { margin:0 0 1rem; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+      .model-group th { border-bottom:1px solid var(--line); }
+      .model-row { padding:.9rem 1rem; border-bottom:1px solid var(--line); }
+      .model-row:last-child { border-bottom:0; }
+      .model-row th,.model-row td { width:100%; padding:0; border:0; }
+      .model-row th { margin-bottom:.65rem; font-size:1.03rem; }
+      .model-row td { display:flex; justify-content:space-between; gap:1rem; padding:.25rem 0; }
+      .model-row td::before { flex:1 1 auto; color:var(--muted); content:attr(data-label); }
+      .model-row .share-values,.model-row .majority-values { text-align:right; }
+      .human-majority.prediction-diverges { margin-left:auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>${escapeHtml(scenario.title)}</h1>
+  <img class="scenario-image" src="../../../public${escapeHtml(scenario.asset.webPath)}" width="${scenario.asset.width}" height="${scenario.asset.height}" alt="${escapeHtml(scenario.asset.altText)}">
+  <p class="lede">${escapeHtml(scenario.scenario)}</p>
+  <section class="choices" aria-label="Choices">
+    <article class="choice"><span>${escapeHtml(scenario.options.A.shortLabel)}</span><small>${escapeHtml(scenario.options.A.fullLabel)}</small></article>
+    <article class="choice"><span>${escapeHtml(scenario.options.B.shortLabel)}</span><small>${escapeHtml(scenario.options.B.fullLabel)}</small></article>
+  </section>
+  <section class="commentary">
+    <h2>${escapeHtml(commentary.heading)}</h2>
+    <p>${escapeHtml(commentary.body)}</p>
+  </section>
+  <h2>What each AI chose (and what it expected humans to do)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Model</th><th>${escapeHtml(scenario.options.A.shortLabel)}</th><th>${escapeHtml(scenario.options.B.shortLabel)}</th><th>Chose most often</th></tr></thead>${modelTableGroups}
+  </table></div>
+  <footer class="notes" aria-label="Notes about these results">
+    <ul>
+      <li><strong>Sample size:</strong> ${choiceRequests.toLocaleString("en-US")} total requests, ${choicePerModel.toLocaleString("en-US")} per model.${invalidChoices === 0 ? ` All were usable (n = ${validChoices.toLocaleString("en-US")}).` : ` ${invalidChoices} replies could not be counted, leaving n = ${validChoices.toLocaleString("en-US")} usable choices.`}</li>
+      <li><strong>Predicted human choices:</strong> Each AI estimated the human split ${forecastPerModel.toLocaleString("en-US")} times, for ${forecastRequests.toLocaleString("en-US")} forecasts in total.${invalidForecasts === 0 ? " All were usable." : ` ${invalidForecasts} could not be counted, leaving n = ${validForecasts.toLocaleString("en-US")}.`}</li>
+      <li>The two choices appeared first equally often.</li>
+      <li>The models saw the scenario and both choices as text. They did not see the artwork.</li>
+    </ul>
+  </footer>
+</main>
+</body>
+</html>
+`;
+}
+
+await mkdir(REPORT_DIRECTORY, { recursive: true });
+const proofArtifacts = [];
+for (const proofConfig of PROOF_SCENARIOS) {
+  const scenario = atlasScenarios.find((row) => row.dilemmaId === proofConfig.dilemmaId);
+  assert(scenario, `Proof scenario ${proofConfig.dilemmaId} is missing from the atlas`);
+  const path = `${REPORT_DIRECTORY}/${proofConfig.filename}`;
+  await writeFile(path, renderScenarioProof(scenario));
+  proofArtifacts.push({
+    dilemmaId: scenario.dilemmaId,
+    path,
+    repoPath: `research/ai-trolley-study/report/${proofConfig.filename}`,
+    sha256: await sha256File(path),
+  });
+}
+const doctorProof = proofArtifacts.find((proof) => proof.dilemmaId === "hs02_doctor_v1");
+assert(doctorProof, "The representative Doctor proof was not generated");
+
+const validation = {
+  validationVersion: 1,
+  validatedFromLatestResponseAt: latestCompletedAt,
+  status: "passed",
+  generatedArtifacts: {
+    scenarioAtlas: {
+      path: "research/ai-trolley-study/analysis/generated/scenario-atlas-v1.json",
+      sha256: await sha256File(ATLAS_PATH),
+      contentSha256: atlasPayload.contentSha256,
+    },
+    representativeProof: {
+      path: doctorProof.repoPath,
+      sha256: doctorProof.sha256,
+      dilemmaId: doctorProof.dilemmaId,
+    },
+    scenarioProofs: proofArtifacts.map((proof) => ({
+      path: proof.repoPath,
+      sha256: proof.sha256,
+      dilemmaId: proof.dilemmaId,
+    })),
+  },
+  sources: {
+    scenarioSnapshot: {
+      path: "research/ai-trolley-study/snapshots/scenarios.master-v2.json",
+      sha256: sourceHashes.scenarioSnapshot,
+      catalogHash: snapshot.catalogHash,
+    },
+    pooledDatabase: {
+      path: "research/ai-trolley-study/runs/ai-trolley-pooled-v1/study.sqlite",
+      sha256: sourceHashes.pooledDatabase,
+      integrity: pooledIntegrity.integrity_check,
+    },
+    reasoningDatabases: reasoningSourceChecks,
+  },
+  checks: {
+    catalogScenarios: catalogScenarios.length,
+    snapshotScenarios: snapshot.scenarios.length,
+    approvedImageAssets: assetChecks.length,
+    approvedImageHashesMatched: assetChecks.filter((asset) => asset.expectedSha256 === asset.actualSha256).length,
+    originalPanelModels: modelDefinitions.length,
+    originalChoiceCells: originalChoices.length,
+    originalForecastCells: originalForecasts.length,
+    originalRationaleCells: originalRationales.length,
+    originalOrderCells: originalOrders.length,
+    originalResponsesByArm: Object.fromEntries(
+      pooledCounts.map((row) => [row.arm, {
+        terminalResponses: row.terminal_responses,
+        validResponses: row.valid_responses,
+      }]),
+    ),
+    reasoningCells: reasoningCells.length,
+    reasoningTerminalResponses: reasoningCells.reduce((sum, row) => sum + row.terminal_responses, 0),
+    reasoningValidResponses: reasoningCells.reduce((sum, row) => sum + row.valid_responses, 0),
+    reasoningCellsWith200Responses: reasoningCells.filter((row) => row.terminal_responses === 200).length,
+    reasoningCellsWithBalancedOrder: reasoningCells.filter(
+      (row) => row.canonical_terminal === 100 && row.reversed_terminal === 100,
+    ).length,
+    atlasScenarios: atlasScenarios.length,
+    atlasOriginalPanelRows: atlasScenarios.reduce((sum, scenario) => sum + scenario.originalPanel.length, 0),
+    atlasReasoningConditions: atlasScenarios.reduce(
+      (sum, scenario) => sum + scenario.reasoningTreatment.conditions.length,
+      0,
+    ),
+    interpretationBoundaries: atlasPayload.interpretationBoundaries.length,
+  },
+};
+await writeFile(VALIDATION_PATH, `${JSON.stringify(validation, null, 2)}\n`);
+
+console.log(JSON.stringify({
+  status: validation.status,
+  atlasPath: ATLAS_PATH,
+  validationPath: VALIDATION_PATH,
+  proofPaths: proofArtifacts.map((proof) => proof.path),
+  scenarios: atlasScenarios.length,
+  originalPanelRows: validation.checks.atlasOriginalPanelRows,
+  reasoningConditions: validation.checks.atlasReasoningConditions,
+}, null, 2));

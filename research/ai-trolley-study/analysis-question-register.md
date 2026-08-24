@@ -537,3 +537,7 @@ The Trolley Game results.
 
 **Required guardrail:** K13 can identify a pattern consistent with exposure but
 cannot establish training-data contamination.
+
+The predeclared estimands, primary and historical benchmark roles, robustness
+rules, and reporting sequence for K01–K13 are defined in
+`analysis/neal-fun-analysis-plan.md` before the model run.

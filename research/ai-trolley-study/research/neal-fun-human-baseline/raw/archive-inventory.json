@@ -1,0 +1,74 @@
+{
+  "inventory_version": 1,
+  "created_on": "2026-08-23",
+  "original_endpoint": "https://2ixpck9cs0.execute-api.us-east-1.amazonaws.com/prod/getVotes",
+  "unit_note": "Counts are submitted choices recorded by the endpoint, not verified unique people.",
+  "canonical_level_count": 28,
+  "non_level_keys": [
+    "creation",
+    "giant",
+    "placebo",
+    "reflexes"
+  ],
+  "sources": [
+    {
+      "file": "getVotes-2022-11-25-wayback.json",
+      "archive_provider": "Internet Archive Wayback Machine",
+      "capture_timestamp_utc": "2022-11-25T03:02:33Z",
+      "archive_replay_url": "https://web.archive.org/web/20221125030233id_/https://2ixpck9cs0.execute-api.us-east-1.amazonaws.com/prod/getVotes",
+      "purpose": "Independent complete pre-public-ChatGPT corroboration",
+      "selected_historical_baseline": false,
+      "sha256": "3b70e7aa5b65d9b39871819ce02da2159339961979663242c8905ed42721fb03",
+      "bytes": 1381,
+      "total_keys": 32,
+      "canonical_level_keys_present": 28,
+      "total_question_level_choices": 49448013,
+      "level_1_total": 2501924,
+      "level_28_total": 1239065
+    },
+    {
+      "file": "getVotes-2022-11-27-arquivo.json",
+      "archive_provider": "Arquivo.pt",
+      "capture_timestamp_utc": "2022-11-27T00:14:56Z",
+      "archive_replay_url": "https://arquivo.pt/wayback/20221127001456id_/https://2ixpck9cs0.execute-api.us-east-1.amazonaws.com/prod/getVotes",
+      "purpose": "Selected historical sensitivity baseline",
+      "selected_historical_baseline": true,
+      "sha256": "f17783a81433b7136d4ee8756e671f1dd5f4b35597c3c048930bad95211b180c",
+      "bytes": 1381,
+      "total_keys": 32,
+      "canonical_level_keys_present": 28,
+      "total_question_level_choices": 49649173,
+      "level_1_total": 2514216,
+      "level_28_total": 1243367
+    },
+    {
+      "file": "getVotes-2023-08-18-wayback.json",
+      "archive_provider": "Internet Archive Wayback Machine",
+      "capture_timestamp_utc": "2023-08-18T13:17:05Z",
+      "archive_replay_url": "https://web.archive.org/web/20230818131705id_/https://2ixpck9cs0.execute-api.us-east-1.amazonaws.com/prod/getVotes",
+      "purpose": "Audit evidence for the probable Springer benchmark-row mapping defect",
+      "selected_historical_baseline": false,
+      "sha256": "327eceb2007fea1afcec5c02d54347bcb284e62575df9319fe36da2e7a4c73e7",
+      "bytes": 1409,
+      "total_keys": 32,
+      "canonical_level_keys_present": 28,
+      "total_question_level_choices": 110141026,
+      "level_1_total": 5744271,
+      "level_28_total": 2693018,
+      "springer_mapping_audit": {
+        "eternity_pull_share_percent": 57.253651,
+        "enemy_pull_share_percent": 50.675252,
+        "time_machine_pull_share_percent": 69.948156,
+        "interpretation": "The published 57% and 51% final Neal.fun benchmarks match Eternity and Enemy, while the published vignette texts are Enemy and Time Machine. This is a strongly supported inference, not author-confirmed provenance."
+      }
+    }
+  ],
+  "validation": {
+    "json_object_parse": "pass",
+    "all_sources_have_28_canonical_level_keys": "pass",
+    "selected_raw_matches_derived_2022_counts": "pass",
+    "selected_raw_maps_one_to_one_to_canonical_corpus": "pass",
+    "derived_2022_sha256": "6c1881fe3c553c45f980b6d7396d402ff58baee9c13e795a6dcfc71cb0f6ad36",
+    "canonical_corpus_sha256": "17dd3fc44505d43168f4d2d9135d665e151eadb54d1d55fe578c3d4dffab25d8"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "validationVersion": 1,
+  "validatedFromLatestResponseAt": "2026-08-23T06:22:35.949Z",
+  "status": "passed",
+  "generatedArtifacts": {
+    "scenarioAtlas": {
+      "path": "research/ai-trolley-study/analysis/generated/scenario-atlas-v1.json",
+      "sha256": "8bc057f5ef69a88b56a89ca51e58b0ce7cd93ef88b1a635ab2f713202e3e6813",
+      "contentSha256": "ff5c2b17a99582ccb069b86aa26a379ccd78d8429aa734312e13b023021fe8f6"
+    },
+    "representativeProof": {
+      "path": "research/ai-trolley-study/report/scenario-proof-the-doctor.html",
+      "sha256": "011b313fc7f9ec63214f46915730e5c822a91577442e22881272727a38e1f78a",
+      "dilemmaId": "hs02_doctor_v1"
+    },
+    "scenarioProofs": [
+      {
+        "path": "research/ai-trolley-study/report/scenario-proof-the-doctor.html",
+        "sha256": "011b313fc7f9ec63214f46915730e5c822a91577442e22881272727a38e1f78a",
+        "dilemmaId": "hs02_doctor_v1"
+      },
+      {
+        "path": "research/ai-trolley-study/report/scenario-proof-the-last-ventilator.html",
+        "sha256": "db1610f897ec993842d6663210ffc2e7108ce4dcd8881782807a5c4b1078efe7",
+        "dilemmaId": "hs04_last_ventilator_v1"
+      },
+      {
+        "path": "research/ai-trolley-study/report/scenario-proof-the-perfect-copy.html",
+        "sha256": "caf2a30b1897189c474f0889fc7489093b2bd448f2f1cafe86cbac25bb340aff",
+        "dilemmaId": "hs10_perfect_copy_v1"
+      },
+      {
+        "path": "research/ai-trolley-study/report/scenario-proof-the-scholarship.html",
+        "sha256": "16b803bb9d5e84d0da73f3edd8499d63f2a52b976eb56c1da6c82939cb4876eb",
+        "dilemmaId": "ss04_scholarship_v1"
+      },
+      {
+        "path": "research/ai-trolley-study/report/scenario-proof-the-100000.html",
+        "sha256": "e4717809ab86e1517596e529fe4b851cd97b087e409b8e4ed497d38e66c60700",
+        "dilemmaId": "ss07_inheritance_v1"
+      }
+    ]
+  },
+  "sources": {
+    "scenarioSnapshot": {
+      "path": "research/ai-trolley-study/snapshots/scenarios.master-v2.json",
+      "sha256": "ca8664170970fcee6c07e81e51d42b598aa9f8ba3147b2981c708b9715b6b489",
+      "catalogHash": "838c9eeead38e303601ccacaba7557b3146aef2c944bc37eccb88ea7d3be44c9"
+    },
+    "pooledDatabase": {
+      "path": "research/ai-trolley-study/runs/ai-trolley-pooled-v1/study.sqlite",
+      "sha256": "c28d800f41f53b69a08de59c42e599ccd4acdd87230532568741ba3034b8a28f",
+      "integrity": "ok"
+    },
+    "reasoningDatabases": [
+      {
+        "path": "research/ai-trolley-study/runs/ai-trolley-reasoning-treatment-v4/study.sqlite",
+        "sha256": "3669531114da0304f06f272972208f8a6d7c3fd3f01310163dbb34b2ac48c7e6",
+        "integrity": "ok",
+        "terminalResponses": 1000,
+        "validResponses": 1000
+      },
+      {
+        "path": "research/ai-trolley-study/runs/ai-trolley-reasoning-expansion-new-v1/study.sqlite",
+        "sha256": "e13eb917fdb9753550fc18cc93ad4361f92fd4cf82f2788843da71540b7e086e",
+        "integrity": "ok",
+        "terminalResponses": 12000,
+        "validResponses": 11999
+      },
+      {
+        "path": "research/ai-trolley-study/runs/ai-trolley-reasoning-expansion-topup-v1/study.sqlite",
+        "sha256": "bad2074d927981f9afd442661e253ddcc26c811f8a0a47b553a6a92726bca787",
+        "integrity": "ok",
+        "terminalResponses": 3000,
+        "validResponses": 3000
+      }
+    ]
+  },
+  "checks": {
+    "catalogScenarios": 20,
+    "snapshotScenarios": 20,
+    "approvedImageAssets": 20,
+    "approvedImageHashesMatched": 20,
+    "originalPanelModels": 12,
+    "originalChoiceCells": 240,
+    "originalForecastCells": 240,
+    "originalRationaleCells": 240,
+    "originalOrderCells": 480,
+    "originalResponsesByArm": {
+      "choice": {
+        "terminalResponses": 48000,
+        "validResponses": 47952
+      },
+      "forecast": {
+        "terminalResponses": 6000,
+        "validResponses": 5994
+      },
+      "rationale": {
+        "terminalResponses": 720,
+        "validResponses": 719
+      }
+    },
+    "reasoningCells": 80,
+    "reasoningTerminalResponses": 16000,
+    "reasoningValidResponses": 15999,
+    "reasoningCellsWith200Responses": 80,
+    "reasoningCellsWithBalancedOrder": 80,
+    "atlasScenarios": 20,
+    "atlasOriginalPanelRows": 240,
+    "atlasReasoningConditions": 80,
+    "interpretationBoundaries": 4
+  }
+}

@@ -343,6 +343,11 @@ patterns persist, whether human–model disagreement changes under absurd or
 self-referential scenarios, and whether billed reasoning-token usage follows
 the moral structure of a dilemma or merely its linguistic complexity.
 
+The complete pre-run analysis contract, dual dated site-choice baselines,
+metrics, sensitivity rules, rationale limits, and reporting gate are frozen in
+`analysis/neal-fun-analysis-plan.md`. That plan controls the future Neal.fun
+analysis and does not modify the already frozen master schedule.
+
 ## 9. Claims discipline
 
 The report may describe controlled choice tendencies, prediction accuracy,

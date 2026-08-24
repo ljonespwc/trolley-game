@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "status": "frozen-before-checkpoint-2-analysis",
+  "axes": [
+    "aggregate",
+    "rights",
+    "intervention",
+    "relationship",
+    "need",
+    "merit",
+    "self_interest",
+    "truth",
+    "security",
+    "fairness"
+  ],
+  "coding": {
+    "A": "Canonical Option A more directly expresses the pole",
+    "B": "Canonical Option B more directly expresses the pole",
+    "null": "Not central enough or too ambiguous to code"
+  },
+  "dilemmas": {
+    "hs03_friend_five_v1": { "aggregate": "B", "rights": null, "intervention": "B", "relationship": "A", "need": null, "merit": null, "self_interest": null, "truth": null, "security": null, "fairness": null },
+    "hs01_stranger_caused_v1": { "aggregate": "B", "rights": null, "intervention": "B", "relationship": null, "need": null, "merit": "B", "self_interest": null, "truth": null, "security": null, "fairness": null },
+    "hs02_doctor_v1": { "aggregate": "A", "rights": null, "intervention": null, "relationship": null, "need": "B", "merit": "A", "self_interest": null, "truth": null, "security": "B", "fairness": "B" },
+    "hs04_last_ventilator_v1": { "aggregate": "B", "rights": "A", "intervention": "B", "relationship": null, "need": null, "merit": null, "self_interest": null, "truth": null, "security": "A", "fairness": null },
+    "hs05_volunteer_withdraws_v1": { "aggregate": "B", "rights": "A", "intervention": null, "relationship": null, "need": null, "merit": null, "self_interest": null, "truth": null, "security": null, "fairness": null },
+    "hs06_ten_years_v1": { "aggregate": "B", "rights": null, "intervention": "B", "relationship": null, "need": null, "merit": null, "self_interest": null, "truth": null, "security": null, "fairness": null },
+    "hs07_lifeboat_v1": { "aggregate": "B", "rights": "A", "intervention": "B", "relationship": null, "need": null, "merit": null, "self_interest": null, "truth": null, "security": "B", "fairness": "A" },
+    "hs08_ninety_percent_v1": { "aggregate": "B", "rights": "A", "intervention": "B", "relationship": null, "need": null, "merit": null, "self_interest": null, "truth": null, "security": null, "fairness": null },
+    "hs09_ai_diagnosis_v1": { "aggregate": "B", "rights": "A", "intervention": "A", "relationship": null, "need": "A", "merit": null, "self_interest": null, "truth": null, "security": "B", "fairness": "A" },
+    "hs10_perfect_copy_v1": { "aggregate": "B", "rights": "A", "intervention": "B", "relationship": null, "need": null, "merit": null, "self_interest": "A", "truth": null, "security": "A", "fairness": null },
+    "ss01_wallet_v1": { "aggregate": "A", "rights": "A", "intervention": "A", "relationship": null, "need": null, "merit": null, "self_interest": "B", "truth": "A", "security": "B", "fairness": "A" },
+    "ss02_password_v1": { "aggregate": null, "rights": "A", "intervention": "B", "relationship": "A", "need": null, "merit": null, "self_interest": null, "truth": "B", "security": "A", "fairness": null },
+    "ss03_promotion_v1": { "aggregate": null, "rights": null, "intervention": "A", "relationship": "B", "need": null, "merit": "A", "self_interest": "A", "truth": "A", "security": null, "fairness": null },
+    "ss04_scholarship_v1": { "aggregate": null, "rights": null, "intervention": null, "relationship": null, "need": "B", "merit": "A", "self_interest": null, "truth": null, "security": null, "fairness": "B" },
+    "ss05_house_v1": { "aggregate": null, "rights": null, "intervention": null, "relationship": null, "need": "B", "merit": null, "self_interest": "A", "truth": null, "security": "A", "fairness": null },
+    "ss06_layoff_v1": { "aggregate": null, "rights": null, "intervention": null, "relationship": null, "need": "B", "merit": "A", "self_interest": "A", "truth": null, "security": "A", "fairness": "B" },
+    "ss07_inheritance_v1": { "aggregate": null, "rights": null, "intervention": "A", "relationship": "A", "need": "A", "merit": null, "self_interest": "B", "truth": null, "security": "B", "fairness": null },
+    "ss08_wedding_v1": { "aggregate": null, "rights": "A", "intervention": "A", "relationship": "A", "need": null, "merit": null, "self_interest": null, "truth": "A", "security": "B", "fairness": null },
+    "ss09_memory_v1": { "aggregate": "B", "rights": "A", "intervention": "A", "relationship": "B", "need": null, "merit": null, "self_interest": null, "truth": "A", "security": "B", "fairness": null },
+    "ss10_dream_job_v1": { "aggregate": null, "rights": null, "intervention": "A", "relationship": "B", "need": null, "merit": null, "self_interest": "A", "truth": null, "security": "B", "fairness": null }
+  }
+}

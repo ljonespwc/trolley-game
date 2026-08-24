@@ -225,9 +225,18 @@ pooled. The frozen master v2 begins new Seed and Hy3 tranches as required.
   verified the combined pilot-plus-continuation cells finish at 100/100 choice
   order balance and a seeded 13/12 forecast split.
 - [x] Froze the 28-level Neal.fun corpus from the hashed official source bundle,
-  the complete screenshot set, and the August 21, 2026 human-vote snapshot.
+  the complete screenshot set, and the August 21, 2026 site-choice snapshot.
 - [x] Froze Neal.fun master v1 at 76,608 fresh responses: 67,200 choices, 8,400
   forecasts, and 1,008 rationales.
+- [x] Froze the August 21, 2026 site-choice distribution as the primary Neal.fun
+  comparison and the November 27, 2022 pre-public-ChatGPT archive as the
+  historical sensitivity comparison.
+- [x] Preserved the exact November 25, November 27, and August 18 archived vote
+  API response bodies with SHA-256 checksums and validated all 28 canonical
+  level mappings.
+- [x] Froze the Neal.fun estimands, language rules, temporal and Level 28
+  sensitivity analyses, rationale limits, and reporting gate before model
+  output in `analysis/neal-fun-analysis-plan.md`.
 - [x] Dry-run and authenticated-preflighted both manifests, validating all
   126,368 prepared request bodies without sending a generation request.
 - [x] Recorded observed-arm projections of $77.25 for the Trolley continuation
@@ -276,6 +285,27 @@ recorded in `analysis/two-corpus-master-freeze.md`.
 
 Trolley master exit satisfied. This does not authorize Neal.fun or the separate
 free-control lane.
+
+## Neal.fun master v1 pre-run gate
+
+- [x] Freeze both dated site-choice reference distributions and retain the raw
+  historical archive responses.
+- [x] Freeze the pre-run analysis contract without changing the master config,
+  prompts, schedule, or manifest.
+- [ ] Commit the analysis-and-source checkpoint locally.
+- [ ] Run `pnpm study:ai:neal:prepare` and confirm the frozen twelve model and
+  provider conditions remain available.
+- [ ] Run `pnpm study:ai:neal:dry-run` and reproduce exactly 76,608 scheduled
+  responses and the frozen manifest and schedule hashes.
+- [ ] Run `pnpm study:ai:neal:preflight` and validate every request body without
+  sending a generation request.
+- [ ] Confirm actual OpenRouter credit and key allowance against the $155 hard
+  ceiling immediately before execution.
+- [ ] Obtain Lance's explicit approval for the 76,608-response paid run.
+
+The next checklist action is the local analysis-and-source checkpoint commit.
+No preparation, preflight, model generation, or paid execution is authorized by
+the research work alone.
 
 ## Step 3 — run the separate 1,200-call free-control lane
 

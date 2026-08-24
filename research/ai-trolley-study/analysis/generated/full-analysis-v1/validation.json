@@ -1,0 +1,61 @@
+{
+  "validationVersion": 1,
+  "validatedFromLatestResponseAt": "2026-08-23T06:22:35.949Z",
+  "status": "passed",
+  "checks": {
+    "generatedOutputsHashVerified": 18,
+    "generatedCsvRowCountsVerified": 17,
+    "pooledDatabaseIntegrity": "ok",
+    "reasoningDatabaseIntegrity": [
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "pooledCounts": [
+      {
+        "arm": "choice",
+        "terminal": 48000,
+        "valid": 47952
+      },
+      {
+        "arm": "forecast",
+        "terminal": 6000,
+        "valid": 5994
+      },
+      {
+        "arm": "rationale",
+        "terminal": 720,
+        "valid": 719
+      }
+    ],
+    "reasoningCounts": {
+      "terminal": 16000,
+      "valid": 15999
+    },
+    "directSqlReconciliations": {
+      "selfCrowd": {
+        "cells": 240,
+        "mean_gap": 30.959153947102145,
+        "cells_25": 161,
+        "choice_extremity": 40.07613926404883,
+        "forecast_extremity": 13.247701388888888,
+        "choice_more_extreme": 221
+      },
+      "optionOrder": {
+        "mean_effect": 10.326452945543519,
+        "cells_10": 60,
+        "cells_25": 33,
+        "cells_100": 3
+      },
+      "reasoningCostUsd": 47.263155
+    },
+    "atlasRecalculations": {
+      "panelCells": 240,
+      "exactUnanimousCells": 124,
+      "reasoningComparisons": 40,
+      "reasoningMajorityReversals": 1
+    },
+    "joins": "All 20 dilemmas x 12 panel models, 20 dilemmas x 4 reasoning conditions, and 20 dilemmas x 12 rationale-model cells present.",
+    "sensitivity": "Family weighting and leave-one-model-out majority sensitivity are included in panel-dilemmas.csv; option-order and fresh-direct comparisons are included separately."
+  }
+}

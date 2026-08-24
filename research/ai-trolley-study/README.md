@@ -249,6 +249,41 @@ The first report is intentionally AI-only. Human forecast accuracy,
 model-player divergence, and consensus inversions remain deferred until the
 authentic sample threshold is met.
 
+## Report-production foundation
+
+Generate and validate the twenty-scenario report atlas without changing any
+frozen study evidence:
+
+```sh
+pnpm study:ai:report:foundation
+```
+
+The command opens the pooled original-panel warehouse and the three frozen
+reasoning-treatment tranches read-only. It reconciles all twenty canonical
+scenario definitions and approved image hashes, then writes:
+
+- `analysis/generated/scenario-atlas-v1.json`;
+- `analysis/generated/scenario-atlas-v1-validation.json`; and
+- `report/scenario-proof-the-doctor.html`.
+
+The analysis workflow, question ownership, codebooks, generated-output
+contract, and Checkpoint 1 evidence are recorded in `report-production-plan.md`,
+`analysis-question-register.md`, and the `analysis/` planning artifacts. The
+scenario proof is a data-and-structure checkpoint, not the final report design.
+
+Run and independently validate the Checkpoint 2 quantitative modules and
+Checkpoint 3 rationale audit with:
+
+```sh
+pnpm study:ai:report:analyze
+pnpm study:ai:report:validate
+```
+
+The generated evidence is in `analysis/generated/full-analysis-v1/`; the
+human-readable checkpoint syntheses and unranked candidate finding cards are in
+`analysis/`. These commands are read-only with respect to frozen study sources
+and make no model or production calls.
+
 ## Safety behavior
 
 - Dry-run is the default non-spending path.

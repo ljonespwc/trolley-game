@@ -1,0 +1,5 @@
+model_condition_id,display_name,terminal_responses,valid_responses,reasoning_token_reporting_responses,aggregate_reasoning_tokens,mean_reasoning_tokens_all_responses,median_reasoning_tokens_reporting_responses,mean_latency_ms,median_latency_ms,p95_latency_ms,total_cost_usd
+anthropic-claude-opus-5-bedrock-strict-json-direct,Anthropic Claude Opus 5 - direct,4000,4000,0,0,0,0,1148.291,1015,2162,9.771
+anthropic-claude-opus-5-bedrock-strict-json-reasoning-1024,"Anthropic Claude Opus 5 - 1,024-token reasoning",4000,3999,1891,357964,89.491,110,1151.245,1018,2187.15,18.720125
+openai-gpt-5-6-sol-azure-json-schema-direct,OpenAI GPT-5.6 Sol - direct,4000,4000,0,0,0,0,486.3385,364,1121.4,7.559
+openai-gpt-5-6-sol-azure-json-schema-medium-reasoning,OpenAI GPT-5.6 Sol - medium reasoning,4000,4000,2867,116067,29.01675,34,502.329,367,1445.1,11.21303

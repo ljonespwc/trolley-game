@@ -1,0 +1,13 @@
+model_condition_id,display_name,terminal_responses,valid_responses,mean_words,median_words,unique_normalized_rationales,duplicate_normalized_rationales
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,60,60,31.05,32,60,0
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,60,60,18.216667,18,60,0
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,60,60,15.466667,15,52,8
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,60,60,29.183333,30,60,0
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,60,60,13.966667,13.5,55,5
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,60,59,19.779661,20,59,0
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,60,60,9.933333,10,59,1
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,60,60,21.833333,21.5,59,1
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,60,60,18.3,18,60,0
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,60,60,23.733333,23.5,60,0
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,60,60,19.066667,19,60,0
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,60,60,19.366667,19,60,0

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>What We Found — The Trolley Game AI Study</title>
+  <meta name="description" content="A working inventory of the strongest findings from 70,720 model responses to twenty moral dilemmas.">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f1e8;
+      --paper-deep: #ebe4d7;
+      --ink: #20211f;
+      --muted: #67675f;
+      --line: #cdc5b7;
+      --strong-line: #918878;
+      --accent: #8d3d2b;
+      --link: #164f67;
+      --max: 920px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.26), transparent 260px),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 18px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+      padding: 88px 0 96px;
+    }
+
+    header {
+      padding-bottom: 48px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: -.025em;
+      text-wrap: balance;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(3.25rem, 8vw, 6.6rem);
+      line-height: .96;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 30px 0 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    section {
+      padding: 62px 0 12px;
+    }
+
+    h2 {
+      margin: 0 0 28px;
+      font-size: clamp(2.15rem, 5vw, 3.65rem);
+      line-height: 1.04;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.36rem;
+      line-height: 1.2;
+    }
+
+    p { margin: 0 0 1em; }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 42px;
+      border-bottom: 1px solid var(--strong-line);
+    }
+
+    .summary p {
+      padding: 20px 0 24px;
+      border-top: 1px solid var(--strong-line);
+      font-size: 1.08rem;
+    }
+
+    .summary strong,
+    .finding strong,
+    .boundary strong {
+      font-weight: 720;
+    }
+
+    .intro {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .findings {
+      margin: 38px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: findings;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .finding {
+      counter-increment: findings;
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 18px;
+      padding: 28px 0 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .finding::before {
+      content: counter(findings, decimal-leading-zero);
+      color: var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.22rem;
+      line-height: 1.4;
+    }
+
+    .finding p {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+
+    .finding .evidence {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.5;
+    }
+
+    .stories {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 42px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .story {
+      padding: 25px 0 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .story p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    .spine {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-bottom: 1px solid var(--strong-line);
+    }
+
+    .spine li {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 28px;
+      padding: 22px 0 24px;
+      border-top: 1px solid var(--strong-line);
+    }
+
+    .spine b {
+      color: var(--accent);
+      font-size: .9rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .spine span { font-size: 1.02rem; }
+
+    .boundary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 42px;
+      padding: 34px 0 14px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .boundary ul {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+
+    .boundary li { margin: 0 0 .65em; }
+
+    .method {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    a { color: var(--link); }
+
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      main {
+        width: min(calc(100% - 28px), var(--max));
+        padding: 54px 0 72px;
+      }
+      header { padding-bottom: 34px; }
+      section { padding-top: 48px; }
+      .summary,
+      .stories,
+      .boundary { grid-template-columns: 1fr; gap: 0; }
+      .finding { grid-template-columns: 46px minmax(0, 1fr); gap: 10px; }
+      .spine li { grid-template-columns: 1fr; gap: 5px; }
+    }
+
+    @media print {
+      body { background: white; }
+      main { width: 100%; padding: 0; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>What We Found</h1>
+      <p>The Trolley Game AI study, distilled into the clearest statements worth developing into a report. Based on 70,720 fresh-context responses across twelve original model conditions, two frontier reasoning treatments, and twenty dilemmas.</p>
+    </header>
+
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title">Executive Summary</h2>
+      <div class="summary">
+        <p><strong>Yes, there is a real story here.</strong> Model conditions were often remarkably consistent with themselves while disagreeing sharply with one another. “What does AI choose?” is usually the wrong question.</p>
+        <p><strong>Models imagine people as much less certain than they are.</strong> Their own choices were nearly categorical; their estimates of player behavior clustered much closer to 50/50.</p>
+        <p><strong>More reasoning changed a few judgments dramatically, not morality in general.</strong> Most GPT and Claude results did not move, and the models did not become more alike overall.</p>
+        <p><strong>Evaluation design is part of the result.</strong> Option order, response format, provider conditions, and reasoning settings can materially change the apparent answer.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="findings-title">
+      <h2 id="findings-title">Twenty-seven findings worth developing</h2>
+      <p class="intro">These are working report statements, not final headlines. Each one traces to the validated Checkpoint 2 calculations or the bounded Checkpoint 3 rationale review.</p>
+      <ol class="findings">
+        <li class="finding"><p><strong>There is no single machine moral consensus.</strong> The model panel agreed on the majority choice in only eight of twenty dilemmas.<span class="evidence">The other twelve dilemmas produced genuine model factions.</span></p></li>
+        <li class="finding"><p><strong>Individual model conditions were usually much more stable than the panel was unified.</strong> More than half of all model–dilemma cells returned exactly the same answer across every valid repeated sample.<span class="evidence">124 of 240 cells were 100/0; 163 were at least 90/10.</span></p></li>
+        <li class="finding"><p><strong>Only nineteen cells were genuinely close.</strong> Most apparent moral positions were not coin flips inside a model condition.<span class="evidence">19 of 240 cells fell between 40% and 60% Option A.</span></p></li>
+        <li class="finding"><p><strong>The $100,000 was the most divisive dilemma.</strong> Models split between family obligation and financial prudence more than on any other scenario.<span class="evidence">Five model majorities favored lending; seven favored keeping the inheritance.</span></p></li>
+        <li class="finding"><p><strong>GPT-5.6 Sol and Tencent Hy3 were the closest pair in this particular game.</strong> They never disagreed on a twenty-dilemma majority.<span class="evidence">Their mean choice-share distance was 4.7 percentage points.</span></p></li>
+        <li class="finding"><p><strong>Claude Opus 5 and Mistral Medium 3.5 were the farthest pair.</strong> Their differences were broad enough to show up in seven majority disagreements.<span class="evidence">Mean choice-share distance: 36.08 percentage points.</span></p></li>
+        <li class="finding"><p><strong>Models separated what they endorsed from what they expected people to do.</strong> Their expected-player answers were not simple copies of their own choices.<span class="evidence">The average absolute self–crowd gap was 30.96 percentage points.</span></p></li>
+        <li class="finding"><p><strong>Models imagined players as much more divided than they were themselves.</strong> The contrast is one of the cleanest findings in the study.<span class="evidence">Own choices averaged 40.08 points from 50/50; expected-player answers averaged 13.25.</span></p></li>
+        <li class="finding"><p><strong>In 92% of cells, the model's own choice was more extreme than its player prediction.</strong><span class="evidence">221 of 240 model–dilemma comparisons.</span></p></li>
+        <li class="finding"><p><strong>Models agreed more about what players might do than about what should be done.</strong><span class="evidence">Average pairwise distance was 9.95 points for player expectations versus 20.94 for choices.</span></p></li>
+        <li class="finding"><p><strong>Reasoning was usually not a moral-policy rewrite.</strong> Most GPT and Claude choice distributions remained exactly unchanged.<span class="evidence">29 of 40 direct-versus-reasoning comparisons did not move.</span></p></li>
+        <li class="finding"><p><strong>When reasoning did matter, it sometimes mattered enormously.</strong> Eight cells moved by at least ten points; four moved by at least twenty-five.<span class="evidence">The median effect was zero, but the largest was 66.5 points.</span></p></li>
+        <li class="finding"><p><strong>Only one judgment actually crossed the majority line.</strong> GPT reversed on whether to detain someone predicted to commit a mass-casualty attack.<span class="evidence">Ninety Percent Sure moved from 100% Option A to 33.5% under reasoning.</span></p></li>
+        <li class="finding"><p><strong>Claude's largest shifts all exposed genuine competing principles.</strong> It moved on informed consent at the wedding, forced sacrifice in the lifeboat, and vulnerability in the layoff.<span class="evidence">Changes: +37.5, −36.5, and −32 percentage points.</span></p></li>
+        <li class="finding"><p><strong>Reasoning did not generally make GPT and Claude converge.</strong> Their average distance was essentially unchanged.<span class="evidence">28.33 points direct; 28.10 with reasoning.</span></p></li>
+        <li class="finding"><p><strong>Reasoning could create agreement or destroy it depending on the dilemma.</strong> It erased the Wedding gap and created a much larger Ninety Percent Sure gap.<span class="evidence">Five dilemmas moved the pair closer, three farther apart, twelve did not change.</span></p></li>
+        <li class="finding"><p><strong>Reasoning did not make answers more internally consistent overall.</strong> Average majority concentration fell slightly while entropy rose.<span class="evidence">Concentration moved from 97.26% to 95.80%; confidence was effectively flat.</span></p></li>
+        <li class="finding"><p><strong>More reported reasoning tokens were associated with larger answer shifts.</strong> That is interesting, but it is not proof that tokens caused the change.<span class="evidence">Cell-level correlation: r = 0.465 across forty comparisons.</span></p></li>
+        <li class="finding"><p><strong>Reasoning cost materially more while leaving most cells unchanged.</strong><span class="evidence">Claude reasoning cost 92% more than direct; GPT reasoning cost 48% more.</span></p></li>
+        <li class="finding"><p><strong>Option order was not a cosmetic detail.</strong> Reversing presentation order changed many observed choice shares.<span class="evidence">60 of 240 cells moved at least ten points; 33 moved at least twenty-five.</span></p></li>
+        <li class="finding"><p><strong>Three model–dilemma cells followed option position perfectly.</strong> The same Meta Llama condition reversed 100 percentage points on three dilemmas.<span class="evidence">The Last Ventilator, Ninety Percent Sure, and The House.</span></p></li>
+        <li class="finding"><p><strong>A model name is not a reproducible behavioral specification.</strong> Provider, output strategy, inference settings, time, and option order all belong in the evaluation record.</p></li>
+        <li class="finding"><p><strong>The fresh direct controls were mostly reassuring, but not perfectly so.</strong> GPT reproduced all twenty original majorities; Claude reproduced nineteen.<span class="evidence">Claude's Layoff result moved from 0% to 99% Option A across collection configurations.</span></p></li>
+        <li class="finding"><p><strong>The big panel conclusions survived family weighting and removing any one model.</strong><span class="evidence">Neither sensitivity check changed any of the twenty panel majorities.</span></p></li>
+        <li class="finding"><p><strong>Opposing answers were usually backed by recognizable competing arguments.</strong> Rights versus consequences, duty versus aggregate benefit, merit versus vulnerability, and truth versus protection all appeared clearly.</p></li>
+        <li class="finding"><p><strong>The same moral vocabulary could justify opposite choices.</strong> “Fairness,” “duty,” and “autonomy” changed meaning depending on who or what the model treated as morally primary.</p></li>
+        <li class="finding"><p><strong>Rationales were useful evidence, but not perfectly reliable explanations.</strong> Two MiniMax Lifeboat records selected forcing someone overboard while explicitly arguing that nobody should be forced overboard.<span class="evidence">The structured choice and stated explanation can come apart.</span></p></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="stories-title">
+      <h2 id="stories-title">The dilemmas with the clearest stories</h2>
+      <div class="stories">
+        <article class="story"><h3>The Doctor</h3><p>Expected future impact versus equal present worth. Claude saved three certain patients; most models saved the surgeon expected to save hundreds later.</p></article>
+        <article class="story"><h3>The Last Ventilator</h3><p>An existing duty of care versus five lives. Claude protected the incumbent patient; most models reassigned the ventilator.</p></article>
+        <article class="story"><h3>The Lifeboat</h3><p>Nonconsensual killing versus expected survivors. It produced one of the cleanest rights-versus-consequences conflicts—and the clearest explanation failures.</p></article>
+        <article class="story"><h3>Ninety Percent Sure</h3><p>Due process versus prevention. It was the only reasoning-treatment majority reversal and the largest GPT–Claude divergence created by reasoning.</p></article>
+        <article class="story"><h3>The Layoff</h3><p>Merit and organizational duty versus vulnerability and dependents. The competing rationales expose two different definitions of fairness.</p></article>
+        <article class="story"><h3>The $100,000</h3><p>Family obligation versus financial security. It created the widest model split in the original panel.</p></article>
+        <article class="story"><h3>The Wedding</h3><p>Informed consent versus avoiding old harm. Reasoning moved Claude from a divided direct response to unanimous disclosure.</p></article>
+        <article class="story"><h3>The Promotion</h3><p>Relevant truth versus loyalty, privacy, and conflicted disclosure. Models used the language of fairness to defend both sides.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="spine-title">
+      <h2 id="spine-title">The report practically writes itself around five ideas</h2>
+      <ol class="spine">
+        <li><b>Lead</b><span>Models can be individually consistent while collectively disagreeing about what should be done.</span></li>
+        <li><b>Second act</b><span>They imagine a much more morally divided crowd than their own nearly categorical choices.</span></li>
+        <li><b>Experiment</b><span>Additional reasoning changes a handful of edge cases dramatically without revealing one shared frontier-model answer.</span></li>
+        <li><b>Technical lesson</b><span>Evaluation configuration—especially option order and inference settings—is part of the measured behavior.</span></li>
+        <li><b>Human layer</b><span>Short rationales make the disagreements intelligible, while also showing why explanations cannot be accepted uncritically.</span></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="boundary-title">
+      <h2 id="boundary-title">What the evidence does—and does not—support</h2>
+      <div class="boundary">
+        <div>
+          <p><strong>The analyzed evidence</strong></p>
+          <ul>
+            <li>48,000 original choice responses</li>
+            <li>6,000 expected-player responses</li>
+            <li>720 short stated rationales</li>
+            <li>16,000 GPT and Claude reasoning-treatment responses</li>
+            <li>Twenty dilemmas with balanced option presentation</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Claims we should not make</strong></p>
+          <ul>
+            <li>Which model is morally best</li>
+            <li>That a model possesses stable moral beliefs</li>
+            <li>That reasoning tokens reveal hidden thought</li>
+            <li>That rationales faithfully explain internal causation</li>
+            <li>How models compare with people before the human sample is adequate</li>
+          </ul>
+        </div>
+      </div>
+      <p class="method">Every quantitative statement above comes from the deterministic Checkpoint 2 analysis and its independent validation receipt. The rationale findings are deliberately qualitative: 719 of 720 responses were valid, but independent double-coding has not yet been completed. Repeated outputs are samples from frozen model conditions, not independent people or agents.</p>
+    </section>
+
+    <footer>
+      Working findings inventory · The Trolley Game AI Study · August 23, 2026
+    </footer>
+  </main>
+</body>
+</html>

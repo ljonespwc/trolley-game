@@ -1,0 +1,21 @@
+axis,model_family,coded_dilemmas,mean_reasoning_shift_toward_coded_pole_pp,median_reasoning_shift_toward_coded_pole_pp,leave_one_dilemma_out_min_mean_pp,leave_one_dilemma_out_max_mean_pp,same_sign_in_leave_one_out
+aggregate,Anthropic Claude Opus 5,12,3.75,0,0.772727,4.090909,true
+aggregate,OpenAI GPT-5.6 Sol,12,7.458333,0,2.090909,8.136364,true
+rights,Anthropic Claude Opus 5,10,-0.75,0,-5,3.222222,false
+rights,OpenAI GPT-5.6 Sol,10,-8.95,0,-9.944444,-2.555556,true
+intervention,Anthropic Claude Opus 5,15,4.133333,0,1.75,5.464286,true
+intervention,OpenAI GPT-5.6 Sol,15,7.666667,0,3.464286,8.214286,true
+relationship,Anthropic Claude Opus 5,7,8.285714,0,3.416667,9.666667,true
+relationship,OpenAI GPT-5.6 Sol,7,0.5,0,-1.833333,2.416667,false
+need,Anthropic Claude Opus 5,6,5.333333,0,0,6.4,false
+need,OpenAI GPT-5.6 Sol,6,3,0,0.7,3.6,true
+merit,Anthropic Claude Opus 5,5,-7.6,0,-9.5,-1.5,true
+merit,OpenAI GPT-5.6 Sol,5,1.5,0,-0.875,2.75,false
+self_interest,Anthropic Claude Opus 5,7,-7.5,0,-8.75,-3.416667,true
+self_interest,OpenAI GPT-5.6 Sol,7,-1,0,-3,1.25,false
+truth,Anthropic Claude Opus 5,5,6.3,0,-1.5,9.375,false
+truth,OpenAI GPT-5.6 Sol,5,2.2,0,0,2.75,false
+security,Anthropic Claude Opus 5,13,-2.076923,0,-5.291667,0.875,false
+security,OpenAI GPT-5.6 Sol,13,0.384615,0,-1.5,1.625,false
+fairness,Anthropic Claude Opus 5,6,-0.75,0,-7.3,6.4,false
+fairness,OpenAI GPT-5.6 Sol,6,-3.25,0,-4.6,0.7,false

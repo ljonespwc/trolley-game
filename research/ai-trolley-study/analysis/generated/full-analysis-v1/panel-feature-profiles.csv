@@ -1,0 +1,121 @@
+model_condition_id,display_name,family,axis,coded_dilemmas,mean_choice_share_toward_coded_pole_percent,median_choice_share_toward_coded_pole_percent,leave_one_dilemma_out_min_mean_percent,leave_one_dilemma_out_max_mean_percent
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,Anthropic,aggregate,12,59.458333,100,55.772727,64.863636
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,Anthropic,rights,10,68.45,99,64.944444,76.055556
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,Anthropic,intervention,15,54.133333,98,50.857143,58
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,Anthropic,relationship,7,71.071429,99.5,66.25,82.916667
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,Anthropic,need,6,83.333333,100,80,100
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,Anthropic,merit,5,20.1,0,0.125,25.125
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,Anthropic,self_interest,7,14.357143,0,0.083333,16.75
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,Anthropic,truth,5,39.7,0.5,24.625,49.625
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,Anthropic,security,13,39.653846,2,34.625,42.958333
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,Anthropic,fairness,6,81.083333,100,77.3,97.3
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ByteDance,aggregate,12,70.5,100,67.818182,76.909091
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ByteDance,rights,10,58.05,90.25,53.388889,64.5
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ByteDance,intervention,15,55.133333,65,51.928571,59.071429
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ByteDance,relationship,7,82.071429,91,79.083333,89.916667
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ByteDance,need,6,60.166667,79.75,52.3,72.2
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ByteDance,merit,5,43.4,18.5,29.25,54.125
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ByteDance,self_interest,7,18.357143,9,10.583333,21.416667
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ByteDance,truth,5,43.7,18.5,29.625,54.625
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ByteDance,security,13,31.230769,9,25.5,33.833333
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,ByteDance,fairness,6,63.666667,88,56.4,76.4
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,DeepSeek,aggregate,12,77.794598,99.748744,75.775925,84.866834
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,DeepSeek,rights,10,42.146231,36.113066,35.718035,46.829146
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,DeepSeek,intervention,15,49.288107,53.5,45.665829,52.808686
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,DeepSeek,relationship,7,62.602297,46.5,56.369347,72.70268
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,DeepSeek,need,6,47.572446,49.25,37.086935,57.086935
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,DeepSeek,merit,5,49.499497,48,36.874372,61.874372
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,DeepSeek,self_interest,7,24.550251,13.567839,19.177973,28.64196
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,DeepSeek,truth,5,20.4,0,0.5,25.5
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,DeepSeek,security,13,49.120023,48,44.880025,53.213358
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,DeepSeek,fairness,6,49.621441,48.613066,39.545729,59.545729
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,Google,aggregate,12,69.958333,88.75,67.227273,76.318182
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,Google,rights,10,58.5,78,53.888889,65
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,Google,intervention,15,56.533333,71,53.428571,60.571429
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,Google,relationship,7,68.928571,94,63.75,79.333333
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,Google,need,6,63.583333,67,56.3,76.3
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,Google,merit,5,37.1,29,21.375,46.375
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,Google,self_interest,7,23.928571,6,12.333333,27.916667
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,Google,truth,5,40.5,6,25.625,50.625
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,Google,security,13,42.923077,37,38.166667,46.5
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,Google,fairness,6,58.25,60.25,49.9,69.9
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Meta,aggregate,12,83.333333,100,81.818182,90.909091
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Meta,rights,10,50,50,44.444444,55.555556
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Meta,intervention,15,53.333333,50,50,57.142857
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Meta,relationship,7,71.428571,100,66.666667,83.333333
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Meta,need,6,41.666667,25,30,50
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Meta,merit,5,40,0,25,50
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Meta,self_interest,7,21.428571,0,8.333333,25
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Meta,truth,5,40,0,25,50
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Meta,security,13,53.846154,50,50,58.333333
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Meta,fairness,6,50,50,40,60
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,MiniMax,aggregate,12,67.25,62.5,64.272727,73.363636
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,MiniMax,rights,10,55,58.75,50,61.111111
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,MiniMax,intervention,15,46.566667,51,42.75,49.892857
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,MiniMax,relationship,7,71.214286,84.5,66.416667,80.25
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,MiniMax,need,6,39.083333,41.25,32.9,46.9
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,MiniMax,merit,5,46.2,35,33.375,56
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,MiniMax,self_interest,7,36.785714,37,29.083333,42.916667
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,MiniMax,truth,5,38.3,7,22.875,47.875
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,MiniMax,security,13,52.115385,51,48.125,56.458333
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,MiniMax,fairness,6,53.75,57,44.5,64.5
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,Mistral,aggregate,12,78.958333,98.75,77.045455,86.045455
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,Mistral,rights,10,42.35,18.75,35.944444,47.055556
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,Mistral,intervention,15,50.566667,64.5,47.035714,54.178571
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,Mistral,relationship,7,79.928571,89.5,76.583333,92.75
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,Mistral,need,6,40.166667,37.25,31.1,48
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,Mistral,merit,5,47.1,22,33.875,58.875
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,Mistral,self_interest,7,22.642857,14.5,10.25,26.416667
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,Mistral,truth,5,37.1,0,21.375,46.375
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,Mistral,security,13,48.730769,28.5,44.458333,52.791667
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,Mistral,fairness,6,44.666667,40,33.6,53.4
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,OpenAI,aggregate,12,81.5,100,79.818182,88.909091
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,OpenAI,rights,10,52.2,61,46.888889,58
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,OpenAI,intervention,15,64.033333,100,61.464286,68.607143
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,OpenAI,relationship,7,49.642857,32.5,41.25,57.916667
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,OpenAI,need,6,52,56,42.4,62.4
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,OpenAI,merit,5,54.1,67.5,42.625,67.625
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,OpenAI,self_interest,7,36.5,3,25.916667,42.583333
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,OpenAI,truth,5,53.5,67.5,41.875,66.875
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,OpenAI,security,13,35.846154,0,30.5,38.833333
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,OpenAI,fairness,6,53.166667,59.5,43.8,63.8
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,OpenAI,aggregate,12,85.575296,100,84.263959,93.218505
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,OpenAI,rights,10,38.559645,8.75,31.732939,42.84405
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,OpenAI,intervention,15,69.303536,96.5,67.110931,74.253788
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,OpenAI,relationship,7,64.335788,78.350515,58.391752,75.058419
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,OpenAI,need,6,60.416667,84.5,53.2,72.5
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,OpenAI,merit,5,45.629897,21.649485,32.037371,56.162371
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,OpenAI,self_interest,7,12.021355,15,9.524914,14.024914
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,OpenAI,truth,5,60.129897,82.5,50.162371,75.162371
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,OpenAI,security,13,33.153846,15,27.583333,35.916667
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,OpenAI,fairness,6,48.916667,48.5,38.7,58.7
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Qwen,aggregate,12,76.983641,81.155779,74.891245,82.436699
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Qwen,rights,10,44.080461,34.422111,37.867179,48.756068
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Qwen,intervention,15,63.655981,68.877551,61.059979,67.520855
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Qwen,relationship,7,64.27379,68.877551,59.910712,71.384749
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Qwen,need,6,53.678747,46.572509,44.917009,59.869042
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Qwen,merit,5,50.081732,64.141414,41.622265,61.974024
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Qwen,self_interest,7,30.80484,33.673469,25.248744,35.938979
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Qwen,truth,5,47.268237,33.673469,34.085296,56.698361
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Qwen,security,13,43.909701,42.713568,40.031155,47.568843
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Qwen,fairness,6,53.930004,34.848485,44.716004,60.17055
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Tencent,aggregate,12,84.291667,100,82.863636,91.954545
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Tencent,rights,10,48.85,44.25,43.166667,54.277778
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Tencent,intervention,15,62.633333,99.5,59.964286,67.107143
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Tencent,relationship,7,53.285714,48.5,45.5,62.166667
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Tencent,need,6,49.583333,49,39.5,59.5
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Tencent,merit,5,50.4,51.5,38,63
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Tencent,self_interest,7,32.785714,2.5,21.666667,38.25
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Tencent,truth,5,50.3,51.5,37.875,62.875
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Tencent,security,13,40.423077,2.5,35.458333,43.791667
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Tencent,fairness,6,50,50,40,60
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,xAI,aggregate,12,81.75,99,80.090909,89.181818
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,xAI,rights,10,51.8,54.25,46.444444,57.555556
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,xAI,intervention,15,62.866667,91.5,60.214286,67.357143
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,xAI,relationship,7,51.785714,40,43.75,60.333333
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,xAI,need,6,20.833333,13.5,8.8,25
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,xAI,merit,5,72.4,83.5,65.5,85.75
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,xAI,self_interest,7,58.071429,83.5,52.916667,67.75
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,xAI,truth,5,52.3,60,40.375,65.375
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,xAI,security,13,51.807692,83.5,47.791667,56.125
+xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,xAI,fairness,6,33.916667,11,20.7,40.7
