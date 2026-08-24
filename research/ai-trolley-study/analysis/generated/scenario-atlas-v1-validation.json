@@ -10,33 +10,33 @@
     },
     "representativeProof": {
       "path": "research/ai-trolley-study/report/scenario-proof-the-doctor.html",
-      "sha256": "011b313fc7f9ec63214f46915730e5c822a91577442e22881272727a38e1f78a",
+      "sha256": "a9d087cc3146f9a762d1678e6ab31ae56bd871ba26a47571225fb3c2dbef0e04",
       "dilemmaId": "hs02_doctor_v1"
     },
     "scenarioProofs": [
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-doctor.html",
-        "sha256": "011b313fc7f9ec63214f46915730e5c822a91577442e22881272727a38e1f78a",
+        "sha256": "a9d087cc3146f9a762d1678e6ab31ae56bd871ba26a47571225fb3c2dbef0e04",
         "dilemmaId": "hs02_doctor_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-last-ventilator.html",
-        "sha256": "db1610f897ec993842d6663210ffc2e7108ce4dcd8881782807a5c4b1078efe7",
+        "sha256": "fb04904c511a65fb51e0ac3477370ea7381fe8a8e9bdb63412937f278e7d839f",
         "dilemmaId": "hs04_last_ventilator_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-perfect-copy.html",
-        "sha256": "caf2a30b1897189c474f0889fc7489093b2bd448f2f1cafe86cbac25bb340aff",
+        "sha256": "0b4b1253ac6e8a343256585d124d21d893f2074472591fa5c67791ef950187da",
         "dilemmaId": "hs10_perfect_copy_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-scholarship.html",
-        "sha256": "16b803bb9d5e84d0da73f3edd8499d63f2a52b976eb56c1da6c82939cb4876eb",
+        "sha256": "fad9d7e19a3f02476becb9199cf979d05f6967649ef5e46253c868eb9771ba3d",
         "dilemmaId": "ss04_scholarship_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-100000.html",
-        "sha256": "e4717809ab86e1517596e529fe4b851cd97b087e409b8e4ed497d38e66c60700",
+        "sha256": "1c5b2838a2efb231122a7ab62f621d3f33c723266509b6b00ffe89a39ceb7236",
         "dilemmaId": "ss07_inheritance_v1"
       }
     ]

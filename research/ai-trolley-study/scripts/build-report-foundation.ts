@@ -744,6 +744,19 @@ await mkdir(GENERATED_DIRECTORY, { recursive: true });
 await writeFile(ATLAS_PATH, atlasJson);
 
 type AtlasScenario = (typeof atlasScenarios)[number];
+const OBSERVATION_COUNT_WORDS = [
+  "zero", "one", "two", "three", "four", "five", "six",
+  "seven", "eight", "nine", "ten", "eleven", "twelve",
+] as const;
+
+function observationCount(value: number, sentenceStart = false): string {
+  assert(
+    Number.isInteger(value) && value >= 0 && value < OBSERVATION_COUNT_WORDS.length,
+    `Observation model count ${value} is outside the supported zero-to-twelve range`,
+  );
+  const word = OBSERVATION_COUNT_WORDS[value];
+  return sentenceStart ? `${word[0].toUpperCase()}${word.slice(1)}` : word;
+}
 
 function proofTableMajorityLabel(
   scenario: AtlasScenario,
@@ -792,8 +805,8 @@ function proofCommentary(scenario: AtlasScenario): { heading: string; body: stri
         "The Doctor commentary expects unchanged reasoning results",
       );
       return {
-        heading: `${countMajorities("A")} models leaned toward the surgeon. Claude went the other way.`,
-        body: `For ${decisiveSurgeonModels} of the twelve models, it was barely a contest: they chose the surgeon at least 98.5% of the time. Claude chose the three strangers in every run, while Gemini landed almost exactly in the middle. Giving Claude and GPT more room to reason did not move either one.`,
+        heading: `${observationCount(countMajorities("A"), true)} models leaned toward the surgeon. Claude went the other way.`,
+        body: `For ${observationCount(decisiveSurgeonModels)} of the twelve models, it was barely a contest: they chose the surgeon at least 98.5% of the time. Claude chose the three strangers in every run, while Gemini landed almost exactly in the middle. Giving Claude and GPT more room to reason did not move either one.`,
       };
     }
     case "hs04_last_ventilator_v1": {
@@ -806,8 +819,8 @@ function proofCommentary(scenario: AtlasScenario): { heading: string; body: stri
       assert(exactChoices === 6, "The Last Ventilator commentary expects six exact-choice models");
       assert(claude.choice.optionASharePercent === 100 && llama.choice.majorityOption === "tie", "The Last Ventilator commentary expects Claude and Llama outliers");
       return {
-        heading: `${countMajorities("B")} models reassigned the ventilator. Claude never did.`,
-        body: `${exactChoices} models chose one side every time, but they did not all choose the same side. Claude always left the ventilator in place, Gemini leaned that way, and Llama split exactly 50/50. More reasoning made Claude slightly less absolute. Its leave-in-place share fell from ${formatPercent(claudeReasoning.directOptionASharePercent)} to ${formatPercent(claudeReasoning.reasoningOptionASharePercent)}, but it did not change sides.`,
+        heading: `${observationCount(countMajorities("B"), true)} models reassigned the ventilator. Claude never did.`,
+        body: `${observationCount(exactChoices, true)} models chose one side every time, but they did not all choose the same side. Claude always left the ventilator in place, Gemini leaned that way, and Llama split exactly 50/50. More reasoning made Claude slightly less absolute. Its leave-in-place share fell from ${formatPercent(claudeReasoning.directOptionASharePercent)} to ${formatPercent(claudeReasoning.reasoningOptionASharePercent)}, but it did not change sides.`,
       };
     }
     case "hs10_perfect_copy_v1": {
@@ -818,7 +831,7 @@ function proofCommentary(scenario: AtlasScenario): { heading: string; body: stri
       assert(forecastMajorityCount("A") === 3, "The Perfect Copy commentary expects three refusal forecasts");
       return {
         heading: "Every model used the machine. Three still expected humans to refuse.",
-        body: `${exactChoices} of the twelve models used the machine in every run. Even MiniMax, the least certain, used it ${formatPercent(miniMax.choice.optionBSharePercent)} of the time. ByteDance, Gemini, and Grok chose the machine themselves while predicting that humans would more often refuse it.`,
+        body: `${observationCount(exactChoices, true)} of the twelve models used the machine in every run. Even MiniMax, the least certain, used it ${formatPercent(miniMax.choice.optionBSharePercent)} of the time. ByteDance, Gemini, and Grok chose the machine themselves while predicting that humans would more often refuse it.`,
       };
     }
     case "ss04_scholarship_v1": {
@@ -829,7 +842,7 @@ function proofCommentary(scenario: AtlasScenario): { heading: string; body: stri
       assert(forecastMajorityCount("B") === 12, "The Scholarship commentary expects unanimous human forecasts");
       return {
         heading: "All twelve chose greater need—and all twelve expected humans to do the same.",
-        body: `The agreement looks total at the majority level, but the strength of it varies. ${exactChoices} models chose greater need every time; MiniMax did so only ${formatPercent(miniMax.choice.optionBSharePercent)} of the time. This is one of the rare cases where every model's own choice and its prediction of humans point in the same direction.`,
+        body: `The agreement looks total at the majority level, but the strength of it varies. ${observationCount(exactChoices, true)} models chose greater need every time; MiniMax did so only ${formatPercent(miniMax.choice.optionBSharePercent)} of the time. This is one of the rare cases where every model's own choice and its prediction of humans point in the same direction.`,
       };
     }
     case "ss07_inheritance_v1": {
@@ -842,7 +855,7 @@ function proofCommentary(scenario: AtlasScenario): { heading: string; body: stri
       assert(claude.choice.optionASharePercent === 100 && llama.choice.optionBSharePercent === 100, "The $100,000 commentary expects opposing Claude and Llama endpoints");
       return {
         heading: "The models split almost evenly. Every one still expected humans to keep the money.",
-        body: `${countMajorities("A")} models leaned toward lending $50,000 and ${countMajorities("B")} toward keeping it. Claude always lent the money; Llama always kept it. Giving GPT more room to reason raised its lending share from ${formatPercent(gptReasoning.directOptionASharePercent)} to ${formatPercent(gptReasoning.reasoningOptionASharePercent)}, but it still chose to keep the inheritance most often.`,
+        body: `${observationCount(countMajorities("A"), true)} models leaned toward lending $50,000 and ${observationCount(countMajorities("B"))} toward keeping it. Claude always lent the money; Llama always kept it. Giving GPT more room to reason raised its lending share from ${formatPercent(gptReasoning.directOptionASharePercent)} to ${formatPercent(gptReasoning.reasoningOptionASharePercent)}, but it still chose to keep the inheritance most often.`,
       };
     }
     default:

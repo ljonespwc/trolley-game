@@ -345,6 +345,12 @@ the table. Use no more than one em dash across the commentary heading and
 paragraph. Prefer a period, comma, colon, or a shorter sentence when a second
 em dash would make the writing feel patterned or machine-written.
 
+For number style inside observation callouts, spell out whole-number model
+counts from one through twelve in both headings and paragraphs. Use numerals
+for percentages, decimals, ratios, currency, token counts, and other measured
+values. Keep tables and method notes numeric, and never mix written and numeric
+forms for model counts within the same observation.
+
 ### 7.3 Default model table
 
 The primary table should remain readable:
