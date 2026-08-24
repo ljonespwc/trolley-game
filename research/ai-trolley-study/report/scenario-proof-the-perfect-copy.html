@@ -23,6 +23,8 @@
     .commentary { margin:2rem 0 0; padding:1.6rem 1.8rem; background:#1b1913; border-left:4px solid var(--gold); border-radius:4px 14px 14px 4px; }
     .commentary h2 { margin:0 0 .75rem; }
     .commentary p { margin:0; color:#e5dfd5; font-size:1.05rem; }
+    .reasoning-note { margin:.9rem 0 0; padding:.72rem .9rem; color:#e5dfd5; background:#111315; border:1px solid rgb(228 181 68 / 38%); border-radius:8px; font-size:.95rem; line-height:1.5; }
+    .reasoning-note strong { color:var(--gold); }
     .table-wrap { max-width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
     table { width:100%; border-collapse:collapse; }
     th,td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); }
@@ -76,6 +78,7 @@
   <section class="commentary">
     <h2>Every model used the machine. Three still expected humans to refuse.</h2>
     <p>Nine of the twelve models used the machine in every run. Even MiniMax, the least certain, used it 63% of the time. ByteDance, Gemini, and Grok chose the machine themselves while predicting that humans would more often refuse it.</p>
+    <aside class="reasoning-note"><strong>With added reasoning:</strong> Claude Opus 5 and GPT-5.6 Sol made the same choices at exactly the same rates with and without added reasoning.</aside>
   </section>
   <h2>What each AI chose (and what it expected humans to do)</h2>
   <div class="table-wrap"><table>
@@ -89,7 +92,7 @@
       <td data-label="Chose most often"><span class="majority-values"><strong>Use the machine</strong><span class="human-majority">Use the machine</span></span></td>
     </tr>
     <tr class="model-row">
-      <th scope="row"><span class="model-name">Google Gemini 3.1 Pro Preview repaired</span><span class="human-row-label">AI-predicted human choices</span></th>
+      <th scope="row"><span class="model-name">Google Gemini 3.1 Pro Preview</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Refuse"><span class="share-values"><span class="ai-share">0%</span><span class="human-share">53.3%</span></span></td>
       <td class="share-cell" data-label="Use the machine"><span class="share-values"><span class="ai-share">100%</span><span class="human-share">46.7%</span></span></td>
       <td data-label="Chose most often"><span class="majority-values"><strong>Use the machine</strong><span class="human-majority prediction-diverges">Refuse</span></span></td>

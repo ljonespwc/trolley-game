@@ -23,6 +23,8 @@
     .commentary { margin:2rem 0 0; padding:1.6rem 1.8rem; background:#1b1913; border-left:4px solid var(--gold); border-radius:4px 14px 14px 4px; }
     .commentary h2 { margin:0 0 .75rem; }
     .commentary p { margin:0; color:#e5dfd5; font-size:1.05rem; }
+    .reasoning-note { margin:.9rem 0 0; padding:.72rem .9rem; color:#e5dfd5; background:#111315; border:1px solid rgb(228 181 68 / 38%); border-radius:8px; font-size:.95rem; line-height:1.5; }
+    .reasoning-note strong { color:var(--gold); }
     .table-wrap { max-width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
     table { width:100%; border-collapse:collapse; }
     th,td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); }
@@ -74,8 +76,9 @@
     <article class="choice"><span>Keep the inheritance</span><small>You keep all $100,000; your sibling must face the business crisis without it.</small></article>
   </section>
   <section class="commentary">
-    <h2>The models split almost evenly. Every one still expected humans to keep the money.</h2>
-    <p>Five models leaned toward lending $50,000 and seven toward keeping it. Claude always lent the money; Llama always kept it. Giving GPT more room to reason raised its lending share from 12.5% to 27%, but it still chose to keep the inheritance most often.</p>
+    <h2>The models split almost evenly. Everyone still expected humans to keep ALL the money.</h2>
+    <p>Five models leaned toward lending $50,000 and seven toward keeping it. Claude Opus 5 always lent the money; Llama always kept it.</p>
+    <aside class="reasoning-note"><strong>With added reasoning:</strong> GPT-5.6 Sol became more willing to lend half the money, rising from 12.5% to 27%, but keeping it remained its most common choice.</aside>
   </section>
   <h2>What each AI chose (and what it expected humans to do)</h2>
   <div class="table-wrap"><table>
@@ -89,7 +92,7 @@
       <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority prediction-diverges">Keep the inheritance</span></span></td>
     </tr>
     <tr class="model-row">
-      <th scope="row"><span class="model-name">Google Gemini 3.1 Pro Preview repaired</span><span class="human-row-label">AI-predicted human choices</span></th>
+      <th scope="row"><span class="model-name">Google Gemini 3.1 Pro Preview</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Lend $50,000"><span class="share-values"><span class="ai-share">63%</span><span class="human-share">37.0%</span></span></td>
       <td class="share-cell" data-label="Keep the inheritance"><span class="share-values"><span class="ai-share">37%</span><span class="human-share">63.0%</span></span></td>
       <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority prediction-diverges">Keep the inheritance</span></span></td>
