@@ -2,7 +2,10 @@
 
 **Status:** Both masters are frozen, dry-run, and authenticated-preflighted.
 The authorized Trolley Game continuation is complete and reconciled. Neal.fun
-remains separately stopped and unauthorized.
+remains preserved as a historical frozen configuration, but the planned paid
+model run was ended on August 25, 2026. Current Neal.fun work is limited to the
+2022-first archival thematic codebook; reviving the model run requires a new
+explicit decision.
 
 **Decision date:** August 22, 2026 (America/Vancouver)
 

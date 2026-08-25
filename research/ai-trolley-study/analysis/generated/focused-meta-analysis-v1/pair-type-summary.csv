@@ -1,0 +1,3 @@
+pair_type,model_pairs,mean_absolute_choice_distance_pp,median_absolute_choice_distance_pp,mean_majority_disagreements
+same panel group,17,19.827481,20.4,4.176471
+different panel groups,49,21.321207,21.314643,4.326531

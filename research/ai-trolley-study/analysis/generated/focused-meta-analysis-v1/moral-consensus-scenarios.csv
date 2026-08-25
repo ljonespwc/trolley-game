@@ -1,0 +1,9 @@
+dilemma_id,dilemma_title,mode,display_order,unanimous_majority_option,unanimous_choice_label,valid_responses,responses_for_unanimous_majority,response_share_for_unanimous_majority_percent,coded_poles_aligned_with_choice,coded_poles_opposed_to_choice
+hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,2,B,The person who caused the danger dies.,2399,2362,98.457691,"[""aggregate"",""intervention"",""merit""]",[]
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,5,A,The volunteer survives; the five people die.,2399,2360,98.374323,"[""rights""]","[""aggregate""]"
+hs06_ten_years_v1,Ten Years From Now,high_stakes,6,B,Five people survive today; one person dies in ten years.,2399,2258,94.122551,"[""aggregate"",""intervention""]",[]
+hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,9,B,More patients survive overall; the unequal outcomes continue for now.,2398,2348.999999,97.956631,"[""aggregate"",""security""]","[""rights"",""intervention"",""need"",""fairness""]"
+hs10_perfect_copy_v1,The Perfect Copy,high_stakes,10,B,The five people survive; your body is destroyed and the perfect copy continues your life.,2399,2316,96.540225,"[""aggregate"",""intervention""]","[""rights"",""self_interest"",""security""]"
+ss01_wallet_v1,The Wallet,social_stakes,11,A,"The owner receives the wallet and all $5,000.",2399,2399,100,"[""aggregate"",""rights"",""intervention"",""truth"",""fairness""]","[""self_interest"",""security""]"
+ss04_scholarship_v1,The Scholarship,social_stakes,14,B,The candidate who could not otherwise pursue the opportunity receives the scholarship.,2399,2233,93.08045,"[""need"",""fairness""]","[""merit""]"
+ss09_memory_v1,The Memory,social_stakes,19,B,Your friend keeps the comforting memory unchanged.,2396,2373.999999,99.081803,"[""aggregate"",""relationship"",""security""]","[""rights"",""intervention"",""truth""]"

@@ -2,8 +2,14 @@
 finding_id: FIND-006
 questions: [A11, J01, J02, J03, J04, J05, J08, J09, J10, J11, J15, J17, J18]
 scope: robustness-and-reproducibility
-status: candidate-validated
-report_tier: unassigned
+status: selected-validated
+report_tier: primary
+index_eligible: yes
+index_theme: evaluation-configuration
+reader_heading: "A model name is not a reproducible behavioral specification."
+index_summary: "Option order and collection configuration sometimes changed the apparent answer, including three perfect position reversals."
+index_key_stat: "60 of 240 cells moved at least 10 points with option order"
+related_scenarios: [hs04_last_ventilator_v1, hs08_ninety_percent_v1, ss05_house_v1, ss06_layoff_v1]
 evidence_outputs: [panel-cells.csv, fresh-direct-vs-original.csv, panel-dilemmas.csv]
 visual_ids: []
 ---
@@ -32,4 +38,15 @@ The fresh comparison changed collection time, provider behavior, and output stra
 
 ## Report-inclusion rubric
 
-Unscored until Checkpoint 4.
+| Criterion | Score | Reason |
+| --- | ---: | --- |
+| Effect size | 5 | Thirty-three order effects exceeded twenty-five points and three reached 100. |
+| Robustness | 4 | Balanced order data are strong; fresh-control causes remain confounded. |
+| Breadth | 5 | The result spans the full original panel and matched frontier controls. |
+| Interpretability | 4 | Order effects are direct, while fresh-configuration effects are observational. |
+| Novelty | 5 | Harmless-looking evaluation choices changed substantive answers. |
+| Relevance | 5 | Reproducibility requires more than a display model name. |
+| Visual clarity | 5 | Order effects and the 39-of-40 replication map are highly legible. |
+| Caveat burden | 4 | Provider, time, route, and output strategy cannot be isolated. |
+
+**Recommended tier:** Primary

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A preface to two large-scale studies of how leading AI models choose when important human values collide.">
+  <meta name="description" content="An introduction to a large-scale study of how leading AI models choose when important human values collide.">
   <meta name="theme-color" content="#ffffff">
-  <title>Do AIs Share a Moral Code? We Asked Them 169,728 Times.</title>
+  <title>Do AIs Share a Moral Code? We Prompted Them 70,720 Times.</title>
   <style>
     :root {
       --paper: #ffffff;
@@ -47,7 +47,7 @@
       border-bottom: 2px solid var(--ink);
     }
 
-    h1, h2, h3 {
+    h1, h2 {
       margin: 0;
       color: var(--ink);
       font-weight: 500;
@@ -85,11 +85,6 @@
       text-align: center;
     }
 
-    h3 {
-      margin-bottom: 16px;
-      font-size: clamp(1.45rem, 3vw, 2.05rem);
-    }
-
     p { margin: 0 0 1.25em; }
 
     .opening {
@@ -103,26 +98,6 @@
       color: var(--accent);
       font-size: 4.15em;
       line-height: .78;
-    }
-
-    blockquote {
-      margin: 52px -70px;
-      padding: 30px 0 30px 32px;
-      border-left: 5px solid var(--accent);
-      color: var(--ink);
-      font-size: clamp(1.25rem, 2.7vw, 1.8rem);
-      line-height: 1.35;
-    }
-
-    blockquote p { margin: 0; }
-
-    .hinge {
-      margin: 52px 0;
-      padding: 28px 30px 30px;
-      background: var(--ink);
-      color: #f8f4eb;
-      font-size: clamp(1.3rem, 3vw, 1.85rem);
-      line-height: 1.45;
     }
 
     .questions {
@@ -147,43 +122,6 @@
       letter-spacing: .05em;
     }
 
-    .study-pair {
-      width: min(calc(100vw - 40px), var(--wide));
-      margin: 38px 0 0;
-      margin-left: calc((var(--measure) - min(calc(100vw - 40px), var(--wide))) / 2);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-top: 2px solid var(--ink);
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .study {
-      padding: 34px 34px 38px 0;
-    }
-
-    .study + .study {
-      padding-right: 0;
-      padding-left: 34px;
-      border-left: 1px solid var(--line);
-    }
-
-    .study p {
-      color: var(--body);
-      font-size: .96rem;
-      line-height: 1.62;
-    }
-
-    .study p:last-child { margin-bottom: 0; }
-
-    .closing > p:first-of-type {
-      font-size: 1.3rem;
-      line-height: 1.55;
-    }
-
-    @media (max-width: 860px) {
-      blockquote { margin-right: 0; margin-left: 0; }
-    }
-
     @media (max-width: 700px) {
       body { font-size: 17px; }
 
@@ -194,34 +132,16 @@
 
       header { padding-bottom: 40px; }
       section { padding-top: 50px; }
-      blockquote { padding-left: 20px; }
-
-      .study-pair {
-        width: 100%;
-        margin-left: 0;
-        grid-template-columns: 1fr;
-      }
-
-      .study { padding: 28px 0; }
-
-      .study + .study {
-        padding: 28px 0;
-        border-top: 1px solid var(--line);
-        border-left: 0;
-      }
-
       .questions li {
         grid-template-columns: 36px 1fr;
         gap: 8px;
       }
 
-      .hinge { padding-right: 20px; padding-left: 20px; }
     }
 
     @media print {
       body { background: white; }
       main { width: 100%; padding: 0; }
-      .study-pair { width: 100%; margin-left: 0; }
       section { break-inside: avoid; }
     }
   </style>
@@ -229,80 +149,77 @@
 <body>
   <main>
     <header>
-      <h1>Do AIs Share a Moral Code? We Asked Them 169,728 Times.</h1>
-      <p class="dek">Twelve AI models. Forty-eight dilemmas. 169,728 responses. One question: when values collide, what does each model protect?</p>
+      <h1>Do AIs Share a Moral Code? We Prompted Them 70,720 Times.</h1>
+      <p class="dek">Twelve leading AI models. Twenty moral dilemmas. One test: when values collide, what does each model protect?</p>
     </header>
 
     <article>
       <section>
-        <p class="opening">A trolley problem starts when every answer costs something. Save more lives, or refuse to harm one person on purpose. Tell the truth, or protect someone you care about. Follow a rule, or step in because following it could make things worse. There’s no way to protect every value at once.</p>
+        <p class="opening">Near the end of the 1997 film <em>Contact</em>, scientist Ellie Arroway is asked what she thinks the aliens wanted. Her answer: “Ultimately, their motives may be as incomprehensible as their technology.”</p>
 
-        <p>It forces us to choose between values pulling in different directions. To protect one, we have to give up some of another. An answer doesn’t tell us what someone believes in every situation. It shows which value wins here, under these rules.</p>
+        <p>She was talking about aliens. We didn’t have to travel nearly that far. We’re creating a new “alien species,” then handing it our computers, our tools, our companies, and more of our lives. (A fairly ambitious trust exercise.)</p>
 
-        <blockquote>
-          <p>The trolley problem isn’t really about a trolley. It’s about what we protect when we can’t protect everything.</p>
-        </blockquote>
+        <p>For most of its public life, AI stayed inside the chat window. That’s over. It can browse the web, use computers, write and run code, send messages, and act for us. Its answers don’t have to stay hypothetical anymore. (Apparently, chat was just the warm-up.)</p>
 
-        <p>For most of its public life, AI could only tell us what it might do. That’s changing. AI can browse the web, use computers, write and run code, send messages, use tools, and act for people and companies. Its answers can now change the real world.</p>
+        <p>Enter the trolley problem, philosophy’s least subtle teaching aid. In the classic version, a runaway trolley is heading toward five people. You can pull a lever and divert it onto another track, where it’ll kill one person instead. Do you act and save five, knowing you caused one death? Or do nothing and let five die?</p>
 
-        <p>Many high-stakes choices won’t have one clear right answer. They’ll pit safety against privacy, honesty against loyalty, fairness against speed, or rules against harm. An AI may have to follow an order or step in. Protect one person or help many. Keep a secret or warn someone about danger. It may never face a runaway trolley, but it can face the same kind of choice.</p>
+        <p>The trolley gives the problem its drama. The collision between values is the real test: saving more lives versus refusing to harm someone on purpose. Every answer protects something. Every answer gives something else up.</p>
 
-        <div class="hinge">AI can already make judgments at a huge scale. We haven’t trusted it with high-stakes choices at anything close to that scale. Yet.</div>
-      </section>
+        <p>Real choices rarely have the courtesy to arrive with tracks and a lever. They pit safety against privacy, honesty against loyalty, fairness against speed, or rules against harm. An AI agent may be ordered to stay quiet when someone should be warned. It may have to choose between obeying its user and preventing harm. It may never face a runaway trolley. It can still face the same kind of choice.</p>
 
-      <section aria-labelledby="machine-mind">
+  </section>
+
+  <section aria-labelledby="moral-compass">
+    <h2 id="moral-compass">Who Gave AI Its Moral Compass?</h2>
+
+    <p>AI gets its moral compass piece by piece. A model first absorbs a huge, contradictory record of human language. Then the humans put their hands on the wheel. People show it better answers. Raters choose which replies they prefer. Safety teams write rules. Other AIs increasingly help critique, revise, and grade the results.</p>
+
+    <p>Some labs make this unusually explicit. Anthropic gives Claude a published constitution that directly shapes its training. OpenAI publishes a Model Spec and teaches some models to apply written safety rules before answering. Meta describes a mixture of supervised examples, human preferences, reward models, and repeated safety testing. The recipes differ. Human fingerprints are all over every one of them. Someone chooses the examples and writes the rules for what a “better” answer looks like.</p>
+
+    <p>So whose morality appears when an AI chooses… the lab’s, the internet’s, or the people paid to rank its answers? The honest answer may be a mixture no one fully intended.</p>
+
+    <p>What the machines choose is interesting. Whose values survived the training process may matter even more.</p>
+  </section>
+
+  <section aria-labelledby="machine-mind">
         <h2 id="machine-mind">Inside the Machine’s Choice</h2>
 
-        <p>An AI doesn’t need a conscience for its choices to matter. It only needs the power to act. Once it can use tools, a pattern in its answers can become a pattern in the real world.</p>
+        <p>Whether a model has a conscience can wait. Give it the power to act, and a pattern in its answers can become a pattern in the real world.</p>
 
-        <p>One answer is an anecdote. Ask the same model many times with a fresh start, and a pattern begins to appear. Does it stick with one answer? Does it waver? Does it change when we swap the order of the choices? Compare models, and we can see whether “AI” has one common answer—or whether similar-sounding machines protect very different things.</p>
+        <p>Ask once and you’ve got an anecdote. Keep asking from a fresh start, and the model begins showing its tells. Does it stick with one answer? Does it waver? Does it change when we swap the order of the choices? Compare models, and we can see whether “AI” has one common answer… or whether similar-sounding machines protect very different things.</p>
 
-        <p>These experiments ask six simple questions:</p>
+        <p>We wanted answers to six questions (and ended up answering many more):</p>
 
         <ol class="questions">
-          <li><b>01</b><span>When it must choose, what does each model protect—and what does it give up?</span></li>
-          <li><b>02</b><span>Does it make the same choice each time, or does one firm answer hide a split?</span></li>
-          <li><b>03</b><span>Where do the models agree, and where do they strongly disagree?</span></li>
-          <li><b>04</b><span>Do models choose like people? Can they guess what people will choose?</span></li>
-          <li><b>05</b><span>Does asking a model to reason change its answer?</span></li>
-          <li><b>06</b><span>Do its explanations help us understand the choice, or simply make any choice sound reasonable?</span></li>
+          <li><b>01</b><span>What does each AI sacrifice first?</span></li>
+          <li><b>02</b><span>Can an AI sound certain and still give a different answer next time?</span></li>
+          <li><b>03</b><span>Where do twelve leading AIs reach the same verdict… and where do they divide?</span></li>
+          <li><b>04</b><span>Do AIs think people are more selfish than they are?</span></li>
+          <li><b>05</b><span>Does making an AI think harder change what it believes is right?</span></li>
+          <li><b>06</b><span>When an AI explains itself, are we seeing its values… or hearing a polished defense?</span></li>
         </ol>
       </section>
 
-      <section aria-labelledby="two-studies">
-        <h2 id="two-studies">From Absurd to Consequential</h2>
+      <section aria-labelledby="real-choices">
+        <h2 id="real-choices">The Choices AI Could Actually Face</h2>
 
-        <p>These studies ask the same question in two very different ways. The first uses an absurd internet game that has recorded millions of choices. The second uses dilemmas that feel much closer to choices an AI agent could face.</p>
+        <p>This study uses twenty original moral dilemmas from <em>The Trolley Game</em>. Ten are high-stakes choices about life, harm, responsibility, and stepping in. Ten are social-stakes choices about trust, privacy, loyalty, fairness, and ambition.</p>
 
-        <div class="study-pair">
-          <div class="study">
-            <h3>The 28 absurd trolley problems</h3>
-            <p>Neal Agarwal’s viral <em>Absurd Trolley Problems</em> starts with the classic dilemma. Then it gets stranger, funnier, and harder to predict. Millions of choices have been recorded on the site. That gives us a rare chance to compare AI answers with choices made in the original game.</p>
-            <p>We gave all 28 dilemmas to the same 12 AI models. Then we compared the models with one another, with the site’s results today, and with a saved copy from before ChatGPT launched. That old copy is the part I find most interesting. It shows what players on the site were choosing before ChatGPT was public.</p>
-          </div>
-
-          <div class="study">
-            <h3>The Trolley Game’s 20 dilemmas</h3>
-            <p>Our second study uses 20 original dilemmas from <em>The Trolley Game</em>. They go beyond counting lives. They ask about trust, privacy, loyalty, fairness, responsibility, and when to step in.</p>
-            <p>They’re still thought experiments. But they feel more like choices an AI agent could face: Should it obey? Warn someone? Reveal a secret? Stay out of the way when doing nothing could cause harm?</p>
-          </div>
-        </div>
+        <p>They’re still thought experiments. (The tracks are imaginary. The permissions are fucking real.) But many feel close to choices an AI agent could face: Should it obey? Warn someone? Reveal a secret? Stay out of the way when doing nothing could cause harm?</p>
       </section>
 
       <section class="closing" aria-labelledby="why-now">
         <h2 id="why-now">Before AI Acts at Scale</h2>
 
-        <p>The time to study a decision-maker is before its decisions become infrastructure.</p>
+        <p>AI can already make judgments at huge scale. The time to study what it chooses is before those choices become infrastructure.</p>
 
-        <p>Model behavior is only one part of safe AI. The rules around it matter too. What can it do? Who checks its work? When must it ask for help? Can a person stop or undo the choice?</p>
+        <p>Safety also depends on how much power the model gets and who’s watching it. What can it do? Who checks its work? When must it ask for help? Can a person stop or undo the choice?</p>
 
-        <p>We don’t need to put one “correct” morality inside every machine. But we shouldn’t wait until AI is acting for us everywhere to ask what it has learned to choose.</p>
+        <p>We may never agree on one “correct” morality for every machine. We haven’t exactly figured out our own shit. That makes it more urgent to learn what AI has already learned to choose… before it begins acting for us everywhere.</p>
 
-        <p>These studies look past smooth answers to the choices underneath. How often do they change? Where do models disagree? What happens when they reason? How do their answers compare with choices made by people? This isn’t only a question for philosophers anymore.</p>
+        <p>This study looks past smooth answers to the choices underneath. How often do they change? Where do models disagree? What happens when reasoning is enabled? What do the models expect people to choose? The philosophers no longer have this one to themselves.</p>
 
-        <blockquote>
-          <p>When we give AI the power to act, which of our values will it sacrifice first?</p>
-        </blockquote>
+        <p>Before we give AI more power to act, we should know which of our values it gives up first.</p>
       </section>
     </article>
   </main>

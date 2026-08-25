@@ -1,0 +1,67 @@
+left_model_condition_id,left_display_name,left_group,right_model_condition_id,right_display_name,right_group,same_group,mean_absolute_choice_distance_pp,median_absolute_choice_distance_pp,majority_disagreements
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,false,18.35,1.25,3
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,false,28.390955,7.033919,6
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,true,12.625,0.75,2
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,false,26.95,0,7
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,false,31.25,33.25,6
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,false,36.075,18.25,7
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,true,21.075,0,5
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,false,26.527652,4,5
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,false,32.214116,24.684026,6
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,false,23.875,0.25,5
+anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,true,31.3,2.25,7
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,true,18.634171,7.106784,5
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,false,16.275,2,3
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,false,22.6,2.5,7
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,true,20.4,19.5,5
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,false,20.025,7.75,4
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,false,16.275,0,4
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,false,16.627652,3.074742,4
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,true,22.342175,16.562814,5
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,true,16.675,0,4
+bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,false,22.7,4.25,6
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,false,17.938568,8.783919,4
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,false,20.185427,0.251256,5
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,true,19.262563,14.14196,4
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,false,19.433794,13.334171,3
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,false,22.438819,7.035176,3
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,false,23.172473,12.574742,5
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,true,19.221136,16.545581,4
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,true,21.688819,5.785176,3
+deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,false,25.507035,18.75,5
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,false,20.175,4.75,5
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,false,20.625,16,4
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,false,25.45,18.25,5
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,true,14.3,1,3
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,false,20.802652,14.824742,3
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,false,21.332583,16.540201,4
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,false,16.55,2,3
+google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview,US frontier,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,true,21.025,4.75,5
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,false,21.3,17.75,3
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,false,13.875,2.5,4
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,false,17.875,0,5
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,true,16.887297,2.5,5
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,false,25.278849,22.167656,5
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,false,13.225,0,5
+meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,false,19.85,2,6
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,false,16.525,13.5,3
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,false,24.275,27,3
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,false,26.037297,21.5,3
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,true,20.816116,19.863636,4
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,true,23.475,24.75,3
+minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,false,22.75,22,3
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,false,22,11.75,4
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,false,20.112297,9.25,4
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,false,24.11817,18.054943,3
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,false,17.95,2.25,4
+mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,false,23.825,6,6
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,false,17.387703,1.5,4
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,false,26.264904,22.167656,5
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,false,4.7,0,0
+openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,true,11.875,1,2
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,false,21.314643,18.5301,3
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,false,14.437703,1.5,4
+openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,false,23.462703,4.5,6
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,true,25.464904,22.167656,5
+qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,false,24.203149,21.917656,5
+tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,false,12.225,2,2

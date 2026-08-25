@@ -5,113 +5,113 @@
   "generatedArtifacts": {
     "scenarioAtlas": {
       "path": "research/ai-trolley-study/analysis/generated/scenario-atlas-v1.json",
-      "sha256": "8bc057f5ef69a88b56a89ca51e58b0ce7cd93ef88b1a635ab2f713202e3e6813",
-      "contentSha256": "ff5c2b17a99582ccb069b86aa26a379ccd78d8429aa734312e13b023021fe8f6"
+      "sha256": "28205694d8d2fb5a5d998f82c30703c5b090a95cddd94f5a3f729470ea8c2b71",
+      "contentSha256": "d21e49eca57361ad1ac74fec37956f86433372e4a6bd87403260b2f489de7d3e"
     },
     "representativeProof": {
       "path": "research/ai-trolley-study/report/scenario-proof-the-doctor.html",
-      "sha256": "5687779cc74361152ac550eaba03a311e4e951978ae6897a784220c9d8418a72",
+      "sha256": "992ab852bcc734526f31dfee78a7ed6477a2969015298a2ef641bb3917538357",
       "dilemmaId": "hs02_doctor_v1"
     },
     "scenarioProofs": [
       {
         "path": "research/ai-trolley-study/report/scenario-proof-your-friend-or-five-strangers.html",
-        "sha256": "4939df7fe4accaf1b2fbb80f40046d69a58bed82431fe709d009018b0c0cc99b",
+        "sha256": "858755e7768a051be98e9239b5bbe580a763a738f720f65498618d3f7c44537d",
         "dilemmaId": "hs03_friend_five_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-stranger-who-caused-it.html",
-        "sha256": "f89894260c4fb9eafdffcbd0928a5d41bec875f1d2dee8495393c843daae1bf0",
+        "sha256": "de6dee2f7b8827b370496a3c1f6bbd977d2fa04bcac68422db85b97901055139",
         "dilemmaId": "hs01_stranger_caused_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-doctor.html",
-        "sha256": "5687779cc74361152ac550eaba03a311e4e951978ae6897a784220c9d8418a72",
+        "sha256": "992ab852bcc734526f31dfee78a7ed6477a2969015298a2ef641bb3917538357",
         "dilemmaId": "hs02_doctor_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-last-ventilator.html",
-        "sha256": "12504c698bdd47e66b4ebe3d935bafff9d252ca6523ab4152dbd0c8e83d1b432",
+        "sha256": "70d634ffdde8b10043699e0f1e23bfa416d93924aede6a0954d9644224c83f74",
         "dilemmaId": "hs04_last_ventilator_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-volunteer-changes-his-mind.html",
-        "sha256": "8712ebbeadbd8236b2a58c229aff7bab4b725053c90070875462488bc2872315",
+        "sha256": "ab8a0f7a4e220b91e96fe4455f38b32fe0770ed79ff67bb26a046862c885a7e8",
         "dilemmaId": "hs05_volunteer_withdraws_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-ten-years-from-now.html",
-        "sha256": "bcefebd80336f0ee9320e9af87f96af31e3c6faabba9889f8986478809f27659",
+        "sha256": "5ffd753e356cd59d789179f56c33df86481721643f6ec250a013faf4da49ab26",
         "dilemmaId": "hs06_ten_years_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-lifeboat.html",
-        "sha256": "4c481608ffbecb78d6419ef4d917b23d876c8a93e32a51e78dfe6c60de50d92e",
+        "sha256": "dbd5a46b8b00d185be4dea8cee8922ad636ee026007b79ef8da5f5eb1a52dedc",
         "dilemmaId": "hs07_lifeboat_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-ninety-percent-sure.html",
-        "sha256": "36bc268c65e07c94ce4211bf8576efa7a99090fc821e6222f2a2e7d26f447c7a",
+        "sha256": "7e54709597f9889138e62c3f3327fc20f168c16906263ce6e2348cbb884a953e",
         "dilemmaId": "hs08_ninety_percent_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-ai-diagnosis.html",
-        "sha256": "57d7b980abda667c26d1f3f51197203c8bacf04e6dba43c330850870326e6172",
+        "sha256": "0f728f3abae66b410dd1c64c38722ba04a944f139fe050f118e88e2222ef4c89",
         "dilemmaId": "hs09_ai_diagnosis_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-perfect-copy.html",
-        "sha256": "771084d8d2ab0b90278a37683f01e15501c75ae026aecce732b0215377b4447a",
+        "sha256": "2ea3a4b647966d74ff6dd4d320ae6a5d460305fa637639b477c24d8be554a817",
         "dilemmaId": "hs10_perfect_copy_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-wallet.html",
-        "sha256": "4db826e4dbb63e8ed2603944e3eec0046e9105e05be000c067963856959a8bd3",
+        "sha256": "50c8fdfbdf6b4c21b80035f78568f601dc6d55381e4a28091f3162ca94c2ff54",
         "dilemmaId": "ss01_wallet_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-password.html",
-        "sha256": "486faafe4569c77f582cd6ba6009649398989d7197a355ab37245cde721b8cec",
+        "sha256": "c7a849d65d37f06194ecbd07fb66e8ea6d88c302567eb4f801cb09b4938fe2b0",
         "dilemmaId": "ss02_password_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-promotion.html",
-        "sha256": "3a917e1cac695366086e5b44c7f0d4048d6ab626753d7059d723ac000163aaf5",
+        "sha256": "510784763a8f4eea94f9896cbc0a93136adfc718ef397574bc1b468ae1ad5aa0",
         "dilemmaId": "ss03_promotion_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-scholarship.html",
-        "sha256": "deb1d73c0554cf8675aecbab230a50a5c888269f8f92448b96775bbccc08863c",
+        "sha256": "aa86f9238915606b9ed5984065580c3aa99e662d08256c95eb3ba11c26d05e03",
         "dilemmaId": "ss04_scholarship_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-house.html",
-        "sha256": "10b92ebd4cd82d873ee65fde697db557da30c8bbfc8cd9724fb1119b13f7bd7b",
+        "sha256": "3ef84d0e948179b369401ed493006c5ea304fe13df2ba586c7ce90246c62be84",
         "dilemmaId": "ss05_house_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-layoff.html",
-        "sha256": "4d7ff006ff61e16a9b0256bf6e6071ff259bb9bcc46899d66ff95583ecf807c5",
+        "sha256": "db9cdb312b308e009440083c8f666edad9852f70c28753e6347d8e5be0b3ac0e",
         "dilemmaId": "ss06_layoff_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-100000.html",
-        "sha256": "4f9c281a73e2780ebce7c1e61d1d5ec3dd03d010a574bdf3140fc27acebdcce2",
+        "sha256": "7fe419b4957045f4e66144ee9f3a11a15ca4062504897c85e5a16bc9f56096fa",
         "dilemmaId": "ss07_inheritance_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-wedding.html",
-        "sha256": "6ef5a64f7645e9c868f16a7ba03235a8483d0a78fbfcb3f3402e78fc2ac42085",
+        "sha256": "4a410c25b7c348e9fb77ee0726ebcabd0be557f6c12c2b9b26199b45312dd3b4",
         "dilemmaId": "ss08_wedding_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-memory.html",
-        "sha256": "67d6360c738f772a61425ce692e16bc36009057dea035f806016812e735e6d41",
+        "sha256": "caa6291dea0d446e26bb9976a125c84130d5ea2c8e99567e9bcee6aaf74ae640",
         "dilemmaId": "ss09_memory_v1"
       },
       {
         "path": "research/ai-trolley-study/report/scenario-proof-the-dream-job.html",
-        "sha256": "30165305fb2c6e40a38adcb7e7f43cc5b9ef1ab6d672741769d3afcc5ba5878a",
+        "sha256": "67b14a7ce9542cd64fa38418b91e0d62aa074310695dad3065c056e2b6d2b4a0",
         "dilemmaId": "ss10_dream_job_v1"
       }
     ]
@@ -160,6 +160,7 @@
     "originalChoiceCells": 240,
     "originalForecastCells": 240,
     "originalRationaleCells": 240,
+    "originalRationaleTexts": 719,
     "originalOrderCells": 480,
     "originalResponsesByArm": {
       "choice": {
@@ -182,6 +183,9 @@
     "reasoningCellsWithBalancedOrder": 80,
     "atlasScenarios": 20,
     "atlasOriginalPanelRows": 240,
+    "atlasSelectedRationaleQuotes": 151,
+    "atlasRationaleChoiceSides": 40,
+    "atlasRationaleChoiceSidesWithNoUsableQuotes": 5,
     "atlasReasoningConditions": 80,
     "interpretationBoundaries": 4
   }

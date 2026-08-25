@@ -1,0 +1,17 @@
+order,id,title,strength,caveat,tier,chapter
+1,FIND-001,"Decisive alone, divided together",35,2,Primary,"Decisive alone, divided together"
+2,FIND-002,Models imagine a more divided crowd,34,3,Primary,The humans the models imagined
+3,FIND-014,Models cast humans as more self-protective,34,4,Primary,The humans the models imagined
+4,FIND-003,Reasoning selectively changes judgments,33,3,Primary,Reasoning moved edge cases
+5,FIND-006,Evaluation configuration matters,33,4,Primary,A model name was not enough
+6,FIND-004,Reasoning does not create consensus,32,3,Primary,Reasoning moved edge cases
+7,FIND-015,Model origin did not predict moral direction,31,4,Primary,Model passport did not predict morality
+8,FIND-012,Three perfect option-position reversals,32,2,Secondary,A model name was not enough
+9,FIND-013,Fresh controls mostly reproduced,31,4,Secondary,A model name was not enough
+10,FIND-009,The closest and farthest model pairs,30,3,Secondary,Model passport did not predict morality
+11,FIND-016,Consensus did not follow one moral rule,30,4,Secondary,Linked story
+12,FIND-011,The only reasoning majority reversal,29,3,Secondary,Reasoning moved edge cases
+13,FIND-005,"More compute, usually the same choice",27,4,Secondary,Reasoning moved edge cases
+14,FIND-007,Rationales make conflicts legible,27,4,Secondary,Cross-cutting evidence layer
+15,FIND-010,"The $100,000 was the most divisive dilemma",24,2,Tertiary,Linked story
+16,FIND-008,"Feature profiles are tendencies, not traits",21,5,Tertiary,Linked story

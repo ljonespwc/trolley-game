@@ -1,12 +1,16 @@
 # The Trolley Game AI Study — Report Production Plan
 
-**Status:** Working production plan; no analysis or report conclusions implied
+**Status:** Focused Checkpoint 4B meta-analysis complete; ready to revise the
+Checkpoint 5 story and visual plan
 **Created:** August 22, 2026
-**Last updated:** August 24, 2026
-**Current checkpoint:** Five-scenario atlas format review; Checkpoint 4 finding
-selection has not started
+**Last updated:** August 25, 2026
+**Current checkpoint:** Review the focused meta-analysis in
+`analysis/checkpoint-4b-focused-meta-analysis.md`; all twenty Scenario Atlas
+pages are complete and committed in `8fdc642`
 **Question authority:** `analysis-question-register.md`
 **Experiment authority:** `experiment-spec.md`
+**Microsite coordination checklist:** `microsite-production-checklist.md`
+**Microsite visual direction:** `microsite-visual-brief.md`
 
 ## 1. Objective
 
@@ -24,14 +28,17 @@ without forcing every calculation into the main narrative.
 
 The reader-facing report should support a two-speed reading experience:
 
-1. a forceful opening that communicates the strongest five to seven findings;
-   and
-2. a broader, linked findings index that lets an interested reader explore up
-   to another ten to fifteen validated observations without turning the opening
-   into a catalogue.
+1. a forceful opening that communicates the primary findings; and
+2. a broader, linked findings index that lets an interested reader scan the
+   secondary and tertiary stories without turning the opening into a catalogue.
 
-The second layer is a capacity target, not a quota. It must never be padded with
-weak, redundant, or caveat-dominated claims merely to reach a count.
+The second layer is not a quota. It must not repeat the same conclusion under
+several headlines merely to create a larger inventory.
+
+**Scenario Atlas approval:** Lance approved and locked all twenty scenario
+pages on August 25, 2026. Subsequent report work may link to and quote those
+pages but must not regenerate or structurally revise them without a new
+explicit request.
 
 ## 2. Current scope
 
@@ -48,13 +55,15 @@ The current report must not depend on:
 
 - forecast accuracy against Trolley Game players;
 - claims about how representative people or humanity behave;
-- the unexecuted Neal.fun model study;
+- the superseded Neal.fun model study or any unexecuted Neal.fun model output;
 - new model requests or provider spend;
 - additional production data exports; or
 - a narrative selected before the analyses pass their validation checks.
 
-Human validation and Neal.fun analysis remain parked as TBD work in the question
-register.
+Human validation remains parked as TBD work in the question register. The
+frozen Neal.fun thematic codebook may supply bounded archival context from the
+2022 site-choice snapshot, with 2026 as a sensitivity comparison. It must not
+be pooled with Trolley Game evidence or presented as a Neal.fun model study.
 
 ## 3. Organizing model
 
@@ -79,10 +88,10 @@ tables should not contain hand-written editorial conclusions.
 | Analytical facts | Store reproducible metrics and comparisons | Generated SQLite views plus CSV and JSON |
 | Answer ledger | Track question status and the findings that answer it | Editable Markdown index |
 | Finding cards | Preserve answers, evidence, caveats, rubric scores, and visual references | One Markdown file per distinct finding |
-| Findings index | Make lead and supporting findings discoverable through concise reader-facing entries | Generated index data linked to stable finding IDs |
+| Findings index | Make primary, secondary, and tertiary findings discoverable through concise reader-facing entries | Generated index data linked to stable finding IDs |
 | Scenario atlas | Present all twenty dilemmas and their complete model-level results | Generated structured JSON plus reader-facing sections |
 | Main report | Tell the smallest strong evidence-backed story | One report source and one delivery surface |
-| Methods material | Make the study auditable without overwhelming the narrative | Technical appendix and reproducibility package |
+| Methods material | Make the study auditable without overwhelming the narrative | Methods and reproducibility section |
 
 The frozen warehouses remain the source of truth for numerical evidence.
 Generated CSV, JSON, tables, charts, and report text are derived artifacts.
@@ -104,7 +113,7 @@ Create an answer ledger once analysis begins. Its compact index should contain:
 | Status | Not started, analyzing, answered, inconclusive, deferred, merged, or rejected |
 | Analysis module | Calculation family responsible for the evidence |
 | Finding IDs | One or more finding cards that answer the question |
-| Report tier | Lead, supporting, appendix, or do not report |
+| Report tier | Primary, secondary, or tertiary |
 | Note | Short disposition or reason |
 
 Several questions may be answered by one finding. One question may also require
@@ -249,16 +258,32 @@ of the computation that caused an answer.
 For the public report, rationales should be used as selected illustrations, not
 as a comprehensive rationale table and not as quantitative evidence about the
 prevalence of moral principles. A rationale may appear when it makes a genuine
-model disagreement or a reasoning-treatment shift easier to understand. It
-must remain attached to its model, dilemma, condition, and stored choice, and
-any contradiction between the text and stored choice must be disclosed or the
+model disagreement or a reasoning-treatment shift easier to understand. Its
+source record must remain attached to its model, dilemma, condition, and stored
+choice even when the reader-facing scenario card omits model attribution. Any
+contradiction between the text and stored choice must be disclosed or the
 quotation excluded.
 
 The default public treatment is therefore:
 
 - a small number of contrasting quotations in relevant finding sections;
-- an optional “Why the models split” passage in selected scenario entries;
-- no requirement to include rationales for all twenty dilemmas;
+- one compact rationale section on every scenario page, placed after the model
+  table and organized into two cards using the exact choice names;
+- only the section heading `How the models explained their choices` above the
+  cards; do not repeat or summarize the scenario there;
+- up to five complete, meaningfully distinct quotations for each choice, with
+  no more than one quotation from the same model on a side;
+- fewer than five quotations whenever the eligible responses are repetitive or
+  sparse; never pad a card with near-duplicates and never split one response
+  into multiple quotations;
+- a quiet empty state inside the choice card when no eligible rationale supports
+  that choice;
+- choice names in the established pale gold, with `rationale` kept at the same
+  size in regular white text;
+- the choice cards as the only containers: no per-row rationale controls,
+  nested quote boxes, repeated vertical accent bars, or quote dividers;
+- a short note in the scenario's existing method list explaining that each
+  model supplied three separate rationale responses;
 - no claim that a rationale exposes a model's hidden internal reasoning; and
 - no quantitative moral-principle coding unless the independent double-coding
   gate above is completed.
@@ -311,7 +336,7 @@ Every scenario section should contain:
 6. the twelve-model choice table;
 7. reasoning-treatment commentary or a compact table annotation only when it
    clarifies the result;
-8. optional notable rationale material under the frozen quote rule; and
+8. the two-card rationale treatment defined in Section 6.6; and
 9. short, human-readable sample and method notes after the evidence they
    qualify.
 
@@ -341,9 +366,9 @@ The commentary should sound human-written and make the interesting part easy
 to grasp on the first read. Lead with the concrete surprise, disagreement, or
 pattern; use ordinary words and specific model or choice names; and avoid
 academic throat-clearing, generic report language, or a mechanical recital of
-the table. Use no more than one em dash across the commentary heading and
-paragraph. Prefer a period, comma, colon, or a shorter sentence when a second
-em dash would make the writing feel patterned or machine-written.
+the table. Follow the punctuation standard in
+`report-public-voice-and-finding-template.md`, including its no-em-dash and
+ellipsis-spacing rules.
 
 For number style inside observation callouts, spell out whole-number model
 counts from one through twelve in both headings and paragraphs. Use numerals
@@ -419,13 +444,13 @@ read like a clear public investigation rather than an academic paper or a
 dashboard. The top-level structure is answer-first, while the evidence remains
 auditable.
 
-### 8.1 Opening: the strongest five to seven conclusions
+### 8.1 Opening: the primary conclusions
 
 The opening should contain:
 
 1. a short technical summary stating the main result in plain language;
-2. the strongest five to seven validated conclusions, written as declarative
-   result-led headings; and
+2. the selected primary conclusions, written as declarative result-led
+   headings; and
 3. one hero visual that makes the central pattern understandable before the
    reader encounters methodological detail.
 
@@ -442,9 +467,9 @@ scenarios that most strongly support or challenge it.
 ### 8.2 Explore the findings: a linked visual and text index
 
 Immediately after the opening, provide a concise index of the report's
-validated findings. The index should include the lead findings and may include
-up to another ten to fifteen distinct supporting observations drawn from the
-cross-cutting analyses and especially revealing scenario-level results.
+validated findings. The index should include the primary findings followed by
+distinct secondary and tertiary stories drawn from the cross-cutting analyses
+and especially revealing scenario-level results.
 
 Every index entry should contain:
 
@@ -473,7 +498,7 @@ not communicate evidence.
 
 ### 8.3 Main narrative chapters
 
-The lead findings should then form a short sequence of result-led chapters.
+The primary findings should then form a short sequence of result-led chapters.
 Each chapter should combine related findings rather than repeat the index. A
 chapter must include:
 
@@ -484,9 +509,10 @@ chapter must include:
 - a nearby limitation or robustness result; and
 - links into the scenario atlas.
 
-Supporting findings that merit explanation but not a full chapter can use
-short anchored finding sections. Caveat-heavy or primarily audit-oriented
-results belong in the technical appendix, not the reader index.
+Secondary and tertiary findings can use shorter anchored sections while
+remaining visible in the reader index. The methods material carries audit
+detail, but no validated finding is hidden in a separate appendix or discarded
+into an omit pile.
 
 ### 8.4 Explore all twenty dilemmas
 
@@ -552,8 +578,7 @@ The required technical-report roles map to this plan as follows:
 ## 9. Report-inclusion rubric
 
 Use the rubric defined in `analysis-question-register.md` to decide whether a
-finding is a lead, supporting evidence, technical appendix material, or not
-reportable. Score:
+finding is primary, secondary, or tertiary. Score:
 
 - effect size;
 - robustness;
@@ -610,26 +635,39 @@ then inspect the validated module and scenario outputs for additional distinct
 findings that could make the broader index useful. Add a card only when the
 observation has its own evidence, implication, and robustness treatment.
 
-Assign each validated card to one of four dispositions:
+Assign each validated card to one of three public dispositions:
 
-- five to seven lead findings for the opening and main chapters;
-- up to ten to fifteen additional index-worthy supporting findings;
-- technical appendix material; or
-- omit from the public report.
+- primary findings for the opening and main chapters;
+- secondary findings for prominent entries in the linked findings index; or
+- tertiary findings for more specialized but still public and scannable
+  entries.
 
-**Gate:** The lead and supporting findings are selected from validated cards,
-not from untracked exploratory notes. The index has enough range to reward
-exploration without repeating one conclusion under several headlines or
-padding the inventory to meet a numeric target.
+**Gate:** The primary, secondary, and tertiary findings are selected from
+validated cards, not from untracked exploratory notes. The index has enough
+range to reward exploration without repeating one conclusion under several
+headlines or padding the inventory to meet a numeric target.
 
 ### Phase 5 — Visual and narrative production
+
+Begin with Checkpoint 5A. Use
+`report-public-voice-and-finding-template.md` as the durable editorial
+standard, then test one primary finding and one secondary finding as complete
+vertical slices before rewriting the remaining inventory. The prototypes must
+include the index treatment, click-through opening, principal visual,
+interpretation, scenario doors, evidence boundary, and next-story route.
+
+Checkpoint 5A uses a light editorial proof without deciding whether the final
+report belongs on The Abundance Trap or The Trolley Game domain. Its appearance
+is a review surface, not a final brand decision.
 
 Design one evidence format per selected finding, choose and build the hero
 visual, assemble the opening and linked findings index, then build the main
 narrative, complete scenario atlas, and methods material from the same
 validated outputs.
 
-**Gate:** Every public quantitative claim and visual matches its source output;
+**Gate:** The two prototypes first establish an approved public voice and
+finding-section anatomy. After that approval, every public quantitative claim
+and visual matches its source output;
 every visual has an adjacent interpretation and caveat where necessary. Every
 index entry resolves to a full finding card and a reader-facing destination.
 
@@ -666,8 +704,8 @@ The production system is ready for report writing when:
 - direct and reasoning conditions cannot be accidentally conflated;
 - model expectations cannot be mislabeled as accurate human forecasts;
 - the strongest findings are selected through the rubric;
-- five to seven lead findings and up to ten to fifteen additional index-worthy
-  findings can be distinguished without padding or duplication;
+- primary, secondary, and tertiary findings can be distinguished without
+  padding or duplication;
 - every indexed finding has a reader heading, concise takeaway, evidence cue,
   caveat or scope cue, and working links to detail and relevant scenarios;
 - rationales are used only as attributed illustrations unless the independent

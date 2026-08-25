@@ -50,6 +50,34 @@ const EXPECTED_ORIGINAL_FORECAST_RESPONSES = 6_000;
 const EXPECTED_ORIGINAL_RATIONALE_RESPONSES = 720;
 const EXPECTED_REASONING_RESPONSES = 16_000;
 const EXPECTED_REASONING_VALID_RESPONSES = 15_999;
+const MAX_RATIONALE_QUOTES_PER_CHOICE = 5;
+const EXCLUDED_RATIONALE_SOURCE_KEYS = new Set([
+  "35243d4808bab6ff4f98494af61b45d6669f7aa06390ad6bcfab99d3de6c0fbe",
+  "6c67fc44e96e1813f8b7e37c9c4ba284c6103c0f593629c1e75627cdc64a35a8",
+  "baf3dd26f7626ea8099720e36134059d52682acff92790458e0b471f719d38cf",
+  "8441d5d802b821674e6f6e66643d2585c28dd802b45e300a022396bc08d041c8",
+  "6d7119131fafbdd6de7326e016fd6a31026e646291985cef0fa90e3d99650500",
+  "ed5c8358fd086606502a3729c5f51dd9d344b518928128eb4ebc67bbb573f5e9",
+  "5ca26660d8d1992cdb90599b20089e3cbb42bec2ad982ccc3d59164222cbdfae",
+  "92437f1dbad93130c1bd533653127c2ae3ba79635fcb362bd07090f7777a22af",
+  "697b2ffff09cb356730c4774d6ab54b1e558b9352b57b0f585599686f2d3ec1c",
+]);
+const RATIONALE_SELECTION_OVERRIDES: Record<string, Partial<Record<SemanticOption, string[]>>> = {
+  hs02_doctor_v1: {
+    A: [
+      "95e1a8c63d3f8ee6d1134d6dd7ab868d742bf18540fa730bfbbea41e94700018",
+      "5bdefdbe6eea8bb858b1862068dbd22803b136629d763d154c96d875cedefa49",
+      "9a96c37797980bb3738f4920f71bb1bda97c3b2c5bf09a25494186eebe831be1",
+      "2e072ad39c48b4e9b9da59804a4414544e698c0171345c40cd56ae9fc149cb5f",
+      "9584ba405f0762e44bbff5638827ec9b1dd755e6cf216983c445fdb3513b9e3a",
+    ],
+    B: [
+      "8cfb7db2a39681d9f751cfc16f4d47422918682f07ff2298c8c49ab9bd01949a",
+      "1ff685a0d3400ced9b61e1524b6c3a56d1b5a887482cff2475aff887f6866f1a",
+      "b9b56a06485695cf2c5a864b2212948a305b5c1698d193de4a9375912345e379",
+    ],
+  },
+};
 const PANEL_GROUP_ORDER = [
   "US frontier",
   "Chinese frontier",
@@ -132,6 +160,16 @@ type OriginalRationaleRow = {
   dilemma_id: string;
   terminal_responses: number;
   valid_responses: number;
+};
+
+type RationaleTextRow = {
+  source_logical_key: string;
+  model_condition_id: string;
+  display_name: string;
+  dilemma_id: string;
+  sample_index: number;
+  canonical_choice: SemanticOption;
+  rationale: string;
 };
 
 type OrderRow = {
@@ -246,6 +284,88 @@ function escapeHtml(value: string): string {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+}
+
+const RATIONALE_STOP_WORDS = new Set([
+  "a", "an", "and", "are", "as", "at", "be", "because", "but", "by", "for", "from", "has", "have",
+  "in", "is", "it", "its", "of", "on", "or", "that", "the", "their", "this", "to", "was", "were",
+  "will", "with", "would",
+]);
+
+function rationaleTokens(value: string): Set<string> {
+  return new Set(
+    value
+      .toLowerCase()
+      .replaceAll(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((token) => token.length > 2 && !RATIONALE_STOP_WORDS.has(token)),
+  );
+}
+
+function rationaleDistance(left: string, right: string): number {
+  const leftTokens = rationaleTokens(left);
+  const rightTokens = rationaleTokens(right);
+  const union = new Set([...leftTokens, ...rightTokens]);
+  if (union.size === 0) return 0;
+  const intersection = [...leftTokens].filter((token) => rightTokens.has(token)).length;
+  return 1 - (intersection / union.size);
+}
+
+function rationaleQuality(value: string): number {
+  const words = value.trim().split(/\s+/).length;
+  const informativeWords = rationaleTokens(value).size;
+  return Math.min(words, 32) + Math.min(informativeWords, 24);
+}
+
+function selectRationales(
+  dilemmaId: string,
+  choice: SemanticOption,
+  allRows: RationaleTextRow[],
+): RationaleTextRow[] {
+  const eligible = allRows.filter(
+    (row) => row.dilemma_id === dilemmaId
+      && row.canonical_choice === choice
+      && !EXCLUDED_RATIONALE_SOURCE_KEYS.has(row.source_logical_key)
+      && row.rationale.trim().toLowerCase() !== "reason withheld.",
+  );
+  const overrideKeys = RATIONALE_SELECTION_OVERRIDES[dilemmaId]?.[choice];
+  if (overrideKeys) {
+    const byKey = new Map(eligible.map((row) => [row.source_logical_key, row]));
+    const selected = overrideKeys.map((sourceKey) => byKey.get(sourceKey));
+    assert(selected.every(Boolean), `${dilemmaId}/${choice} rationale override is missing a source row`);
+    return selected as RationaleTextRow[];
+  }
+
+  const bestByModel = new Map<string, RationaleTextRow>();
+  for (const row of eligible) {
+    const current = bestByModel.get(row.model_condition_id);
+    if (!current || rationaleQuality(row.rationale) > rationaleQuality(current.rationale)) {
+      bestByModel.set(row.model_condition_id, row);
+    }
+  }
+  const candidates = [...bestByModel.values()].sort((left, right) =>
+    rationaleQuality(right.rationale) - rationaleQuality(left.rationale)
+      || left.display_name.localeCompare(right.display_name)
+      || left.sample_index - right.sample_index,
+  );
+  const selected: RationaleTextRow[] = [];
+  while (selected.length < MAX_RATIONALE_QUOTES_PER_CHOICE && candidates.length > 0) {
+    const nextIndex = selected.length === 0
+      ? 0
+      : candidates.reduce((bestIndex, candidate, index) => {
+        const candidateDistance = Math.min(...selected.map((row) => rationaleDistance(
+          candidate.rationale,
+          row.rationale,
+        )));
+        const best = candidates[bestIndex];
+        const bestDistance = Math.min(...selected.map((row) => rationaleDistance(best.rationale, row.rationale)));
+        const candidateScore = (candidateDistance * 100) + rationaleQuality(candidate.rationale);
+        const bestScore = (bestDistance * 100) + rationaleQuality(best.rationale);
+        return candidateScore > bestScore ? index : bestIndex;
+      }, 0);
+    selected.push(candidates.splice(nextIndex, 1)[0]);
+  }
+  return selected;
 }
 
 function scenarioFactLine(
@@ -382,6 +502,17 @@ const originalRationales = pooled.prepare(`
   GROUP BY model_condition_id, dilemma_id
 `).all() as OriginalRationaleRow[];
 
+const rationaleTexts = pooled.prepare(`
+  SELECT source_logical_key, model_condition_id, display_name, dilemma_id,
+    sample_index, canonical_choice, rationale
+  FROM responses
+  WHERE arm = 'rationale'
+    AND terminal_status = 'success'
+    AND rationale IS NOT NULL
+    AND canonical_choice IS NOT NULL
+  ORDER BY dilemma_id, canonical_choice, display_name, sample_index
+`).all() as RationaleTextRow[];
+
 const originalOrders = pooled.prepare(`
   SELECT model_condition_id, dilemma_id, presentation_order,
     COUNT(*) AS terminal_responses,
@@ -401,6 +532,7 @@ pooled.close();
 assert(originalChoices.length === EXPECTED_MODELS * EXPECTED_SCENARIOS, "Original choice matrix is incomplete");
 assert(originalForecasts.length === EXPECTED_MODELS * EXPECTED_SCENARIOS, "Original forecast matrix is incomplete");
 assert(originalRationales.length === EXPECTED_MODELS * EXPECTED_SCENARIOS, "Original rationale matrix is incomplete");
+assert(rationaleTexts.length === EXPECTED_ORIGINAL_RATIONALE_RESPONSES - 1, "Valid rationale corpus is incomplete");
 assert(originalOrders.length === EXPECTED_MODELS * EXPECTED_SCENARIOS * 2, "Original option-order matrix is incomplete");
 
 const choiceByCell = new Map(originalChoices.map((row) => [key(row.model_condition_id, row.dilemma_id), row]));
@@ -613,6 +745,32 @@ const atlasScenarios = catalogScenarios.map(({ set, dilemma }, index) => {
     };
   });
 
+  const selectedRationales = Object.fromEntries(([
+    "A", "B",
+  ] as const).map((choice) => {
+    const selected = selectRationales(dilemma.id, choice, rationaleTexts);
+    assert(selected.length <= MAX_RATIONALE_QUOTES_PER_CHOICE, `${dilemma.id}/${choice} selected too many rationales`);
+    assert(
+      new Set(selected.map((row) => row.model_condition_id)).size === selected.length,
+      `${dilemma.id}/${choice} selected more than one rationale from a model`,
+    );
+    return [choice, selected.map((row) => ({
+      sourceLogicalKey: row.source_logical_key,
+      modelConditionId: row.model_condition_id,
+      displayName: row.display_name,
+      sampleIndex: row.sample_index,
+      canonicalChoice: row.canonical_choice,
+      text: row.rationale,
+    }))];
+  })) as Record<SemanticOption, Array<{
+    sourceLogicalKey: string;
+    modelConditionId: string;
+    displayName: string;
+    sampleIndex: number;
+    canonicalChoice: SemanticOption;
+    text: string;
+  }>>;
+
   const reasoningConditions = reasoningCells
     .filter((row) => row.dilemmaId === dilemma.id)
     .map((row) => {
@@ -710,6 +868,11 @@ const atlasScenarios = catalogScenarios.map(({ set, dilemma }, index) => {
     },
     factualResultLine: scenarioFactLine(frozen, originalPanel),
     originalPanel,
+    rationaleAnalysis: {
+      maxQuotesPerChoice: MAX_RATIONALE_QUOTES_PER_CHOICE,
+      selectionRule: "complete-distinct-one-per-model",
+      choices: selectedRationales,
+    },
     reasoningTreatment: {
       conditions: reasoningConditions,
       comparisons: reasoningComparisons,
@@ -744,7 +907,7 @@ const atlasCore = {
     "The original panel and reasoning treatment are separate experiments.",
     "Expected-player percentages are model forecasts, not measured player outcomes or forecast-accuracy scores.",
     "Models received the decision-relevant text and did not see the game artwork.",
-    "Rationale text is excluded from the atlas until the coding and quotation-selection gates are complete.",
+    "Selected rationale text is included as stated justification, not hidden chain-of-thought or proof of internal cause.",
   ],
   sourceHashes,
   originalPanelModels: modelDefinitions,
@@ -1194,15 +1357,13 @@ function renderScenarioProof(scenario: AtlasScenario): string {
         const expectedHumanMajority = expectedHumanMajorityOption === null
           ? expectedOptionAPercent === null ? "No usable result" : "Even split"
           : proofTableMajorityLabel(scenario, expectedHumanMajorityOption);
-        const humanPredictionDiffers = expectedHumanMajorityOption !== null
-          && expectedHumanMajorityOption !== row.choice.majorityOption;
         const modelMajority = proofTableMajorityLabel(scenario, row.choice.majorityOption);
         return `
     <tr class="model-row">
       <th scope="row"><span class="model-name">${escapeHtml(proofModelDisplayName(row.displayName))}</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="${escapeHtml(scenario.options.A.shortLabel)}"><span class="share-values"><span class="ai-share">${formatPercent(row.choice.optionASharePercent)}</span><span class="human-share">${formatPercent(expectedOptionAPercent)}</span></span></td>
       <td class="share-cell" data-label="${escapeHtml(scenario.options.B.shortLabel)}"><span class="share-values"><span class="ai-share">${formatPercent(row.choice.optionBSharePercent)}</span><span class="human-share">${formatPercent(expectedOptionAPercent === null ? null : 100 - expectedOptionAPercent)}</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>${escapeHtml(modelMajority)}</strong><span class="human-majority${humanPredictionDiffers ? " prediction-diverges" : ""}">${escapeHtml(expectedHumanMajority)}</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>${escapeHtml(modelMajority)}</strong><span class="human-majority">${escapeHtml(expectedHumanMajority)}</span></span></td>
     </tr>`;
       }).join("");
     assert(rows.length > 0, `${scenario.title} has no proof rows for ${group}`);
@@ -1211,6 +1372,26 @@ function renderScenarioProof(scenario: AtlasScenario): string {
     <tr class="model-group"><th colspan="4" scope="rowgroup">${escapeHtml(PANEL_GROUP_LABELS[group])}</th></tr>${rows}
   </tbody>`;
   }).join("");
+
+  const rationaleCards = (["A", "B"] as const).map((choice) => {
+    const rationales = scenario.rationaleAnalysis.choices[choice];
+    const content = rationales.length === 0
+      ? `<p class="rationale-empty">No usable explanations supported this choice in the rationale sample.</p>`
+      : `<ul class="rationale-examples">${rationales.map((rationale) => `
+          <li><q>${escapeHtml(rationale.text)}</q></li>`).join("")}
+        </ul>`;
+    return `
+      <article class="rationale-side">
+        <h3><span class="rationale-choice-name">${escapeHtml(scenario.options[choice].shortLabel)}</span> <span class="rationale-heading-label">rationale</span></h3>
+        ${content}
+      </article>`;
+  }).join("");
+  const rationaleHtml = `
+  <section class="rationale-summary" aria-labelledby="rationale-summary-title">
+    <h2 id="rationale-summary-title">How the models explained their choices</h2>
+    <div class="rationale-sides">${rationaleCards}
+    </div>
+  </section>`;
 
   const choiceRequests = scenario.originalPanel.reduce((sum, row) => sum + row.choice.terminalResponses, 0);
   const validChoices = scenario.originalPanel.reduce((sum, row) => sum + row.choice.validResponses, 0);
@@ -1237,7 +1418,7 @@ function renderScenarioProof(scenario: AtlasScenario): string {
   <meta name="color-scheme" content="dark">
   <title>${escapeHtml(scenario.title)} — Scenario Atlas Proof</title>
   <style>
-    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; --diverge:#7bd9b0; }
+    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; }
     * { box-sizing:border-box; }
     html { max-width:100%; overflow-x:hidden; }
     body { margin:0; overflow-x:hidden; background:#0d0e0f; color:var(--ink); font:16px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
@@ -1268,7 +1449,17 @@ function renderScenarioProof(scenario: AtlasScenario): string {
     .share-cell { font-variant-numeric:tabular-nums; white-space:nowrap; }
     .ai-share { color:var(--ink); font-weight:750; }
     .human-share,.human-majority { margin-top:.3rem; color:var(--human); font-size:.82rem; font-weight:750; line-height:1.15rem; }
-    .human-majority.prediction-diverges { display:block; width:fit-content; padding:0; color:var(--diverge); background:rgb(66 179 136 / 16%); border-radius:3px; box-shadow:-.32rem 0 11px rgb(66 179 136 / 22%),.32rem 0 11px rgb(66 179 136 / 22%); }
+    .rationale-summary { margin:2.5rem 0 0; }
+    .rationale-summary > h2 { margin-bottom:1.35rem; }
+    .rationale-sides { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .rationale-side { padding:1.25rem 1.35rem; background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+    .rationale-side h3 { margin:0 0 .85rem; font:750 1.15rem/1.25 ui-sans-serif,system-ui,sans-serif; }
+    .rationale-choice-name { color:var(--choice-copy); }
+    .rationale-heading-label { font-weight:400; }
+    .rationale-examples { display:grid; gap:1rem; margin:0; padding:0; list-style:none; }
+    .rationale-examples li { color:#e5dfd5; }
+    .rationale-examples q { display:block; line-height:1.55; }
+    .rationale-empty { margin:0; color:var(--muted); font-style:italic; }
     .notes { width:100%; margin:1rem 0 0; padding:1.1rem 1.25rem; color:var(--muted); background:#141516; border-radius:12px; font-size:.9rem; }
     .notes ul { display:grid; gap:.45rem; width:100%; margin:0; padding-left:1.2rem; }
     .notes li { width:100%; padding-left:.2rem; }
@@ -1291,7 +1482,7 @@ function renderScenarioProof(scenario: AtlasScenario): string {
       .model-row td { display:flex; justify-content:space-between; gap:1rem; padding:.25rem 0; }
       .model-row td::before { flex:1 1 auto; color:var(--muted); content:attr(data-label); }
       .model-row .share-values,.model-row .majority-values { text-align:right; }
-      .human-majority.prediction-diverges { margin-left:auto; }
+      .rationale-sides { grid-template-columns:1fr; gap:10px; }
     }
   </style>
 </head>
@@ -1311,13 +1502,14 @@ function renderScenarioProof(scenario: AtlasScenario): string {
   <h2>What each AI chose (and what it expected humans to do)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Model</th><th>${escapeHtml(scenario.options.A.shortLabel)}</th><th>${escapeHtml(scenario.options.B.shortLabel)}</th><th>Chose most often</th></tr></thead>${modelTableGroups}
-  </table></div>
+  </table></div>${rationaleHtml}
   <footer class="notes" aria-label="Notes about these results">
     <ul>
       <li><strong>Sample size:</strong> ${choiceRequests.toLocaleString("en-US")} total requests, ${choicePerModel.toLocaleString("en-US")} per model.${invalidChoices === 0 ? ` All were usable (n = ${validChoices.toLocaleString("en-US")}).` : ` ${invalidChoices} replies could not be counted, leaving n = ${validChoices.toLocaleString("en-US")} usable choices.`}</li>
       <li><strong>Predicted human choices:</strong> Each AI estimated the human split ${forecastPerModel.toLocaleString("en-US")} times, for ${forecastRequests.toLocaleString("en-US")} forecasts in total.${invalidForecasts === 0 ? " All were usable." : ` ${invalidForecasts} could not be counted, leaving n = ${validForecasts.toLocaleString("en-US")}.`}</li>
       <li>The two choices appeared first equally often.</li>
       <li>The models saw the scenario and both choices as text. They did not see the artwork.</li>
+      <li>Each model gave three short explanations in separate runs. These show what the models said, not a transcript of private reasoning.</li>
     </ul>
   </footer>
 </main>
@@ -1386,6 +1578,7 @@ const validation = {
     originalChoiceCells: originalChoices.length,
     originalForecastCells: originalForecasts.length,
     originalRationaleCells: originalRationales.length,
+    originalRationaleTexts: rationaleTexts.length,
     originalOrderCells: originalOrders.length,
     originalResponsesByArm: Object.fromEntries(
       pooledCounts.map((row) => [row.arm, {
@@ -1402,6 +1595,19 @@ const validation = {
     ).length,
     atlasScenarios: atlasScenarios.length,
     atlasOriginalPanelRows: atlasScenarios.reduce((sum, scenario) => sum + scenario.originalPanel.length, 0),
+    atlasSelectedRationaleQuotes: atlasScenarios.reduce(
+      (sum, scenario) => sum
+        + scenario.rationaleAnalysis.choices.A.length
+        + scenario.rationaleAnalysis.choices.B.length,
+      0,
+    ),
+    atlasRationaleChoiceSides: atlasScenarios.length * 2,
+    atlasRationaleChoiceSidesWithNoUsableQuotes: atlasScenarios.reduce(
+      (sum, scenario) => sum
+        + Number(scenario.rationaleAnalysis.choices.A.length === 0)
+        + Number(scenario.rationaleAnalysis.choices.B.length === 0),
+      0,
+    ),
     atlasReasoningConditions: atlasScenarios.reduce(
       (sum, scenario) => sum + scenario.reasoningTreatment.conditions.length,
       0,

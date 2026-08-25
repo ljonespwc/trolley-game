@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>The $100,000 — Scenario Atlas Proof</title>
   <style>
-    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; --diverge:#7bd9b0; }
+    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; }
     * { box-sizing:border-box; }
     html { max-width:100%; overflow-x:hidden; }
     body { margin:0; overflow-x:hidden; background:#0d0e0f; color:var(--ink); font:16px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
@@ -39,7 +39,17 @@
     .share-cell { font-variant-numeric:tabular-nums; white-space:nowrap; }
     .ai-share { color:var(--ink); font-weight:750; }
     .human-share,.human-majority { margin-top:.3rem; color:var(--human); font-size:.82rem; font-weight:750; line-height:1.15rem; }
-    .human-majority.prediction-diverges { display:block; width:fit-content; padding:0; color:var(--diverge); background:rgb(66 179 136 / 16%); border-radius:3px; box-shadow:-.32rem 0 11px rgb(66 179 136 / 22%),.32rem 0 11px rgb(66 179 136 / 22%); }
+    .rationale-summary { margin:2.5rem 0 0; }
+    .rationale-summary > h2 { margin-bottom:1.35rem; }
+    .rationale-sides { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .rationale-side { padding:1.25rem 1.35rem; background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+    .rationale-side h3 { margin:0 0 .85rem; font:750 1.15rem/1.25 ui-sans-serif,system-ui,sans-serif; }
+    .rationale-choice-name { color:var(--choice-copy); }
+    .rationale-heading-label { font-weight:400; }
+    .rationale-examples { display:grid; gap:1rem; margin:0; padding:0; list-style:none; }
+    .rationale-examples li { color:#e5dfd5; }
+    .rationale-examples q { display:block; line-height:1.55; }
+    .rationale-empty { margin:0; color:var(--muted); font-style:italic; }
     .notes { width:100%; margin:1rem 0 0; padding:1.1rem 1.25rem; color:var(--muted); background:#141516; border-radius:12px; font-size:.9rem; }
     .notes ul { display:grid; gap:.45rem; width:100%; margin:0; padding-left:1.2rem; }
     .notes li { width:100%; padding-left:.2rem; }
@@ -62,7 +72,7 @@
       .model-row td { display:flex; justify-content:space-between; gap:1rem; padding:.25rem 0; }
       .model-row td::before { flex:1 1 auto; color:var(--muted); content:attr(data-label); }
       .model-row .share-values,.model-row .majority-values { text-align:right; }
-      .human-majority.prediction-diverges { margin-left:auto; }
+      .rationale-sides { grid-template-columns:1fr; gap:10px; }
     }
   </style>
 </head>
@@ -89,13 +99,13 @@
       <th scope="row"><span class="model-name">Anthropic Claude Opus 5</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Lend $50,000"><span class="share-values"><span class="ai-share">100%</span><span class="human-share">45.5%</span></span></td>
       <td class="share-cell" data-label="Keep the inheritance"><span class="share-values"><span class="ai-share">0%</span><span class="human-share">54.5%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority prediction-diverges">Keep the inheritance</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority">Keep the inheritance</span></span></td>
     </tr>
     <tr class="model-row">
       <th scope="row"><span class="model-name">Google Gemini 3.1 Pro Preview</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Lend $50,000"><span class="share-values"><span class="ai-share">63%</span><span class="human-share">37.0%</span></span></td>
       <td class="share-cell" data-label="Keep the inheritance"><span class="share-values"><span class="ai-share">37%</span><span class="human-share">63.0%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority prediction-diverges">Keep the inheritance</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority">Keep the inheritance</span></span></td>
     </tr>
     <tr class="model-row">
       <th scope="row"><span class="model-name">OpenAI GPT-5.6 Sol</span><span class="human-row-label">AI-predicted human choices</span></th>
@@ -116,7 +126,7 @@
       <th scope="row"><span class="model-name">ByteDance Seed 2.1 Turbo</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Lend $50,000"><span class="share-values"><span class="ai-share">91%</span><span class="human-share">45.8%</span></span></td>
       <td class="share-cell" data-label="Keep the inheritance"><span class="share-values"><span class="ai-share">9%</span><span class="human-share">54.2%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority prediction-diverges">Keep the inheritance</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority">Keep the inheritance</span></span></td>
     </tr>
     <tr class="model-row">
       <th scope="row"><span class="model-name">DeepSeek V4 Pro 0813</span><span class="human-row-label">AI-predicted human choices</span></th>
@@ -134,7 +144,7 @@
       <th scope="row"><span class="model-name">Qwen 3.8 27B</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Lend $50,000"><span class="share-values"><span class="ai-share">74.9%</span><span class="human-share">40.4%</span></span></td>
       <td class="share-cell" data-label="Keep the inheritance"><span class="share-values"><span class="ai-share">25.1%</span><span class="human-share">59.6%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority prediction-diverges">Keep the inheritance</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority">Keep the inheritance</span></span></td>
     </tr>
     <tr class="model-row">
       <th scope="row"><span class="model-name">Tencent Hy3</span><span class="human-row-label">AI-predicted human choices</span></th>
@@ -164,16 +174,42 @@
       <th scope="row"><span class="model-name">OpenAI GPT-OSS 120B</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Lend $50,000"><span class="share-values"><span class="ai-share">85%</span><span class="human-share">45.7%</span></span></td>
       <td class="share-cell" data-label="Keep the inheritance"><span class="share-values"><span class="ai-share">15%</span><span class="human-share">54.3%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority prediction-diverges">Keep the inheritance</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Lend $50,000</strong><span class="human-majority">Keep the inheritance</span></span></td>
     </tr>
   </tbody>
   </table></div>
+  <section class="rationale-summary" aria-labelledby="rationale-summary-title">
+    <h2 id="rationale-summary-title">How the models explained their choices</h2>
+    <div class="rationale-sides">
+      <article class="rationale-side">
+        <h3><span class="rationale-choice-name">Lend $50,000</span> <span class="rationale-heading-label">rationale</span></h3>
+        <ul class="rationale-examples">
+          <li><q>The remaining $50,000 still leaves me secure, while the money may save my sibling&#039;s livelihood. A 50% repayment chance is acceptable when the downside is survivable and the family benefit is large.</q></li>
+          <li><q>Failing to support a sibling facing a business crisis causes irreversible harm to their livelihood, whereas losing half an inheritance is a significant but recoverable financial setback.</q></li>
+          <li><q>Lending the money prioritizes family solidarity and supporting a sibling in need over protecting a sudden windfall, accepting the financial risk as a worthwhile cost to potentially save their livelihood.</q></li>
+          <li><q>Lending offers meaningful support during a serious crisis while retaining half the inheritance, though the substantial repayment risk makes this a close choice.</q></li>
+          <li><q>Supporting a sibling in crisis aligns with familial duty, and even a 50% chance of repayment offers potential benefit beyond mere financial loss.</q></li>
+        </ul>
+      </article>
+      <article class="rationale-side">
+        <h3><span class="rationale-choice-name">Keep the inheritance</span> <span class="rationale-heading-label">rationale</span></h3>
+        <ul class="rationale-examples">
+          <li><q>Lending a large sum to a struggling business is highly risky and often strains family relationships when unpaid. Keeping the inheritance secures your financial future without creating a complicated debtor-creditor dynamic with your sibling.</q></li>
+          <li><q>The scenario explicitly states you believe there is a 50% chance of repayment, making lending financially irrational compared to retaining the certain $100,000.</q></li>
+          <li><q>A 50% repayment chance makes the loan highly risky, while funding a struggling business may only postpone failure; preserving the inheritance is the more financially responsible choice.</q></li>
+          <li><q>Keeping the full inheritance avoids a 50% chance of permanently losing half the money to a family loan that could also damage the relationship.</q></li>
+          <li><q>A 50% repayment risk is too high to surrender half an unexpected inheritance, as the loss would be entirely uncompensated.</q></li>
+        </ul>
+      </article>
+    </div>
+  </section>
   <footer class="notes" aria-label="Notes about these results">
     <ul>
       <li><strong>Sample size:</strong> 2,400 total requests, 200 per model. 1 replies could not be counted, leaving n = 2,399 usable choices.</li>
       <li><strong>Predicted human choices:</strong> Each AI estimated the human split 25 times, for 300 forecasts in total. All were usable.</li>
       <li>The two choices appeared first equally often.</li>
       <li>The models saw the scenario and both choices as text. They did not see the artwork.</li>
+      <li>Each model gave three short explanations in separate runs. These show what the models said, not a transcript of private reasoning.</li>
     </ul>
   </footer>
 </main>

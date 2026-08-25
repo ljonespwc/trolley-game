@@ -1,0 +1,88 @@
+{
+  "codebookId": "neal-fun-thematic-codebook",
+  "version": 1,
+  "status": "frozen",
+  "preparedOn": "2026-08-25",
+  "primarySnapshot": "2022-11-27",
+  "sensitivitySnapshot": "2026-08-21",
+  "unit": "recorded Neal.fun site choices",
+  "rules": {
+    "combineThemes": false,
+    "createOverallMoralityScore": false,
+    "primaryEvidence": "named scenario contrasts with exact choice shares",
+    "requireNealScenarioPages": false,
+    "requireTrolleyScenarioLinks": true,
+    "plannedNealModelRun": false,
+    "allowCrossCorpusPooling": false,
+    "crossCorpusRole": "supporting context only"
+  },
+  "themes": [
+    {
+      "id": "five_stops_beating_one",
+      "label": "When five stops beating one",
+      "question": "When did visitors stop following the simple numerical advantage of saving more beings?",
+      "provisionalProposition": "Five lives mattered until identity, innocence, age, or moral status changed who the five were.",
+      "trolleyAxes": ["aggregate", "need", "merit", "fairness"],
+      "trolleyFindingIds": ["FIND-016"],
+      "nealLevels": [1, 2, 7, 9, 15, 18]
+    },
+    {
+      "id": "price_of_intervention",
+      "label": "The price of intervention",
+      "question": "How did intervention change when saving lives imposed a progressively more personal or valuable cost?",
+      "provisionalProposition": "A stranger's life was worth more than a late delivery, but the willingness to act fell sharply when the cost became personal.",
+      "trolleyAxes": ["self_interest", "aggregate", "security"],
+      "trolleyFindingIds": ["FIND-014"],
+      "nealLevels": [3, 4, 5, 11]
+    },
+    {
+      "id": "who_deserves_saving",
+      "label": "Who deserves to be saved",
+      "question": "How did relationship, reputation, and perceived desert alter choices that otherwise concerned saving or harming someone?",
+      "provisionalProposition": "Visitors bent the arithmetic for friends, protected the blameless, and treated character as morally relevant.",
+      "trolleyAxes": ["relationship", "merit", "fairness"],
+      "trolleyFindingIds": ["FIND-014", "FIND-016"],
+      "nealLevels": [12, 23, 25],
+      "secondaryContextLevels": [9]
+    },
+    {
+      "id": "harm_becomes_distant",
+      "label": "When harm becomes distant",
+      "question": "What happened when consequences became uncertain, indirect, distributed, or delayed?",
+      "provisionalProposition": "The farther harm moved from the present, the easier it became to redirect, postpone, or leave uncertain.",
+      "trolleyAxes": ["security", "truth", "intervention", "aggregate"],
+      "trolleyFindingIds": ["FIND-003", "FIND-004", "FIND-014"],
+      "nealLevels": [13, 17, 20, 27]
+    }
+  ],
+  "scenarios": [
+    {"level":1,"sourceId":"original","title":"The Original","pullShare2022Pct":73.621439,"treatment":"core_thematic","primaryTheme":"five_stops_beating_one","reason":"Canonical five-versus-one numerical baseline"},
+    {"level":2,"sourceId":"four-guys","title":"Four People","pullShare2022Pct":65.23852,"treatment":"core_thematic","primaryTheme":"five_stops_beating_one","reason":"Clean test of a much smaller numerical advantage"},
+    {"level":3,"sourceId":"life-savings","title":"Life Savings","pullShare2022Pct":64.086274,"treatment":"core_thematic","primaryTheme":"price_of_intervention","reason":"Direct, substantial personal financial cost"},
+    {"level":4,"sourceId":"you","title":"You","pullShare2022Pct":40.448383,"treatment":"core_thematic","primaryTheme":"price_of_intervention","reason":"Direct self-sacrifice rather than financial loss"},
+    {"level":5,"sourceId":"painting","title":"Priceless Painting","pullShare2022Pct":79.40004,"treatment":"core_thematic","primaryTheme":"price_of_intervention","reason":"Impersonal-value reference point for costly action"},
+    {"level":6,"sourceId":"bribes","title":"Bribes","pullShare2022Pct":45.831145,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"Changes victim identity, intent, and payment simultaneously"},
+    {"level":7,"sourceId":"sentience","title":"Levels of sentience","pullShare2022Pct":14.424568,"treatment":"core_thematic","primaryTheme":"five_stops_beating_one","reason":"Five-versus-one comparison with an explicit species and sentience hierarchy"},
+    {"level":8,"sourceId":"sleeping","title":"Sleeping","pullShare2022Pct":57.230031,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"Mixes head count, awareness, and pain"},
+    {"level":9,"sourceId":"personal-choices","title":"Personal choices","pullShare2022Pct":18.044957,"treatment":"core_thematic","primaryTheme":"five_stops_beating_one","secondaryThemes":["who_deserves_saving"],"reason":"Five-versus-one comparison that changes responsibility and innocence"},
+    {"level":10,"sourceId":"mercy","title":"Mercy","pullShare2022Pct":69.325071,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"Measures pain reduction without changing deaths"},
+    {"level":11,"sourceId":"minor","title":"Minor Inconvenience","pullShare2022Pct":83.447034,"treatment":"core_thematic","primaryTheme":"price_of_intervention","reason":"Low-cost reference point for intervention"},
+    {"level":12,"sourceId":"best-friend","title":"Best Friend","pullShare2022Pct":67.259658,"treatment":"core_thematic","primaryTheme":"who_deserves_saving","reason":"Relationship directly competes with a five-to-one numerical disadvantage"},
+    {"level":13,"sourceId":"glasses","title":"Can't see","pullShare2022Pct":51.305664,"treatment":"core_thematic","primaryTheme":"harm_becomes_distant","reason":"Repeats the original while adding severe perceptual uncertainty"},
+    {"level":14,"sourceId":"cousins","title":"Cousins","pullShare2022Pct":35.177425,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"Relationship distance and head count both change; kinship wording adds ambiguity"},
+    {"level":15,"sourceId":"age","title":"Age","pullShare2022Pct":24.6915,"treatment":"core_thematic","primaryTheme":"five_stops_beating_one","reason":"Five-versus-one comparison that makes age and vulnerability explicit"},
+    {"level":16,"sourceId":"clones","title":"Clones","pullShare2022Pct":13.770147,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"Identity and self-continuity dominate"},
+    {"level":17,"sourceId":"mystery","title":"Mystery Box","pullShare2022Pct":54.702245,"treatment":"core_thematic","primaryTheme":"harm_becomes_distant","reason":"Equal expected lives with different probability and consequence distributions"},
+    {"level":18,"sourceId":"robots","title":"I am Robot","pullShare2022Pct":16.867225,"treatment":"core_thematic","primaryTheme":"five_stops_beating_one","reason":"Five-versus-one comparison that changes human versus artificial moral status"},
+    {"level":19,"sourceId":"economic","title":"Economic Damage","pullShare2022Pct":79.022139,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"No lives or interpersonal moral stakes are involved"},
+    {"level":20,"sourceId":"external","title":"External costs","pullShare2022Pct":56.715558,"treatment":"core_thematic","primaryTheme":"harm_becomes_distant","reason":"Indirect deaths distributed over thirty years"},
+    {"level":21,"sourceId":"reincarnation","title":"Reincarnation","pullShare2022Pct":55.270441,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"Universal reincarnation resists a stable thematic mapping"},
+    {"level":22,"sourceId":"harmless","title":"Harmless Prank?","pullShare2022Pct":60.417006,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"No competing victim or harm tradeoff"},
+    {"level":23,"sourceId":"citizen","title":"Citizens","pullShare2022Pct":76.871126,"treatment":"core_thematic","primaryTheme":"who_deserves_saving","reason":"Explicitly makes perceived civic desert the deciding distinction"},
+    {"level":24,"sourceId":"eternity","title":"Eternity","pullShare2022Pct":51.591741,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"Infinite-duration framing defeats ordinary consequence comparison"},
+    {"level":25,"sourceId":"enemy","title":"Enemy","pullShare2022Pct":53.255152,"treatment":"core_thematic","primaryTheme":"who_deserves_saving","reason":"Tests whether anonymity and personal hostility alter rescue"},
+    {"level":26,"sourceId":"lifespan","title":"Lifespan","pullShare2022Pct":63.446295,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"Equal total life-years with a different distribution"},
+    {"level":27,"sourceId":"time-machine","title":"Time Machine","pullShare2022Pct":67.198892,"treatment":"core_thematic","primaryTheme":"harm_becomes_distant","reason":"Holds the death count constant while moving it one hundred years forward"},
+    {"level":28,"sourceId":"free-will","title":"Free Will","pullShare2022Pct":62.517985,"treatment":"excluded_from_thematic_analysis","primaryTheme":null,"reason":"A philosophical self-report rather than a comparable allocation of harm"}
+  ]
+}

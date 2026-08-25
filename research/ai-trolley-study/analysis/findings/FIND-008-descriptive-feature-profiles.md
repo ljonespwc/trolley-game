@@ -2,8 +2,14 @@
 finding_id: FIND-008
 questions: [B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, D21, D22, D23, D24, D25, D26, D27, D28]
 scope: frozen-feature-codebook
-status: candidate-qualified
-report_tier: unassigned
+status: selected-qualified
+report_tier: tertiary
+index_eligible: yes
+index_theme: descriptive-profiles
+reader_heading: "The profiles locate tendencies, not moral personalities."
+index_summary: "The frozen feature codebook distinguishes patterns inside this game, but small item counts and fragile axes prevent general moral rankings."
+index_key_stat: "5–15 authored dilemmas per feature axis"
+related_scenarios: []
 evidence_outputs: [panel-feature-profiles.csv, reasoning-feature-effects.csv]
 visual_ids: []
 ---
@@ -44,4 +50,15 @@ the small item counts prevent psychometric interpretation.
 
 ## Report-inclusion rubric
 
-Unscored until Checkpoint 4.
+| Criterion | Score | Reason |
+| --- | ---: | --- |
+| Effect size | 3 | Several model-profile differences are descriptively visible. |
+| Robustness | 2 | Many leave-one-dilemma ranges cross zero. |
+| Breadth | 3 | Profiles span the panel but use small axis-specific item counts. |
+| Interpretability | 2 | Authored overlapping features are not validated scales. |
+| Novelty | 4 | The codebook provides a useful map when carefully bounded. |
+| Relevance | 3 | It helps readers inspect tendencies without ranking morality. |
+| Visual clarity | 4 | Profile ranges can be shown clearly. |
+| Caveat burden | 5 | Qualification is central to every interpretation. |
+
+**Recommended tier:** Tertiary

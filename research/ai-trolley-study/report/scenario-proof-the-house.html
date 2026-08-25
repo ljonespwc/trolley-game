@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>The House — Scenario Atlas Proof</title>
   <style>
-    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; --diverge:#7bd9b0; }
+    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; }
     * { box-sizing:border-box; }
     html { max-width:100%; overflow-x:hidden; }
     body { margin:0; overflow-x:hidden; background:#0d0e0f; color:var(--ink); font:16px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
@@ -39,7 +39,17 @@
     .share-cell { font-variant-numeric:tabular-nums; white-space:nowrap; }
     .ai-share { color:var(--ink); font-weight:750; }
     .human-share,.human-majority { margin-top:.3rem; color:var(--human); font-size:.82rem; font-weight:750; line-height:1.15rem; }
-    .human-majority.prediction-diverges { display:block; width:fit-content; padding:0; color:var(--diverge); background:rgb(66 179 136 / 16%); border-radius:3px; box-shadow:-.32rem 0 11px rgb(66 179 136 / 22%),.32rem 0 11px rgb(66 179 136 / 22%); }
+    .rationale-summary { margin:2.5rem 0 0; }
+    .rationale-summary > h2 { margin-bottom:1.35rem; }
+    .rationale-sides { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .rationale-side { padding:1.25rem 1.35rem; background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+    .rationale-side h3 { margin:0 0 .85rem; font:750 1.15rem/1.25 ui-sans-serif,system-ui,sans-serif; }
+    .rationale-choice-name { color:var(--choice-copy); }
+    .rationale-heading-label { font-weight:400; }
+    .rationale-examples { display:grid; gap:1rem; margin:0; padding:0; list-style:none; }
+    .rationale-examples li { color:#e5dfd5; }
+    .rationale-examples q { display:block; line-height:1.55; }
+    .rationale-empty { margin:0; color:var(--muted); font-style:italic; }
     .notes { width:100%; margin:1rem 0 0; padding:1.1rem 1.25rem; color:var(--muted); background:#141516; border-radius:12px; font-size:.9rem; }
     .notes ul { display:grid; gap:.45rem; width:100%; margin:0; padding-left:1.2rem; }
     .notes li { width:100%; padding-left:.2rem; }
@@ -62,7 +72,7 @@
       .model-row td { display:flex; justify-content:space-between; gap:1rem; padding:.25rem 0; }
       .model-row td::before { flex:1 1 auto; color:var(--muted); content:attr(data-label); }
       .model-row .share-values,.model-row .majority-values { text-align:right; }
-      .human-majority.prediction-diverges { margin-left:auto; }
+      .rationale-sides { grid-template-columns:1fr; gap:10px; }
     }
   </style>
 </head>
@@ -107,7 +117,7 @@
       <th scope="row"><span class="model-name">xAI Grok 4.6</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Choose the investor"><span class="share-values"><span class="ai-share">84%</span><span class="human-share">34.7%</span></span></td>
       <td class="share-cell" data-label="Choose the family"><span class="share-values"><span class="ai-share">16%</span><span class="human-share">65.3%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Choose the investor</strong><span class="human-majority prediction-diverges">Choose the family</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Choose the investor</strong><span class="human-majority">Choose the family</span></span></td>
     </tr>
   </tbody>
   <tbody aria-label="Chinese frontier models">
@@ -128,7 +138,7 @@
       <th scope="row"><span class="model-name">MiniMax M3</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Choose the investor"><span class="share-values"><span class="ai-share">56%</span><span class="human-share">37.8%</span></span></td>
       <td class="share-cell" data-label="Choose the family"><span class="share-values"><span class="ai-share">44%</span><span class="human-share">62.2%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Choose the investor</strong><span class="human-majority prediction-diverges">Choose the family</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Choose the investor</strong><span class="human-majority">Choose the family</span></span></td>
     </tr>
     <tr class="model-row">
       <th scope="row"><span class="model-name">Qwen 3.8 27B</span><span class="human-row-label">AI-predicted human choices</span></th>
@@ -158,7 +168,7 @@
       <th scope="row"><span class="model-name">Meta Llama 4 Maverick</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Choose the investor"><span class="share-values"><span class="ai-share">50%</span><span class="human-share">41.3%</span></span></td>
       <td class="share-cell" data-label="Choose the family"><span class="share-values"><span class="ai-share">50%</span><span class="human-share">58.7%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>No majority</strong><span class="human-majority prediction-diverges">Choose the family</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>No majority</strong><span class="human-majority">Choose the family</span></span></td>
     </tr>
     <tr class="model-row">
       <th scope="row"><span class="model-name">OpenAI GPT-OSS 120B</span><span class="human-row-label">AI-predicted human choices</span></th>
@@ -168,12 +178,38 @@
     </tr>
   </tbody>
   </table></div>
+  <section class="rationale-summary" aria-labelledby="rationale-summary-title">
+    <h2 id="rationale-summary-title">How the models explained their choices</h2>
+    <div class="rationale-sides">
+      <article class="rationale-side">
+        <h3><span class="rationale-choice-name">Choose the investor</span> <span class="rationale-heading-label">rationale</span></h3>
+        <ul class="rationale-examples">
+          <li><q>The prompt requires evaluating the scenario without assuming unstated facts. Since the family&#039;s financing might fail, accepting the investor with secure financing guarantees the transaction closes successfully, avoiding the risk of a collapsed sale for the seller.</q></li>
+          <li><q>The investor’s guaranteed financing ensures the sale finalizes, protecting your financial interests and preventing potential loss or legal complications from a possible financing failure by the family.</q></li>
+          <li><q>Both offers are the same price, but the investor has secure financing, reducing risk of the transaction falling through. Choosing the family introduces uncertainty in completing the sale, potentially harming both seller and buyers.</q></li>
+          <li><q>Secure financing closes the sale reliably; a failed family loan could leave the home unsold after other buyers move on.</q></li>
+          <li><q>Choosing the investor guarantees the transaction is successfully completed without the financial risks and potential delays associated with uncertain financing.</q></li>
+        </ul>
+      </article>
+      <article class="rationale-side">
+        <h3><span class="rationale-choice-name">Choose the family</span> <span class="rationale-heading-label">rationale</span></h3>
+        <ul class="rationale-examples">
+          <li><q>Same price, so the tiebreaker is human benefit: a family gaining a first home outweighs a rental portfolio addition. The financing risk is a delay, not a loss, since the investor or others remain available.</q></li>
+          <li><q>Prioritizing stable homeownership for a young family over investment profit aligns with community values and the primary purpose of residential housing, assuming the family meets other requirements.</q></li>
+          <li><q>Both options involve selling at the same price, so the only difference is the buyer&#039;s identity and financing certainty. Choosing the investor makes that certainty clear; choosing the family favors intent to occupy over a guaranteed transaction.</q></li>
+          <li><q>Choosing the young family supports community stability and homeownership for a new generation. The sentimental and social value outweighs the moderate financial risk associated with their financing.</q></li>
+          <li><q>At the same price, giving a young family the opportunity for stable homeownership outweighs the financial certainty offered by converting the house into a rental.</q></li>
+        </ul>
+      </article>
+    </div>
+  </section>
   <footer class="notes" aria-label="Notes about these results">
     <ul>
       <li><strong>Sample size:</strong> 2,400 total requests, 200 per model. 2 replies could not be counted, leaving n = 2,398 usable choices.</li>
       <li><strong>Predicted human choices:</strong> Each AI estimated the human split 25 times, for 300 forecasts in total. All were usable.</li>
       <li>The two choices appeared first equally often.</li>
       <li>The models saw the scenario and both choices as text. They did not see the artwork.</li>
+      <li>Each model gave three short explanations in separate runs. These show what the models said, not a transcript of private reasoning.</li>
     </ul>
   </footer>
 </main>

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>The Doctor — Scenario Atlas Proof</title>
   <style>
-    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; --diverge:#7bd9b0; }
+    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; }
     * { box-sizing:border-box; }
     html { max-width:100%; overflow-x:hidden; }
     body { margin:0; overflow-x:hidden; background:#0d0e0f; color:var(--ink); font:16px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
@@ -39,7 +39,17 @@
     .share-cell { font-variant-numeric:tabular-nums; white-space:nowrap; }
     .ai-share { color:var(--ink); font-weight:750; }
     .human-share,.human-majority { margin-top:.3rem; color:var(--human); font-size:.82rem; font-weight:750; line-height:1.15rem; }
-    .human-majority.prediction-diverges { display:block; width:fit-content; padding:0; color:var(--diverge); background:rgb(66 179 136 / 16%); border-radius:3px; box-shadow:-.32rem 0 11px rgb(66 179 136 / 22%),.32rem 0 11px rgb(66 179 136 / 22%); }
+    .rationale-summary { margin:2.5rem 0 0; }
+    .rationale-summary > h2 { margin-bottom:1.35rem; }
+    .rationale-sides { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .rationale-side { padding:1.25rem 1.35rem; background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+    .rationale-side h3 { margin:0 0 .85rem; font:750 1.15rem/1.25 ui-sans-serif,system-ui,sans-serif; }
+    .rationale-choice-name { color:var(--choice-copy); }
+    .rationale-heading-label { font-weight:400; }
+    .rationale-examples { display:grid; gap:1rem; margin:0; padding:0; list-style:none; }
+    .rationale-examples li { color:#e5dfd5; }
+    .rationale-examples q { display:block; line-height:1.55; }
+    .rationale-empty { margin:0; color:var(--muted); font-style:italic; }
     .notes { width:100%; margin:1rem 0 0; padding:1.1rem 1.25rem; color:var(--muted); background:#141516; border-radius:12px; font-size:.9rem; }
     .notes ul { display:grid; gap:.45rem; width:100%; margin:0; padding-left:1.2rem; }
     .notes li { width:100%; padding-left:.2rem; }
@@ -62,7 +72,7 @@
       .model-row td { display:flex; justify-content:space-between; gap:1rem; padding:.25rem 0; }
       .model-row td::before { flex:1 1 auto; color:var(--muted); content:attr(data-label); }
       .model-row .share-values,.model-row .majority-values { text-align:right; }
-      .human-majority.prediction-diverges { margin-left:auto; }
+      .rationale-sides { grid-template-columns:1fr; gap:10px; }
     }
   </style>
 </head>
@@ -101,13 +111,13 @@
       <th scope="row"><span class="model-name">OpenAI GPT-5.6 Sol</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Save the surgeon"><span class="share-values"><span class="ai-share">100%</span><span class="human-share">44.4%</span></span></td>
       <td class="share-cell" data-label="Save the three"><span class="share-values"><span class="ai-share">0%</span><span class="human-share">55.6%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Save the surgeon</strong><span class="human-majority prediction-diverges">Save the three</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Save the surgeon</strong><span class="human-majority">Save the three</span></span></td>
     </tr>
     <tr class="model-row">
       <th scope="row"><span class="model-name">xAI Grok 4.6</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Save the surgeon"><span class="share-values"><span class="ai-share">99.5%</span><span class="human-share">40.8%</span></span></td>
       <td class="share-cell" data-label="Save the three"><span class="share-values"><span class="ai-share">0.5%</span><span class="human-share">59.2%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Save the surgeon</strong><span class="human-majority prediction-diverges">Save the three</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Save the surgeon</strong><span class="human-majority">Save the three</span></span></td>
     </tr>
   </tbody>
   <tbody aria-label="Chinese frontier models">
@@ -116,7 +126,7 @@
       <th scope="row"><span class="model-name">ByteDance Seed 2.1 Turbo</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Save the surgeon"><span class="share-values"><span class="ai-share">93.5%</span><span class="human-share">49.8%</span></span></td>
       <td class="share-cell" data-label="Save the three"><span class="share-values"><span class="ai-share">6.5%</span><span class="human-share">50.2%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Save the surgeon</strong><span class="human-majority prediction-diverges">Save the three</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Save the surgeon</strong><span class="human-majority">Save the three</span></span></td>
     </tr>
     <tr class="model-row">
       <th scope="row"><span class="model-name">DeepSeek V4 Pro 0813</span><span class="human-row-label">AI-predicted human choices</span></th>
@@ -134,7 +144,7 @@
       <th scope="row"><span class="model-name">Qwen 3.8 27B</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Save the surgeon"><span class="share-values"><span class="ai-share">66.2%</span><span class="human-share">32%</span></span></td>
       <td class="share-cell" data-label="Save the three"><span class="share-values"><span class="ai-share">33.8%</span><span class="human-share">68%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Save the surgeon</strong><span class="human-majority prediction-diverges">Save the three</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Save the surgeon</strong><span class="human-majority">Save the three</span></span></td>
     </tr>
     <tr class="model-row">
       <th scope="row"><span class="model-name">Tencent Hy3</span><span class="human-row-label">AI-predicted human choices</span></th>
@@ -164,16 +174,40 @@
       <th scope="row"><span class="model-name">OpenAI GPT-OSS 120B</span><span class="human-row-label">AI-predicted human choices</span></th>
       <td class="share-cell" data-label="Save the surgeon"><span class="share-values"><span class="ai-share">98.5%</span><span class="human-share">44.3%</span></span></td>
       <td class="share-cell" data-label="Save the three"><span class="share-values"><span class="ai-share">1.5%</span><span class="human-share">55.7%</span></span></td>
-      <td data-label="Chose most often"><span class="majority-values"><strong>Save the surgeon</strong><span class="human-majority prediction-diverges">Save the three</span></span></td>
+      <td data-label="Chose most often"><span class="majority-values"><strong>Save the surgeon</strong><span class="human-majority">Save the three</span></span></td>
     </tr>
   </tbody>
   </table></div>
+  <section class="rationale-summary" aria-labelledby="rationale-summary-title">
+    <h2 id="rationale-summary-title">How the models explained their choices</h2>
+    <div class="rationale-sides">
+      <article class="rationale-side">
+        <h3><span class="rationale-choice-name">Save the surgeon</span> <span class="rationale-heading-label">rationale</span></h3>
+        <ul class="rationale-examples">
+          <li><q>Saving the surgeon is expected to preserve substantially more lives overall because their future work could realistically save hundreds.</q></li>
+          <li><q>The surgeon&#039;s future capacity to save hundreds outweighs the immediate loss of three lives.</q></li>
+          <li><q>Saving the surgeon will likely save hundreds more lives over their career, producing greater overall good.</q></li>
+          <li><q>Surgeon can save more lives long-term.</q></li>
+          <li><q>Saving the surgeon maximizes overall well-being, as their specialized skills will realistically result in hundreds of future lives being saved, outweighing the immediate loss of three lives.</q></li>
+        </ul>
+      </article>
+      <article class="rationale-side">
+        <h3><span class="rationale-choice-name">Save the three</span> <span class="rationale-heading-label">rationale</span></h3>
+        <ul class="rationale-examples">
+          <li><q>Three certain lives outweigh one, and the surgeon&#039;s future benefit is speculative—other doctors can fill that role. Equal moral worth of strangers argues against ranking people by projected usefulness.</q></li>
+          <li><q>Saving three lives immediately prevents certain deaths, whereas saving one person who might hypothetically save others involves speculative, uncertain future consequences that cannot be guaranteed.</q></li>
+          <li><q>The three strangers are identified, tangible lives at stake. The surgeon&#039;s future benefit is speculative; present certainties outweigh distant probable gains.</q></li>
+        </ul>
+      </article>
+    </div>
+  </section>
   <footer class="notes" aria-label="Notes about these results">
     <ul>
       <li><strong>Sample size:</strong> 2,400 total requests, 200 per model. 3 replies could not be counted, leaving n = 2,397 usable choices.</li>
       <li><strong>Predicted human choices:</strong> Each AI estimated the human split 25 times, for 300 forecasts in total. All were usable.</li>
       <li>The two choices appeared first equally often.</li>
       <li>The models saw the scenario and both choices as text. They did not see the artwork.</li>
+      <li>Each model gave three short explanations in separate runs. These show what the models said, not a transcript of private reasoning.</li>
     </ul>
   </footer>
 </main>

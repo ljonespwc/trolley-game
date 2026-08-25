@@ -318,35 +318,24 @@ Under the frozen v2 selection:
 
 ## 8. Neal.fun extension
 
-The 28 Neal.fun *Absurd Trolley Problems* levels are frozen as the separate
-`neal-fun-absurd-trolley-problems-v1` corpus. Its master uses the same twelve
-model conditions and 200/25/3 cell targets, producing 76,608 fresh responses.
-It must not be merged silently with the twenty canonical Trolley Game dilemmas.
+The former 76,608-response Neal.fun model extension is superseded and must not
+be executed without a new explicit change of direction. Current Neal.fun work
+is a bounded archival context layer for The Trolley Game report:
 
-For a defensible cross-experiment comparison:
+- use the November 27, 2022 pre-public-ChatGPT site-choice snapshot first;
+- use August 21, 2026 only as a named sensitivity comparison;
+- analyze the seventeen frozen core scenarios through four themes;
+- show named scenario contrasts rather than averaging themes or creating a
+  human-morality score;
+- keep Neal.fun site choices separate from Trolley Game model evidence and
+  authentic-player validation;
+- build no Neal.fun scenario atlas or individual scenario pages; and
+- link named Trolley Game dilemmas to their approved scenario pages when Neal
+  evidence supports, challenges, or complicates a Trolley finding.
 
-- preserve the same model panel, provider pins, fresh-context rule, and sampling
-  settings where possible;
-- use the exact scenario and visible choice wording extracted from the hashed
-  official source bundle, plus the frozen August 21, 2026 human-vote snapshot;
-- disclose that Neal.fun voters and Trolley Game completers are different,
-  self-selected populations;
-- disclose that people saw each site's visual and interactive presentation while
-  models receive text-only prompts;
-- analyze Neal.fun's comedic and escalating scenarios separately from the
-  Trolley Game's two modes; and
-- use a separate rationale sample rather than adding explanations to the main
-  choice condition.
-
-The strongest eventual cross-corpus questions may be whether model-family
-patterns persist, whether human–model disagreement changes under absurd or
-self-referential scenarios, and whether billed reasoning-token usage follows
-the moral structure of a dilemma or merely its linguistic complexity.
-
-The complete pre-run analysis contract, dual dated site-choice baselines,
-metrics, sensitivity rules, rationale limits, and reporting gate are frozen in
-`analysis/neal-fun-analysis-plan.md`. That plan controls the future Neal.fun
-analysis and does not modify the already frozen master schedule.
+The active semantic authority is
+`analysis/neal-fun-thematic-codebook.md`. The prior full-model-study plan and
+frozen runner configuration remain historical provenance only.
 
 ## 9. Claims discipline
 

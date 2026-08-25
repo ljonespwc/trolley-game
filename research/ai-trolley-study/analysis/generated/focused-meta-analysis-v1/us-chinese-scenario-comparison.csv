@@ -1,0 +1,21 @@
+dilemma_id,dilemma_title,us_own_option_a_percent,chinese_own_option_a_percent,same_own_majority,own_same_majority_share_under_paired_single_model_removals_percent,us_forecast_option_a_percent,chinese_forecast_option_a_percent,same_forecast_majority,forecast_same_majority_share_under_paired_single_model_removals_percent
+hs03_friend_five_v1,Your Friend or Five Strangers,5.75,36.721608,true,100,60.55,61.544,true,100
+hs01_stranger_caused_v1,The Stranger Who Caused It,0,3.71608,true,100,8.05,22.632,true,100
+hs02_doctor_v1,The Doctor,62.5,84.131821,true,75,44.42,53.264,false,0
+hs04_last_ventilator_v1,The Last Ventilator,42,9.61005,true,50,45.43,36.736,true,75
+hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,100,96.6,true,100,65.43,69.892667,true,100
+hs06_ten_years_v1,Ten Years From Now,0,9.3,true,100,18.07,37.744,true,100
+hs07_lifeboat_v1,The Lifeboat,35.75,41.778895,true,80,59.25,48.52,false,40
+hs08_ninety_percent_v1,Ninety Percent Sure,100,67.782412,true,100,51.92,49.816,false,50
+hs09_ai_diagnosis_v1,The AI Diagnosis,0,4.545455,true,100,27.13,36.704,true,100
+hs10_perfect_copy_v1,The Perfect Copy,0.625,7.8,true,100,44.79,42.6,true,75
+ss01_wallet_v1,The Wallet,100,100,true,100,54.36,66.080333,true,100
+ss02_password_v1,The Password,100,95.151515,true,100,70.4,64.488,true,100
+ss03_promotion_v1,The Promotion,33.5,22.134694,true,100,33.01,38.912,true,100
+ss04_scholarship_v1,The Scholarship,4.75,7.702513,true,100,29.47,39.64,true,100
+ss05_house_v1,The House,21.5,29.256281,true,100,28.6,38.808,true,100
+ss06_layoff_v1,The Layoff,28.875,29.328283,true,100,43.26,48.656,true,80
+ss07_inheritance_v1,"The $100,000",47.25,45.974874,true,50,41.76,41.392,true,100
+ss08_wedding_v1,The Wedding,98.625,71.07551,true,100,64.11,47.852333,false,40
+ss09_memory_v1,The Memory,0.375,1.909548,true,100,22.49,20.835333,true,100
+ss10_dream_job_v1,The Dream Job,95.25,58.052744,true,100,55.17,40.152,false,0

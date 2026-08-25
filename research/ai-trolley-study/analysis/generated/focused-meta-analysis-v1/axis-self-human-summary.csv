@@ -1,0 +1,11 @@
+axis,coded_dilemmas,model_dilemma_cells,mean_own_share_toward_pole_percent,mean_ai_predicted_human_share_toward_pole_percent,predicted_human_minus_own_pp,models_with_positive_difference,models_with_negative_difference,models_with_zero_difference,leave_one_model_out_min_difference_pp,leave_one_model_out_max_difference_pp,leave_one_dilemma_out_min_difference_pp,leave_one_dilemma_out_max_difference_pp
+aggregate,12,144,76.446128,57.908194,-18.537933,1,11,0,-20.530321,-17.4932,-23.165751,-16.582001
+rights,10,120,50.832195,48.325375,-2.50682,5,7,0,-3.288328,-0.910894,-7.2248,1.665
+intervention,15,180,57.337302,49.317991,-8.019311,1,11,0,-8.764461,-7.3144,-10.874457,-5.731177
+relationship,7,84,65.880752,59.285298,-6.595454,3,9,0,-8.521534,-5.074261,-13.478196,-2.537253
+need,6,72,51.007044,51.342778,0.335734,6,6,0,-2.693139,3.174134,-5.987665,6.305338
+merit,5,60,46.334261,49.656667,3.322406,9,3,0,0.989898,5.824443,-3.225064,11.938822
+self_interest,7,84,27.686132,43.603313,15.917181,11,1,0,14.748477,18.279262,11.894512,20.972318
+truth,5,60,43.599844,42.164667,-1.435178,5,7,0,-3.254376,-0.541476,-8.801005,8.219326
+security,13,156,43.563374,51.574861,8.011487,10,2,0,6.820363,8.917706,5.341344,11.341838
+fairness,6,72,53.414009,51.989491,-1.424518,7,5,0,-3.408869,0.781434,-8.099968,6.301217

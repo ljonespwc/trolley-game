@@ -41,6 +41,20 @@ pnpm study:ai:report:validate
 The rationale keyword index is an exploratory retrieval aid. It is not a
 validated principle-coding result.
 
+## Focused Checkpoint 4B outputs
+
+`focused-meta-analysis-v1/` contains the deterministic model-group,
+own-versus-AI-predicted-human, U.S. frontier, model-pair, and moral-consensus
+tables used by the focused meta-analysis. Its manifest records the current
+Scenario Atlas and frozen feature-codebook hashes.
+
+Regenerate and independently validate the headline calculations with:
+
+```sh
+pnpm study:ai:meta:analyze
+pnpm study:ai:meta:validate
+```
+
 ## Generation contract
 
 - Read frozen SQLite sources in read-only mode.

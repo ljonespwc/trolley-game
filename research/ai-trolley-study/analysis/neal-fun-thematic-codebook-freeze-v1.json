@@ -1,0 +1,49 @@
+{
+  "freezeId": "neal-fun-thematic-codebook-v1",
+  "status": "frozen",
+  "frozenOn": "2026-08-25",
+  "decision": "Use seventeen Neal.fun scenarios across four themes for a 2022-first archival site-choice analysis. Exclude the other eleven from thematic analysis. Do not run the planned Neal.fun OpenRouter model study or build a Neal.fun scenario atlas or individual scenario pages.",
+  "scope": {
+    "primarySnapshot": "2022-11-27",
+    "sensitivitySnapshot": "2026-08-21",
+    "themes": 4,
+    "coreScenarioLevels": [1, 2, 3, 4, 5, 7, 9, 11, 12, 13, 15, 17, 18, 20, 23, 25, 27],
+    "excludedScenarioLevels": [6, 8, 10, 14, 16, 19, 21, 22, 24, 26, 28],
+    "plannedNealModelRun": false,
+    "plannedNealScenarioAtlas": false,
+    "plannedIndividualNealScenarioPages": false,
+    "crossCorpusPoolingAllowed": false
+  },
+  "files": [
+    {
+      "path": "analysis/neal-fun-thematic-codebook.md",
+      "sha256": "9dc2965ca041445fe9300e3c952af785bcc0fc0d1d97e61c28f76cf9bd8621a1"
+    },
+    {
+      "path": "analysis/neal-fun-thematic-codebook.json",
+      "sha256": "f878bc914472be127ac79f94597f1703b0b5ea812bf9df4a3c4cd8bc9dcd4022"
+    },
+    {
+      "path": "analysis/neal-fun-thematic-codebook-source-inventory.md",
+      "sha256": "9dfc8c110849b02aa9e38c0b2df0799bd516a53490852835c7b60aa9ec1f512d"
+    }
+  ],
+  "sources": [
+    {
+      "path": "corpora/neal-absurd-trolley-v1.json",
+      "sha256": "17dd3fc44505d43168f4d2d9135d665e151eadb54d1d55fe578c3d4dffab25d8"
+    },
+    {
+      "path": "research/neal-fun-human-baseline/neal-fun-pre-chatgpt-snapshot-2022-11-27.json",
+      "sha256": "5858c2abfea0f458eed138865196b87e63550b385f09bd8a8fc8abf98f3ae4ea"
+    },
+    {
+      "path": "research/neal-fun-human-baseline/neal-fun-pre-chatgpt-vs-2026-08-21.csv",
+      "sha256": "19c6c51a583c37d2e4f97f2c7338fe8d5ca2dd0995a133afa2b724acd2e05a3d"
+    },
+    {
+      "path": "analysis/dilemma-feature-codebook.json",
+      "sha256": "af182baef9ea4fe76e7cfbd19b4870250f20a6bd9e930513a943ca7b135e9267"
+    }
+  ]
+}

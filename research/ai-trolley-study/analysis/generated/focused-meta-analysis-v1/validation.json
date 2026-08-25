@@ -1,0 +1,53 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "check": "scenario_count",
+      "expected": 20,
+      "actual": 20,
+      "pass": true
+    },
+    {
+      "check": "model_count",
+      "expected": 12,
+      "actual": 12,
+      "pass": true
+    },
+    {
+      "check": "panel_cell_count",
+      "expected": 240,
+      "actual": 240,
+      "pass": true
+    },
+    {
+      "check": "valid_choice_responses",
+      "expected": 47952,
+      "actual": 47952,
+      "pass": true
+    },
+    {
+      "check": "valid_forecast_responses",
+      "expected": 5994,
+      "actual": 5994,
+      "pass": true
+    },
+    {
+      "check": "axis_rows",
+      "expected": 10,
+      "actual": 10,
+      "pass": true
+    },
+    {
+      "check": "model_pairs",
+      "expected": 66,
+      "actual": 66,
+      "pass": true
+    },
+    {
+      "check": "all_rows_have_finite_numbers",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ]
+}

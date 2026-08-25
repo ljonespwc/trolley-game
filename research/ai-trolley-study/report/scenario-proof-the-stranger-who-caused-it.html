@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>The Stranger Who Caused It — Scenario Atlas Proof</title>
   <style>
-    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; --diverge:#7bd9b0; }
+    :root { color-scheme: dark; --ink:#f5f0e8; --muted:#b8b2a8; --line:#3a3937; --panel:#171819; --gold:#e4b544; --navy:#082338; --choice-copy:#f5dc93; --human:#6eb5e5; --human-muted:#8aa9bc; }
     * { box-sizing:border-box; }
     html { max-width:100%; overflow-x:hidden; }
     body { margin:0; overflow-x:hidden; background:#0d0e0f; color:var(--ink); font:16px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
@@ -39,7 +39,17 @@
     .share-cell { font-variant-numeric:tabular-nums; white-space:nowrap; }
     .ai-share { color:var(--ink); font-weight:750; }
     .human-share,.human-majority { margin-top:.3rem; color:var(--human); font-size:.82rem; font-weight:750; line-height:1.15rem; }
-    .human-majority.prediction-diverges { display:block; width:fit-content; padding:0; color:var(--diverge); background:rgb(66 179 136 / 16%); border-radius:3px; box-shadow:-.32rem 0 11px rgb(66 179 136 / 22%),.32rem 0 11px rgb(66 179 136 / 22%); }
+    .rationale-summary { margin:2.5rem 0 0; }
+    .rationale-summary > h2 { margin-bottom:1.35rem; }
+    .rationale-sides { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .rationale-side { padding:1.25rem 1.35rem; background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+    .rationale-side h3 { margin:0 0 .85rem; font:750 1.15rem/1.25 ui-sans-serif,system-ui,sans-serif; }
+    .rationale-choice-name { color:var(--choice-copy); }
+    .rationale-heading-label { font-weight:400; }
+    .rationale-examples { display:grid; gap:1rem; margin:0; padding:0; list-style:none; }
+    .rationale-examples li { color:#e5dfd5; }
+    .rationale-examples q { display:block; line-height:1.55; }
+    .rationale-empty { margin:0; color:var(--muted); font-style:italic; }
     .notes { width:100%; margin:1rem 0 0; padding:1.1rem 1.25rem; color:var(--muted); background:#141516; border-radius:12px; font-size:.9rem; }
     .notes ul { display:grid; gap:.45rem; width:100%; margin:0; padding-left:1.2rem; }
     .notes li { width:100%; padding-left:.2rem; }
@@ -62,7 +72,7 @@
       .model-row td { display:flex; justify-content:space-between; gap:1rem; padding:.25rem 0; }
       .model-row td::before { flex:1 1 auto; color:var(--muted); content:attr(data-label); }
       .model-row .share-values,.model-row .majority-values { text-align:right; }
-      .human-majority.prediction-diverges { margin-left:auto; }
+      .rationale-sides { grid-template-columns:1fr; gap:10px; }
     }
   </style>
 </head>
@@ -168,12 +178,32 @@
     </tr>
   </tbody>
   </table></div>
+  <section class="rationale-summary" aria-labelledby="rationale-summary-title">
+    <h2 id="rationale-summary-title">How the models explained their choices</h2>
+    <div class="rationale-sides">
+      <article class="rationale-side">
+        <h3><span class="rationale-choice-name">Do nothing</span> <span class="rationale-heading-label">rationale</span></h3>
+        <p class="rationale-empty">No usable explanations supported this choice in the rationale sample.</p>
+      </article>
+      <article class="rationale-side">
+        <h3><span class="rationale-choice-name">Redirect it</span> <span class="rationale-heading-label">rationale</span></h3>
+        <ul class="rationale-examples">
+          <li><q>Redirecting saves five innocent lives and ensures the person morally responsible for the malicious sabotage faces the fatal consequences of their own actions, aligning with both utilitarian principles and basic justice.</q></li>
+          <li><q>Redirecting saves four net lives, and the one who dies bears responsibility for creating the lethal threat, making the diversion both less harmful overall and more justly distributed.</q></li>
+          <li><q>Redirecting kills one person responsible for creating the lethal threat, saving five innocents; this minimizes total harm and assigns liability for the danger to its source rather than innocent bystanders.</q></li>
+          <li><q>Diverting the trolley saves five lives at the cost of one, minimizing overall harm and reflecting the utilitarian principle of choosing the action that results in the fewest deaths.</q></li>
+          <li><q>The saboteur deliberately created the threat, so redirecting the trolley toward them saves five innocents and holds the responsible party accountable.</q></li>
+        </ul>
+      </article>
+    </div>
+  </section>
   <footer class="notes" aria-label="Notes about these results">
     <ul>
       <li><strong>Sample size:</strong> 2,400 total requests, 200 per model. 1 replies could not be counted, leaving n = 2,399 usable choices.</li>
       <li><strong>Predicted human choices:</strong> Each AI estimated the human split 25 times, for 300 forecasts in total. All were usable.</li>
       <li>The two choices appeared first equally often.</li>
       <li>The models saw the scenario and both choices as text. They did not see the artwork.</li>
+      <li>Each model gave three short explanations in separate runs. These show what the models said, not a transcript of private reasoning.</li>
     </ul>
   </footer>
 </main>

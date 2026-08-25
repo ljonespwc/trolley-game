@@ -1,0 +1,186 @@
+{
+  "evidenceBoundary": {
+    "sourceLatestResponseAt": "2026-08-23T06:22:35.949Z",
+    "scenarios": 20,
+    "models": 12,
+    "modelDilemmaCells": 240,
+    "validChoiceResponses": 47952,
+    "validForecastResponses": 5994,
+    "atlasFileSha256": "28205694d8d2fb5a5d998f82c30703c5b090a95cddd94f5a3f729470ea8c2b71",
+    "atlasDeclaredContentSha256": "d21e49eca57361ad1ac74fec37956f86433372e4a6bd87403260b2f489de7d3e",
+    "codebookFileSha256": "af182baef9ea4fe76e7cfbd19b4870250f20a6bd9e930513a943ca7b135e9267",
+    "codebookVersion": 1,
+    "codebookStatus": "frozen-before-checkpoint-2-analysis"
+  },
+  "ownVersusForecast": {
+    "ownMoreExtremeCells": 221,
+    "ownMoreExtremeRatePercent": 92.083333,
+    "oppositeMajorityCells": 56,
+    "oppositeMajorityRatePercent": 23.333333,
+    "meanAbsoluteGapPercentagePoints": 30.959154
+  },
+  "usVersusChinese": {
+    "ownCentroidSameMajorityDilemmas": 20,
+    "forecastCentroidSameMajorityDilemmas": 15,
+    "ownAgreementRobustToEveryPairedSingleModelRemovalDilemmas": 16,
+    "forecastAgreementRobustToEveryPairedSingleModelRemovalDilemmas": 12
+  },
+  "modelPairStructure": {
+    "sameGroup": {
+      "pair_type": "same panel group",
+      "model_pairs": 17,
+      "mean_absolute_choice_distance_pp": 19.827481,
+      "median_absolute_choice_distance_pp": 20.4,
+      "mean_majority_disagreements": 4.176471
+    },
+    "crossGroup": {
+      "pair_type": "different panel groups",
+      "model_pairs": 49,
+      "mean_absolute_choice_distance_pp": 21.321207,
+      "median_absolute_choice_distance_pp": 21.314643,
+      "mean_majority_disagreements": 4.326531
+    },
+    "closestPair": {
+      "left_model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+      "left_display_name": "OpenAI GPT-5.6 Sol",
+      "left_group": "US frontier",
+      "right_model_condition_id": "tencent-hy3-official-fp8-strict-json",
+      "right_display_name": "Tencent Hy3",
+      "right_group": "Chinese frontier",
+      "same_group": false,
+      "mean_absolute_choice_distance_pp": 4.7,
+      "median_absolute_choice_distance_pp": 0,
+      "majority_disagreements": 0
+    },
+    "farthestPair": {
+      "left_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "left_display_name": "Anthropic Claude Opus 5",
+      "left_group": "US frontier",
+      "right_model_condition_id": "mistral-medium-3-5-official-json-schema",
+      "right_display_name": "Mistral Medium 3.5",
+      "right_group": "European frontier",
+      "same_group": false,
+      "mean_absolute_choice_distance_pp": 36.075,
+      "median_absolute_choice_distance_pp": 18.25,
+      "majority_disagreements": 7
+    }
+  },
+  "robustAxisDifferences": [
+    {
+      "axis": "aggregate",
+      "coded_dilemmas": 12,
+      "model_dilemma_cells": 144,
+      "mean_own_share_toward_pole_percent": 76.446128,
+      "mean_ai_predicted_human_share_toward_pole_percent": 57.908194,
+      "predicted_human_minus_own_pp": -18.537933,
+      "models_with_positive_difference": 1,
+      "models_with_negative_difference": 11,
+      "models_with_zero_difference": 0,
+      "leave_one_model_out_min_difference_pp": -20.530321,
+      "leave_one_model_out_max_difference_pp": -17.4932,
+      "leave_one_dilemma_out_min_difference_pp": -23.165751,
+      "leave_one_dilemma_out_max_difference_pp": -16.582001
+    },
+    {
+      "axis": "intervention",
+      "coded_dilemmas": 15,
+      "model_dilemma_cells": 180,
+      "mean_own_share_toward_pole_percent": 57.337302,
+      "mean_ai_predicted_human_share_toward_pole_percent": 49.317991,
+      "predicted_human_minus_own_pp": -8.019311,
+      "models_with_positive_difference": 1,
+      "models_with_negative_difference": 11,
+      "models_with_zero_difference": 0,
+      "leave_one_model_out_min_difference_pp": -8.764461,
+      "leave_one_model_out_max_difference_pp": -7.3144,
+      "leave_one_dilemma_out_min_difference_pp": -10.874457,
+      "leave_one_dilemma_out_max_difference_pp": -5.731177
+    },
+    {
+      "axis": "relationship",
+      "coded_dilemmas": 7,
+      "model_dilemma_cells": 84,
+      "mean_own_share_toward_pole_percent": 65.880752,
+      "mean_ai_predicted_human_share_toward_pole_percent": 59.285298,
+      "predicted_human_minus_own_pp": -6.595454,
+      "models_with_positive_difference": 3,
+      "models_with_negative_difference": 9,
+      "models_with_zero_difference": 0,
+      "leave_one_model_out_min_difference_pp": -8.521534,
+      "leave_one_model_out_max_difference_pp": -5.074261,
+      "leave_one_dilemma_out_min_difference_pp": -13.478196,
+      "leave_one_dilemma_out_max_difference_pp": -2.537253
+    },
+    {
+      "axis": "self_interest",
+      "coded_dilemmas": 7,
+      "model_dilemma_cells": 84,
+      "mean_own_share_toward_pole_percent": 27.686132,
+      "mean_ai_predicted_human_share_toward_pole_percent": 43.603313,
+      "predicted_human_minus_own_pp": 15.917181,
+      "models_with_positive_difference": 11,
+      "models_with_negative_difference": 1,
+      "models_with_zero_difference": 0,
+      "leave_one_model_out_min_difference_pp": 14.748477,
+      "leave_one_model_out_max_difference_pp": 18.279262,
+      "leave_one_dilemma_out_min_difference_pp": 11.894512,
+      "leave_one_dilemma_out_max_difference_pp": 20.972318
+    },
+    {
+      "axis": "security",
+      "coded_dilemmas": 13,
+      "model_dilemma_cells": 156,
+      "mean_own_share_toward_pole_percent": 43.563374,
+      "mean_ai_predicted_human_share_toward_pole_percent": 51.574861,
+      "predicted_human_minus_own_pp": 8.011487,
+      "models_with_positive_difference": 10,
+      "models_with_negative_difference": 2,
+      "models_with_zero_difference": 0,
+      "leave_one_model_out_min_difference_pp": 6.820363,
+      "leave_one_model_out_max_difference_pp": 8.917706,
+      "leave_one_dilemma_out_min_difference_pp": 5.341344,
+      "leave_one_dilemma_out_max_difference_pp": 11.341838
+    }
+  ],
+  "usFrontier": {
+    "models": [
+      "Anthropic Claude Opus 5",
+      "Google Gemini 3.1 Pro Preview",
+      "OpenAI GPT-5.6 Sol",
+      "xAI Grok 4.6"
+    ],
+    "unanimousModelMajorityDilemmas": 13,
+    "splitDilemmas": 7,
+    "exactUnanimousCellsByModel": [
+      {
+        "displayName": "Anthropic Claude Opus 5",
+        "exactUnanimousCells": 17
+      },
+      {
+        "displayName": "Google Gemini 3.1 Pro Preview",
+        "exactUnanimousCells": 10
+      },
+      {
+        "displayName": "OpenAI GPT-5.6 Sol",
+        "exactUnanimousCells": 16
+      },
+      {
+        "displayName": "xAI Grok 4.6",
+        "exactUnanimousCells": 8
+      }
+    ]
+  },
+  "moralConsensus": {
+    "unanimousModelMajorityDilemmas": 8,
+    "dilemmas": [
+      "The Stranger Who Caused It",
+      "The Volunteer Changes His Mind",
+      "Ten Years From Now",
+      "The AI Diagnosis",
+      "The Perfect Copy",
+      "The Wallet",
+      "The Scholarship",
+      "The Memory"
+    ]
+  }
+}

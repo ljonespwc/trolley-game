@@ -56,4 +56,4 @@ light and 5 means overwhelming.
 | Visual clarity | — | — |
 | Caveat burden | — | — |
 
-**Recommended tier:** Lead / Supporting / Technical appendix / Do not report
+**Recommended tier:** Primary / Secondary / Tertiary

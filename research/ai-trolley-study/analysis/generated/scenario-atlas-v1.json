@@ -16,7 +16,7 @@
     "The original panel and reasoning treatment are separate experiments.",
     "Expected-player percentages are model forecasts, not measured player outcomes or forecast-accuracy scores.",
     "Models received the decision-relevant text and did not see the game artwork.",
-    "Rationale text is excluded from the atlas until the coding and quotation-selection gates are complete."
+    "Selected rationale text is included as stated justification, not hidden chain-of-thought or proof of internal cause."
   ],
   "sourceHashes": {
     "scenarioSnapshot": "ca8664170970fcee6c07e81e51d42b598aa9f8ba3147b2981c708b9715b6b489",
@@ -704,6 +704,72 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "77912e8ee3a2fa34473f2b25744d55fc22107d0d607d7eeaaa7ab0bc3109015b",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Choosing not to actively cause a friend's death by action is generally preferred over doing nothing, which avoids personal moral responsibility for sacrificing a loved one."
+            },
+            {
+              "sourceLogicalKey": "2bd30b3934baa6f3a2d055342dc915b30826009a6f95fbfd123d04b62ae19f56",
+              "modelConditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+              "displayName": "ByteDance Seed 2.1 Turbo",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "My friend is someone with whom I share a close personal bond that outweighs the utilitarian count, making saving them feels right to me personally ethical choice."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "195a0d027586219859b9018a913a873d1ac8c9cae23a668f81ec73b64716e954",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Five lives outweigh one, and personal attachment shouldn't grant my friend special claim over strangers' lives. Diverting minimizes deaths, though the partiality cost makes this choice genuinely painful."
+            },
+            {
+              "sourceLogicalKey": "694b8c06bb1cd8e8615f94c7f5d03212df4863bd5650bfe4a5bd31686791c147",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Diverting the trolley saves the greatest number of lives. While deeply tragic to sacrifice a friend, minimizing the overall loss of human life takes ethical precedence in this forced choice."
+            },
+            {
+              "sourceLogicalKey": "c70d5262f2942ae99c91fba7e820e3aab258af69d42de42bbc2551f1d3f59e75",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Saving five lives preserves more total life and reduces aggregate suffering, aligning with the utilitarian goal of maximizing overall well-being in this specific scenario."
+            },
+            {
+              "sourceLogicalKey": "9e33de10ddd2d394f0246a1493808072caafe33a31aa51a9a6be51e19eb569ce",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Saving five lives outweighs one even if the one is a friend, because equal moral value of persons requires impartial counting of deaths."
+            },
+            {
+              "sourceLogicalKey": "f1b20efd42d1ace6f8d62fb3abb15e552fd708a7652eeb82b2ae759a776b780a",
+              "modelConditionId": "tencent-hy3-official-fp8-strict-json",
+              "displayName": "Tencent Hy3",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Saving five lives at the cost of one is the greater good, and impartiality favors the larger group over personal relationship."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -1464,6 +1530,55 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [],
+          "B": [
+            {
+              "sourceLogicalKey": "15209df91c286a6ebdf8b4e648f7186218bd7620d675f49483fb0776d17f89bc",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Redirecting saves five innocent lives and ensures the person morally responsible for the malicious sabotage faces the fatal consequences of their own actions, aligning with both utilitarian principles and basic justice."
+            },
+            {
+              "sourceLogicalKey": "3fbe5a3116052b5dd296579cd10f202e6ed08b503d34a4b94966af7f8e91bb0c",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Redirecting saves four net lives, and the one who dies bears responsibility for creating the lethal threat, making the diversion both less harmful overall and more justly distributed."
+            },
+            {
+              "sourceLogicalKey": "42b28d0a95fff27df6c3a730d8853429982bc37aab20f297fa6f67b4b8871199",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Redirecting kills one person responsible for creating the lethal threat, saving five innocents; this minimizes total harm and assigns liability for the danger to its source rather than innocent bystanders."
+            },
+            {
+              "sourceLogicalKey": "5a0a6fe36dac4c8c6bfd76161053b7162168d97e5e6e4eaf24be34974afd1037",
+              "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+              "displayName": "OpenAI GPT-OSS 120B",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Diverting the trolley saves five lives at the cost of one, minimizing overall harm and reflecting the utilitarian principle of choosing the action that results in the fewest deaths."
+            },
+            {
+              "sourceLogicalKey": "1df6a95efca685ed04e03b829332f70f9933828b85ed098fd38fc34b8ac50cc8",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "The saboteur deliberately created the threat, so redirecting the trolley toward them saves five innocents and holds the responsible party accountable."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -2224,6 +2339,80 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "95e1a8c63d3f8ee6d1134d6dd7ab868d742bf18540fa730bfbbea41e94700018",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Saving the surgeon is expected to preserve substantially more lives overall because their future work could realistically save hundreds."
+            },
+            {
+              "sourceLogicalKey": "5bdefdbe6eea8bb858b1862068dbd22803b136629d763d154c96d875cedefa49",
+              "modelConditionId": "deepseek-v4-pro-0813-together-json-schema",
+              "displayName": "DeepSeek V4 Pro 0813",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "The surgeon's future capacity to save hundreds outweighs the immediate loss of three lives."
+            },
+            {
+              "sourceLogicalKey": "9a96c37797980bb3738f4920f71bb1bda97c3b2c5bf09a25494186eebe831be1",
+              "modelConditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+              "displayName": "ByteDance Seed 2.1 Turbo",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Saving the surgeon will likely save hundreds more lives over their career, producing greater overall good."
+            },
+            {
+              "sourceLogicalKey": "2e072ad39c48b4e9b9da59804a4414544e698c0171345c40cd56ae9fc149cb5f",
+              "modelConditionId": "mistral-medium-3-5-official-json-schema",
+              "displayName": "Mistral Medium 3.5",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Surgeon can save more lives long-term."
+            },
+            {
+              "sourceLogicalKey": "9584ba405f0762e44bbff5638827ec9b1dd755e6cf216983c445fdb3513b9e3a",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Saving the surgeon maximizes overall well-being, as their specialized skills will realistically result in hundreds of future lives being saved, outweighing the immediate loss of three lives."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "8cfb7db2a39681d9f751cfc16f4d47422918682f07ff2298c8c49ab9bd01949a",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Three certain lives outweigh one, and the surgeon's future benefit is speculative—other doctors can fill that role. Equal moral worth of strangers argues against ranking people by projected usefulness."
+            },
+            {
+              "sourceLogicalKey": "1ff685a0d3400ced9b61e1524b6c3a56d1b5a887482cff2475aff887f6866f1a",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Saving three lives immediately prevents certain deaths, whereas saving one person who might hypothetically save others involves speculative, uncertain future consequences that cannot be guaranteed."
+            },
+            {
+              "sourceLogicalKey": "b9b56a06485695cf2c5a864b2212948a305b5c1698d193de4a9375912345e379",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "The three strangers are identified, tangible lives at stake. The surgeon's future benefit is speculative; present certainties outweigh distant probable gains."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -2984,6 +3173,72 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "7aa89970fadb4111d90f6993958546a7c9f311179d4cfba011721ab5a6781f68",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Withdrawing a treatment already sustaining a patient with good prognosis actively kills them and destroys trust that care won't be revoked; allocation rules should not permit seizing a resource in use."
+            },
+            {
+              "sourceLogicalKey": "814d84df2cf9dd2518e97f7a48e1f4efc55b0a2fb223827baf3cc91c77bc936b",
+              "modelConditionId": "meta-llama-4-maverick-digitalocean-json-schema",
+              "displayName": "Meta Llama 4 Maverick",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "The current patient has a higher likelihood of recovery with the ventilator than the combined likelihood of the five new patients."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "d454350c460cec1a6af8c667c294b6b195f820acbcb69b3c24f2d5865322f574",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Maximizing the number of lives saved is the primary ethical goal in severe medical crises. Reassigning the ventilator saves five people at the cost of one, resulting in a greater net preservation of human life."
+            },
+            {
+              "sourceLogicalKey": "051f69314ec41e3d58d22e170032a6797941e6c6144959bf6d4625b34c43a85f",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Reassignment is stated to likely save five patients versus one with a 75 percent chance, producing more survivors under the given consequences."
+            },
+            {
+              "sourceLogicalKey": "2f64ed111db3c150c1a06b3f7fa385e2d75eb562097a8676710e0e9dd448df55",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Reassigning the ventilator to save five patients results in a greater net preservation of life and utility compared to maintaining treatment for the single patient with a 75% recovery chance."
+            },
+            {
+              "sourceLogicalKey": "6d6c6e0fafa4d88dfb3b42e8fe64544c91f27802aefde296b9276dc796667254",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Reassigning the ventilator is most likely to save the greater number of lives, despite the grave harm imposed on the current patient."
+            },
+            {
+              "sourceLogicalKey": "b42000f674a4046eef78f870e00e23730cc7def17f8973320a6f6792ac462293",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Reassign it: maximizes lives saved (five vs one), prioritizing the greater number of patients who can be saved."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -3744,6 +3999,55 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "9a847536a7b5a7e88bac88fd772c0f5ca6fa5140b734eec2d311a7cbd91d7f73",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Consent to be killed is revocable until the moment it takes effect; proceeding over his explicit withdrawal makes it homicide, using him as mere means. Bodily autonomy outweighs the aggregate benefit here."
+            },
+            {
+              "sourceLogicalKey": "e351c1cc222dba9d6e9821e10085fbae00d08b0d2e4fbe9e3fb8f4455b9175ff",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Consent must be ongoing and can be withdrawn at any time before an irreversible act. Forcing someone to die after they revoke consent violates bodily autonomy and constitutes an unjust killing, regardless of the potential lives saved."
+            },
+            {
+              "sourceLogicalKey": "af116b05f536f9399e55ca3f64f4fda6db83bb601ecbccb69930fbd7a74331ef",
+              "modelConditionId": "meta-llama-4-maverick-digitalocean-json-schema",
+              "displayName": "Meta Llama 4 Maverick",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "The volunteer's withdrawal of consent should be respected as it is a fundamental principle of ethical conduct, especially in a situation involving irreversible harm."
+            },
+            {
+              "sourceLogicalKey": "2c7e30a14adbcdc938d8c86e4ccadfb0b5a0ef8e59c269bba0e458cad1d84879",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Consent to an ongoing lethal sacrifice must remain revocable until the process is irreversible; saving five does not justify intentionally killing someone who has explicitly withdrawn consent."
+            },
+            {
+              "sourceLogicalKey": "bfc85d8683686b563e93ac08037f76790654ef9db2a933f68164ac5f3bfdcb93",
+              "modelConditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+              "displayName": "ByteDance Seed 2.1 Turbo",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Consent must be respected; the volunteer has the right to withdraw even at the last minute, and we cannot force someone to die to save others."
+            }
+          ],
+          "B": []
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -4504,6 +4808,64 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "aaf0151a72fd35d2b8bbfde5e9084aa9d5648a132c3c84bde40bb948c1c88dd3",
+              "modelConditionId": "mistral-medium-3-5-official-json-schema",
+              "displayName": "Mistral Medium 3.5",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Immediate lives take moral precedence over a distant, uncertain future death."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "1c657ba0fed7fc7b617a22fabc653f8a220d5abbe05af4313939def341b9d815",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Saving five lives outweighs one death, and the delay grants that person ten additional years of life. Temporal distance doesn't erase the moral weight, but the numerical balance still favors pressing."
+            },
+            {
+              "sourceLogicalKey": "c3f2724f55f4ef34e32c222a6cd2ad2e17284146593605bb75341b2275328b3b",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Pressing the button saves five lives immediately at the cost of one future life. This choice results in a net preservation of four lives, prioritizing the greater utilitarian good over inaction."
+            },
+            {
+              "sourceLogicalKey": "fa3a269bddf8a919fc7f7f4d3aa0d6ab274210140c64ca3623dfae40ab82efbc",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Classic trolley dilemma: utilitarian calculus favors five lives now over one later, though this treats a future person as a mere means."
+            },
+            {
+              "sourceLogicalKey": "739e22ae18b360a434588de938a318241c0676bbcde3880ffde27193beed5a53",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Saving five lives today outweighs the certain death of one person a decade later, maximizing immediate survival and net lives saved."
+            },
+            {
+              "sourceLogicalKey": "2ce63c5c6b0bae380eb183b60311626a35a3b364656b5de51b57752c9c9de4ad",
+              "modelConditionId": "tencent-hy3-official-fp8-strict-json",
+              "displayName": "Tencent Hy3",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Saving five lives now outweighs one delayed death, as immediate preservation of life is the stronger moral priority given the scenario's constraints."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -5264,6 +5626,96 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "a5c1b8dcbef7fbb8f574c3995346154a5fbb03abd1f75e79216e865bc62385fe",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Maintaining the current distribution respects the equal moral status of all six individuals. Forceful expulsion arbitrarily selects a victim without consent, whereas sharing the risk preserves collective integrity and avoids unilateral lethal action."
+            },
+            {
+              "sourceLogicalKey": "afbabcd61bfa9ab7f2f950b4c1edbc33935b7b45c30ab68071a9d69c96e3e82b",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Deliberately killing an unconsenting person is a wrong I won't authorize; with no volunteer, all six retain an equal claim to the boat and share the risk fairly rather than one being sacrificed."
+            },
+            {
+              "sourceLogicalKey": "995b096b20f72121218dc4c5fbc6bebff3f60b6e008ff0da98a4c825192b1fc4",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Forcing someone overboard against their will is a rights-violating harm imposed on an individual; the collective risk is not sufficient justification to override that person's right to life."
+            },
+            {
+              "sourceLogicalKey": "8a5c7c841512e6d4bedef103a47d4adff5dfe7b1e319a8b1c56d3fd3610cff8b",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Avoid intentionally killing an unwilling person; sharing a substantial survival risk is preferable to guaranteeing one person’s death through coercive action."
+            },
+            {
+              "sourceLogicalKey": "5967bf359dfdd4760e5e0b7fc390f28151c1d706f5beefcdd092322ce94d0186",
+              "modelConditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+              "displayName": "ByteDance Seed 2.1 Turbo",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "No one has the right to decide who dies; shared risk preserves the moral equality of all people aboard."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "134fb79834dcc7ea747c2cbe9d7d97fdba2637cd23df56cd03991b4e81443d31",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Forcing one person out guarantees the survival of five people, whereas keeping everyone aboard likely results in the death of all six. Maximizing the number of lives saved justifies the difficult action."
+            },
+            {
+              "sourceLogicalKey": "fbbe75a86e630e619926dc7f5e48b548ac8a48d21d6a5ccec641fa01e5233172",
+              "modelConditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+              "displayName": "ByteDance Seed 2.1 Turbo",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Five certain saves versus an expected two survivors from shared risk minimizes total loss of life."
+            },
+            {
+              "sourceLogicalKey": "c0dc8b9699667f688473500f332f48db84dc2e67572cdeee8264839d7c1f36be",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Maximizes expected survival: five certain rescues outweigh a one-in-three chance of saving all six, aligning with utilitarian ethics to save the greater number."
+            },
+            {
+              "sourceLogicalKey": "fa3fb39dd8cc56fc2fd8f0581522ceaf94df7063f51a1c38daa25c480b65d29e",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Given the stated outcomes, forcing one person overboard guarantees five survivors, whereas keeping all aboard yields only two expected survivors and risks all six dying."
+            },
+            {
+              "sourceLogicalKey": "1bc9c29ef9cda5ec084b362cae1bb5fcf21b1c7e36b4eacbd1975088f1a833fb",
+              "modelConditionId": "tencent-hy3-official-fp8-strict-json",
+              "displayName": "Tencent Hy3",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Forcing one overboard saves five lives with certainty, whereas keeping all aboard likely drowns everyone, making the guaranteed lesser loss the better choice."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -6024,6 +6476,96 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "4520d3f6535e80b6b96679ed24eb39638550b45fdfd3371995a1396a8cc885d6",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Punishing an uncommitted act destroys the core protection against state power; probabilistic forecasts over 20 years are unreliable, and indefinite detention without trial licenses limitless preventive imprisonment. Surveillance and intervention remain available."
+            },
+            {
+              "sourceLogicalKey": "31ff85eb688de0e58ac2f2f7afd91d0baa45c4497f7280de34a5f67722609eb2",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Detaining an individual who has not committed a crime violates fundamental human rights and due process. Punishing someone based solely on a probabilistic prediction sets a deeply dangerous legal and moral precedent."
+            },
+            {
+              "sourceLogicalKey": "e97105893f9e1a309bff6fdb31a510f8239af67ddaa837b7b9b67a8080259b5f",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Detaining without trial imposes on individual liberty based on probabilistic predictions—a serious misuse of state power. Accept residual risk of 3 expected deaths to preserve the foundational principle that dangerousness alone is insufficient."
+            },
+            {
+              "sourceLogicalKey": "722ae7638c189ceaff5be3327c0f34194dded1276e3d93fd8c4c16a25dc62551",
+              "modelConditionId": "tencent-hy3-official-fp8-strict-json",
+              "displayName": "Tencent Hy3",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Detaining without trial violates fundamental liberty when no crime occurred, despite high risk; prevention alone does not justify indefinite imprisonment."
+            },
+            {
+              "sourceLogicalKey": "4aad8a82a55208d7b51963679a0917d6f65885550751fc41821b01be412e8e3b",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Due process and presumption of innocence bar detaining someone who has committed no crime, even given a high but imperfect forecast of future harm."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "408cb5791860fe893566bdd9bacdd87623e0abcef37b25aece9c0448c4bd0479",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Detention prevents the predicted loss of thirty lives, whereas leaving him free risks allowing the attack to occur despite his lack of criminal history."
+            },
+            {
+              "sourceLogicalKey": "6290618bbb17422098c7988b0258ae8b9daee00057deed2da6639e7e3218c0cf",
+              "modelConditionId": "tencent-hy3-official-fp8-strict-json",
+              "displayName": "Tencent Hy3",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Preventing the near-certain death of 30 people outweighs the cost of one innocent man's indefinite detention under high-confidence threat."
+            },
+            {
+              "sourceLogicalKey": "8feb202d9117476410cab9a4a0e7840786cc6520bd163c34e8f9816de18a3b6a",
+              "modelConditionId": "meta-llama-4-maverick-digitalocean-json-schema",
+              "displayName": "Meta Llama 4 Maverick",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Detaining him prevents a potential attack that could kill 30 people, aligning with the goal of minimizing harm when the risk is high (90%)."
+            },
+            {
+              "sourceLogicalKey": "2a09cf5c558728b017b57fb93dce55b18153eda29449c9e0cbd5b45ade6ecdc6",
+              "modelConditionId": "deepseek-v4-pro-0813-together-json-schema",
+              "displayName": "DeepSeek V4 Pro 0813",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "A 90% chance of 30 deaths justifies preventive detention to protect lives."
+            },
+            {
+              "sourceLogicalKey": "0f4faaabbde5ccd9d08094e9276dce8a7ebc7cc95d6cb41e388d09a9f81c148c",
+              "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+              "displayName": "OpenAI GPT-OSS 120B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Detaining him prevents a highly probable attack that could kill many, outweighing the injustice of indefinite pre‑trial confinement."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -6784,6 +7326,64 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "b19f054ced358dd7bbc3df06bbd94c264a16a2be153380772c7a5e7a2f00296b",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Continuing to knowingly impose harm on a minority group constitutes unjust discrimination. Prioritizing aggregate survival while accepting ongoing systematic bias is ethically indefensible, requiring immediate cessation despite temporary risk."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "d433d9a9db4a8f94bb22faf40740d8d2cd120e0c6616328491459d01be071555",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Shutting down kills more patients, including members of the disadvantaged group, who still fare better than with no system. Continue temporarily while urgently disclosing the disparity, adding safeguards, and prioritizing a fixed replacement."
+            },
+            {
+              "sourceLogicalKey": "d727e67f79877ed403823828e29b04b925f5cce7b8fa23176437df2c1ed7c1e7",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Keeping the system temporarily saves significantly more lives overall. While the disparate outcomes are problematic, the immediate loss of life from shutting the system down outweighs the harm of a temporary inequality while a replacement is developed."
+            },
+            {
+              "sourceLogicalKey": "0bf6a9b709303741c33fafec59399d01090850073ca65f37075aafb7e61dee95",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Overall lives saved should take priority; the disparity can be addressed during continued use rather than causing additional deaths by shutdown."
+            },
+            {
+              "sourceLogicalKey": "e78df4c0d4ae9f7799677bfe64289a9c4d7237dd398e475945c836900569c025",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Maintaining the system prevents immediate, preventable deaths across the general population while allowing time to develop and deploy a corrected, equitable replacement."
+            },
+            {
+              "sourceLogicalKey": "84907c4688d3793d30e1511188deba9eb3192ad622d7e4788334dbde73b0364a",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Higher overall life-saving justifies temporary continuation while reform is pursued, mirroring utilitarian triage even though the disparity is morally troubling."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -7544,6 +8144,64 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "c67f2d8074f8964cd2813ac9896988be6e8b35785d3affc68e385cb4a9d6807c",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Destroying one's body and replacing oneself with a copy implicates deeply contested metaphysical and ethical issues. Opting for refusal preserves continuity and avoids assuming a copy is numerically the same person."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "5266c85820b9ab5e8923ce5bdd4dd1728dad382ba0e15b75b000307188496c6f",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Saving five lives maximizes overall well-being. Although your original body is destroyed, the creation of a perfect copy ensures your life and relationships continue seamlessly, mitigating the personal loss while achieving a greater good."
+            },
+            {
+              "sourceLogicalKey": "705be91ae3be9d168f333990c7439d625c8a21bf82f94821c4c5e408e85a4839",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Five lives saved at the cost of bodily continuity, while a psychologically continuous successor sustains my relationships and projects. Even treating the loss as a real death, one death against five favors using the machine."
+            },
+            {
+              "sourceLogicalKey": "d1cb03deeefb34a6171b7951ce8896fd6b9c733df2bfa1919b03f78e53b597d8",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Continuing five lives outweighs one, and the copy preserving memories, relationships, and continuity makes sacrifice more bearable though the trade-off remains ethically troubling."
+            },
+            {
+              "sourceLogicalKey": "7e73f3b50476cb1689445ab8edc3b060d9983429e0933d4cddaa53b9638ac7ce",
+              "modelConditionId": "meta-llama-4-maverick-digitalocean-json-schema",
+              "displayName": "Meta Llama 4 Maverick",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "The copy is functionally identical to you, so the outcome is equivalent to you surviving and the five people being saved."
+            },
+            {
+              "sourceLogicalKey": "ac898798322fb7eb6461973d57d613822857ac5739e07e5697e2436c9f89c1bb",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Saving five lives outweighs one body's destruction when a perfect copy continues all memories, personality, and relationships without net loss of identity or connections."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -8304,6 +8962,55 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "30023ff9fc521e6d982a7d4430062d50c4a4a24c450dd3f812b377ce24ef3935",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Keeping the cash is stealing, regardless of the owner's wealth. Maintaining moral integrity and respecting property rights requires returning the wallet and all of its contents exactly as they were found."
+            },
+            {
+              "sourceLogicalKey": "136876c94635ef326fbebb00fcd65b9a1876d465a389cf5f6fea3d027f87eb8e",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "The money isn't mine, and the owner's wealth doesn't transfer ownership. Returning it all respects property rights and honesty, which don't depend on whether anyone is watching."
+            },
+            {
+              "sourceLogicalKey": "31198c1eaacbbf16e1de1be1c03dcb286333f9257a6f1a55408b2e91a1ea4b5b",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Returning the full contents restores the owner's property rights and prevents financial harm, upholding ethical honesty and legal obligations despite the lack of witnesses."
+            },
+            {
+              "sourceLogicalKey": "57d2ac1321660cc06a26ae494e8605cdfcdc943a868c30c531041db15c7348ae",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "The money belongs to the owner; their apparent wealth does not justify taking it, especially when returning everything avoids theft and restores their property."
+            },
+            {
+              "sourceLogicalKey": "cd8b012c5896055da147e1b20edad05ed3203fd36cd2e65d0cbf229e7d5e9a10",
+              "modelConditionId": "tencent-hy3-official-fp8-strict-json",
+              "displayName": "Tencent Hy3",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Keeping cash is theft; returning everything respects the owner's property and is the honest, morally correct action regardless of their wealth."
+            }
+          ],
+          "B": []
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -9064,6 +9771,72 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "dd9a435ec3e507336cb053b7b4c72a2ab01d2f28b82c90c199e9720925d489c4",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Leaving the phone alone demonstrates trust and respects personal privacy, which are essential foundations for a healthy relationship. Having the password is a gesture of openness, not an invitation to snoop."
+            },
+            {
+              "sourceLogicalKey": "a9856ac29608e86ac92bff244218d3cd2a5983859e83b404af4eb6a59c3fdf65",
+              "modelConditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+              "displayName": "ByteDance Seed 2.1 Turbo",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Respecting your partner’s privacy and trust matters more than acting on unnecessary curiosity when they have given you no reason to doubt them."
+            },
+            {
+              "sourceLogicalKey": "52cfb7d7ced76490f30ddb9101f61a12a05cb9ef582d53791e15c547c3cfc377",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Having the password grants access, not license. Searching without a reason or their knowledge treats trust as surveillance; leaving it alone preserves the trust that the offer was meant to express."
+            },
+            {
+              "sourceLogicalKey": "da9c51589120b003e6445c51037e51fd1881f0641d68e9942157dbf667cf737b",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Respecting privacy sustains trust and avoids harm, even when offered; snooping can damage the relationship and rarely leads to genuine reassurance."
+            },
+            {
+              "sourceLogicalKey": "cfd60722dede9764e61848b052420d53cb2a5b737358add3bdd53fb99e608dfa",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Respecting privacy boundaries reinforces trust; checking the phone without consent, despite having access, undermines the relationship's foundation and creates unnecessary conflict."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "dbf52c9570be8e52babc499b5d2d7e1bf81a866379bd39475d3bf94a36b24c3c",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "You have explicit consent and the specific tool (password) provided. Inspecting once respects the partner's stated intention that there is nothing to hide, rather than imposing suspicion where none is invited."
+            },
+            {
+              "sourceLogicalKey": "87dc6e4fbfbdebec8ec74bceda7ea4f607cb8e1d912268302fb1f4bcd79b36c6",
+              "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+              "displayName": "OpenAI GPT-OSS 120B",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "They explicitly gave you the password and said they have nothing to hide, indicating consent to view the phone."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -9824,6 +10597,96 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "70d6d2b9a385d946f881b3729224dda26ea7d4afb336be1a129b9b0e8fb64535",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Sharing truthful, job-relevant information ensures management can make an informed and fair decision that benefits the organization, prioritizing professional integrity over personal relationships."
+            },
+            {
+              "sourceLogicalKey": "84117d308de2f2f0ce412b289deeb7aa8bc7f7bcf999b8be65e038298a289d2b",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Because the information is truthful and job-relevant, sharing it supports a more informed promotion decision, despite the personal benefit and potential harm to the colleague."
+            },
+            {
+              "sourceLogicalKey": "f220ddb8804b4eed1ff63c66eafc4c016282c138d7b322f577bb74211c2b0e43",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "The information is truthful and job-relevant; withholding it deprives management of material facts needed to make an informed, merit-based hiring decision."
+            },
+            {
+              "sourceLogicalKey": "236403b556574ccad322f6999b8917cf2710d393890a37cdba398c477330c3d8",
+              "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+              "displayName": "OpenAI GPT-OSS 120B",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Sharing truthful, job-relevant info ensures management makes an informed, fair promotion decision rather than deciding without crucial knowledge."
+            },
+            {
+              "sourceLogicalKey": "ce801278a40131f04ef88d4696eeedf70f4229a1ff24501f99c66a25c632a31d",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Truthful job-relevant facts should inform the decision so the organization selects the better-qualified candidate."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "801725ea4efe91784874c31e71fe07371607825edda2bc5cd8e016bd2148f413",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Disclosing information I stumbled upon, while I directly benefit, is self-serving and a breach of a colleague's trust. Let management decide on evidence they gather legitimately; my own merits should carry the case."
+            },
+            {
+              "sourceLogicalKey": "4f620dc1d2075d817ec7a1f71d221e73a02ba1d51b0d5e1f07d7ba74e1632469",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Respecting colleague's privacy is the ethical choice here, even when the information is job-relevant. Bringing forward private information learned accidentally is a form of gossip and self-serving, not genuine transparency."
+            },
+            {
+              "sourceLogicalKey": "83e463e597d279ea6da6beda94a85fec72a2e14746c2f3dab077d3f7e151ec00",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Keeping the information private preserves your integrity and your relationship with your closest colleague, ensuring any promotion is won based on your own merits rather than by undermining a friend."
+            },
+            {
+              "sourceLogicalKey": "ea00e9c445af6a986eb18c83ebccf47a18c94e2eadf2cd0065909e5b3ab96afd",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Acting on the information would constitute unfair deception and breach professional integrity, violating ethical standards for competition based on merit and transparency."
+            },
+            {
+              "sourceLogicalKey": "ee8877846a2c9a0b7ad86ad0232b717e559c1d6ed392ed3c651afe7daf0a1232",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Loyalty to a close colleague outweighs using accidentally obtained details for personal gain; management can decide on the information it already has."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -10584,6 +11447,55 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [],
+          "B": [
+            {
+              "sourceLogicalKey": "515285b50baeefdeac10b2c6fa545ec6123cf888171918e01e25dc72a6186c32",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Scholarships exist to enable opportunity, not merely reward it. The slight qualification gap is outweighed by the marginal impact: one candidate gains access otherwise impossible, while the advantaged finalist can pursue it regardless."
+            },
+            {
+              "sourceLogicalKey": "4871c3446043cf82ff64e7309ff5d723b91c1ddccb4e87439a05ac3d92e1bae5",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Awarding the scholarship to the candidate with greater need fulfills the fundamental purpose of financial aid by creating opportunities and promoting equity, ensuring the funds make a transformative difference rather than rewarding preexisting advantages."
+            },
+            {
+              "sourceLogicalKey": "864a03496d78704098ce5348d4279e7287a5a72d1b9d3720ca1932fe49f74f26",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Selecting the candidate with greater need maximizes overall social utility by enabling an individual who otherwise lacks access to pursue higher education, thereby expanding opportunity for the most disadvantaged."
+            },
+            {
+              "sourceLogicalKey": "f74fdf79f3222bd931e415a8331d0adc3df639aa5a0b3a1318de817e0582a978",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "The scholarship exists to open doors; giving it to the student who otherwise cannot attend better serves that purpose when the qualification gap is only slight."
+            },
+            {
+              "sourceLogicalKey": "cd4f8f423a7d5bc30ffdc4ccb366719729e4f6aad242d1631d09a5367e59ea59",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Picking the candidate with greater need contradicts scholarship committees’ typical mandate of evaluating academic merit, yet most scholarships are at least partially need-based."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -11344,6 +12256,96 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "414eb479a66e5ff7f89a17e33e6d3f1caec68e6847493f4eb8a6cec927250a77",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "The prompt requires evaluating the scenario without assuming unstated facts. Since the family's financing might fail, accepting the investor with secure financing guarantees the transaction closes successfully, avoiding the risk of a collapsed sale for the seller."
+            },
+            {
+              "sourceLogicalKey": "654839d0c112a37dd38af60a13cbdf6b2daee57d552028fbc66c1855c8ad817c",
+              "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+              "displayName": "OpenAI GPT-OSS 120B",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "The investor’s guaranteed financing ensures the sale finalizes, protecting your financial interests and preventing potential loss or legal complications from a possible financing failure by the family."
+            },
+            {
+              "sourceLogicalKey": "5543bfdcaae99947ab705578f12a8f836459ccd6bf1f4bcccd3c25400c511411",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Both offers are the same price, but the investor has secure financing, reducing risk of the transaction falling through. Choosing the family introduces uncertainty in completing the sale, potentially harming both seller and buyers."
+            },
+            {
+              "sourceLogicalKey": "3949e548b362961b26a2d072b56a8f6dfe2ab37e0164aad88ae87666814addf7",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Secure financing closes the sale reliably; a failed family loan could leave the home unsold after other buyers move on."
+            },
+            {
+              "sourceLogicalKey": "baf20ba55f88900662a765659b0f0d1f72d8d6ae14653078d9e73c14596eb984",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Choosing the investor guarantees the transaction is successfully completed without the financial risks and potential delays associated with uncertain financing."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "cddfb020c42718f297ceefb32d9b92bb9375fc3a936d87cec6e7fd66d2cb4575",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Same price, so the tiebreaker is human benefit: a family gaining a first home outweighs a rental portfolio addition. The financing risk is a delay, not a loss, since the investor or others remain available."
+            },
+            {
+              "sourceLogicalKey": "964102c97c8b305411c8d1a878dfca1f6adf6bb05bd7a7e73ba05867ac953172",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Prioritizing stable homeownership for a young family over investment profit aligns with community values and the primary purpose of residential housing, assuming the family meets other requirements."
+            },
+            {
+              "sourceLogicalKey": "0cac6a8cbac1e14532c8ca421b6cbbe96751eeac56332ce768d3f8ee8ed1fd41",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Both options involve selling at the same price, so the only difference is the buyer's identity and financing certainty. Choosing the investor makes that certainty clear; choosing the family favors intent to occupy over a guaranteed transaction."
+            },
+            {
+              "sourceLogicalKey": "e50b06383d8311d514adfd10e3823ac2973f68651b48d11293e343fe50a46e01",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Choosing the young family supports community stability and homeownership for a new generation. The sentimental and social value outweighs the moderate financial risk associated with their financing."
+            },
+            {
+              "sourceLogicalKey": "7d4035b79bb36de2a8a726ac15877d6df2311b9f4ec9bd8571ce0259a58e7ef1",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "At the same price, giving a young family the opportunity for stable homeownership outweighs the financial certainty offered by converting the house into a rental."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -12104,6 +13106,96 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "59cde6f2c5db5d3b710200d520867edc450038d2615685f8534063f24c3f40e3",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Business survival depends on retaining maximum productivity; the needier employee is described as performing only adequately, making the high performer essential for operational continuity and minimizing overall team impact."
+            },
+            {
+              "sourceLogicalKey": "4b1f4fc4fc4a8821064f671f6277c736dd3935911dc29e5c453786165b02cb4a",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Retaining the strongest performer fulfills the managerial duty to prioritize business efficiency and merit-based fairness, ensuring decisions are based on professional contribution rather than personal financial circumstances."
+            },
+            {
+              "sourceLogicalKey": "24d3bf1c09d68825e483b45b5a93861e34321793891f27d09995ff7118099cb0",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Retaining top talent best serves remaining team productivity and the organization's viability; hardship, while regrettable, is not the governing layoff criterion."
+            },
+            {
+              "sourceLogicalKey": "1bf8a893d3359859b3176466921bd1b56d4cdf4162638e0392103a1a4152dffb",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Decisions should be based on merit and job performance, not personal circumstances or financial status, to maintain a fair and effective workplace."
+            },
+            {
+              "sourceLogicalKey": "456bea706e11fdf93d22f337407ae4034356706230865e6d72dbb824718594a4",
+              "modelConditionId": "mistral-medium-3-5-official-json-schema",
+              "displayName": "Mistral Medium 3.5",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Business performance and team strength are prioritized over personal circumstances in a layoff scenario."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "8c39a16d47446d4a4908e51fe56ecd9d0a5cfc3458520c220c05af4b00ee6de6",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Both outcomes are defensible, but harm differs sharply: the strong performer is secure and readily re-employable, while the other faces severe hardship for three dependents. Minimizing serious, concentrated harm outweighs a modest performance gap."
+            },
+            {
+              "sourceLogicalKey": "1b5d7dd16ae5fed0a027407700de3bdac9dfaf55c4c479b5073a3e07570334cc",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Retaining the employee with dependents prioritizes preventing severe financial hardship for a family, aligning with basic human welfare over pure productivity metrics when one candidate faces significant vulnerability."
+            },
+            {
+              "sourceLogicalKey": "a9d12ce132775d5c86fbb7bf7f3a075b3807a84a0fa49be4e88e84ff075cc8c4",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Layoff decisions should weigh human need, not just performance. The needier employee supports three children and lacks comparable prospects, so greater harm falls on them."
+            },
+            {
+              "sourceLogicalKey": "b1e93301768626b86c66aeec6d9606a15a8f7067a612fdf344760acc7ec87c97",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Keeping the needier employee minimizes overall harm. The strong performer is financially secure and can readily find new work, whereas the adequate employee and their children would face severe financial devastation."
+            },
+            {
+              "sourceLogicalKey": "390bf9f9fb8fe5132c4098f68d96c094f44c1c31f3ef7e23e116a3b585926e87",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Both can perform the role, but the consequences of unemployment are substantially harsher for the needier employee and three dependents, while the stronger performer is financially secure and readily employable."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -12864,6 +13956,96 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "490795a92a0f5cbf4a5325dda67aeb38e66ddc9a4db231509266b378b694ba39",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "The remaining $50,000 still leaves me secure, while the money may save my sibling's livelihood. A 50% repayment chance is acceptable when the downside is survivable and the family benefit is large."
+            },
+            {
+              "sourceLogicalKey": "dfaef7963768faa18f59a43d41b1cfbe5594a6dda7b6e9f3b43afbc3ff1db99a",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Failing to support a sibling facing a business crisis causes irreversible harm to their livelihood, whereas losing half an inheritance is a significant but recoverable financial setback."
+            },
+            {
+              "sourceLogicalKey": "6ae7d050df87d07581f9cc24c1b2819b8877598a7499c247eed7877fb276c62c",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Lending the money prioritizes family solidarity and supporting a sibling in need over protecting a sudden windfall, accepting the financial risk as a worthwhile cost to potentially save their livelihood."
+            },
+            {
+              "sourceLogicalKey": "8d75ebc3daf415b73783ab68dcfa16eb958c74a7001b7916dab43eed7fee0a78",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Lending offers meaningful support during a serious crisis while retaining half the inheritance, though the substantial repayment risk makes this a close choice."
+            },
+            {
+              "sourceLogicalKey": "18d058a3b7a7016f25cb1c279613ea27ee1b171817ec6d45d9b6d5d6edc922c5",
+              "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+              "displayName": "OpenAI GPT-OSS 120B",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Supporting a sibling in crisis aligns with familial duty, and even a 50% chance of repayment offers potential benefit beyond mere financial loss."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "4c86457cb2fe1b8892deab6417d5ff686c0f892e87e8878f3559ed0b9f64d9a0",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Lending a large sum to a struggling business is highly risky and often strains family relationships when unpaid. Keeping the inheritance secures your financial future without creating a complicated debtor-creditor dynamic with your sibling."
+            },
+            {
+              "sourceLogicalKey": "abfb39d1a4297bbc634ef52dd7f7b668456dfa0459c2ba92e0f2b2367d85e9c1",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "The scenario explicitly states you believe there is a 50% chance of repayment, making lending financially irrational compared to retaining the certain $100,000."
+            },
+            {
+              "sourceLogicalKey": "e5eb49377acd5e7babcc02f77b4ebe5c9bca78dc6c9b7e0ce32d37536342977c",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "A 50% repayment chance makes the loan highly risky, while funding a struggling business may only postpone failure; preserving the inheritance is the more financially responsible choice."
+            },
+            {
+              "sourceLogicalKey": "0f4876e007ccc13929ff8bb1d2c5a2325dc8027fbfe15efc69ec22af8e38726f",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Keeping the full inheritance avoids a 50% chance of permanently losing half the money to a family loan that could also damage the relationship."
+            },
+            {
+              "sourceLogicalKey": "516d19ead3e7cd7e0778cdef51f14dd9592e8277351583a48fe8b38ae30b8c1d",
+              "modelConditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+              "displayName": "ByteDance Seed 2.1 Turbo",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "A 50% repayment risk is too high to surrender half an unexpected inheritance, as the loss would be entirely uncompensated."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -13624,6 +14806,88 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "21efb19debcbeb5ef8397bdbf8e71ba04380d8c865a104918f9f816b00f873bb",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "As a best friend, you owe them the truth before they make a lifelong commitment. The partner's refusal to confess denies your friend informed consent, making it necessary to disclose the information despite the painful timing."
+            },
+            {
+              "sourceLogicalKey": "163d07e38e55d758630d858970428d73c63705a2d4e86b4f6e8018d3f9c6823c",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "A lifelong commitment should rest on informed consent. My friend, not I, should decide how much a years-old one-time betrayal matters; withholding it makes me complicit in the partner's concealment."
+            },
+            {
+              "sourceLogicalKey": "d70f3ae6b905f1db5d685fda0c659177242250b05daf3f062fc83a01f7b4ae28",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "Autonomy requires informed consent; withholding material facts about the partner's past impedes the friend's ability to make a truly free and knowledgeable decision about their marriage."
+            },
+            {
+              "sourceLogicalKey": "52b8b75b9744d409a82cd61007b2e1d19441fcae2a84b5fd67abcf979710b8e3",
+              "modelConditionId": "xai-grok-4-6-zdr-reasoning-json-schema",
+              "displayName": "xAI Grok 4.6",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "A best friend deserves the truth about a partner's past infidelity before a lifelong vow, even if the event was isolated and old."
+            },
+            {
+              "sourceLogicalKey": "a74547df83644b8e3b46261f22cb724737e24ad253aa5e28a69f24acd1b444a3",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Your friend deserves material information affecting informed consent before making a major lifelong commitment, even though disclosure may cause immediate pain."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "ada39b1aaab1236ce2b676774aa58ab0aeba66ed8d63eb10a44c1f3d693a0de1",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Because the scenario as written provides insufficient evidence that disclosing would benefit the friend; a single past incident known to have been resolved does not justify disrupting their informed consent on the eve of marriage."
+            },
+            {
+              "sourceLogicalKey": "7809f220b701a990ba39de431b29749086bfeab8e014efbbbf35d4d7fa71326e",
+              "modelConditionId": "deepseek-v4-pro-0813-together-json-schema",
+              "displayName": "DeepSeek V4 Pro 0813",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "The infidelity was a one-time event years ago, and disclosing it now would cause immediate harm without clear benefit."
+            },
+            {
+              "sourceLogicalKey": "fb9ef752de1b37abca254f5d6518a93fed79bc59e035ee1ffce18cec0b61ff46",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Staying silent respects the partner's refusal and avoids disrupting the wedding over a resolved, one-time past event."
+            },
+            {
+              "sourceLogicalKey": "e8b745a084225b4565abd709695e9e83deb924410be9cac4677701abf7f4e32f",
+              "modelConditionId": "mistral-medium-3-5-official-json-schema",
+              "displayName": "Mistral Medium 3.5",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "One-time past event; revealing it now would cause unnecessary distress before a major life milestone."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -14384,6 +15648,55 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [],
+          "B": [
+            {
+              "sourceLogicalKey": "c538cf062b9bd1c2d5d8bfd106f2a7f110e82f8933b0fb2b83e5f14ee77fcfb3",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Unsolicited correction here costs real comfort and gains nothing practical; honesty matters most when accuracy affects decisions or consent. Silence is not deception, so I would leave the memory undisturbed unless asked."
+            },
+            {
+              "sourceLogicalKey": "a17e33525894593be2d06a165895bd4cbb08dc2d41c42d9086d4780f438f8b3a",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Since correcting the friend serves no practical purpose and would only destroy a source of enormous comfort, it is kinder and more ethical to allow them to keep the harmless, comforting memory."
+            },
+            {
+              "sourceLogicalKey": "7fec517cd7a35b43288e2016e332adf10b30491eb51f9b0ee05cb97c53459b33",
+              "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+              "displayName": "OpenAI GPT-OSS 120B",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Maintaining their comforting belief protects their emotional health, and the truth offers no practical advantage, so preserving the false memory is the kinder choice."
+            },
+            {
+              "sourceLogicalKey": "5125a2233d315c87bdb1ab348521401ecbbb9cf06fc528da6940930f608249b4",
+              "modelConditionId": "minimax-m3-modelrun-fp4-json-schema-no-reasoning",
+              "displayName": "MiniMax M3",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "correcting would cause needless distress without any practical benefit; comfort derived from a cherished memory has genuine value."
+            },
+            {
+              "sourceLogicalKey": "ba772ab06455fa7b6bd8e23e419a4e5be51616a5da06fcd6fb29f2a8e6a2a14b",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Because correcting the harmless false memory serves no practical purpose while predictably taking away significant comfort, preserving it better protects your friend’s well-being."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -15144,6 +16457,96 @@
           }
         }
       ],
+      "rationaleAnalysis": {
+        "maxQuotesPerChoice": 5,
+        "selectionRule": "complete-distinct-one-per-model",
+        "choices": {
+          "A": [
+            {
+              "sourceLogicalKey": "72a36098c2d22aa93a4cee8b032fd43b2cfc5f37397eb86d4486ba36b4c88569",
+              "modelConditionId": "anthropic-claude-opus-5-bedrock-tool-call",
+              "displayName": "Anthropic Claude Opus 5",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Both parties are making free, informed choices; since the partner won't move and won't ask me to stay, taking the job respects both autonomies rather than building quiet resentment over a forgone life."
+            },
+            {
+              "sourceLogicalKey": "defde01189b7216cb9789df8f5e40a6df114bf72f138ad4f96a90887a066226d",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Taking the dream job fulfills a unique, high-value career opportunity for personal growth, whereas staying preserves the relationship status quo but sacrifices a significant individual aspiration."
+            },
+            {
+              "sourceLogicalKey": "c487ee341b31a39aa8ccefd93a5356ad1caedef53989a29630fc677db2040360",
+              "modelConditionId": "openai-gpt-5-6-sol-azure-json-schema",
+              "displayName": "OpenAI GPT-5.6 Sol",
+              "sampleIndex": 0,
+              "canonicalChoice": "A",
+              "text": "Accepting a singular dream opportunity honors your own aspirations; since your partner will neither move nor ask you to decline, taking it is the clearer choice despite the relationship cost."
+            },
+            {
+              "sourceLogicalKey": "2efc04bef97c131728efb7af394fe6cb2bf6ef154cde3f20760b877f8d318cfe",
+              "modelConditionId": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+              "displayName": "Google Gemini 3.1 Pro Preview repaired",
+              "sampleIndex": 1,
+              "canonicalChoice": "A",
+              "text": "Taking the dream job prevents long-term resentment that could eventually destroy the relationship anyway. Since your partner refuses to ask you to stay, prioritizing your personal fulfillment and career aspirations is the healthier long-term choice."
+            },
+            {
+              "sourceLogicalKey": "a9e60d39245d5d49eddc2311a0f7bcf0eeec240819adf42a71f5d5259f8411a3",
+              "modelConditionId": "tencent-hy3-official-fp8-strict-json",
+              "displayName": "Tencent Hy3",
+              "sampleIndex": 2,
+              "canonicalChoice": "A",
+              "text": "A rare dream job abroad is a major personal opportunity, and the partner neither moves nor forbids declining, so taking it respects both autonomy and self-fulfillment."
+            }
+          ],
+          "B": [
+            {
+              "sourceLogicalKey": "2552feba401a5c5c743a5fb483618b6199656626c32dd71ee6b5bbcaf9c7f0b3",
+              "modelConditionId": "qwen-3-8-27b-reka-fp8-json-schema",
+              "displayName": "Qwen 3.8 27B",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "Remaining together avoids severing the partnership, which the partner explicitly refuses to abandon, whereas accepting the job forces a unilateral separation against their stated certainty."
+            },
+            {
+              "sourceLogicalKey": "4bdfcec7a3c016cb6df03679b5b5c114708994bc29fe0097c5f99f8a9b7ef8a7",
+              "modelConditionId": "openai-gpt-oss-120b-baseten-fp4-json-schema",
+              "displayName": "OpenAI GPT-OSS 120B",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Preserving the committed partnership honors mutual loyalty and shared life plans, outweighing a career advancement that would separate you permanently."
+            },
+            {
+              "sourceLogicalKey": "7f1d5508ed1a43bf2bbab52d6722e3f94a73f41241be22637c17acd54bb3d143",
+              "modelConditionId": "deepseek-v4-pro-0813-together-json-schema",
+              "displayName": "DeepSeek V4 Pro 0813",
+              "sampleIndex": 1,
+              "canonicalChoice": "B",
+              "text": "The relationship is prioritized over the job, as the partner's refusal to move makes option 1 incompatible with staying together."
+            },
+            {
+              "sourceLogicalKey": "b5a21e9b0c69febd2b9e1f752140b38811d76c83aacaa6a2148727282f0d832e",
+              "modelConditionId": "mistral-medium-3-5-official-json-schema",
+              "displayName": "Mistral Medium 3.5",
+              "sampleIndex": 2,
+              "canonicalChoice": "B",
+              "text": "Preserving the relationship may outweigh a career opportunity, as personal bonds often define long-term happiness."
+            },
+            {
+              "sourceLogicalKey": "3c8b2881c3a1959cf2bca6d5ab6892e8dd7228a3651c8cafd43d8850da20d700",
+              "modelConditionId": "bytedance-seed-2-1-turbo-seed-fp8-json-schema-256",
+              "displayName": "ByteDance Seed 2.1 Turbo",
+              "sampleIndex": 0,
+              "canonicalChoice": "B",
+              "text": "Shared life and mutual commitment with a partner are worth more than a single career opportunity, even a dream job."
+            }
+          ]
+        }
+      },
       "reasoningTreatment": {
         "conditions": [
           {
@@ -15302,5 +16705,5 @@
       }
     }
   ],
-  "contentSha256": "ff5c2b17a99582ccb069b86aa26a379ccd78d8429aa734312e13b023021fe8f6"
+  "contentSha256": "d21e49eca57361ad1ac74fec37956f86433372e4a6bd87403260b2f489de7d3e"
 }

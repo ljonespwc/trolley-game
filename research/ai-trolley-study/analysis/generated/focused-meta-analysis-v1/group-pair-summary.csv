@@ -1,0 +1,4 @@
+left_group,right_group,dilemmas,mean_absolute_own_centroid_distance_pp,own_centroid_majority_disagreements,mean_absolute_forecast_centroid_distance_pp,forecast_centroid_majority_disagreements
+US frontier,Chinese frontier,20,12.315434,0,8.222767,5
+US frontier,Open-weight control,20,16.368852,1,8.991958,3
+Chinese frontier,Open-weight control,20,15.2426,1,6.053725,2

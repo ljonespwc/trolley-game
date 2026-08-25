@@ -3,7 +3,10 @@
 **Status:** Step 2 and all authorized repair, replacement, and route
 compatibility passes are complete. Trolley Game master v2 is executed and
 reconciled. The separate Neal.fun master v1 is frozen, dry-run, preflighted, and
-not authorized. The free-control lane remains stopped pending explicit approval.
+retained as a historical configuration only. Lance ended the planned Neal.fun
+OpenRouter run on August 25, 2026; its paid-run gates must not be executed
+without a new explicit change of direction. The free-control lane remains
+stopped pending explicit approval.
 
 **Study:** `ai-trolley-method-pilot-v2`
 **Purpose:** Operate, verify, preserve, and review the 8,640-response method

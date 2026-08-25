@@ -1,7 +1,11 @@
 # Neal.fun analysis plan
 
-**Status:** Pre-run analysis contract. The model run has not been authorized or
-executed.
+**Status:** Superseded for execution on August 25, 2026. Retained as a
+historical full-model-study design and source of reusable methodological
+language. No Neal.fun OpenRouter run, 28-scenario report-card build, or
+individual Neal.fun scenario-page set is currently planned. The active scope
+is the frozen 2022-first archival thematic analysis in
+`neal-fun-thematic-codebook.md`.
 
 **Frozen study:** `ai-neal-absurd-trolley-master-v1`
 

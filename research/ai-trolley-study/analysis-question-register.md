@@ -14,9 +14,10 @@ include every question below.
 
 **Current report scope:** The completed original twelve-model panel, the
 completed GPT/Claude reasoning treatment, the separate rationale sample, and
-the operational evidence recorded by those runs. Human-outcome validation and
-the unexecuted Neal.fun extension are parked at the bottom as TBD work and must
-not shape claims in the current report.
+the operational evidence recorded by those runs. Human-outcome validation
+remains parked at the bottom as TBD work. The former Neal.fun model extension
+is superseded; bounded archival context may come only from the frozen
+seventeen-scenario thematic codebook.
 
 ## How to edit this register
 
@@ -40,8 +41,10 @@ not shape claims in the current report.
 - **Human comparison — TBD:** authentic eligible Trolley Game completers. This
   layer remains deferred until every reported dilemma clears the publication
   threshold.
-- **Neal.fun extension — TBD:** a separately frozen, unexecuted future corpus.
-  It must not be silently pooled with The Trolley Game.
+- **Neal.fun archival context:** seventeen scenarios organized into four frozen
+  themes, using the November 2022 site-choice snapshot first and August 2026 as
+  a sensitivity comparison. No Neal.fun model run or cross-corpus pooling is
+  planned.
 
 ## Report-inclusion rubric
 
@@ -500,15 +503,13 @@ Return to them only after every reported dilemma has an adequate frozen sample.
 **Required language:** The observed population is eligible Trolley Game players
 or game completers, not humanity or a representative public sample.
 
-## TBD — Neal.fun analysis and cross-corpus extension
+## Superseded — Neal.fun model and cross-corpus extension
 
-**Not in scope for the current report.** The Neal.fun model samples have not
-been run. Unlike the present Trolley Game human dataset, the separately frozen
-Neal.fun benchmark already has a very large human-vote snapshot. Once the model
-run is complete and validated, questions analogous to I01–I17 may therefore be
-answerable for Neal.fun without waiting for new votes. Those results must still
-be described as Neal.fun voters, not humanity, and must remain separate from
-The Trolley Game results.
+The planned Neal.fun model samples will not be run under the current direction.
+K01–K13 remain below as a historical record so they are not accidentally
+reintroduced as open report work. The only active Neal.fun scope is the frozen
+2022-first archival thematic codebook: four themes, seventeen scenarios, no
+OpenRouter calls, no scenario atlas, and no individual Neal.fun pages.
 
 - [ ] **K01 Deferred** Do model moral profiles persist from serious dilemmas
   into absurd ones?
@@ -538,6 +539,6 @@ The Trolley Game results.
 **Required guardrail:** K13 can identify a pattern consistent with exposure but
 cannot establish training-data contamination.
 
-The predeclared estimands, primary and historical benchmark roles, robustness
-rules, and reporting sequence for K01–K13 are defined in
-`analysis/neal-fun-analysis-plan.md` before the model run.
+The superseded full-model-study design remains in
+`analysis/neal-fun-analysis-plan.md` for provenance. Current work is controlled
+by `analysis/neal-fun-thematic-codebook.md` and its version 1 freeze record.

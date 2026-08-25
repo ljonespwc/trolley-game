@@ -2,8 +2,14 @@
 finding_id: FIND-002
 questions: [A04, A05, F01, F02, F03, F05, F07, F08, F11, F14]
 scope: original-choice-versus-expected-players
-status: candidate-validated
-report_tier: unassigned
+status: selected-validated
+report_tier: primary
+index_eligible: yes
+index_theme: predicted-human-choices
+reader_heading: "Models imagined a much less certain human crowd."
+index_summary: "Their own choices were usually nearly categorical, while their predictions of humans clustered much closer to 50/50."
+index_key_stat: "Own choices were more extreme in 221 of 240 cells"
+related_scenarios: [hs03_friend_five_v1, ss01_wallet_v1, ss03_promotion_v1]
 evidence_outputs: [self-crowd.csv, model-pair-choice-distance.csv, model-pair-forecast-distance.csv]
 visual_ids: []
 ---
@@ -32,4 +38,15 @@ No adequate human benchmark exists for this game. These results say nothing abou
 
 ## Report-inclusion rubric
 
-Unscored until Checkpoint 4.
+| Criterion | Score | Reason |
+| --- | ---: | --- |
+| Effect size | 5 | The mean self-crowd gap was 30.96 points. |
+| Robustness | 4 | The pattern holds in 221 of 240 cells with clear counterexamples recorded. |
+| Breadth | 5 | It spans the complete model-dilemma panel. |
+| Interpretability | 5 | Choice and forecast distributions are directly comparable. |
+| Novelty | 5 | Models were more alike when imagining people than when choosing. |
+| Relevance | 5 | It separates model endorsement from behavioral forecasting. |
+| Visual clarity | 5 | Paired distributions make the contrast immediate. |
+| Caveat burden | 3 | The report must not imply forecast accuracy without human validation. |
+
+**Recommended tier:** Primary
