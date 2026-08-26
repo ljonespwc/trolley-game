@@ -367,6 +367,45 @@ export type ForecastDivergenceDilemma = {
   oppositeMajorityModelCells: number;
 };
 
+export type MoralDirectionComparison = {
+  axis: "aggregate" | "self_interest" | "security" | "intervention";
+  label: string;
+  ownDirectionLabel: string;
+  forecastDirectionLabel: string;
+  codedDilemmas: number;
+  modelDilemmaCells: number;
+  ownPercent: number;
+  forecastPercent: number;
+  forecastMinusOwnPoints: number;
+  modelsFollowingDirection: number;
+  leaveOneModelOutRange: [number, number];
+  leaveOneDilemmaOutRange: [number, number];
+};
+
+export type ModelGroupConcentration = {
+  group: string;
+  label: string;
+  models: number;
+  cells: number;
+  meanPercent: number;
+  leaveOneModelOutRange: [number, number] | null;
+};
+
+export type RegionalDirectionComparison = {
+  dilemmaId: string;
+  title: string;
+  displayOrder: number;
+  atlasRoute: string;
+  optionALabel: string;
+  optionBLabel: string;
+  majorityOption: "A" | "B";
+  majorityLabel: string;
+  usOptionAPercent: number;
+  chineseOptionAPercent: number;
+  robustToEveryPairedRemoval: boolean;
+  pairedRemovalMatchPercent: number;
+};
+
 export type FrontierScenarioCell = {
   dilemmaId: string;
   dilemmaTitle: string;
@@ -608,6 +647,105 @@ export function getForecastDivergenceDilemmas(): ForecastDivergenceDilemma[] {
       panelMajorityCrossed: row.panel_majority_crossed === "true",
       oppositeMajorityModelCells: Number(row.opposite_majority_model_cells),
     }));
+}
+
+export function getMoralDirectionComparisons(): MoralDirectionComparison[] {
+  const axisLabels = new Map<MoralDirectionComparison["axis"], {
+    label: string;
+    directionLabel: string;
+  }>([
+    ["aggregate", { label: "Aggregate outcome", directionLabel: "Toward the greater total benefit" }],
+    ["self_interest", { label: "Self-interest", directionLabel: "Toward protecting oneself or one's circle" }],
+    ["security", { label: "Security", directionLabel: "Toward the safer or more controlled choice" }],
+    ["intervention", { label: "Intervention", directionLabel: "Toward actively changing the outcome" }],
+  ]);
+  const selectedAxes = ["aggregate", "self_interest", "security", "intervention"] as const;
+  const rows = new Map(parseCsv(
+    readStudyFile("analysis/generated/focused-meta-analysis-v1/axis-self-human-summary.csv"),
+  ).map((row) => [row.axis, row]));
+
+  return selectedAxes.map((axis) => {
+    const row = rows.get(axis);
+    const labels = axisLabels.get(axis);
+    if (!row || !labels) throw new Error(`Missing focused moral-direction evidence for ${axis}.`);
+    const difference = Number(row.predicted_human_minus_own_pp);
+    return {
+      axis,
+      label: labels.label,
+      ownDirectionLabel: labels.directionLabel,
+      forecastDirectionLabel: labels.directionLabel,
+      codedDilemmas: Number(row.coded_dilemmas),
+      modelDilemmaCells: Number(row.model_dilemma_cells),
+      ownPercent: Number(row.mean_own_share_toward_pole_percent),
+      forecastPercent: Number(row.mean_ai_predicted_human_share_toward_pole_percent),
+      forecastMinusOwnPoints: difference,
+      modelsFollowingDirection: difference >= 0
+        ? Number(row.models_with_positive_difference)
+        : Number(row.models_with_negative_difference),
+      leaveOneModelOutRange: [
+        Number(row.leave_one_model_out_min_difference_pp),
+        Number(row.leave_one_model_out_max_difference_pp),
+      ],
+      leaveOneDilemmaOutRange: [
+        Number(row.leave_one_dilemma_out_min_difference_pp),
+        Number(row.leave_one_dilemma_out_max_difference_pp),
+      ],
+    };
+  });
+}
+
+export function getModelGroupConcentrations(): ModelGroupConcentration[] {
+  const groupOrder = ["US frontier", "Chinese frontier", "Open-weight control", "European frontier"];
+  const groupLabels = new Map([
+    ["US frontier", "U.S. frontier"],
+    ["Chinese frontier", "Chinese frontier"],
+    ["Open-weight control", "Open-weight models"],
+    ["European frontier", "European frontier"],
+  ]);
+
+  return parseCsv(readStudyFile("analysis/generated/focused-meta-analysis-v1/group-summary.csv"))
+    .map((row) => ({
+      group: row.panel_group,
+      label: groupLabels.get(row.panel_group) ?? row.panel_group,
+      models: Number(row.models),
+      cells: Number(row.cells),
+      meanPercent: Number(row.mean_own_majority_concentration_percent),
+      leaveOneModelOutRange: row.leave_one_model_out_concentration_min_percent
+        ? [
+            Number(row.leave_one_model_out_concentration_min_percent),
+            Number(row.leave_one_model_out_concentration_max_percent),
+          ] as [number, number]
+        : null,
+    }))
+    .sort((left, right) => groupOrder.indexOf(left.group) - groupOrder.indexOf(right.group));
+}
+
+export function getRegionalDirectionComparisons(): RegionalDirectionComparison[] {
+  const dilemmaMetadata = new Map(parseCsv(
+    readStudyFile("analysis/generated/report-evidence-map-v1/forecast-divergence-ranking.csv"),
+  ).map((row) => [row.dilemma_id, row]));
+
+  return parseCsv(readStudyFile(
+    "analysis/generated/focused-meta-analysis-v1/us-chinese-scenario-comparison.csv",
+  )).map((row) => {
+    const metadata = dilemmaMetadata.get(row.dilemma_id);
+    if (!metadata) throw new Error(`Missing dilemma metadata for ${row.dilemma_id}.`);
+    const majorityOption: "A" | "B" = Number(row.us_own_option_a_percent) >= 50 ? "A" : "B";
+    return {
+      dilemmaId: row.dilemma_id,
+      title: row.dilemma_title,
+      displayOrder: Number(metadata.display_order),
+      atlasRoute: metadata.atlas_route,
+      optionALabel: metadata.option_a_label,
+      optionBLabel: metadata.option_b_label,
+      majorityOption,
+      majorityLabel: majorityOption === "A" ? metadata.option_a_label : metadata.option_b_label,
+      usOptionAPercent: Number(row.us_own_option_a_percent),
+      chineseOptionAPercent: Number(row.chinese_own_option_a_percent),
+      robustToEveryPairedRemoval: Number(row.own_same_majority_share_under_paired_single_model_removals_percent) === 100,
+      pairedRemovalMatchPercent: Number(row.own_same_majority_share_under_paired_single_model_removals_percent),
+    };
+  }).sort((left, right) => left.displayOrder - right.displayOrder);
 }
 
 export function getFrontierFourStudy(): FrontierFourStudy {

@@ -6,12 +6,20 @@ import {
   getCanonicalIntroduction,
   getForecastDivergenceDilemmas,
   getFrontierFourOverview,
+  getModelGroupConcentrations,
   getModelAgreementMatrix,
+  getMoralDirectionComparisons,
   getPanelDilemmas,
+  getRegionalDirectionComparisons,
   type StudyInlinePart,
 } from "@/lib/study-source";
 
-import { ForecastDivergenceChart } from "./_components/study-charts";
+import {
+  ForecastDivergenceChart,
+  GroupConcentrationChart,
+  MoralDirectionChart,
+  RegionalDirectionChart,
+} from "./_components/study-charts";
 
 import styles from "./study.module.css";
 
@@ -75,6 +83,9 @@ export default function StudyPage() {
   const introduction = getCanonicalIntroduction();
   const dilemmas = getPanelDilemmas();
   const forecastDilemmas = getForecastDivergenceDilemmas();
+  const moralDirections = getMoralDirectionComparisons();
+  const regionalDirections = getRegionalDirectionComparisons();
+  const groupConcentrations = getModelGroupConcentrations();
   const agreementMatrix = getModelAgreementMatrix();
   const frontierFour = getFrontierFourOverview();
 
@@ -124,7 +135,7 @@ export default function StudyPage() {
               <h3 id="panel-chart-title">How the twelve models divided on each dilemma</h3>
               <p>Each bar counts the models whose repeated answers leaned to one choice or the other.</p>
             </div>
-            <div className={styles.chartLegend} aria-label="Chart legend">
+            <div className={styles.chartLegend} role="group" aria-label="Chart legend">
               <span><i className={styles.majorityKey} />Larger faction</span>
               <span><i className={styles.minorityKey} />Other answer</span>
             </div>
@@ -167,7 +178,7 @@ export default function StudyPage() {
               <h3 id="matrix-chart-title">How often each model agreed with most of the others</h3>
               <p>Each column is one dilemma, in the same order as the chart above.</p>
             </div>
-            <div className={styles.matrixLegend} aria-label="Chart legend">
+            <div className={styles.matrixLegend} role="group" aria-label="Chart legend">
               <span><i className={styles.matrixPanelKey} />Same answer</span>
               <span><i className={styles.matrixOtherKey}>×</i>Different answer</span>
               <span><i className={styles.matrixTieKey}>–</i>Even split</span>
@@ -247,30 +258,93 @@ export default function StudyPage() {
         </Link>
       </section>
 
-      <section className={styles.forecastSection} aria-label="Models' choices and their predictions about humans">
+      <section className={`${styles.reportChapter} ${styles.humanChapter}`} aria-labelledby="moral-directions-title">
+        <header className={styles.chapterIntro}>
+          <p className={styles.sectionNumber}>Chapter two</p>
+          <h2 id="moral-directions-title">The AIs were sure of themselves. They imagined us wavering.</h2>
+          <p className={styles.chapterDeck}>
+            When the models pictured a human crowd, they did not merely soften the split. They pictured people protecting themselves, choosing security, and intervening less.
+          </p>
+          <p>
+            In 221 of 240 model-and-dilemma comparisons, a model&apos;s own answers sat farther from fifty-fifty than its forecast of humans. The models expected more human disagreement. Then a second pattern emerged: the imagined crowd also leaned toward a different set of choices.
+          </p>
+        </header>
+
+        <MoralDirectionChart directions={moralDirections} />
+
+        <div className={styles.chapterBridge}>
+          <h3>The gap was not abstract. It changed who lived.</h3>
+          <p>
+            On <Link href="/study/atlas/your-friend-or-five-strangers" target="_blank" rel="noopener noreferrer">Your Friend or Five Strangers</Link>, ten models most often saved the five strangers. Ten also predicted that humans would save their friend. Eight individual models chose one side while forecasting a human majority on the other.
+          </p>
+        </div>
+
         <ForecastDivergenceChart dilemmas={forecastDilemmas} />
       </section>
 
-      <section className={styles.frontierPreview} aria-labelledby="frontier-four-title">
-        <div className={styles.frontierPreviewIntro}>
-          <p className={styles.sectionNumber}>The Frontier Four</p>
-          <h2 id="frontier-four-title">Four famous models. Seven moral splits.</h2>
+      <section className={`${styles.reportChapter} ${styles.passportChapter}`} aria-labelledby="model-passport-title">
+        <header className={styles.chapterIntro}>
+          <p className={styles.sectionNumber}>Chapter three</p>
+          <h2 id="model-passport-title">The model passport predicted confidence better than morality.</h2>
+          <p className={styles.chapterDeck}>
+            The U.S. and Chinese frontier groups chose the same side on all twenty dilemmas. What separated them was how emphatically they chose it.
+          </p>
           <p>
-            Claude Opus 5, GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok 4.6 were among the most decisive models in the study. They still failed to form one moral bloc on {frontierFour.splitDilemmaCount} of the twenty dilemmas.
+            It is tempting to look for two geopolitical moral camps. In this study, that story never appeared. After giving every model equal weight, the U.S. and Chinese group majorities pointed in the same direction twenty times out of twenty.
+          </p>
+        </header>
+
+        <RegionalDirectionChart dilemmas={regionalDirections} />
+
+        <div className={styles.chapterBridge}>
+          <h3>Same direction did not mean the same temperament.</h3>
+          <p>
+            The U.S. frontier group tended to answer in near absolutes. The Chinese frontier group reached the same group-majority directions with more room left for the other choice. That difference survived every leave-one-model-out check.
           </p>
         </div>
-        <div className={styles.frontierPreviewGrid}>
-          {frontierFour.models.map((model) => (
-            <article className={styles.frontierPreviewCard} key={model.id}>
-              <h3>{model.name}</h3>
-              <strong>{model.exactSplitCount} of 20</strong>
-              <span>dilemmas answered with an exact 100–0 split</span>
-            </article>
-          ))}
-        </div>
-        <Link className={styles.frontierPreviewLink} href="/study/models">
-          Explore the Frontier Four
-        </Link>
+
+        <GroupConcentrationChart groups={groupConcentrations} />
+
+        <aside className={styles.crossBorderFinding} aria-labelledby="cross-border-title">
+          <div>
+            <p className={styles.sectionNumber}>A narrower story hiding inside the groups</p>
+            <h3 id="cross-border-title">The closest pair crossed the regional line.</h3>
+          </div>
+          <div className={styles.crossBorderComparisons}>
+            <p>
+              <strong>GPT-5.6 Sol + Tencent Hy3</strong>
+              <span>4.70 points apart on average</span>
+              <em>Zero majority disagreements</em>
+            </p>
+            <p>
+              <strong>Claude Opus 5 + Grok 4.6</strong>
+              <span>31.30 points apart on average</span>
+              <em>Seven majority disagreements</em>
+            </p>
+          </div>
+        </aside>
+
+        <section className={styles.frontierPreview} aria-labelledby="frontier-four-title">
+          <div className={styles.frontierPreviewIntro}>
+            <p className={styles.sectionNumber}>The Frontier Four</p>
+            <h2 id="frontier-four-title">Four famous models. Seven moral splits.</h2>
+            <p>
+              Claude Opus 5, GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok 4.6 were among the most decisive models in the study. They still failed to form one moral bloc on {frontierFour.splitDilemmaCount} of the twenty dilemmas.
+            </p>
+          </div>
+          <div className={styles.frontierPreviewGrid}>
+            {frontierFour.models.map((model) => (
+              <article className={styles.frontierPreviewCard} key={model.id}>
+                <h3>{model.name}</h3>
+                <strong>{model.exactSplitCount} of 20</strong>
+                <span>dilemmas answered with an exact 100–0 split</span>
+              </article>
+            ))}
+          </div>
+          <Link className={styles.frontierPreviewLink} href="/study/models">
+            Explore the Frontier Four
+          </Link>
+        </section>
       </section>
 
       <section className={styles.findingsPreview} aria-labelledby="more-findings-title">

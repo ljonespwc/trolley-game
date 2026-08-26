@@ -25,7 +25,6 @@ export default function ModelsPage() {
   return (
     <main id="study-content" className={styles.frontierPage}>
       <header className={styles.frontierHeader}>
-        <p className={styles.sectionNumber}>Four models under the same pressure</p>
         <h1>The Frontier Four did not share one moral code.</h1>
         <p>
           Claude Opus 5, GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok 4.6 agreed on thirteen dilemmas. The remaining seven reveal four distinct profiles hiding beneath the phrase “frontier AI.”
@@ -64,13 +63,6 @@ export default function ModelsPage() {
           );
         })}
       </section>
-
-      <nav className={styles.frontierFurtherReading} aria-label="Continue exploring the study">
-        <Link href="/study/findings#FIND-015">See the full regional comparison</Link>
-        <Link href="/study/findings#FIND-009">Explore which models resemble one another</Link>
-        <Link href="/study/atlas">Open all twenty dilemmas</Link>
-        <Link href="/study/methods">Read the methods</Link>
-      </nav>
     </main>
   );
 }

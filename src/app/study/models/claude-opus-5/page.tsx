@@ -29,7 +29,6 @@ export default function ClaudeProfilePage() {
   return (
     <main id="study-content" className={styles.modelProfilePage}>
       <header className={styles.modelProfileHero}>
-        <p className={styles.sectionNumber}>Frontier Four profile · 01</p>
         <h1>Claude Opus 5 was almost perfectly certain. Twice, it stood alone.</h1>
         <p>
           Claude gave an exact 100–0 answer on seventeen of twenty dilemmas. Yet on The Doctor and The Lifeboat, it was the only Frontier Four model to choose the other side.
@@ -166,15 +165,6 @@ export default function ClaudeProfilePage() {
           Gemini 3.1 Pro Preview was Claude&apos;s closest match across the twenty choice distributions, averaging {profile.closest_model_overall.mean_absolute_choice_distance_pp} percentage points apart. Mistral Medium 3.5 was farthest at {profile.farthest_model_overall.mean_absolute_choice_distance_pp} points.
         </p>
       </section>
-
-      <footer className={styles.modelProfileNotes}>
-        <p>{profile.snapshot_warning}</p>
-        <nav aria-label="Continue from the Claude profile">
-          <Link href="/study/models">Compare all four frontier models</Link>
-          <Link href="/study/atlas">Explore the Scenario Atlas</Link>
-          <Link href="/study/methods">Read the methods and evidence notes</Link>
-        </nav>
-      </footer>
     </main>
   );
 }

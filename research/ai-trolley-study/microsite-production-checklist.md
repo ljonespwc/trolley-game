@@ -3,9 +3,9 @@
 **Status:** Active working checklist
 **Created:** August 25, 2026
 **Last updated:** August 25, 2026
-**Current phase:** The representative Checkpoint 5A build is complete locally;
-review VIS-003, the Frontier Four comparison, and the Claude profile before
-cloning the other profiles or expanding the report chapters
+**Current phase:** Chapters one through three are built locally with VIS-001
+through VIS-005; review the two new report chapters before producing chapters
+four and five or cloning the remaining model profiles
 
 ## Purpose and authority
 
@@ -224,7 +224,9 @@ later seeks prevalence claims, which would require independent double-coding.
   `microsite-visual-brief.md`.
 - [ ] Establish shared navigation, typography, spacing, colors, focus states,
   footer, and responsive breakpoints.
-- [ ] Build the main report reading surface.
+- [ ] Build the complete main report reading surface.
+  - [x] Build chapters one through three with validated VIS-001 through VIS-005.
+  - [ ] Build chapters four and five after review of the current reading arc.
 - [ ] Build the findings index and its destinations.
 - [x] Build the Frontier Four overview skeleton at `/study/models` and connect
   it to the report navigation.
@@ -251,6 +253,12 @@ later seeks prevalence claims, which would require independent double-coding.
   `report/two-studies-preface/index.html` as the canonical `/study` opening.
 - [ ] Write the executive summary as two to four answer-first statements.
 - [ ] Write the five main chapters around approved evidence and visuals.
+  - [x] Build chapter two, “The humans the models imagined,” with the broad
+    four-direction comparison and seven linked dilemma divergences.
+  - [x] Build chapter three, “Model passport did not predict morality,” with
+    the twenty U.S.–Chinese majority matches, group-concentration sensitivity,
+    closest-pair counterexample, and Frontier Four door.
+  - [ ] Build chapters four and five after editorial review.
 - [ ] Write the sixteen findings-index entries and their destinations.
 - [ ] Write the Frontier Four overview and four model profiles only after the
   dedicated analysis checkpoint passes.
@@ -505,3 +513,9 @@ experiments in their own authoritative artifacts.
   evidence validation. The other three profiles remain gated on review. No
   push, deployment, publication, model calls, or changes to the locked Atlas
   page bodies occurred.
+- **August 25, 2026:** Built report chapters two and three locally from the
+  frozen Checkpoint 5 evidence. Added VIS-002, VIS-004, and VIS-005; folded the
+  approved VIS-003 and Frontier Four door into their final narrative sequence;
+  and connected FIND-002, FIND-014, FIND-015, and FIND-009 to the new report
+  anchors. No model calls, spend, locked-Atlas changes, push, deployment, or
+  publication occurred.

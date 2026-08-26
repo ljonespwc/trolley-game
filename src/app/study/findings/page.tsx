@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 
 const liveFindingLinks = new Map([
   ["FIND-001", { href: "/study#first-finding-title", label: "Read in the report" }],
-  ["FIND-002", { href: "/study#forecast-divergence-title", label: "See the forecast chart" }],
-  ["FIND-014", { href: "/study#forecast-divergence-title", label: "See the forecast chart" }],
+  ["FIND-002", { href: "/study#moral-directions-title", label: "Read chapter two" }],
+  ["FIND-014", { href: "/study#moral-directions", label: "See the four directions" }],
   ["FIND-003", { href: "/study/models/claude-opus-5#claude-reasoning-title", label: "See the Claude evidence" }],
   ["FIND-006", { href: "/study/models/claude-opus-5", label: "See one complete profile" }],
   ["FIND-004", { href: "/study/models/claude-opus-5#claude-reasoning-title", label: "See the Claude evidence" }],
-  ["FIND-015", { href: "/study/models#frontier-four-map", label: "Compare the Frontier Four" }],
+  ["FIND-015", { href: "/study#model-passport-title", label: "Read chapter three" }],
   ["FIND-013", { href: "/study/models/claude-opus-5", label: "See the fresh-control result" }],
-  ["FIND-009", { href: "/study/models/claude-opus-5#claude-relations-title", label: "See the Claude comparison" }],
+  ["FIND-009", { href: "/study#cross-border-title", label: "See the closest pair" }],
   ["FIND-005", { href: "/study/models/claude-opus-5#claude-reasoning-title", label: "See the Claude evidence" }],
   ["FIND-007", { href: "/study/atlas/the-doctor#the-doctor-rationale-summary-title", label: "See rationale evidence" }],
 ]);
@@ -31,7 +31,6 @@ export default function FindingsPage() {
   return (
     <main id="study-content" className={styles.indexPage}>
       <header className={styles.indexHeader}>
-        <p className={styles.sectionNumber}>Sixteen ways into the data</p>
         <h1>What We Found</h1>
         <p>The main report tells one story. This index keeps the narrower, stranger stories within reach.</p>
       </header>

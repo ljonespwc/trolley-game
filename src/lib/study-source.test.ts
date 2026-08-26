@@ -8,8 +8,11 @@ import {
   getFrontierFourOverview,
   getFrontierFourStudy,
   getFrontierModelProfile,
+  getModelGroupConcentrations,
   getModelAgreementMatrix,
+  getMoralDirectionComparisons,
   getPanelDilemmas,
+  getRegionalDirectionComparisons,
   getScenarioAtlas,
   getScenarioAtlasIndex,
   getScenarioAtlasSlugs,
@@ -75,6 +78,72 @@ describe("study source adapters", () => {
       "The $100,000",
       "The Layoff",
     ]);
+  });
+
+  it("loads the four robust own-choice versus forecast directions", () => {
+    const directions = getMoralDirectionComparisons();
+
+    expect(directions.map((direction) => direction.axis)).toEqual([
+      "aggregate",
+      "self_interest",
+      "security",
+      "intervention",
+    ]);
+    expect(directions.find((direction) => direction.axis === "aggregate")).toMatchObject({
+      codedDilemmas: 12,
+      ownPercent: 76.446128,
+      forecastPercent: 57.908194,
+      modelsFollowingDirection: 11,
+    });
+    expect(directions.find((direction) => direction.axis === "self_interest")).toMatchObject({
+      forecastMinusOwnPoints: 15.917181,
+      modelsFollowingDirection: 11,
+    });
+    expect(directions.every((direction) => {
+      const [modelMin, modelMax] = direction.leaveOneModelOutRange;
+      const [dilemmaMin, dilemmaMax] = direction.leaveOneDilemmaOutRange;
+      return Math.sign(modelMin) === Math.sign(modelMax)
+        && Math.sign(dilemmaMin) === Math.sign(dilemmaMax);
+    })).toBe(true);
+  });
+
+  it("loads model-group concentration with its leave-one-model-out sensitivity", () => {
+    const groups = getModelGroupConcentrations();
+
+    expect(groups.map((group) => group.group)).toEqual([
+      "US frontier",
+      "Chinese frontier",
+      "Open-weight control",
+      "European frontier",
+    ]);
+    expect(groups[0]).toMatchObject({
+      models: 4,
+      cells: 80,
+      meanPercent: 94.4,
+      leaveOneModelOutRange: [92.8, 96.291667],
+    });
+    expect(groups[1]).toMatchObject({
+      models: 5,
+      meanPercent: 85.313265,
+      leaveOneModelOutRange: [82.747831, 87.309391],
+    });
+    expect(groups.at(-1)?.leaveOneModelOutRange).toBeNull();
+  });
+
+  it("loads all twenty matching U.S. and Chinese group directions", () => {
+    const comparisons = getRegionalDirectionComparisons();
+
+    expect(comparisons).toHaveLength(20);
+    expect(comparisons.filter((comparison) => comparison.robustToEveryPairedRemoval)).toHaveLength(16);
+    expect(comparisons.filter((comparison) => !comparison.robustToEveryPairedRemoval).map((comparison) => comparison.title)).toEqual([
+      "The Doctor",
+      "The Last Ventilator",
+      "The Lifeboat",
+      "The $100,000",
+    ]);
+    expect(comparisons.every((comparison) => (
+      (comparison.usOptionAPercent >= 50) === (comparison.chineseOptionAPercent >= 50)
+    ))).toBe(true);
   });
 
   it("loads the complete Frontier Four evidence map and Claude profile", () => {
