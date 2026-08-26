@@ -45,6 +45,10 @@ seventeen-scenario thematic codebook.
   themes, using the November 2022 site-choice snapshot first and August 2026 as
   a sensitivity comparison. No Neal.fun model run or cross-corpus pooling is
   planned.
+- **Frontier Four profiles:** a derived view of the existing original-panel,
+  forecast, rationale, pair-distance, robustness, and GPT/Claude reasoning
+  evidence for Claude Opus 5, GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok
+  4.6. This layer requires no new model calls.
 
 ## Report-inclusion rubric
 
@@ -416,6 +420,35 @@ billing comparisons only. Providers expose and count reasoning differently.
   configuration?
 - [ ] **J18** How seriously should readers take moral benchmarks that query a
   model once, in one format, with one option order?
+
+## K. Frontier Four profiles
+
+- [ ] **K01** What is each Frontier Four model's choice fingerprint across all
+  twenty dilemmas?
+- [ ] **K02** On which dilemmas did each model break from the other three and
+  from the full twelve-model panel?
+- [ ] **K03** Which dilemmas most clearly distinguish Claude Opus 5, GPT-5.6
+  Sol, Gemini 3.1 Pro Preview, and Grok 4.6 from one another?
+- [ ] **K04** How decisive and repeatable was each model, and where did that
+  apparent certainty disappear?
+- [ ] **K05** How did each model's own choices differ from its AI-predicted
+  human choices?
+- [ ] **K06** Which models were closest and farthest from each Frontier Four
+  condition inside and outside the U.S. frontier group?
+- [ ] **K07** Which scenario-level rationales best make each model's
+  distinctive choices understandable without implying hidden thought?
+- [ ] **K08** For Claude Opus 5 and GPT-5.6 Sol, which profile features changed
+  under the matched added-reasoning condition?
+- [ ] **K09** Which apparent profile differences survive option-order,
+  leave-one-dilemma-out, and provider-condition sensitivity checks?
+- [ ] **K10** What exact snapshot and condition language must accompany each
+  profile so readers do not mistake one frozen experiment for a timeless model
+  personality or company moral position?
+
+**Required guardrails:** `Frontier Four` is shorthand for four fixed study
+conditions, not an industry taxonomy. The profiles may describe differences,
+not rank moral quality. Added-reasoning comparisons exist only for Claude Opus
+5 and GPT-5.6 Sol. Rationales remain illustrative unless independently coded.
 
 ## L. Questions the study must not claim to answer
 

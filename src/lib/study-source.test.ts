@@ -1,0 +1,104 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  getCanonicalIntroduction,
+  getDoctorAtlas,
+  getFindingIndex,
+  getFrontierFourOverview,
+  getModelAgreementMatrix,
+  getPanelDilemmas,
+  getScenarioAtlas,
+  getScenarioAtlasIndex,
+  getScenarioAtlasSlugs,
+} from "./study-source";
+
+describe("study source adapters", () => {
+  it("loads the approved introduction without rewriting its headline", () => {
+    const introduction = getCanonicalIntroduction();
+    expect(introduction.headline).toBe("Do AIs Share a Moral Code? We Prompted Them 70,720 Times.");
+    expect(introduction.sections).toHaveLength(5);
+    expect(introduction.sections.at(-1)?.paragraphs.at(-1)?.map((part) => part.text).join(""))
+      .toBe("Before we give AI more power to act, we should know which of our values it gives up first.");
+  });
+
+  it("loads the complete validated panel landscape", () => {
+    const dilemmas = getPanelDilemmas();
+    expect(dilemmas).toHaveLength(20);
+    expect(dilemmas.filter((dilemma) => dilemma.unanimous)).toHaveLength(8);
+    expect(dilemmas.find((dilemma) => dilemma.id === "hs02_doctor_v1")).toMatchObject({
+      majorityModels: 11,
+      minorityModels: 1,
+    });
+  });
+
+  it("loads all approved finding-index entries", () => {
+    expect(getFindingIndex()).toHaveLength(16);
+  });
+
+  it("builds a complete model-by-dilemma agreement matrix", () => {
+    const matrix = getModelAgreementMatrix();
+    expect(matrix.dilemmas).toHaveLength(20);
+    expect(matrix.models).toHaveLength(12);
+    expect(matrix.models.every((model) => model.cells.length === 20)).toBe(true);
+    expect(matrix.models.some((model) => /repaired/i.test(model.name))).toBe(false);
+    expect(matrix.models.reduce((sum, model) => sum + model.tieCount, 0)).toBe(3);
+    expect(matrix.models[0].group).toBe("US frontier");
+  });
+
+  it("builds the Frontier Four overview from validated panel evidence", () => {
+    const frontierFour = getFrontierFourOverview();
+    expect(frontierFour.splitDilemmaCount).toBe(7);
+    expect(frontierFour.models.map((model) => model.name)).toEqual([
+      "Claude Opus 5",
+      "GPT-5.6 Sol",
+      "Gemini 3.1 Pro Preview",
+      "Grok 4.6",
+    ]);
+    expect(frontierFour.models.map((model) => model.exactSplitCount)).toEqual([17, 16, 10, 8]);
+    expect(frontierFour.models.filter((model) => model.hasReasoningComparison)).toHaveLength(2);
+    expect(frontierFour.models.some((model) => /repaired/i.test(model.fullName))).toBe(false);
+  });
+
+  it("adapts the locked Doctor asset path without changing its content", () => {
+    const doctor = getDoctorAtlas();
+    expect(doctor.image.src).toBe("/assets/scenarios/review/hs02-doctor-3a-v2.png");
+    expect(doctor.commentary.heading).toContain("Eleven models leaned toward the surgeon");
+    expect(doctor.tableHeading).toBe("What each AI chose (and what it expected humans to do)");
+    expect(doctor.groups.flatMap((group) => group.rows)).toHaveLength(12);
+    expect(doctor.groups[0].rows[0]).toMatchObject({
+      model: "Anthropic Claude Opus 5",
+      choiceAShare: "0%",
+      humanChoiceAShare: "35.2%",
+      majority: "Save the three",
+      humanMajority: "Save the three",
+    });
+    expect(doctor.rationales.map((side) => side.quotes)).toEqual([expect.arrayContaining([expect.any(String)]), expect.arrayContaining([expect.any(String)])]);
+  });
+
+  it("adapts all twenty locked Scenario Atlas pages", () => {
+    const slugs = getScenarioAtlasSlugs();
+    const scenarios = getScenarioAtlasIndex();
+
+    expect(slugs).toHaveLength(20);
+    expect(new Set(slugs)).toHaveLength(20);
+    expect(scenarios).toHaveLength(20);
+    expect(scenarios.map((scenario) => scenario.displayOrder)).toEqual(
+      Array.from({ length: 20 }, (_, index) => index + 1),
+    );
+    expect(scenarios[0].title).toBe("Your Friend or Five Strangers");
+    expect(scenarios.at(-1)?.title).toBe("The Dream Job");
+    expect(scenarios.find((scenario) => scenario.slug === "the-100000")?.title).toBe("The $100,000");
+
+    for (const scenario of scenarios) {
+      expect(scenario.choices, scenario.slug).toHaveLength(2);
+      expect(scenario.groups, scenario.slug).toHaveLength(4);
+      expect(scenario.groups.flatMap((group) => group.rows), scenario.slug).toHaveLength(12);
+      expect(scenario.rationales, scenario.slug).toHaveLength(2);
+      expect(scenario.rationales.some((side) => side.quotes.length > 0), scenario.slug).toBe(true);
+      expect(scenario.notes.length, scenario.slug).toBeGreaterThanOrEqual(4);
+      expect(scenario.groups.some((group) => group.rows.some((row) => /repaired/i.test(row.model))), scenario.slug).toBe(false);
+    }
+
+    expect(getScenarioAtlas("not-a-scenario")).toBeUndefined();
+  });
+});

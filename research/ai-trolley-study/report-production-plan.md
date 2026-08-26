@@ -89,6 +89,7 @@ tables should not contain hand-written editorial conclusions.
 | Answer ledger | Track question status and the findings that answer it | Editable Markdown index |
 | Finding cards | Preserve answers, evidence, caveats, rubric scores, and visual references | One Markdown file per distinct finding |
 | Findings index | Make primary, secondary, and tertiary findings discoverable through concise reader-facing entries | Generated index data linked to stable finding IDs |
+| Frontier Four profiles | Compare the four U.S. frontier conditions through one shared evidence order | Generated profile summaries plus one overview and four reader-facing profiles |
 | Scenario atlas | Present all twenty dilemmas and their complete model-level results | Generated structured JSON plus reader-facing sections |
 | Main report | Tell the smallest strong evidence-backed story | One report source and one delivery surface |
 | Methods material | Make the study auditable without overwhelming the narrative | Methods and reproducibility section |
@@ -162,7 +163,7 @@ name counterexamples when they materially weaken the pattern.
 
 ## 6. Analysis modules
 
-The current questions should be answered through seven bounded modules. Each
+The current questions should be answered through eight bounded modules. Each
 module produces validated machine-readable results, zero or more finding cards,
 and the scenario-level values needed by the atlas.
 
@@ -301,6 +302,32 @@ Minimum outputs:
 - family-aware and equal-endpoint estimates;
 - leave-one-out analyses for major findings; and
 - a limitations record for every result affected by provider or format drift.
+
+### 6.8 Frontier Four profiles
+
+Builds a comparable public profile for Claude Opus 5, GPT-5.6 Sol, Gemini 3.1
+Pro Preview, and Grok 4.6 from the already frozen evidence. This module is a
+drill-down on the U.S. frontier result, not a new model run and not a vendor
+ranking.
+
+Minimum outputs:
+
+- a four-model × twenty-dilemma choice and majority matrix;
+- one twenty-dilemma choice fingerprint per model;
+- own-choice versus AI-predicted-human gaps, opposite-majority cases, and the
+  largest scenario-level divergences per model;
+- each model's breaks from the other three and from the full panel;
+- decisiveness, repeatability, and pair-distance comparisons;
+- scenario and rationale candidates that make distinctive patterns legible;
+- matched direct-versus-added-reasoning summaries for Claude Opus 5 and
+  GPT-5.6 Sol only; and
+- robustness, counterexample, exact-condition, and snapshot-language fields
+  required by every profile.
+
+The module must produce validated machine-readable profile summaries before
+the individual pages are written. A profile describes one frozen study
+condition. It must not imply a timeless model personality, a company-wide moral
+position, or moral quality from decisiveness.
 
 ## 7. The twenty-scenario atlas
 
@@ -514,7 +541,32 @@ remaining visible in the reader index. The methods material carries audit
 detail, but no validated finding is hidden in a separate appendix or discarded
 into an omit pile.
 
-### 8.4 Explore all twenty dilemmas
+### 8.4 Explore the Frontier Four
+
+After the cross-model chapter establishes that the four U.S. frontier
+conditions split on seven dilemmas, provide one Frontier Four comparison and a
+path into four comparable model profiles.
+
+The overview should show:
+
+- one four-model, twenty-dilemma matrix;
+- the difference between high individual decisiveness and cross-model
+  disagreement;
+- the most informative split dilemmas; and
+- links to the four profiles and relevant Scenario Atlas pages.
+
+Each profile should follow the same order: choice fingerprint, own choices
+versus AI-predicted human choices, breaks from the other models and full panel,
+decisiveness and proximity, selected rationales, and—where it exists—the
+matched added-reasoning comparison. Exact model/provider identity and snapshot
+limits belong on every profile.
+
+Do not create full pages for the remaining eight model conditions in the first
+implementation. They remain visible in shared charts and scenario tables, and
+can receive profiles later only if a distinct evidence-backed story warrants
+one.
+
+### 8.5 Explore all twenty dilemmas
 
 Begin with a visual index of all twenty scenario images and titles. Each item
 should link to or reveal the complete atlas entry. This area serves readers who
@@ -524,7 +576,7 @@ Each atlas entry should also link back to any report findings it supports,
 challenges, or complicates. Rationales appear only under the selective rules in
 Section 6.6.
 
-### 8.5 Methods and complete evidence
+### 8.6 Methods and complete evidence
 
 Include or link to:
 
@@ -545,7 +597,7 @@ Definitions needed to interpret a result must appear before that result, even
 when the full methods material comes later. Limitations should appear beside
 the claims they qualify and also be summarized in the methods material.
 
-### 8.6 Navigation and traceability
+### 8.7 Navigation and traceability
 
 The report should preserve a simple many-to-many path through the evidence:
 
@@ -553,6 +605,7 @@ The report should preserve a simple many-to-many path through the evidence:
 opening conclusion -> finding section -> relevant scenarios
 findings index     -> finding section -> evidence and caveat
 scenario entry     -> related findings -> methods or audit output
+Frontier Four      -> model profile -> scenarios and related findings
 ```
 
 Every public finding must resolve to one stable finding card. Every public
@@ -560,7 +613,7 @@ visual must resolve to a `VIS-*` record and validated output. The final report
 may implement finding sections as anchors in one reading surface; separate
 pages are not required.
 
-### 8.7 Technical-report structure map
+### 8.8 Technical-report structure map
 
 The required technical-report roles map to this plan as follows:
 
@@ -617,11 +670,11 @@ twenty complete entries.
 choices, original-panel cells, forecast cells, and reasoning-treatment cells.
 No hand-entered result values remain.
 
-### Phase 3 — Seven analysis modules
+### Phase 3 — Eight analysis modules
 
 Run the panel-landscape, stability, self-crowd, reasoning, operational,
-rationale, and robustness modules. Produce machine-readable tables and
-validation receipts.
+rationale, robustness, and Frontier Four profile modules. Produce
+machine-readable tables and validation receipts.
 
 **Gate:** Every calculated answer traces to a frozen source, exact query or
 script, metric definition, denominator, and validation result.
@@ -710,6 +763,8 @@ The production system is ready for report writing when:
   caveat or scope cue, and working links to detail and relevant scenarios;
 - rationales are used only as attributed illustrations unless the independent
   coding gate is completed;
+- the Frontier Four overview and profiles share one validated evidence order
+  and do not imply timeless model personalities or vendor rankings;
 - the main narrative can remain concise while the complete evidence remains
   accessible; and
 - regenerated outputs reproduce all published numbers and visuals.

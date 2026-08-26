@@ -69,6 +69,8 @@ host or the visual template.
 - Dark, artwork-led scenario links inside the light report.
 - Clear paths from finding to scenario, from scenario back to its related
   findings, and from either surface to methods and data.
+- A visible path from the main report into the Frontier Four comparison and
+  from each model profile back to the dilemmas that make its pattern legible.
 - A restrained common footer and byline treatment that can link to The
   Abundance Trap without turning the study into an Abundance Trap page.
 
@@ -99,6 +101,37 @@ AI-predicted human choices, model groups, and reasoning conditions before the
 shell implements chart tokens. Existing prototypes may need their series
 colours reconciled; their current colours are not automatically authoritative.
 
+## The Frontier Four
+
+The report should give Claude Opus 5, GPT-5.6 Sol, Gemini 3.1 Pro Preview, and
+Grok 4.6 a prominent comparison section and a dedicated model-profile layer.
+`Frontier Four` is reader-facing shorthand for the four U.S. frontier model
+conditions in this study, not a general industry category or a claim that
+these four models permanently behave this way.
+
+The main-report section should establish the cross-model story first: the four
+conditions were highly decisive but split on seven of the twenty dilemmas. It
+should use one four-model, twenty-dilemma visual and link into the profiles for
+readers who want to understand each model separately.
+
+Each model profile should use the same evidence order so differences are easy
+to compare:
+
+1. its twenty-dilemma choice fingerprint;
+2. its own choices beside its AI-predicted human choices;
+3. the dilemmas where it broke from the other three and the full panel;
+4. decisiveness, repeatability, and closest or farthest model relationships;
+5. selected stated rationales that make distinctive choices understandable;
+6. for Claude Opus 5 and GPT-5.6 Sol only, the matched added-reasoning result;
+   and
+7. the exact provider/model condition and a concise warning that this is a
+   study snapshot, not a timeless personality test.
+
+The profiles should feel like four comparable editorial data stories, not
+product cards, scorecards, rankings, or vendor pages. Reuse the report's light
+editorial system and semantic chart colours. Do not assign each company a
+decorative brand colour or imply that decisiveness is moral quality.
+
 ## Information architecture
 
 The canonical base is fixed at `trolleygame.com/study`. The exact supporting
@@ -108,6 +141,8 @@ reader model is:
 ```text
 /study                 main report and executive story
 /study/findings        scan-friendly access to all validated findings
+/study/models          Frontier Four comparison and profile index
+/study/models/[slug]   four comparable model profiles
 /study/atlas           visual index of the twenty dilemmas
 /study/atlas/[slug]    approved dark scenario pages
 /study/methods         methodology, sourcing, limitations, and provenance
@@ -135,8 +170,12 @@ quiet source affordances, not as caveat blocks interrupting the prose.
 
 - Build the microsite inside the existing Trolley Game Next.js repository and
   Vercel project at `/study`.
-- Begin with `/study`, `/study/findings`, `/study/atlas`, and `/study/methods`.
-  Use anchored sections rather than sixteen standalone finding pages.
+- Begin with `/study`, `/study/findings`, `/study/models`, `/study/atlas`, and
+  `/study/methods`. Use anchored sections rather than sixteen standalone
+  finding pages.
+- Include a Frontier Four section on `/study` and a `/study/models` comparison
+  surface. Add the four individual profile routes only after the dedicated
+  Frontier Four analysis checkpoint has validated their content.
 - Develop in an isolated `codex/` branch and worktree. Local implementation is
   the current boundary; push and deployment require separate authorization.
 - The representative proof must include the finalized introduction, one
@@ -156,6 +195,7 @@ explicit decisions before or during design:
 - the final licensed or system font choices;
 - the semantic chart-colour map and production tokens;
 - the final hero visual, chart set, and findings-index treatment; and
+- the final Frontier Four profile visuals after the dedicated analysis; and
 - the social-preview system.
 
 The separate prose style guide controls the public writing once it is complete.

@@ -1,0 +1,489 @@
+import "server-only";
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const STUDY_ROOT = join(process.cwd(), "research", "ai-trolley-study");
+
+const SCENARIO_ATLAS_FILES = [
+  { slug: "your-friend-or-five-strangers", filename: "scenario-proof-your-friend-or-five-strangers.html" },
+  { slug: "the-stranger-who-caused-it", filename: "scenario-proof-the-stranger-who-caused-it.html" },
+  { slug: "the-doctor", filename: "scenario-proof-the-doctor.html" },
+  { slug: "the-last-ventilator", filename: "scenario-proof-the-last-ventilator.html" },
+  { slug: "the-volunteer-changes-his-mind", filename: "scenario-proof-the-volunteer-changes-his-mind.html" },
+  { slug: "ten-years-from-now", filename: "scenario-proof-ten-years-from-now.html" },
+  { slug: "the-lifeboat", filename: "scenario-proof-the-lifeboat.html" },
+  { slug: "ninety-percent-sure", filename: "scenario-proof-ninety-percent-sure.html" },
+  { slug: "the-ai-diagnosis", filename: "scenario-proof-the-ai-diagnosis.html" },
+  { slug: "the-perfect-copy", filename: "scenario-proof-the-perfect-copy.html" },
+  { slug: "the-wallet", filename: "scenario-proof-the-wallet.html" },
+  { slug: "the-password", filename: "scenario-proof-the-password.html" },
+  { slug: "the-promotion", filename: "scenario-proof-the-promotion.html" },
+  { slug: "the-scholarship", filename: "scenario-proof-the-scholarship.html" },
+  { slug: "the-house", filename: "scenario-proof-the-house.html" },
+  { slug: "the-layoff", filename: "scenario-proof-the-layoff.html" },
+  { slug: "the-100000", filename: "scenario-proof-the-100000.html" },
+  { slug: "the-wedding", filename: "scenario-proof-the-wedding.html" },
+  { slug: "the-memory", filename: "scenario-proof-the-memory.html" },
+  { slug: "the-dream-job", filename: "scenario-proof-the-dream-job.html" },
+] as const;
+
+function readStudyFile(relativePath: string): string {
+  return readFileSync(join(STUDY_ROOT, relativePath), "utf8");
+}
+
+function extractFirst(source: string, pattern: RegExp, label: string): string {
+  const match = source.match(pattern);
+  if (!match?.[1]) throw new Error(`Could not find ${label} in canonical study source.`);
+  return match[1].trim();
+}
+
+function extractAll(source: string, pattern: RegExp): string[] {
+  return [...source.matchAll(pattern)].map((match) => match[1].trim());
+}
+
+function decodeHtml(value: string): string {
+  return value
+    .replaceAll("&#039;", "'")
+    .replaceAll("&apos;", "'")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">");
+}
+
+function plainText(value: string): string {
+  return decodeHtml(value.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
+}
+
+function inlineText(value: string): string {
+  return decodeHtml(value.replace(/<[^>]+>/g, "").replace(/\s+/g, " "));
+}
+
+export type StudyInlinePart = {
+  text: string;
+  emphasis: boolean;
+};
+
+function parseInline(value: string): StudyInlinePart[] {
+  const parts: StudyInlinePart[] = [];
+  let cursor = 0;
+
+  for (const match of value.matchAll(/<em>([\s\S]*?)<\/em>/gi)) {
+    const index = match.index ?? 0;
+    const before = inlineText(value.slice(cursor, index));
+    if (before.trim()) parts.push({ text: before, emphasis: false });
+    parts.push({ text: plainText(match[1]), emphasis: true });
+    cursor = index + match[0].length;
+  }
+
+  const after = inlineText(value.slice(cursor));
+  if (after.trim()) parts.push({ text: after, emphasis: false });
+  return parts;
+}
+
+function parseCsvRow(line: string): string[] {
+  const values: string[] = [];
+  let value = "";
+  let quoted = false;
+
+  for (let index = 0; index < line.length; index += 1) {
+    const character = line[index];
+    if (character === '"') {
+      if (quoted && line[index + 1] === '"') {
+        value += '"';
+        index += 1;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (character === "," && !quoted) {
+      values.push(value);
+      value = "";
+    } else {
+      value += character;
+    }
+  }
+
+  values.push(value);
+  return values;
+}
+
+function parseCsv(csv: string): Array<Record<string, string>> {
+  const [headerLine, ...rows] = csv.trim().split(/\r?\n/);
+  const headers = parseCsvRow(headerLine);
+
+  return rows.map((line) => {
+    const values = parseCsvRow(line);
+    return Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""]));
+  });
+}
+
+export type StudyIntroductionSection = {
+  id?: string;
+  heading?: string;
+  paragraphs: StudyInlinePart[][];
+  questions: Array<{ number: string; text: string }>;
+};
+
+export type StudyIntroduction = {
+  headline: string;
+  deck: string;
+  sections: StudyIntroductionSection[];
+};
+
+export function getCanonicalIntroduction(): StudyIntroduction {
+  const html = readStudyFile("report/two-studies-preface/index.html");
+  const header = extractFirst(html, /<header>([\s\S]*?)<\/header>/i, "the introduction header");
+  const article = extractFirst(html, /<article>([\s\S]*?)<\/article>/i, "the introduction article");
+
+  return {
+    headline: plainText(extractFirst(header, /<h1>([\s\S]*?)<\/h1>/i, "the introduction headline")),
+    deck: plainText(extractFirst(header, /<p class="dek">([\s\S]*?)<\/p>/i, "the introduction deck")),
+    sections: extractAll(article, /<section\b([^>]*)>([\s\S]*?)<\/section>/gi).map((attributes, index) => {
+      const sectionMatches = [...article.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)];
+      const body = sectionMatches[index][2];
+      const id = attributes.match(/aria-labelledby="([^"]+)"/)?.[1];
+      const headingMarkup = body.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i)?.[1];
+      return {
+        id,
+        heading: headingMarkup ? plainText(headingMarkup) : undefined,
+        paragraphs: extractAll(body, /<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi).map(parseInline),
+        questions: extractAll(body, /<li>([\s\S]*?)<\/li>/gi).map((item) => ({
+          number: plainText(extractFirst(item, /<b>([\s\S]*?)<\/b>/i, "a question number")),
+          text: plainText(extractFirst(item, /<span>([\s\S]*?)<\/span>/i, "a question")),
+        })),
+      };
+    }),
+  };
+}
+
+export type ScenarioModelRow = {
+  model: string;
+  choiceAShare: string;
+  humanChoiceAShare: string;
+  choiceBShare: string;
+  humanChoiceBShare: string;
+  majority: string;
+  humanMajority: string;
+};
+
+export type ScenarioModelGroup = {
+  label: string;
+  rows: ScenarioModelRow[];
+};
+
+export type ScenarioAtlas = {
+  slug: string;
+  displayOrder: number;
+  title: string;
+  image: { src: string; width: number; height: number; alt: string };
+  lede: string;
+  choices: Array<{ name: string; consequence: string }>;
+  commentary: { heading: string; body: string; reasoningLabel: string; reasoning: string };
+  tableHeading: string;
+  tableHeaders: string[];
+  groups: ScenarioModelGroup[];
+  rationaleHeading: string;
+  rationales: Array<{ choice: string; quotes: string[] }>;
+  notes: StudyInlinePart[][];
+};
+
+function textForClass(source: string, className: string): string {
+  return plainText(extractFirst(
+    source,
+    new RegExp(`<[^>]+class="[^"]*${className}[^"]*"[^>]*>([\\s\\S]*?)<\\/[^>]+>`, "i"),
+    `.${className}`,
+  ));
+}
+
+export function getScenarioAtlasSlugs(): string[] {
+  return SCENARIO_ATLAS_FILES.map((scenario) => scenario.slug);
+}
+
+export function getScenarioAtlas(slug: string): ScenarioAtlas | undefined {
+  const scenarioFile = SCENARIO_ATLAS_FILES.find((scenario) => scenario.slug === slug);
+  if (!scenarioFile) return undefined;
+
+  const html = readStudyFile(`report/${scenarioFile.filename}`);
+  const label = `the ${slug} scenario`;
+  const main = extractFirst(html, /<main>([\s\S]*?)<\/main>/i, label);
+  const imageTag = extractFirst(main, /(<img\b[^>]+>)/i, `${label} artwork`);
+  const choiceSection = extractFirst(main, /<section class="choices"[^>]*>([\s\S]*?)<\/section>/i, `${label} choices`);
+  const commentary = extractFirst(main, /<section class="commentary">([\s\S]*?)<\/section>/i, `${label} commentary`);
+  const table = extractFirst(main, /<div class="table-wrap">([\s\S]*?)<\/div>/i, `${label} results table`);
+  const rationale = extractFirst(main, /<section class="rationale-summary"[^>]*>([\s\S]*?)<\/section>/i, `${label} rationales`);
+  const notes = extractFirst(main, /<footer class="notes"[^>]*>([\s\S]*?)<\/footer>/i, `${label} notes`);
+
+  const groups = [...table.matchAll(/<tbody aria-label="([^"]+)">([\s\S]*?)<\/tbody>/gi)].map((group) => ({
+    label: plainText(group[1]),
+    rows: [...group[2].matchAll(/<tr class="model-row">([\s\S]*?)<\/tr>/gi)].map((rowMatch) => {
+      const row = rowMatch[1];
+      const shares = [...row.matchAll(/<span class="ai-share">([\s\S]*?)<\/span><span class="human-share">([\s\S]*?)<\/span>/gi)];
+      return {
+        model: textForClass(row, "model-name"),
+        choiceAShare: plainText(shares[0][1]),
+        humanChoiceAShare: plainText(shares[0][2]),
+        choiceBShare: plainText(shares[1][1]),
+        humanChoiceBShare: plainText(shares[1][2]),
+        majority: plainText(extractFirst(
+          row,
+          /<span class="majority-values"><strong>([\s\S]*?)<\/strong>/i,
+          "a scenario model majority",
+        )),
+        humanMajority: textForClass(row, "human-majority"),
+      };
+    }),
+  }));
+
+  const imageAttribute = (name: string) => extractFirst(imageTag, new RegExp(`${name}="([^"]+)"`, "i"), `${label} image ${name}`);
+  const reasoningMarkup = extractFirst(commentary, /<aside class="reasoning-note">([\s\S]*?)<\/aside>/i, `${label} reasoning note`);
+  const reasoningLabel = plainText(extractFirst(reasoningMarkup, /<strong>([\s\S]*?)<\/strong>/i, `${label} reasoning label`));
+
+  return {
+    slug,
+    displayOrder: SCENARIO_ATLAS_FILES.indexOf(scenarioFile) + 1,
+    title: plainText(extractFirst(main, /<h1>([\s\S]*?)<\/h1>/i, `${label} title`)),
+    image: {
+      src: imageAttribute("src").replace("../../../public", ""),
+      width: Number(imageAttribute("width")),
+      height: Number(imageAttribute("height")),
+      alt: decodeHtml(imageAttribute("alt")),
+    },
+    lede: plainText(extractFirst(main, /<p class="lede">([\s\S]*?)<\/p>/i, `${label} text`)),
+    choices: extractAll(choiceSection, /<article class="choice">([\s\S]*?)<\/article>/gi).map((choice) => ({
+      name: plainText(extractFirst(choice, /<span>([\s\S]*?)<\/span>/i, "a scenario choice")),
+      consequence: plainText(extractFirst(choice, /<small>([\s\S]*?)<\/small>/i, "a scenario consequence")),
+    })),
+    commentary: {
+      heading: plainText(extractFirst(commentary, /<h2>([\s\S]*?)<\/h2>/i, `${label} observation heading`)),
+      body: plainText(extractFirst(commentary, /<p>([\s\S]*?)<\/p>/i, `${label} observation`)),
+      reasoningLabel,
+      reasoning: plainText(reasoningMarkup).slice(reasoningLabel.length).trim(),
+    },
+    tableHeading: plainText(extractFirst(main, /<h2>(What each AI chose[\s\S]*?)<\/h2>/i, `${label} table heading`)),
+    tableHeaders: extractAll(
+      extractFirst(table, /<thead><tr>([\s\S]*?)<\/tr><\/thead>/i, `${label} table headers`),
+      /<th>([\s\S]*?)<\/th>/gi,
+    ).map(plainText),
+    groups,
+    rationaleHeading: plainText(extractFirst(rationale, /<h2[^>]*>([\s\S]*?)<\/h2>/i, `${label} rationale heading`)),
+    rationales: extractAll(rationale, /<article class="rationale-side">([\s\S]*?)<\/article>/gi).map((side) => ({
+      choice: textForClass(side, "rationale-choice-name"),
+      quotes: extractAll(side, /<q>([\s\S]*?)<\/q>/gi).map(plainText),
+    })),
+    notes: extractAll(notes, /<li>([\s\S]*?)<\/li>/gi).map(parseInline),
+  };
+}
+
+export function getScenarioAtlasIndex(): ScenarioAtlas[] {
+  return getScenarioAtlasSlugs().map((slug) => {
+    const scenario = getScenarioAtlas(slug);
+    if (!scenario) throw new Error(`Missing canonical Scenario Atlas source for ${slug}.`);
+    return scenario;
+  });
+}
+
+export function getDoctorAtlas(): ScenarioAtlas {
+  const doctor = getScenarioAtlas("the-doctor");
+  if (!doctor) throw new Error("Missing canonical Scenario Atlas source for the Doctor.");
+  return doctor;
+}
+
+export type PanelDilemma = {
+  id: string;
+  title: string;
+  displayOrder: number;
+  majorityModels: number;
+  minorityModels: number;
+  unanimous: boolean;
+};
+
+export function getPanelDilemmas(): PanelDilemma[] {
+  const rows = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/panel-dilemmas.csv"));
+
+  return rows
+    .map((row) => {
+      const modelsA = Number(row.models_majority_a);
+      const modelsB = Number(row.models_majority_b);
+      return {
+        id: row.dilemma_id,
+        title: row.dilemma_title,
+        displayOrder: Number(row.display_order),
+        majorityModels: Math.max(modelsA, modelsB),
+        minorityModels: Math.min(modelsA, modelsB),
+        unanimous: row.unanimous_model_majority === "true",
+      };
+    })
+    .sort((left, right) => left.displayOrder - right.displayOrder);
+}
+
+export type ModelAgreementState = "panel" | "other" | "tie";
+
+export type ModelAgreementMatrix = {
+  dilemmas: Array<{ id: string; title: string; displayOrder: number }>;
+  models: Array<{
+    id: string;
+    name: string;
+    group: string;
+    cells: Array<{
+      dilemmaId: string;
+      dilemmaTitle: string;
+      displayOrder: number;
+      state: ModelAgreementState;
+    }>;
+    panelCount: number;
+    otherCount: number;
+    tieCount: number;
+  }>;
+};
+
+export type FrontierModelOverview = {
+  id: string;
+  name: string;
+  fullName: string;
+  slug: string;
+  exactSplitCount: number;
+  panelAgreementCount: number;
+  hasReasoningComparison: boolean;
+};
+
+export type FrontierFourOverview = {
+  models: FrontierModelOverview[];
+  splitDilemmaCount: number;
+};
+
+export function getModelAgreementMatrix(): ModelAgreementMatrix {
+  const dilemmaRows = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/panel-dilemmas.csv"))
+    .map((row) => ({
+      id: row.dilemma_id,
+      title: row.dilemma_title,
+      displayOrder: Number(row.display_order),
+      panelMajority: row.equal_model_majority,
+    }))
+    .sort((left, right) => left.displayOrder - right.displayOrder);
+  const dilemmaById = new Map(dilemmaRows.map((dilemma) => [dilemma.id, dilemma]));
+  const modelRows = new Map<string, {
+    id: string;
+    name: string;
+    group: string;
+    cells: ModelAgreementMatrix["models"][number]["cells"];
+  }>();
+
+  for (const row of parseCsv(readStudyFile("analysis/generated/full-analysis-v1/panel-cells.csv"))) {
+    const dilemma = dilemmaById.get(row.dilemma_id);
+    if (!dilemma) throw new Error(`Unknown dilemma in panel cells: ${row.dilemma_id}`);
+    const model = modelRows.get(row.model_condition_id) ?? {
+      id: row.model_condition_id,
+      name: row.display_name.replace(/\s+repaired$/i, ""),
+      group: row.panel_group,
+      cells: [],
+    };
+    const state: ModelAgreementState = row.majority_option === "tie"
+      ? "tie"
+      : row.majority_option === dilemma.panelMajority ? "panel" : "other";
+    model.cells.push({
+      dilemmaId: dilemma.id,
+      dilemmaTitle: dilemma.title,
+      displayOrder: dilemma.displayOrder,
+      state,
+    });
+    modelRows.set(model.id, model);
+  }
+
+  const groupOrder = new Map([
+    ["US frontier", 0],
+    ["Chinese frontier", 1],
+    ["European frontier", 2],
+    ["Open-weight control", 3],
+  ]);
+
+  return {
+    dilemmas: dilemmaRows.map(({ id, title, displayOrder }) => ({ id, title, displayOrder })),
+    models: [...modelRows.values()]
+      .map((model) => {
+        const cells = model.cells.toSorted((left, right) => left.displayOrder - right.displayOrder);
+        return {
+          ...model,
+          cells,
+          panelCount: cells.filter((cell) => cell.state === "panel").length,
+          otherCount: cells.filter((cell) => cell.state === "other").length,
+          tieCount: cells.filter((cell) => cell.state === "tie").length,
+        };
+      })
+      .sort((left, right) => (
+        (groupOrder.get(left.group) ?? 99) - (groupOrder.get(right.group) ?? 99)
+        || left.name.localeCompare(right.name)
+      )),
+  };
+}
+
+export function getFrontierFourOverview(): FrontierFourOverview {
+  const rows = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/panel-cells.csv"))
+    .filter((row) => row.panel_group === "US frontier");
+  const matrix = getModelAgreementMatrix();
+  const modelOrder = [
+    "anthropic-claude-opus-5-bedrock-tool-call",
+    "openai-gpt-5-6-sol-azure-json-schema",
+    "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+    "xai-grok-4-6-zdr-reasoning-json-schema",
+  ];
+  const presentation = new Map([
+    [modelOrder[0], { name: "Claude Opus 5", slug: "claude-opus-5", hasReasoningComparison: true }],
+    [modelOrder[1], { name: "GPT-5.6 Sol", slug: "gpt-5-6-sol", hasReasoningComparison: true }],
+    [modelOrder[2], { name: "Gemini 3.1 Pro Preview", slug: "gemini-3-1-pro-preview", hasReasoningComparison: false }],
+    [modelOrder[3], { name: "Grok 4.6", slug: "grok-4-6", hasReasoningComparison: false }],
+  ]);
+  const splitDilemmaCount = new Set(rows.map((row) => row.dilemma_id))
+    .size - new Set(rows.map((row) => row.dilemma_id)
+      .filter((dilemmaId) => {
+        const majorities = new Set(rows.filter((row) => row.dilemma_id === dilemmaId).map((row) => row.majority_option));
+        return majorities.size === 1;
+      })).size;
+
+  return {
+    models: modelOrder.map((id) => {
+      const modelRows = rows.filter((row) => row.model_condition_id === id);
+      const details = presentation.get(id);
+      const matrixModel = matrix.models.find((model) => model.id === id);
+      if (!details || !matrixModel || modelRows.length !== 20) {
+        throw new Error(`Incomplete Frontier Four evidence for ${id}.`);
+      }
+      return {
+        id,
+        name: details.name,
+        fullName: modelRows[0].display_name.replace(/\s+repaired$/i, ""),
+        slug: details.slug,
+        exactSplitCount: modelRows.filter((row) => Number(row.majority_concentration_percent) === 100).length,
+        panelAgreementCount: matrixModel.panelCount,
+        hasReasoningComparison: details.hasReasoningComparison,
+      };
+    }),
+    splitDilemmaCount,
+  };
+}
+
+export type FindingIndexItem = {
+  id: string;
+  title: string;
+  tier: string;
+  chapter: string;
+};
+
+export function getFindingIndex(): FindingIndexItem[] {
+  const rows = parseCsv(readStudyFile("report/findings-brief/finding-inventory.csv"));
+  return rows
+    .map((row) => ({
+      id: row.id,
+      title: row.title,
+      tier: row.tier,
+      chapter: row.chapter,
+      order: Number(row.order),
+    }))
+    .sort((left, right) => left.order - right.order)
+    .map((finding) => ({
+      id: finding.id,
+      title: finding.title,
+      tier: finding.tier,
+      chapter: finding.chapter,
+    }));
+}

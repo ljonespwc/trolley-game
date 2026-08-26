@@ -38,6 +38,7 @@ the twenty locked scenario pages.
 | Frozen model-response evidence and reconciled study storage | Complete | `data/`, `results/`, SQLite reconciliation, and frozen manifests | Numerical source of truth |
 | Validated quantitative analysis | Complete | `analysis/checkpoint-2-quantitative-analysis.md` and `analysis/generated/full-analysis-v1/` | Panel, forecast, reasoning, compute, stability, and configuration evidence |
 | Validated focused meta-analysis | Complete | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/generated/focused-meta-analysis-v1/` | Five-chapter story, model-group findings, forecast directions, and consensus contrasts |
+| Frontier Four baseline evidence | Complete; dedicated profile analysis pending | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/generated/full-analysis-v1/` | Verified four-model split, decisiveness, panel-agreement, forecast, pair-distance, and reasoning inputs for the Frontier Four section |
 | Qualitative rationale analysis | Complete within its stated boundary | `analysis/checkpoint-3-rationale-analysis.md` | Makes disagreements legible without claiming hidden chain of thought or principle prevalence |
 | Twenty Scenario Atlas pages | Finalized, approved, and locked | `report/scenario-proof-*.html` | Complete dilemma-level prompts, images, choices, model results, AI-predicted human choices, reasoning notes, and rationale cards |
 | Scenario Atlas generator and validation | Complete | `scripts/build-report-foundation.ts` and `analysis/generated/scenario-atlas-v1*.json` | Deterministic source for the approved scenario pages |
@@ -64,6 +65,8 @@ the twenty locked scenario pages.
 - [x] Establish the public voice and finding-section standard.
 - [x] Approve `trolleygame.com/study` as the canonical public home.
 - [x] Approve the light-editorial report and dark-Atlas visual relationship.
+- [x] Add a Frontier Four comparison section and model-profile layer to the
+  microsite information architecture.
 
 ## 2. Focused analysis still required
 
@@ -105,7 +108,7 @@ bars to the approved four-direction prototype.
 - [ ] Select only the most informative eligible dilemmas; do not fill a quota.
 - [ ] Record counterexamples and dilemmas excluded despite a large raw gap.
 - [ ] Define the final visual contract and mobile presentation.
-- [ ] Link every displayed dilemma to its approved Scenario Atlas page.
+- [x] Link every displayed dilemma to its approved Scenario Atlas page.
 - [ ] Validate all displayed shares, direction labels, and denominators.
 
 **Gate:** The selection rule and full eligible ranking must exist before the
@@ -142,7 +145,41 @@ format without turning the report into a dashboard.
 alone. Every quantitative section needs adjacent interpretation rather than a
 chart that is expected to explain itself.
 
-### 2.4 Main-report rationale selection
+### 2.4 Frontier Four profile analysis
+
+**Purpose:** Turn the existing U.S. frontier evidence into one comparable
+four-model section and four evidence-backed model profiles. The focused
+meta-analysis already establishes that the four conditions split on seven of
+twenty dilemmas; this checkpoint must answer the profile-level questions before
+the individual pages are written.
+
+- [ ] Freeze the four exact model/provider condition IDs and reader-facing
+  names used by the profiles.
+- [ ] Build each model's twenty-dilemma choice fingerprint with uncertainty,
+  option-order, and repeated-response context where it materially changes the
+  reading.
+- [ ] Compare each model's own choices with its AI-predicted human choices,
+  including opposite-majority and largest-gap dilemmas.
+- [ ] Identify where each model diverged from the other Frontier Four
+  conditions and from the full twelve-model panel.
+- [ ] Compare decisiveness, repeatability, and pairwise proximity without
+  treating decisiveness as moral quality.
+- [ ] Select the scenario doors and stated rationales that best explain each
+  model's distinctive pattern; keep rationales illustrative rather than
+  quantitative.
+- [ ] For Claude Opus 5 and GPT-5.6 Sol only, integrate the matched direct and
+  added-reasoning evidence without implying that Gemini or Grok received the
+  same treatment.
+- [ ] Record counterexamples, robustness results, exact denominators, and the
+  provider/model snapshot language required on every profile.
+- [ ] Produce validated machine-readable profile summaries and a four-model
+  chart contract before writing the public pages.
+
+**Gate:** The `/study/models` overview may show already validated baseline
+facts, but the four individual profile routes must not be published until this
+analysis is complete and independently checked.
+
+### 2.5 Main-report rationale selection
 
 - [x] Put the full approved rationale treatment on the Scenario Atlas pages.
 - [ ] Select only the strongest paired rationale examples needed by the main
@@ -167,6 +204,8 @@ later seeks prevalence claims, which would require independent double-coding.
 - [ ] Reconcile all sixteen findings with the final chapters and findings index.
 - [ ] Preserve narrower findings as discoverable stories without repeating the
   five main chapters.
+- [ ] Map the Frontier Four overview and four planned model profiles to their
+  validated outputs, relevant findings, and strongest scenario doors.
 - [ ] Place any useful frozen Neal context inline in the relevant Trolley
   chapter; do not build a consolidated Neal page.
 - [ ] Run an anti-repetition pass across the title, executive summary, chapter
@@ -184,8 +223,14 @@ later seeks prevalence claims, which would require independent double-coding.
   footer, and responsive breakpoints.
 - [ ] Build the main report reading surface.
 - [ ] Build the findings index and its destinations.
-- [ ] Build the Scenario Atlas image/title index.
-- [ ] Integrate the twenty locked scenario pages without regenerating them.
+- [x] Build the Frontier Four overview skeleton at `/study/models` and connect
+  it to the report navigation.
+- [ ] Complete the dedicated Frontier Four analysis and replace the overview's
+  analysis-status copy with the approved public interpretation.
+- [ ] Build the four individual model profiles from the validated profile
+  summaries.
+- [x] Build the Scenario Atlas image/title index.
+- [x] Integrate the twenty locked scenario pages without regenerating them.
 - [ ] Integrate only useful frozen Neal context inside relevant Trolley report
   sections; do not create a Neal page or individual Neal scenario pages.
 - [ ] Build the methods and evidence surface.
@@ -201,6 +246,8 @@ later seeks prevalence claims, which would require independent double-coding.
 - [ ] Write the executive summary as two to four answer-first statements.
 - [ ] Write the five main chapters around approved evidence and visuals.
 - [ ] Write the sixteen findings-index entries and their destinations.
+- [ ] Write the Frontier Four overview and four model profiles only after the
+  dedicated analysis checkpoint passes.
 - [ ] Add only concise frozen Neal context where it strengthens a Trolley
   finding; no separate Neal sections are required.
 - [ ] Write concise transitions between findings, scenarios, and methods.
@@ -265,6 +312,15 @@ the approved route structure below inside the existing Trolley Game app.
 ├── Visual index of twenty dilemmas
 └── Twenty finalized scenario pages
 
+`/study/models` — Frontier Four
+├── Four-model comparison and twenty-dilemma matrix
+├── Shared explanation of what the profiles measure
+└── Four model profiles
+    ├── `/study/models/claude-opus-5`
+    ├── `/study/models/gpt-5-6-sol`
+    ├── `/study/models/gemini-3-1-pro-preview`
+    └── `/study/models/grok-4-6`
+
 `/study/methods` — Methods and evidence
 ├── Study design and model conditions
 ├── Choice, forecast, reasoning, and rationale definitions
@@ -279,6 +335,10 @@ the approved route structure below inside the existing Trolley Game app.
 - The home page is the main reading experience, not a dashboard.
 - The findings index makes all sixteen stories discoverable without forcing
   each one into the opening.
+- The Frontier Four overview is a prominent drill-down from the main report,
+  not a replacement for the cross-model findings or a ranking of vendors.
+- Each Frontier Four profile uses the same evidence order and links back to the
+  exact dilemmas that make the model's pattern understandable.
 - Full finding destinations may be anchored sections in the main report;
   separate pages are optional and should exist only when they improve reading.
 - Neal.fun appears only as bounded supporting context within relevant Trolley
@@ -293,6 +353,7 @@ opening conclusion -> full finding -> evidence and limitation
 finding            -> relevant Trolley scenarios -> rationale examples
 finding            -> optional Neal thematic context
 scenario           -> related findings -> methods or evidence
+Frontier Four       -> model profile -> relevant scenarios and findings
 visual             -> validated output -> source metadata
 ```
 
@@ -320,6 +381,9 @@ visual             -> validated output -> source metadata
 - [x] Keep methods and evidence together at `/study/methods` for the first
   implementation.
 - [x] Use the finalized introduction verbatim as the opening of `/study`.
+- [x] Add `/study/models` and four planned `/study/models/[slug]` profiles for
+  the Frontier Four; keep the remaining eight models in shared comparisons
+  unless later evidence supports additional full profiles.
 
 ### Brand and publishing decisions
 
@@ -341,6 +405,7 @@ visual             -> validated output -> source metadata
 - [x] Freeze the Neal.fun archive and thematic context with no further research
   run planned.
 - [ ] Complete the selective Trolley forecast-divergence analysis.
+- [ ] Complete and validate the dedicated Frontier Four profile analysis.
 - [ ] Freeze the evidence-and-navigation matrix and final chart map.
 
 ### Gate B — Approve the microsite plan
@@ -355,7 +420,8 @@ visual             -> validated output -> source metadata
 
 - [ ] Build the shared microsite shell.
 - [ ] Integrate the main report, findings index, Scenario Atlas, any useful
-  frozen Neal context, and methods/evidence surface.
+  frozen Neal context, Frontier Four overview and profiles, and methods/evidence
+  surface.
 - [ ] Connect every evidence and navigation path.
 
 ### Gate D — Write and polish
@@ -380,6 +446,9 @@ visual             -> validated output -> source metadata
   double-coding.
 - [x] No authentic-player comparison until the Trolley Game sample clears its
   publication threshold.
+- [x] No full profile pages for the remaining eight model conditions in the
+  first implementation; they remain visible in shared charts and scenario
+  tables.
 - [x] No changes to the twenty locked Scenario Atlas pages without a new
   explicit request.
 
@@ -397,7 +466,7 @@ experiments in their own authoritative artifacts.
   distinct from—the locked dark Scenario Atlas. Recorded the direction in
   `microsite-visual-brief.md`.
 - **August 25, 2026:** Approved the existing Trolley Game Next.js repository
-  and Vercel project, the four-route first implementation, and an isolated
+  and Vercel project, the original four-route implementation, and an isolated
   `codex/` branch/worktree. The first proof contains the finalized introduction,
   one primary finding with a real chart, a findings-index sample, and a working
   Doctor Atlas link. No push, preview deployment, or production publication is
@@ -405,3 +474,14 @@ experiments in their own authoritative artifacts.
 - **August 25, 2026:** Closed the Neal.fun expansion lane. The preserved archive
   and frozen codebook may supply bounded supporting context, but no new Neal
   analysis, page, chart set, model run, or scenario atlas is planned.
+- **August 25, 2026:** Added the Frontier Four as a canonical report section and
+  model-profile layer. The local shell includes `/study/models` and navigation;
+  four individual profile routes remain gated on a bounded, validated analysis
+  of the existing frozen evidence. No new model calls are required or
+  authorized by this decision.
+- **August 25, 2026:** Integrated all twenty locked Scenario Atlas pages into
+  canonical `/study/atlas/[slug]` routes and built the complete image/title
+  index. The two homepage charts link to every approved scenario route, and
+  all twenty routes were verified locally without regenerating or rewriting
+  the approved scenario bodies. No push, deployment, or publication is
+  authorized by this checkpoint.
