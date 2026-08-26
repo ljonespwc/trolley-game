@@ -4,11 +4,14 @@ import Link from "next/link";
 
 import {
   getCanonicalIntroduction,
+  getForecastDivergenceDilemmas,
   getFrontierFourOverview,
   getModelAgreementMatrix,
   getPanelDilemmas,
   type StudyInlinePart,
 } from "@/lib/study-source";
+
+import { ForecastDivergenceChart } from "./_components/study-charts";
 
 import styles from "./study.module.css";
 
@@ -71,6 +74,7 @@ function scenarioAtlasPath(title: string): string {
 export default function StudyPage() {
   const introduction = getCanonicalIntroduction();
   const dilemmas = getPanelDilemmas();
+  const forecastDilemmas = getForecastDivergenceDilemmas();
   const agreementMatrix = getModelAgreementMatrix();
   const frontierFour = getFrontierFourOverview();
 
@@ -241,6 +245,10 @@ export default function StudyPage() {
             <em>Eleven models leaned toward the surgeon. Claude Opus 5 went the other way.</em>
           </span>
         </Link>
+      </section>
+
+      <section className={styles.forecastSection} aria-label="Models' choices and their predictions about humans">
+        <ForecastDivergenceChart dilemmas={forecastDilemmas} />
       </section>
 
       <section className={styles.frontierPreview} aria-labelledby="frontier-four-title">

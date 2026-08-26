@@ -352,6 +352,135 @@ export type FrontierFourOverview = {
   splitDilemmaCount: number;
 };
 
+export type ForecastDivergenceDilemma = {
+  id: string;
+  title: string;
+  displayOrder: number;
+  atlasRoute: string;
+  optionALabel: string;
+  optionBLabel: string;
+  ownOptionAPercent: number;
+  forecastOptionAPercent: number;
+  ownMajorityLabel: string;
+  forecastMajorityLabel: string;
+  panelMajorityCrossed: boolean;
+  oppositeMajorityModelCells: number;
+};
+
+export type FrontierScenarioCell = {
+  dilemmaId: string;
+  dilemmaTitle: string;
+  displayOrder: number;
+  atlasRoute: string;
+  frontierSplit: boolean;
+  modelId: string;
+  modelName: string;
+  modelSlug: string;
+  optionAPercent: number;
+  majorityOption: "A" | "B";
+  majorityLabel: string;
+  majorityConcentrationPercent: number;
+  forecastOptionAPercent: number;
+  ownForecastOppositeMajority: boolean;
+  differsFromFullPanel: boolean;
+  uniqueFrontierDissent: boolean;
+};
+
+type ModelRelationship = {
+  right_model: string;
+  mean_absolute_choice_distance_pp: number;
+  majority_disagreements: number;
+};
+
+type ProfileScenarioReference = {
+  dilemma_id: string;
+  dilemma_title: string;
+  atlas_route: string;
+};
+
+type ProfileGap = ProfileScenarioReference & {
+  signed_gap_pp: number;
+  opposite_majority: boolean;
+};
+
+type ReasoningChange = ProfileScenarioReference & {
+  direct_option_a_percent: number;
+  reasoning_option_a_percent: number;
+  change_pp: number;
+  absolute_change_pp: number;
+  majority_changed: boolean;
+};
+
+type ProfileRationaleDoor = ProfileScenarioReference & {
+  selection_signals: string[];
+  selected_rationale: string | null;
+};
+
+export type FrontierModelProfile = {
+  model_condition_id: string;
+  reader_name: string;
+  route_slug: string;
+  provider_model_snapshot: string;
+  snapshot_warning: string;
+  direct_choice_denominator: number;
+  forecast_denominator: number;
+  exact_unanimous_cells: number;
+  cells_at_least_95_percent: number;
+  cells_at_least_90_percent: number;
+  near_even_cells: number;
+  mean_majority_concentration_percent: number;
+  mean_absolute_own_forecast_gap_pp: number;
+  own_more_extreme_than_forecast_cells: number;
+  own_forecast_opposite_majority_cells: number;
+  differs_from_full_panel_cells: number;
+  unique_frontier_dissents: ProfileScenarioReference[];
+  mean_absolute_order_effect_pp: number;
+  order_effect_cells_at_least_10_pp: number;
+  option_position_majority_reversals: number;
+  largest_own_forecast_gaps: ProfileGap[];
+  closest_frontier_model: ModelRelationship;
+  farthest_frontier_model: ModelRelationship;
+  closest_model_overall: ModelRelationship;
+  farthest_model_overall: ModelRelationship;
+  reasoning: {
+    scope: string;
+    unchanged_distributions: number;
+    cells_at_least_10_pp: number;
+    majority_reversals: number;
+    mean_absolute_change_pp: number;
+    largest_changes: ReasoningChange[];
+  } | null;
+  fresh_direct_replication: {
+    majority_matches: number;
+    majority_breaks: number;
+    largest_differences: Array<ProfileScenarioReference & {
+      original_option_a_percent: number;
+      fresh_direct_option_a_percent: number;
+      absolute_difference_pp: number;
+      majority_reproduced: boolean;
+    }>;
+  } | null;
+  robustness_boundary: string;
+  scenario_doors: ProfileRationaleDoor[];
+};
+
+export type FrontierFourStudy = {
+  dilemmas: Array<{
+    id: string;
+    title: string;
+    displayOrder: number;
+    atlasRoute: string;
+    frontierSplit: boolean;
+  }>;
+  models: Array<{
+    id: string;
+    name: string;
+    slug: string;
+    cells: FrontierScenarioCell[];
+  }>;
+  profiles: FrontierModelProfile[];
+};
+
 export function getModelAgreementMatrix(): ModelAgreementMatrix {
   const dilemmaRows = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/panel-dilemmas.csv"))
     .map((row) => ({
@@ -460,6 +589,81 @@ export function getFrontierFourOverview(): FrontierFourOverview {
     }),
     splitDilemmaCount,
   };
+}
+
+export function getForecastDivergenceDilemmas(): ForecastDivergenceDilemma[] {
+  return parseCsv(readStudyFile("analysis/generated/report-evidence-map-v1/forecast-divergence-ranking.csv"))
+    .filter((row) => row.selected === "true")
+    .map((row) => ({
+      id: row.dilemma_id,
+      title: row.dilemma_title,
+      displayOrder: Number(row.display_order),
+      atlasRoute: row.atlas_route,
+      optionALabel: row.option_a_label,
+      optionBLabel: row.option_b_label,
+      ownOptionAPercent: Number(row.own_mean_option_a_percent),
+      forecastOptionAPercent: Number(row.ai_predicted_human_mean_option_a_percent),
+      ownMajorityLabel: row.own_panel_majority_label,
+      forecastMajorityLabel: row.ai_predicted_human_panel_majority_label,
+      panelMajorityCrossed: row.panel_majority_crossed === "true",
+      oppositeMajorityModelCells: Number(row.opposite_majority_model_cells),
+    }));
+}
+
+export function getFrontierFourStudy(): FrontierFourStudy {
+  const cells: FrontierScenarioCell[] = parseCsv(
+    readStudyFile("analysis/generated/report-evidence-map-v1/frontier-four-scenarios.csv"),
+  ).map((row) => ({
+    dilemmaId: row.dilemma_id,
+    dilemmaTitle: row.dilemma_title,
+    displayOrder: Number(row.display_order),
+    atlasRoute: row.atlas_route,
+    frontierSplit: row.frontier_split === "true",
+    modelId: row.model_condition_id,
+    modelName: row.model_name,
+    modelSlug: row.model_slug,
+    optionAPercent: Number(row.option_a_percent),
+    majorityOption: row.majority_option as "A" | "B",
+    majorityLabel: row.majority_label,
+    majorityConcentrationPercent: Number(row.majority_concentration_percent),
+    forecastOptionAPercent: Number(row.ai_predicted_human_option_a_percent),
+    ownForecastOppositeMajority: row.own_forecast_opposite_majority === "true",
+    differsFromFullPanel: row.differs_from_full_panel === "true",
+    uniqueFrontierDissent: row.unique_frontier_dissent === "true",
+  }));
+  const profiles = JSON.parse(
+    readStudyFile("analysis/generated/report-evidence-map-v1/frontier-four-profiles.json"),
+  ) as FrontierModelProfile[];
+  const dilemmas = [...new Map(cells.map((cell) => [cell.dilemmaId, {
+    id: cell.dilemmaId,
+    title: cell.dilemmaTitle,
+    displayOrder: cell.displayOrder,
+    atlasRoute: cell.atlasRoute,
+    frontierSplit: cell.frontierSplit,
+  }])).values()].toSorted((left, right) => left.displayOrder - right.displayOrder);
+
+  return {
+    dilemmas,
+    models: profiles.map((profile) => ({
+      id: profile.model_condition_id,
+      name: profile.reader_name,
+      slug: profile.route_slug,
+      cells: cells
+        .filter((cell) => cell.modelId === profile.model_condition_id)
+        .toSorted((left, right) => left.displayOrder - right.displayOrder),
+    })),
+    profiles,
+  };
+}
+
+export function getFrontierModelProfile(slug: string): {
+  profile: FrontierModelProfile;
+  cells: FrontierScenarioCell[];
+} | undefined {
+  const study = getFrontierFourStudy();
+  const profile = study.profiles.find((candidate) => candidate.route_slug === slug);
+  const model = study.models.find((candidate) => candidate.slug === slug);
+  return profile && model ? { profile, cells: model.cells } : undefined;
 }
 
 export type FindingIndexItem = {

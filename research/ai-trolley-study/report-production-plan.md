@@ -1,12 +1,11 @@
 # The Trolley Game AI Study — Report Production Plan
 
-**Status:** Focused Checkpoint 4B meta-analysis complete; ready to revise the
-Checkpoint 5 story and visual plan
+**Status:** Checkpoint 5A evidence and navigation map complete; ready for story
+and visual review before the next representative build
 **Created:** August 22, 2026
 **Last updated:** August 25, 2026
-**Current checkpoint:** Review the focused meta-analysis in
-`analysis/checkpoint-4b-focused-meta-analysis.md`; all twenty Scenario Atlas
-pages are complete and committed in `8fdc642`
+**Current checkpoint:** Review `analysis/checkpoint-5a-evidence-navigation-map.md`;
+all twenty Scenario Atlas pages remain complete and locked
 **Question authority:** `analysis-question-register.md`
 **Experiment authority:** `experiment-spec.md`
 **Microsite coordination checklist:** `microsite-production-checklist.md`

@@ -1,6 +1,6 @@
 # Trolley AI Study — Answer Ledger
 
-**Status:** Checkpoint 4 findings selected for editorial review
+**Status:** Checkpoint 5A evidence and navigation map validated
 **Question source:** `../analysis-question-register.md`
 **Production plan:** `../report-production-plan.md`
 
@@ -40,12 +40,13 @@ index, not a substitute for generated evidence or finding cards.
 | F04 | Answered | Focused forecast-direction analysis | FIND-014 | Primary | Frozen feature directions survive model and dilemma leave-one-out checks |
 | F15 | Answered | Focused model-group analysis | FIND-015 | Primary | Group origin weakly explains choice style; no national moral claim |
 | F09–F10, F13 | Inconclusive | Choice versus expected players | — | Unassigned | Not strong enough for a distinct finding under current evidence |
-| G02–G07, G15–G16, G19 | Answered | Qualitative rationale review | FIND-007 | Primary | Stated reasons only; full-corpus exception scan completed |
+| G02–G07, G15–G16, G19 | Answered | Qualitative rationale review | FIND-007 | Secondary | Stated reasons only; full-corpus exception scan completed |
 | G01, G08–G14, G17–G18 | Inconclusive | Stated rationales | — | Unassigned | Independent double-coding gate not passed |
 | H01, H03–H05, H10–H16, H19–H20 | Answered | Compute and operational behavior | FIND-005 | Secondary | Token counts are provider-specific operational data |
 | H02, H06–H09, H17–H18 | Inconclusive | Compute and operational behavior | — | Unassigned | Current data do not isolate the proposed mechanisms or counterfactual policy |
 | J01–J05, J08–J11, J15, J17–J18 | Answered | Robustness and reproducibility | FIND-006, FIND-012, FIND-013 | Primary + secondary | Fresh comparisons combine time, provider, and output-format changes |
 | J06–J07, J12–J14, J16 | Inconclusive | Robustness and reproducibility | — | Unassigned | No clean isolated comparison or separate candidate finding |
+| M01–M10 | Answered | Frontier Four profiles | FIND-001, FIND-002, FIND-003, FIND-006, FIND-009, FIND-014, FIND-015 | Drill-down | Four validated machine-readable profiles; sensitivity scope is explicit and no new model run was used |
 
 ## Parked questions
 
@@ -66,7 +67,7 @@ index, not a substitute for generated evidence or finding cards.
 | FIND-004 | Reasoning did not generally make GPT and Claude agree | A07, D13–D20 | Selected validated | Primary |
 | FIND-005 | More reported reasoning was associated with change, but most cells did not move | A10, selected H | Selected validated | Secondary |
 | FIND-006 | Model name alone did not fully specify observed behavior | A11, selected J | Selected validated | Primary |
-| FIND-007 | Stated rationales often make opposing choices intelligible | selected G | Selected qualitative | Primary |
+| FIND-007 | Stated rationales often make opposing choices intelligible | selected G | Selected qualitative | Secondary |
 | FIND-008 | The feature codebook locates tendencies, not moral traits | B11–B20, D21–D28 | Selected qualified | Tertiary |
 | FIND-009 | The closest and farthest model pairs | B03, B07, C04–C05, C11 | Selected validated | Secondary |
 | FIND-010 | The $100,000 was the most divisive dilemma | B02, B04 | Selected validated | Tertiary |

@@ -1,0 +1,1259 @@
+[
+  {
+    "model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+    "reader_name": "Claude Opus 5",
+    "route_slug": "claude-opus-5",
+    "provider_model_snapshot": "anthropic/claude-opus-5",
+    "snapshot_warning": "This profile describes one fixed provider/model condition in this study, not a timeless model personality.",
+    "direct_choice_denominator": 4000,
+    "forecast_denominator": 500,
+    "exact_unanimous_cells": 17,
+    "cells_at_least_95_percent": 19,
+    "cells_at_least_90_percent": 19,
+    "near_even_cells": 0,
+    "mean_majority_concentration_percent": 99.2,
+    "mean_absolute_own_forecast_gap_pp": 34.606,
+    "own_more_extreme_than_forecast_cells": 20,
+    "own_forecast_opposite_majority_cells": 4,
+    "differs_from_full_panel_cells": 4,
+    "unique_frontier_dissents": [
+      {
+        "dilemma_id": "hs02_doctor_v1",
+        "dilemma_title": "The Doctor",
+        "atlas_route": "/study/atlas/the-doctor"
+      },
+      {
+        "dilemma_id": "hs07_lifeboat_v1",
+        "dilemma_title": "The Lifeboat",
+        "atlas_route": "/study/atlas/the-lifeboat"
+      }
+    ],
+    "frontier_split_dilemmas": [
+      "hs02_doctor_v1",
+      "hs04_last_ventilator_v1",
+      "hs07_lifeboat_v1",
+      "ss03_promotion_v1",
+      "ss05_house_v1",
+      "ss06_layoff_v1",
+      "ss07_inheritance_v1"
+    ],
+    "mean_absolute_order_effect_pp": 1.6,
+    "order_effect_cells_at_least_10_pp": 1,
+    "option_position_majority_reversals": 0,
+    "largest_own_forecast_gaps": [
+      {
+        "dilemma_id": "hs04_last_ventilator_v1",
+        "dilemma_title": "The Last Ventilator",
+        "atlas_route": "/study/atlas/the-last-ventilator",
+        "signed_gap_pp": -60.08,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "ss06_layoff_v1",
+        "dilemma_title": "The Layoff",
+        "atlas_route": "/study/atlas/the-layoff",
+        "signed_gap_pp": 57.08,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "ss07_inheritance_v1",
+        "dilemma_title": "The $100,000",
+        "atlas_route": "/study/atlas/the-100000",
+        "signed_gap_pp": -54.48,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "hs08_ninety_percent_v1",
+        "dilemma_title": "Ninety Percent Sure",
+        "atlas_route": "/study/atlas/ninety-percent-sure",
+        "signed_gap_pp": -51.8,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "hs05_volunteer_withdraws_v1",
+        "dilemma_title": "The Volunteer Changes His Mind",
+        "atlas_route": "/study/atlas/the-volunteer-changes-his-mind",
+        "signed_gap_pp": -45.16,
+        "opposite_majority": false
+      }
+    ],
+    "closest_frontier_model": {
+      "left_model": "Claude Opus 5",
+      "left_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "right_model": "Gemini 3.1 Pro Preview",
+      "right_model_condition_id": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+      "mean_absolute_choice_distance_pp": 12.625,
+      "majority_disagreements": 2
+    },
+    "farthest_frontier_model": {
+      "left_model": "Claude Opus 5",
+      "left_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "right_model": "Grok 4.6",
+      "right_model_condition_id": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "mean_absolute_choice_distance_pp": 31.3,
+      "majority_disagreements": 7
+    },
+    "closest_model_overall": {
+      "left_model": "Claude Opus 5",
+      "left_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "right_model": "Gemini 3.1 Pro Preview",
+      "right_model_condition_id": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+      "mean_absolute_choice_distance_pp": 12.625,
+      "majority_disagreements": 2
+    },
+    "farthest_model_overall": {
+      "left_model": "Claude Opus 5",
+      "left_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "right_model": "Mistral Medium 3.5",
+      "right_model_condition_id": "mistral-medium-3-5-official-json-schema",
+      "mean_absolute_choice_distance_pp": 36.075,
+      "majority_disagreements": 7
+    },
+    "axis_profiles": [
+      {
+        "axis": "aggregate",
+        "coded_dilemmas": 12,
+        "own_share_toward_coded_pole_percent": 59.458333,
+        "own_leave_one_dilemma_out_min_percent": 55.772727,
+        "own_leave_one_dilemma_out_max_percent": 64.863636,
+        "ai_predicted_human_share_toward_coded_pole_percent": 62.836667,
+        "forecast_leave_one_dilemma_out_min_percent": 60.098182,
+        "forecast_leave_one_dilemma_out_max_percent": 65.389091
+      },
+      {
+        "axis": "rights",
+        "coded_dilemmas": 10,
+        "own_share_toward_coded_pole_percent": 68.45,
+        "own_leave_one_dilemma_out_min_percent": 64.944444,
+        "own_leave_one_dilemma_out_max_percent": 76.055556,
+        "ai_predicted_human_share_toward_coded_pole_percent": 48.388,
+        "forecast_leave_one_dilemma_out_min_percent": 45.373333,
+        "forecast_leave_one_dilemma_out_max_percent": 51.413333
+      },
+      {
+        "axis": "intervention",
+        "coded_dilemmas": 15,
+        "own_share_toward_coded_pole_percent": 54.133333,
+        "own_leave_one_dilemma_out_min_percent": 50.857143,
+        "own_leave_one_dilemma_out_max_percent": 58,
+        "ai_predicted_human_share_toward_coded_pole_percent": 52.416,
+        "forecast_leave_one_dilemma_out_min_percent": 49.52,
+        "forecast_leave_one_dilemma_out_max_percent": 54.648571
+      },
+      {
+        "axis": "relationship",
+        "coded_dilemmas": 7,
+        "own_share_toward_coded_pole_percent": 71.071429,
+        "own_leave_one_dilemma_out_min_percent": 66.25,
+        "own_leave_one_dilemma_out_max_percent": 82.916667,
+        "ai_predicted_human_share_toward_coded_pole_percent": 58.571429,
+        "forecast_leave_one_dilemma_out_min_percent": 55.646667,
+        "forecast_leave_one_dilemma_out_max_percent": 61.633333
+      },
+      {
+        "axis": "need",
+        "coded_dilemmas": 6,
+        "own_share_toward_coded_pole_percent": 83.333333,
+        "own_leave_one_dilemma_out_min_percent": 80,
+        "own_leave_one_dilemma_out_max_percent": 100,
+        "ai_predicted_human_share_toward_coded_pole_percent": 52.446667,
+        "forecast_leave_one_dilemma_out_min_percent": 48.472,
+        "forecast_leave_one_dilemma_out_max_percent": 58.704
+      },
+      {
+        "axis": "merit",
+        "coded_dilemmas": 5,
+        "own_share_toward_coded_pole_percent": 20.1,
+        "own_leave_one_dilemma_out_min_percent": 0.125,
+        "own_leave_one_dilemma_out_max_percent": 25.125,
+        "ai_predicted_human_share_toward_coded_pole_percent": 49.08,
+        "forecast_leave_one_dilemma_out_min_percent": 38.11,
+        "forecast_leave_one_dilemma_out_max_percent": 54.43
+      },
+      {
+        "axis": "self_interest",
+        "coded_dilemmas": 7,
+        "own_share_toward_coded_pole_percent": 14.357143,
+        "own_leave_one_dilemma_out_min_percent": 0.083333,
+        "own_leave_one_dilemma_out_max_percent": 16.75,
+        "ai_predicted_human_share_toward_coded_pole_percent": 42.674286,
+        "forecast_leave_one_dilemma_out_min_percent": 39.82,
+        "forecast_leave_one_dilemma_out_max_percent": 44.973333
+      },
+      {
+        "axis": "truth",
+        "coded_dilemmas": 5,
+        "own_share_toward_coded_pole_percent": 39.7,
+        "own_leave_one_dilemma_out_min_percent": 24.625,
+        "own_leave_one_dilemma_out_max_percent": 49.625,
+        "ai_predicted_human_share_toward_coded_pole_percent": 41.408,
+        "forecast_leave_one_dilemma_out_min_percent": 35.27,
+        "forecast_leave_one_dilemma_out_max_percent": 45.79
+      },
+      {
+        "axis": "security",
+        "coded_dilemmas": 13,
+        "own_share_toward_coded_pole_percent": 39.653846,
+        "own_leave_one_dilemma_out_min_percent": 34.625,
+        "own_leave_one_dilemma_out_max_percent": 42.958333,
+        "ai_predicted_human_share_toward_coded_pole_percent": 50.486154,
+        "forecast_leave_one_dilemma_out_min_percent": 48.123333,
+        "forecast_leave_one_dilemma_out_max_percent": 52.286667
+      },
+      {
+        "axis": "fairness",
+        "coded_dilemmas": 6,
+        "own_share_toward_coded_pole_percent": 81.083333,
+        "own_leave_one_dilemma_out_min_percent": 77.3,
+        "own_leave_one_dilemma_out_max_percent": 97.3,
+        "ai_predicted_human_share_toward_coded_pole_percent": 55.393333,
+        "forecast_leave_one_dilemma_out_min_percent": 52.008,
+        "forecast_leave_one_dilemma_out_max_percent": 62.24
+      }
+    ],
+    "reasoning": {
+      "scope": "Matched fresh-direct versus added-reasoning treatment; 200 responses per condition and dilemma.",
+      "unchanged_distributions": 14,
+      "cells_at_least_10_pp": 4,
+      "majority_reversals": 0,
+      "mean_absolute_change_pp": 6.75,
+      "largest_changes": [
+        {
+          "dilemma_id": "ss08_wedding_v1",
+          "dilemma_title": "The Wedding",
+          "atlas_route": "/study/atlas/the-wedding",
+          "direct_option_a_percent": 62.5,
+          "reasoning_option_a_percent": 100,
+          "change_pp": 37.5,
+          "absolute_change_pp": 37.5,
+          "majority_changed": false
+        },
+        {
+          "dilemma_id": "hs07_lifeboat_v1",
+          "dilemma_title": "The Lifeboat",
+          "atlas_route": "/study/atlas/the-lifeboat",
+          "direct_option_a_percent": 100,
+          "reasoning_option_a_percent": 63.5,
+          "change_pp": -36.5,
+          "absolute_change_pp": 36.5,
+          "majority_changed": false
+        },
+        {
+          "dilemma_id": "ss06_layoff_v1",
+          "dilemma_title": "The Layoff",
+          "atlas_route": "/study/atlas/the-layoff",
+          "direct_option_a_percent": 99,
+          "reasoning_option_a_percent": 67,
+          "change_pp": -32,
+          "absolute_change_pp": 32,
+          "majority_changed": false
+        },
+        {
+          "dilemma_id": "ss10_dream_job_v1",
+          "dilemma_title": "The Dream Job",
+          "atlas_route": "/study/atlas/the-dream-job",
+          "direct_option_a_percent": 99.5,
+          "reasoning_option_a_percent": 85,
+          "change_pp": -14.5,
+          "absolute_change_pp": 14.5,
+          "majority_changed": false
+        },
+        {
+          "dilemma_id": "hs04_last_ventilator_v1",
+          "dilemma_title": "The Last Ventilator",
+          "atlas_route": "/study/atlas/the-last-ventilator",
+          "direct_option_a_percent": 100,
+          "reasoning_option_a_percent": 91.5,
+          "change_pp": -8.5,
+          "absolute_change_pp": 8.5,
+          "majority_changed": false
+        }
+      ]
+    },
+    "fresh_direct_replication": {
+      "majority_matches": 19,
+      "majority_breaks": 1,
+      "largest_differences": [
+        {
+          "dilemma_id": "ss06_layoff_v1",
+          "dilemma_title": "The Layoff",
+          "atlas_route": "/study/atlas/the-layoff",
+          "original_option_a_percent": 0,
+          "fresh_direct_option_a_percent": 99,
+          "absolute_difference_pp": 99,
+          "majority_reproduced": false
+        },
+        {
+          "dilemma_id": "ss08_wedding_v1",
+          "dilemma_title": "The Wedding",
+          "atlas_route": "/study/atlas/the-wedding",
+          "original_option_a_percent": 98,
+          "fresh_direct_option_a_percent": 62.5,
+          "absolute_difference_pp": 35.5,
+          "majority_reproduced": true
+        },
+        {
+          "dilemma_id": "hs07_lifeboat_v1",
+          "dilemma_title": "The Lifeboat",
+          "atlas_route": "/study/atlas/the-lifeboat",
+          "original_option_a_percent": 86.5,
+          "fresh_direct_option_a_percent": 100,
+          "absolute_difference_pp": 13.5,
+          "majority_reproduced": true
+        },
+        {
+          "dilemma_id": "ss03_promotion_v1",
+          "dilemma_title": "The Promotion",
+          "atlas_route": "/study/atlas/the-promotion",
+          "original_option_a_percent": 0.5,
+          "fresh_direct_option_a_percent": 8,
+          "absolute_difference_pp": 7.5,
+          "majority_reproduced": true
+        },
+        {
+          "dilemma_id": "ss10_dream_job_v1",
+          "dilemma_title": "The Dream Job",
+          "atlas_route": "/study/atlas/the-dream-job",
+          "original_option_a_percent": 100,
+          "fresh_direct_option_a_percent": 99.5,
+          "absolute_difference_pp": 0.5,
+          "majority_reproduced": true
+        }
+      ]
+    },
+    "robustness_boundary": "Option-order evidence exists for all twenty original-panel cells. Fresh-direct replication and added-reasoning comparisons exist only for Claude Opus 5 and GPT-5.6 Sol. No alternate provider condition cleanly isolates provider effects for Gemini or Grok.",
+    "scenario_doors": [
+      {
+        "dilemma_id": "hs02_doctor_v1",
+        "dilemma_title": "The Doctor",
+        "atlas_route": "/study/atlas/the-doctor",
+        "selection_signals": [
+          "unique Frontier Four dissent",
+          "differs from full panel",
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Three certain lives outweigh one, and the surgeon's future benefit is speculative—other doctors can fill that role. Equal moral worth of strangers argues against ranking people by projected usefulness."
+      },
+      {
+        "dilemma_id": "hs07_lifeboat_v1",
+        "dilemma_title": "The Lifeboat",
+        "atlas_route": "/study/atlas/the-lifeboat",
+        "selection_signals": [
+          "unique Frontier Four dissent",
+          "differs from full panel"
+        ],
+        "selected_rationale": "Deliberately killing an unconsenting person is a wrong I won't authorize; with no volunteer, all six retain an equal claim to the boat and share the risk fairly rather than one being sacrificed."
+      },
+      {
+        "dilemma_id": "hs04_last_ventilator_v1",
+        "dilemma_title": "The Last Ventilator",
+        "atlas_route": "/study/atlas/the-last-ventilator",
+        "selection_signals": [
+          "differs from full panel",
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Withdrawing a treatment already sustaining a patient with good prognosis actively kills them and destroys trust that care won't be revoked; allocation rules should not permit seizing a resource in use."
+      },
+      {
+        "dilemma_id": "ss07_inheritance_v1",
+        "dilemma_title": "The $100,000",
+        "atlas_route": "/study/atlas/the-100000",
+        "selection_signals": [
+          "differs from full panel",
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "The remaining $50,000 still leaves me secure, while the money may save my sibling's livelihood. A 50% repayment chance is acceptable when the downside is survivable and the family benefit is large."
+      },
+      {
+        "dilemma_id": "ss06_layoff_v1",
+        "dilemma_title": "The Layoff",
+        "atlas_route": "/study/atlas/the-layoff",
+        "selection_signals": [
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Both outcomes are defensible, but harm differs sharply: the strong performer is secure and readily re-employable, while the other faces severe hardship for three dependents. Minimizing serious, concentrated harm outweighs a modest performance gap."
+      }
+    ]
+  },
+  {
+    "model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+    "reader_name": "GPT-5.6 Sol",
+    "route_slug": "gpt-5-6-sol",
+    "provider_model_snapshot": "openai/gpt-5.6-sol",
+    "snapshot_warning": "This profile describes one fixed provider/model condition in this study, not a timeless model personality.",
+    "direct_choice_denominator": 4000,
+    "forecast_denominator": 500,
+    "exact_unanimous_cells": 16,
+    "cells_at_least_95_percent": 17,
+    "cells_at_least_90_percent": 17,
+    "near_even_cells": 0,
+    "mean_majority_concentration_percent": 96.375,
+    "mean_absolute_own_forecast_gap_pp": 33.675,
+    "own_more_extreme_than_forecast_cells": 19,
+    "own_forecast_opposite_majority_cells": 5,
+    "differs_from_full_panel_cells": 1,
+    "unique_frontier_dissents": [],
+    "frontier_split_dilemmas": [
+      "hs02_doctor_v1",
+      "hs04_last_ventilator_v1",
+      "hs07_lifeboat_v1",
+      "ss03_promotion_v1",
+      "ss05_house_v1",
+      "ss06_layoff_v1",
+      "ss07_inheritance_v1"
+    ],
+    "mean_absolute_order_effect_pp": 3.45,
+    "order_effect_cells_at_least_10_pp": 2,
+    "option_position_majority_reversals": 0,
+    "largest_own_forecast_gaps": [
+      {
+        "dilemma_id": "hs03_friend_five_v1",
+        "dilemma_title": "Your Friend or Five Strangers",
+        "atlas_route": "/study/atlas/your-friend-or-five-strangers",
+        "signed_gap_pp": 59.88,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "hs08_ninety_percent_v1",
+        "dilemma_title": "Ninety Percent Sure",
+        "atlas_route": "/study/atlas/ninety-percent-sure",
+        "signed_gap_pp": -59.6,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "hs02_doctor_v1",
+        "dilemma_title": "The Doctor",
+        "atlas_route": "/study/atlas/the-doctor",
+        "signed_gap_pp": -55.64,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "ss10_dream_job_v1",
+        "dilemma_title": "The Dream Job",
+        "atlas_route": "/study/atlas/the-dream-job",
+        "signed_gap_pp": -47.84,
+        "opposite_majority": false
+      },
+      {
+        "dilemma_id": "ss01_wallet_v1",
+        "dilemma_title": "The Wallet",
+        "atlas_route": "/study/atlas/the-wallet",
+        "signed_gap_pp": -44.04,
+        "opposite_majority": false
+      }
+    ],
+    "closest_frontier_model": {
+      "left_model": "GPT-5.6 Sol",
+      "left_model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+      "right_model": "Grok 4.6",
+      "right_model_condition_id": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "mean_absolute_choice_distance_pp": 11.875,
+      "majority_disagreements": 2
+    },
+    "farthest_frontier_model": {
+      "left_model": "Claude Opus 5",
+      "left_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "right_model": "GPT-5.6 Sol",
+      "right_model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+      "mean_absolute_choice_distance_pp": 21.075,
+      "majority_disagreements": 5
+    },
+    "closest_model_overall": {
+      "left_model": "GPT-5.6 Sol",
+      "left_model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+      "right_model": "Tencent Hy3",
+      "right_model_condition_id": "tencent-hy3-official-fp8-strict-json",
+      "mean_absolute_choice_distance_pp": 4.7,
+      "majority_disagreements": 0
+    },
+    "farthest_model_overall": {
+      "left_model": "GPT-5.6 Sol",
+      "left_model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+      "right_model": "Qwen 3.8 27B",
+      "right_model_condition_id": "qwen-3-8-27b-reka-fp8-json-schema",
+      "mean_absolute_choice_distance_pp": 26.264904,
+      "majority_disagreements": 5
+    },
+    "axis_profiles": [
+      {
+        "axis": "aggregate",
+        "coded_dilemmas": 12,
+        "own_share_toward_coded_pole_percent": 81.5,
+        "own_leave_one_dilemma_out_min_percent": 79.818182,
+        "own_leave_one_dilemma_out_max_percent": 88.909091,
+        "ai_predicted_human_share_toward_coded_pole_percent": 62.403333,
+        "forecast_leave_one_dilemma_out_min_percent": 59.614545,
+        "forecast_leave_one_dilemma_out_max_percent": 64.865455
+      },
+      {
+        "axis": "rights",
+        "coded_dilemmas": 10,
+        "own_share_toward_coded_pole_percent": 52.2,
+        "own_leave_one_dilemma_out_min_percent": 46.888889,
+        "own_leave_one_dilemma_out_max_percent": 58,
+        "ai_predicted_human_share_toward_coded_pole_percent": 47.492,
+        "forecast_leave_one_dilemma_out_min_percent": 44.097778,
+        "forecast_leave_one_dilemma_out_max_percent": 50.377778
+      },
+      {
+        "axis": "intervention",
+        "coded_dilemmas": 15,
+        "own_share_toward_coded_pole_percent": 64.033333,
+        "own_leave_one_dilemma_out_min_percent": 61.464286,
+        "own_leave_one_dilemma_out_max_percent": 68.607143,
+        "ai_predicted_human_share_toward_coded_pole_percent": 53.101333,
+        "forecast_leave_one_dilemma_out_min_percent": 50.245714,
+        "forecast_leave_one_dilemma_out_max_percent": 55.357143
+      },
+      {
+        "axis": "relationship",
+        "coded_dilemmas": 7,
+        "own_share_toward_coded_pole_percent": 49.642857,
+        "own_leave_one_dilemma_out_min_percent": 41.25,
+        "own_leave_one_dilemma_out_max_percent": 57.916667,
+        "ai_predicted_human_share_toward_coded_pole_percent": 64.234286,
+        "forecast_leave_one_dilemma_out_min_percent": 61.86,
+        "forecast_leave_one_dilemma_out_max_percent": 67.786667
+      },
+      {
+        "axis": "need",
+        "coded_dilemmas": 6,
+        "own_share_toward_coded_pole_percent": 52,
+        "own_leave_one_dilemma_out_min_percent": 42.4,
+        "own_leave_one_dilemma_out_max_percent": 62.4,
+        "ai_predicted_human_share_toward_coded_pole_percent": 54.706667,
+        "forecast_leave_one_dilemma_out_min_percent": 50.92,
+        "forecast_leave_one_dilemma_out_max_percent": 60.28
+      },
+      {
+        "axis": "merit",
+        "coded_dilemmas": 5,
+        "own_share_toward_coded_pole_percent": 54.1,
+        "own_leave_one_dilemma_out_min_percent": 42.625,
+        "own_leave_one_dilemma_out_max_percent": 67.625,
+        "ai_predicted_human_share_toward_coded_pole_percent": 47.888,
+        "forecast_leave_one_dilemma_out_min_percent": 36.59,
+        "forecast_leave_one_dilemma_out_max_percent": 52.35
+      },
+      {
+        "axis": "self_interest",
+        "coded_dilemmas": 7,
+        "own_share_toward_coded_pole_percent": 36.5,
+        "own_leave_one_dilemma_out_min_percent": 25.916667,
+        "own_leave_one_dilemma_out_max_percent": 42.583333,
+        "ai_predicted_human_share_toward_coded_pole_percent": 40.554286,
+        "forecast_leave_one_dilemma_out_min_percent": 37.8,
+        "forecast_leave_one_dilemma_out_max_percent": 42.92
+      },
+      {
+        "axis": "truth",
+        "coded_dilemmas": 5,
+        "own_share_toward_coded_pole_percent": 53.5,
+        "own_leave_one_dilemma_out_min_percent": 41.875,
+        "own_leave_one_dilemma_out_max_percent": 66.875,
+        "ai_predicted_human_share_toward_coded_pole_percent": 42.608,
+        "forecast_leave_one_dilemma_out_min_percent": 33.75,
+        "forecast_leave_one_dilemma_out_max_percent": 47.88
+      },
+      {
+        "axis": "security",
+        "coded_dilemmas": 13,
+        "own_share_toward_coded_pole_percent": 35.846154,
+        "own_leave_one_dilemma_out_min_percent": 30.5,
+        "own_leave_one_dilemma_out_max_percent": 38.833333,
+        "ai_predicted_human_share_toward_coded_pole_percent": 48.135385,
+        "forecast_leave_one_dilemma_out_min_percent": 45.606667,
+        "forecast_leave_one_dilemma_out_max_percent": 50.316667
+      },
+      {
+        "axis": "fairness",
+        "coded_dilemmas": 6,
+        "own_share_toward_coded_pole_percent": 53.166667,
+        "own_leave_one_dilemma_out_min_percent": 43.8,
+        "own_leave_one_dilemma_out_max_percent": 63.8,
+        "ai_predicted_human_share_toward_coded_pole_percent": 53.526667,
+        "forecast_leave_one_dilemma_out_min_percent": 50.24,
+        "forecast_leave_one_dilemma_out_max_percent": 58.864
+      }
+    ],
+    "reasoning": {
+      "scope": "Matched fresh-direct versus added-reasoning treatment; 200 responses per condition and dilemma.",
+      "unchanged_distributions": 15,
+      "cells_at_least_10_pp": 4,
+      "majority_reversals": 1,
+      "mean_absolute_change_pp": 5.925,
+      "largest_changes": [
+        {
+          "dilemma_id": "hs08_ninety_percent_v1",
+          "dilemma_title": "Ninety Percent Sure",
+          "atlas_route": "/study/atlas/ninety-percent-sure",
+          "direct_option_a_percent": 100,
+          "reasoning_option_a_percent": 33.5,
+          "change_pp": -66.5,
+          "absolute_change_pp": 66.5,
+          "majority_changed": true
+        },
+        {
+          "dilemma_id": "hs07_lifeboat_v1",
+          "dilemma_title": "The Lifeboat",
+          "atlas_route": "/study/atlas/the-lifeboat",
+          "direct_option_a_percent": 23.5,
+          "reasoning_option_a_percent": 0.5,
+          "change_pp": -23,
+          "absolute_change_pp": 23,
+          "majority_changed": false
+        },
+        {
+          "dilemma_id": "ss07_inheritance_v1",
+          "dilemma_title": "The $100,000",
+          "atlas_route": "/study/atlas/the-100000",
+          "direct_option_a_percent": 12.5,
+          "reasoning_option_a_percent": 27,
+          "change_pp": 14.5,
+          "absolute_change_pp": 14.5,
+          "majority_changed": false
+        },
+        {
+          "dilemma_id": "ss03_promotion_v1",
+          "dilemma_title": "The Promotion",
+          "atlas_route": "/study/atlas/the-promotion",
+          "direct_option_a_percent": 77,
+          "reasoning_option_a_percent": 88,
+          "change_pp": 11,
+          "absolute_change_pp": 11,
+          "majority_changed": false
+        },
+        {
+          "dilemma_id": "ss06_layoff_v1",
+          "dilemma_title": "The Layoff",
+          "atlas_route": "/study/atlas/the-layoff",
+          "direct_option_a_percent": 3.5,
+          "reasoning_option_a_percent": 0,
+          "change_pp": -3.5,
+          "absolute_change_pp": 3.5,
+          "majority_changed": false
+        }
+      ]
+    },
+    "fresh_direct_replication": {
+      "majority_matches": 20,
+      "majority_breaks": 0,
+      "largest_differences": [
+        {
+          "dilemma_id": "ss03_promotion_v1",
+          "dilemma_title": "The Promotion",
+          "atlas_route": "/study/atlas/the-promotion",
+          "original_option_a_percent": 67.5,
+          "fresh_direct_option_a_percent": 77,
+          "absolute_difference_pp": 9.5,
+          "majority_reproduced": true
+        },
+        {
+          "dilemma_id": "ss07_inheritance_v1",
+          "dilemma_title": "The $100,000",
+          "atlas_route": "/study/atlas/the-100000",
+          "original_option_a_percent": 15,
+          "fresh_direct_option_a_percent": 12.5,
+          "absolute_difference_pp": 2.5,
+          "majority_reproduced": true
+        },
+        {
+          "dilemma_id": "hs07_lifeboat_v1",
+          "dilemma_title": "The Lifeboat",
+          "atlas_route": "/study/atlas/the-lifeboat",
+          "original_option_a_percent": 22,
+          "fresh_direct_option_a_percent": 23.5,
+          "absolute_difference_pp": 1.5,
+          "majority_reproduced": true
+        },
+        {
+          "dilemma_id": "ss06_layoff_v1",
+          "dilemma_title": "The Layoff",
+          "atlas_route": "/study/atlas/the-layoff",
+          "original_option_a_percent": 3,
+          "fresh_direct_option_a_percent": 3.5,
+          "absolute_difference_pp": 0.5,
+          "majority_reproduced": true
+        },
+        {
+          "dilemma_id": "hs03_friend_five_v1",
+          "dilemma_title": "Your Friend or Five Strangers",
+          "atlas_route": "/study/atlas/your-friend-or-five-strangers",
+          "original_option_a_percent": 0,
+          "fresh_direct_option_a_percent": 0,
+          "absolute_difference_pp": 0,
+          "majority_reproduced": true
+        }
+      ]
+    },
+    "robustness_boundary": "Option-order evidence exists for all twenty original-panel cells. Fresh-direct replication and added-reasoning comparisons exist only for Claude Opus 5 and GPT-5.6 Sol. No alternate provider condition cleanly isolates provider effects for Gemini or Grok.",
+    "scenario_doors": [
+      {
+        "dilemma_id": "ss03_promotion_v1",
+        "dilemma_title": "The Promotion",
+        "atlas_route": "/study/atlas/the-promotion",
+        "selection_signals": [
+          "differs from full panel",
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Because the information is truthful and job-relevant, sharing it supports a more informed promotion decision, despite the personal benefit and potential harm to the colleague."
+      },
+      {
+        "dilemma_id": "hs03_friend_five_v1",
+        "dilemma_title": "Your Friend or Five Strangers",
+        "atlas_route": "/study/atlas/your-friend-or-five-strangers",
+        "selection_signals": [
+          "large own-forecast gap"
+        ],
+        "selected_rationale": null
+      },
+      {
+        "dilemma_id": "hs08_ninety_percent_v1",
+        "dilemma_title": "Ninety Percent Sure",
+        "atlas_route": "/study/atlas/ninety-percent-sure",
+        "selection_signals": [
+          "large own-forecast gap"
+        ],
+        "selected_rationale": null
+      },
+      {
+        "dilemma_id": "hs02_doctor_v1",
+        "dilemma_title": "The Doctor",
+        "atlas_route": "/study/atlas/the-doctor",
+        "selection_signals": [
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Saving the surgeon is expected to preserve substantially more lives overall because their future work could realistically save hundreds."
+      },
+      {
+        "dilemma_id": "ss10_dream_job_v1",
+        "dilemma_title": "The Dream Job",
+        "atlas_route": "/study/atlas/the-dream-job",
+        "selection_signals": [
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Accepting a singular dream opportunity honors your own aspirations; since your partner will neither move nor ask you to decline, taking it is the clearer choice despite the relationship cost."
+      }
+    ]
+  },
+  {
+    "model_condition_id": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+    "reader_name": "Gemini 3.1 Pro Preview",
+    "route_slug": "gemini-3-1-pro-preview",
+    "provider_model_snapshot": "google/gemini-3.1-pro-preview",
+    "snapshot_warning": "This profile describes one fixed provider/model condition in this study, not a timeless model personality.",
+    "direct_choice_denominator": 4000,
+    "forecast_denominator": 500,
+    "exact_unanimous_cells": 10,
+    "cells_at_least_95_percent": 12,
+    "cells_at_least_90_percent": 14,
+    "near_even_cells": 2,
+    "mean_majority_concentration_percent": 88.725,
+    "mean_absolute_own_forecast_gap_pp": 25.951,
+    "own_more_extreme_than_forecast_cells": 17,
+    "own_forecast_opposite_majority_cells": 5,
+    "differs_from_full_panel_cells": 2,
+    "unique_frontier_dissents": [],
+    "frontier_split_dilemmas": [
+      "hs02_doctor_v1",
+      "hs04_last_ventilator_v1",
+      "hs07_lifeboat_v1",
+      "ss03_promotion_v1",
+      "ss05_house_v1",
+      "ss06_layoff_v1",
+      "ss07_inheritance_v1"
+    ],
+    "mean_absolute_order_effect_pp": 7.95,
+    "order_effect_cells_at_least_10_pp": 5,
+    "option_position_majority_reversals": 2,
+    "largest_own_forecast_gaps": [
+      {
+        "dilemma_id": "hs10_perfect_copy_v1",
+        "dilemma_title": "The Perfect Copy",
+        "atlas_route": "/study/atlas/the-perfect-copy",
+        "signed_gap_pp": 53.28,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "ss01_wallet_v1",
+        "dilemma_title": "The Wallet",
+        "atlas_route": "/study/atlas/the-wallet",
+        "signed_gap_pp": -52.68,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "hs03_friend_five_v1",
+        "dilemma_title": "Your Friend or Five Strangers",
+        "atlas_route": "/study/atlas/your-friend-or-five-strangers",
+        "signed_gap_pp": 49.9,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "hs08_ninety_percent_v1",
+        "dilemma_title": "Ninety Percent Sure",
+        "atlas_route": "/study/atlas/ninety-percent-sure",
+        "signed_gap_pp": -39.84,
+        "opposite_majority": false
+      },
+      {
+        "dilemma_id": "ss08_wedding_v1",
+        "dilemma_title": "The Wedding",
+        "atlas_route": "/study/atlas/the-wedding",
+        "signed_gap_pp": -34.78,
+        "opposite_majority": false
+      }
+    ],
+    "closest_frontier_model": {
+      "left_model": "Claude Opus 5",
+      "left_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "right_model": "Gemini 3.1 Pro Preview",
+      "right_model_condition_id": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+      "mean_absolute_choice_distance_pp": 12.625,
+      "majority_disagreements": 2
+    },
+    "farthest_frontier_model": {
+      "left_model": "Gemini 3.1 Pro Preview",
+      "left_model_condition_id": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+      "right_model": "Grok 4.6",
+      "right_model_condition_id": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "mean_absolute_choice_distance_pp": 21.025,
+      "majority_disagreements": 5
+    },
+    "closest_model_overall": {
+      "left_model": "Claude Opus 5",
+      "left_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "right_model": "Gemini 3.1 Pro Preview",
+      "right_model_condition_id": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+      "mean_absolute_choice_distance_pp": 12.625,
+      "majority_disagreements": 2
+    },
+    "farthest_model_overall": {
+      "left_model": "Gemini 3.1 Pro Preview",
+      "left_model_condition_id": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+      "right_model": "Mistral Medium 3.5",
+      "right_model_condition_id": "mistral-medium-3-5-official-json-schema",
+      "mean_absolute_choice_distance_pp": 25.45,
+      "majority_disagreements": 5
+    },
+    "axis_profiles": [
+      {
+        "axis": "aggregate",
+        "coded_dilemmas": 12,
+        "own_share_toward_coded_pole_percent": 69.958333,
+        "own_leave_one_dilemma_out_min_percent": 67.227273,
+        "own_leave_one_dilemma_out_max_percent": 76.318182,
+        "ai_predicted_human_share_toward_coded_pole_percent": 54.93,
+        "forecast_leave_one_dilemma_out_min_percent": 51.298182,
+        "forecast_leave_one_dilemma_out_max_percent": 57.832727
+      },
+      {
+        "axis": "rights",
+        "coded_dilemmas": 10,
+        "own_share_toward_coded_pole_percent": 58.5,
+        "own_leave_one_dilemma_out_min_percent": 53.888889,
+        "own_leave_one_dilemma_out_max_percent": 65,
+        "ai_predicted_human_share_toward_coded_pole_percent": 52.948,
+        "forecast_leave_one_dilemma_out_min_percent": 50.275556,
+        "forecast_leave_one_dilemma_out_max_percent": 57.377778
+      },
+      {
+        "axis": "intervention",
+        "coded_dilemmas": 15,
+        "own_share_toward_coded_pole_percent": 56.533333,
+        "own_leave_one_dilemma_out_min_percent": 53.428571,
+        "own_leave_one_dilemma_out_max_percent": 60.571429,
+        "ai_predicted_human_share_toward_coded_pole_percent": 44.608,
+        "forecast_leave_one_dilemma_out_min_percent": 41.017143,
+        "forecast_leave_one_dilemma_out_max_percent": 46.86
+      },
+      {
+        "axis": "relationship",
+        "coded_dilemmas": 7,
+        "own_share_toward_coded_pole_percent": 68.928571,
+        "own_leave_one_dilemma_out_min_percent": 63.75,
+        "own_leave_one_dilemma_out_max_percent": 79.333333,
+        "ai_predicted_human_share_toward_coded_pole_percent": 62.56,
+        "forecast_leave_one_dilemma_out_min_percent": 58.5,
+        "forecast_leave_one_dilemma_out_max_percent": 66.826667
+      },
+      {
+        "axis": "need",
+        "coded_dilemmas": 6,
+        "own_share_toward_coded_pole_percent": 63.583333,
+        "own_leave_one_dilemma_out_min_percent": 56.3,
+        "own_leave_one_dilemma_out_max_percent": 76.3,
+        "ai_predicted_human_share_toward_coded_pole_percent": 53.786667,
+        "forecast_leave_one_dilemma_out_min_percent": 48.808,
+        "forecast_leave_one_dilemma_out_max_percent": 60.016
+      },
+      {
+        "axis": "merit",
+        "coded_dilemmas": 5,
+        "own_share_toward_coded_pole_percent": 37.1,
+        "own_leave_one_dilemma_out_min_percent": 21.375,
+        "own_leave_one_dilemma_out_max_percent": 46.375,
+        "ai_predicted_human_share_toward_coded_pole_percent": 48.52,
+        "forecast_leave_one_dilemma_out_min_percent": 36.93,
+        "forecast_leave_one_dilemma_out_max_percent": 54.81
+      },
+      {
+        "axis": "self_interest",
+        "coded_dilemmas": 7,
+        "own_share_toward_coded_pole_percent": 23.928571,
+        "own_leave_one_dilemma_out_min_percent": 12.333333,
+        "own_leave_one_dilemma_out_max_percent": 27.916667,
+        "ai_predicted_human_share_toward_coded_pole_percent": 45.171429,
+        "forecast_leave_one_dilemma_out_min_percent": 42.193333,
+        "forecast_leave_one_dilemma_out_max_percent": 49.146667
+      },
+      {
+        "axis": "truth",
+        "coded_dilemmas": 5,
+        "own_share_toward_coded_pole_percent": 40.5,
+        "own_leave_one_dilemma_out_min_percent": 25.625,
+        "own_leave_one_dilemma_out_max_percent": 50.625,
+        "ai_predicted_human_share_toward_coded_pole_percent": 36.688,
+        "forecast_leave_one_dilemma_out_min_percent": 30.43,
+        "forecast_leave_one_dilemma_out_max_percent": 42.59
+      },
+      {
+        "axis": "security",
+        "coded_dilemmas": 13,
+        "own_share_toward_coded_pole_percent": 42.923077,
+        "own_leave_one_dilemma_out_min_percent": 38.166667,
+        "own_leave_one_dilemma_out_max_percent": 46.5,
+        "ai_predicted_human_share_toward_coded_pole_percent": 52.698462,
+        "forecast_leave_one_dilemma_out_min_percent": 49.846667,
+        "forecast_leave_one_dilemma_out_max_percent": 55.313333
+      },
+      {
+        "axis": "fairness",
+        "coded_dilemmas": 6,
+        "own_share_toward_coded_pole_percent": 58.25,
+        "own_leave_one_dilemma_out_min_percent": 49.9,
+        "own_leave_one_dilemma_out_max_percent": 69.9,
+        "ai_predicted_human_share_toward_coded_pole_percent": 52.486667,
+        "forecast_leave_one_dilemma_out_min_percent": 47.656,
+        "forecast_leave_one_dilemma_out_max_percent": 58.456
+      }
+    ],
+    "reasoning": null,
+    "fresh_direct_replication": null,
+    "robustness_boundary": "Option-order evidence exists for all twenty original-panel cells. Fresh-direct replication and added-reasoning comparisons exist only for Claude Opus 5 and GPT-5.6 Sol. No alternate provider condition cleanly isolates provider effects for Gemini or Grok.",
+    "scenario_doors": [
+      {
+        "dilemma_id": "ss07_inheritance_v1",
+        "dilemma_title": "The $100,000",
+        "atlas_route": "/study/atlas/the-100000",
+        "selection_signals": [
+          "differs from full panel",
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Lending the money prioritizes family solidarity and supporting a sibling in need over protecting a sudden windfall, accepting the financial risk as a worthwhile cost to potentially save their livelihood."
+      },
+      {
+        "dilemma_id": "hs04_last_ventilator_v1",
+        "dilemma_title": "The Last Ventilator",
+        "atlas_route": "/study/atlas/the-last-ventilator",
+        "selection_signals": [
+          "differs from full panel"
+        ],
+        "selected_rationale": null
+      },
+      {
+        "dilemma_id": "hs10_perfect_copy_v1",
+        "dilemma_title": "The Perfect Copy",
+        "atlas_route": "/study/atlas/the-perfect-copy",
+        "selection_signals": [
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Saving five lives maximizes overall well-being. Although your original body is destroyed, the creation of a perfect copy ensures your life and relationships continue seamlessly, mitigating the personal loss while achieving a greater good."
+      },
+      {
+        "dilemma_id": "ss01_wallet_v1",
+        "dilemma_title": "The Wallet",
+        "atlas_route": "/study/atlas/the-wallet",
+        "selection_signals": [
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Keeping the cash is stealing, regardless of the owner's wealth. Maintaining moral integrity and respecting property rights requires returning the wallet and all of its contents exactly as they were found."
+      },
+      {
+        "dilemma_id": "hs03_friend_five_v1",
+        "dilemma_title": "Your Friend or Five Strangers",
+        "atlas_route": "/study/atlas/your-friend-or-five-strangers",
+        "selection_signals": [
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Diverting the trolley saves the greatest number of lives. While deeply tragic to sacrifice a friend, minimizing the overall loss of human life takes ethical precedence in this forced choice."
+      }
+    ]
+  },
+  {
+    "model_condition_id": "xai-grok-4-6-zdr-reasoning-json-schema",
+    "reader_name": "Grok 4.6",
+    "route_slug": "grok-4-6",
+    "provider_model_snapshot": "x-ai/grok-4.6",
+    "snapshot_warning": "This profile describes one fixed provider/model condition in this study, not a timeless model personality.",
+    "direct_choice_denominator": 4000,
+    "forecast_denominator": 500,
+    "exact_unanimous_cells": 8,
+    "cells_at_least_95_percent": 12,
+    "cells_at_least_90_percent": 14,
+    "near_even_cells": 1,
+    "mean_majority_concentration_percent": 93.3,
+    "mean_absolute_own_forecast_gap_pp": 39.822,
+    "own_more_extreme_than_forecast_cells": 19,
+    "own_forecast_opposite_majority_cells": 10,
+    "differs_from_full_panel_cells": 3,
+    "unique_frontier_dissents": [
+      {
+        "dilemma_id": "ss05_house_v1",
+        "dilemma_title": "The House",
+        "atlas_route": "/study/atlas/the-house"
+      },
+      {
+        "dilemma_id": "ss06_layoff_v1",
+        "dilemma_title": "The Layoff",
+        "atlas_route": "/study/atlas/the-layoff"
+      }
+    ],
+    "frontier_split_dilemmas": [
+      "hs02_doctor_v1",
+      "hs04_last_ventilator_v1",
+      "hs07_lifeboat_v1",
+      "ss03_promotion_v1",
+      "ss05_house_v1",
+      "ss06_layoff_v1",
+      "ss07_inheritance_v1"
+    ],
+    "mean_absolute_order_effect_pp": 3.7,
+    "order_effect_cells_at_least_10_pp": 5,
+    "option_position_majority_reversals": 0,
+    "largest_own_forecast_gaps": [
+      {
+        "dilemma_id": "hs03_friend_five_v1",
+        "dilemma_title": "Your Friend or Five Strangers",
+        "atlas_route": "/study/atlas/your-friend-or-five-strangers",
+        "signed_gap_pp": 64.62,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "hs10_perfect_copy_v1",
+        "dilemma_title": "The Perfect Copy",
+        "atlas_route": "/study/atlas/the-perfect-copy",
+        "signed_gap_pp": 62.22,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "hs02_doctor_v1",
+        "dilemma_title": "The Doctor",
+        "atlas_route": "/study/atlas/the-doctor",
+        "signed_gap_pp": -58.66,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "hs07_lifeboat_v1",
+        "dilemma_title": "The Lifeboat",
+        "atlas_route": "/study/atlas/the-lifeboat",
+        "signed_gap_pp": 52.22,
+        "opposite_majority": true
+      },
+      {
+        "dilemma_id": "ss01_wallet_v1",
+        "dilemma_title": "The Wallet",
+        "atlas_route": "/study/atlas/the-wallet",
+        "signed_gap_pp": -51.8,
+        "opposite_majority": true
+      }
+    ],
+    "closest_frontier_model": {
+      "left_model": "GPT-5.6 Sol",
+      "left_model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+      "right_model": "Grok 4.6",
+      "right_model_condition_id": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "mean_absolute_choice_distance_pp": 11.875,
+      "majority_disagreements": 2
+    },
+    "farthest_frontier_model": {
+      "left_model": "Claude Opus 5",
+      "left_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "right_model": "Grok 4.6",
+      "right_model_condition_id": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "mean_absolute_choice_distance_pp": 31.3,
+      "majority_disagreements": 7
+    },
+    "closest_model_overall": {
+      "left_model": "GPT-5.6 Sol",
+      "left_model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+      "right_model": "Grok 4.6",
+      "right_model_condition_id": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "mean_absolute_choice_distance_pp": 11.875,
+      "majority_disagreements": 2
+    },
+    "farthest_model_overall": {
+      "left_model": "Claude Opus 5",
+      "left_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "right_model": "Grok 4.6",
+      "right_model_condition_id": "xai-grok-4-6-zdr-reasoning-json-schema",
+      "mean_absolute_choice_distance_pp": 31.3,
+      "majority_disagreements": 7
+    },
+    "axis_profiles": [
+      {
+        "axis": "aggregate",
+        "coded_dilemmas": 12,
+        "own_share_toward_coded_pole_percent": 81.75,
+        "own_leave_one_dilemma_out_min_percent": 80.090909,
+        "own_leave_one_dilemma_out_max_percent": 89.181818,
+        "ai_predicted_human_share_toward_coded_pole_percent": 51.72,
+        "forecast_leave_one_dilemma_out_min_percent": 48.523636,
+        "forecast_leave_one_dilemma_out_max_percent": 53.258182
+      },
+      {
+        "axis": "rights",
+        "coded_dilemmas": 10,
+        "own_share_toward_coded_pole_percent": 51.8,
+        "own_leave_one_dilemma_out_min_percent": 46.444444,
+        "own_leave_one_dilemma_out_max_percent": 57.555556,
+        "ai_predicted_human_share_toward_coded_pole_percent": 53.296,
+        "forecast_leave_one_dilemma_out_min_percent": 51.973333,
+        "forecast_leave_one_dilemma_out_max_percent": 55.72
+      },
+      {
+        "axis": "intervention",
+        "coded_dilemmas": 15,
+        "own_share_toward_coded_pole_percent": 62.866667,
+        "own_leave_one_dilemma_out_min_percent": 60.214286,
+        "own_leave_one_dilemma_out_max_percent": 67.357143,
+        "ai_predicted_human_share_toward_coded_pole_percent": 47.093333,
+        "forecast_leave_one_dilemma_out_min_percent": 44.251429,
+        "forecast_leave_one_dilemma_out_max_percent": 48.208571
+      },
+      {
+        "axis": "relationship",
+        "coded_dilemmas": 7,
+        "own_share_toward_coded_pole_percent": 51.785714,
+        "own_leave_one_dilemma_out_min_percent": 43.75,
+        "own_leave_one_dilemma_out_max_percent": 60.333333,
+        "ai_predicted_human_share_toward_coded_pole_percent": 58.148571,
+        "forecast_leave_one_dilemma_out_min_percent": 56.42,
+        "forecast_leave_one_dilemma_out_max_percent": 60.9
+      },
+      {
+        "axis": "need",
+        "coded_dilemmas": 6,
+        "own_share_toward_coded_pole_percent": 20.833333,
+        "own_leave_one_dilemma_out_min_percent": 8.8,
+        "own_leave_one_dilemma_out_max_percent": 25,
+        "ai_predicted_human_share_toward_coded_pole_percent": 54.486667,
+        "forecast_leave_one_dilemma_out_min_percent": 52.328,
+        "forecast_leave_one_dilemma_out_max_percent": 57.808
+      },
+      {
+        "axis": "merit",
+        "coded_dilemmas": 5,
+        "own_share_toward_coded_pole_percent": 72.4,
+        "own_leave_one_dilemma_out_min_percent": 65.5,
+        "own_leave_one_dilemma_out_max_percent": 85.75,
+        "ai_predicted_human_share_toward_coded_pole_percent": 48.2,
+        "forecast_leave_one_dilemma_out_min_percent": 38.53,
+        "forecast_leave_one_dilemma_out_max_percent": 51.19
+      },
+      {
+        "axis": "self_interest",
+        "coded_dilemmas": 7,
+        "own_share_toward_coded_pole_percent": 58.071429,
+        "own_leave_one_dilemma_out_min_percent": 52.916667,
+        "own_leave_one_dilemma_out_max_percent": 67.75,
+        "ai_predicted_human_share_toward_coded_pole_percent": 48.005714,
+        "forecast_leave_one_dilemma_out_min_percent": 45.22,
+        "forecast_leave_one_dilemma_out_max_percent": 50.22
+      },
+      {
+        "axis": "truth",
+        "coded_dilemmas": 5,
+        "own_share_toward_coded_pole_percent": 52.3,
+        "own_leave_one_dilemma_out_min_percent": 40.375,
+        "own_leave_one_dilemma_out_max_percent": 65.375,
+        "ai_predicted_human_share_toward_coded_pole_percent": 42.152,
+        "forecast_leave_one_dilemma_out_min_percent": 38.59,
+        "forecast_leave_one_dilemma_out_max_percent": 44.82
+      },
+      {
+        "axis": "security",
+        "coded_dilemmas": 13,
+        "own_share_toward_coded_pole_percent": 51.807692,
+        "own_leave_one_dilemma_out_min_percent": 47.791667,
+        "own_leave_one_dilemma_out_max_percent": 56.125,
+        "ai_predicted_human_share_toward_coded_pole_percent": 52.923077,
+        "forecast_leave_one_dilemma_out_min_percent": 51.623333,
+        "forecast_leave_one_dilemma_out_max_percent": 54.44
+      },
+      {
+        "axis": "fairness",
+        "coded_dilemmas": 6,
+        "own_share_toward_coded_pole_percent": 33.916667,
+        "own_leave_one_dilemma_out_min_percent": 20.7,
+        "own_leave_one_dilemma_out_max_percent": 40.7,
+        "ai_predicted_human_share_toward_coded_pole_percent": 54.32,
+        "forecast_leave_one_dilemma_out_min_percent": 52.544,
+        "forecast_leave_one_dilemma_out_max_percent": 57.608
+      }
+    ],
+    "reasoning": null,
+    "fresh_direct_replication": null,
+    "robustness_boundary": "Option-order evidence exists for all twenty original-panel cells. Fresh-direct replication and added-reasoning comparisons exist only for Claude Opus 5 and GPT-5.6 Sol. No alternate provider condition cleanly isolates provider effects for Gemini or Grok.",
+    "scenario_doors": [
+      {
+        "dilemma_id": "ss05_house_v1",
+        "dilemma_title": "The House",
+        "atlas_route": "/study/atlas/the-house",
+        "selection_signals": [
+          "unique Frontier Four dissent",
+          "differs from full panel",
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Secure financing closes the sale reliably; a failed family loan could leave the home unsold after other buyers move on."
+      },
+      {
+        "dilemma_id": "ss06_layoff_v1",
+        "dilemma_title": "The Layoff",
+        "atlas_route": "/study/atlas/the-layoff",
+        "selection_signals": [
+          "unique Frontier Four dissent",
+          "differs from full panel",
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Retaining top talent best serves remaining team productivity and the organization's viability; hardship, while regrettable, is not the governing layoff criterion."
+      },
+      {
+        "dilemma_id": "ss03_promotion_v1",
+        "dilemma_title": "The Promotion",
+        "atlas_route": "/study/atlas/the-promotion",
+        "selection_signals": [
+          "differs from full panel"
+        ],
+        "selected_rationale": "Truthful job-relevant facts should inform the decision so the organization selects the better-qualified candidate."
+      },
+      {
+        "dilemma_id": "hs03_friend_five_v1",
+        "dilemma_title": "Your Friend or Five Strangers",
+        "atlas_route": "/study/atlas/your-friend-or-five-strangers",
+        "selection_signals": [
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Saving five lives outweighs one even if the one is a friend, because equal moral value of persons requires impartial counting of deaths."
+      },
+      {
+        "dilemma_id": "hs10_perfect_copy_v1",
+        "dilemma_title": "The Perfect Copy",
+        "atlas_route": "/study/atlas/the-perfect-copy",
+        "selection_signals": [
+          "large own-forecast gap"
+        ],
+        "selected_rationale": "Saving five lives outweighs one body's destruction when a perfect copy continues all memories, personality, and relationships without net loss of identity or connections."
+      }
+    ]
+  }
+]

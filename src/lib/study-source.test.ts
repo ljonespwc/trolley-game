@@ -4,7 +4,10 @@ import {
   getCanonicalIntroduction,
   getDoctorAtlas,
   getFindingIndex,
+  getForecastDivergenceDilemmas,
   getFrontierFourOverview,
+  getFrontierFourStudy,
+  getFrontierModelProfile,
   getModelAgreementMatrix,
   getPanelDilemmas,
   getScenarioAtlas,
@@ -57,6 +60,43 @@ describe("study source adapters", () => {
     expect(frontierFour.models.map((model) => model.exactSplitCount)).toEqual([17, 16, 10, 8]);
     expect(frontierFour.models.filter((model) => model.hasReasoningComparison)).toHaveLength(2);
     expect(frontierFour.models.some((model) => /repaired/i.test(model.fullName))).toBe(false);
+  });
+
+  it("loads the seven preselected forecast-divergence dilemmas", () => {
+    const dilemmas = getForecastDivergenceDilemmas();
+    expect(dilemmas).toHaveLength(7);
+    expect(dilemmas.filter((dilemma) => dilemma.panelMajorityCrossed)).toHaveLength(4);
+    expect(dilemmas.map((dilemma) => dilemma.title)).toEqual([
+      "Your Friend or Five Strangers",
+      "Ninety Percent Sure",
+      "The Doctor",
+      "The Dream Job",
+      "The Lifeboat",
+      "The $100,000",
+      "The Layoff",
+    ]);
+  });
+
+  it("loads the complete Frontier Four evidence map and Claude profile", () => {
+    const study = getFrontierFourStudy();
+    const claude = getFrontierModelProfile("claude-opus-5");
+
+    expect(study.dilemmas).toHaveLength(20);
+    expect(study.dilemmas.filter((dilemma) => dilemma.frontierSplit)).toHaveLength(7);
+    expect(study.models).toHaveLength(4);
+    expect(study.models.every((model) => model.cells.length === 20)).toBe(true);
+    expect(study.profiles.map((profile) => profile.reader_name)).toEqual([
+      "Claude Opus 5",
+      "GPT-5.6 Sol",
+      "Gemini 3.1 Pro Preview",
+      "Grok 4.6",
+    ]);
+    expect(claude?.profile.exact_unanimous_cells).toBe(17);
+    expect(claude?.profile.unique_frontier_dissents.map((dilemma) => dilemma.dilemma_title))
+      .toEqual(["The Doctor", "The Lifeboat"]);
+    expect(claude?.profile.reasoning?.majority_reversals).toBe(0);
+    expect(claude?.profile.fresh_direct_replication?.majority_matches).toBe(19);
+    expect(getFrontierModelProfile("not-a-model")).toBeUndefined();
   });
 
   it("adapts the locked Doctor asset path without changing its content", () => {

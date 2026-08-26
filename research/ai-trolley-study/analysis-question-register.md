@@ -421,27 +421,30 @@ billing comparisons only. Providers expose and count reasoning differently.
 - [ ] **J18** How seriously should readers take moral benchmarks that query a
   model once, in one format, with one option order?
 
-## K. Frontier Four profiles
+## M. Frontier Four profiles
 
-- [ ] **K01** What is each Frontier Four model's choice fingerprint across all
+The `M` prefix avoids collision with the preserved historical Neal.fun `K`
+questions below.
+
+- [x] **M01** What is each Frontier Four model's choice fingerprint across all
   twenty dilemmas?
-- [ ] **K02** On which dilemmas did each model break from the other three and
+- [x] **M02** On which dilemmas did each model break from the other three and
   from the full twelve-model panel?
-- [ ] **K03** Which dilemmas most clearly distinguish Claude Opus 5, GPT-5.6
+- [x] **M03** Which dilemmas most clearly distinguish Claude Opus 5, GPT-5.6
   Sol, Gemini 3.1 Pro Preview, and Grok 4.6 from one another?
-- [ ] **K04** How decisive and repeatable was each model, and where did that
+- [x] **M04** How decisive and repeatable was each model, and where did that
   apparent certainty disappear?
-- [ ] **K05** How did each model's own choices differ from its AI-predicted
+- [x] **M05** How did each model's own choices differ from its AI-predicted
   human choices?
-- [ ] **K06** Which models were closest and farthest from each Frontier Four
+- [x] **M06** Which models were closest and farthest from each Frontier Four
   condition inside and outside the U.S. frontier group?
-- [ ] **K07** Which scenario-level rationales best make each model's
+- [x] **M07** Which scenario-level rationales best make each model's
   distinctive choices understandable without implying hidden thought?
-- [ ] **K08** For Claude Opus 5 and GPT-5.6 Sol, which profile features changed
+- [x] **M08** For Claude Opus 5 and GPT-5.6 Sol, which profile features changed
   under the matched added-reasoning condition?
-- [ ] **K09** Which apparent profile differences survive option-order,
+- [x] **M09** Which apparent profile differences survive option-order,
   leave-one-dilemma-out, and provider-condition sensitivity checks?
-- [ ] **K10** What exact snapshot and condition language must accompany each
+- [x] **M10** What exact snapshot and condition language must accompany each
   profile so readers do not mistake one frozen experiment for a timeless model
   personality or company moral position?
 

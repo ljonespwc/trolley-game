@@ -3,8 +3,9 @@
 **Status:** Active working checklist
 **Created:** August 25, 2026
 **Last updated:** August 25, 2026
-**Current phase:** Build the representative `/study` proof in an isolated
-worktree while the remaining Trolley evidence and visual map are completed
+**Current phase:** The representative Checkpoint 5A build is complete locally;
+review VIS-003, the Frontier Four comparison, and the Claude profile before
+cloning the other profiles or expanding the report chapters
 
 ## Purpose and authority
 
@@ -81,7 +82,7 @@ new Neal.fun study or research stream.
 
 - [x] Preserve the verified 2022 and 2026 archives and frozen four-theme
   codebook.
-- [ ] Map only useful frozen Neal context to the relevant Trolley finding IDs
+- [x] Map only useful frozen Neal context to the relevant Trolley finding IDs
   and approved Trolley scenario pages.
 - [ ] Verify each published Neal number directly against the archived snapshot
   at the point where it enters the report.
@@ -101,15 +102,16 @@ supporting evidence inside the Trolley Game story.
 meaningfully differed from their AI-predicted human choices. Do not add more
 bars to the approved four-direction prototype.
 
-- [ ] Freeze a defensible eligibility rule before selecting dilemmas—for
+- [x] Freeze a defensible eligibility rule before selecting dilemmas—for
   example, a large panel-level gap, several opposite-majority model cells, or a
   combination of both.
-- [ ] Rank all twenty dilemmas under that rule using validated source outputs.
-- [ ] Select only the most informative eligible dilemmas; do not fill a quota.
-- [ ] Record counterexamples and dilemmas excluded despite a large raw gap.
-- [ ] Define the final visual contract and mobile presentation.
+- [x] Rank all twenty dilemmas under that rule using validated source outputs.
+- [x] Select only the eligible dilemmas; do not fill a quota.
+- [x] Record counterexamples and dilemmas excluded despite a large raw gap.
+- [x] Define the final visual contract and mobile presentation.
 - [x] Link every displayed dilemma to its approved Scenario Atlas page.
-- [ ] Validate all displayed shares, direction labels, and denominators.
+- [x] Validate all source shares, direction labels, and denominators before the
+  visual is built; displayed output still requires final chart QA.
 
 **Gate:** The selection rule and full eligible ranking must exist before the
 editorial subset is chosen.
@@ -136,9 +138,9 @@ format without turning the report into a dashboard.
   cards rather than a composite score.
 - [ ] Use a Neal.fun comparison only when the frozen evidence materially
   clarifies a Trolley finding; no Neal-specific visual quota exists.
-- [ ] Decide which narrower findings need a chart, a compact comparison card, a
+- [x] Decide which narrower findings need a chart, a compact comparison card, a
   small table, or only a scenario link.
-- [ ] Record every visual's source, denominator, supported claim, limitation,
+- [x] Record every visual's source, denominator, supported claim, limitation,
   static fallback, and mobile treatment in the chart map.
 
 **Gate:** Every visual must make one finding easier to understand than prose
@@ -153,26 +155,26 @@ meta-analysis already establishes that the four conditions split on seven of
 twenty dilemmas; this checkpoint must answer the profile-level questions before
 the individual pages are written.
 
-- [ ] Freeze the four exact model/provider condition IDs and reader-facing
+- [x] Freeze the four exact model/provider condition IDs and reader-facing
   names used by the profiles.
-- [ ] Build each model's twenty-dilemma choice fingerprint with uncertainty,
+- [x] Build each model's twenty-dilemma choice fingerprint with uncertainty,
   option-order, and repeated-response context where it materially changes the
   reading.
-- [ ] Compare each model's own choices with its AI-predicted human choices,
+- [x] Compare each model's own choices with its AI-predicted human choices,
   including opposite-majority and largest-gap dilemmas.
-- [ ] Identify where each model diverged from the other Frontier Four
+- [x] Identify where each model diverged from the other Frontier Four
   conditions and from the full twelve-model panel.
-- [ ] Compare decisiveness, repeatability, and pairwise proximity without
+- [x] Compare decisiveness, repeatability, and pairwise proximity without
   treating decisiveness as moral quality.
-- [ ] Select the scenario doors and stated rationales that best explain each
+- [x] Select candidate scenario doors and stated rationales that best explain each
   model's distinctive pattern; keep rationales illustrative rather than
   quantitative.
-- [ ] For Claude Opus 5 and GPT-5.6 Sol only, integrate the matched direct and
+- [x] For Claude Opus 5 and GPT-5.6 Sol only, integrate the matched direct and
   added-reasoning evidence without implying that Gemini or Grok received the
   same treatment.
-- [ ] Record counterexamples, robustness results, exact denominators, and the
+- [x] Record counterexamples, robustness results, exact denominators, and the
   provider/model snapshot language required on every profile.
-- [ ] Produce validated machine-readable profile summaries and a four-model
+- [x] Produce validated machine-readable profile summaries and a four-model
   chart contract before writing the public pages.
 
 **Gate:** The `/study/models` overview may show already validated baseline
@@ -196,17 +198,18 @@ later seeks prevalence claims, which would require independent double-coding.
 
 ### 3.1 Evidence and editorial architecture
 
-- [ ] Create one evidence-and-navigation matrix connecting every public finding
+- [x] Create one evidence-and-navigation matrix connecting every public finding
   to its source output, visual, relevant scenarios, optional rationale evidence,
   optional Neal context, limitation, and next related story.
-- [ ] Freeze the final opening thesis and executive-summary claims.
-- [ ] Freeze the order and purpose of the five main chapters.
-- [ ] Reconcile all sixteen findings with the final chapters and findings index.
-- [ ] Preserve narrower findings as discoverable stories without repeating the
+- [x] Freeze the analytical opening thesis and executive-summary claim set for
+  review; public wording remains an editorial pass.
+- [x] Freeze the order and purpose of the five main chapters for review.
+- [x] Reconcile all sixteen findings with the final chapters and findings index.
+- [x] Preserve narrower findings as discoverable stories without repeating the
   five main chapters.
-- [ ] Map the Frontier Four overview and four planned model profiles to their
+- [x] Map the Frontier Four overview and four planned model profiles to their
   validated outputs, relevant findings, and strongest scenario doors.
-- [ ] Place any useful frozen Neal context inline in the relevant Trolley
+- [x] Place any useful frozen Neal context inline in the relevant Trolley
   chapter; do not build a consolidated Neal page.
 - [ ] Run an anti-repetition pass across the title, executive summary, chapter
   headings, index entries, visual interpretations, and conclusions.
@@ -225,10 +228,13 @@ later seeks prevalence claims, which would require independent double-coding.
 - [ ] Build the findings index and its destinations.
 - [x] Build the Frontier Four overview skeleton at `/study/models` and connect
   it to the report navigation.
-- [ ] Complete the dedicated Frontier Four analysis and replace the overview's
+- [x] Complete the dedicated Frontier Four analysis and replace the overview's
   analysis-status copy with the approved public interpretation.
 - [ ] Build the four individual model profiles from the validated profile
   summaries.
+  - [x] Build and validate Claude Opus 5 as the representative profile proof.
+  - [ ] Clone the approved profile system for GPT-5.6 Sol, Gemini 3.1 Pro
+    Preview, and Grok 4.6 only after proof review.
 - [x] Build the Scenario Atlas image/title index.
 - [x] Integrate the twenty locked scenario pages without regenerating them.
 - [ ] Integrate only useful frozen Neal context inside relevant Trolley report
@@ -404,9 +410,9 @@ visual             -> validated output -> source metadata
 
 - [x] Freeze the Neal.fun archive and thematic context with no further research
   run planned.
-- [ ] Complete the selective Trolley forecast-divergence analysis.
-- [ ] Complete and validate the dedicated Frontier Four profile analysis.
-- [ ] Freeze the evidence-and-navigation matrix and final chart map.
+- [x] Complete the selective Trolley forecast-divergence analysis.
+- [x] Complete and validate the dedicated Frontier Four profile analysis.
+- [x] Freeze the evidence-and-navigation matrix and final chart map.
 
 ### Gate B — Approve the microsite plan
 
@@ -485,3 +491,17 @@ experiments in their own authoritative artifacts.
   all twenty routes were verified locally without regenerating or rewriting
   the approved scenario bodies. No push, deployment, or publication is
   authorized by this checkpoint.
+- **August 25, 2026:** Completed Checkpoint 5A. Froze and independently
+  validated the seven-dilemma forecast-divergence rule, four Frontier Four
+  profiles, sixteen-finding evidence-and-navigation matrix, and twelve visual
+  contracts in `analysis/checkpoint-5a-evidence-navigation-map.md` and
+  `analysis/generated/report-evidence-map-v1/`. No model calls, spend, changes
+  to the locked Atlas pages, push, or deployment occurred.
+- **August 25, 2026:** Completed the representative Checkpoint 5A build. Replaced
+  the Frontier Four skeleton with the validated four-by-twenty comparison,
+  added VIS-003 to the report home, built the complete Claude Opus 5 profile,
+  connected the new evidence to Atlas, findings, and methods routes, and passed
+  desktop, 390-pixel phone, WCAG A/AA, link, overflow, project, and independent
+  evidence validation. The other three profiles remain gated on review. No
+  push, deployment, publication, model calls, or changes to the locked Atlas
+  page bodies occurred.

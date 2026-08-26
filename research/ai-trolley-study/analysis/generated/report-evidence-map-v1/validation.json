@@ -1,0 +1,77 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "check": "scenario_count",
+      "expected": 20,
+      "actual": 20,
+      "pass": true
+    },
+    {
+      "check": "model_condition_count",
+      "expected": 12,
+      "actual": 12,
+      "pass": true
+    },
+    {
+      "check": "model_dilemma_cells",
+      "expected": 240,
+      "actual": 240,
+      "pass": true
+    },
+    {
+      "check": "valid_direct_choices",
+      "expected": 47952,
+      "actual": 47952,
+      "pass": true
+    },
+    {
+      "check": "valid_forecasts",
+      "expected": 5994,
+      "actual": 5994,
+      "pass": true
+    },
+    {
+      "check": "forecast_selected",
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "check": "frontier_profiles",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "check": "frontier_rows",
+      "expected": 80,
+      "actual": 80,
+      "pass": true
+    },
+    {
+      "check": "frontier_shared",
+      "expected": 13,
+      "actual": 13,
+      "pass": true
+    },
+    {
+      "check": "frontier_split",
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "check": "finding_rows",
+      "expected": 16,
+      "actual": 16,
+      "pass": true
+    },
+    {
+      "check": "chart_contracts",
+      "expected": 12,
+      "actual": 12,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+left_model,left_model_condition_id,right_model,right_model_condition_id,mean_absolute_choice_distance_pp,majority_disagreements
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,12.625,2
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,21.075,5
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,31.3,7
+Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,14.3,3
+Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,21.025,5
+GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,11.875,2

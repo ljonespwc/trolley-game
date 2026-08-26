@@ -1,0 +1,67 @@
+left_model,left_model_condition_id,right_model,right_model_condition_id,mean_absolute_choice_distance_pp,majority_disagreements
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,18.35,3
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,28.390955,6
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,12.625,2
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,26.95,7
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,31.25,6
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,36.075,7
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,21.075,5
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,26.527652,5
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,32.214116,6
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,Tencent Hy3,tencent-hy3-official-fp8-strict-json,23.875,5
+Claude Opus 5,anthropic-claude-opus-5-bedrock-tool-call,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,31.3,7
+ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,18.634171,5
+ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,16.275,3
+ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,22.6,7
+ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,20.4,5
+ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,20.025,4
+ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,16.275,4
+ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,16.627652,4
+ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,22.342175,5
+ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,Tencent Hy3,tencent-hy3-official-fp8-strict-json,16.675,4
+ByteDance Seed 2.1 Turbo,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,22.7,6
+DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,17.938568,4
+DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,20.185427,5
+DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,19.262563,4
+DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,19.433794,3
+DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,22.438819,3
+DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,23.172473,5
+DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,19.221136,4
+DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,Tencent Hy3,tencent-hy3-official-fp8-strict-json,21.688819,3
+DeepSeek V4 Pro 0813,deepseek-v4-pro-0813-together-json-schema,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,25.507035,5
+Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,20.175,5
+Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,20.625,4
+Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,25.45,5
+Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,14.3,3
+Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,20.802652,3
+Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,21.332583,4
+Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Tencent Hy3,tencent-hy3-official-fp8-strict-json,16.55,3
+Gemini 3.1 Pro Preview,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,21.025,5
+Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,21.3,3
+Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,13.875,4
+Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,17.875,5
+Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,16.887297,5
+Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,25.278849,5
+Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,Tencent Hy3,tencent-hy3-official-fp8-strict-json,13.225,5
+Meta Llama 4 Maverick,meta-llama-4-maverick-digitalocean-json-schema,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,19.85,6
+MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,16.525,3
+MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,24.275,3
+MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,26.037297,3
+MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,20.816116,4
+MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,Tencent Hy3,tencent-hy3-official-fp8-strict-json,23.475,3
+MiniMax M3,minimax-m3-modelrun-fp4-json-schema-no-reasoning,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,22.75,3
+Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,22,4
+Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,20.112297,4
+Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,24.11817,3
+Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,Tencent Hy3,tencent-hy3-official-fp8-strict-json,17.95,4
+Mistral Medium 3.5,mistral-medium-3-5-official-json-schema,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,23.825,6
+GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,17.387703,4
+GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,26.264904,5
+GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,Tencent Hy3,tencent-hy3-official-fp8-strict-json,4.7,0
+GPT-5.6 Sol,openai-gpt-5-6-sol-azure-json-schema,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,11.875,2
+GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,21.314643,3
+GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,Tencent Hy3,tencent-hy3-official-fp8-strict-json,14.437703,4
+GPT-OSS 120B,openai-gpt-oss-120b-baseten-fp4-json-schema,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,23.462703,6
+Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,Tencent Hy3,tencent-hy3-official-fp8-strict-json,25.464904,5
+Qwen 3.8 27B,qwen-3-8-27b-reka-fp8-json-schema,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,24.203149,5
+Tencent Hy3,tencent-hy3-official-fp8-strict-json,Grok 4.6,xai-grok-4-6-zdr-reasoning-json-schema,12.225,2

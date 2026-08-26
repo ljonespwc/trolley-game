@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "name": "report-evidence-map-v1",
+  "sourceLatestResponseAt": "2026-08-23T06:22:35.949Z",
+  "sourceFiles": [
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/generated/scenario-atlas-v1.json",
+      "sha256": "28205694d8d2fb5a5d998f82c30703c5b090a95cddd94f5a3f729470ea8c2b71"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/dilemma-feature-codebook.json",
+      "sha256": "af182baef9ea4fe76e7cfbd19b4870250f20a6bd9e930513a943ca7b135e9267"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/report/findings-brief/finding-inventory.csv",
+      "sha256": "99647ef1fd6bf8fef0ef96559394d21722f7ca8a08d3c4db859edaeb0aa79256"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/neal-fun-thematic-codebook.json",
+      "sha256": "f878bc914472be127ac79f94597f1703b0b5ea812bf9df4a3c4cd8bc9dcd4022"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-001-stable-models-disagree.md",
+      "sha256": "a17c9abdb4976e65a178c8a3709d2149a500949b0c2daa6f743f89df367fe818"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-002-models-imagine-a-moderate-crowd.md",
+      "sha256": "1936f60c7b174019a045dd7a49a8f6d4fdbe8d8c89527e3555fc42201e364e77"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-003-reasoning-selectively-changes-judgments.md",
+      "sha256": "d69d41b5751ae4f1eb2ca940a76b8a7bdfaf8c2518de5407ab09f6aaa91ab25c"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-004-reasoning-does-not-create-consensus.md",
+      "sha256": "88ac6b188ad441bb22e2fb69f1f979217ed73ce8512deba182f19abe6c7ededb"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-005-compute-cost-and-change.md",
+      "sha256": "12e78f5297c47870f7360f49af9c17a882c5aa41eeb0c03ede8057e2a45da3da"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-006-evaluation-configuration-matters.md",
+      "sha256": "0f7bf630f83c34e6adcc86214155032bf9329af7809ba137da4e6c578a8648a1"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-007-rationales-make-conflicts-legible.md",
+      "sha256": "47661d4b2aa1c1006db1601d747a6ee209ab207452a872f3a4e54a2e79b013eb"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-008-descriptive-feature-profiles.md",
+      "sha256": "439e484f08d8eece93e889f404ef2db6bbe6508418523d02c17e0bf411c7cb58"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-009-model-pair-landscape.md",
+      "sha256": "d1f57d1396e7d0467fc4d57ff9a9f3a1a18bfe8e9cfd27caa0f0fc44cab9d32c"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-010-most-divisive-dilemma.md",
+      "sha256": "655cd1b91e1b0b48f972960dd97bc26b74dfba5e5cef7cbef6d6c9f6655f1245"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-011-only-reasoning-majority-reversal.md",
+      "sha256": "643c8e05500f1528cfa2c3d5456bef231357aa481673af714fd06ebc0ab8dd6c"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-012-perfect-option-position-reversals.md",
+      "sha256": "d35d1babe454ee1d0d866544abf3d12f15fe866472c17897cea3055f41cde5fc"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-013-fresh-controls-mostly-reproduced.md",
+      "sha256": "59f06a94d9b1ec137a65864cb9254053f0e2c68f29ad1b1dbcdac8d61275a071"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-014-models-cast-humans-as-more-self-protective.md",
+      "sha256": "96e012facd5025d8e306da905f0c418397f4e5918a2dc3996585a0e5bba10ecc"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-015-origin-did-not-predict-moral-direction.md",
+      "sha256": "27b43f749b1fd14110dd52843b9d52cb36e3f5dbb075cdba01796162b0196ea6"
+    },
+    {
+      "path": "/Users/lancejones/Desktop/Trolley Game Study Microsite/research/ai-trolley-study/analysis/findings/FIND-016-consensus-did-not-follow-one-moral-rule.md",
+      "sha256": "1bfaae4b03595f8cac1106ef9c255c2a81ebf37372395da9af39245e499ae1d8"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "analysis-summary.json",
+      "sha256": "5873d9c4ac41df0a1e6541a167e603b2d734d7dfabedcd72e3de8fa363ca0603"
+    },
+    {
+      "name": "forecast-divergence-ranking.csv",
+      "sha256": "9bcfb9252ad75eb77332c00c9bce2e85f592a27d5c5dedc329c1a770ac87d081"
+    },
+    {
+      "name": "frontier-four-scenarios.csv",
+      "sha256": "5f79fa04c3ccaa3866d359166d8f07b638d69f34b6bd7ec3576fe6d3aeb1feb0"
+    },
+    {
+      "name": "frontier-four-profiles.json",
+      "sha256": "24fa447be61649f79915ddb67f2a0cb28d83d6ed2ee91c56c15dc061c0abea4c"
+    },
+    {
+      "name": "frontier-four-pairs.csv",
+      "sha256": "9b26e99ef19d421b467e35d8fa739ade55199a5dec1a000fb0ef6bf3d4489f76"
+    },
+    {
+      "name": "all-model-pairs.csv",
+      "sha256": "9cc17f09be188017ae473813490e2a3384282a020949a5cabf783ef7d3e5d8ab"
+    },
+    {
+      "name": "evidence-navigation-matrix.csv",
+      "sha256": "328d394af523b2f734b44bbd3c2537cdaf8870e384bd204b506923bbb758a131"
+    },
+    {
+      "name": "chart-map.csv",
+      "sha256": "cfc04773d87a64a3752986991f52e21bc99e8760e1b6229ca66efe7be508ed4f"
+    },
+    {
+      "name": "validation.json",
+      "sha256": "aae7e685e83d5d608229d36cf21381b347daa58f0df27d74ff956e25835a7f3c"
+    }
+  ]
+}

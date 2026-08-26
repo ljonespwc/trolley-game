@@ -3,7 +3,7 @@ finding_id: FIND-007
 questions: [G02, G03, G04, G05, G06, G07, G15, G16, G19]
 scope: qualitative-rationale-supplement
 status: selected-qualitative
-report_tier: primary
+report_tier: secondary
 index_eligible: yes
 index_theme: stated-rationales
 reader_heading: "The explanations clarify the conflict and expose their own limits."
@@ -34,7 +34,7 @@ The texts can explain what arguments a model condition stated in support of a ch
 
 ## Limitations
 
-Independent double coding has not occurred, so the quantitative principle-code gate is not passed. Keyword counts are retrieval aids, not prevalence results. No public quotation has been selected.
+Independent double coding has not occurred, so the quantitative principle-code gate is not passed. Keyword counts are retrieval aids, not prevalence results. The Scenario Atlas quotations were selected under the frozen complete, distinct, one-per-model rule; that editorial selection is not a prevalence sample.
 
 ## Report-inclusion rubric
 
@@ -49,4 +49,4 @@ Independent double coding has not occurred, so the quantitative principle-code g
 | Visual clarity | 4 | Carefully paired excerpts can make conflicts legible. |
 | Caveat burden | 4 | No independent double coding or public quote selection has occurred. |
 
-**Recommended tier:** Primary
+**Recommended tier:** Secondary

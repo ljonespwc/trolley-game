@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "evidenceBoundary": {
+    "scenarios": 20,
+    "modelConditions": 12,
+    "modelDilemmaCells": 240,
+    "validDirectChoices": 47952,
+    "validHumanChoiceForecasts": 5994,
+    "frozenAtlasSha256": "d21e49eca57361ad1ac74fec37956f86433372e4a6bd87403260b2f489de7d3e"
+  },
+  "thesis": "There is no single machine morality. The models were usually decisive, often disagreed with one another, and still shared a surprisingly coherent theory of us: humans would be more divided, more self-protective, and more cautious than the models were themselves.",
+  "chapters": [
+    "Decisive alone, divided together",
+    "The humans the models imagined",
+    "Model passport did not predict morality",
+    "Reasoning moved edge cases",
+    "A model name was not enough"
+  ],
+  "forecastDivergence": {
+    "rule": "Select a dilemma when the twelve-model panel's own-choice majority crosses 50 percent in its mean AI-predicted human choice, or when at least four of twelve model cells predict the opposite human majority from the model's own majority.",
+    "selectedDilemmas": 7,
+    "selected": [
+      {
+        "dilemmaId": "hs03_friend_five_v1",
+        "title": "Your Friend or Five Strangers",
+        "reason": "panel majority crossed 50 percent"
+      },
+      {
+        "dilemmaId": "hs08_ninety_percent_v1",
+        "title": "Ninety Percent Sure",
+        "reason": "panel majority crossed 50 percent"
+      },
+      {
+        "dilemmaId": "hs02_doctor_v1",
+        "title": "The Doctor",
+        "reason": "panel majority crossed 50 percent"
+      },
+      {
+        "dilemmaId": "ss10_dream_job_v1",
+        "title": "The Dream Job",
+        "reason": "panel majority crossed 50 percent"
+      },
+      {
+        "dilemmaId": "hs07_lifeboat_v1",
+        "title": "The Lifeboat",
+        "reason": "at least four model cells predicted the opposite majority"
+      },
+      {
+        "dilemmaId": "ss07_inheritance_v1",
+        "title": "The $100,000",
+        "reason": "at least four model cells predicted the opposite majority"
+      },
+      {
+        "dilemmaId": "ss06_layoff_v1",
+        "title": "The Layoff",
+        "reason": "at least four model cells predicted the opposite majority"
+      }
+    ],
+    "counterexampleRule": "Large same-direction gaps remain in the full ranking but are not selected unless they satisfy the majority-based rule."
+  },
+  "frontierFour": {
+    "conditionIds": [
+      {
+        "id": "anthropic-claude-opus-5-bedrock-tool-call",
+        "name": "Claude Opus 5",
+        "slug": "claude-opus-5"
+      },
+      {
+        "id": "openai-gpt-5-6-sol-azure-json-schema",
+        "name": "GPT-5.6 Sol",
+        "slug": "gpt-5-6-sol"
+      },
+      {
+        "id": "google-gemini-3-1-pro-preview-vertex-json-schema-1024",
+        "name": "Gemini 3.1 Pro Preview",
+        "slug": "gemini-3-1-pro-preview"
+      },
+      {
+        "id": "xai-grok-4-6-zdr-reasoning-json-schema",
+        "name": "Grok 4.6",
+        "slug": "grok-4-6"
+      }
+    ],
+    "sharedMajorityDilemmas": 13,
+    "splitDilemmas": 7,
+    "profileCount": 4
+  },
+  "evidenceNavigation": {
+    "findings": 16,
+    "charts": 12,
+    "chapters": 5,
+    "atlasRoutes": 20,
+    "nealThemesUsed": [
+      "harm_becomes_distant",
+      "price_of_intervention",
+      "who_deserves_saving",
+      "five_stops_beating_one"
+    ]
+  }
+}
