@@ -54,29 +54,27 @@ export default function StudyPage() {
 
       <section className={styles.studyDoorways} aria-labelledby="study-doorways-title">
         <header className={styles.studyDoorwaysHeader}>
-          <h2 id="study-doorways-title">Choose where to start.</h2>
-          <p>The findings tell the larger stories. The model profiles compare the best-known AIs. The Atlas lets you inspect every dilemma for yourself.</p>
+          <h2 id="study-doorways-title">Explore AI morality from every angle.</h2>
         </header>
 
         <div className={styles.studyDoorwayList}>
           <Link className={`${styles.studyDoorway} ${styles.findingsDoorway}`} href="/study/findings">
             <div className={styles.studyDoorwayCopy}>
               <h3>Sixteen insights about AI morality.</h3>
-              <p>Follow the disagreements, reversals, strange alliances, and assumptions about human nature one finding at a time.</p>
+              <p>Follow the sharpest disagreements, reversals, and strange alliances in the data.</p>
               <strong>Explore the findings <span aria-hidden="true">→</span></strong>
             </div>
             <div className={styles.findingsDoorwayGraphic} aria-hidden="true">
-              <span>Choices</span>
-              <span>Predictions</span>
-              <span>Reasoning</span>
-              <b>16</b>
+              <span>Certain, yet divided</span>
+              <span>The humans AIs imagined</span>
+              <span>What changed with reasoning</span>
             </div>
           </Link>
 
           <Link className={`${styles.studyDoorway} ${styles.frontierDoorway}`} href="/study/models">
             <div className={styles.studyDoorwayCopy}>
               <h3>Meet the Frontier Four.</h3>
-              <p>See how Claude Opus 5, GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok 4.6 handled the same twenty moral dilemmas.</p>
+              <p>Compare four leading U.S. models to see where their moral choices align and where they split.</p>
               <strong>Compare the models <span aria-hidden="true">→</span></strong>
             </div>
             <div className={styles.frontierDoorwayGraphic} aria-hidden="true">
@@ -95,9 +93,9 @@ export default function StudyPage() {
               alt="A surgeon stands apart from three people on the listing deck of a damaged ferry."
             />
             <div className={styles.studyDoorwayCopy}>
-              <h3>See every moral dilemma the models faced.</h3>
-              <p>Explore each scenario, compare the model results, see what they expected people to choose, and read their rationale.</p>
-              <strong>Open the Scenario Atlas <span aria-hidden="true">→</span></strong>
+              <h3>Follow every choice back to the dilemma.</h3>
+              <p>Compare each model’s answer, what it expected people to choose, and the rationale it gave.</p>
+              <strong>Explore the dilemmas <span aria-hidden="true">→</span></strong>
             </div>
           </Link>
         </div>

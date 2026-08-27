@@ -233,7 +233,7 @@ describe("study source adapters", () => {
     expect(doctor.rationales.map((side) => side.quotes)).toEqual([expect.arrayContaining([expect.any(String)]), expect.arrayContaining([expect.any(String)])]);
   });
 
-  it("adapts all twenty locked Scenario Atlas pages", () => {
+  it("adapts all twenty locked dilemma pages", () => {
     const slugs = getScenarioAtlasSlugs();
     const scenarios = getScenarioAtlasIndex();
 

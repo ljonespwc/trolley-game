@@ -13,11 +13,10 @@ export default function StudyLayout({ children }: Readonly<{ children: React.Rea
           The Trolley Game Study
         </Link>
         <nav aria-label="Study navigation">
+          <Link href="/study/atlas">The Dilemmas</Link>
           <Link href="/study/findings">Findings</Link>
           <Link href="/study/models">Frontier Four</Link>
-          <Link href="/study/atlas">Scenario Atlas</Link>
           <Link href="/study/methods">Methods</Link>
-          <Link href="/">Play the game</Link>
         </nav>
       </header>
       {children}

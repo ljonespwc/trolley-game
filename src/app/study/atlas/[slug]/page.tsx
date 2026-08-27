@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!scenario) notFound();
 
   return {
-    title: `${scenario.title} · Scenario Atlas`,
+    title: `${scenario.title} · The Dilemmas`,
     description: scenario.lede,
     alternates: { canonical: `/study/atlas/${scenario.slug}` },
   };

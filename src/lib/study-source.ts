@@ -278,7 +278,7 @@ export function getScenarioAtlas(slug: string): ScenarioAtlas | undefined {
 export function getScenarioAtlasIndex(): ScenarioAtlas[] {
   return getScenarioAtlasSlugs().map((slug) => {
     const scenario = getScenarioAtlas(slug);
-    if (!scenario) throw new Error(`Missing canonical Scenario Atlas source for ${slug}.`);
+    if (!scenario) throw new Error(`Missing canonical dilemma source for ${slug}.`);
     return scenario;
   });
 }
@@ -286,14 +286,14 @@ export function getScenarioAtlasIndex(): ScenarioAtlas[] {
 function getScenarioPreviewForRoute(atlasRoute: string): ScenarioPreview {
   const slug = atlasRoute.split("/").filter(Boolean).at(-1);
   const scenario = slug ? getScenarioAtlas(slug) : undefined;
-  if (!scenario) throw new Error(`Missing Scenario Atlas preview for ${atlasRoute}.`);
+  if (!scenario) throw new Error(`Missing dilemma preview for ${atlasRoute}.`);
   const { displayOrder, title, image, lede, choices } = scenario;
   return { slug: scenario.slug, displayOrder, title, image, lede, choices };
 }
 
 export function getDoctorAtlas(): ScenarioAtlas {
   const doctor = getScenarioAtlas("the-doctor");
-  if (!doctor) throw new Error("Missing canonical Scenario Atlas source for the Doctor.");
+  if (!doctor) throw new Error("Missing canonical dilemma source for the Doctor.");
   return doctor;
 }
 
@@ -318,7 +318,7 @@ export function getPanelDilemmas(): PanelDilemma[] {
       const modelsB = Number(row.models_majority_b);
       const displayOrder = Number(row.display_order);
       const scenario = scenarioByOrder.get(displayOrder);
-      if (!scenario) throw new Error(`Missing Scenario Atlas preview for dilemma ${row.dilemma_id}.`);
+      if (!scenario) throw new Error(`Missing dilemma preview for dilemma ${row.dilemma_id}.`);
       return {
         id: row.dilemma_id,
         title: row.dilemma_title,

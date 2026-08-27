@@ -7,7 +7,7 @@ import { getScenarioAtlasIndex } from "@/lib/study-source";
 import styles from "../study.module.css";
 
 export const metadata: Metadata = {
-  title: "Scenario Atlas",
+  title: "The Dilemmas",
   description: "Explore the twenty moral dilemmas used in The Trolley Game AI study.",
   alternates: { canonical: "/study/atlas" },
 };

@@ -325,7 +325,7 @@ the approved route structure below inside the existing Trolley Game app.
 ├── Approved introduction
 ├── Findings doorway
 ├── Frontier Four doorway
-└── Scenario Atlas doorway
+└── The Dilemmas doorway
 
 `/study/findings` — Findings and feature stories
 ├── Three standalone feature stories
@@ -335,7 +335,7 @@ the approved route structure below inside the existing Trolley Game app.
 └── Sixteen scan-friendly individual findings
     └── `/study/findings/[slug]`
 
-`/study/atlas` — Scenario Atlas
+`/study/atlas` — The Dilemmas
 ├── Visual index of twenty dilemmas
 └── Twenty finalized scenario pages
 
@@ -360,7 +360,7 @@ the approved route structure below inside the existing Trolley Game app.
 ### Recommended information architecture
 
 - The home page introduces the study and provides strong doorways into the
-  findings, Frontier Four, and Scenario Atlas; it does not contain full
+  findings, Frontier Four, and The Dilemmas; it does not contain full
   findings or chapters.
 - The three strongest narrative chapters are standalone feature stories. They
   synthesize related findings without replacing or renumbering the sixteen
@@ -376,7 +376,8 @@ the approved route structure below inside the existing Trolley Game app.
   thin generic template.
 - Neal.fun appears only as bounded supporting context within relevant Trolley
   chapters. It does not receive a separate page or research lane.
-- The Scenario Atlas remains a visual index plus the twenty locked pages.
+- The public-facing Dilemmas section remains a visual index plus the twenty
+  locked pages. Internal frozen artifacts may retain the Scenario Atlas name.
 - Methods and downloads remain available without interrupting the public story.
 
 ### Traceability contract

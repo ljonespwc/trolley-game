@@ -5,7 +5,7 @@ import { getDoctorAtlas } from "@/lib/study-source";
 import { ScenarioAtlasPage } from "../scenario-atlas-page";
 
 export const metadata: Metadata = {
-  title: "The Doctor · Scenario Atlas",
+  title: "The Doctor · The Dilemmas",
   description: "How twelve AI models chose between saving one surgeon or three strangers.",
   alternates: { canonical: "/study/atlas/the-doctor" },
 };
