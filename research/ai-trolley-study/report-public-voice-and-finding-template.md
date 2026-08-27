@@ -1,8 +1,9 @@
-# Public Voice and Finding-Section Template
+# Public voice and finding-page editorial and visual guide
 
-**Status:** Checkpoint 5A working standard for editorial review
-**Last updated:** August 25, 2026
-**Applies to:** The public Trolley Game AI study report and its findings index
+**Status:** Canonical working guide for editorial and design review
+**Last updated:** August 27, 2026
+**Applies to:** The public Trolley Game AI study report, findings index, and
+individual finding pages
 **Does not decide:** Final domain, brand shell, dark or light visual system, or
 publication route
 
@@ -15,6 +16,26 @@ The editorial model borrows useful mechanics from the original OkTrends work:
 a familiar assumption, a sharp reversal, a visual reveal, a conversational
 interpretation, and a memorable implication. It does not copy OkCupid's 2009
 voice, its subject matter, or its occasional methodological looseness.
+
+## A guide, not a page template
+
+The sixteen findings should feel related without looking cloned. Evidence
+determines the page: one finding may need a single chart, another a rationale
+comparison, another a Neal.fun counterpoint, and another only a compact table
+and two dilemma doors.
+
+Standardize the reader experience, not the order or number of containers. Every
+page must:
+
+- answer its question directly and early;
+- make its strongest evidence easier to grasp than prose alone;
+- explain what the evidence adds to the answer;
+- state the one boundary that materially changes the interpretation;
+- end with a consequential implication or a useful next door; and
+- omit any module that does not advance the finding.
+
+Do not require a statistic band, scenario grid, quote block, human comparison,
+conclusion card, or second visual merely to make pages resemble one another.
 
 ## Non-negotiable evidence boundary
 
@@ -47,6 +68,9 @@ Use:
 Every important fact gets one job and one appearance in the prose. A chart may
 show the same fact visually, but the surrounding text must interpret it rather
 than announce it again.
+
+The findings index creates curiosity. The individual finding page answers the
+question. Do not carry the index's tease into the opening of the full page.
 
 ### Lance voice layer
 
@@ -152,7 +176,10 @@ with:
 The card must not contain methodology, internal finding IDs, condition IDs, or
 the entire conclusion.
 
-## Full finding section
+## Full finding editorial contract
+
+The following are jobs the page must complete, not a mandatory layout or fixed
+reading order. Combine, move, or omit modules when the evidence calls for it.
 
 ### 1. Headline
 
@@ -162,20 +189,27 @@ experiment or question rather than duplicate the main finding headline.
 
 ### 2. Deck
 
-One sentence that sharpens the promise and identifies the surprising result.
-It should add information rather than restate the headline.
+One or two sentences that answer the headline question in plain language. It
+should deliver the result rather than restate the question or preserve an
+information gap that belonged on the findings index.
 
-### 3. Opening
+### 3. Opening and evidence orientation
 
-Two to four short paragraphs. Prefer a concrete dilemma, choice, or model
-behavior over an abstract summary. Zoom out only after the reader can picture
-what happened. Introduce each headline number once.
+Use only the prose required to orient the principal evidence. Prefer a concrete
+dilemma, choice, or model behavior over an abstract summary. Introduce each
+headline number once. A short finding does not need a separate summary block,
+key-stat band, and opening paragraph.
 
 ### 4. Principal visual
 
 Use one visual for the central comparison. Give it a neutral descriptive title
 and place the takeaway in the surrounding prose. Include the denominator,
 unit, and comparison basis in the subtitle or adjacent note.
+
+Write chart labels for readers, not analysts. Prefer “Help the most people” to
+“Aggregate outcome” and “Step in” to “Intervention” when the plainer label is
+equally accurate. Explain “percentage points” once rather than abbreviating an
+unexplained “pts” throughout the visual.
 
 ### 5. Interpretation
 
@@ -187,6 +221,9 @@ counterexamples, and answer why the result matters. Do not narrate every mark.
 Link to the two to four Atlas entries that best support, challenge, or
 complicate the finding. Use one fresh sentence about why each scenario matters;
 do not copy the Atlas observation.
+
+A scenario image and theme label are not enough. Each door should reveal the
+specific result, contrast, rationale, or counterexample that earned its place.
 
 ### 7. Optional rationale material
 
@@ -206,6 +243,56 @@ reproducibility details in source affordances rather than the narrative.
 
 End with a related question, finding, or scenario. The link should advance the
 story rather than behave like a generic recommendation widget.
+
+Use one strong implication and, at most, one open question. A stack of
+rhetorical questions weakens the ending.
+
+## Visual and responsive system
+
+- Use the shared 1180-pixel site canvas for page-level headings, decks,
+  explanatory copy, and evidence modules. Let those elements wrap naturally
+  across the available canvas.
+- Do not apply one-off maximum widths, character limits, or artificial line
+  breaks to page-level headings or paragraphs. A constrained measure is
+  appropriate only inside cards or a deliberately designated long-form prose
+  column used consistently across the complete section.
+- Keep section edges and text columns aligned.
+- Use the established story-page type hierarchy: serif for editorial H1s,
+  H2s, decks, and narrative paragraphs; sans serif for navigation, controls,
+  chart labels and captions, compact source notes, and next links. Do not let a
+  finding-page wrapper silently turn its narrative prose into sans serif.
+- Let the evidence determine whether a section is one column, split, stacked,
+  dark, light, illustrated, or mostly typographic.
+- Keep charts visually related through typography, captions, labels, and focus
+  behavior without forcing them into one chart type.
+- Recompose dense charts for small screens. Do not simply shrink desktop marks,
+  scales, labels, or notes until they technically fit.
+- Keep essential labels and captions comfortably readable on mobile. Supporting
+  source notes may be quiet, but they must not become microscopic.
+- Use color to organize comparisons, never as the only way to understand them.
+- Give interactive dilemma labels consistent hover, keyboard-focus, and preview
+  behavior. Decorative scenario images do not need duplicate descriptions.
+- Use the established story-style next link on finding pages: red text on the
+  page background with a directional arrow. Do not wrap it in a filled closing
+  panel.
+
+## Finding-page copy check
+
+Before approval, read the page from the H1 to the next door and ask:
+
+1. Is the question answered on the first screen?
+2. Does every section make that answer clearer, stranger, more concrete, or
+   more consequential?
+3. Is any conclusion or headline number repeated in prose?
+4. Could a chart label, heading, or caption be understood more quickly in plain
+   language?
+5. Are contractions used wherever Lance would naturally use them?
+6. Does the copy contain machine-shaped `not X but Y` constructions, stacked
+   triplets, generic transitions, or multiple rhetorical questions?
+7. Are AI forecasts clearly separated from measured human behavior?
+8. Does the mobile page preserve meaning rather than merely preserve layout?
+9. Does the ending leave the reader with one memorable implication and a real
+   place to go next?
 
 ## Anti-repetition check
 
@@ -234,8 +321,9 @@ and delete or replace the others. In particular:
 - Do not use em dashes in public prose. Use a single ellipsis character when a
   pause or pivot earns one: no space before the ellipsis and exactly one space
   after it (`word… next`). Do not use three periods.
-- Use title case for major editorial H1 and H2 headings on the microsite. Keep
-  chart titles, labels, notes, and smaller utility headings in sentence case.
+- Use sentence case for public H1 and H2 headings throughout the study, except
+  for the separately approved home-page H1. Keep chart titles, labels, notes,
+  and smaller utility headings in sentence case as well.
 
 ## Prototype chart map
 
@@ -244,7 +332,7 @@ and delete or replace the others. In particular:
 | FIND-001 | Did twelve model conditions reach one answer? | Individual conditions were often categorical, but the panel split on 12 of 20 dilemmas. | Horizontal stacked bars showing the larger faction, smaller faction, and ties for every dilemma | `panel-dilemmas.csv` | Blue focal segment, orange comparison, neutral ties |
 | FIND-012 | Did option placement ever determine the answer? | One Llama condition followed option position perfectly across 600 responses: always the first option on two dilemmas and always the second on another. | Grouped bars showing Option A share when Option A appeared first versus second | `panel-cells.csv` | Blue and orange comparison roots with direct labels |
 
-## Checkpoint 5A gate
+## Individual finding-page gate
 
 Do not rewrite the remaining findings until the two prototypes demonstrate
 that:

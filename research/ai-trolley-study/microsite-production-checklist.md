@@ -2,11 +2,15 @@
 
 **Status:** Active working checklist
 **Created:** August 25, 2026
-**Last updated:** August 26, 2026
-**Current phase:** The home is an introduction plus section doorways; the first
-three narrative chapters are preserved as standalone feature stories; eleven
-of sixteen individual finding routes exist and require a dedicated visual and
-editorial redesign before the remaining five are built
+**Last updated:** August 27, 2026
+**Current phase:** The shared shell, home, findings index, first three feature
+stories, Dilemmas index and twenty locked dilemma pages, Frontier Four
+overview, and approved Claude Opus 5 profile are built locally. FIND-014 is the
+representative individual-finding page now under review. Ten other
+evidence-backed finding pages still need the approved page treatment and five
+findings remain inactive. Chapters four and five, the other three Frontier Four
+profiles, the full Methods and evidence surface, and final production
+validation remain.
 
 ## Purpose and authority
 
@@ -40,25 +44,28 @@ the twenty locked scenario pages.
 | Frozen model-response evidence and reconciled study storage | Complete | `data/`, `results/`, SQLite reconciliation, and frozen manifests | Numerical source of truth |
 | Validated quantitative analysis | Complete | `analysis/checkpoint-2-quantitative-analysis.md` and `analysis/generated/full-analysis-v1/` | Panel, forecast, reasoning, compute, stability, and configuration evidence |
 | Validated focused meta-analysis | Complete | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/generated/focused-meta-analysis-v1/` | Five-chapter story, model-group findings, forecast directions, and consensus contrasts |
-| Frontier Four baseline evidence | Complete; dedicated profile analysis pending | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/generated/full-analysis-v1/` | Verified four-model split, decisiveness, panel-agreement, forecast, pair-distance, and reasoning inputs for the Frontier Four section |
+| Frontier Four profile analysis | Complete and independently checked | `analysis/checkpoint-5a-evidence-navigation-map.md` and `analysis/generated/report-evidence-map-v1/` | Validated four-model split, fingerprints, forecasts, pair distances, scenario doors, and reasoning inputs for the four profiles |
 | Qualitative rationale analysis | Complete within its stated boundary | `analysis/checkpoint-3-rationale-analysis.md` | Makes disagreements legible without claiming hidden chain of thought or principle prevalence |
 | Twenty Scenario Atlas pages | Finalized, approved, and locked | `report/scenario-proof-*.html` | Complete dilemma-level prompts, images, choices, model results, AI-predicted human choices, reasoning notes, and rationale cards |
 | Scenario Atlas generator and validation | Complete | `scripts/build-report-foundation.ts` and `analysis/generated/scenario-atlas-v1*.json` | Deterministic source for the approved scenario pages |
-| Five-chapter report hierarchy | Selected | `analysis/checkpoint-4b-focused-meta-analysis.md` | Feature-story narrative arc; chapters one through three have standalone routes |
-| Sixteen validated findings | Selected and indexed | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Primary and narrower public stories |
-| Canonical “What We Found” working surface | Current planning surface | `report/findings-brief/artifact.json`, `index.html`, and `source-notes.md` | Hierarchy, findings index, and two chart prototypes; not final copy or final site design |
-| Public voice and finding-section standard | Established | `report-public-voice-and-finding-template.md` | OkTrends-inspired, evidence-backed public writing and anti-repetition rules |
+| Five-chapter report hierarchy | Selected and approved | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/checkpoint-5a-evidence-navigation-map.md` | Feature-story narrative arc; chapters one through three have standalone routes and chapters four and five remain to be built |
+| Sixteen validated findings | Selected and indexed; public pages incomplete | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Eleven evidence-backed routes exist, including one representative prototype; five remain inactive |
+| Canonical “What We Found” working surface | Reference planning surface | `report/findings-brief/artifact.json`, `index.html`, and `source-notes.md` | Preserves the earlier hierarchy and chart concepts; the local microsite is now the implementation surface |
+| Finding-page editorial and visual guide | Established and updated August 27 | `report-public-voice-and-finding-template.md` | Flexible evidence-led page system, public voice, chart language, responsive behavior, and anti-repetition rules |
 | Canonical introduction | Finalized and approved | `report/two-studies-preface/index.html` | Verbatim opening for the `/study` report; not an alternate or provisional intro |
 | Neal.fun 2022 and 2026 site-choice archives | Preserved and verified | `research/neal-fun-human-baseline/` | Pre-public-ChatGPT context and historical sensitivity evidence |
 | Neal.fun thematic codebook | Frozen version 1 | `analysis/neal-fun-thematic-codebook.md`, `.json`, and freeze record | Defines four themes and the seventeen-scenario archival evidence set |
 | Report production and validation workflow | Established | `report-production-plan.md` | Checkpoint 5 production and Checkpoint 6 validation gates |
 | Microsite public home and visual direction | Approved | `microsite-visual-brief.md` | Fixes `trolleygame.com/study` as the canonical home and a light editorial report with a dark Scenario Atlas |
+| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, three feature stories, Dilemmas, Frontier Four overview, Claude profile, and Methods overview are available for local review |
 
 ### Completed foundation checklist
 
 - [x] Preserve and reconcile the model-response evidence.
 - [x] Complete the broad quantitative analysis.
 - [x] Complete the focused model-group and forecast-direction analysis.
+- [x] Complete and independently check the dedicated Frontier Four profile
+  analysis.
 - [x] Complete the qualitative rationale review.
 - [x] Select the current five-chapter report hierarchy.
 - [x] Select and score the sixteen public findings.
@@ -122,23 +129,25 @@ editorial subset is chosen.
 **Purpose:** Give every chapter and public finding one appropriate evidence
 format without turning the report into a dashboard.
 
-- [ ] Hero: show that model conditions were decisive individually while the
+- [x] Show that model conditions were decisive individually while the
   twelve-model group divided across dilemmas.
 - [x] Prototype: compare models' own choices with AI-predicted human choices
   across the four robust moral directions.
-- [ ] Add the selective dilemma-level forecast-divergence visual.
+- [x] Add the selective dilemma-level forecast-divergence visual.
 - [x] Prototype: compare answer concentration across the frozen model groups.
-- [ ] Show the twenty U.S.–Chinese group-majority matches and their sensitivity.
-- [ ] Show the closest and farthest model relationships without implying that
+- [x] Show the twenty U.S.–Chinese group-majority matches and their sensitivity.
+- [x] Show the closest and farthest model relationships without implying that
   group labels determine morality.
-- [ ] Build the four-model U.S. frontier dilemma matrix.
+- [x] Build the four-model U.S. frontier dilemma matrix.
 - [ ] Show the reasoning changes and the many unchanged judgments together.
 - [ ] Show the option-position reversals and fresh-control reproducibility
   evidence.
 - [ ] Present the unanimous-but-different-moral-register scenarios as contrast
   cards rather than a composite score.
-- [ ] Use a Neal.fun comparison only when the frozen evidence materially
-  clarifies a Trolley finding; no Neal-specific visual quota exists.
+- [x] Build the first qualifying frozen Neal.fun comparison inside the
+  FIND-014 prototype.
+- [ ] Add further Neal.fun context only when the frozen evidence materially
+  clarifies another Trolley finding; no Neal-specific visual quota exists.
 - [x] Decide which narrower findings need a chart, a compact comparison card, a
   small table, or only a scenario link.
 - [x] Record every visual's source, denominator, supported claim, limitation,
@@ -178,9 +187,10 @@ the individual pages are written.
 - [x] Produce validated machine-readable profile summaries and a four-model
   chart contract before writing the public pages.
 
-**Gate:** The `/study/models` overview may show already validated baseline
-facts, but the four individual profile routes must not be published until this
-analysis is complete and independently checked.
+**Gate:** Complete. The analysis is independently checked and the approved
+Claude Opus 5 proof now provides the reusable public profile system. The other
+three profiles may be built from the validated summaries without new model
+calls.
 
 ### 2.5 Main-report rationale selection
 
@@ -223,8 +233,9 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Use a light, colourful editorial report mode and preserve the approved
   dark Scenario Atlas as the immersive dilemma mode, following
   `microsite-visual-brief.md`.
-- [ ] Establish shared navigation, typography, spacing, colors, focus states,
-  footer, and responsive breakpoints.
+- [x] Establish the shared navigation, typography, spacing, colors, focus
+  states, page-width system, and responsive baseline. Final cross-page and
+  device QA remains in Section 3.5.
 - [ ] Build the complete main report reading surface.
   - [x] Build chapters one through three with validated VIS-001 through VIS-005.
   - [x] Preserve chapters one through three as standalone feature-story routes
@@ -232,28 +243,36 @@ later seeks prevalence claims, which would require independent double-coding.
   - [ ] Build chapters four and five after review of the current reading arc.
 - [ ] Build the findings index and its destinations.
   - [x] Add the three feature stories above the sixteen-item findings index.
-  - [x] Create eleven evidence-backed individual finding routes and leave the
-    five unfinished entries inactive.
+  - [x] Create eleven evidence-backed individual finding routes and clearly
+    leave the five unfinished entries inactive.
   - [x] Build FIND-014, “What did AI assume about human nature?”, as the
     representative individual-page prototype with its own visual evidence,
     linked Atlas doors, reader questions, and frozen Neal.fun context.
   - [ ] Review and lock the FIND-014 prototype before applying the individual
     finding-page system to the other routes or completing the remaining five.
+  - [ ] Rebuild the other ten existing findings in the approved page system.
+  - [ ] Complete and activate the five unfinished finding pages.
 - [x] Build the Frontier Four overview skeleton at `/study/models` and connect
   it to the report navigation.
 - [x] Complete the dedicated Frontier Four analysis and replace the overview's
   analysis-status copy with the approved public interpretation.
 - [ ] Build the four individual model profiles from the validated profile
   summaries.
-  - [x] Build and validate Claude Opus 5 as the representative profile proof.
+  - [x] Build, review, refine, and approve Claude Opus 5 as the representative
+    profile proof and reusable template (`86a32aa`).
   - [ ] Clone the approved profile system for GPT-5.6 Sol, Gemini 3.1 Pro
-    Preview, and Grok 4.6 only after proof review.
+    Preview, and Grok 4.6 from the validated summaries.
 - [x] Build the Scenario Atlas image/title index.
 - [x] Integrate the twenty locked scenario pages without regenerating them.
-- [ ] Integrate only useful frozen Neal context inside relevant Trolley report
-  sections; do not create a Neal page or individual Neal scenario pages.
-- [ ] Build the methods and evidence surface.
+- [x] Integrate the first useful frozen Neal context inside the FIND-014
+  prototype without creating a separate Neal page.
+- [ ] Integrate any other useful frozen Neal context inside relevant Trolley
+  findings only; do not create a Neal page or individual Neal scenario pages.
+- [x] Build the four-part Methods overview shell.
+- [ ] Build the complete Methods and evidence surface.
 - [ ] Add curated downloadable aggregate tables where they improve trust.
+- [ ] Add share and download actions for important charts while preserving
+  their stable anchors and source links.
 - [ ] Connect all finding, scenario, methods, and next-story links.
 - [ ] Add page titles, descriptions, canonical URLs, Open Graph metadata, and
   social images.
@@ -264,16 +283,20 @@ later seeks prevalence claims, which would require independent double-coding.
   `report/two-studies-preface/index.html` as the canonical `/study` opening.
 - [ ] Write the executive summary as two to four answer-first statements.
 - [ ] Write the five main chapters around approved evidence and visuals.
+  - [x] Build chapter one, “How can twelve AIs be certain and still
+    disagree?”, with the model-by-dilemma division chart and linked examples.
   - [x] Build chapter two, “The humans the models imagined,” with the broad
     four-direction comparison and seven linked dilemma divergences.
   - [x] Build chapter three, “Model passport did not predict morality,” with
     the twenty U.S.–Chinese majority matches, group-concentration sensitivity,
     closest-pair counterexample, and Frontier Four door.
   - [ ] Build chapters four and five after editorial review.
-- [ ] Write the sixteen findings-index entries and their destinations.
-- [ ] Write the Frontier Four overview and four model profiles only after the
-  dedicated analysis checkpoint passes.
-- [ ] Add only concise frozen Neal context where it strengthens a Trolley
+- [x] Write and approve the sixteen scan-friendly findings-index entries.
+- [x] Write and approve the Frontier Four overview and Claude Opus 5 profile.
+- [ ] Write the GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok 4.6 profiles from
+  the validated analysis and approved Claude template.
+- [x] Add concise frozen Neal context to the FIND-014 prototype.
+- [ ] Add further frozen Neal context only where it strengthens a Trolley
   finding; no separate Neal sections are required.
 - [ ] Write concise transitions between findings, scenarios, and methods.
 - [ ] Keep routine methodology in source affordances or the methods surface,
@@ -283,6 +306,7 @@ later seeks prevalence claims, which would require independent double-coding.
 
 ### 3.4 Methods and evidence
 
+- [x] Build the reader-facing four-part Methods overview.
 - [ ] Explain the twelve fixed model/provider conditions in reader language.
 - [ ] Explain direct choices, AI-predicted human choices, added reasoning, and
   stated rationales as separate evidence layers.
@@ -397,13 +421,13 @@ visual             -> validated output -> source metadata
 
 - [ ] Approve the final one-sentence thesis.
 - [ ] Approve the executive-summary claims.
-- [ ] Approve the final five-chapter reading order.
+- [x] Approve the final five-chapter reading order and evidence-navigation map.
 - [ ] Approve the final hero visual.
-- [ ] Approve the dilemma-divergence inclusion rule and selected dilemmas.
+- [x] Approve the dilemma-divergence inclusion rule and selected dilemmas.
 - [ ] Approve the placement of any frozen Neal.fun context used in the Trolley
   narrative.
-- [ ] Approve which narrower findings receive dedicated sections or only index
-  entries.
+- [x] Give all sixteen findings stable individual destinations while allowing
+  the five feature chapters to synthesize related findings.
 - [ ] Approve the selected main-report rationale quotations.
 
 ### Information-architecture decisions
@@ -435,6 +459,20 @@ visual             -> validated output -> source metadata
 
 ## 6. Recommended working sequence
 
+### Current execution order
+
+1. Review and lock FIND-014 as the representative individual-finding page.
+2. Apply that system to the other ten existing findings and complete the five
+   inactive findings.
+3. Build GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok 4.6 from the approved
+   Claude profile template.
+4. Build chapters four and five, then complete the executive summary,
+   transitions, and anti-repetition pass.
+5. Expand the Methods overview into the complete evidence surface and curate
+   only the downloads that improve trust.
+6. Finish evidence integration, chart sharing, metadata, responsive and
+   accessibility QA, numerical validation, and publication review.
+
 ### Gate A — Preserve and map the evidence
 
 - [x] Freeze the Neal.fun archive and thematic context with no further research
@@ -445,15 +483,19 @@ visual             -> validated output -> source metadata
 
 ### Gate B — Approve the microsite plan
 
-- [ ] Approve the thesis, executive summary, chapter order, and evidence map.
+- [x] Approve the five-chapter order and evidence-navigation map.
+- [ ] Approve the final public thesis and executive-summary wording.
 - [x] Approve the canonical public home and high-level visual direction.
 - [x] Approve the supporting route structure, existing repository/Vercel
   project, and isolated microsite branch/worktree release lane.
-- [ ] Approve the detailed production design after the representative proof.
+- [x] Approve the shared shell, feature-story treatment, Frontier Four
+  overview, and Claude profile proof.
+- [ ] Review and approve FIND-014 as the representative individual-finding
+  proof.
 
 ### Gate C — Build and connect
 
-- [ ] Build the shared microsite shell.
+- [x] Build the shared microsite shell and primary navigation baseline.
 - [ ] Integrate the main report, findings index, Scenario Atlas, any useful
   frozen Neal context, Frontier Four overview and profiles, and methods/evidence
   surface.
@@ -540,3 +582,17 @@ experiments in their own authoritative artifacts.
   and connected FIND-002, FIND-014, FIND-015, and FIND-009 to the new report
   anchors. No model calls, spend, locked-Atlas changes, push, deployment, or
   publication occurred.
+- **August 27, 2026:** Reconciled the checklist with the current local
+  microsite. The home, findings index, three feature stories, Dilemmas index and
+  twenty locked pages, Frontier Four overview, and shared design system are in
+  place. Eleven findings have evidence-backed routes; FIND-014 is the
+  representative individual-page proof under review, ten existing findings
+  still require that approved treatment, and five findings remain inactive.
+  Claude Opus 5 is reviewed and approved as the reusable Frontier profile
+  template in local commit `86a32aa`; GPT-5.6 Sol, Gemini 3.1 Pro Preview, and
+  Grok 4.6 remain. The Methods page is still only a four-part overview, and
+  chapters four and five remain unbuilt. The broad analysis and dedicated
+  Frontier Four profile analysis are complete; remaining analysis is bounded
+  to publication-number verification, rationale selection, and final
+  claim/chart validation. No push, deployment, publication, model calls, or
+  changes to the twenty locked dilemma pages occurred.
