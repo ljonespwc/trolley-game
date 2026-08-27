@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { getForecastDivergenceDilemmas, getMoralDirectionComparisons } from "@/lib/study-source";
 
+import { ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
 import { ForecastDivergenceChart, MoralDirectionChart } from "../../_components/study-charts";
 import styles from "../../study.module.css";
 
@@ -38,7 +39,7 @@ export default function HumansTheModelsImaginedStory() {
         <div className={styles.chapterBridge}>
           <h2>The models saved strangers. They expected humans to save a friend.</h2>
           <p>
-            On <Link href="/study/atlas/your-friend-or-five-strangers" target="_blank" rel="noopener noreferrer">Your Friend or Five Strangers</Link>, ten models most often saved the five strangers. Ten predicted that humans would save their friend. Eight models saved the five strangers themselves but predicted humans would save their friend.
+            On <ScenarioPreviewLinkBySlug slug="your-friend-or-five-strangers">Your Friend or Five Strangers</ScenarioPreviewLinkBySlug>, ten models most often saved the five strangers. Ten predicted that humans would save their friend. Eight models saved the five strangers themselves but predicted humans would save their friend.
           </p>
         </div>
 

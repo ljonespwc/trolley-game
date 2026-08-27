@@ -7,6 +7,7 @@ import type {
 } from "@/lib/study-source";
 
 import styles from "../study.module.css";
+import { ChartCaption } from "./chart-caption";
 import { ScenarioPreviewLink } from "./scenario-preview-link";
 
 function percent(value: number): string {
@@ -85,9 +86,9 @@ export function MoralDirectionChart({
         })}
       </div>
 
-      <figcaption id="moral-directions-note">
+      <ChartCaption id="moral-directions-note">
         Human forecasts are AI predictions, not measured human choices.
-      </figcaption>
+      </ChartCaption>
     </figure>
   );
 }
@@ -163,9 +164,9 @@ export function ForecastDivergenceChart({
         ))}
       </div>
 
-      <figcaption id="forecast-divergence-note">
+      <ChartCaption id="forecast-divergence-note">
         Per dilemma: up to 200 choices and about 25 human forecasts per model.
-      </figcaption>
+      </ChartCaption>
     </figure>
   );
 }
@@ -232,9 +233,9 @@ export function RegionalDirectionChart({
         })}
       </div>
 
-      <figcaption id="regional-direction-note">
+      <ChartCaption id="regional-direction-note" tone="dark">
         Bars compare support for the shared majority choice. Values are percentage-point gaps.
-      </figcaption>
+      </ChartCaption>
     </figure>
   );
 }
@@ -290,9 +291,9 @@ export function GroupConcentrationChart({
         ))}
       </div>
 
-      <figcaption id="answer-concentration-note">
+      <ChartCaption id="answer-concentration-note">
         The scale starts at 75% to make the differences visible. A 100% score means every response favored the same option. This measures how decisive the answers were, not whether they were right.
-      </figcaption>
+      </ChartCaption>
     </figure>
   );
 }
@@ -378,9 +379,9 @@ export function FrontierChoiceMatrix({ study }: Readonly<{ study: FrontierFourSt
         ))}
       </div>
 
-      <figcaption id="frontier-matrix-note">
+      <ChartCaption id="frontier-matrix-note" tone="dark">
         Each cell summarizes up to 200 fresh responses from that model. Hover over a number to preview the dilemma and its choices.
-      </figcaption>
+      </ChartCaption>
     </figure>
   );
 }

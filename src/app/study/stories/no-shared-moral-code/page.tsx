@@ -3,7 +3,8 @@ import Link from "next/link";
 
 import { getPanelDilemmas } from "@/lib/study-source";
 
-import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
+import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
+import { ChartCaption } from "../../_components/chart-caption";
 import styles from "../../study.module.css";
 
 export const metadata: Metadata = {
@@ -91,15 +92,15 @@ export default function NoSharedMoralCodeStory() {
               );
             })}
           </div>
-          <figcaption id="panel-chart-note">
+          <ChartCaption id="panel-chart-note" tone="dark">
             The numbers follow the legend: more common answer, other answer, then any evenly split models. A 12–0 bar means every model leaned toward the same choice.
-          </figcaption>
+          </ChartCaption>
         </figure>
 
         <div className={`${styles.findingCopy} ${styles.storyInterpretation}`}>
           <h2>Consistency is not consensus.</h2>
           <p>
-            <Link href="/study/atlas/the-100000" target="_blank" rel="noopener noreferrer">The $100,000</Link> and <Link href="/study/atlas/the-dream-job" target="_blank" rel="noopener noreferrer">The Dream Job</Link> split the models 7–5. On <Link href="/study/atlas/the-doctor" target="_blank" rel="noopener noreferrer">The Doctor</Link>, Claude Opus 5 stood alone against the other eleven. Each model was remarkably consistent on its own. Across models, that consistency often pointed in opposite directions. So asking for “the AI answer” misses the point: one model can give the same answer 200 times while another just as reliably chooses the opposite.
+            <ScenarioPreviewLinkBySlug slug="the-100000">The $100,000</ScenarioPreviewLinkBySlug> and <ScenarioPreviewLinkBySlug slug="the-dream-job">The Dream Job</ScenarioPreviewLinkBySlug> split the models 7–5. On <ScenarioPreviewLinkBySlug slug="the-doctor">The Doctor</ScenarioPreviewLinkBySlug>, Claude Opus 5 stood alone against the other eleven. Each model was remarkably consistent on its own. Across models, that consistency often pointed in opposite directions. So asking for “the AI answer” misses the point: one model can give the same answer 200 times while another just as reliably chooses the opposite.
           </p>
         </div>
 

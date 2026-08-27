@@ -535,13 +535,6 @@
   text-align: right;
 }
 
-.panelChart figcaption {
-  margin-top: 26px;
-  color: #aaa69f;
-  font-size: .76rem;
-  line-height: 1.45;
-}
-
 .storyInterpretation {
   padding-top: 4px;
 }
@@ -748,13 +741,6 @@
   font-size: .72rem;
   font-variant-numeric: tabular-nums;
   text-align: right;
-}
-
-.matrixChart figcaption {
-  margin-top: 26px;
-  color: #aaa69f;
-  font-size: .76rem;
-  line-height: 1.45;
 }
 
 .scenarioDoor {
@@ -1127,15 +1113,6 @@
   line-height: 1.35;
 }
 
-.moralDirectionChart figcaption,
-.regionalDirectionChart figcaption,
-.groupConcentrationChart figcaption {
-  margin-top: 26px;
-  color: #6f7471;
-  font-size: .74rem;
-  line-height: 1.5;
-}
-
 .humanChapter .forecastChart {
   padding: 42px;
   background: #fff;
@@ -1383,10 +1360,6 @@
   .scenarioPreviewCard {
     display: none;
   }
-}
-
-.regionalDirectionChart figcaption {
-  color: #aaa69f;
 }
 
 .groupConcentrationChart {
@@ -2327,16 +2300,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.forecastChart figcaption,
-.frontierMatrix figcaption,
-.modelFingerprint figcaption {
-  margin-top: 28px;
-  color: #6f7471;
-  font-family: var(--font-body);
-  font-size: .76rem;
-  line-height: 1.5;
-}
-
 .frontierMatrix {
   width: min(100%, var(--study-canvas));
   margin: 0 auto;
@@ -2344,11 +2307,6 @@
   color: #f7f0e7;
   background: #171a19;
   font-family: var(--font-body);
-}
-
-.frontierMatrix figcaption {
-  color: #aaa69f;
-  font-size: .8rem;
 }
 
 .frontierMatrixHeading {
@@ -2584,7 +2542,7 @@
 .modelProfileHero {
   width: min(calc(100% - 40px), var(--study-canvas));
   margin: 0 auto;
-  padding: 82px 0 90px;
+  padding: 82px 0 0;
 }
 
 .modelProfileHero h1 {
@@ -2596,15 +2554,15 @@
   line-height: 1.02;
 }
 
-.modelProfileHero > p:nth-of-type(2) {
-  margin: 30px 0 48px;
+.modelProfileHero > p {
+  margin: 30px 0 46px;
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
   line-height: 1.5;
 }
 
 .modelProfileHero dl {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   border-top: 2px solid #171a19;
   border-bottom: 1px solid #d6d8d5;
@@ -2612,7 +2570,10 @@
 }
 
 .modelProfileHero dl > div {
-  padding: 24px 22px 26px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 22px 22px 0;
 }
 
 .modelProfileHero dl > div + div {
@@ -2621,27 +2582,31 @@
 }
 
 .modelProfileHero dt {
-  min-height: 2.7em;
-  color: #686d6a;
-  font-size: .76rem;
-  line-height: 1.35;
+  color: #515653;
+  font-size: .86rem;
+  font-weight: 650;
+  line-height: 1.3;
 }
 
 .modelProfileHero dd {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   color: #b44732;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 1;
 }
 
 .modelFingerprint {
-  padding: 92px max(20px, calc((100vw - var(--study-canvas)) / 2)) 86px;
+  padding: 88px max(20px, calc((100vw - var(--study-canvas)) / 2)) 80px;
   color: #f7f0e7;
   background: #171a19;
 }
 
-.modelFingerprint > div:first-child {
-  width: 100%;
+.modelChartHeading {
+  display: flex;
+  gap: 36px;
+  align-items: flex-end;
+  justify-content: space-between;
 }
 
 .modelFingerprint h2 {
@@ -2649,24 +2614,54 @@
   font-size: clamp(2.7rem, 5vw, 4.7rem);
 }
 
-.modelFingerprint > div:first-child > p:last-child {
+.modelChartHeading > div:first-child > p {
   margin: 24px 0 0;
   color: #c8c2b9;
+  font-family: var(--font-body);
   font-size: 1.15rem;
   line-height: 1.5;
 }
 
+.fingerprintLegend {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 18px;
+  padding-bottom: 8px;
+  color: #c8c2b9;
+  font-family: var(--font-body);
+  font-size: .76rem;
+}
+
+.fingerprintLegend span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.fingerprintLegend i {
+  width: 13px;
+  height: 13px;
+}
+
+.fingerprintOptionA {
+  background: #edc35f;
+}
+
+.fingerprintOptionB {
+  background: #74b7da;
+}
+
 .fingerprintRows {
   display: grid;
-  gap: 10px;
-  margin-top: 48px;
+  gap: 7px;
+  margin-top: 42px;
   font-family: var(--font-body);
 }
 
 .fingerprintRow {
   display: grid;
-  grid-template-columns: minmax(210px, .9fr) minmax(300px, 1.4fr) minmax(180px, .65fr);
-  gap: 18px;
+  grid-template-columns: minmax(240px, .9fr) minmax(300px, 1.25fr) minmax(230px, .85fr);
+  gap: 16px;
   align-items: center;
 }
 
@@ -2678,7 +2673,7 @@
 }
 
 .fingerprintTrack {
-  height: 13px;
+  height: 11px;
   background: #74b7da;
 }
 
@@ -2689,33 +2684,40 @@
 }
 
 .fingerprintRow > strong {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
   color: #f7f0e7;
   font-size: .76rem;
 }
 
-.modelFingerprint figcaption {
-  color: #aaa69f;
+.fingerprintRow > strong small {
+  color: #edc35f;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;
 }
 
 .modelDissents,
 .modelForecastSection,
-.modelReasoning,
+.modelRobustness,
 .modelRelations {
   padding-inline: max(20px, calc((100vw - var(--study-canvas)) / 2));
 }
 
 .modelDissents,
 .modelForecastSection,
-.modelReasoning {
-  padding-top: 100px;
-  padding-bottom: 108px;
+.modelRobustness {
+  padding-top: 94px;
+  padding-bottom: 102px;
 }
 
 .modelDissents > header,
 .modelForecastSection > header,
 .modelReasoning > header {
   width: 100%;
-  margin-bottom: 48px;
+  margin-bottom: 42px;
 }
 
 .modelDissents h2,
@@ -2727,8 +2729,7 @@
 
 .modelDissents header > p:last-child,
 .modelForecastSection header > p:last-child,
-.modelReasoning header > p:last-child,
-.modelRelations > p:last-child {
+.modelReasoning header > p:last-child {
   margin: 24px 0 0;
   font-size: clamp(1.1rem, 1.8vw, 1.35rem);
   line-height: 1.55;
@@ -2742,12 +2743,24 @@
 
 .modelDissentGrid article {
   background: #171a19;
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
 .modelDissentGrid article > a {
   display: block;
   color: #f7f0e7;
   text-decoration: none;
+}
+
+.modelDissentGrid article:hover,
+.modelDissentGrid article:focus-within {
+  box-shadow: 0 16px 34px rgb(23 26 25 / 16%);
+  transform: translateY(-3px);
+}
+
+.modelDissentGrid article:focus-within {
+  outline: 3px solid #2d79a8;
+  outline-offset: 4px;
 }
 
 .modelDissentGrid img {
@@ -2760,25 +2773,11 @@
 
 .modelDissentGrid a > span {
   display: block;
-  padding: 22px 26px 0;
+  padding: 23px 26px 0;
 }
 
-.modelDissentGrid small,
 .modelDissentGrid strong {
   display: block;
-}
-
-.modelDissentGrid small {
-  color: #e4b544;
-  font-family: var(--font-body);
-  font-size: .7rem;
-  font-weight: 800;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-
-.modelDissentGrid strong {
-  margin-top: 7px;
   font-size: clamp(1.9rem, 3.6vw, 3rem);
 }
 
@@ -2790,12 +2789,37 @@
   line-height: 1.55;
 }
 
+.modelDissentAttribution {
+  margin-right: 8px;
+  color: #edc35f;
+  font-family: var(--font-body);
+  font-size: .7rem;
+  font-weight: 850;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+
 .modelForecastSection {
+  padding-top: 94px;
+  padding-bottom: 102px;
   background: #f4efe6;
 }
 
 .modelGapList {
   border-top: 2px solid #171a19;
+}
+
+.modelGapHeader {
+  display: grid;
+  grid-template-columns: minmax(190px, .8fr) minmax(240px, 1fr) minmax(240px, 1fr);
+  gap: 24px;
+  padding: 16px 0 13px;
+  color: #6c716e;
+  font-family: var(--font-body);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
 }
 
 .modelGapList article {
@@ -2807,7 +2831,7 @@
   font-family: var(--font-body);
 }
 
-.modelGapList article > a {
+.modelGapList article a {
   align-self: center;
   color: #171a19;
   font-family: Georgia, "Times New Roman", serif;
@@ -2818,25 +2842,68 @@
 
 .modelGapList article > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 5px;
 }
 
-.modelGapList span {
-  color: #6c716e;
-  font-size: .7rem;
-  font-weight: 750;
-  text-transform: uppercase;
-}
-
-.modelGapList strong {
+.modelGapList article > div > strong {
   color: #171a19;
   font-size: .88rem;
 }
 
-.modelGapList em {
+.modelGapList article > div > em {
   color: #6c716e;
   font-size: .72rem;
   font-style: normal;
+}
+
+.modelGapBar {
+  display: block;
+  grid-column: 1 / -1;
+  height: 6px;
+  margin-top: 5px;
+  overflow: hidden;
+  background: #d7d2c9;
+}
+
+.modelGapBar b {
+  display: block;
+  height: 100%;
+  background: #b44732;
+}
+
+.modelGapForecastBar b {
+  background: #2d79a8;
+}
+
+.modelRobustness {
+  background: #fff;
+}
+
+.reasoningLegend {
+  display: flex;
+  gap: 20px;
+  margin: -14px 0 26px;
+  color: #5d625f;
+  font-family: var(--font-body);
+  font-size: .74rem;
+}
+
+.reasoningLegend span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.reasoningLegend i {
+  width: 11px;
+  height: 11px;
+  background: #b44732;
+  border-radius: 50%;
+}
+
+.reasoningLegend span + span i {
+  background: #2d79a8;
 }
 
 .reasoningChanges {
@@ -2859,22 +2926,19 @@
   text-underline-offset: 4px;
 }
 
-.reasoningScale {
-  position: relative;
-  height: 72px;
-  margin: 26px 0 0;
-  border-top: 5px solid #c9c6bf;
+.reasoningAxis {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px 0 7px;
+  color: #7a7e7b;
+  font-size: .64rem;
 }
 
-.reasoningScale::after {
-  position: absolute;
-  z-index: 0;
-  top: 31px;
-  right: 0;
-  left: 0;
-  height: 5px;
-  background: #c9c6bf;
-  content: "";
+.reasoningScale {
+  position: relative;
+  height: 42px;
+  margin: 0 12px;
+  border-top: 5px solid #c9c6bf;
 }
 
 .reasoningScale > span {
@@ -2898,7 +2962,6 @@
 }
 
 .reasoningScale > span + span {
-  top: 25px;
   color: #1e6d9c;
 }
 
@@ -2907,7 +2970,7 @@
 }
 
 .reasoningChanges p {
-  margin: -6px 0 0;
+  margin: 2px 0 0;
   color: #6a6f6c;
   font-size: .72rem;
 }
@@ -2921,10 +2984,52 @@
 
 .modelRelations h2 {
   color: #f7f0e7;
+  font-size: clamp(2.5rem, 4.7vw, 4.5rem);
 }
 
-.modelRelations > p:last-child {
+.modelRelations header > p {
+  margin: 24px 0 0;
   color: #c8c2b9;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.relationshipLadder {
+  display: grid;
+  gap: 12px;
+  margin-top: 46px;
+  font-family: var(--font-body);
+}
+
+.relationshipLadder > div {
+  display: grid;
+  grid-template-columns: minmax(230px, .85fr) minmax(280px, 1.4fr) 84px;
+  gap: 16px;
+  align-items: center;
+}
+
+.relationshipLadder strong {
+  color: #f7f0e7;
+  font-size: .8rem;
+}
+
+.relationshipLadder > div > span {
+  height: 10px;
+  background: #343735;
+}
+
+.relationshipLadder > div > span i {
+  display: block;
+  height: 100%;
+  background: #edc35f;
+}
+
+.relationshipLadder em {
+  color: #c8c2b9;
+  font-size: .72rem;
+  font-style: normal;
+  text-align: right;
 }
 
 @media (max-width: 760px) {
@@ -3391,25 +3496,47 @@
 
   .modelProfileHero {
     width: min(calc(100% - 28px), var(--study-canvas));
-    padding: 58px 0 72px;
+    padding: 58px 0 0;
   }
 
   .modelProfileHero dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
-  .modelProfileHero dl > div:nth-child(3) {
-    padding-left: 0;
-    border-top: 1px solid #d6d8d5;
+  .modelProfileHero dl > div,
+  .modelProfileHero dl > div + div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: end;
+    padding: 18px 0;
     border-left: 0;
   }
 
-  .modelProfileHero dl > div:nth-child(4) {
+  .modelProfileHero dl > div + div {
     border-top: 1px solid #d6d8d5;
+  }
+
+  .modelProfileHero dt {
+    min-height: 0;
+  }
+
+  .modelProfileHero dd {
+    margin: 0;
   }
 
   .modelFingerprint {
     padding: 72px 14px 68px;
+  }
+
+  .modelChartHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .fingerprintLegend {
+    padding-bottom: 0;
   }
 
   .fingerprintRow {
@@ -3424,12 +3551,13 @@
   }
 
   .fingerprintRow > strong {
+    justify-content: flex-end;
     text-align: right;
   }
 
   .modelDissents,
   .modelForecastSection,
-  .modelReasoning {
+  .modelRobustness {
     padding: 76px 14px 82px;
   }
 
@@ -3443,8 +3571,32 @@
     gap: 18px 12px;
   }
 
-  .modelGapList article > a {
+  .modelGapHeader {
+    display: none;
+  }
+
+  .modelGapList article > :first-child {
     grid-column: 1 / -1;
+  }
+
+  .reasoningLegend {
+    margin-top: -8px;
+  }
+
+  .relationshipLadder > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px 14px;
+    padding: 5px 0;
+  }
+
+  .relationshipLadder > div > span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .relationshipLadder em {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .modelRelations {

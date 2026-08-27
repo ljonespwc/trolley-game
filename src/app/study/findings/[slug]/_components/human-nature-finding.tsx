@@ -8,6 +8,7 @@ import type {
   ScenarioAtlas,
 } from "@/lib/study-source";
 
+import { ChartCaption } from "../../../_components/chart-caption";
 import styles from "./human-nature-finding.module.css";
 
 type HumanNatureFindingProps = {
@@ -150,9 +151,9 @@ export function HumanNatureFinding({
               })}
             </div>
 
-            <figcaption>
+            <ChartCaption tone="dark" separated>
               Every gap points the same way even after removing any one model or any one coded dilemma. The blue marks are forecasts about humans, not measured human choices.
-            </figcaption>
+            </ChartCaption>
           </figure>
         </section>
 

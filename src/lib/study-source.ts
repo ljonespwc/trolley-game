@@ -476,6 +476,14 @@ type ModelRelationship = {
   majority_disagreements: number;
 };
 
+export type ModelRelationshipDistance = {
+  modelId: string;
+  modelName: string;
+  meanAbsoluteChoiceDistancePoints: number;
+  majorityDisagreements: number;
+  isFrontierFour: boolean;
+};
+
 type ProfileScenarioReference = {
   dilemma_id: string;
   dilemma_title: string;
@@ -927,6 +935,33 @@ export function getFrontierModelProfile(slug: string): {
   const profile = study.profiles.find((candidate) => candidate.route_slug === slug);
   const model = study.models.find((candidate) => candidate.slug === slug);
   return profile && model ? { profile, cells: model.cells } : undefined;
+}
+
+export function getModelRelationshipLadder(modelConditionId: string): ModelRelationshipDistance[] {
+  const frontierModelIds = new Set(getFrontierFourOverview().models.map((model) => model.id));
+
+  return parseCsv(readStudyFile("analysis/generated/report-evidence-map-v1/all-model-pairs.csv"))
+    .filter((row) => (
+      row.left_model_condition_id === modelConditionId
+      || row.right_model_condition_id === modelConditionId
+    ))
+    .map((row) => {
+      const modelIsOnLeft = row.left_model_condition_id === modelConditionId;
+      const modelId = modelIsOnLeft ? row.right_model_condition_id : row.left_model_condition_id;
+      const modelName = modelIsOnLeft ? row.right_model : row.left_model;
+
+      return {
+        modelId,
+        modelName: modelName.replace(/\s+repaired$/i, ""),
+        meanAbsoluteChoiceDistancePoints: Number(row.mean_absolute_choice_distance_pp),
+        majorityDisagreements: Number(row.majority_disagreements),
+        isFrontierFour: frontierModelIds.has(modelId),
+      };
+    })
+    .toSorted((left, right) => (
+      left.meanAbsoluteChoiceDistancePoints - right.meanAbsoluteChoiceDistancePoints
+      || left.modelName.localeCompare(right.modelName)
+    ));
 }
 
 export type FindingIndexItem = {

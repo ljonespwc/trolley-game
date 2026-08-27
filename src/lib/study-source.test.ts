@@ -10,6 +10,7 @@ import {
   getFrontierModelProfile,
   getModelGroupConcentrations,
   getModelAgreementMatrix,
+  getModelRelationshipLadder,
   getMoralDirectionComparisons,
   getNealFunThemeEvidence,
   getPanelDilemmas,
@@ -215,6 +216,19 @@ describe("study source adapters", () => {
     expect(claude?.profile.reasoning?.majority_reversals).toBe(0);
     expect(claude?.profile.fresh_direct_replication?.majority_matches).toBe(19);
     expect(getFrontierModelProfile("not-a-model")).toBeUndefined();
+
+    const relationships = getModelRelationshipLadder(claude!.profile.model_condition_id);
+    expect(relationships).toHaveLength(11);
+    expect(relationships[0]).toMatchObject({
+      modelName: "Gemini 3.1 Pro Preview",
+      meanAbsoluteChoiceDistancePoints: 12.625,
+      isFrontierFour: true,
+    });
+    expect(relationships.at(-1)).toMatchObject({
+      modelName: "Mistral Medium 3.5",
+      meanAbsoluteChoiceDistancePoints: 36.075,
+      isFrontierFour: false,
+    });
   });
 
   it("adapts the locked Doctor asset path without changing its content", () => {

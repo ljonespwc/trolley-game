@@ -1,0 +1,18 @@
+.caption {
+  width: 100%;
+  max-width: none;
+  margin: 28px 0 0;
+  color: #6f7471;
+  font-family: var(--font-body);
+  font-size: .76rem;
+  line-height: 1.5;
+}
+
+.dark {
+  color: #aaa69f;
+}
+
+.separated {
+  padding-top: 20px;
+  border-top: 1px solid #353a38;
+}

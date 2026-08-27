@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import type { ScenarioPreview } from "@/lib/study-source";
+import { getScenarioAtlas, type ScenarioPreview } from "@/lib/study-source";
 
 import styles from "../study.module.css";
 
@@ -53,5 +53,31 @@ export function ScenarioPreviewLink({
         </span>
       </span>
     </span>
+  );
+}
+
+export function ScenarioPreviewLinkBySlug({
+  slug,
+  children,
+  className,
+  ariaLabel,
+}: Readonly<{
+  slug: string;
+  children: ReactNode;
+  className?: string;
+  ariaLabel?: string;
+}>) {
+  const scenario = getScenarioAtlas(slug);
+  if (!scenario) throw new Error(`Missing dilemma preview for ${slug}.`);
+
+  return (
+    <ScenarioPreviewLink
+      scenario={scenario}
+      href={`/study/atlas/${slug}`}
+      className={className}
+      ariaLabel={ariaLabel}
+    >
+      {children}
+    </ScenarioPreviewLink>
   );
 }
