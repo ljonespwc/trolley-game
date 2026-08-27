@@ -30,10 +30,10 @@ be regenerated or restyled as part of this work.
 
 | Page family | Finished | Remaining | What “remaining” means |
 | --- | ---: | ---: | --- |
-| Frontier Four profiles | 1 | 3 | Claude is approved; GPT-5.6 Sol, Gemini, and Grok need complete profiles |
+| Frontier Four profiles | 4 | 0 | All four profiles are built, linked from the catalog, and approved |
 | Feature stories | 3 | 2 | Chapters four and five need standalone public stories |
 | Individual findings | 1 | 15 | Ten routes have generic evidence shells and need rebuilding; five routes are inactive and need creating |
-| **Total substantive pages** | **5** | **20** | Methods drill-down pages are tracked separately because their final shape follows the public evidence surfaces |
+| **Total substantive pages** | **8** | **17** | Methods drill-down pages are tracked separately because their final shape follows the public evidence surfaces |
 
 ## Page roles that must remain distinct
 
@@ -67,6 +67,9 @@ charts, downloads, and source affordances instead of anticipating them.
 The Claude profile already supplies the reusable profile component and the
 approved type, chart-caption, scenario-preview, and responsive systems. These
 three pages have frozen summaries and do not depend on unfinished findings.
+
+**Current status:** All four profiles are built, linked from the catalog, and
+approved. Wave 1 is complete.
 
 | Order | Route | Central profile story | Required evidence | Special treatment | Gate |
 | ---: | --- | --- | --- | --- | --- |

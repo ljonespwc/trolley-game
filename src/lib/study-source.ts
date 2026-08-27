@@ -468,6 +468,9 @@ export type FrontierScenarioCell = {
   ownForecastOppositeMajority: boolean;
   differsFromFullPanel: boolean;
   uniqueFrontierDissent: boolean;
+  canonicalOrderOptionAPercent: number;
+  reversedOrderOptionAPercent: number;
+  absoluteOrderEffectPoints: number;
 };
 
 type ModelRelationship = {
@@ -900,6 +903,9 @@ export function getFrontierFourStudy(): FrontierFourStudy {
     ownForecastOppositeMajority: row.own_forecast_opposite_majority === "true",
     differsFromFullPanel: row.differs_from_full_panel === "true",
     uniqueFrontierDissent: row.unique_frontier_dissent === "true",
+    canonicalOrderOptionAPercent: Number(row.canonical_order_option_a_percent),
+    reversedOrderOptionAPercent: Number(row.reversed_order_option_a_percent),
+    absoluteOrderEffectPoints: Number(row.absolute_order_effect_pp),
   }));
   const profiles = JSON.parse(
     readStudyFile("analysis/generated/report-evidence-map-v1/frontier-four-profiles.json"),

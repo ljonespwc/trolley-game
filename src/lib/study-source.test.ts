@@ -195,9 +195,12 @@ describe("study source adapters", () => {
     expect(comparisons.every((comparison) => comparison.preview.choices.length === 2)).toBe(true);
   });
 
-  it("loads the complete Frontier Four evidence map and Claude profile", () => {
+  it("loads the complete Frontier Four evidence map and built profile evidence", () => {
     const study = getFrontierFourStudy();
     const claude = getFrontierModelProfile("claude-opus-5");
+    const gpt = getFrontierModelProfile("gpt-5-6-sol");
+    const gemini = getFrontierModelProfile("gemini-3-1-pro-preview");
+    const grok = getFrontierModelProfile("grok-4-6");
 
     expect(study.dilemmas).toHaveLength(20);
     expect(study.dilemmas.filter((dilemma) => dilemma.frontierSplit)).toHaveLength(7);
@@ -215,6 +218,21 @@ describe("study source adapters", () => {
       .toEqual(["The Doctor", "The Lifeboat"]);
     expect(claude?.profile.reasoning?.majority_reversals).toBe(0);
     expect(claude?.profile.fresh_direct_replication?.majority_matches).toBe(19);
+    expect(gpt?.profile.exact_unanimous_cells).toBe(16);
+    expect(gpt?.profile.differs_from_full_panel_cells).toBe(1);
+    expect(gpt?.profile.unique_frontier_dissents).toHaveLength(0);
+    expect(gpt?.profile.reasoning?.majority_reversals).toBe(1);
+    expect(gpt?.profile.fresh_direct_replication?.majority_matches).toBe(20);
+    expect(gemini?.profile.option_position_majority_reversals).toBe(2);
+    expect(gemini?.cells.find((cell) => cell.dilemmaTitle === "The $100,000"))
+      .toMatchObject({
+        canonicalOrderOptionAPercent: 38,
+        reversedOrderOptionAPercent: 88,
+        absoluteOrderEffectPoints: 50,
+      });
+    expect(grok?.profile.own_forecast_opposite_majority_cells).toBe(10);
+    expect(grok?.profile.unique_frontier_dissents.map((dilemma) => dilemma.dilemma_title))
+      .toEqual(["The House", "The Layoff"]);
     expect(getFrontierModelProfile("not-a-model")).toBeUndefined();
 
     const relationships = getModelRelationshipLadder(claude!.profile.model_condition_id);

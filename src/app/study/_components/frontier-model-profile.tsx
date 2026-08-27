@@ -14,6 +14,7 @@ import styles from "../study.module.css";
 type ProfileMetricKey =
   | "exactChoices"
   | "fullPanelAgreement"
+  | "optionOrderReversals"
   | "oppositeHumanForecasts"
   | "soloFrontierDissents";
 
@@ -43,6 +44,11 @@ export type FrontierModelProfileStory = {
     heading: string;
     deck: string;
   };
+  optionOrder?: {
+    heading: string;
+    deck: string;
+    dilemmaIds: string[];
+  };
   relationships: {
     heading: string;
   };
@@ -61,6 +67,8 @@ function metricValue(
       return `${profile.exact_unanimous_cells} of 20`;
     case "fullPanelAgreement":
       return `${20 - profile.differs_from_full_panel_cells} of 20`;
+    case "optionOrderReversals":
+      return `${profile.option_position_majority_reversals} of 20`;
     case "oppositeHumanForecasts":
       return `${profile.own_forecast_opposite_majority_cells} of 20`;
     case "soloFrontierDissents":
@@ -77,6 +85,12 @@ function choiceForShare(
   }
 
   return { label: choices[1].name, support: 100 - optionAPercent };
+}
+
+function reasoningMarkerClass(value: number): string | undefined {
+  if (value < 8) return styles.reasoningMarkerStart;
+  if (value > 92) return styles.reasoningMarkerEnd;
+  return undefined;
 }
 
 export function FrontierModelProfilePage({
@@ -105,6 +119,14 @@ export function FrontierModelProfilePage({
     }
     return { gap, cell, scenario };
   });
+  const optionOrderCells = story.optionOrder?.dilemmaIds.map((dilemmaId) => {
+    const cell = cellById.get(dilemmaId);
+    const scenario = scenarioById.get(dilemmaId);
+    if (!cell || !scenario) {
+      throw new Error(`Missing option-order evidence for ${dilemmaId} on ${profile.reader_name}.`);
+    }
+    return { cell, scenario };
+  }) ?? [];
   return (
     <main id="study-content" className={styles.modelProfilePage}>
       <header className={styles.modelProfileHero}>
@@ -268,8 +290,18 @@ export function FrontierModelProfilePage({
                       role="img"
                       aria-label={`Without added reasoning: ${percent(change.direct_option_a_percent)} chose ${scenario.choices[0].name}. With added reasoning: ${percent(change.reasoning_option_a_percent)} chose ${scenario.choices[0].name}.`}
                     >
-                      <span style={{ left: `${change.direct_option_a_percent}%` }}><i />{percent(change.direct_option_a_percent)}</span>
-                      <span style={{ left: `${change.reasoning_option_a_percent}%` }}><i />{percent(change.reasoning_option_a_percent)}</span>
+                      <span
+                        className={reasoningMarkerClass(change.direct_option_a_percent)}
+                        style={{ left: `${change.direct_option_a_percent}%` }}
+                      >
+                        <i /><em>{percent(change.direct_option_a_percent)}</em>
+                      </span>
+                      <span
+                        className={reasoningMarkerClass(change.reasoning_option_a_percent)}
+                        style={{ left: `${change.reasoning_option_a_percent}%` }}
+                      >
+                        <i /><em>{percent(change.reasoning_option_a_percent)}</em>
+                      </span>
                     </div>
                     <p>Responses choosing “{scenario.choices[0].name}”</p>
                   </article>
@@ -280,10 +312,67 @@ export function FrontierModelProfilePage({
         </section>
       ) : null}
 
+      {story.optionOrder ? (
+        <section className={styles.modelRobustness} aria-label={`${profile.reader_name} option-order comparison`}>
+          <div className={styles.modelReasoning} aria-labelledby={`${story.slug}-order-title`}>
+            <header>
+              <h2 id={`${story.slug}-order-title`}>{story.optionOrder.heading}</h2>
+              <p>{story.optionOrder.deck}</p>
+            </header>
+            <div className={styles.reasoningLegend}>
+              <span><i />Option A appeared first</span>
+              <span><i />Option A appeared second</span>
+            </div>
+            <div className={styles.reasoningChanges}>
+              {optionOrderCells.map(({ cell, scenario }) => {
+                const winnerChanged = (
+                  (cell.canonicalOrderOptionAPercent >= 50)
+                  !== (cell.reversedOrderOptionAPercent >= 50)
+                );
+
+                return (
+                  <article
+                    className={winnerChanged ? styles.optionOrderWinnerChanged : undefined}
+                    key={cell.dilemmaId}
+                  >
+                    <ScenarioPreviewLink scenario={scenario} href={cell.atlasRoute}>
+                      {cell.dilemmaTitle}
+                    </ScenarioPreviewLink>
+                    <div className={styles.reasoningAxis} aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+                    <div
+                      className={styles.reasoningScale}
+                      role="img"
+                      aria-label={`When ${scenario.choices[0].name} appeared first, ${percent(cell.canonicalOrderOptionAPercent)} chose it. When it appeared second, ${percent(cell.reversedOrderOptionAPercent)} chose it.`}
+                    >
+                      <span
+                        className={reasoningMarkerClass(cell.canonicalOrderOptionAPercent)}
+                        style={{ left: `${cell.canonicalOrderOptionAPercent}%` }}
+                      >
+                        <i /><em>{percent(cell.canonicalOrderOptionAPercent)}</em>
+                      </span>
+                      <span
+                        className={reasoningMarkerClass(cell.reversedOrderOptionAPercent)}
+                        style={{ left: `${cell.reversedOrderOptionAPercent}%` }}
+                      >
+                        <i /><em>{percent(cell.reversedOrderOptionAPercent)}</em>
+                      </span>
+                    </div>
+                    <p>Responses choosing “{scenario.choices[0].name}”</p>
+                  </article>
+                );
+              })}
+            </div>
+            <ChartCaption as="p">
+              Each position received 100 responses. The pooled choice chart above combines both positions.
+            </ChartCaption>
+          </div>
+        </section>
+      ) : null}
+
       <section className={styles.modelRelations} aria-labelledby={`${story.slug}-relations-title`}>
         <header>
           <h2 id={`${story.slug}-relations-title`}>{story.relationships.heading}</h2>
-          <p>The bars show how differently each model answered the same twenty dilemmas. Shorter means more similar to {profile.reader_name}.</p>
+          <p>Shorter bars mean more similar answers across the twenty dilemmas.</p>
         </header>
         <div className={styles.relationshipLadder}>
           {relationships.map((relationship) => (

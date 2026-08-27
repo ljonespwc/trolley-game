@@ -19,6 +19,13 @@ const modelHooks = new Map([
   ["grok-4-6", "Grok was the most doubtful about people: on half the dilemmas, it expected them to prefer the opposite choice."],
 ]);
 
+const availableProfiles = new Set([
+  "claude-opus-5",
+  "gpt-5-6-sol",
+  "gemini-3-1-pro-preview",
+  "grok-4-6",
+]);
+
 export default function ModelsPage() {
   const study = getFrontierFourStudy();
 
@@ -59,7 +66,7 @@ export default function ModelsPage() {
             </>
           );
 
-          if (profile.route_slug === "claude-opus-5") {
+          if (availableProfiles.has(profile.route_slug)) {
             return (
               <Link
                 id={profile.route_slug}

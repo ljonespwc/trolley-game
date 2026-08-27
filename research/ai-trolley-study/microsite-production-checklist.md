@@ -7,10 +7,10 @@
 stories, Dilemmas index and twenty locked dilemma pages, Frontier Four
 overview, and approved Claude Opus 5 profile are built locally. FIND-014 is the
 approved representative individual-finding page. The remaining twenty-page
-content build is sequenced in `microsite-content-production-map.md`: three model
-profiles, fifteen individual findings, and two feature stories. The full
-Methods and evidence surface follows those content waves, then final production
-validation.
+content build is sequenced in `microsite-content-production-map.md`: fifteen
+individual findings and two feature stories remain after completing the four
+model profiles. The full Methods and evidence surface follows those content
+waves, then final production validation.
 
 ## Purpose and authority
 
@@ -60,7 +60,7 @@ the twenty locked scenario pages.
 | Report production and validation workflow | Established | `report-production-plan.md` | Checkpoint 5 production and Checkpoint 6 validation gates |
 | Remaining content production map | Complete and active | `microsite-content-production-map.md` | Sequences the three profiles, fifteen findings, and two feature stories before the Methods drill-down |
 | Microsite public home and visual direction | Approved | `microsite-visual-brief.md` | Fixes `trolleygame.com/study` as the canonical home and a light editorial report with a dark Scenario Atlas |
-| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, three feature stories, Dilemmas, Frontier Four overview, Claude profile, and Methods overview are available for local review |
+| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, three feature stories, Dilemmas, Frontier Four overview and all four profiles, and Methods overview are available locally |
 
 ### Completed foundation checklist
 
@@ -266,12 +266,16 @@ later seeks prevalence claims, which would require independent double-coding.
   it to the report navigation.
 - [x] Complete the dedicated Frontier Four analysis and replace the overview's
   analysis-status copy with the approved public interpretation.
-- [ ] Build the four individual model profiles from the validated profile
+- [x] Build the four individual model profiles from the validated profile
   summaries.
   - [x] Build, review, refine, and approve Claude Opus 5 as the representative
     profile proof and reusable template (`86a32aa`).
-  - [ ] Clone the approved profile system for GPT-5.6 Sol, Gemini 3.1 Pro
-    Preview, and Grok 4.6 from the validated summaries.
+  - [x] Build, review, refine, and approve GPT-5.6 Sol from the validated
+    summaries and matched reasoning evidence.
+  - [x] Review and approve the locally built Gemini 3.1 Pro Preview profile,
+    including its option-order comparison.
+  - [x] Review and approve the locally built Grok 4.6 profile, including its
+    opposite human forecasts and two lone Frontier Four dissents.
 - [x] Build the Scenario Atlas image/title index.
 - [x] Integrate the twenty locked scenario pages without regenerating them.
 - [x] Integrate the first useful frozen Neal context inside the FIND-014
@@ -303,8 +307,10 @@ later seeks prevalence claims, which would require independent double-coding.
   - [ ] Build chapters four and five after editorial review.
 - [x] Write and approve the sixteen scan-friendly findings-index entries.
 - [x] Write and approve the Frontier Four overview and Claude Opus 5 profile.
-- [ ] Write the GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok 4.6 profiles from
-  the validated analysis and approved Claude template.
+- [x] Write and approve the GPT-5.6 Sol profile from the validated analysis and
+  approved Claude template.
+- [x] Review and approve the locally written Gemini 3.1 Pro Preview and Grok
+  4.6 profiles.
 - [x] Add concise frozen Neal context to the FIND-014 prototype.
 - [ ] Add further frozen Neal context only where it strengthens a Trolley
   finding; no separate Neal sections are required.
@@ -613,3 +619,16 @@ experiments in their own authoritative artifacts.
   the three remaining model profiles first because Claude already establishes
   their shared evidence grammar. The complete Methods drill-down follows the
   content waves so it documents the final public evidence surfaces.
+- **August 27, 2026:** Built the GPT-5.6 Sol profile from the validated
+  Frontier Four sources and the approved Claude profile system. The page
+  distinguishes its nineteen full-panel majority matches, sole break on The
+  Promotion, five opposite human forecasts, complete twenty-majority fresh
+  reproduction, closest cross-region match, and the study's only added-
+  reasoning majority reversal. It was connected from `/study/models` for
+  editorial review and subsequently approved.
+- **August 27, 2026:** Lance approved the GPT-5.6 Sol profile. Built Gemini 3.1
+  Pro Preview and Grok 4.6 from the validated Frontier Four sources, added a
+  dedicated option-order comparison for Gemini, and connected both complete
+  profile cards from `/study/models`. Lance reviewed and approved both pages
+  after focused copy and presentation refinements. No model calls, spend,
+  locked-Dilemmas changes, push, deployment, or publication occurred.
