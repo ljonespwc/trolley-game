@@ -11,7 +11,11 @@ import {
   getModelGroupConcentrations,
   getModelAgreementMatrix,
   getMoralDirectionComparisons,
+  getNealFunThemeEvidence,
   getPanelDilemmas,
+  getPublicFinding,
+  getPublicFindingIndex,
+  getPublicFindingSlugs,
   getRegionalDirectionComparisons,
   getScenarioAtlas,
   getScenarioAtlasIndex,
@@ -21,7 +25,7 @@ import {
 describe("study source adapters", () => {
   it("loads the approved introduction without rewriting its headline", () => {
     const introduction = getCanonicalIntroduction();
-    expect(introduction.headline).toBe("Do AIs Share a Moral Code? We Prompted Them 70,720 Times.");
+    expect(introduction.headline).toBe("Do AIs Share a Moral Code? We Prompted Them 70,720 Times to Find Out.");
     expect(introduction.sections).toHaveLength(5);
     expect(introduction.sections.at(-1)?.paragraphs.at(-1)?.map((part) => part.text).join(""))
       .toBe("Before we give AI more power to act, we should know which of our values it gives up first.");
@@ -39,6 +43,24 @@ describe("study source adapters", () => {
 
   it("loads all approved finding-index entries", () => {
     expect(getFindingIndex()).toHaveLength(16);
+  });
+
+  it("publishes only the eleven completed findings at stable slugs", () => {
+    const findings = getPublicFindingIndex();
+    const slugs = getPublicFindingSlugs();
+
+    expect(findings).toHaveLength(16);
+    expect(findings.filter((finding) => finding.available)).toHaveLength(11);
+    expect(slugs).toHaveLength(11);
+    expect(new Set(slugs)).toHaveLength(11);
+    expect(getPublicFinding("certain-but-disagree")).toMatchObject({
+      id: "FIND-001",
+      headline: "How can models be certain and still disagree?",
+      keyStat: "124 of 240 cells were 100/0; 12 of 20 dilemmas split the panel",
+    });
+    expect(getPublicFinding("certain-but-disagree")?.evidence).not.toHaveLength(0);
+    expect(getPublicFinding("certain-but-disagree")?.interpretation).not.toHaveLength(0);
+    expect(getPublicFinding("choice-order-reversals")).toBeUndefined();
   });
 
   it("builds a complete model-by-dilemma agreement matrix", () => {
@@ -105,6 +127,25 @@ describe("study source adapters", () => {
       return Math.sign(modelMin) === Math.sign(modelMax)
         && Math.sign(dilemmaMin) === Math.sign(dilemmaMax);
     })).toBe(true);
+  });
+
+  it("joins the frozen Neal.fun price-of-intervention theme to its archived 2022 counts", () => {
+    const theme = getNealFunThemeEvidence("price_of_intervention");
+
+    expect(theme).toMatchObject({
+      id: "price_of_intervention",
+      snapshotDate: "2022-11-27",
+    });
+    expect(theme?.scenarios.map((scenario) => scenario.level)).toEqual([3, 4, 5, 11]);
+    expect(theme?.scenarios.find((scenario) => scenario.level === 3)).toMatchObject({
+      title: "Life Savings",
+      pullSharePercent: 64.086274,
+      pullCount: 1498000,
+      totalChoices: 2337474,
+    });
+    expect(theme?.scenarios.find((scenario) => scenario.level === 4)?.pullSharePercent).toBe(40.448383);
+    expect(theme?.scenarios.find((scenario) => scenario.level === 11)?.pullSharePercent).toBe(83.447034);
+    expect(getNealFunThemeEvidence("not-a-theme")).toBeUndefined();
   });
 
   it("loads model-group concentration with its leave-one-model-out sensitivity", () => {

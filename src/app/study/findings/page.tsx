@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { getFindingIndex } from "@/lib/study-source";
+import { getPublicFindingIndex } from "@/lib/study-source";
 
 import styles from "../study.module.css";
 
@@ -11,44 +11,64 @@ export const metadata: Metadata = {
   alternates: { canonical: "/study/findings" },
 };
 
-const liveFindingLinks = new Map([
-  ["FIND-001", { href: "/study#first-finding-title", label: "Read in the report" }],
-  ["FIND-002", { href: "/study#moral-directions-title", label: "Read chapter two" }],
-  ["FIND-014", { href: "/study#moral-directions", label: "See the four directions" }],
-  ["FIND-003", { href: "/study/models/claude-opus-5#claude-reasoning-title", label: "See the Claude evidence" }],
-  ["FIND-006", { href: "/study/models/claude-opus-5", label: "See one complete profile" }],
-  ["FIND-004", { href: "/study/models/claude-opus-5#claude-reasoning-title", label: "See the Claude evidence" }],
-  ["FIND-015", { href: "/study#model-passport-title", label: "Read chapter three" }],
-  ["FIND-013", { href: "/study/models/claude-opus-5", label: "See the fresh-control result" }],
-  ["FIND-009", { href: "/study#cross-border-title", label: "See the closest pair" }],
-  ["FIND-005", { href: "/study/models/claude-opus-5#claude-reasoning-title", label: "See the Claude evidence" }],
-  ["FIND-007", { href: "/study/atlas/the-doctor#the-doctor-rationale-summary-title", label: "See rationale evidence" }],
-]);
+const bigStories = [
+  {
+    href: "/study/stories/no-shared-moral-code",
+    title: "How can twelve AIs be certain and still disagree?",
+    className: styles.bigStoryDark,
+  },
+  {
+    href: "/study/stories/humans-the-models-imagined",
+    title: "What AIs think you would do under pressure.",
+    className: styles.bigStoryRust,
+  },
+  {
+    href: "/study/stories/model-passports",
+    title: "What actually separated U.S. and Chinese models.",
+    className: styles.bigStoryBlue,
+  },
+] as const;
 
 export default function FindingsPage() {
-  const findings = getFindingIndex();
+  const findings = getPublicFindingIndex();
 
   return (
     <main id="study-content" className={styles.indexPage}>
       <header className={styles.indexHeader}>
-        <h1>What We Found</h1>
-        <p>The main report tells one story. This index keeps the narrower, stranger stories within reach.</p>
+        <h1>Sixteen insights about AI morality.</h1>
+        <p>We found models that disagreed, judgments that flipped, unexpected allies, and a dim view of humanity.</p>
       </header>
-      <ol className={styles.fullFindingList}>
-        {findings.map((finding, index) => {
-          const liveLink = liveFindingLinks.get(finding.id);
+      <section className={styles.bigStories} aria-labelledby="big-stories-title">
+        <h2 id="big-stories-title">Start with the three big stories…</h2>
+        <div className={styles.bigStoryGrid}>
+          {bigStories.map((story) => (
+            <Link className={`${styles.bigStoryCard} ${story.className}`} href={story.href} key={story.href}>
+              <h3>{story.title}</h3>
+              <strong>Read the story <span aria-hidden="true">→</span></strong>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <h2 className={styles.individualFindingsHeading}>Or choose an individual insight…</h2>
+      <ul className={styles.fullFindingList}>
+        {findings.map((finding) => {
           return (
             <li id={finding.id} key={finding.id}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <div>
-                <h2>{finding.title}</h2>
-                <p>{finding.chapter}</p>
-              </div>
-              {liveLink ? <Link href={liveLink.href}>{liveLink.label}</Link> : <small>Full section follows in the production pass</small>}
+              {finding.available ? (
+                <Link className={`${styles.findingRow} ${styles.findingRowActive}`} href={`/study/findings/${finding.slug}`}>
+                  <h2>{finding.headline}</h2>
+                  <span className={styles.findingCta}>See details</span>
+                </Link>
+              ) : (
+                <div className={styles.findingRow}>
+                  <h2>{finding.headline}</h2>
+                  <span aria-disabled="true" className={`${styles.findingCta} ${styles.findingCtaDisabled}`}>Coming soon</span>
+                </div>
+              )}
             </li>
           );
         })}
-      </ol>
+      </ul>
     </main>
   );
 }

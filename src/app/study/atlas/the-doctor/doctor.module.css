@@ -84,9 +84,9 @@
 .rationaleExamples li { color: #e5dfd5; }
 .rationaleExamples q { display: block; line-height: 1.55; }
 
-.notes { width: 100%; margin: 1rem 0 0; padding: 1.1rem 1.25rem; color: var(--muted); background: #141516; border-radius: 12px; font-size: .9rem; }
-.notes ul { display: grid; gap: .45rem; width: 100%; margin: 0; padding-left: 1.2rem; }
-.notes li { width: 100%; padding-left: .2rem; }
+.notes { width: 100%; margin: 1.25rem 0 0; padding: 0; color: var(--muted); background: transparent; font-size: .9rem; }
+.notes ul { display: grid; gap: .45rem; width: 100%; margin: 0; padding-left: 1.1rem; list-style: disc outside; }
+.notes li { width: 100%; padding-left: .1rem; }
 .notes li::marker { color: var(--gold); }
 
 @media (max-width: 720px) {

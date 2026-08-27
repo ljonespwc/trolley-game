@@ -2,10 +2,11 @@
 
 **Status:** Active working checklist
 **Created:** August 25, 2026
-**Last updated:** August 25, 2026
-**Current phase:** Chapters one through three are built locally with VIS-001
-through VIS-005; review the two new report chapters before producing chapters
-four and five or cloning the remaining model profiles
+**Last updated:** August 26, 2026
+**Current phase:** The home is an introduction plus section doorways; the first
+three narrative chapters are preserved as standalone feature stories; eleven
+of sixteen individual finding routes exist and require a dedicated visual and
+editorial redesign before the remaining five are built
 
 ## Purpose and authority
 
@@ -43,7 +44,7 @@ the twenty locked scenario pages.
 | Qualitative rationale analysis | Complete within its stated boundary | `analysis/checkpoint-3-rationale-analysis.md` | Makes disagreements legible without claiming hidden chain of thought or principle prevalence |
 | Twenty Scenario Atlas pages | Finalized, approved, and locked | `report/scenario-proof-*.html` | Complete dilemma-level prompts, images, choices, model results, AI-predicted human choices, reasoning notes, and rationale cards |
 | Scenario Atlas generator and validation | Complete | `scripts/build-report-foundation.ts` and `analysis/generated/scenario-atlas-v1*.json` | Deterministic source for the approved scenario pages |
-| Five-chapter report hierarchy | Selected | `analysis/checkpoint-4b-focused-meta-analysis.md` | Main narrative arc |
+| Five-chapter report hierarchy | Selected | `analysis/checkpoint-4b-focused-meta-analysis.md` | Feature-story narrative arc; chapters one through three have standalone routes |
 | Sixteen validated findings | Selected and indexed | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Primary and narrower public stories |
 | Canonical “What We Found” working surface | Current planning surface | `report/findings-brief/artifact.json`, `index.html`, and `source-notes.md` | Hierarchy, findings index, and two chart prototypes; not final copy or final site design |
 | Public voice and finding-section standard | Established | `report-public-voice-and-finding-template.md` | OkTrends-inspired, evidence-backed public writing and anti-repetition rules |
@@ -226,8 +227,18 @@ later seeks prevalence claims, which would require independent double-coding.
   footer, and responsive breakpoints.
 - [ ] Build the complete main report reading surface.
   - [x] Build chapters one through three with validated VIS-001 through VIS-005.
+  - [x] Preserve chapters one through three as standalone feature-story routes
+    after simplifying the home into an introduction and section doorways.
   - [ ] Build chapters four and five after review of the current reading arc.
 - [ ] Build the findings index and its destinations.
+  - [x] Add the three feature stories above the sixteen-item findings index.
+  - [x] Create eleven evidence-backed individual finding routes and leave the
+    five unfinished entries inactive.
+  - [x] Build FIND-014, “What did AI assume about human nature?”, as the
+    representative individual-page prototype with its own visual evidence,
+    linked Atlas doors, reader questions, and frozen Neal.fun context.
+  - [ ] Review and lock the FIND-014 prototype before applying the individual
+    finding-page system to the other routes or completing the remaining five.
 - [x] Build the Frontier Four overview skeleton at `/study/models` and connect
   it to the report navigation.
 - [x] Complete the dedicated Frontier Four analysis and replace the overview's
@@ -310,17 +321,19 @@ The canonical base is `trolleygame.com/study`. The first implementation uses
 the approved route structure below inside the existing Trolley Game app.
 
 ```text
-`/study` — Home / main report
-├── Executive Summary
-├── Hero visual
-├── Five narrative chapters
-│   ├── Primary findings
-│   ├── Supporting and narrower findings
-│   ├── Relevant Neal.fun context
-│   └── Links into the Scenario Atlas
-├── Explore all findings
-│   └── Sixteen scan-friendly entries
-└── Closing questions
+`/study` — Introduction and section doorways
+├── Approved introduction
+├── Findings doorway
+├── Frontier Four doorway
+└── Scenario Atlas doorway
+
+`/study/findings` — Findings and feature stories
+├── Three standalone feature stories
+│   ├── `/study/stories/no-shared-moral-code`
+│   ├── `/study/stories/humans-the-models-imagined`
+│   └── `/study/stories/model-passports`
+└── Sixteen scan-friendly individual findings
+    └── `/study/findings/[slug]`
 
 `/study/atlas` — Scenario Atlas
 ├── Visual index of twenty dilemmas
@@ -346,15 +359,21 @@ the approved route structure below inside the existing Trolley Game app.
 
 ### Recommended information architecture
 
-- The home page is the main reading experience, not a dashboard.
+- The home page introduces the study and provides strong doorways into the
+  findings, Frontier Four, and Scenario Atlas; it does not contain full
+  findings or chapters.
+- The three strongest narrative chapters are standalone feature stories. They
+  synthesize related findings without replacing or renumbering the sixteen
+  individual insights.
 - The findings index makes all sixteen stories discoverable without forcing
   each one into the opening.
 - The Frontier Four overview is a prominent drill-down from the main report,
   not a replacement for the cross-model findings or a ranking of vendors.
 - Each Frontier Four profile uses the same evidence order and links back to the
   exact dilemmas that make the model's pattern understandable.
-- Full finding destinations may be anchored sections in the main report;
-  separate pages are optional and should exist only when they improve reading.
+- Every individual finding receives a stable, shareable route. The page system
+  should be visually and editorially specific to the evidence rather than a
+  thin generic template.
 - Neal.fun appears only as bounded supporting context within relevant Trolley
   chapters. It does not receive a separate page or research lane.
 - The Scenario Atlas remains a visual index plus the twenty locked pages.
@@ -388,8 +407,9 @@ visual             -> validated output -> source metadata
 
 ### Information-architecture decisions
 
-- [x] Use one long-form `/study` report, `/study/findings`, `/study/atlas`, and
-  `/study/methods`; do not create sixteen standalone finding pages initially.
+- [x] Use `/study` as an introduction and section-doorway page; put the three
+  feature stories on standalone `/study/stories/*` routes and give all sixteen
+  findings stable `/study/findings/[slug]` destinations.
 - [x] Keep frozen Neal.fun context inline; do not create a consolidated Neal
   page.
 - [x] Keep methods and evidence together at `/study/methods` for the first

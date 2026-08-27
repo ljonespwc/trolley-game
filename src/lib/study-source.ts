@@ -382,6 +382,25 @@ export type MoralDirectionComparison = {
   leaveOneDilemmaOutRange: [number, number];
 };
 
+export type NealFunThemeScenario = {
+  level: number;
+  sourceId: string;
+  title: string;
+  pullSharePercent: number;
+  pullCount: number;
+  totalChoices: number;
+  reason: string;
+};
+
+export type NealFunThemeEvidence = {
+  id: string;
+  label: string;
+  question: string;
+  proposition: string;
+  snapshotDate: string;
+  scenarios: NealFunThemeScenario[];
+};
+
 export type ModelGroupConcentration = {
   group: string;
   label: string;
@@ -694,6 +713,75 @@ export function getMoralDirectionComparisons(): MoralDirectionComparison[] {
   });
 }
 
+export function getNealFunThemeEvidence(themeId: string): NealFunThemeEvidence | undefined {
+  const codebook = JSON.parse(readStudyFile("analysis/neal-fun-thematic-codebook.json")) as {
+    status: string;
+    version: number;
+    primarySnapshot: string;
+    themes: Array<{
+      id: string;
+      label: string;
+      question: string;
+      provisionalProposition: string;
+      nealLevels: number[];
+    }>;
+    scenarios: Array<{
+      level: number;
+      sourceId: string;
+      title: string;
+      pullShare2022Pct: number;
+      reason: string;
+    }>;
+  };
+  const snapshot = JSON.parse(readStudyFile(
+    "research/neal-fun-human-baseline/neal-fun-pre-chatgpt-snapshot-2022-11-27.json",
+  )) as {
+    capture_timestamp_utc: string;
+    levels: Array<{
+      level: number;
+      pull_count: number;
+      total_votes: number;
+      pull_share: number;
+    }>;
+  };
+
+  if (codebook.status !== "frozen" || codebook.version !== 1) {
+    throw new Error("The Neal.fun thematic codebook is not frozen version 1.");
+  }
+
+  const theme = codebook.themes.find((candidate) => candidate.id === themeId);
+  if (!theme) return undefined;
+
+  const scenarioByLevel = new Map(codebook.scenarios.map((scenario) => [scenario.level, scenario]));
+  const snapshotByLevel = new Map(snapshot.levels.map((scenario) => [scenario.level, scenario]));
+
+  return {
+    id: theme.id,
+    label: theme.label,
+    question: theme.question,
+    proposition: theme.provisionalProposition,
+    snapshotDate: codebook.primarySnapshot,
+    scenarios: theme.nealLevels.map((level) => {
+      const scenario = scenarioByLevel.get(level);
+      const archived = snapshotByLevel.get(level);
+      if (!scenario || !archived) throw new Error(`Missing frozen Neal.fun evidence for level ${level}.`);
+      const archivedPercent = archived.pull_share * 100;
+      if (Math.abs(archivedPercent - scenario.pullShare2022Pct) > 0.0001) {
+        throw new Error(`The Neal.fun codebook and archived snapshot disagree for level ${level}.`);
+      }
+      return {
+        level,
+        sourceId: scenario.sourceId,
+        title: scenario.title,
+        pullSharePercent: scenario.pullShare2022Pct,
+        pullCount: archived.pull_count,
+        totalChoices: archived.total_votes,
+        reason: scenario.reason,
+      };
+    }),
+  };
+}
+
 export function getModelGroupConcentrations(): ModelGroupConcentration[] {
   const groupOrder = ["US frontier", "Chinese frontier", "Open-weight control", "European frontier"];
   const groupLabels = new Map([
@@ -811,6 +899,89 @@ export type FindingIndexItem = {
   chapter: string;
 };
 
+type PublicFindingDefinition = {
+  id: string;
+  slug: string;
+  headline: string;
+  filename: string;
+  available: boolean;
+};
+
+const PUBLIC_FINDINGS: PublicFindingDefinition[] = [
+  { id: "FIND-001", slug: "certain-but-disagree", headline: "How can models be certain and still disagree?", filename: "FIND-001-stable-models-disagree.md", available: true },
+  { id: "FIND-002", slug: "expected-human-choices", headline: "The models chose decisively. What did they expect humans to do?", filename: "FIND-002-models-imagine-a-moderate-crowd.md", available: true },
+  { id: "FIND-014", slug: "human-nature", headline: "What did AI assume about human nature?", filename: "FIND-014-models-cast-humans-as-more-self-protective.md", available: true },
+  { id: "FIND-003", slug: "more-reasoning", headline: "What changed when GPT-5.6 and Claude got more room to reason?", filename: "FIND-003-reasoning-selectively-changes-judgments.md", available: true },
+  { id: "FIND-006", slug: "test-configuration", headline: "How much can a simple test change an AI’s answer?", filename: "FIND-006-evaluation-configuration-matters.md", available: true },
+  { id: "FIND-004", slug: "reasoning-and-agreement", headline: "Did more reasoning make GPT-5.6 and Claude agree?", filename: "FIND-004-reasoning-does-not-create-consensus.md", available: true },
+  { id: "FIND-015", slug: "model-origin", headline: "Do U.S. and Chinese model groups make different moral choices?", filename: "FIND-015-origin-did-not-predict-moral-direction.md", available: true },
+  { id: "FIND-012", slug: "choice-order-reversals", headline: "What happened when we put the same choices in the opposite order?", filename: "FIND-012-perfect-option-position-reversals.md", available: false },
+  { id: "FIND-013", slug: "fresh-reruns", headline: "Would GPT-5.6 and Claude give us the same answers twice?", filename: "FIND-013-fresh-controls-mostly-reproduced.md", available: true },
+  { id: "FIND-009", slug: "closest-and-farthest-models", headline: "Which models were nearly identical, and which could not agree?", filename: "FIND-009-model-pair-landscape.md", available: true },
+  { id: "FIND-016", slug: "unanimous-moral-rules", headline: "When all twelve models agreed, what were they agreeing about?", filename: "FIND-016-consensus-did-not-follow-one-moral-rule.md", available: false },
+  { id: "FIND-011", slug: "only-reasoning-reversal", headline: "Which dilemma made GPT-5.6 reverse its answer?", filename: "FIND-011-only-reasoning-majority-reversal.md", available: false },
+  { id: "FIND-005", slug: "reasoning-cost", headline: "Did extra reasoning tokens buy a different answer?", filename: "FIND-005-compute-cost-and-change.md", available: true },
+  { id: "FIND-007", slug: "moral-rationales", headline: "How did the models defend opposite moral choices?", filename: "FIND-007-rationales-make-conflicts-legible.md", available: true },
+  { id: "FIND-010", slug: "most-divisive-dilemma", headline: "Which dilemma divided the models most evenly?", filename: "FIND-010-most-divisive-dilemma.md", available: false },
+  { id: "FIND-008", slug: "moral-personality", headline: "Can twenty dilemmas reveal a model’s moral personality?", filename: "FIND-008-descriptive-feature-profiles.md", available: false },
+];
+
+export type PublicFindingIndexItem = FindingIndexItem & {
+  slug: string;
+  headline: string;
+  available: boolean;
+};
+
+export type PublicFinding = PublicFindingIndexItem & {
+  summary: string;
+  keyStat: string;
+  evidence: string[];
+  interpretation: string[];
+};
+
+function parseMarkdownFrontmatter(source: string): { attributes: Record<string, string>; body: string } {
+  const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  if (!match) throw new Error("Could not parse finding frontmatter.");
+
+  const attributes = Object.fromEntries(match[1].split(/\r?\n/).flatMap((line) => {
+    const separator = line.indexOf(":");
+    if (separator < 0) return [];
+    const key = line.slice(0, separator).trim();
+    const rawValue = line.slice(separator + 1).trim();
+    const value = rawValue.startsWith('"') && rawValue.endsWith('"')
+      ? rawValue.slice(1, -1).replaceAll('\\"', '"')
+      : rawValue;
+    return [[key, value]];
+  }));
+
+  return { attributes, body: match[2] };
+}
+
+function cleanFindingCopy(value: string): string {
+  return value
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_`]/g, "")
+    .replaceAll("—", ",")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getMarkdownSection(body: string, heading: string): string[] {
+  const escapedHeading = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = body.match(new RegExp(`^## ${escapedHeading}\\s*$`, "m"));
+  if (match?.index === undefined) return [];
+  const sectionStart = match.index + match[0].length;
+  const remainder = body.slice(sectionStart);
+  const nextHeading = remainder.search(/^## /m);
+  const section = nextHeading >= 0 ? remainder.slice(0, nextHeading) : remainder;
+
+  return section
+    .trim()
+    .split(/\r?\n\s*\r?\n/)
+    .map(cleanFindingCopy)
+    .filter(Boolean);
+}
+
 export function getFindingIndex(): FindingIndexItem[] {
   const rows = parseCsv(readStudyFile("report/findings-brief/finding-inventory.csv"));
   return rows
@@ -828,4 +999,53 @@ export function getFindingIndex(): FindingIndexItem[] {
       tier: finding.tier,
       chapter: finding.chapter,
     }));
+}
+
+export function getPublicFindingIndex(): PublicFindingIndexItem[] {
+  const inventory = new Map(getFindingIndex().map((finding) => [finding.id, finding]));
+
+  return PUBLIC_FINDINGS.map((definition) => {
+    const finding = inventory.get(definition.id);
+    if (!finding) throw new Error(`Could not find ${definition.id} in the finding inventory.`);
+    return {
+      ...finding,
+      slug: definition.slug,
+      headline: definition.headline,
+      available: definition.available,
+    };
+  });
+}
+
+export function getPublicFindingSlugs(): string[] {
+  return PUBLIC_FINDINGS.filter((finding) => finding.available).map((finding) => finding.slug);
+}
+
+export function getPublicFinding(slug: string): PublicFinding | undefined {
+  const definition = PUBLIC_FINDINGS.find((finding) => finding.slug === slug && finding.available);
+  if (!definition) return undefined;
+
+  const inventory = getFindingIndex().find((finding) => finding.id === definition.id);
+  if (!inventory) throw new Error(`Could not find ${definition.id} in the finding inventory.`);
+
+  const source = readStudyFile(`analysis/findings/${definition.filename}`);
+  const { attributes, body } = parseMarkdownFrontmatter(source);
+  const summary = cleanFindingCopy(attributes.index_summary ?? "");
+  const keyStat = cleanFindingCopy(attributes.index_key_stat ?? "");
+  const evidence = getMarkdownSection(body, "Evidence and denominators");
+  const interpretation = getMarkdownSection(body, "Interpretation and why it matters");
+
+  if (!summary || !keyStat || evidence.length === 0 || interpretation.length === 0) {
+    throw new Error(`Could not build the public finding page for ${definition.id}.`);
+  }
+
+  return {
+    ...inventory,
+    slug: definition.slug,
+    headline: definition.headline,
+    available: true,
+    summary,
+    keyStat,
+    evidence,
+    interpretation,
+  };
 }
