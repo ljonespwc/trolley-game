@@ -6,11 +6,11 @@
 **Current phase:** The shared shell, home, findings index, first three feature
 stories, Dilemmas index and twenty locked dilemma pages, Frontier Four
 overview, and approved Claude Opus 5 profile are built locally. FIND-014 is the
-representative individual-finding page now under review. Ten other
-evidence-backed finding pages still need the approved page treatment and five
-findings remain inactive. Chapters four and five, the other three Frontier Four
-profiles, the full Methods and evidence surface, and final production
-validation remain.
+approved representative individual-finding page. The remaining twenty-page
+content build is sequenced in `microsite-content-production-map.md`: three model
+profiles, fifteen individual findings, and two feature stories. The full
+Methods and evidence surface follows those content waves, then final production
+validation.
 
 ## Purpose and authority
 
@@ -30,6 +30,8 @@ This checklist does not replace the numerical or experimental sources of truth:
 - `analysis/neal-fun-thematic-codebook.md` controls the frozen Neal.fun themes.
 - `microsite-visual-brief.md` controls the approved public home and two-mode
   visual direction.
+- `microsite-content-production-map.md` controls the remaining page order,
+  dependencies, and per-page production gates.
 - The twenty approved `report/scenario-proof-*.html` pages are the locked
   Scenario Atlas evidence.
 
@@ -56,6 +58,7 @@ the twenty locked scenario pages.
 | Neal.fun 2022 and 2026 site-choice archives | Preserved and verified | `research/neal-fun-human-baseline/` | Pre-public-ChatGPT context and historical sensitivity evidence |
 | Neal.fun thematic codebook | Frozen version 1 | `analysis/neal-fun-thematic-codebook.md`, `.json`, and freeze record | Defines four themes and the seventeen-scenario archival evidence set |
 | Report production and validation workflow | Established | `report-production-plan.md` | Checkpoint 5 production and Checkpoint 6 validation gates |
+| Remaining content production map | Complete and active | `microsite-content-production-map.md` | Sequences the three profiles, fifteen findings, and two feature stories before the Methods drill-down |
 | Microsite public home and visual direction | Approved | `microsite-visual-brief.md` | Fixes `trolleygame.com/study` as the canonical home and a light editorial report with a dark Scenario Atlas |
 | Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, three feature stories, Dilemmas, Frontier Four overview, Claude profile, and Methods overview are available for local review |
 
@@ -76,6 +79,8 @@ the twenty locked scenario pages.
 - [x] Approve the light-editorial report and dark-Atlas visual relationship.
 - [x] Add a Frontier Four comparison section and model-profile layer to the
   microsite information architecture.
+- [x] Reconcile the remaining twenty substantive pages into a dependency-led
+  production map.
 
 ## 2. Focused analysis still required
 
@@ -601,3 +606,10 @@ experiments in their own authoritative artifacts.
   to publication-number verification, rationale selection, and final
   claim/chart validation. No push, deployment, publication, model calls, or
   changes to the twenty locked dilemma pages occurred.
+- **August 27, 2026:** Created `microsite-content-production-map.md` as the
+  dependency-led control for the remaining twenty substantive pages. It
+  separates the ten existing finding shells from five inactive findings,
+  sequences the seven findings that unlock chapters four and five, and puts
+  the three remaining model profiles first because Claude already establishes
+  their shared evidence grammar. The complete Methods drill-down follows the
+  content waves so it documents the final public evidence surfaces.
