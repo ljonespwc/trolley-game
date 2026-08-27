@@ -236,6 +236,10 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Establish the shared navigation, typography, spacing, colors, focus
   states, page-width system, and responsive baseline. Final cross-page and
   device QA remains in Section 3.5.
+- [x] Codify the approved FIND-014 hierarchy as the shared editorial type
+  system for light study pages: one page title, one deck, one body scale, quiet
+  section headings, and a modestly larger home-introduction heading. Chart
+  internals remain independently scaled.
 - [ ] Build the complete main report reading surface.
   - [x] Build chapters one through three with validated VIS-001 through VIS-005.
   - [x] Preserve chapters one through three as standalone feature-story routes
@@ -248,8 +252,9 @@ later seeks prevalence claims, which would require independent double-coding.
   - [x] Build FIND-014, “What did AI assume about human nature?”, as the
     representative individual-page prototype with its own visual evidence,
     linked Atlas doors, reader questions, and frozen Neal.fun context.
-  - [ ] Review and lock the FIND-014 prototype before applying the individual
-    finding-page system to the other routes or completing the remaining five.
+  - [x] Review and lock the FIND-014 prototype before applying the individual
+    finding-page system to the other routes or completing the remaining five
+    (`7a7dd32`).
   - [ ] Rebuild the other ten existing findings in the approved page system.
   - [ ] Complete and activate the five unfinished finding pages.
 - [x] Build the Frontier Four overview skeleton at `/study/models` and connect

@@ -1,5 +1,10 @@
 .studyShell {
   --study-canvas: 1180px;
+  --study-title-size: clamp(3rem, 6.4vw, 5.8rem);
+  --study-deck-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  --study-body-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  --study-section-size: clamp(1.55rem, 2.2vw, 1.9rem);
+  --study-home-section-size: clamp(2rem, 3vw, 2.5rem);
   min-height: 100vh;
   background: #fff;
   color: #343837;
@@ -113,7 +118,10 @@
 .introduction :global(h2) {
   max-width: 900px;
   margin: 0 auto 24px;
-  font-size: clamp(2rem, 4.7vw, 3.35rem);
+  font-size: var(--study-home-section-size);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.2;
 }
 
 .introduction :global(article p) {
@@ -352,8 +360,8 @@
 .findingCopy {
   width: min(100%, var(--study-canvas));
   margin: 0 auto;
-  font-size: clamp(1.12rem, 1.8vw, 1.35rem);
-  line-height: 1.62;
+  font-size: var(--study-body-size);
+  line-height: 1.6;
 }
 
 .findingCopy p {
@@ -379,7 +387,7 @@
   margin: 0;
   color: #171a19;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(3rem, 6.4vw, 5.8rem);
+  font-size: var(--study-title-size);
   font-weight: 500;
   letter-spacing: -.035em;
   line-height: 1.02;
@@ -388,7 +396,7 @@
 .findingDeck {
   margin: 30px 0 36px !important;
   color: #2f3432;
-  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  font-size: var(--study-deck-size);
   line-height: 1.36;
 }
 
@@ -542,10 +550,10 @@
 .storyInterpretation h2 {
   margin: 0 0 28px;
   color: #171a19;
-  font-size: clamp(2.1rem, 4.2vw, 3.75rem);
-  font-weight: 500;
-  letter-spacing: -.025em;
-  line-height: 1.08;
+  font-size: var(--study-section-size);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.25;
 }
 
 .storyInterpretation a {
@@ -896,7 +904,7 @@
 .chapterIntro h2 {
   margin: 0;
   color: #171a19;
-  font-size: clamp(3rem, 6.4vw, 5.8rem);
+  font-size: var(--study-title-size);
   font-weight: 500;
   letter-spacing: -.035em;
   line-height: 1.02;
@@ -906,14 +914,14 @@
 .chapterBridge p,
 .chapterLead p {
   margin: 26px 0 0;
-  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-size: var(--study-body-size);
   line-height: 1.6;
 }
 
 .chapterIntro > p.chapterDeck {
   margin: 30px 0 0;
   color: #2f3432;
-  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  font-size: var(--study-deck-size);
   line-height: 1.36;
 }
 
@@ -929,10 +937,10 @@
 .crossBorderFinding h3 {
   margin: 0;
   color: #171a19;
-  font-size: clamp(2.1rem, 4.2vw, 3.75rem);
-  font-weight: 500;
-  letter-spacing: -.025em;
-  line-height: 1.08;
+  font-size: var(--study-section-size);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.25;
 }
 
 .chapterLead {
@@ -1494,9 +1502,9 @@
 .crossBorderIntro p {
   margin: 24px 0 0;
   color: #d4cec5;
-  font-family: var(--font-body);
-  font-size: .93rem;
-  line-height: 1.55;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--study-body-size);
+  line-height: 1.6;
 }
 
 .crossBorderComparisons {
@@ -1557,13 +1565,13 @@
 }
 
 .frontierHeader h1 {
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: var(--study-title-size);
 }
 
 .frontierHeader > p:last-child {
   margin: 26px 0 0;
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-  line-height: 1.5;
+  font-size: var(--study-deck-size);
+  line-height: 1.36;
 }
 
 .frontierBridge {
@@ -1670,13 +1678,13 @@
 }
 
 .indexHeader h1 {
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: var(--study-title-size);
 }
 
 .indexHeader > p:last-child {
   margin: 24px 0 0;
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-  line-height: 1.5;
+  font-size: var(--study-deck-size);
+  line-height: 1.36;
 }
 
 .bigStories {
@@ -1689,14 +1697,14 @@
   margin: 0;
   color: #171a19;
   font-family: Georgia, "Times New Roman", serif;
-  font-weight: 500;
-  letter-spacing: -.025em;
-  line-height: 1.08;
+  font-size: var(--study-section-size);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.25;
 }
 
 .bigStories > h2 {
   margin-bottom: 30px;
-  font-size: clamp(2rem, 4vw, 3.25rem);
 }
 
 .bigStoryGrid {
@@ -1731,7 +1739,7 @@
   margin: 0;
   color: inherit;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.85rem, 2.8vw, 2.65rem);
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
   font-weight: 500;
   letter-spacing: -.03em;
   line-height: 1.04;
@@ -1769,7 +1777,6 @@
 .individualFindingsHeading {
   width: min(100%, var(--study-canvas));
   margin: 0 auto 28px;
-  font-size: clamp(1.75rem, 3vw, 2.55rem);
 }
 
 .fullFindingList,
@@ -1809,9 +1816,10 @@
 .methodList h2 {
   margin: 0;
   color: #171a19;
-  font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+  font-size: var(--study-section-size);
+  font-weight: 700;
   letter-spacing: -.015em;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .fullFindingList h2 {
@@ -1866,6 +1874,11 @@
   margin: 7px 0 0;
   color: #666b68;
   line-height: 1.5;
+}
+
+.methodList p {
+  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
 }
 
 .findingCta {
@@ -1936,7 +1949,7 @@
   margin: 0;
   color: #171a19;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.9rem, 6.7vw, 5.9rem);
+  font-size: var(--study-title-size);
   font-weight: 500;
   letter-spacing: -.032em;
   line-height: 1.04;
@@ -1945,7 +1958,7 @@
 .findingDetailHeader p {
   margin: 30px 0 0;
   color: #2f3432;
-  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  font-size: var(--study-deck-size);
   line-height: 1.36;
 }
 
@@ -1980,17 +1993,17 @@
   margin: 0 0 24px;
   color: #171a19;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.8rem, 3vw, 2.75rem);
-  font-weight: 500;
-  letter-spacing: -.025em;
-  line-height: 1.08;
+  font-size: var(--study-section-size);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.25;
 }
 
 .findingDetailBody p {
   margin: 0 0 1.2em;
   color: #343837;
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-  line-height: 1.66;
+  font-size: var(--study-body-size);
+  line-height: 1.6;
 }
 
 .methodList section {
@@ -2484,13 +2497,16 @@
 }
 
 .frontierProfilesHeading h2 {
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-size: var(--study-section-size);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.25;
 }
 
 .frontierProfile h3 {
   margin: 0;
   color: #171a19;
-  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
   font-weight: 500;
   letter-spacing: -.02em;
 }
@@ -2548,7 +2564,7 @@
 .modelProfileHero h1 {
   margin: 0;
   color: #171a19;
-  font-size: clamp(3rem, 7vw, 6.4rem);
+  font-size: var(--study-title-size);
   font-weight: 500;
   letter-spacing: -.035em;
   line-height: 1.02;
@@ -2556,8 +2572,8 @@
 
 .modelProfileHero > p {
   margin: 30px 0 46px;
-  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-  line-height: 1.5;
+  font-size: var(--study-deck-size);
+  line-height: 1.36;
 }
 
 .modelProfileHero dl {
@@ -2724,15 +2740,18 @@
 .modelForecastSection h2,
 .modelReasoning h2,
 .modelRelations h2 {
-  font-size: clamp(2.6rem, 5.5vw, 5rem);
+  font-size: var(--study-section-size);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.25;
 }
 
 .modelDissents header > p:last-child,
 .modelForecastSection header > p:last-child,
 .modelReasoning header > p:last-child {
   margin: 24px 0 0;
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-  line-height: 1.55;
+  font-size: var(--study-body-size);
+  line-height: 1.6;
 }
 
 .modelDissentGrid {
@@ -2984,15 +3003,14 @@
 
 .modelRelations h2 {
   color: #f7f0e7;
-  font-size: clamp(2.5rem, 4.7vw, 4.5rem);
 }
 
 .modelRelations header > p {
   margin: 24px 0 0;
   color: #c8c2b9;
-  font-family: var(--font-body);
-  font-size: 1.15rem;
-  line-height: 1.5;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--study-body-size);
+  line-height: 1.6;
 }
 
 .relationshipLadder {
@@ -3263,8 +3281,9 @@
     padding: 78px 14px 84px;
   }
 
+  .chapterIntro h1,
   .chapterIntro h2 {
-    font-size: clamp(2.75rem, 13vw, 4.5rem);
+    font-size: var(--study-title-size);
   }
 
   .chapterBridge {
@@ -3618,6 +3637,11 @@
 
   .findingRow {
     grid-template-columns: 1fr;
+    margin-inline: 0;
+  }
+
+  .scenarioPreviewCard {
+    display: none;
   }
 
   .findingCta {

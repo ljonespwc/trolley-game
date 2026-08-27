@@ -257,10 +257,21 @@ rhetorical questions weakens the ending.
   appropriate only inside cards or a deliberately designated long-form prose
   column used consistently across the complete section.
 - Keep section edges and text columns aligned.
-- Use the established story-page type hierarchy: serif for editorial H1s,
-  H2s, decks, and narrative paragraphs; sans serif for navigation, controls,
-  chart labels and captions, compact source notes, and next links. Do not let a
-  finding-page wrapper silently turn its narrative prose into sans serif.
+- Use five editorial type roles across the light study pages:
+  1. one serif page title at `clamp(3rem, 6.4vw, 5.8rem)` and medium weight;
+  2. one serif deck at `clamp(1.45rem, 2.6vw, 2.1rem)`;
+  3. serif narrative body copy at `clamp(1.1rem, 1.8vw, 1.3rem)`;
+  4. quiet serif section headings at `clamp(1.55rem, 2.2vw, 1.9rem)` and bold
+     weight; and
+  5. a slightly larger `clamp(2rem, 3vw, 2.5rem)` section heading only for the
+     home page's long-form introduction.
+- Use serif for editorial titles, decks, section headings, and narrative
+  paragraphs. Reserve sans serif for navigation, controls, chart labels and
+  captions, compact source notes, and next links. Do not let a page wrapper or
+  evidence component silently turn narrative prose into sans serif.
+- Chart titles and data marks keep their own scale. The shared editorial
+  hierarchy governs the copy around a chart, not the chart's internal visual
+  system.
 - Let the evidence determine whether a section is one column, split, stacked,
   dark, light, illustrated, or mostly typographic.
 - Keep charts visually related through typography, captions, labels, and focus

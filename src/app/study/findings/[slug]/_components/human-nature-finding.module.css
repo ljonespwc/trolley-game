@@ -55,7 +55,7 @@
 }
 
 .hero h1 {
-  font-size: clamp(3rem, 6.4vw, 5.8rem);
+  font-size: var(--study-title-size);
   line-height: 1.02;
 }
 
@@ -63,7 +63,7 @@
   margin: 36px 0 0;
   color: #2f3432;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  font-size: var(--study-deck-size);
   line-height: 1.36;
 }
 
@@ -82,7 +82,7 @@
 .sectionIntro h2,
 .scenarioSection > h2,
 .closing h2 {
-  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
+  font-size: var(--study-section-size);
   font-weight: 700;
   letter-spacing: -.015em;
   line-height: 1.25;
@@ -91,7 +91,7 @@
 .sectionIntro > p {
   margin: 4px 0 0;
   color: #4e5351;
-  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-size: var(--study-body-size);
   line-height: 1.6;
 }
 
@@ -400,7 +400,7 @@
 .nealInterpretation {
   margin: 22px 0 0;
   color: #343837;
-  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-size: var(--study-body-size);
   line-height: 1.6;
 }
 
@@ -526,7 +526,7 @@
 .closing > p {
   margin: 18px 0 0;
   color: #4e5351;
-  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-size: var(--study-body-size);
   line-height: 1.6;
 }
 
