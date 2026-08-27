@@ -368,7 +368,7 @@
 }
 
 .findingCopy {
-  width: min(100%, 1120px);
+  width: min(100%, var(--study-canvas));
   margin: 0 auto;
   font-size: clamp(1.12rem, 1.8vw, 1.35rem);
   line-height: 1.62;
@@ -410,9 +410,40 @@
   line-height: 1.38;
 }
 
+.storyStatPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: min(100%, var(--study-canvas));
+  margin: 46px auto 0;
+  font-family: var(--font-body);
+}
+
+.storyStatPair > div {
+  padding: 28px 30px 30px;
+  background: #fbf8f1;
+}
+
+.storyStatPair dt {
+  color: #a43e2c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.55rem, 5vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+
+.storyStatPair dd {
+  max-width: 430px;
+  margin: 14px 0 0;
+  color: #343837;
+  font-size: clamp(.98rem, 1.4vw, 1.12rem);
+  line-height: 1.45;
+}
+
 .panelChart {
-  width: min(100%, 1120px);
-  margin: 72px auto;
+  width: min(100%, var(--study-canvas));
+  margin: 56px auto 52px;
   padding: 38px 40px 32px;
   color: #f7f0e7;
   background: #171a19;
@@ -429,6 +460,7 @@
 .chartHeading h2,
 .chartHeading h3 {
   margin: 0;
+  color: #f7f0e7;
   font-size: clamp(1.45rem, 2.6vw, 2.35rem);
   letter-spacing: -.025em;
   line-height: 1.1;
@@ -470,6 +502,11 @@
 .minorityKey,
 .minorityBar {
   background: #df664d;
+}
+
+.tieKey,
+.tieBar {
+  background: #68706d;
 }
 
 .chartRows {
@@ -519,6 +556,49 @@
   color: #aaa69f;
   font-size: .76rem;
   line-height: 1.45;
+}
+
+.storyInterpretation {
+  padding-top: 4px;
+}
+
+.storyInterpretation h2 {
+  margin: 0 0 28px;
+  color: #171a19;
+  font-size: clamp(2.1rem, 4.2vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+}
+
+.storyInterpretation a {
+  color: #a43e2c;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.storyNextLink {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-top: 42px;
+  margin-left: max(0px, calc((100% - var(--study-canvas)) / 2));
+  color: #a43e2c;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.45vw, 1.14rem);
+  font-weight: 750;
+  line-height: 1.4;
+  text-underline-offset: 4px;
+}
+
+.storyNextLink span {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+
+.storyNextLink:hover span,
+.storyNextLink:focus-visible span {
+  transform: translateX(4px);
 }
 
 .matrixChart {
@@ -2822,6 +2902,21 @@
 
   .findingSection {
     padding: 76px 14px 80px;
+  }
+
+  .storyStatPair {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 34px;
+  }
+
+  .storyStatPair > div {
+    padding: 24px 22px 26px;
+  }
+
+  .storyNextLink {
+    margin-top: 36px;
+    margin-left: 0;
   }
 
   .panelChart {

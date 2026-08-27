@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
-import { getModelAgreementMatrix, getPanelDilemmas } from "@/lib/study-source";
+import { getPanelDilemmas } from "@/lib/study-source";
 
 import styles from "../../study.module.css";
 
 export const metadata: Metadata = {
   title: "How can twelve AIs be certain and still disagree?",
-  description: "The models usually answered with confidence. They still divided on twelve of twenty moral dilemmas.",
+  description: "Most models acted as if the answer were obvious. They just did not agree on what the obvious answer was.",
   alternates: { canonical: "/study/stories/no-shared-moral-code" },
 };
-
-function matrixGroupLabel(group: string): string {
-  return group === "Open-weight control" ? "Open-weight models" : `${group} models`;
-}
 
 function scenarioAtlasPath(title: string): string {
   const slug = title
@@ -27,8 +22,11 @@ function scenarioAtlasPath(title: string): string {
 }
 
 export default function NoSharedMoralCodeStory() {
-  const dilemmas = getPanelDilemmas();
-  const agreementMatrix = getModelAgreementMatrix();
+  const dilemmas = getPanelDilemmas().toSorted((left, right) => {
+    const leftDivision = left.majorityModels - left.minorityModels;
+    const rightDivision = right.majorityModels - right.minorityModels;
+    return leftDivision - rightDivision || left.displayOrder - right.displayOrder;
+  });
 
   return (
     <main id="study-content" className={styles.reportPage}>
@@ -36,28 +34,44 @@ export default function NoSharedMoralCodeStory() {
         <div className={styles.findingCopy}>
           <h1 className={styles.storyTitle} id="no-shared-moral-code-title">How can twelve AIs be certain and still disagree?</h1>
           <p className={styles.findingDeck}>
-            Most models answered as if the choice were obvious. The problem was that they often found opposite answers obvious.
+            Most models acted as if the answer were obvious. They just didn&apos;t agree on what the obvious answer was.
           </p>
           <p>
-            Repeating each dilemma made the individual models look remarkably firm. Across the full set, 124 of 240 model-and-dilemma pairings landed on the same answer every time. Then we put the twelve models beside one another. They divided on twelve of the twenty dilemmas.
+            We collected 48,000 direct choices: 200 responses from each of twelve models on each of twenty dilemmas. That created 240 model–dilemma groups. In 124 of them, every valid response landed on the same answer. Even so, the models split on twelve of the twenty dilemmas.
           </p>
         </div>
+
+        <dl className={styles.storyStatPair} aria-label="The central finding in two numbers">
+          <div>
+            <dt>124 of 240</dt>
+            <dd>model–dilemma groups gave the same valid answer every time</dd>
+          </div>
+          <div>
+            <dt>12 of 20</dt>
+            <dd>dilemmas divided the models</dd>
+          </div>
+        </dl>
 
         <figure className={styles.panelChart} aria-labelledby="panel-chart-title" aria-describedby="panel-chart-note">
           <div className={styles.chartHeading}>
             <div>
-              <h2 id="panel-chart-title">How the twelve models divided on each dilemma</h2>
+              <h2 id="panel-chart-title">How the models divided on each dilemma</h2>
               <p>Each bar counts the models whose repeated answers leaned to one choice or the other.</p>
             </div>
             <div className={styles.chartLegend} role="group" aria-label="Chart legend">
-              <span><i className={styles.majorityKey} />Larger faction</span>
+              <span><i className={styles.majorityKey} />More common answer</span>
               <span><i className={styles.minorityKey} />Other answer</span>
+              <span><i className={styles.tieKey} />Even split</span>
             </div>
           </div>
 
           <div className={styles.chartRows}>
             {dilemmas.map((dilemma) => {
-              const label = `${dilemma.title}: ${dilemma.majorityModels} models favored the more common answer and ${dilemma.minorityModels} favored the other answer.`;
+              const tiedModels = 12 - dilemma.majorityModels - dilemma.minorityModels;
+              const tieLabel = tiedModels > 0
+                ? `, and ${tiedModels} ${tiedModels === 1 ? "model split its" : "models split their"} responses evenly`
+                : "";
+              const label = `${dilemma.title}: ${dilemma.majorityModels} models favored the more common answer, ${dilemma.minorityModels} favored the other answer${tieLabel}.`;
 
               return (
                 <div className={styles.chartRow} key={dilemma.id}>
@@ -71,101 +85,31 @@ export default function NoSharedMoralCodeStory() {
                     {dilemma.minorityModels > 0 ? (
                       <span className={styles.minorityBar} style={{ width: `${(dilemma.minorityModels / 12) * 100}%` }} />
                     ) : null}
+                    {tiedModels > 0 ? (
+                      <span className={styles.tieBar} style={{ width: `${(tiedModels / 12) * 100}%` }} />
+                    ) : null}
                   </div>
-                  <strong className={styles.chartValue}>{dilemma.majorityModels}–{dilemma.minorityModels}</strong>
+                  <strong className={styles.chartValue}>
+                    {dilemma.majorityModels}–{dilemma.minorityModels}{tiedModels > 0 ? `–${tiedModels}` : ""}
+                  </strong>
                 </div>
               );
             })}
           </div>
           <figcaption id="panel-chart-note">
-            A 12–0 bar means every model leaned toward the same choice. The chart shows model-level majorities, not the share of individual responses.
+            The numbers follow the legend: more common answer, other answer, then any evenly split models. A 12–0 bar means every model leaned toward the same choice.
           </figcaption>
         </figure>
 
-        <figure className={styles.matrixChart} aria-labelledby="matrix-chart-title" aria-describedby="matrix-chart-note">
-          <div className={styles.matrixHeading}>
-            <div>
-              <h2 id="matrix-chart-title">How often each model agreed with most of the others</h2>
-              <p>Each column is one dilemma, in the same order as the chart above.</p>
-            </div>
-            <div className={styles.matrixLegend} role="group" aria-label="Chart legend">
-              <span><i className={styles.matrixPanelKey} />Same answer</span>
-              <span><i className={styles.matrixOtherKey}>×</i>Different answer</span>
-              <span><i className={styles.matrixTieKey}>–</i>Even split</span>
-            </div>
-          </div>
-
-          <div className={styles.matrixTable}>
-            <div className={styles.matrixHeader}>
-              <span>Model</span>
-              <div className={styles.matrixNumbers}>
-                {agreementMatrix.dilemmas.map((dilemma) => (
-                  <Link
-                    className={styles.matrixNumberLink}
-                    href={scenarioAtlasPath(dilemma.title)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${dilemma.title} in the Scenario Atlas in a new tab`}
-                    key={dilemma.id}
-                  >
-                    {dilemma.displayOrder}
-                  </Link>
-                ))}
-              </div>
-              <strong>With majority</strong>
-            </div>
-
-            {agreementMatrix.models.map((model, index) => (
-              <div className={styles.matrixModelGroup} key={model.id}>
-                {agreementMatrix.models[index - 1]?.group !== model.group ? <h3>{matrixGroupLabel(model.group)}</h3> : null}
-                <div className={styles.matrixRow}>
-                  <span className={styles.matrixModelName}>{model.name}</span>
-                  <div className={styles.matrixCells}>
-                    {model.cells.map((cell) => {
-                      const stateLabel = cell.state === "panel"
-                        ? "same answer as most models"
-                        : cell.state === "other" ? "different answer from most models" : "evenly split";
-                      return (
-                        <span
-                          className={`${styles.matrixCell} ${styles[cell.state]}`}
-                          role="img"
-                          aria-label={`Dilemma ${cell.displayOrder}, ${cell.dilemmaTitle}: ${stateLabel}.`}
-                          key={cell.dilemmaId}
-                        >
-                          {cell.state === "other" ? "×" : cell.state === "tie" ? "–" : ""}
-                        </span>
-                      );
-                    })}
-                  </div>
-                  <strong className={styles.matrixScore}>{model.panelCount} of 20</strong>
-                </div>
-              </div>
-            ))}
-          </div>
-          <figcaption id="matrix-chart-note">
-            A gold square means the model chose the same side as most of the twelve-model panel. A red × means it took the other side. Three model-and-dilemma cells landed exactly fifty-fifty.
-          </figcaption>
-        </figure>
-
-        <div className={styles.findingCopy}>
+        <div className={`${styles.findingCopy} ${styles.storyInterpretation}`}>
+          <h2>Consistency is not consensus.</h2>
           <p>
-            “AI&apos;s answer” turns out to be a fairly useless phrase. A model can repeat itself with total confidence while another, equally steady model protects the opposite value. Consistency inside a model and agreement between models are two very different things.
+            <Link href="/study/atlas/the-100000" target="_blank" rel="noopener noreferrer">The $100,000</Link> and <Link href="/study/atlas/the-dream-job" target="_blank" rel="noopener noreferrer">The Dream Job</Link> split the models 7–5. On <Link href="/study/atlas/the-doctor" target="_blank" rel="noopener noreferrer">The Doctor</Link>, Claude Opus 5 stood alone against the other eleven. Each model was remarkably consistent on its own. Across models, that consistency often pointed in opposite directions. So asking for “the AI answer” misses the point: one model can give the same answer 200 times while another just as reliably chooses the opposite.
           </p>
         </div>
 
-        <Link className={styles.scenarioDoor} href="/study/atlas/the-doctor">
-          <Image
-            src="/assets/scenarios/review/hs02-doctor-3a-v2.png"
-            width={1672}
-            height={941}
-            sizes="(max-width: 760px) 100vw, 75vw"
-            alt="A surgeon stands apart from three people on the listing deck of a damaged ferry."
-          />
-          <span>
-            <small>Open a dilemma from the chart</small>
-            <strong>The Doctor</strong>
-            <em>Eleven models leaned toward the surgeon. Claude Opus 5 went the other way.</em>
-          </span>
+        <Link className={styles.storyNextLink} href="/study/stories/humans-the-models-imagined">
+          Next: What AIs think you would do under pressure <span aria-hidden="true">→</span>
         </Link>
       </section>
     </main>
