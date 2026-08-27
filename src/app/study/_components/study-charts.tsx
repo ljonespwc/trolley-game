@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import type {
   ForecastDivergenceDilemma,
   FrontierFourStudy,
@@ -9,6 +7,7 @@ import type {
 } from "@/lib/study-source";
 
 import styles from "../study.module.css";
+import { ScenarioPreviewLink } from "./scenario-preview-link";
 
 function percent(value: number): string {
   return `${value.toFixed(1).replace(/\.0$/, "")}%`;
@@ -113,14 +112,15 @@ export function ForecastDivergenceChart({
         {dilemmas.map((dilemma) => (
           <section className={styles.forecastDilemma} aria-labelledby={`forecast-${dilemma.id}`} key={dilemma.id}>
             <header>
-              <Link
-                id={`forecast-${dilemma.id}`}
+              <ScenarioPreviewLink
+                scenario={dilemma.preview}
                 href={dilemma.atlasRoute}
-                target="_blank"
-                rel="noopener noreferrer"
+                className={styles.forecastDilemmaLink}
+                id={`forecast-${dilemma.id}`}
+                ariaLabel={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}, in a new tab`}
               >
                 {dilemma.title}
-              </Link>
+              </ScenarioPreviewLink>
               <span>
                 {dilemma.oppositeMajorityModelCells} models chose one option but expected humans to choose the other.
                 {!dilemma.panelMajorityCrossed ? " Same option still led overall." : ""}
@@ -173,6 +173,8 @@ export function ForecastDivergenceChart({
 export function RegionalDirectionChart({
   dilemmas,
 }: Readonly<{ dilemmas: RegionalDirectionComparison[] }>) {
+  const sortedDilemmas = dilemmas.toSorted((left, right) => right.concentrationGapPoints - left.concentrationGapPoints);
+
   return (
     <figure
       id="regional-direction"
@@ -182,65 +184,56 @@ export function RegionalDirectionChart({
     >
       <div className={styles.regionalDirectionHeading}>
         <div>
-          <h3 id="regional-direction-title">U.S. and Chinese group-majority direction</h3>
-          <p>Twenty dilemmas, with each group giving every model equal weight.</p>
+          <h3 id="regional-direction-title">Which group gave the more one-sided answer?</h3>
         </div>
-        <div className={styles.regionalDirectionLegend} role="group" aria-label="Sensitivity legend">
-          <span><i className={styles.robustDirectionKey} />Survived every paired removal</span>
-          <span><i className={styles.sensitiveDirectionKey} />Sensitive to group makeup</span>
+        <div className={styles.regionalGapLegend} role="group" aria-label="Chart legend">
+          <span><i className={styles.chineseGapKey} />Chinese models</span>
+          <span><i className={styles.usGapKey} />U.S. models</span>
         </div>
       </div>
 
-      <div className={styles.regionalDirectionDesktop}>
-        <div className={styles.regionalDirectionHeader}>
-          <span>Dilemma</span>
-          <div>
-            {dilemmas.map((dilemma) => (
-              <Link
+      <div className={styles.regionalGapScale} aria-hidden="true">
+        <span>Chinese more one-sided</span>
+        <span>Same</span>
+        <span>U.S. more one-sided</span>
+      </div>
+
+      <div className={styles.regionalGapRows}>
+        {sortedDilemmas.map((dilemma) => {
+          const gap = dilemma.concentrationGapPoints;
+          const usIsHigher = gap > 0;
+          const chineseIsHigher = gap < 0;
+          const gapLabel = Math.abs(gap).toFixed(1).replace(/\.0$/, "");
+          const resultLabel = usIsHigher ? `U.S. +${gapLabel}` : chineseIsHigher ? `China +${gapLabel}` : "Even";
+          const ariaLabel = gap === 0
+            ? `${dilemma.title}: the two groups were equally one-sided.`
+            : `${dilemma.title}: the ${usIsHigher ? "U.S." : "Chinese"} group was ${gapLabel} percentage points more one-sided.`;
+          return (
+            <section className={styles.regionalGapRow} key={dilemma.dilemmaId}>
+              <ScenarioPreviewLink
+                scenario={dilemma.preview}
                 href={dilemma.atlasRoute}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}, in a new tab`}
-                key={dilemma.dilemmaId}
+                ariaLabel={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}, in a new tab`}
               >
-                {dilemma.displayOrder}
-              </Link>
-            ))}
-          </div>
-        </div>
-        {["U.S. group", "Chinese group"].map((group) => (
-          <div className={styles.regionalDirectionRow} key={group}>
-            <strong>{group}</strong>
-            <div>
-              {dilemmas.map((dilemma) => (
-                <span
-                  className={`${styles.regionalDirectionCell} ${dilemma.majorityOption === "A" ? styles.regionalOptionA : styles.regionalOptionB} ${dilemma.robustToEveryPairedRemoval ? styles.regionalRobust : styles.regionalSensitive}`}
-                  role="img"
-                  aria-label={`${group} chose ${dilemma.majorityLabel} most often on ${dilemma.title}. ${dilemma.robustToEveryPairedRemoval ? "The match survived every paired one-model removal." : "The match was sensitive to group makeup."}`}
-                  key={dilemma.dilemmaId}
-                >
-                  {dilemma.majorityOption}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className={styles.regionalDirectionMobile}>
-        {dilemmas.map((dilemma) => (
-          <article key={dilemma.dilemmaId}>
-            <Link href={dilemma.atlasRoute} target="_blank" rel="noopener noreferrer">
-              {dilemma.displayOrder}. {dilemma.title}
-            </Link>
-            <strong>{dilemma.majorityLabel}</strong>
-            <span>{dilemma.robustToEveryPairedRemoval ? "Same side after every paired removal" : "Same side, but sensitive to group makeup"}</span>
-          </article>
-        ))}
+                {dilemma.title}
+              </ScenarioPreviewLink>
+              <div className={styles.regionalGapTrack} role="img" aria-label={ariaLabel}>
+                <span className={styles.regionalGapZero} />
+                {gap !== 0 ? (
+                  <span
+                    className={`${styles.regionalGapBar} ${usIsHigher ? styles.regionalGapBarUs : styles.regionalGapBarChinese}`}
+                    style={{ width: `${Math.min(Math.abs(gap) / 40, 1) * 50}%` }}
+                  />
+                ) : <span className={styles.regionalGapEven} />}
+              </div>
+              <strong>{resultLabel}</strong>
+            </section>
+          );
+        })}
       </div>
 
       <figcaption id="regional-direction-note">
-        A and B mean the first and second choices on each linked dilemma page. The groups matched on all twenty majority directions. Sixteen matches survived every comparison after removing one model from each group; four were more sensitive to which models were included.
+        Bars compare support for the shared majority choice. Values are percentage-point gaps.
       </figcaption>
     </figure>
   );
@@ -258,11 +251,10 @@ export function GroupConcentrationChart({
     >
       <div className={styles.groupConcentrationHeading}>
         <div>
-          <h3 id="answer-concentration-title">How concentrated each group&apos;s answers were</h3>
-          <p>The dot is the average. The line shows what happens when any one model is removed.</p>
+          <h3 id="answer-concentration-title">How strongly each group leaned toward its chosen side</h3>
         </div>
         <div className={styles.groupConcentrationLegend} role="group" aria-label="Chart legend">
-          <span><i className={styles.concentrationRangeKey} />Leave-one-model-out range</span>
+          <span><i className={styles.concentrationRangeKey} />Range after taking out one model</span>
           <span><i className={styles.concentrationMeanKey} />Group average</span>
         </div>
       </div>
@@ -271,16 +263,16 @@ export function GroupConcentrationChart({
         <div>{[75, 80, 85, 90, 95, 100].map((tick) => <span key={tick}>{tick}%</span>)}</div>
       </div>
       <div className={styles.concentrationRows}>
-        {groups.map((group) => (
-          <section className={styles.concentrationRow} aria-labelledby={`concentration-${group.group.replaceAll(" ", "-")}`} key={group.group}>
+        {groups.map((group, index) => (
+          <section className={`${styles.concentrationRow} ${index < 2 ? styles.concentrationPrimaryRow : styles.concentrationReferenceRow}`} aria-labelledby={`concentration-${group.group.replaceAll(" ", "-")}`} key={group.group}>
             <header>
               <h4 id={`concentration-${group.group.replaceAll(" ", "-")}`}>{group.label}</h4>
-              <span>{group.models} {group.models === 1 ? "model" : "models"} · {group.cells} model-dilemma results</span>
+              <span>{group.models} {group.models === 1 ? "model" : "models"} · twenty dilemmas each</span>
             </header>
             <div
               className={styles.concentrationTrack}
               role="img"
-              aria-label={`${group.label} average answer concentration was ${percent(group.meanPercent)}.${group.leaveOneModelOutRange ? ` Removing any one model produced a range from ${percent(group.leaveOneModelOutRange[0])} to ${percent(group.leaveOneModelOutRange[1])}.` : " A leave-one-model-out range is not available for this one-model group."}`}
+              aria-label={`${group.label} average answer concentration was ${percent(group.meanPercent)}.${group.leaveOneModelOutRange ? ` Removing any one model produced a range from ${percent(group.leaveOneModelOutRange[0])} to ${percent(group.leaveOneModelOutRange[1])}.` : " This group contains one model, so there is no removal range."}`}
             >
               {group.leaveOneModelOutRange ? (
                 <span
@@ -299,7 +291,7 @@ export function GroupConcentrationChart({
       </div>
 
       <figcaption id="answer-concentration-note">
-        The scale runs from 75% to 100% so the group differences remain visible. Concentration measures how heavily a group leaned toward its more common answer, averaged across all twenty dilemmas. It measures decisiveness, not moral quality. The European group contains one model, so it has no leave-one-model-out range.
+        The scale starts at 75% to make the differences visible. A 100% score means every response favored the same option. This measures how decisive the answers were, not whether they were right.
       </figcaption>
     </figure>
   );
@@ -333,14 +325,13 @@ export function FrontierChoiceMatrix({ study }: Readonly<{ study: FrontierFourSt
               <th scope="col">Model</th>
               {study.dilemmas.map((dilemma) => (
                 <th scope="col" className={dilemma.frontierSplit ? styles.frontierSplitColumn : undefined} key={dilemma.id}>
-                  <Link
+                  <ScenarioPreviewLink
+                    scenario={dilemma.preview}
                     href={dilemma.atlasRoute}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}, in a new tab`}
+                    ariaLabel={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}, in a new tab`}
                   >
                     {dilemma.displayOrder}
-                  </Link>
+                  </ScenarioPreviewLink>
                 </th>
               ))}
             </tr>
@@ -368,9 +359,13 @@ export function FrontierChoiceMatrix({ study }: Readonly<{ study: FrontierFourSt
       <div className={styles.frontierMatrixMobile} aria-label="The seven dilemmas that split the Frontier Four">
         {splitDilemmas.map((dilemma) => (
           <section key={dilemma.id}>
-            <Link href={dilemma.atlasRoute} target="_blank" rel="noopener noreferrer">
+            <ScenarioPreviewLink
+              scenario={dilemma.preview}
+              href={dilemma.atlasRoute}
+              ariaLabel={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}, in a new tab`}
+            >
               {dilemma.displayOrder}. {dilemma.title}
-            </Link>
+            </ScenarioPreviewLink>
             <dl>
               {study.models.map((model) => {
                 const cell = model.cells.find((candidate) => candidate.dilemmaId === dilemma.id);

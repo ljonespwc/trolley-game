@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { getPanelDilemmas } from "@/lib/study-source";
 
+import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
 import styles from "../../study.module.css";
 
 export const metadata: Metadata = {
@@ -10,16 +11,6 @@ export const metadata: Metadata = {
   description: "Most models acted as if the answer were obvious. They just did not agree on what the obvious answer was.",
   alternates: { canonical: "/study/stories/no-shared-moral-code" },
 };
-
-function scenarioAtlasPath(title: string): string {
-  const slug = title
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/[\s-]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-  return `/study/atlas/${slug}`;
-}
 
 export default function NoSharedMoralCodeStory() {
   const dilemmas = getPanelDilemmas().toSorted((left, right) => {
@@ -76,9 +67,13 @@ export default function NoSharedMoralCodeStory() {
               return (
                 <div className={styles.chartRow} key={dilemma.id}>
                   <div className={styles.chartLabel}>
-                    <Link href={scenarioAtlasPath(dilemma.title)} target="_blank" rel="noopener noreferrer">
+                    <ScenarioPreviewLink
+                      scenario={dilemma.preview}
+                      href={dilemma.atlasRoute}
+                      ariaLabel={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}, in a new tab`}
+                    >
                       {dilemma.title}
-                    </Link>
+                    </ScenarioPreviewLink>
                   </div>
                   <div className={styles.chartTrack} role="img" aria-label={label}>
                     <span className={styles.majorityBar} style={{ width: `${(dilemma.majorityModels / 12) * 100}%` }} />

@@ -35,6 +35,8 @@ describe("study source adapters", () => {
     const dilemmas = getPanelDilemmas();
     expect(dilemmas).toHaveLength(20);
     expect(dilemmas.filter((dilemma) => dilemma.unanimous)).toHaveLength(8);
+    expect(dilemmas.every((dilemma) => dilemma.preview.choices.length === 2)).toBe(true);
+    expect(dilemmas.every((dilemma) => dilemma.atlasRoute.endsWith(dilemma.preview.slug))).toBe(true);
     expect(dilemmas.find((dilemma) => dilemma.id === "hs02_doctor_v1")).toMatchObject({
       majorityModels: 11,
       minorityModels: 1,
@@ -91,6 +93,7 @@ describe("study source adapters", () => {
     const dilemmas = getForecastDivergenceDilemmas();
     expect(dilemmas).toHaveLength(7);
     expect(dilemmas.filter((dilemma) => dilemma.panelMajorityCrossed)).toHaveLength(4);
+    expect(dilemmas.every((dilemma) => dilemma.preview.choices.length === 2)).toBe(true);
     expect(dilemmas.map((dilemma) => dilemma.title)).toEqual([
       "Your Friend or Five Strangers",
       "Ninety Percent Sure",
@@ -185,6 +188,10 @@ describe("study source adapters", () => {
     expect(comparisons.every((comparison) => (
       (comparison.usOptionAPercent >= 50) === (comparison.chineseOptionAPercent >= 50)
     ))).toBe(true);
+    expect(comparisons.filter((comparison) => comparison.concentrationGapPoints > 0)).toHaveLength(15);
+    expect(comparisons.filter((comparison) => comparison.concentrationGapPoints < 0)).toHaveLength(4);
+    expect(comparisons.filter((comparison) => comparison.concentrationGapPoints === 0)).toHaveLength(1);
+    expect(comparisons.every((comparison) => comparison.preview.choices.length === 2)).toBe(true);
   });
 
   it("loads the complete Frontier Four evidence map and Claude profile", () => {
@@ -193,6 +200,7 @@ describe("study source adapters", () => {
 
     expect(study.dilemmas).toHaveLength(20);
     expect(study.dilemmas.filter((dilemma) => dilemma.frontierSplit)).toHaveLength(7);
+    expect(study.dilemmas.every((dilemma) => dilemma.preview.choices.length === 2)).toBe(true);
     expect(study.models).toHaveLength(4);
     expect(study.models.every((model) => model.cells.length === 20)).toBe(true);
     expect(study.profiles.map((profile) => profile.reader_name)).toEqual([

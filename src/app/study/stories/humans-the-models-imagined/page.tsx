@@ -22,12 +22,16 @@ export default function HumansTheModelsImaginedStory() {
         <header className={styles.chapterIntro}>
           <h1 className={styles.storyTitle} id="humans-the-models-imagined-title">What AIs think you would do under pressure.</h1>
           <p className={styles.chapterDeck}>
-            The models thought humans would be less decisive, more self-protective, more cautious, and less willing to step in than they were themselves.
+            The models thought humans would be more self-protective, more cautious, and less willing to step in than they were themselves.
           </p>
+        </header>
+
+        <div className={styles.chapterLead}>
+          <h2>The models expected humans to be less decisive almost every time.</h2>
           <p>
             We collected 6,000 forecasts of human choices: 25 from each model for each dilemma. In 221 of 240 model–dilemma comparisons, the model was more decisive about its own answer than it expected humans to be.
           </p>
-        </header>
+        </div>
 
         <MoralDirectionChart directions={moralDirections} />
 

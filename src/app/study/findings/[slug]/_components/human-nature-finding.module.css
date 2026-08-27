@@ -60,10 +60,10 @@
 .deck {
   max-width: 1020px;
   margin: 36px 0 0;
-  color: #343837;
+  color: #2f3432;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.42rem, 2.55vw, 2rem);
-  line-height: 1.4;
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  line-height: 1.36;
 }
 
 .answer {

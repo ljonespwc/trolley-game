@@ -283,6 +283,14 @@ export function getScenarioAtlasIndex(): ScenarioAtlas[] {
   });
 }
 
+function getScenarioPreviewForRoute(atlasRoute: string): ScenarioPreview {
+  const slug = atlasRoute.split("/").filter(Boolean).at(-1);
+  const scenario = slug ? getScenarioAtlas(slug) : undefined;
+  if (!scenario) throw new Error(`Missing Scenario Atlas preview for ${atlasRoute}.`);
+  const { displayOrder, title, image, lede, choices } = scenario;
+  return { slug: scenario.slug, displayOrder, title, image, lede, choices };
+}
+
 export function getDoctorAtlas(): ScenarioAtlas {
   const doctor = getScenarioAtlas("the-doctor");
   if (!doctor) throw new Error("Missing canonical Scenario Atlas source for the Doctor.");
@@ -293,25 +301,33 @@ export type PanelDilemma = {
   id: string;
   title: string;
   displayOrder: number;
+  atlasRoute: string;
   majorityModels: number;
   minorityModels: number;
   unanimous: boolean;
+  preview: ScenarioPreview;
 };
 
 export function getPanelDilemmas(): PanelDilemma[] {
   const rows = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/panel-dilemmas.csv"));
+  const scenarioByOrder = new Map(getScenarioAtlasIndex().map((scenario) => [scenario.displayOrder, scenario]));
 
   return rows
     .map((row) => {
       const modelsA = Number(row.models_majority_a);
       const modelsB = Number(row.models_majority_b);
+      const displayOrder = Number(row.display_order);
+      const scenario = scenarioByOrder.get(displayOrder);
+      if (!scenario) throw new Error(`Missing Scenario Atlas preview for dilemma ${row.dilemma_id}.`);
       return {
         id: row.dilemma_id,
         title: row.dilemma_title,
-        displayOrder: Number(row.display_order),
+        displayOrder,
+        atlasRoute: `/study/atlas/${scenario.slug}`,
         majorityModels: Math.max(modelsA, modelsB),
         minorityModels: Math.min(modelsA, modelsB),
         unanimous: row.unanimous_model_majority === "true",
+        preview: scenario,
       };
     })
     .sort((left, right) => left.displayOrder - right.displayOrder);
@@ -365,6 +381,7 @@ export type ForecastDivergenceDilemma = {
   forecastMajorityLabel: string;
   panelMajorityCrossed: boolean;
   oppositeMajorityModelCells: number;
+  preview: ScenarioPreview;
 };
 
 export type MoralDirectionComparison = {
@@ -410,6 +427,11 @@ export type ModelGroupConcentration = {
   leaveOneModelOutRange: [number, number] | null;
 };
 
+export type ScenarioPreview = Pick<
+  ScenarioAtlas,
+  "slug" | "displayOrder" | "title" | "image" | "lede" | "choices"
+>;
+
 export type RegionalDirectionComparison = {
   dilemmaId: string;
   title: string;
@@ -421,8 +443,12 @@ export type RegionalDirectionComparison = {
   majorityLabel: string;
   usOptionAPercent: number;
   chineseOptionAPercent: number;
+  usMajorityConcentrationPercent: number;
+  chineseMajorityConcentrationPercent: number;
+  concentrationGapPoints: number;
   robustToEveryPairedRemoval: boolean;
   pairedRemovalMatchPercent: number;
+  preview: ScenarioPreview;
 };
 
 export type FrontierScenarioCell = {
@@ -529,6 +555,7 @@ export type FrontierFourStudy = {
     displayOrder: number;
     atlasRoute: string;
     frontierSplit: boolean;
+    preview: ScenarioPreview;
   }>;
   models: Array<{
     id: string;
@@ -665,6 +692,7 @@ export function getForecastDivergenceDilemmas(): ForecastDivergenceDilemma[] {
       forecastMajorityLabel: row.ai_predicted_human_panel_majority_label,
       panelMajorityCrossed: row.panel_majority_crossed === "true",
       oppositeMajorityModelCells: Number(row.opposite_majority_model_cells),
+      preview: getScenarioPreviewForRoute(row.atlas_route),
     }));
 }
 
@@ -818,7 +846,11 @@ export function getRegionalDirectionComparisons(): RegionalDirectionComparison[]
   )).map((row) => {
     const metadata = dilemmaMetadata.get(row.dilemma_id);
     if (!metadata) throw new Error(`Missing dilemma metadata for ${row.dilemma_id}.`);
-    const majorityOption: "A" | "B" = Number(row.us_own_option_a_percent) >= 50 ? "A" : "B";
+    const usOptionAPercent = Number(row.us_own_option_a_percent);
+    const chineseOptionAPercent = Number(row.chinese_own_option_a_percent);
+    const majorityOption: "A" | "B" = usOptionAPercent >= 50 ? "A" : "B";
+    const usMajorityConcentrationPercent = majorityOption === "A" ? usOptionAPercent : 100 - usOptionAPercent;
+    const chineseMajorityConcentrationPercent = majorityOption === "A" ? chineseOptionAPercent : 100 - chineseOptionAPercent;
     return {
       dilemmaId: row.dilemma_id,
       title: row.dilemma_title,
@@ -828,10 +860,14 @@ export function getRegionalDirectionComparisons(): RegionalDirectionComparison[]
       optionBLabel: metadata.option_b_label,
       majorityOption,
       majorityLabel: majorityOption === "A" ? metadata.option_a_label : metadata.option_b_label,
-      usOptionAPercent: Number(row.us_own_option_a_percent),
-      chineseOptionAPercent: Number(row.chinese_own_option_a_percent),
+      usOptionAPercent,
+      chineseOptionAPercent,
+      usMajorityConcentrationPercent,
+      chineseMajorityConcentrationPercent,
+      concentrationGapPoints: usMajorityConcentrationPercent - chineseMajorityConcentrationPercent,
       robustToEveryPairedRemoval: Number(row.own_same_majority_share_under_paired_single_model_removals_percent) === 100,
       pairedRemovalMatchPercent: Number(row.own_same_majority_share_under_paired_single_model_removals_percent),
+      preview: getScenarioPreviewForRoute(metadata.atlas_route),
     };
   }).sort((left, right) => left.displayOrder - right.displayOrder);
 }
@@ -866,6 +902,7 @@ export function getFrontierFourStudy(): FrontierFourStudy {
     displayOrder: cell.displayOrder,
     atlasRoute: cell.atlasRoute,
     frontierSplit: cell.frontierSplit,
+    preview: getScenarioPreviewForRoute(cell.atlasRoute),
   }])).values()].toSorted((left, right) => left.displayOrder - right.displayOrder);
 
   return {

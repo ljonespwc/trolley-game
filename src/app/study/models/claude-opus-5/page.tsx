@@ -7,6 +7,7 @@ import {
   getScenarioAtlasIndex,
 } from "@/lib/study-source";
 
+import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
 import styles from "../../study.module.css";
 
 export const metadata: Metadata = {
@@ -53,9 +54,13 @@ export default function ClaudeProfilePage() {
             if (!scenario) return null;
             return (
               <div className={styles.fingerprintRow} key={cell.dilemmaId}>
-                <Link href={cell.atlasRoute} target="_blank" rel="noopener noreferrer">
+                <ScenarioPreviewLink
+                  scenario={scenario}
+                  href={cell.atlasRoute}
+                  ariaLabel={`Open dilemma ${cell.displayOrder}, ${cell.dilemmaTitle}, in a new tab`}
+                >
                   {cell.displayOrder}. {cell.dilemmaTitle}
-                </Link>
+                </ScenarioPreviewLink>
                 <div
                   className={styles.fingerprintTrack}
                   role="img"
