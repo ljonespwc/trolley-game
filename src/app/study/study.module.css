@@ -1805,13 +1805,6 @@
   padding: 0;
 }
 
-.methodList section > span {
-  color: #b44732;
-  font-family: var(--font-body);
-  font-size: .78rem;
-  font-weight: 800;
-}
-
 .fullFindingList h2,
 .methodList h2 {
   margin: 0;
@@ -2008,7 +2001,7 @@
 }
 
 .methodList section {
-  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .methodList section:last-child {
