@@ -310,11 +310,10 @@ export function FrontierChoiceMatrix({ study }: Readonly<{ study: FrontierFourSt
       <div className={styles.frontierMatrixHeading}>
         <div>
           <h2 id="frontier-matrix-title">Twenty dilemmas. Seven splits.</h2>
-          <p>Each letter marks the choice that model made most often. Split columns are outlined.</p>
         </div>
         <div className={styles.frontierMatrixLegend} role="group" aria-label="Chart legend">
-          <span><i className={styles.frontierAKey}>A</i>First choice</span>
-          <span><i className={styles.frontierBKey}>B</i>Second choice</span>
+          <span><i className={styles.frontierAKey}>A</i>Choice A</span>
+          <span><i className={styles.frontierBKey}>B</i>Choice B</span>
         </div>
       </div>
 
@@ -322,15 +321,16 @@ export function FrontierChoiceMatrix({ study }: Readonly<{ study: FrontierFourSt
         <table>
           <thead>
             <tr>
-              <th scope="col">Model</th>
+              <th scope="col"><span className={styles.visuallyHidden}>Model</span></th>
               {study.dilemmas.map((dilemma) => (
                 <th scope="col" className={dilemma.frontierSplit ? styles.frontierSplitColumn : undefined} key={dilemma.id}>
                   <ScenarioPreviewLink
                     scenario={dilemma.preview}
                     href={dilemma.atlasRoute}
-                    ariaLabel={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}, in a new tab`}
+                    ariaLabel={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}${dilemma.frontierSplit ? ", which split the Frontier Four" : ""}, in a new tab`}
                   >
                     {dilemma.displayOrder}
+                    {dilemma.frontierSplit ? <span className={styles.visuallyHidden}> (Frontier Four split)</span> : null}
                   </ScenarioPreviewLink>
                 </th>
               ))}
@@ -344,7 +344,8 @@ export function FrontierChoiceMatrix({ study }: Readonly<{ study: FrontierFourSt
                   <td className={cell.frontierSplit ? styles.frontierSplitColumn : undefined} key={cell.dilemmaId}>
                     <span
                       className={cell.majorityOption === "A" ? styles.frontierA : styles.frontierB}
-                      title={`${cell.dilemmaTitle}: ${cell.majorityLabel} (${percent(cell.majorityConcentrationPercent)})`}
+                      aria-label={`${cell.dilemmaTitle}: ${cell.majorityLabel} (${percent(cell.majorityConcentrationPercent)})`}
+                      data-tooltip={`${cell.dilemmaTitle}: ${cell.majorityLabel} (${percent(cell.majorityConcentrationPercent)})`}
                     >
                       {cell.majorityOption}
                     </span>
@@ -378,7 +379,7 @@ export function FrontierChoiceMatrix({ study }: Readonly<{ study: FrontierFourSt
       </div>
 
       <figcaption id="frontier-matrix-note">
-        The letters show each model&apos;s majority choice across repeated fresh responses, not a single answer. Open any numbered dilemma to see the full wording, image, and model-level percentages.
+        Each cell summarizes up to 200 fresh responses from that model. Hover over a number to preview the dilemma and its choices.
       </figcaption>
     </figure>
   );
