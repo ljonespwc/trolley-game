@@ -272,6 +272,10 @@ rhetorical questions weakens the ending.
 - Chart titles and data marks keep their own scale. The shared editorial
   hierarchy governs the copy around a chart, not the chart's internal visual
   system.
+- On the Findings catalog, keep the three feature-story card titles at regular
+  weight and the individual finding questions at medium weight. The section
+  headings remain bold so the page has structure without turning every line
+  into an announcement.
 - Let the evidence determine whether a section is one column, split, stacked,
   dark, light, illustrated, or mostly typographic.
 - Keep charts visually related through typography, captions, labels, and focus
