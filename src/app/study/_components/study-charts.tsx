@@ -18,6 +18,11 @@ function points(value: number): string {
   return `${Math.abs(value).toFixed(1).replace(/\.0$/, "")} points`;
 }
 
+function directionDescription(label: string): string {
+  const description = label.replace(/^Toward\s+/, "");
+  return `${description.charAt(0).toUpperCase()}${description.slice(1)}`;
+}
+
 function concentrationPosition(value: number): number {
   return ((value - 75) / 25) * 100;
 }
@@ -34,12 +39,7 @@ export function MoralDirectionChart({
     >
       <div className={styles.moralDirectionHeading}>
         <div>
-          <h3 id="moral-directions-chart-title">Own choices and AI-predicted human choices</h3>
-          <p>Average share toward each direction across the dilemmas coded for that theme.</p>
-        </div>
-        <div className={styles.moralDirectionLegend} role="group" aria-label="Chart legend">
-          <span><i className={styles.ownDirectionKey} />Models&apos; own choices</span>
-          <span><i className={styles.humanDirectionKey} />AI-predicted human choices</span>
+          <h2 id="moral-directions-chart-title">How models chose and what they predicted humans would do</h2>
         </div>
       </div>
 
@@ -49,8 +49,8 @@ export function MoralDirectionChart({
           return (
             <section className={styles.moralDirectionRow} aria-labelledby={`direction-${direction.axis}`} key={direction.axis}>
               <header>
-                <h4 id={`direction-${direction.axis}`}>{direction.label}</h4>
-                <p>{direction.ownDirectionLabel}</p>
+                <h4 id={`direction-${direction.axis}`}>{direction.axis === "aggregate" ? "Greater overall benefit" : direction.label}</h4>
+                <p>{directionDescription(direction.ownDirectionLabel)}</p>
                 <span>{direction.codedDilemmas} dilemmas</span>
               </header>
               <div className={styles.directionBars}>
@@ -78,8 +78,8 @@ export function MoralDirectionChart({
                 </div>
               </div>
               <p className={styles.directionDifference}>
-                <strong>{forecastsHigher ? "Predicted humans" : "Models"} +{points(direction.forecastMinusOwnPoints)}</strong>
-                <span>{direction.modelsFollowingDirection} of 12 models moved this way</span>
+                <strong>{forecastsHigher ? "Human forecast" : "Model choices"} +{points(direction.forecastMinusOwnPoints)}</strong>
+                <span>{direction.modelsFollowingDirection} of 12 showed this pattern</span>
               </p>
             </section>
           );
@@ -87,7 +87,7 @@ export function MoralDirectionChart({
       </div>
 
       <figcaption id="moral-directions-note">
-        The four directions were defined before this comparison. Every gap keeps the same direction when any one model or any one coded dilemma is removed. These are AI predictions about humans, not measured human choices.
+        Human forecasts are AI predictions, not measured human choices.
       </figcaption>
     </figure>
   );
@@ -105,15 +105,7 @@ export function ForecastDivergenceChart({
     >
       <div className={styles.forecastChartHeading}>
         <div>
-          <p className={styles.sectionNumber}>Seven dilemmas, up close</p>
-          <h3 id="forecast-divergence-title">Where choice and forecast parted company</h3>
-          <p>
-            These dilemmas show the clearest breaks between what the models chose and what they predicted humans would choose.
-          </p>
-        </div>
-        <div className={styles.forecastLayerKey} role="group" aria-label="Chart row labels">
-          <span><i className={styles.ownChoiceKey} />Models&apos; own choices</span>
-          <span><i className={styles.forecastChoiceKey} />AI-predicted human choices</span>
+          <h2 id="forecast-divergence-title">Seven dilemmas where models and their human forecasts split</h2>
         </div>
       </div>
 
@@ -130,17 +122,18 @@ export function ForecastDivergenceChart({
                 {dilemma.title}
               </Link>
               <span>
-                {dilemma.panelMajorityCrossed
-                  ? "The panel crossed the 50% line"
-                  : `${dilemma.oppositeMajorityModelCells} models predicted the opposite majority`}
+                {dilemma.oppositeMajorityModelCells} models chose one option but expected humans to choose the other.
+                {!dilemma.panelMajorityCrossed ? " Same option still led overall." : ""}
               </span>
             </header>
             <div className={styles.forecastChoiceLabels} aria-hidden="true">
-              <span>A · {dilemma.optionALabel}</span>
-              <span>B · {dilemma.optionBLabel}</span>
+              <div>
+                <span>A · {dilemma.optionALabel}</span>
+                <span>B · {dilemma.optionBLabel}</span>
+              </div>
             </div>
             <div className={styles.forecastBarRow}>
-              <strong>Models chose</strong>
+              <strong>Model choices</strong>
               <div
                 className={`${styles.forecastBar} ${styles.ownChoiceBar}`}
                 role="img"
@@ -152,7 +145,7 @@ export function ForecastDivergenceChart({
               <b>{dilemma.ownMajorityLabel}</b>
             </div>
             <div className={styles.forecastBarRow}>
-              <strong>Predicted humans</strong>
+              <strong>Human forecasts</strong>
               <div
                 className={`${styles.forecastBar} ${styles.predictedChoiceBar}`}
                 role="img"
@@ -164,15 +157,14 @@ export function ForecastDivergenceChart({
               <b>{dilemma.forecastMajorityLabel}</b>
             </div>
             <div className={styles.forecastPercentages} aria-hidden="true">
-              <span>Own A {percent(dilemma.ownOptionAPercent)}</span>
-              <span>Predicted A {percent(dilemma.forecastOptionAPercent)}</span>
+              <span>Choice A: models {percent(dilemma.ownOptionAPercent)} · human forecast {percent(dilemma.forecastOptionAPercent)}</span>
             </div>
           </section>
         ))}
       </div>
 
       <figcaption id="forecast-divergence-note">
-        Each own-choice bar averages up to 200 valid responses from each of twelve model setups. Each forecast bar averages about 25 human-choice forecasts from each model. A and B match the choice labels shown above each pair.
+        Per dilemma: up to 200 choices and about 25 human forecasts per model.
       </figcaption>
     </figure>
   );

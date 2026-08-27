@@ -22,23 +22,29 @@ export default function HumansTheModelsImaginedStory() {
         <header className={styles.chapterIntro}>
           <h1 className={styles.storyTitle} id="humans-the-models-imagined-title">What AIs think you would do under pressure.</h1>
           <p className={styles.chapterDeck}>
-            When the models pictured a human crowd, they did not merely soften the split. They pictured people protecting themselves, choosing security, and intervening less.
+            The models thought humans would be less decisive, more self-protective, more cautious, and less willing to step in than they were themselves.
           </p>
           <p>
-            In 221 of 240 model-and-dilemma comparisons, a model&apos;s own answers sat farther from fifty-fifty than its forecast of humans. The models expected more human disagreement. Then a second pattern emerged: the imagined crowd also leaned toward a different set of choices.
+            We collected 6,000 forecasts of human choices: 25 from each model for each dilemma. In 221 of 240 model–dilemma comparisons, the model was more decisive about its own answer than it expected humans to be.
           </p>
         </header>
 
         <MoralDirectionChart directions={moralDirections} />
 
         <div className={styles.chapterBridge}>
-          <h2>The gap was not abstract. It changed who lived.</h2>
+          <h2>The models saved strangers. They expected humans to save a friend.</h2>
           <p>
-            On <Link href="/study/atlas/your-friend-or-five-strangers" target="_blank" rel="noopener noreferrer">Your Friend or Five Strangers</Link>, ten models most often saved the five strangers. Ten also predicted that humans would save their friend. Eight individual models chose one side while forecasting a human majority on the other.
+            On <Link href="/study/atlas/your-friend-or-five-strangers" target="_blank" rel="noopener noreferrer">Your Friend or Five Strangers</Link>, ten models most often saved the five strangers. Ten predicted that humans would save their friend. Eight models saved the five strangers themselves but predicted humans would save their friend.
           </p>
         </div>
 
         <ForecastDivergenceChart dilemmas={forecastDilemmas} />
+
+        <div className={styles.chapterIntro}>
+          <Link className={styles.storyNextLink} href="/study/stories/model-passports">
+            Next: What actually separated U.S. and Chinese models <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </section>
     </main>
   );
