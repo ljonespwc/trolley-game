@@ -1,6 +1,7 @@
 import type {
   ForecastDivergenceDilemma,
   FrontierFourStudy,
+  ModelPairStructure,
   ModelGroupConcentration,
   MoralDirectionComparison,
   RegionalDirectionComparison,
@@ -175,6 +176,7 @@ export function RegionalDirectionChart({
   dilemmas,
 }: Readonly<{ dilemmas: RegionalDirectionComparison[] }>) {
   const sortedDilemmas = dilemmas.toSorted((left, right) => right.concentrationGapPoints - left.concentrationGapPoints);
+  const compositionSensitive = dilemmas.filter((dilemma) => !dilemma.robustToEveryPairedRemoval);
 
   return (
     <figure
@@ -234,7 +236,12 @@ export function RegionalDirectionChart({
       </div>
 
       <ChartCaption id="regional-direction-note" tone="dark">
-        Bars compare support for the shared majority choice. Values are percentage-point gaps.
+        Bars compare support for the shared majority choice. The full groups matched on all twenty. When we took one model out of each group, sixteen still matched every time. Four depended on who remained: {compositionSensitive.map((dilemma, index) => (
+          <span key={dilemma.dilemmaId}>
+            {index > 0 ? (index === compositionSensitive.length - 1 ? ", and " : ", ") : ""}
+            <ScenarioPreviewLink scenario={dilemma.preview} href={dilemma.atlasRoute}>{dilemma.title}</ScenarioPreviewLink>
+          </span>
+        ))}.
       </ChartCaption>
     </figure>
   );
@@ -293,6 +300,94 @@ export function GroupConcentrationChart({
 
       <ChartCaption id="answer-concentration-note">
         The scale starts at 75% to make the differences visible. A 100% score means every response favored the same option. This measures how decisive the answers were, not whether they were right.
+      </ChartCaption>
+    </figure>
+  );
+}
+
+export function ModelPairDistanceSpectrum({
+  structure,
+}: Readonly<{ structure: ModelPairStructure }>) {
+  const rows = [
+    {
+      key: "closest",
+      label: "Closest pair",
+      detail: `${structure.closest.leftModel} + ${structure.closest.rightModel}`,
+      value: structure.closest.meanDistancePoints,
+      note: "No majority disagreements",
+      endpoint: true,
+    },
+    {
+      key: "same",
+      label: "Same-group average",
+      detail: `${structure.sameGroup.pairs} model pairs`,
+      value: structure.sameGroup.meanDistancePoints,
+      note: "",
+      endpoint: false,
+    },
+    {
+      key: "cross",
+      label: "Cross-group average",
+      detail: `${structure.crossGroup.pairs} model pairs`,
+      value: structure.crossGroup.meanDistancePoints,
+      note: "",
+      endpoint: false,
+    },
+    {
+      key: "farthest",
+      label: "Farthest pair",
+      detail: `${structure.farthest.leftModel} + ${structure.farthest.rightModel}`,
+      value: structure.farthest.meanDistancePoints,
+      note: `${structure.farthest.majorityDisagreements} majority disagreements`,
+      endpoint: true,
+    },
+  ];
+
+  return (
+    <figure
+      className={styles.modelPairFinding}
+      aria-labelledby="cross-border-title"
+      aria-describedby="model-pair-note"
+    >
+      <header className={styles.modelPairIntro}>
+        <h2 id="cross-border-title">The closest pair crossed the regional line.</h2>
+        <p>
+          Same-group pairs were only slightly more alike than pairs from different groups. Model identity mattered more than a simple regional label.
+        </p>
+      </header>
+
+      <div className={styles.modelPairScale} aria-hidden="true">
+        <span>More alike</span>
+        <span>10</span>
+        <span>20</span>
+        <span>30</span>
+        <span>40 points apart</span>
+      </div>
+      <div className={styles.modelPairRows}>
+        {rows.map((row) => (
+          <section className={styles.modelPairRow} key={row.key}>
+            <header>
+              <strong>{row.label}</strong>
+              <span>{row.detail}</span>
+              {row.note ? <small>{row.note}</small> : null}
+            </header>
+            <div
+              className={styles.modelPairTrack}
+              role="img"
+              aria-label={`${row.label}: ${row.detail}, ${points(row.value)} apart on average.${row.note ? ` ${row.note}.` : ""}`}
+            >
+              <span
+                className={row.endpoint ? styles.modelPairEndpoint : styles.modelPairAverage}
+                style={{ left: `${Math.min(row.value / 40, 1) * 100}%` }}
+              />
+            </div>
+            <b>{row.value.toFixed(1)} pts</b>
+          </section>
+        ))}
+      </div>
+
+      <ChartCaption id="model-pair-note" tone="dark">
+        Distance is the average absolute gap between two models&apos; choices across all twenty dilemmas. Lower means more alike. This measures similarity within this study, not overall model similarity.
       </ChartCaption>
     </figure>
   );

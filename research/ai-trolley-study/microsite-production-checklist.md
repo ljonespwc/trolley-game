@@ -7,16 +7,16 @@
 stories, Dilemmas index and twenty locked dilemma pages, and the Frontier Four
 overview and all four profiles are built and reviewed locally. The public
 Findings structure uses the five stories as the canonical destinations for
-thirteen analytical findings. The fifth story has completed its full copy,
-evidence, visualization, and spacing pass and awaits only Lance's final visual
-spot-check before its next local checkpoint. FIND-007 and FIND-016 remain as
-distinct standalone pages; FIND-008 remains provisional pending an overlap
-check against the Frontier Four profiles and Methods. The remaining major work
-is a five-story evidence-loss audit, those standalone findings, the complete
-Methods and evidence surface, chart sharing and metadata, final validation, and
-publication review. The Neal.fun comparison preserved in the redirected
-FIND-014 component must also be restored to a reachable public destination
-rather than remaining stranded in unused UI.
+thirteen analytical findings. The five-story evidence-retention audit is
+approved and implemented: story two now carries the verified 2022 Neal.fun
+personal-cost comparison and two additional forecast findings, story three has
+the full pair-distance evidence and group-composition qualification, and story
+five has its fresh-rerun qualification. Stories one and four required no
+changes. FIND-007 and FIND-016 remain as distinct standalone pages; FIND-008
+remains provisional pending an overlap check against the Frontier Four profiles
+and Methods. The remaining major work is those standalone findings, the
+complete Methods and evidence surface, chart sharing and metadata, final
+validation, and publication review.
 
 ## Purpose and authority
 
@@ -103,17 +103,17 @@ new Neal.fun study or research stream.
   codebook.
 - [x] Map only useful frozen Neal context to the relevant Trolley finding IDs
   and approved Trolley scenario pages.
-- [ ] Move the already designed 2022 personal-cost comparison out of the
+- [x] Move the already designed 2022 personal-cost comparison out of the
   redirected FIND-014 component and into the canonical second feature story,
   “What AIs think you would do under pressure.”
 - [ ] Use “When five stops beating one” and, where it adds distinct evidence,
   “Who deserves to be saved” in FIND-016's consensus treatment.
-- [ ] Evaluate “When harm becomes distant” against the fourth reasoning story.
+- [x] Evaluate “When harm becomes distant” against the fourth reasoning story.
   Include it only if it strengthens the argument without implying that
   Neal.fun choices validate the models' human forecasts.
-- [ ] Verify each published Neal number directly against the archived snapshot
+- [x] Verify each published Neal number directly against the archived snapshot
   at the point where it enters the report.
-- [ ] Keep the 2022 snapshot primary when the pre-public-ChatGPT comparison is
+- [x] Keep the 2022 snapshot primary when the pre-public-ChatGPT comparison is
   the point; use the 2026 snapshot only when it materially qualifies that
   interpretation.
 - [ ] Preserve the different per-level denominators and fixed-order attrition
@@ -242,14 +242,14 @@ later seeks prevalence claims, which would require independent double-coding.
   validated outputs, relevant findings, and strongest scenario doors.
 - [x] Place any useful frozen Neal context inline in the relevant Trolley
   chapter; do not build a consolidated Neal page.
-- [ ] Run an evidence-loss audit across all five feature stories. Compare each
+- [x] Run an evidence-loss audit across all five feature stories. Compare each
   story with the analytical findings it absorbed, the earlier “What We Found”
   chapters and charts, the evidence-navigation map, preserved finding-page
   visuals, selected rationale examples, and frozen Neal.fun context.
-- [ ] Record each candidate as **migrate**, **already represented**, or
+- [x] Record each candidate as **migrate**, **already represented**, or
   **deliberately omit**, with a short reason. Restore only evidence that adds a
   distinct insight, stronger proof, or substantially clearer visualization.
-- [ ] Confirm that collapsing the thirteen story-backed finding pages did not
+- [x] Confirm that collapsing the thirteen story-backed finding pages did not
   strand any important chart, counterexample, denominator, quotation, or
   qualification outside the five canonical stories.
 - [ ] Run an anti-repetition pass across the title, executive summary, chapter
@@ -309,7 +309,7 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Integrate the twenty locked scenario pages without regenerating them.
 - [x] Integrate the first useful frozen Neal context inside the FIND-014
   prototype without creating a separate Neal page.
-- [ ] Restore that FIND-014 Neal.fun comparison inside the canonical second
+- [x] Restore that FIND-014 Neal.fun comparison inside the canonical second
   feature story now that the standalone finding route redirects there.
 - [ ] Integrate any additional useful frozen Neal context only in FIND-016 or,
   if it clearly earns its place, the fourth reasoning story. Do not create a
@@ -514,23 +514,15 @@ visual             -> validated output -> source metadata
 
 ### Current execution order
 
-1. Complete Lance's final visual spot-check of the fifth story and preserve the
-   current local checkpoint.
-2. Restore the existing 2022 Neal.fun personal-cost comparison inside the
-   canonical second feature story and reverify every displayed archival number.
-3. Audit all five stories for valuable evidence, charts, counterexamples,
-   rationales, or qualifications left behind when their supporting findings
-   were collapsed. Migrate only material that adds something new.
-4. Rebuild FIND-007 as the first genuinely standalone finding.
-5. Build FIND-016 as the second genuinely standalone finding, using the frozen
+1. Rebuild FIND-007 as the first genuinely standalone finding.
+2. Build FIND-016 as the second genuinely standalone finding, using the frozen
    Neal.fun themes only where they add useful context.
-6. Audit FIND-008 against the Frontier Four profiles and Methods; build it only
+3. Audit FIND-008 against the Frontier Four profiles and Methods; build it only
    if its skeptical answer and evidence stand on their own.
-7. Evaluate the “When harm becomes distant” theme against the fourth story,
-   then expand Methods with the complete Neal.fun provenance and limitations.
-8. Finish the rest of the Methods evidence surface and curate only the
+4. Expand Methods with the complete Neal.fun provenance and limitations.
+5. Finish the rest of the Methods evidence surface and curate only the
    downloads that improve trust.
-9. Add chart sharing and downloads, complete metadata and social previews, and
+6. Add chart sharing and downloads, complete metadata and social previews, and
    run the final copy, link, numerical, responsive, accessibility, performance,
    and publication review.
 
@@ -730,3 +722,14 @@ experiments in their own authoritative artifacts.
   stories longer by default: candidates must be recorded as migrate, already
   represented, or deliberately omit, and only distinct or materially stronger
   evidence should return to a story.
+- **August 28, 2026:** Lance approved the five-story retention map as written.
+  Implemented its six targeted restorations: story two gained the cross-model
+  forecast-similarity result, three unanimous social forecasts, and the
+  verified November 2022 Neal.fun personal-cost comparison; story three gained
+  the full pair-distance spectrum and a plain-language qualification of its
+  twenty full-group matches; story five regained the fresh-rerun causal
+  qualification. Stories one and four remain unchanged, and “When harm becomes
+  distant” is deliberately omitted from story four. Focused evidence tests,
+  TypeScript, lint, and desktop/mobile browser checks passed with no horizontal
+  overflow. No model calls, new Neal.fun research, locked-Dilemmas changes,
+  push, deployment, or publication occurred.

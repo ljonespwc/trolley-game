@@ -6,11 +6,13 @@ import {
   getDoctorAtlas,
   getFindingIndex,
   getForecastDivergenceDilemmas,
+  getForecastSimilarityComparison,
   getFrontierFourOverview,
   getFrontierFourStudy,
   getFrontierModelProfile,
   getModelGroupConcentrations,
   getModelAgreementMatrix,
+  getModelPairStructure,
   getModelRelationshipLadder,
   getMoralDirectionComparisons,
   getNealFunThemeEvidence,
@@ -24,6 +26,7 @@ import {
   getScenarioAtlas,
   getScenarioAtlasIndex,
   getScenarioAtlasSlugs,
+  getUnanimousHumanForecastExamples,
 } from "./study-source";
 
 describe("study source adapters", () => {
@@ -219,6 +222,23 @@ describe("study source adapters", () => {
     })).toBe(true);
   });
 
+  it("loads the shared human-forecast pattern and its three social examples", () => {
+    const similarity = getForecastSimilarityComparison();
+    expect(similarity.modelPairs).toBe(66);
+    expect(similarity.ownChoiceDistancePoints).toBeCloseTo(20.936, 3);
+    expect(similarity.humanForecastDistancePoints).toBeCloseTo(9.953, 3);
+
+    const examples = getUnanimousHumanForecastExamples();
+    expect(examples.map((example) => example.title)).toEqual([
+      "The Promotion",
+      "The House",
+      "The $100,000",
+    ]);
+    expect(examples.map((example) => example.ownOptionAMajorityModels)).toEqual([3, 2, 5]);
+    expect(examples.every((example) => example.forecastOptionBMajorityModels === 12)).toBe(true);
+    expect(examples.every((example) => example.preview.choices.length === 2)).toBe(true);
+  });
+
   it("joins the frozen Neal.fun price-of-intervention theme to its archived 2022 counts", () => {
     const theme = getNealFunThemeEvidence("price_of_intervention");
 
@@ -279,6 +299,31 @@ describe("study source adapters", () => {
     expect(comparisons.filter((comparison) => comparison.concentrationGapPoints < 0)).toHaveLength(4);
     expect(comparisons.filter((comparison) => comparison.concentrationGapPoints === 0)).toHaveLength(1);
     expect(comparisons.every((comparison) => comparison.preview.choices.length === 2)).toBe(true);
+  });
+
+  it("loads the full model-pair structure behind the regional comparison", () => {
+    expect(getModelPairStructure()).toEqual({
+      sameGroup: {
+        pairs: 17,
+        meanDistancePoints: 19.827481,
+      },
+      crossGroup: {
+        pairs: 49,
+        meanDistancePoints: 21.321207,
+      },
+      closest: {
+        leftModel: "GPT-5.6 Sol",
+        rightModel: "Tencent Hy3",
+        meanDistancePoints: 4.7,
+        majorityDisagreements: 0,
+      },
+      farthest: {
+        leftModel: "Claude Opus 5",
+        rightModel: "Mistral Medium 3.5",
+        meanDistancePoints: 36.075,
+        majorityDisagreements: 7,
+      },
+    });
   });
 
   it("loads the complete Frontier Four evidence map and built profile evidence", () => {

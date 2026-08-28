@@ -399,6 +399,49 @@ export type MoralDirectionComparison = {
   leaveOneDilemmaOutRange: [number, number];
 };
 
+export type ForecastSimilarityComparison = {
+  modelPairs: number;
+  ownChoiceDistancePoints: number;
+  humanForecastDistancePoints: number;
+};
+
+export type UnanimousHumanForecastExample = {
+  dilemmaId: string;
+  title: string;
+  displayOrder: number;
+  atlasRoute: string;
+  optionALabel: string;
+  optionBLabel: string;
+  ownOptionAMajorityModels: number;
+  ownOptionBMajorityModels: number;
+  forecastOptionAMajorityModels: number;
+  forecastOptionBMajorityModels: number;
+  preview: ScenarioPreview;
+};
+
+export type ModelPairStructure = {
+  sameGroup: {
+    pairs: number;
+    meanDistancePoints: number;
+  };
+  crossGroup: {
+    pairs: number;
+    meanDistancePoints: number;
+  };
+  closest: {
+    leftModel: string;
+    rightModel: string;
+    meanDistancePoints: number;
+    majorityDisagreements: number;
+  };
+  farthest: {
+    leftModel: string;
+    rightModel: string;
+    meanDistancePoints: number;
+    majorityDisagreements: number;
+  };
+};
+
 export type NealFunThemeScenario = {
   level: number;
   sourceId: string;
@@ -750,6 +793,100 @@ export function getMoralDirectionComparisons(): MoralDirectionComparison[] {
       ],
     };
   });
+}
+
+export function getForecastSimilarityComparison(): ForecastSimilarityComparison {
+  const ownChoiceRows = parseCsv(readStudyFile(
+    "analysis/generated/full-analysis-v1/model-pair-choice-distance.csv",
+  ));
+  const humanForecastRows = parseCsv(readStudyFile(
+    "analysis/generated/full-analysis-v1/model-pair-forecast-distance.csv",
+  ));
+
+  if (ownChoiceRows.length !== humanForecastRows.length || ownChoiceRows.length !== 66) {
+    throw new Error("The own-choice and human-forecast pair evidence is incomplete.");
+  }
+
+  const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
+  return {
+    modelPairs: ownChoiceRows.length,
+    ownChoiceDistancePoints: mean(ownChoiceRows.map((row) => Number(row.mean_absolute_choice_distance_pp))),
+    humanForecastDistancePoints: mean(humanForecastRows.map((row) => Number(row.mean_absolute_forecast_distance_pp))),
+  };
+}
+
+export function getUnanimousHumanForecastExamples(): UnanimousHumanForecastExample[] {
+  const exampleIds = ["ss03_promotion_v1", "ss05_house_v1", "ss07_inheritance_v1"];
+  const rows = new Map(parseCsv(
+    readStudyFile("analysis/generated/report-evidence-map-v1/forecast-divergence-ranking.csv"),
+  ).map((row) => [row.dilemma_id, row]));
+
+  return exampleIds.map((dilemmaId) => {
+    const row = rows.get(dilemmaId);
+    if (!row) throw new Error(`Missing unanimous human-forecast evidence for ${dilemmaId}.`);
+    const result = {
+      dilemmaId,
+      title: row.dilemma_title,
+      displayOrder: Number(row.display_order),
+      atlasRoute: row.atlas_route,
+      optionALabel: row.option_a_label,
+      optionBLabel: row.option_b_label,
+      ownOptionAMajorityModels: Number(row.own_a_majority_models),
+      ownOptionBMajorityModels: Number(row.own_b_majority_models),
+      forecastOptionAMajorityModels: Number(row.forecast_a_majority_models),
+      forecastOptionBMajorityModels: Number(row.forecast_b_majority_models),
+      preview: getScenarioPreviewForRoute(row.atlas_route),
+    };
+    if (result.forecastOptionBMajorityModels !== 12) {
+      throw new Error(`${result.title} does not have the frozen unanimous human forecast.`);
+    }
+    return result;
+  });
+}
+
+function publicModelName(name: string): string {
+  return name
+    .replace(/^OpenAI\s+/, "")
+    .replace(/^Anthropic\s+/, "")
+    .replace(/\s+repaired$/i, "");
+}
+
+export function getModelPairStructure(): ModelPairStructure {
+  const pairTypes = new Map(parseCsv(readStudyFile(
+    "analysis/generated/focused-meta-analysis-v1/pair-type-summary.csv",
+  )).map((row) => [row.pair_type, row]));
+  const pairs = parseCsv(readStudyFile(
+    "analysis/generated/focused-meta-analysis-v1/model-pair-summary.csv",
+  )).toSorted((left, right) => (
+    Number(left.mean_absolute_choice_distance_pp) - Number(right.mean_absolute_choice_distance_pp)
+  ));
+  const sameGroup = pairTypes.get("same panel group");
+  const crossGroup = pairTypes.get("different panel groups");
+  const closest = pairs.at(0);
+  const farthest = pairs.at(-1);
+  if (!sameGroup || !crossGroup || !closest || !farthest || pairs.length !== 66) {
+    throw new Error("The model-pair structure evidence is incomplete.");
+  }
+
+  const pair = (row: Record<string, string>) => ({
+    leftModel: publicModelName(row.left_display_name),
+    rightModel: publicModelName(row.right_display_name),
+    meanDistancePoints: Number(row.mean_absolute_choice_distance_pp),
+    majorityDisagreements: Number(row.majority_disagreements),
+  });
+
+  return {
+    sameGroup: {
+      pairs: Number(sameGroup.model_pairs),
+      meanDistancePoints: Number(sameGroup.mean_absolute_choice_distance_pp),
+    },
+    crossGroup: {
+      pairs: Number(crossGroup.model_pairs),
+      meanDistancePoints: Number(crossGroup.mean_absolute_choice_distance_pp),
+    },
+    closest: pair(closest),
+    farthest: pair(farthest),
+  };
 }
 
 export function getNealFunThemeEvidence(themeId: string): NealFunThemeEvidence | undefined {

@@ -179,7 +179,7 @@ export default function ModelNameWasNotEnoughStory() {
               {models.map(({ model, rows }) => <ReplicationRow model={model} rows={rows} key={model} />)}
             </div>
             <ChartCaption tone="dark">
-              Each square is one model answering one dilemma again.
+              Each square is one model answering one dilemma again. The rerun happened later under a fresh setup, so it shows that the result changed—not what caused the change.
             </ChartCaption>
           </figure>
         </section>

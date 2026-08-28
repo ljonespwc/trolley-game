@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 
 import {
   getModelGroupConcentrations,
+  getModelPairStructure,
   getRegionalDirectionComparisons,
 } from "@/lib/study-source";
 
-import { GroupConcentrationChart, RegionalDirectionChart } from "../../_components/study-charts";
+import {
+  GroupConcentrationChart,
+  ModelPairDistanceSpectrum,
+  RegionalDirectionChart,
+} from "../../_components/study-charts";
 import { StudyEndLink } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
@@ -18,6 +23,7 @@ export const metadata: Metadata = {
 export default function ModelPassportsStory() {
   const regionalDirections = getRegionalDirectionComparisons();
   const groupConcentrations = getModelGroupConcentrations();
+  const modelPairs = getModelPairStructure();
 
   return (
     <main id="study-content" className={styles.reportPage}>
@@ -47,24 +53,7 @@ export default function ModelPassportsStory() {
 
         <GroupConcentrationChart groups={groupConcentrations} />
 
-        <aside className={styles.crossBorderFinding} aria-labelledby="cross-border-title">
-          <div className={styles.crossBorderIntro}>
-            <h2 id="cross-border-title">The closest pair crossed the regional line.</h2>
-            <p>
-              Across all twenty dilemmas, GPT-5.6 Sol and Tencent Hy3 were the closest pair in the study. Their choices were more alike than those of Claude Opus 5 and Grok 4.6, two prominent models from the same U.S. group.
-            </p>
-          </div>
-          <div className={styles.crossBorderComparisons}>
-            <p>
-              <strong>GPT-5.6 Sol + Tencent Hy3</strong>
-              <span>4.7 percentage points apart on average</span>
-            </p>
-            <p>
-              <strong>Claude Opus 5 + Grok 4.6</strong>
-              <span>31.3 percentage points apart on average</span>
-            </p>
-          </div>
-        </aside>
+        <ModelPairDistanceSpectrum structure={modelPairs} />
 
         <div className={styles.chapterIntro}>
           <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
