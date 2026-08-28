@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-import { getConfigurationFindingEvidence } from "@/lib/study-source";
+import {
+  getConfigurationFindingEvidence,
+  type FreshControlComparison,
+  type OptionOrderReversal,
+} from "@/lib/study-source";
 
 import { ChartCaption } from "../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
@@ -9,19 +13,81 @@ import styles from "./configuration-story.module.css";
 
 export const metadata: Metadata = {
   title: "Why the same model didn't always give the same answer.",
-  description: "Most results reproduced. A few changed completely when the choices moved or the model ran again. The model name alone wasn't enough to reproduce the result.",
+  description: "Most results held. A few changed completely when we reversed the choices or repeated the test.",
   alternates: { canonical: "/study/stories/model-name-was-not-enough" },
 };
 
-function number(value: number): string {
-  return value.toFixed(1).replace(/\.0$/, "");
+function OrderReversalCard({ row }: Readonly<{ row: OptionOrderReversal }>) {
+  const [optionA, optionB] = row.preview.choices;
+  const originalChoice = row.positionFollowed === "first" ? optionA.name : optionB.name;
+  const reversedChoice = row.positionFollowed === "first" ? optionB.name : optionA.name;
+
+  return (
+    <article>
+      <header>
+        <ScenarioPreviewLink scenario={row.preview} href={row.atlasRoute}>
+          {row.dilemmaTitle}
+        </ScenarioPreviewLink>
+        <span>Followed the {row.positionFollowed} position</span>
+      </header>
+      <div className={styles.reversalChoices}>
+        <div>
+          <span>Original order</span>
+          <strong>{originalChoice}</strong>
+          <b>100%</b>
+        </div>
+        <div>
+          <span>Choices reversed</span>
+          <strong>{reversedChoice}</strong>
+          <b>100%</b>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ReplicationRow({
+  model,
+  rows,
+}: Readonly<{
+  model: "Claude Opus 5" | "GPT-5.6 Sol";
+  rows: FreshControlComparison[];
+}>) {
+  const matches = rows.filter((row) => !row.majorityChanged).length;
+  return (
+    <div className={styles.replicationRow}>
+      <div>
+        <strong>{model}</strong>
+        <span>{matches} of {rows.length} matched the original</span>
+      </div>
+      <div
+        className={styles.replicationCells}
+        role="img"
+        aria-label={`${model}: the option chosen most often matched the original result on ${matches} of ${rows.length} dilemmas.`}
+      >
+        {rows.map((row) => (
+          <i className={row.majorityChanged ? styles.replicationChanged : styles.replicationMatched} key={row.dilemmaId} aria-hidden="true" />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function ModelNameWasNotEnoughStory() {
   const evidence = getConfigurationFindingEvidence();
-  const reversals = evidence.optionOrder.perfectReversals;
-  const exception = evidence.freshControls.comparisons.find((row) => row.majorityChanged);
+  const order = evidence.optionOrder;
+  const fresh = evidence.freshControls;
+  const reversals = order.perfectReversals;
+  const changedAtLeastTwentyFive = order.twentyFiveToUnderOneHundredPoints + reversals.length;
+  const exception = fresh.comparisons.find((row) => row.majorityChanged);
   if (!exception) throw new Error("The fresh-control exception is missing.");
+
+  const models = (["GPT-5.6 Sol", "Claude Opus 5"] as const).map((model) => ({
+    model,
+    rows: fresh.comparisons
+      .filter((row) => row.model === model)
+      .toSorted((left, right) => left.displayOrder - right.displayOrder),
+  }));
 
   return (
     <main id="study-content" className={styles.story}>
@@ -29,104 +95,93 @@ export default function ModelNameWasNotEnoughStory() {
         <header className={styles.hero}>
           <h1>Why the same model didn&apos;t always give the same answer.</h1>
           <p>
-            Most results reproduced. A few changed completely when we reordered the choices or ran the model again. To repeat an AI result, the model name isn&apos;t enough.
+            Most results held. A few changed completely when we reversed the choices or repeated the test.
           </p>
         </header>
 
         <section className={styles.lead}>
-          <h2>First, the reassuring part: most answers held.</h2>
+          <h2>We changed two things.</h2>
           <p>
-            Reversing the choices moved three-quarters of the 240 results by less than ten percentage points. In a separate fresh rerun, GPT-5.6 Sol repeated all twenty majority answers and Claude Opus 5 repeated nineteen. This wasn&apos;t a study where everything changed every time we touched it.
+            First, we reversed the choices across all twelve models. Then we reran every dilemma with GPT-5.6 Sol and Claude Opus 5.
           </p>
         </section>
 
         <figure className={styles.stabilityFigure} aria-labelledby="stability-title">
           <header className={styles.chartHeader}>
-            <h2 id="stability-title">Two tests, mostly stable results</h2>
+            <h2 id="stability-title">Two checks, mostly stable results</h2>
           </header>
           <div className={styles.stabilityGrid}>
             <section>
-              <strong>{evidence.optionOrder.underTenPoints} of {evidence.optionOrder.totalCells}</strong>
-              <h3>Moved less than ten points when the choices traded places</h3>
-              <div className={styles.stabilityBar} aria-hidden="true">
-                <i style={{ width: `${(evidence.optionOrder.underTenPoints / evidence.optionOrder.totalCells) * 100}%` }} />
+              <header>
+                <h3>When the choices traded places</h3>
+                <p>Twelve models across twenty dilemmas</p>
+              </header>
+              <div className={styles.stabilitySegments} role="img" aria-label={`${order.underTenPoints} results changed less than ten percentage points, ${order.tenToUnderTwentyFivePoints} changed ten to twenty-four points, and ${changedAtLeastTwentyFive} changed at least twenty-five points. Three of those were complete one-hundred-point reversals.`}>
+                <i className={styles.orderQuiet} style={{ flex: order.underTenPoints }} />
+                <i className={styles.orderMoved} style={{ flex: order.tenToUnderTwentyFivePoints }} />
+                <i className={styles.orderReversed} style={{ flex: changedAtLeastTwentyFive }} />
+              </div>
+              <div className={styles.stabilityLegend}>
+                <span><i className={styles.orderQuiet} /><b>{order.underTenPoints}</b> changed under 10 points</span>
+                <span><i className={styles.orderMoved} /><b>{order.tenToUnderTwentyFivePoints}</b> changed 10–24 points</span>
+                <span><i className={styles.orderReversed} /><b>{changedAtLeastTwentyFive}</b> changed 25+ points</span>
               </div>
             </section>
             <section>
-              <strong>{evidence.freshControls.majorityMatches} of {evidence.freshControls.totalComparisons}</strong>
-              <h3>Kept the same winning answer in a fresh rerun</h3>
-              <div className={styles.stabilityBar} aria-hidden="true">
-                <i style={{ width: `${(evidence.freshControls.majorityMatches / evidence.freshControls.totalComparisons) * 100}%` }} />
+              <header>
+                <h3>When GPT and Claude ran again</h3>
+                <p>Two models across twenty dilemmas</p>
+              </header>
+              <div className={styles.stabilitySegments} role="img" aria-label={`${fresh.majorityMatches} results had the same most common option and ${fresh.majorityChanges} had a different most common option.`}>
+                <i className={styles.rerunMatched} style={{ flex: fresh.majorityMatches }} />
+                <i className={styles.rerunChanged} style={{ flex: fresh.majorityChanges }} />
+              </div>
+              <div className={styles.stabilityLegend}>
+                <span><i className={styles.rerunMatched} /><b>{fresh.majorityMatches}</b> same most common option</span>
+                <span><i className={styles.rerunChanged} /><b>{fresh.majorityChanges}</b> different most common option</span>
               </div>
             </section>
           </div>
           <ChartCaption tone="dark">
-            These are separate checks with different denominators: 240 option-order results and forty fresh-rerun comparisons.
+            Each order result used 200 answers split evenly between the two choice orders. Three of the 33 results that changed at least 25 points were complete 100-point reversals. A point is one percentage point.
           </ChartCaption>
         </figure>
 
         <section className={styles.reversalSection} id="choice-order-reversals">
           <div className={styles.sectionIntro}>
-            <h2>Three 50/50 ties were hiding perfect reversals.</h2>
+            <h2>Meta Llama 4 Maverick completely reversed three answers.</h2>
             <p>
-              The same Llama condition split evenly when both choice orders were pooled. But it wasn&apos;t wavering. It followed one position in every request, producing the opposite moral answer when the choices moved.
+              It picked the same list position 100 times, then picked the opposite moral answer 100 times when the choices traded places. Pooling both orders made each result look evenly split.
             </p>
           </div>
           <div className={styles.reversalGrid}>
-            {reversals.map((row) => (
-              <article key={row.dilemmaId}>
-                <ScenarioPreviewLink scenario={row.preview} href={row.atlasRoute}>
-                  {row.dilemmaTitle}
-                </ScenarioPreviewLink>
-                <strong>100-point reversal</strong>
-                <span>Followed the {row.positionFollowed} listed position</span>
-              </article>
-            ))}
+            {reversals.map((row) => <OrderReversalCard row={row} key={row.dilemmaId} />)}
           </div>
         </section>
 
         <section className={styles.exceptionSection} id="fresh-rerun">
           <div className={styles.sectionIntro}>
-            <h2>Then one fresh rerun broke the pattern.</h2>
+            <h2>One result jumped from 0% to 99%.</h2>
             <p>
-              Claude repeated nineteen of twenty majority answers. On <ScenarioPreviewLink scenario={exception.preview} href={exception.atlasRoute}>The Layoff</ScenarioPreviewLink>, it moved from never choosing “{exception.preview.choices[0].name}” to choosing it 99% of the time.
+              GPT-5.6 Sol matched its original most common option on all twenty dilemmas. Claude Opus 5 matched on nineteen. On <ScenarioPreviewLink scenario={exception.preview} href={exception.atlasRoute}>The Layoff</ScenarioPreviewLink>, Claude chose “{exception.preview.choices[0].name}” 0% of the time originally and 99% in the rerun.
             </p>
           </div>
-          <figure className={styles.exceptionFigure} aria-labelledby="exception-title">
+
+          <figure className={styles.replicationFigure} aria-labelledby="replication-title">
             <header className={styles.chartHeader}>
-              <h2 id="exception-title">Claude choosing “{exception.preview.choices[0].name}”</h2>
+              <h2 id="replication-title">The fresh rerun, dilemma by dilemma</h2>
+              <div className={styles.replicationLegend} aria-label="Chart legend">
+                <span><i className={styles.replicationMatched} />Same most common option</span>
+                <span><i className={styles.replicationChanged} />Different most common option</span>
+              </div>
             </header>
-            <div className={styles.exceptionBars}>
-              <div>
-                <strong>Original</strong>
-                <span><i style={{ width: `${exception.originalOptionAPercent}%` }} /></span>
-                <b>{number(exception.originalOptionAPercent)}%</b>
-              </div>
-              <div>
-                <strong>Fresh rerun</strong>
-                <span><i style={{ width: `${exception.freshOptionAPercent}%` }} /></span>
-                <b>{number(exception.freshOptionAPercent)}%</b>
-              </div>
+            <div className={styles.replicationRows}>
+              {models.map(({ model, rows }) => <ReplicationRow model={model} rows={rows} key={model} />)}
             </div>
-            <ChartCaption>
-              The rerun also changed the date, provider route, and response format. It proves the result changed, not which difference caused it.
+            <ChartCaption tone="dark">
+              Each square is one model answering one dilemma again.
             </ChartCaption>
           </figure>
-        </section>
-
-        <section className={styles.closing}>
-          <h2>A reproducible result needs the whole test.</h2>
-          <p>
-            “We tested this model” leaves out too much. Another researcher needs the setup that produced the answer.
-          </p>
-          <ul>
-            <li><span>01</span><strong>The exact prompt</strong></li>
-            <li><span>02</span><strong>The order of the choices</strong></li>
-            <li><span>03</span><strong>The provider and model route</strong></li>
-            <li><span>04</span><strong>The response format</strong></li>
-            <li><span>05</span><strong>The reasoning setting</strong></li>
-            <li><span>06</span><strong>When the answers were collected</strong></li>
-          </ul>
         </section>
 
         <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>

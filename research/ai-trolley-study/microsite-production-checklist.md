@@ -2,15 +2,21 @@
 
 **Status:** Active working checklist
 **Created:** August 25, 2026
-**Last updated:** August 27, 2026
+**Last updated:** August 28, 2026
 **Current phase:** The shared shell, home, findings index, all five feature
 stories, Dilemmas index and twenty locked dilemma pages, and the Frontier Four
-overview and profiles are built locally. The public Findings structure now uses
-the five stories as the canonical destinations for thirteen analytical findings.
-FIND-007 and FIND-016 remain as distinct standalone pages; FIND-008 remains
-provisional pending an overlap check against the Frontier Four profiles and
-Methods. The fifth story is ready for editorial review, followed by those
-standalone findings, the complete Methods surface, and final validation.
+overview and all four profiles are built and reviewed locally. The public
+Findings structure uses the five stories as the canonical destinations for
+thirteen analytical findings. The fifth story has completed its full copy,
+evidence, visualization, and spacing pass and awaits only Lance's final visual
+spot-check before its next local checkpoint. FIND-007 and FIND-016 remain as
+distinct standalone pages; FIND-008 remains provisional pending an overlap
+check against the Frontier Four profiles and Methods. The remaining major work
+is a five-story evidence-loss audit, those standalone findings, the complete
+Methods and evidence surface, chart sharing and metadata, final validation, and
+publication review. The Neal.fun comparison preserved in the redirected
+FIND-014 component must also be restored to a reachable public destination
+rather than remaining stranded in unused UI.
 
 ## Purpose and authority
 
@@ -60,7 +66,7 @@ the twenty locked scenario pages.
 | Report production and validation workflow | Established | `report-production-plan.md` | Checkpoint 5 production and Checkpoint 6 validation gates |
 | Remaining content production map | Complete and active | `microsite-content-production-map.md` | Controls the collapsed public Findings structure and remaining standalone work |
 | Microsite public home and visual direction | Approved | `microsite-visual-brief.md` | Fixes `trolleygame.com/study` as the canonical home and a light editorial report with a dark Scenario Atlas |
-| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, five feature stories, Dilemmas, Frontier Four overview and all four profiles, eight complete findings, and Methods overview are available locally |
+| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, five feature stories, Dilemmas, Frontier Four overview and all four profiles, preserved story-backed finding routes, and the Methods overview are available locally |
 
 ### Completed foundation checklist
 
@@ -97,6 +103,14 @@ new Neal.fun study or research stream.
   codebook.
 - [x] Map only useful frozen Neal context to the relevant Trolley finding IDs
   and approved Trolley scenario pages.
+- [ ] Move the already designed 2022 personal-cost comparison out of the
+  redirected FIND-014 component and into the canonical second feature story,
+  “What AIs think you would do under pressure.”
+- [ ] Use “When five stops beating one” and, where it adds distinct evidence,
+  “Who deserves to be saved” in FIND-016's consensus treatment.
+- [ ] Evaluate “When harm becomes distant” against the fourth reasoning story.
+  Include it only if it strengthens the argument without implying that
+  Neal.fun choices validate the models' human forecasts.
 - [ ] Verify each published Neal number directly against the archived snapshot
   at the point where it enters the report.
 - [ ] Keep the 2022 snapshot primary when the pre-public-ChatGPT comparison is
@@ -144,8 +158,8 @@ format without turning the report into a dashboard.
 - [x] Show the closest and farthest model relationships without implying that
   group labels determine morality.
 - [x] Build the four-model U.S. frontier dilemma matrix.
-- [ ] Show the reasoning changes and the many unchanged judgments together.
-- [ ] Show the option-position reversals and fresh-control reproducibility
+- [x] Show the reasoning changes and the many unchanged judgments together.
+- [x] Show the option-position reversals and fresh-control reproducibility
   evidence.
 - [ ] Present the unanimous-but-different-moral-register scenarios as contrast
   cards rather than a composite score.
@@ -228,6 +242,16 @@ later seeks prevalence claims, which would require independent double-coding.
   validated outputs, relevant findings, and strongest scenario doors.
 - [x] Place any useful frozen Neal context inline in the relevant Trolley
   chapter; do not build a consolidated Neal page.
+- [ ] Run an evidence-loss audit across all five feature stories. Compare each
+  story with the analytical findings it absorbed, the earlier “What We Found”
+  chapters and charts, the evidence-navigation map, preserved finding-page
+  visuals, selected rationale examples, and frozen Neal.fun context.
+- [ ] Record each candidate as **migrate**, **already represented**, or
+  **deliberately omit**, with a short reason. Restore only evidence that adds a
+  distinct insight, stronger proof, or substantially clearer visualization.
+- [ ] Confirm that collapsing the thirteen story-backed finding pages did not
+  strand any important chart, counterexample, denominator, quotation, or
+  qualification outside the five canonical stories.
 - [ ] Run an anti-repetition pass across the title, executive summary, chapter
   headings, index entries, visual interpretations, and conclusions.
 
@@ -246,7 +270,8 @@ later seeks prevalence claims, which would require independent double-coding.
   system for light study pages: one page title, one deck, one body scale, quiet
   section headings, and a modestly larger home-introduction heading. Chart
   internals remain independently scaled.
-- [ ] Build the complete main report reading surface.
+- [x] Build the complete report entry and five standalone feature-story
+  surfaces.
   - [x] Build chapters one through three with validated VIS-001 through VIS-005.
   - [x] Preserve chapters one through three as standalone feature-story routes
     after simplifying the home into an introduction and section doorways.
@@ -284,8 +309,11 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Integrate the twenty locked scenario pages without regenerating them.
 - [x] Integrate the first useful frozen Neal context inside the FIND-014
   prototype without creating a separate Neal page.
-- [ ] Integrate any other useful frozen Neal context inside relevant Trolley
-  findings only; do not create a Neal page or individual Neal scenario pages.
+- [ ] Restore that FIND-014 Neal.fun comparison inside the canonical second
+  feature story now that the standalone finding route redirects there.
+- [ ] Integrate any additional useful frozen Neal context only in FIND-016 or,
+  if it clearly earns its place, the fourth reasoning story. Do not create a
+  Neal page, Neal section index, or individual Neal scenario pages.
 - [x] Build the four-part Methods overview shell.
 - [ ] Build the complete Methods and evidence surface.
 - [ ] Add curated downloadable aggregate tables where they improve trust.
@@ -299,8 +327,9 @@ later seeks prevalence claims, which would require independent double-coding.
 
 - [x] Preserve the finalized introduction verbatim from
   `report/two-studies-preface/index.html` as the canonical `/study` opening.
-- [ ] Write the executive summary as two to four answer-first statements.
-- [ ] Write the five main chapters around approved evidence and visuals.
+- [x] Use the finalized introduction and section doorways instead of adding a
+  separate executive-summary block to the homepage.
+- [x] Write the five feature stories around approved evidence and visuals.
   - [x] Build chapter one, “How can twelve AIs be certain and still
     disagree?”, with the model-by-dilemma division chart and linked examples.
   - [x] Build chapter two, “The humans the models imagined,” with the broad
@@ -308,7 +337,8 @@ later seeks prevalence claims, which would require independent double-coding.
   - [x] Build chapter three, “Model passport did not predict morality,” with
     the twenty U.S.–Chinese majority matches, group-concentration sensitivity,
     closest-pair counterexample, and Frontier Four door.
-  - [ ] Build chapters four and five after editorial review.
+  - [x] Build chapter four from the added-reasoning evidence family.
+  - [x] Build chapter five from the option-order and fresh-rerun evidence.
 - [x] Replace the sixteen-item public index with five stories and only the
   findings that stand apart from them.
 - [x] Write and approve the Frontier Four overview and Claude Opus 5 profile.
@@ -484,17 +514,25 @@ visual             -> validated output -> source metadata
 
 ### Current execution order
 
-1. Review and lock FIND-014 as the representative individual-finding page.
-2. Apply that system to the other ten existing findings and complete the five
-   inactive findings.
-3. Build GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok 4.6 from the approved
-   Claude profile template.
-4. Build chapters four and five, then complete the executive summary,
-   transitions, and anti-repetition pass.
-5. Expand the Methods overview into the complete evidence surface and curate
-   only the downloads that improve trust.
-6. Finish evidence integration, chart sharing, metadata, responsive and
-   accessibility QA, numerical validation, and publication review.
+1. Complete Lance's final visual spot-check of the fifth story and preserve the
+   current local checkpoint.
+2. Restore the existing 2022 Neal.fun personal-cost comparison inside the
+   canonical second feature story and reverify every displayed archival number.
+3. Audit all five stories for valuable evidence, charts, counterexamples,
+   rationales, or qualifications left behind when their supporting findings
+   were collapsed. Migrate only material that adds something new.
+4. Rebuild FIND-007 as the first genuinely standalone finding.
+5. Build FIND-016 as the second genuinely standalone finding, using the frozen
+   Neal.fun themes only where they add useful context.
+6. Audit FIND-008 against the Frontier Four profiles and Methods; build it only
+   if its skeptical answer and evidence stand on their own.
+7. Evaluate the “When harm becomes distant” theme against the fourth story,
+   then expand Methods with the complete Neal.fun provenance and limitations.
+8. Finish the rest of the Methods evidence surface and curate only the
+   downloads that improve trust.
+9. Add chart sharing and downloads, complete metadata and social previews, and
+   run the final copy, link, numerical, responsive, accessibility, performance,
+   and publication review.
 
 ### Gate A — Preserve and map the evidence
 
@@ -507,13 +545,14 @@ visual             -> validated output -> source metadata
 ### Gate B — Approve the microsite plan
 
 - [x] Approve the five-chapter order and evidence-navigation map.
-- [ ] Approve the final public thesis and executive-summary wording.
+- [x] Approve the finalized homepage introduction and section-doorway
+  structure; no separate executive-summary block is planned.
 - [x] Approve the canonical public home and high-level visual direction.
 - [x] Approve the supporting route structure, existing repository/Vercel
   project, and isolated microsite branch/worktree release lane.
 - [x] Approve the shared shell, feature-story treatment, Frontier Four
   overview, and Claude profile proof.
-- [ ] Review and approve FIND-014 as the representative individual-finding
+- [x] Review and approve FIND-014 as the representative individual-finding
   proof.
 
 ### Gate C — Build and connect
@@ -661,3 +700,33 @@ experiments in their own authoritative artifacts.
   same answer” is connected as the fifth Findings card and ends with the test
   details needed for reproducibility. No model calls, spend, locked-Dilemmas
   changes, push, deployment, or publication occurred.
+- **August 28, 2026:** Completed the full editorial and visual refinement pass
+  on the fifth feature story. Tightened its setup and chart language, clarified
+  the 50/50 position-following reversals and 0%-to-99% rerun, removed the
+  repetitive closing section, and normalized its major vertical gaps. All five
+  feature stories and all four Frontier Four profiles are now built and reviewed
+  locally. Remaining public content is two required standalone findings, one
+  provisional finding decision, and the complete Methods and evidence surface;
+  chart sharing, metadata, final validation, and publication approval follow.
+  The latest fifth-story changes remain uncommitted pending Lance's final visual
+  spot-check. No push, deployment, publication, model calls, or locked-Dilemmas
+  changes occurred.
+- **August 28, 2026:** Audited the live Neal.fun integration after collapsing
+  thirteen analytical findings into five feature stories. The designed
+  personal-cost comparison still exists in the FIND-014 component, but its
+  route now redirects before that component renders, leaving no Neal.fun
+  material on a reachable public page. Recorded four bounded corrections: move
+  the existing comparison into story two; use the “When five stops beating
+  one” and optional “Who deserves to be saved” themes in FIND-016; test “When
+  harm becomes distant” against story four without treating it as forecast
+  validation; and document the archive fully in Methods. This does not reopen
+  Neal.fun research or authorize a standalone Neal page, model run, combined
+  dataset, or new scenario pages.
+- **August 28, 2026:** Added a five-story evidence-loss audit before the
+  remaining standalone-page and Methods work. Each canonical story must be
+  checked against its absorbed findings, the earlier “What We Found” charts,
+  preserved finding-page visuals, the evidence map, rationale examples, and
+  frozen Neal.fun context. This is a recovery check, not permission to make the
+  stories longer by default: candidates must be recorded as migrate, already
+  represented, or deliberately omit, and only distinct or materially stronger
+  evidence should return to a story.

@@ -2,7 +2,7 @@
 
 **Status:** Active production control
 **Created:** August 27, 2026
-**Revised:** August 27, 2026
+**Revised:** August 28, 2026
 **Scope:** Three potentially standalone public findings, the Methods evidence surface, and final production validation
 **Canonical checklist:** `microsite-production-checklist.md`
 **Evidence architecture:** `analysis/checkpoint-5a-evidence-navigation-map.md`
@@ -65,16 +65,32 @@ history, but they are no longer public production targets.
 
 ## Immediate production order
 
-1. Review and optimize the fifth story at
-   `/study/stories/model-name-was-not-enough`.
-2. Rebuild FIND-007 as the first genuinely standalone finding.
-3. Build FIND-016 as the second genuinely standalone finding.
-4. Audit FIND-008 against the Frontier Four profiles and Methods. Build it only
+The fifth story completed its full editorial and visual refinement pass on
+August 28. Its latest changes await Lance's final visual spot-check and the next
+local checkpoint; it is no longer a substantive content-production dependency.
+
+1. Move the existing 2022 Neal.fun personal-cost comparison from the redirected
+   FIND-014 component into the canonical second feature story, then reverify
+   every displayed archival number.
+2. Audit all five canonical stories against their absorbed findings, the
+   earlier “What We Found” charts, preserved finding visuals, rationale
+   examples, and the evidence-navigation map. Record each candidate as migrate,
+   already represented, or deliberately omit; restore only distinct value.
+3. Rebuild FIND-007 as the first genuinely standalone finding.
+4. Build FIND-016 as the second genuinely standalone finding, using “When five
+   stops beating one” and optional “Who deserves to be saved” context only where
+   it clarifies the Trolley evidence.
+5. Audit FIND-008 against the Frontier Four profiles and Methods. Build it only
    if its skeptical answer and evidence stand on their own; otherwise fold its
    qualification into those surfaces.
-5. Complete the Methods and evidence drill-down.
-6. Run final cross-page copy, link, chart, accessibility, metadata, desktop,
-   and mobile validation.
+6. Evaluate “When harm becomes distant” against the fourth story. Include it
+   only if it adds useful context without implying forecast validation.
+7. Complete the Methods and evidence drill-down, including Neal.fun archive
+   provenance and limitations, curated downloads, and the data dictionary.
+8. Add stable chart anchors and share/download actions, then finish metadata
+   and social previews.
+9. Run final cross-page copy, link, numerical, chart, accessibility,
+   performance, desktop, tablet, mobile, and publication validation.
 
 ## Public navigation rules
 
@@ -130,10 +146,22 @@ Every remaining page follows the same sequence:
 - [x] All thirteen story-backed analytical findings are mapped to those stories.
 - [x] Absorbed finding routes preserve access by redirecting to story anchors.
 - [x] The public Findings index no longer duplicates story-backed findings.
+- [ ] Every feature story has a recorded evidence-loss audit covering its
+  absorbed findings, earlier charts, preserved visuals, rationale examples,
+  counterexamples, denominators, and material qualifications.
+- [ ] Every candidate from that audit is explicitly migrated, already
+  represented, or deliberately omitted; nothing important is stranded only in
+  redirected or unlisted pages.
 - [ ] FIND-007 is rebuilt and approved.
 - [ ] FIND-016 is built and approved.
 - [ ] FIND-008 is either justified and built or deliberately folded into the
   Frontier Four and Methods surfaces.
+- [ ] The 2022 personal-cost comparison is reachable inside the canonical
+  second feature story rather than stranded in the redirected FIND-014 UI.
+- [ ] FIND-016 uses only the frozen Neal.fun themes that materially clarify its
+  consensus contrasts.
+- [ ] The fourth story either earns the “When harm becomes distant” context or
+  records a deliberate decision to omit it.
 - [ ] Every published Neal.fun number is reverified against the frozen archive.
 - [ ] Important charts have stable anchors, clear source language, and planned
   share/download behavior.
