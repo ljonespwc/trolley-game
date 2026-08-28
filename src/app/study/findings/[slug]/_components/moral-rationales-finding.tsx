@@ -61,7 +61,7 @@ export function MoralRationalesFinding({
         <header className={styles.hero}>
           <h1>{finding.headline}</h1>
           <p>
-            They could make either choice sound principled. The same ideas—fairness, duty, and harm—often
+            They could make either choice sound principled. The same ideas (fairness, duty, and harm) often
             defended opposite answers, and sometimes the same model argued both sides.
           </p>
         </header>
@@ -70,8 +70,12 @@ export function MoralRationalesFinding({
           <div className={styles.sectionIntro}>
             <h2 id="opposite-reasons-heading">The disagreement was about what mattered most.</h2>
             <p>
-              On the Lifeboat, one model refused to choose a victim. Another counted five certain survivors.
-              Both came with a coherent moral case.
+              On the <ScenarioPreviewLink
+                scenario={lifeboat.preview}
+                href={lifeboat.atlasRoute}
+                className={styles.inlineDilemmaLink}
+              >Lifeboat</ScenarioPreviewLink>, one model refused to choose a victim. Another counted five
+              certain survivors. Both came with a coherent moral case.
             </p>
           </div>
 
@@ -152,16 +156,17 @@ export function MoralRationalesFinding({
             <h2 id="variable-heading">The same model could make both answers sound right.</h2>
             <p>
               In {evidence.mixedChoiceCells} of {evidence.totalModelDilemmaCells} model–dilemma combinations,
-              three explanation requests produced both choices. The House was the clearest: nine of twelve
-              models argued for both buyers. A polished explanation can make a variable answer look settled.
+              the same model chose both options across just three separate explanation requests. The <ScenarioPreviewLink
+                scenario={house.preview}
+                href={house.atlasRoute}
+                className={styles.inlineDilemmaLink}
+              >House</ScenarioPreviewLink> was the clearest: nine of twelve models argued for the investor in
+              one response and the family in another. Read one explanation on its own and the answer can look
+              settled. Ask again, and the same model may defend the opposite choice.
             </p>
           </div>
 
           <figure className={styles.variableFigure} aria-labelledby="same-model-title">
-            <div className={styles.variableStat}>
-              <strong>{house.mixedModels} of {house.totalModels}</strong>
-              <span>models gave both answers in only three explanation requests</span>
-            </div>
             <Link
               className={styles.variableImage}
               href={house.atlasRoute}
@@ -199,7 +204,7 @@ export function MoralRationalesFinding({
             <h2 id="quality-heading">Most explanations matched the model&apos;s usual answer.</h2>
             <p>
               In {evidence.alignedWithOriginalCells} of {evidence.totalModelDilemmaCells} combinations, the
-              three explanations favored the same choice as the model&apos;s separate 200-answer result.
+              three requested explanations favored the same choice as the model&apos;s separate 200-answer result.
             </p>
           </div>
 
@@ -229,9 +234,6 @@ export function MoralRationalesFinding({
                 <p>Wedding response offered only: “Reason withheld.”</p>
               </article>
             </div>
-            <ChartCaption>
-              The other {otherDirectionCells} aren&apos;t necessarily errors; three explanations are a tiny sample.
-            </ChartCaption>
           </figure>
         </section>
 

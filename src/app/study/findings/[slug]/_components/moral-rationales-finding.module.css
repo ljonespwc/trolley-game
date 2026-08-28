@@ -77,6 +77,13 @@
   line-height: 1.6;
 }
 
+.inlineDilemmaLink {
+  color: var(--rust);
+  font-family: inherit;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
 .anchorFigure {
   display: grid;
   grid-template-columns: minmax(320px, .84fr) minmax(0, 1.16fr);
@@ -266,7 +273,6 @@
 }
 
 .cardQuotes blockquote {
-  min-height: 225px;
   padding: 22px 0 18px;
 }
 
@@ -274,43 +280,12 @@
   font-size: 1.04rem;
 }
 
-.cardQuotes cite {
-  margin-top: auto;
-  padding-top: 16px;
-}
-
 .variableFigure {
   display: grid;
-  grid-template-columns: minmax(185px, .54fr) minmax(280px, .82fr) minmax(0, 1.64fr);
+  grid-template-columns: minmax(360px, .92fr) minmax(0, 1.38fr);
   margin: 0;
   color: #f8f4ed;
   background: var(--ink);
-}
-
-.variableStat {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  flex-direction: column;
-  padding: 34px 28px;
-  background: #232725;
-  font-family: var(--font-body);
-}
-
-.variableStat strong {
-  color: var(--gold);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(3rem, 5vw, 4.8rem);
-  font-weight: 500;
-  letter-spacing: -.05em;
-  line-height: .95;
-}
-
-.variableStat span {
-  margin-top: 18px;
-  color: #d6dad8;
-  font-size: .84rem;
-  line-height: 1.5;
 }
 
 .variableImage {
@@ -463,21 +438,16 @@
   }
 
   .variableFigure {
-    grid-template-columns: minmax(165px, .5fr) minmax(0, 1.5fr);
-  }
-
-  .variableStat {
-    grid-column: 1;
+    grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr);
   }
 
   .variableImage {
     grid-column: 1;
-    min-height: 360px;
+    min-height: 540px;
   }
 
   .variableCopy {
     grid-column: 2;
-    grid-row: 1 / span 2;
   }
 }
 
@@ -531,15 +501,10 @@
     min-height: 0;
   }
 
-  .variableStat,
   .variableImage,
   .variableCopy {
     grid-column: 1;
     grid-row: auto;
-  }
-
-  .variableStat {
-    padding: 28px 24px;
   }
 
   .qualityFigure {
