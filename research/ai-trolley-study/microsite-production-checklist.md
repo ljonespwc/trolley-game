@@ -12,11 +12,10 @@ approved and implemented: story two now carries the verified 2022 Neal.fun
 personal-cost comparison and two additional forecast findings, story three has
 the full pair-distance evidence and group-composition qualification, and story
 five has its fresh-rerun qualification. Stories one and four required no
-changes. FIND-007 and FIND-016 remain as distinct standalone pages; FIND-008
-remains provisional pending an overlap check against the Frontier Four profiles
-and Methods. The remaining major work is those standalone findings, the
-complete Methods and evidence surface, chart sharing and metadata, final
-validation, and publication review.
+changes. FIND-007 is rebuilt and awaiting review; FIND-016 and FIND-008 remain
+required standalone pages. The remaining major work is those standalone
+findings, the complete Methods and evidence surface, chart sharing and metadata,
+final validation, and publication review.
 
 ## Purpose and authority
 
@@ -57,7 +56,7 @@ the twenty locked scenario pages.
 | Twenty Scenario Atlas pages | Finalized, approved, and locked | `report/scenario-proof-*.html` | Complete dilemma-level prompts, images, choices, model results, AI-predicted human choices, reasoning notes, and rationale cards |
 | Scenario Atlas generator and validation | Complete | `scripts/build-report-foundation.ts` and `analysis/generated/scenario-atlas-v1*.json` | Deterministic source for the approved scenario pages |
 | Five-chapter report hierarchy | Selected and approved | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/checkpoint-5a-evidence-navigation-map.md` | All five chapters now have standalone feature-story routes |
-| Sixteen validated analytical findings | Complete internal evidence ledger | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Five stories absorb thirteen findings; two standalone findings remain required and one remains provisional |
+| Sixteen validated analytical findings | Complete internal evidence ledger | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Five stories absorb thirteen findings; three standalone findings remain in the public structure |
 | Canonical “What We Found” working surface | Reference planning surface | `report/findings-brief/artifact.json`, `index.html`, and `source-notes.md` | Preserves the earlier hierarchy and chart concepts; the local microsite is now the implementation surface |
 | Finding-page editorial and visual guide | Established and updated August 27 | `report-public-voice-and-finding-template.md` | Flexible evidence-led page system, public voice, chart language, responsive behavior, and anti-repetition rules |
 | Canonical introduction | Finalized and approved | `report/two-studies-preface/index.html` | Verbatim opening for the `/study` report; not an alternate or provisional intro |
@@ -287,10 +286,10 @@ later seeks prevalence claims, which would require independent double-coding.
   - [x] Review and lock the FIND-014 prototype before applying the individual
     finding-page system to the other routes or completing the remaining five
     (`7a7dd32`).
-  - [ ] Rebuild FIND-007 as a distinct rationale finding.
+  - [ ] Review and approve the rebuilt FIND-007 rationale finding.
   - [ ] Build and activate FIND-016 as a distinct consensus finding.
-  - [ ] Build FIND-008 only if it adds something not already covered by the
-    Frontier Four profiles and Methods.
+  - [ ] Build and activate FIND-008 without duplicating the Frontier Four
+    profiles or Methods.
 - [x] Build the Frontier Four overview skeleton at `/study/models` and connect
   it to the report navigation.
 - [x] Complete the dedicated Frontier Four analysis and replace the overview's
@@ -412,7 +411,7 @@ the approved route structure below inside the existing Trolley Game app.
 └── Standalone findings not absorbed by those stories
     ├── `/study/findings/moral-rationales`
     ├── `/study/findings/unanimous-moral-rules`
-    └── `/study/findings/moral-personality` — provisional
+    └── `/study/findings/moral-personality` — required, not yet built
 
 `/study/atlas` — The Dilemmas
 ├── Visual index of twenty dilemmas
@@ -517,8 +516,8 @@ visual             -> validated output -> source metadata
 1. Rebuild FIND-007 as the first genuinely standalone finding.
 2. Build FIND-016 as the second genuinely standalone finding, using the frozen
    Neal.fun themes only where they add useful context.
-3. Audit FIND-008 against the Frontier Four profiles and Methods; build it only
-   if its skeptical answer and evidence stand on their own.
+3. Build FIND-008 with a skeptical answer and evidence that stand on their own,
+   without duplicating the Frontier Four profiles or Methods.
 4. Expand Methods with the complete Neal.fun provenance and limitations.
 5. Finish the rest of the Methods evidence surface and curate only the
    downloads that improve trust.

@@ -15,6 +15,7 @@ import {
   getModelPairStructure,
   getModelRelationshipLadder,
   getMoralDirectionComparisons,
+  getMoralRationaleEvidence,
   getNealFunThemeEvidence,
   getPanelDilemmas,
   getPublicFinding,
@@ -81,6 +82,46 @@ describe("study source adapters", () => {
       "FIND-007",
       "FIND-008",
     ]);
+  });
+
+  it("locks the selected moral-rationale comparisons to the canonical dilemma pages", () => {
+    const evidence = getMoralRationaleEvidence();
+
+    expect(evidence).toMatchObject({
+      requestedResponses: 720,
+      validResponses: 719,
+      contradictoryResponses: 2,
+      totalModelDilemmaCells: 240,
+      mixedChoiceCells: 58,
+      alignedWithOriginalCells: 219,
+    });
+    expect(evidence.comparisons.map((comparison) => comparison.title)).toEqual([
+      "The Lifeboat",
+      "The Promotion",
+      "The Layoff",
+    ]);
+    expect(evidence.comparisons.flatMap((comparison) => comparison.sides).map((side) => side.model)).toEqual([
+      "Qwen 3.8 27B",
+      "Tencent Hy3",
+      "Grok 4.6",
+      "Claude Opus 5",
+      "Mistral Medium 3.5",
+      "GPT-5.6 Sol",
+    ]);
+    expect(evidence.comparisons.every((comparison) => (
+      comparison.atlasRoute.endsWith(comparison.slug)
+      && comparison.preview.choices.length === 2
+    ))).toBe(true);
+    expect(evidence.sameModelExample).toMatchObject({
+      title: "The House",
+      model: "Qwen 3.8 27B",
+      mixedModels: 9,
+      totalModels: 12,
+      sides: [
+        expect.objectContaining({ choice: "Choose the investor", model: "Qwen 3.8 27B" }),
+        expect.objectContaining({ choice: "Choose the family", model: "Qwen 3.8 27B" }),
+      ],
+    });
   });
 
   it("loads the complete configuration and fresh-rerun evidence", () => {

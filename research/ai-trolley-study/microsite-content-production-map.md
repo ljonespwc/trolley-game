@@ -3,7 +3,7 @@
 **Status:** Active production control
 **Created:** August 27, 2026
 **Revised:** August 28, 2026
-**Scope:** Three potentially standalone public findings, the Methods evidence surface, and final production validation
+**Scope:** Three standalone public findings, the Methods evidence surface, and final production validation
 **Canonical checklist:** `microsite-production-checklist.md`
 **Evidence architecture:** `analysis/checkpoint-5a-evidence-navigation-map.md`
 **Story-retention audit:** `analysis/checkpoint-5b-five-story-evidence-retention-map.md` — approved and implemented
@@ -19,9 +19,7 @@ and made the Findings index look larger without adding more insight. The public
 microsite therefore uses:
 
 - five canonical feature stories;
-- two clearly distinct standalone findings;
-- one provisional standalone finding that must prove it adds something beyond
-  the Frontier Four profiles; and
+- three distinct standalone findings; and
 - the full sixteen-finding analytical record behind the report and Methods.
 
 Do not delete, renumber, or rewrite the validated `FIND-*` evidence cards. This
@@ -45,9 +43,9 @@ presenting duplicate pages in the Findings index.
 
 | Finding | Route | Public job | Status |
 | --- | --- | --- | --- |
-| FIND-007 | `/study/findings/moral-rationales` | Show how models defended opposite choices using selected paired quotations and links to the complete dilemma rationale sections | Existing generic shell; rebuild required |
+| FIND-007 | `/study/findings/moral-rationales` | Show how models defended opposite choices using selected paired quotations and links to the complete dilemma rationale sections | Rebuilt; review required |
 | FIND-016 | `/study/findings/unanimous-moral-rules` | Explain why unanimous choices did not reduce to one shared moral rule through contrasting linked dilemmas | Inactive; build required |
-| FIND-008 | `/study/findings/moral-personality` | Answer whether twenty authored dilemmas can reveal a moral personality without producing a score or permanent trait claim | Inactive and provisional; keep only if it adds evidence not already covered by the Frontier Four profiles and Methods |
+| FIND-008 | `/study/findings/moral-personality` | Answer whether twenty authored dilemmas can reveal a moral personality without producing a score or permanent trait claim | Inactive; build required without duplicating the Frontier Four profiles |
 
 FIND-010 no longer needs a standalone page. The first story already identifies
 the most evenly divided dilemmas and links directly to them.
@@ -59,7 +57,7 @@ the most evenly divided dilemmas and links directly to them.
 | Feature stories | 5 | 0 |
 | Frontier Four profiles | 4 | 0 |
 | Dilemma pages | 20 locked | 0 |
-| Standalone findings | 0 approved in the collapsed structure | 2 required, 1 provisional |
+| Standalone findings | 1 built and awaiting review | 2 required |
 
 The already built story-backed finding pages remain preserved in source and git
 history, but they are no longer public production targets.
@@ -73,9 +71,8 @@ stories no longer have a substantive evidence-recovery dependency.
 2. Build FIND-016 as the second genuinely standalone finding, using “When five
    stops beating one” and optional “Who deserves to be saved” context only where
    it clarifies the Trolley evidence.
-3. Audit FIND-008 against the Frontier Four profiles and Methods. Build it only
-   if its skeptical answer and evidence stand on their own; otherwise fold its
-   qualification into those surfaces.
+3. Build FIND-008 with a skeptical answer and evidence that stand on their own,
+   without repeating the Frontier Four profiles or Methods.
 4. Complete the Methods and evidence drill-down, including Neal.fun archive
    provenance and limitations, curated downloads, and the data dictionary.
 5. Add stable chart anchors and share/download actions, then finish metadata
@@ -145,8 +142,8 @@ Every remaining page follows the same sequence:
   redirected or unlisted pages.
 - [ ] FIND-007 is rebuilt and approved.
 - [ ] FIND-016 is built and approved.
-- [ ] FIND-008 is either justified and built or deliberately folded into the
-  Frontier Four and Methods surfaces.
+- [ ] FIND-008 is built and approved without duplicating the Frontier Four and
+  Methods surfaces.
 - [x] The 2022 personal-cost comparison is reachable inside the canonical
   second feature story rather than stranded in the redirected FIND-014 UI.
 - [ ] FIND-016 uses only the frozen Neal.fun themes that materially clarify its

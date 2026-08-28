@@ -1989,26 +1989,56 @@
 
 .bigStoryGrid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: 1fr;
+  gap: 14px;
 }
 
 .bigStoryCard {
-  display: flex;
-  min-height: 330px;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 34px 32px;
+  position: relative;
+  display: block;
+  min-height: 280px;
+  overflow: hidden;
   color: #f7f0e7;
+  background: #171a19;
   text-decoration: none;
   transition: box-shadow 180ms ease, transform 180ms ease;
-  grid-column: span 2;
 }
 
 .bigStoryCard:hover,
 .bigStoryCard:focus-visible {
   box-shadow: 0 18px 42px rgb(23 26 25 / 18%);
   transform: translateY(-4px);
+}
+
+.bigStoryImage,
+.bigStoryOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.bigStoryImage img {
+  object-fit: cover;
+  filter: saturate(.88) contrast(.96);
+  transform: scale(1.005);
+  transition: filter 240ms ease, transform 320ms ease;
+}
+
+.bigStoryOverlay {
+  z-index: 1;
+  background: linear-gradient(90deg, rgb(15 18 17 / 94%) 0%, rgb(15 18 17 / 76%) 48%, rgb(15 18 17 / 20%) 100%);
+  transition: opacity 220ms ease;
+}
+
+.bigStoryCopy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 280px;
+  width: min(72%, 760px);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 44px;
 }
 
 .bigStoryCard:focus-visible {
@@ -2020,17 +2050,17 @@
   margin: 0;
   color: inherit;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.75rem, 2.7vw, 2.7rem);
   font-weight: 400;
   letter-spacing: -.03em;
   line-height: 1.04;
 }
 
 .bigStoryCard strong {
-  margin-top: auto;
-  padding-top: 32px;
+  margin-top: 26px;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.06rem;
+  white-space: nowrap;
 }
 
 .bigStoryCard strong span {
@@ -2043,6 +2073,17 @@
   transform: translateX(4px);
 }
 
+.bigStoryCard:hover .bigStoryImage img,
+.bigStoryCard:focus-visible .bigStoryImage img {
+  filter: saturate(1) contrast(1) brightness(1.09);
+  transform: scale(1.028);
+}
+
+.bigStoryCard:hover .bigStoryOverlay,
+.bigStoryCard:focus-visible .bigStoryOverlay {
+  opacity: .9;
+}
+
 .bigStoryDark {
   background: #171a19;
 }
@@ -2051,8 +2092,16 @@
   background: #99402f;
 }
 
+.bigStoryRust .bigStoryOverlay {
+  background: linear-gradient(90deg, rgb(114 42 29 / 94%) 0%, rgb(114 42 29 / 73%) 48%, rgb(114 42 29 / 18%) 100%);
+}
+
 .bigStoryBlue {
   background: #285f79;
+}
+
+.bigStoryBlue .bigStoryOverlay {
+  background: linear-gradient(90deg, rgb(27 72 94 / 94%) 0%, rgb(27 72 94 / 73%) 48%, rgb(27 72 94 / 18%) 100%);
 }
 
 .bigStoryGold {
@@ -2060,14 +2109,16 @@
   background: #e2c56e;
 }
 
+.bigStoryGold .bigStoryOverlay {
+  background: linear-gradient(90deg, rgb(226 197 110 / 96%) 0%, rgb(226 197 110 / 77%) 48%, rgb(226 197 110 / 20%) 100%);
+}
+
 .bigStoryOlive {
   background: #53614c;
 }
 
-.bigStoryCard:nth-child(4),
-.bigStoryCard:nth-child(5) {
-  grid-column: span 3;
-  min-height: 240px;
+.bigStoryOlive .bigStoryOverlay {
+  background: linear-gradient(90deg, rgb(62 76 57 / 95%) 0%, rgb(62 76 57 / 74%) 48%, rgb(62 76 57 / 18%) 100%);
 }
 
 .individualFindingsHeading {
@@ -4041,15 +4092,29 @@
   }
 
   .bigStoryCard {
-    grid-column: auto;
-    min-height: 330px;
+    min-height: 260px;
+  }
+
+  .bigStoryCopy {
+    min-height: 260px;
+    width: 88%;
     padding: 30px 26px;
   }
 
-  .bigStoryCard:nth-child(4),
-  .bigStoryCard:nth-child(5) {
-    grid-column: auto;
-    min-height: 260px;
+  .bigStoryOverlay,
+  .bigStoryRust .bigStoryOverlay,
+  .bigStoryBlue .bigStoryOverlay,
+  .bigStoryGold .bigStoryOverlay,
+  .bigStoryOlive .bigStoryOverlay {
+    background: linear-gradient(90deg, rgb(15 18 17 / 90%) 0%, rgb(15 18 17 / 62%) 72%, rgb(15 18 17 / 16%) 100%);
+  }
+
+  .bigStoryGold {
+    color: #f7f0e7;
+  }
+
+  .bigStoryGold .bigStoryOverlay {
+    background: linear-gradient(90deg, rgb(68 57 24 / 89%) 0%, rgb(68 57 24 / 58%) 72%, rgb(68 57 24 / 14%) 100%);
   }
 
   .indexPage,

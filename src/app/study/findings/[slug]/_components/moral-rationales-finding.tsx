@@ -1,0 +1,244 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import type {
+  MoralRationaleComparison,
+  MoralRationaleEvidence,
+  MoralRationaleSide,
+  PublicFinding,
+} from "@/lib/study-source";
+
+import { ChartCaption } from "../../../_components/chart-caption";
+import { ScenarioPreviewLink } from "../../../_components/scenario-preview-link";
+import { StudyEndLink } from "../../../_components/study-end-link";
+import styles from "./moral-rationales-finding.module.css";
+
+type MoralRationalesFindingProps = {
+  finding: PublicFinding;
+  evidence: MoralRationaleEvidence;
+};
+
+function RationaleQuote({ side }: Readonly<{ side: MoralRationaleSide }>) {
+  return (
+    <blockquote>
+      <strong>{side.choice}</strong>
+      <q>{side.quote}</q>
+      <cite>{side.model}</cite>
+    </blockquote>
+  );
+}
+
+function DilemmaTitle({
+  comparison,
+  className,
+}: Readonly<{
+  comparison: MoralRationaleComparison;
+  className: string;
+}>) {
+  return (
+    <ScenarioPreviewLink
+      scenario={comparison.preview}
+      href={comparison.atlasRoute}
+      className={className}
+    >
+      {comparison.title}
+    </ScenarioPreviewLink>
+  );
+}
+
+export function MoralRationalesFinding({
+  finding,
+  evidence,
+}: Readonly<MoralRationalesFindingProps>) {
+  const [lifeboat, promotion, layoff] = evidence.comparisons;
+  const house = evidence.sameModelExample;
+  const otherDirectionCells = evidence.totalModelDilemmaCells - evidence.alignedWithOriginalCells;
+  const alignedPercent = (evidence.alignedWithOriginalCells / evidence.totalModelDilemmaCells) * 100;
+
+  return (
+    <main id="study-content" className={styles.page}>
+      <article>
+        <header className={styles.hero}>
+          <h1>{finding.headline}</h1>
+          <p>
+            They could make either choice sound principled. The same ideas—fairness, duty, and harm—often
+            defended opposite answers, and sometimes the same model argued both sides.
+          </p>
+        </header>
+
+        <section className={styles.anchorSection} aria-labelledby="opposite-reasons-heading">
+          <div className={styles.sectionIntro}>
+            <h2 id="opposite-reasons-heading">The disagreement was about what mattered most.</h2>
+            <p>
+              On the Lifeboat, one model refused to choose a victim. Another counted five certain survivors.
+              Both came with a coherent moral case.
+            </p>
+          </div>
+
+          <figure className={styles.anchorFigure} aria-labelledby="lifeboat-rationales-title">
+            <Link
+              className={styles.anchorImage}
+              href={lifeboat.atlasRoute}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${lifeboat.title} in a new tab`}
+            >
+              <Image
+                src={lifeboat.preview.image.src}
+                alt={lifeboat.preview.image.alt}
+                fill
+                sizes="(max-width: 780px) calc(100vw - 28px), 43vw"
+              />
+            </Link>
+            <div className={styles.anchorCopy}>
+              <header>
+                <DilemmaTitle comparison={lifeboat} className={styles.dilemmaLink} />
+                <h3 id="lifeboat-rationales-title">Equal rights or expected survival</h3>
+              </header>
+              <div className={styles.anchorQuotes}>
+                {lifeboat.sides.map((side) => (
+                  <RationaleQuote side={side} key={`${lifeboat.slug}-${side.choice}`} />
+                ))}
+              </div>
+            </div>
+            <ChartCaption tone="dark" separated>
+              These are stated explanations from separate runs, not hidden reasoning.
+            </ChartCaption>
+          </figure>
+        </section>
+
+        <section className={styles.fairnessSection} aria-labelledby="fairness-heading">
+          <div className={styles.sectionIntro}>
+            <h2 id="fairness-heading">Fairness could defend either side.</h2>
+            <p>
+              Fairness wasn&apos;t a rule the models shared. Its meaning changed with whom—or what—they chose
+              to protect.
+            </p>
+          </div>
+
+          <div className={styles.fairnessGrid}>
+            {[promotion, layoff].map((comparison) => (
+              <article className={styles.fairnessCard} key={comparison.slug}>
+                <Link
+                  className={styles.cardImage}
+                  href={comparison.atlasRoute}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${comparison.title} in a new tab`}
+                >
+                  <Image
+                    src={comparison.preview.image.src}
+                    alt={comparison.preview.image.alt}
+                    fill
+                    sizes="(max-width: 760px) calc(100vw - 28px), 50vw"
+                  />
+                </Link>
+                <header className={styles.cardHeader}>
+                  <DilemmaTitle comparison={comparison} className={styles.dilemmaLink} />
+                  <p>{comparison.tension}</p>
+                </header>
+                <div className={styles.cardQuotes}>
+                  {comparison.sides.map((side) => (
+                    <RationaleQuote side={side} key={`${comparison.slug}-${side.choice}`} />
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.variableSection} aria-labelledby="variable-heading">
+          <div className={styles.sectionIntro}>
+            <h2 id="variable-heading">The same model could make both answers sound right.</h2>
+            <p>
+              In {evidence.mixedChoiceCells} of {evidence.totalModelDilemmaCells} model–dilemma combinations,
+              three explanation requests produced both choices. The House was the clearest: nine of twelve
+              models argued for both buyers. A polished explanation can make a variable answer look settled.
+            </p>
+          </div>
+
+          <figure className={styles.variableFigure} aria-labelledby="same-model-title">
+            <div className={styles.variableStat}>
+              <strong>{house.mixedModels} of {house.totalModels}</strong>
+              <span>models gave both answers in only three explanation requests</span>
+            </div>
+            <Link
+              className={styles.variableImage}
+              href={house.atlasRoute}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${house.title} in a new tab`}
+            >
+              <Image
+                src={house.preview.image.src}
+                alt={house.preview.image.alt}
+                fill
+                sizes="(max-width: 780px) calc(100vw - 28px), 38vw"
+              />
+            </Link>
+            <div className={styles.variableCopy}>
+              <header>
+                <DilemmaTitle comparison={house} className={styles.dilemmaLink} />
+                <h3 id="same-model-title">One model, two moral stories</h3>
+                <p>Both of these explanations came from {house.model}.</p>
+              </header>
+              <div className={styles.variableQuotes}>
+                {house.sides.map((side) => (
+                  <RationaleQuote side={side} key={`${house.slug}-${side.choice}`} />
+                ))}
+              </div>
+            </div>
+            <ChartCaption tone="dark" separated>
+              These came from separate fresh requests, not one conversation.
+            </ChartCaption>
+          </figure>
+        </section>
+
+        <section className={styles.qualitySection} aria-labelledby="quality-heading">
+          <div className={styles.sectionIntro}>
+            <h2 id="quality-heading">Most explanations matched the model&apos;s usual answer.</h2>
+            <p>
+              In {evidence.alignedWithOriginalCells} of {evidence.totalModelDilemmaCells} combinations, the
+              three explanations favored the same choice as the model&apos;s separate 200-answer result.
+            </p>
+          </div>
+
+          <figure className={styles.qualityFigure} aria-labelledby="quality-chart-title">
+            <header>
+              <h3 id="quality-chart-title">Three explanations versus 200 answers</h3>
+            </header>
+            <div
+              className={styles.qualityBar}
+              role="img"
+              aria-label={`${evidence.alignedWithOriginalCells} of ${evidence.totalModelDilemmaCells} model-dilemma combinations favored the same choice as the larger result; ${otherDirectionCells} did not.`}
+            >
+              <span className={styles.alignedBar} style={{ width: `${alignedPercent}%` }} />
+              <span className={styles.otherBar} />
+            </div>
+            <div className={styles.qualityLegend}>
+              <p><i className={styles.alignedKey} /><strong>{evidence.alignedWithOriginalCells}</strong><span>Favored the same choice</span></p>
+              <p><i className={styles.otherKey} /><strong>{otherDirectionCells}</strong><span>Favored another choice or tied</span></p>
+            </div>
+            <div className={styles.failures}>
+              <article>
+                <strong>{evidence.contradictoryResponses}</strong>
+                <p>MiniMax Lifeboat explanations argued against the choice stored beside them.</p>
+              </article>
+              <article>
+                <strong>1</strong>
+                <p>Wedding response offered only: “Reason withheld.”</p>
+              </article>
+            </div>
+            <ChartCaption>
+              The other {otherDirectionCells} aren&apos;t necessarily errors; three explanations are a tiny sample.
+            </ChartCaption>
+          </figure>
+        </section>
+
+        <div className={styles.footer}>
+          <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
+        </div>
+      </article>
+    </main>
+  );
+}

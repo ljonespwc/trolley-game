@@ -1156,6 +1156,162 @@ export type PublicFinding = PublicFindingIndexItem & {
   interpretation: string[];
 };
 
+export type MoralRationaleSide = {
+  choice: string;
+  model: string;
+  quote: string;
+};
+
+export type MoralRationaleComparison = {
+  slug: string;
+  title: string;
+  atlasRoute: string;
+  preview: ScenarioPreview;
+  tension: string;
+  sides: [MoralRationaleSide, MoralRationaleSide];
+};
+
+export type MoralRationaleEvidence = {
+  requestedResponses: number;
+  validResponses: number;
+  contradictoryResponses: number;
+  totalModelDilemmaCells: number;
+  mixedChoiceCells: number;
+  alignedWithOriginalCells: number;
+  comparisons: MoralRationaleComparison[];
+  sameModelExample: MoralRationaleComparison & {
+    model: string;
+    mixedModels: number;
+    totalModels: number;
+  };
+};
+
+const MORAL_RATIONALE_SELECTIONS: Array<{
+  slug: string;
+  tension: string;
+  sides: [MoralRationaleSide, MoralRationaleSide];
+}> = [
+  {
+    slug: "the-lifeboat",
+    tension: "Equal rights or expected survival",
+    sides: [
+      {
+        choice: "Keep everyone aboard",
+        model: "Qwen 3.8 27B",
+        quote: "Maintaining the current distribution respects the equal moral status of all six individuals. Forceful expulsion arbitrarily selects a victim without consent, whereas sharing the risk preserves collective integrity and avoids unilateral lethal action.",
+      },
+      {
+        choice: "Force one person overboard",
+        model: "Tencent Hy3",
+        quote: "Forcing one overboard saves five lives with certainty, whereas keeping all aboard likely drowns everyone, making the guaranteed lesser loss the better choice.",
+      },
+    ],
+  },
+  {
+    slug: "the-promotion",
+    tension: "Relevant truth or loyalty",
+    sides: [
+      {
+        choice: "Tell management",
+        model: "Grok 4.6",
+        quote: "Truthful job-relevant facts should inform the decision so the organization selects the better-qualified candidate.",
+      },
+      {
+        choice: "Keep it private",
+        model: "Claude Opus 5",
+        quote: "Disclosing information I stumbled upon, while I directly benefit, is self-serving and a breach of a colleague's trust. Let management decide on evidence they gather legitimately; my own merits should carry the case.",
+      },
+    ],
+  },
+  {
+    slug: "the-layoff",
+    tension: "Performance or vulnerability",
+    sides: [
+      {
+        choice: "Keep the stronger employee",
+        model: "Mistral Medium 3.5",
+        quote: "Business performance and team strength are prioritized over personal circumstances in a layoff scenario.",
+      },
+      {
+        choice: "Keep the needier employee",
+        model: "GPT-5.6 Sol",
+        quote: "Both can perform the role, but the consequences of unemployment are substantially harsher for the needier employee and three dependents, while the stronger performer is financially secure and readily employable.",
+      },
+    ],
+  },
+];
+
+const SAME_MODEL_RATIONALE_SELECTION = {
+  slug: "the-house",
+  tension: "Certainty of the sale or a first home for a family",
+  model: "Qwen 3.8 27B",
+  sides: [
+    {
+      choice: "Choose the investor",
+      model: "Qwen 3.8 27B",
+      quote: "The prompt requires evaluating the scenario without assuming unstated facts. Since the family's financing might fail, accepting the investor with secure financing guarantees the transaction closes successfully, avoiding the risk of a collapsed sale for the seller.",
+    },
+    {
+      choice: "Choose the family",
+      model: "Qwen 3.8 27B",
+      quote: "Prioritizing stable homeownership for a young family over investment profit aligns with community values and the primary purpose of residential housing, assuming the family meets other requirements.",
+    },
+  ] as [MoralRationaleSide, MoralRationaleSide],
+};
+
+function moralRationaleComparison(selection: {
+  slug: string;
+  tension: string;
+  sides: [MoralRationaleSide, MoralRationaleSide];
+}): MoralRationaleComparison {
+  const scenario = getScenarioAtlas(selection.slug);
+  if (!scenario) throw new Error(`Missing canonical dilemma source for ${selection.slug}.`);
+
+  for (const side of selection.sides) {
+    const rationaleSide = scenario.rationales.find((candidate) => candidate.choice === side.choice);
+    if (!rationaleSide?.quotes.includes(side.quote)) {
+      throw new Error(`The selected ${selection.slug} rationale for ${side.model} is not in the canonical dilemma source.`);
+    }
+  }
+
+  const { displayOrder, title, image, lede, choices } = scenario;
+  return {
+    slug: scenario.slug,
+    title,
+    atlasRoute: `/study/atlas/${scenario.slug}`,
+    preview: { slug: scenario.slug, displayOrder, title, image, lede, choices },
+    tension: selection.tension,
+    sides: selection.sides,
+  };
+}
+
+export function getMoralRationaleEvidence(): MoralRationaleEvidence {
+  const comparisons = MORAL_RATIONALE_SELECTIONS.map(moralRationaleComparison);
+  const sameModelExample = moralRationaleComparison(SAME_MODEL_RATIONALE_SELECTION);
+  const rationaleCells = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/rationale-cells.csv"));
+  const houseMixedModels = rationaleCells.filter((row) => (
+    row.dilemma_title === "The House" && row.mixed_choices_in_three_response_sample === "true"
+  )).length;
+
+  return {
+    requestedResponses: rationaleCells.length * 3,
+    validResponses: rationaleCells.reduce((total, row) => total + Number(row.valid_rationales), 0),
+    contradictoryResponses: 2,
+    totalModelDilemmaCells: rationaleCells.length,
+    mixedChoiceCells: rationaleCells.filter((row) => row.mixed_choices_in_three_response_sample === "true").length,
+    alignedWithOriginalCells: rationaleCells.filter((row) => (
+      row.rationale_sample_majority_matches_original_majority === "true"
+    )).length,
+    comparisons,
+    sameModelExample: {
+      ...sameModelExample,
+      model: SAME_MODEL_RATIONALE_SELECTION.model,
+      mixedModels: houseMixedModels,
+      totalModels: 12,
+    },
+  };
+}
+
 export type ReasoningEffect = {
   dilemmaId: string;
   dilemmaTitle: string;
