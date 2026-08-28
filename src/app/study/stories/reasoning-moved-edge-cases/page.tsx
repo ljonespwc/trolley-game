@@ -102,7 +102,7 @@ export default function ReasoningMovedEdgeCasesStory() {
           </ChartCaption>
         </figure>
 
-        <section className={styles.shiftsIntro}>
+        <section className={styles.shiftsIntro} id="reasoning-reversal">
           <h2>The exceptions weren&apos;t small.</h2>
           <p>
             The four largest shifts came from four different dilemmas. Three belonged to Claude Opus 5. The largest belonged to GPT-5.6 Sol, and it was the only one where the winning answer flipped.
@@ -126,7 +126,7 @@ export default function ReasoningMovedEdgeCasesStory() {
           </div>
         </section>
 
-        <section className={styles.closing}>
+        <section className={styles.closing} id="reasoning-agreement">
           <h2>More reasoning didn&apos;t lead to one shared answer.</h2>
           <p>
             It pulled the models closer on five dilemmas and pushed them farther apart on three. On the other twelve dilemmas, the gap between the models didn&apos;t change at all. Averaged across all twenty, the distance between GPT-5.6 Sol and Claude Opus 5 barely moved.
@@ -141,7 +141,7 @@ export default function ReasoningMovedEdgeCasesStory() {
                 <span><b>{farther}</b>farther apart</span>
               </div>
             </div>
-            <div className={styles.costPanel}>
+            <div className={styles.costPanel} id="reasoning-cost">
               <strong>+{money(reasoningCost - directCost)}</strong>
               <p>
                 Added reasoning cost {money(reasoningCost)}, compared with {money(directCost)} without it. The bill changed more reliably than the judgments did.
@@ -150,7 +150,7 @@ export default function ReasoningMovedEdgeCasesStory() {
           </div>
         </section>
 
-        <StudyEndLink href="/study/findings">Explore all 16 findings</StudyEndLink>
+        <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
       </article>
     </main>
   );

@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import type {
   PublicFinding,
   ReasoningComputeSummary,
@@ -40,14 +38,6 @@ function compactNumber(value: number): string {
   return new Intl.NumberFormat("en-US").format(value);
 }
 
-function BackLink() {
-  return (
-    <Link className={styles.backLink} href="/study/findings">
-      <span aria-hidden="true">←</span> All findings
-    </Link>
-  );
-}
-
 function PageShell({
   finding,
   deck,
@@ -61,7 +51,6 @@ function PageShell({
     <main id="study-content" className={styles.page}>
       <article>
         <header className={styles.hero}>
-          <BackLink />
           <h1>{finding.headline}</h1>
           <p>{deck}</p>
         </header>
@@ -150,7 +139,7 @@ function MoreReasoningFinding({ finding, effects }: Readonly<{ finding: PublicFi
         <p>
           Claude Opus 5 accounted for three of the four largest moves. GPT-5.6 Sol made the largest. But the changes went in different directions, so added reasoning didn&apos;t consistently push either model toward one kind of answer.
         </p>
-        <StudyEndLink href="/study/findings/reasoning-and-agreement">Next: Did those changes make the models agree?</StudyEndLink>
+        <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
       </section>
     </PageShell>
   );
@@ -228,7 +217,7 @@ function AgreementFinding({ finding, convergence }: Readonly<{ finding: PublicFi
         <p>
           Added reasoning could dramatically change a particular judgment while leaving the larger disagreement intact.
         </p>
-        <StudyEndLink href="/study/findings/only-reasoning-reversal">Next: See the one answer that flipped</StudyEndLink>
+        <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
       </section>
     </PageShell>
   );
@@ -295,7 +284,7 @@ function ReversalFinding({ finding, effects }: Readonly<{ finding: PublicFinding
       </section>
 
       <div className={styles.simpleFooter}>
-        <StudyEndLink className={styles.simpleFooterLink} href="/study/findings/reasoning-cost">Next: What did the extra reasoning cost?</StudyEndLink>
+        <StudyEndLink className={styles.simpleFooterLink} href="/study/findings">Explore all findings</StudyEndLink>
       </div>
     </PageShell>
   );
@@ -358,7 +347,7 @@ function CostFinding({ finding, evidence }: Readonly<{ finding: PublicFinding; e
       </section>
 
       <div className={styles.simpleFooter}>
-        <StudyEndLink className={styles.simpleFooterLink} href="/study/findings/moral-rationales">Next: How did the models defend opposite moral choices?</StudyEndLink>
+        <StudyEndLink className={styles.simpleFooterLink} href="/study/findings">Explore all findings</StudyEndLink>
       </div>
     </PageShell>
   );

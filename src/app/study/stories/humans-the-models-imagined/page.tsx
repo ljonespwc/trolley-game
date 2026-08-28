@@ -46,7 +46,7 @@ export default function HumansTheModelsImaginedStory() {
         <ForecastDivergenceChart dilemmas={forecastDilemmas} />
 
         <div className={styles.chapterIntro}>
-          <StudyEndLink href="/study/findings">Explore all 16 findings</StudyEndLink>
+          <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
         </div>
       </section>
     </main>

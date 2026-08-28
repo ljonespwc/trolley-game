@@ -19,10 +19,12 @@ voice, its subject matter, or its occasional methodological looseness.
 
 ## A guide, not a page template
 
-The sixteen findings should feel related without looking cloned. Evidence
-determines the page: one finding may need a single chart, another a rationale
-comparison, another a Neal.fun counterpoint, and another only a compact table
-and two dilemma doors.
+The public stories and standalone findings should feel related without looking
+cloned. The sixteen analytical findings remain the evidence ledger, but the
+public index does not duplicate findings already absorbed by a feature story.
+Evidence determines the page: one finding may need a single chart, another a
+rationale comparison, another a Neal.fun counterpoint, and another only a
+compact table and two dilemma doors.
 
 Standardize the reader experience, not the order or number of containers. Every
 page must:
@@ -293,12 +295,11 @@ rhetorical questions weakens the ending.
   do not alternate between blue and near-white link text for the same role.
 - Give interactive dilemma labels consistent hover, keyboard-focus, and preview
   behavior. Decorative scenario images do not need duplicate descriptions.
-- End every feature story with one unboxed “Explore all 16 findings” link. Do
+- End every feature story with one unboxed “Explore all findings” link. Do
   not add a divider, evidence-link cluster, or story-to-story CTA after the
   final evidence module.
-- End each individual finding with one unboxed “Next: …” link to the next
-  available finding. Do not put a divider between the final evidence or prose
-  and the CTA. The last available finding may return to all sixteen findings.
+- End each standalone finding with the same unboxed “Explore all findings”
+  link. Do not put a divider between the final evidence or prose and the CTA.
 
 ## Finding-page copy check
 

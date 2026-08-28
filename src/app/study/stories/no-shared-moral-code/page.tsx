@@ -105,7 +105,7 @@ export default function NoSharedMoralCodeStory() {
         </div>
 
         <div className={styles.findingCopy}>
-          <StudyEndLink href="/study/findings">Explore all 16 findings</StudyEndLink>
+          <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
         </div>
       </section>
     </main>

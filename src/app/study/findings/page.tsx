@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { getPublicFindingIndex } from "@/lib/study-source";
+import { getStandalonePublicFindingIndex } from "@/lib/study-source";
 
 import styles from "../study.module.css";
 
@@ -32,15 +32,20 @@ const bigStories = [
     title: "What did more reasoning actually change?",
     className: styles.bigStoryGold,
   },
+  {
+    href: "/study/stories/model-name-was-not-enough",
+    title: "Why the same model didn't always give the same answer.",
+    className: styles.bigStoryOlive,
+  },
 ] as const;
 
 export default function FindingsPage() {
-  const findings = getPublicFindingIndex();
+  const findings = getStandalonePublicFindingIndex();
 
   return (
     <main id="study-content" className={styles.indexPage}>
       <header className={styles.indexHeader}>
-        <h1>Sixteen insights about AI morality.</h1>
+        <h1>The biggest surprises in AI morality.</h1>
         <p>We found models that disagreed, judgments that flipped, unexpected allies, and a dim view of humanity.</p>
       </header>
       <section className={styles.bigStories} aria-labelledby="big-stories-title">
@@ -54,7 +59,7 @@ export default function FindingsPage() {
           ))}
         </div>
       </section>
-      <h2 className={styles.individualFindingsHeading}>Or choose an individual insight…</h2>
+      <h2 className={styles.individualFindingsHeading}>Explore more findings…</h2>
       <ul className={styles.fullFindingList}>
         {findings.map((finding) => {
           return (

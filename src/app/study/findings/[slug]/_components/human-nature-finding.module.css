@@ -27,23 +27,6 @@
   padding: 64px 0 32px;
 }
 
-.backLink {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 58px;
-  color: #a43e2c;
-  font-family: var(--font-body);
-  font-size: .86rem;
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.backLink:hover,
-.backLink:focus-visible {
-  color: var(--ink);
-}
-
 .hero h1,
 .sectionIntro h2,
 .scenarioSection > h2,
@@ -552,10 +535,6 @@
 
   .hero {
     padding: 46px 0 28px;
-  }
-
-  .backLink {
-    margin-bottom: 40px;
   }
 
   .deck {

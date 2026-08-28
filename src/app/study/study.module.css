@@ -1685,7 +1685,7 @@
 
 .bigStoryGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1698,6 +1698,7 @@
   color: #f7f0e7;
   text-decoration: none;
   transition: box-shadow 180ms ease, transform 180ms ease;
+  grid-column: span 2;
 }
 
 .bigStoryCard:hover,
@@ -1725,7 +1726,7 @@
   margin-top: auto;
   padding-top: 32px;
   font-family: var(--font-body);
-  font-size: .84rem;
+  font-size: 1rem;
 }
 
 .bigStoryCard strong span {
@@ -1755,9 +1756,14 @@
   background: #e2c56e;
 }
 
-.bigStoryCard:nth-child(4) {
-  grid-column: 1 / -1;
-  min-height: 220px;
+.bigStoryOlive {
+  background: #53614c;
+}
+
+.bigStoryCard:nth-child(4),
+.bigStoryCard:nth-child(5) {
+  grid-column: span 3;
+  min-height: 240px;
 }
 
 .individualFindingsHeading {
@@ -1901,23 +1907,6 @@
 .findingDetail {
   width: min(100%, var(--study-canvas));
   margin: 0 auto;
-}
-
-.findingBackLink {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 56px;
-  color: #a43e2c;
-  font-family: var(--font-body);
-  font-size: .86rem;
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.findingBackLink:hover,
-.findingBackLink:focus-visible {
-  color: #171a19;
 }
 
 .findingDetailHeader {
@@ -3668,10 +3657,6 @@
     padding: 48px 14px 80px;
   }
 
-  .findingBackLink {
-    margin-bottom: 40px;
-  }
-
   .findingDetailHeader {
     padding-bottom: 40px;
   }
@@ -3696,11 +3681,13 @@
   }
 
   .bigStoryCard {
+    grid-column: auto;
     min-height: 330px;
     padding: 30px 26px;
   }
 
-  .bigStoryCard:nth-child(4) {
+  .bigStoryCard:nth-child(4),
+  .bigStoryCard:nth-child(5) {
     grid-column: auto;
     min-height: 260px;
   }

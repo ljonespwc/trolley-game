@@ -3,13 +3,14 @@
 **Status:** Active working checklist
 **Created:** August 25, 2026
 **Last updated:** August 27, 2026
-**Current phase:** The shared shell, home, findings index, first four feature
-stories, Dilemmas index and twenty locked dilemma pages, Frontier Four
-overview and four profiles, FIND-014, and the four reasoning findings are built
-locally. Twelve substantive pages remain: eleven individual findings and one
-feature story. The fourth feature story is ready for editorial review. The full
-Methods and evidence surface follows those content waves, then final production
-validation.
+**Current phase:** The shared shell, home, findings index, all five feature
+stories, Dilemmas index and twenty locked dilemma pages, and the Frontier Four
+overview and profiles are built locally. The public Findings structure now uses
+the five stories as the canonical destinations for thirteen analytical findings.
+FIND-007 and FIND-016 remain as distinct standalone pages; FIND-008 remains
+provisional pending an overlap check against the Frontier Four profiles and
+Methods. The fifth story is ready for editorial review, followed by those
+standalone findings, the complete Methods surface, and final validation.
 
 ## Purpose and authority
 
@@ -49,17 +50,17 @@ the twenty locked scenario pages.
 | Qualitative rationale analysis | Complete within its stated boundary | `analysis/checkpoint-3-rationale-analysis.md` | Makes disagreements legible without claiming hidden chain of thought or principle prevalence |
 | Twenty Scenario Atlas pages | Finalized, approved, and locked | `report/scenario-proof-*.html` | Complete dilemma-level prompts, images, choices, model results, AI-predicted human choices, reasoning notes, and rationale cards |
 | Scenario Atlas generator and validation | Complete | `scripts/build-report-foundation.ts` and `analysis/generated/scenario-atlas-v1*.json` | Deterministic source for the approved scenario pages |
-| Five-chapter report hierarchy | Selected and approved | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/checkpoint-5a-evidence-navigation-map.md` | Feature-story narrative arc; chapters one through four have standalone routes and chapter five remains to be built |
-| Sixteen validated findings | Selected and indexed; public pages incomplete | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Twelve evidence-backed routes exist; five findings have complete public treatments and four remain inactive |
+| Five-chapter report hierarchy | Selected and approved | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/checkpoint-5a-evidence-navigation-map.md` | All five chapters now have standalone feature-story routes |
+| Sixteen validated analytical findings | Complete internal evidence ledger | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Five stories absorb thirteen findings; two standalone findings remain required and one remains provisional |
 | Canonical “What We Found” working surface | Reference planning surface | `report/findings-brief/artifact.json`, `index.html`, and `source-notes.md` | Preserves the earlier hierarchy and chart concepts; the local microsite is now the implementation surface |
 | Finding-page editorial and visual guide | Established and updated August 27 | `report-public-voice-and-finding-template.md` | Flexible evidence-led page system, public voice, chart language, responsive behavior, and anti-repetition rules |
 | Canonical introduction | Finalized and approved | `report/two-studies-preface/index.html` | Verbatim opening for the `/study` report; not an alternate or provisional intro |
 | Neal.fun 2022 and 2026 site-choice archives | Preserved and verified | `research/neal-fun-human-baseline/` | Pre-public-ChatGPT context and historical sensitivity evidence |
 | Neal.fun thematic codebook | Frozen version 1 | `analysis/neal-fun-thematic-codebook.md`, `.json`, and freeze record | Defines four themes and the seventeen-scenario archival evidence set |
 | Report production and validation workflow | Established | `report-production-plan.md` | Checkpoint 5 production and Checkpoint 6 validation gates |
-| Remaining content production map | Complete and active | `microsite-content-production-map.md` | Sequences the eleven remaining findings and final feature story before the Methods drill-down |
+| Remaining content production map | Complete and active | `microsite-content-production-map.md` | Controls the collapsed public Findings structure and remaining standalone work |
 | Microsite public home and visual direction | Approved | `microsite-visual-brief.md` | Fixes `trolleygame.com/study` as the canonical home and a light editorial report with a dark Scenario Atlas |
-| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, four feature stories, Dilemmas, Frontier Four overview and all four profiles, five complete findings, and Methods overview are available locally |
+| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, five feature stories, Dilemmas, Frontier Four overview and all four profiles, eight complete findings, and Methods overview are available locally |
 
 ### Completed foundation checklist
 
@@ -70,7 +71,7 @@ the twenty locked scenario pages.
   analysis.
 - [x] Complete the qualitative rationale review.
 - [x] Select the current five-chapter report hierarchy.
-- [x] Select and score the sixteen public findings.
+- [x] Select and score the sixteen analytical findings.
 - [x] Build, review, and lock all twenty Scenario Atlas pages.
 - [x] Freeze the Neal.fun four-theme, seventeen-scenario codebook.
 - [x] Establish the public voice and finding-section standard.
@@ -78,8 +79,8 @@ the twenty locked scenario pages.
 - [x] Approve the light-editorial report and dark-Atlas visual relationship.
 - [x] Add a Frontier Four comparison section and model-profile layer to the
   microsite information architecture.
-- [x] Reconcile the remaining twenty substantive pages into a dependency-led
-  production map.
+- [x] Reconcile the analytical findings into five stories and no more than
+  three distinct standalone public findings.
 
 ## 2. Focused analysis still required
 
@@ -219,9 +220,10 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Freeze the analytical opening thesis and executive-summary claim set for
   review; public wording remains an editorial pass.
 - [x] Freeze the order and purpose of the five main chapters for review.
-- [x] Reconcile all sixteen findings with the final chapters and findings index.
-- [x] Preserve narrower findings as discoverable stories without repeating the
-  five main chapters.
+- [x] Reconcile all sixteen analytical findings with the five canonical stories
+  and the remaining standalone public findings.
+- [x] Remove story-backed findings from the public index so no reader path
+  repeats a feature story.
 - [x] Map the Frontier Four overview and four planned model profiles to their
   validated outputs, relevant findings, and strongest scenario doors.
 - [x] Place any useful frozen Neal context inline in the relevant Trolley
@@ -249,19 +251,21 @@ later seeks prevalence claims, which would require independent double-coding.
   - [x] Preserve chapters one through three as standalone feature-story routes
     after simplifying the home into an introduction and section doorways.
   - [x] Build chapter four from the four approved reasoning findings.
-  - [ ] Build chapter five after its three supporting findings are complete.
+  - [x] Build chapter five after its three supporting findings are complete.
 - [ ] Build the findings index and its destinations.
-  - [x] Add the four completed feature stories above the sixteen-item findings index.
-  - [x] Create eleven evidence-backed individual finding routes and clearly
-    leave the five unfinished entries inactive.
+  - [x] Add the five completed feature stories above the standalone findings.
+  - [x] Remove the thirteen story-backed findings from the lower public list
+    and redirect their old routes to relevant story anchors.
   - [x] Build FIND-014, “What did AI assume about human nature?”, as the
     representative individual-page prototype with its own visual evidence,
     linked Atlas doors, reader questions, and frozen Neal.fun context.
   - [x] Review and lock the FIND-014 prototype before applying the individual
     finding-page system to the other routes or completing the remaining five
     (`7a7dd32`).
-  - [ ] Rebuild the other ten existing findings in the approved page system.
-  - [ ] Complete and activate the five unfinished finding pages.
+  - [ ] Rebuild FIND-007 as a distinct rationale finding.
+  - [ ] Build and activate FIND-016 as a distinct consensus finding.
+  - [ ] Build FIND-008 only if it adds something not already covered by the
+    Frontier Four profiles and Methods.
 - [x] Build the Frontier Four overview skeleton at `/study/models` and connect
   it to the report navigation.
 - [x] Complete the dedicated Frontier Four analysis and replace the overview's
@@ -305,7 +309,8 @@ later seeks prevalence claims, which would require independent double-coding.
     the twenty U.S.–Chinese majority matches, group-concentration sensitivity,
     closest-pair counterexample, and Frontier Four door.
   - [ ] Build chapters four and five after editorial review.
-- [x] Write and approve the sixteen scan-friendly findings-index entries.
+- [x] Replace the sixteen-item public index with five stories and only the
+  findings that stand apart from them.
 - [x] Write and approve the Frontier Four overview and Claude Opus 5 profile.
 - [x] Write and approve the GPT-5.6 Sol profile from the validated analysis and
   approved Claude template.
@@ -368,12 +373,16 @@ the approved route structure below inside the existing Trolley Game app.
 └── The Dilemmas doorway
 
 `/study/findings` — Findings and feature stories
-├── Three standalone feature stories
+├── Five standalone feature stories
 │   ├── `/study/stories/no-shared-moral-code`
 │   ├── `/study/stories/humans-the-models-imagined`
-│   └── `/study/stories/model-passports`
-└── Sixteen scan-friendly individual findings
-    └── `/study/findings/[slug]`
+│   ├── `/study/stories/model-passports`
+│   ├── `/study/stories/reasoning-moved-edge-cases`
+│   └── `/study/stories/model-name-was-not-enough`
+└── Standalone findings not absorbed by those stories
+    ├── `/study/findings/moral-rationales`
+    ├── `/study/findings/unanimous-moral-rules`
+    └── `/study/findings/moral-personality` — provisional
 
 `/study/atlas` — The Dilemmas
 ├── Visual index of twenty dilemmas
@@ -402,18 +411,16 @@ the approved route structure below inside the existing Trolley Game app.
 - The home page introduces the study and provides strong doorways into the
   findings, Frontier Four, and The Dilemmas; it does not contain full
   findings or chapters.
-- The three strongest narrative chapters are standalone feature stories. They
-  synthesize related findings without replacing or renumbering the sixteen
-  individual insights.
-- The findings index makes all sixteen stories discoverable without forcing
-  each one into the opening.
+- The five narrative chapters are the canonical public destinations for the
+  thirteen analytical findings they synthesize.
+- The findings index shows only distinct destinations: five stories followed
+  by the remaining standalone findings.
 - The Frontier Four overview is a prominent drill-down from the main report,
   not a replacement for the cross-model findings or a ranking of vendors.
 - Each Frontier Four profile uses the same evidence order and links back to the
   exact dilemmas that make the model's pattern understandable.
-- Every individual finding receives a stable, shareable route. The page system
-  should be visually and editorially specific to the evidence rather than a
-  thin generic template.
+- Absorbed finding routes redirect to permanent story sections. Standalone
+  findings retain stable, shareable routes and evidence-specific designs.
 - Neal.fun appears only as bounded supporting context within relevant Trolley
   chapters. It does not receive a separate page or research lane.
 - The public-facing Dilemmas section remains a visual index plus the twenty
@@ -442,15 +449,15 @@ visual             -> validated output -> source metadata
 - [x] Approve the dilemma-divergence inclusion rule and selected dilemmas.
 - [ ] Approve the placement of any frozen Neal.fun context used in the Trolley
   narrative.
-- [x] Give all sixteen findings stable individual destinations while allowing
-  the five feature chapters to synthesize related findings.
+- [x] Keep all sixteen findings in the analytical ledger while using the five
+  stories as the public destinations for thirteen of them.
 - [ ] Approve the selected main-report rationale quotations.
 
 ### Information-architecture decisions
 
-- [x] Use `/study` as an introduction and section-doorway page; put the three
-  feature stories on standalone `/study/stories/*` routes and give all sixteen
-  findings stable `/study/findings/[slug]` destinations.
+- [x] Use `/study` as an introduction and section-doorway page; put all five
+  feature stories on standalone `/study/stories/*` routes and list only distinct
+  standalone findings below them.
 - [x] Keep frozen Neal.fun context inline; do not create a consolidated Neal
   page.
 - [x] Keep methods and evidence together at `/study/methods` for the first
@@ -645,3 +652,12 @@ experiments in their own authoritative artifacts.
   shifts, preserves the sole majority reversal as an exception, and closes on
   the nearly unchanged model-to-model gap and added cost. It is connected from
   the third feature story and Findings index and is ready for editorial review.
+- **August 27, 2026:** Built the three configuration findings and fifth feature
+  story from the frozen option-order and fresh-control evidence. FIND-006 now
+  separates the two tests and preserves their denominators; FIND-012 shows the
+  three exact Llama position reversals and their first-versus-second-position
+  pattern; FIND-013 preserves all forty fresh comparisons and expands The
+  Layoff as the sole majority break. “Why the same model didn't always give the
+  same answer” is connected as the fifth Findings card and ends with the test
+  details needed for reproducibility. No model calls, spend, locked-Dilemmas
+  changes, push, deployment, or publication occurred.

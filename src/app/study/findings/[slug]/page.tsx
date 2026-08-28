@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import {
   getMoralDirectionComparisons,
   getNealFunThemeEvidence,
+  getConfigurationFindingEvidence,
   getPublicFinding,
-  getPublicFindingIndex,
   getPublicFindingSlugs,
   getReasoningFindingEvidence,
   getScenarioAtlas,
@@ -15,10 +14,27 @@ import {
 import styles from "../../study.module.css";
 import { StudyEndLink } from "../../_components/study-end-link";
 import { HumanNatureFinding } from "./_components/human-nature-finding";
+import { ConfigurationFinding } from "./_components/configuration-finding";
 import { ReasoningFinding } from "./_components/reasoning-finding";
 
 type FindingPageProps = {
   params: Promise<{ slug: string }>;
+};
+
+const STORY_DESTINATIONS: Readonly<Record<string, string>> = {
+  "certain-but-disagree": "/study/stories/no-shared-moral-code#panel-chart-title",
+  "most-divisive-dilemma": "/study/stories/no-shared-moral-code#panel-chart-title",
+  "expected-human-choices": "/study/stories/humans-the-models-imagined#forecast-divergence",
+  "human-nature": "/study/stories/humans-the-models-imagined#moral-directions",
+  "model-origin": "/study/stories/model-passports#regional-direction",
+  "closest-and-farthest-models": "/study/stories/model-passports#cross-border-title",
+  "more-reasoning": "/study/stories/reasoning-moved-edge-cases#reasoning-overview-title",
+  "reasoning-and-agreement": "/study/stories/reasoning-moved-edge-cases#reasoning-agreement",
+  "only-reasoning-reversal": "/study/stories/reasoning-moved-edge-cases#reasoning-reversal",
+  "reasoning-cost": "/study/stories/reasoning-moved-edge-cases#reasoning-cost",
+  "test-configuration": "/study/stories/model-name-was-not-enough#stability-title",
+  "choice-order-reversals": "/study/stories/model-name-was-not-enough#choice-order-reversals",
+  "fresh-reruns": "/study/stories/model-name-was-not-enough#fresh-rerun",
 };
 
 export function generateStaticParams() {
@@ -52,12 +68,10 @@ export async function generateMetadata({ params }: FindingPageProps): Promise<Me
 
 export default async function FindingPage({ params }: FindingPageProps) {
   const { slug } = await params;
+  const storyDestination = STORY_DESTINATIONS[slug];
+  if (storyDestination) permanentRedirect(storyDestination);
   const finding = getPublicFinding(slug);
   if (!finding) notFound();
-  const availableFindings = getPublicFindingIndex().filter((item) => item.available);
-  const findingIndex = availableFindings.findIndex((item) => item.id === finding.id);
-  const nextFinding = findingIndex >= 0 ? availableFindings[findingIndex + 1] : undefined;
-
   if (finding.id === "FIND-014") {
     const nealTheme = getNealFunThemeEvidence("price_of_intervention");
     const scenarios = [
@@ -83,13 +97,13 @@ export default async function FindingPage({ params }: FindingPageProps) {
     return <ReasoningFinding finding={finding} evidence={getReasoningFindingEvidence()} />;
   }
 
+  if (["FIND-006", "FIND-012", "FIND-013"].includes(finding.id)) {
+    return <ConfigurationFinding finding={finding} evidence={getConfigurationFindingEvidence()} />;
+  }
+
   return (
     <main id="study-content" className={styles.findingDetailPage}>
       <article className={styles.findingDetail}>
-        <Link className={styles.findingBackLink} href="/study/findings">
-          <span aria-hidden="true">←</span> All findings
-        </Link>
-
         <header className={styles.findingDetailHeader}>
           <h1>{finding.headline}</h1>
           <p>{finding.summary}</p>
@@ -109,11 +123,7 @@ export default async function FindingPage({ params }: FindingPageProps) {
             {finding.interpretation.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </section>
         </div>
-        {nextFinding ? (
-          <StudyEndLink href={`/study/findings/${nextFinding.slug}`}>Next: {nextFinding.headline}</StudyEndLink>
-        ) : (
-          <StudyEndLink href="/study/findings">Explore all 16 findings</StudyEndLink>
-        )}
+        <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
       </article>
     </main>
   );

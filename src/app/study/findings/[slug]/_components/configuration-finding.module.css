@@ -1,0 +1,391 @@
+.page {
+  --ink: #171a19;
+  --paper: #f7f2ea;
+  --rust: #b54431;
+  --gold: #e2c56e;
+  --blue: #3c96dc;
+  min-height: 100vh;
+  padding: 78px 24px 110px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.page article,
+.hero,
+.section,
+.interpretation,
+.exceptionSection {
+  width: min(100%, var(--study-canvas));
+  margin-inline: auto;
+}
+
+.hero {
+  padding-bottom: 74px;
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--study-title-size);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.02;
+}
+
+.hero > p,
+.sectionIntro p,
+.interpretation p {
+  color: #2d302e;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.hero > p {
+  margin: 36px 0 0;
+  font-size: var(--study-deck-size);
+  line-height: 1.34;
+}
+
+.section {
+  padding-bottom: 86px;
+}
+
+.sectionIntro {
+  margin-bottom: 34px;
+}
+
+.sectionIntro h2,
+.interpretation h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--study-section-size);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+}
+
+.sectionIntro p,
+.interpretation p {
+  margin: 18px 0 0;
+  font-size: var(--study-body-size);
+  line-height: 1.6;
+}
+
+.overviewFigure,
+.reversalFigure,
+.replicationFigure {
+  margin: 0;
+  padding: 32px;
+  color: #f8f2e9;
+  background: #171a19;
+  font-family: var(--font-body);
+}
+
+.chartHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  font-family: var(--font-body);
+}
+
+.chartHeader h2,
+.chartHeader h3 {
+  margin: 0;
+  color: inherit;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+}
+
+.chartHeader p {
+  margin: 8px 0 0;
+  color: rgb(248 242 233 / 68%);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.testPanels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.testPanel {
+  display: grid;
+  grid-template-columns: minmax(280px, .9fr) minmax(420px, 1.4fr);
+  align-items: center;
+  gap: 38px;
+  padding: 25px;
+  background: #232624;
+}
+
+.testPanelHeading {
+  min-height: 0;
+}
+
+.testPanelHeading h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.testPanelHeading p {
+  margin: 9px 0 0;
+  color: rgb(248 242 233 / 62%);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.testPanelHeading > strong {
+  display: block;
+  margin-top: 20px;
+  color: var(--gold);
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+.orderStrip,
+.rerunStrip {
+  display: flex;
+  height: 18px;
+  overflow: hidden;
+}
+
+.orderQuiet { background: #46504c; }
+.orderSmall { background: #668a9e; }
+.orderLarge { background: #d08a55; }
+.orderPerfect { background: #efc84a; }
+.rerunMatch { background: #668a9e; }
+.rerunChange { background: #efc84a; }
+
+.orderLegend,
+.rerunLegend,
+.replicationLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 19px;
+  margin-top: 18px;
+  color: rgb(248 242 233 / 74%);
+  font-size: .75rem;
+}
+
+.orderLegend span,
+.rerunLegend span,
+.replicationLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.orderLegend i,
+.rerunLegend i,
+.replicationLegend i {
+  width: 10px;
+  height: 10px;
+}
+
+.orderLegend b,
+.rerunLegend b {
+  color: #fff;
+}
+
+.interpretation {
+  padding-bottom: 4px;
+}
+
+.interpretation p {
+  margin-bottom: 0;
+}
+
+.reversalGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.reversalCard {
+  padding: 24px;
+  background: #232624;
+}
+
+.reversalCard header {
+  min-height: 92px;
+}
+
+.dilemmaLink {
+  display: inline;
+  color: #91c8f0;
+  font-family: var(--font-body);
+  font-size: 1.03rem;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.reversalCard header > strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.presentationRows {
+  display: grid;
+  gap: 10px;
+}
+
+.presentationRows > div {
+  display: grid;
+  min-height: 118px;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: 7px 12px;
+  padding: 16px;
+  background: #171a19;
+}
+
+.presentationRows span {
+  grid-column: 1 / -1;
+  color: rgb(248 242 233 / 58%);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.presentationRows b {
+  font-size: .88rem;
+  line-height: 1.3;
+}
+
+.presentationRows em {
+  align-self: center;
+  color: var(--gold);
+  font-size: .88rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.replicationFigure {
+  padding-bottom: 24px;
+}
+
+.replicationRows {
+  display: grid;
+  gap: 22px;
+  margin-top: 34px;
+}
+
+.replicationRow {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.replicationRow > div:first-child {
+  display: grid;
+  gap: 5px;
+  font-family: var(--font-body);
+}
+
+.replicationRow > div:first-child span {
+  color: rgb(248 242 233 / 62%);
+  font-size: .78rem;
+}
+
+.replicationCells {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(5px, 1fr));
+  gap: 5px;
+}
+
+.replicationCells i {
+  display: block;
+  aspect-ratio: 1;
+  min-height: 14px;
+}
+
+.exceptionSection {
+  padding-top: 4px;
+}
+
+.inlineDilemmaLink {
+  color: var(--rust);
+  font-family: inherit;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.layoffFigure {
+  margin: 30px 0 0;
+  padding: 30px 32px 20px;
+  background: #eee5da;
+  font-family: var(--font-body);
+}
+
+.layoffFigure .chartHeader {
+  color: var(--ink);
+}
+
+.layoffBars {
+  display: grid;
+  gap: 19px;
+  margin-top: 28px;
+  font-family: var(--font-body);
+}
+
+.layoffBars > div {
+  display: grid;
+  grid-template-columns: 110px 1fr 46px;
+  align-items: center;
+  gap: 15px;
+}
+
+.layoffBars strong,
+.layoffBars b {
+  font-size: .84rem;
+}
+
+.layoffBars > div > span {
+  height: 18px;
+  background: #d6cec4;
+}
+
+.layoffBars i {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--rust);
+}
+
+@media (max-width: 800px) {
+  .page { padding: 58px 16px 82px; }
+  .hero { padding-bottom: 58px; }
+  .testPanels,
+  .reversalGrid { grid-template-columns: 1fr; }
+  .testPanel { grid-template-columns: 1fr; gap: 24px; }
+  .testPanelHeading,
+  .reversalCard header { min-height: 0; }
+  .chartHeader { display: grid; }
+  .replicationRow { grid-template-columns: 1fr; gap: 12px; }
+  .replicationCells { gap: 3px; }
+}
+
+@media (max-width: 520px) {
+  .overviewFigure,
+  .reversalFigure,
+  .replicationFigure,
+  .layoffFigure { padding: 24px 18px 18px; }
+  .replicationCells { grid-template-columns: repeat(10, 1fr); }
+  .layoffBars > div { grid-template-columns: 1fr auto; }
+  .layoffBars > div > span { grid-column: 1 / -1; grid-row: 2; }
+}

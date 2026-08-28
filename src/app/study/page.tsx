@@ -60,7 +60,7 @@ export default function StudyPage() {
         <div className={styles.studyDoorwayList}>
           <Link className={`${styles.studyDoorway} ${styles.findingsDoorway}`} href="/study/findings">
             <div className={styles.studyDoorwayCopy}>
-              <h3>Sixteen insights about AI morality.</h3>
+              <h3>The biggest surprises in AI morality.</h3>
               <p>Follow the sharpest disagreements, reversals, and strange alliances in the data.</p>
               <strong>Explore the findings <span aria-hidden="true">→</span></strong>
             </div>

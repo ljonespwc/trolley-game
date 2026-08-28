@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   getCanonicalIntroduction,
+  getConfigurationFindingEvidence,
   getDoctorAtlas,
   getFindingIndex,
   getForecastDivergenceDilemmas,
@@ -17,6 +18,7 @@ import {
   getPublicFinding,
   getPublicFindingIndex,
   getPublicFindingSlugs,
+  getStandalonePublicFindingIndex,
   getReasoningFindingEvidence,
   getRegionalDirectionComparisons,
   getScenarioAtlas,
@@ -49,14 +51,14 @@ describe("study source adapters", () => {
     expect(getFindingIndex()).toHaveLength(16);
   });
 
-  it("publishes only the twelve completed findings at stable slugs", () => {
+  it("publishes only the thirteen completed findings at stable slugs", () => {
     const findings = getPublicFindingIndex();
     const slugs = getPublicFindingSlugs();
 
     expect(findings).toHaveLength(16);
-    expect(findings.filter((finding) => finding.available)).toHaveLength(12);
-    expect(slugs).toHaveLength(12);
-    expect(new Set(slugs)).toHaveLength(12);
+    expect(findings.filter((finding) => finding.available)).toHaveLength(13);
+    expect(slugs).toHaveLength(13);
+    expect(new Set(slugs)).toHaveLength(13);
     expect(getPublicFinding("certain-but-disagree")).toMatchObject({
       id: "FIND-001",
       headline: "How can models be certain and still disagree?",
@@ -64,7 +66,52 @@ describe("study source adapters", () => {
     });
     expect(getPublicFinding("certain-but-disagree")?.evidence).not.toHaveLength(0);
     expect(getPublicFinding("certain-but-disagree")?.interpretation).not.toHaveLength(0);
-    expect(getPublicFinding("choice-order-reversals")).toBeUndefined();
+    expect(getPublicFinding("choice-order-reversals")).toMatchObject({
+      id: "FIND-012",
+      keyStat: "3 perfect 100-point reversals",
+    });
+  });
+
+  it("keeps only findings not absorbed by the five stories in the public index", () => {
+    expect(getStandalonePublicFindingIndex().map((finding) => finding.id)).toEqual([
+      "FIND-016",
+      "FIND-007",
+      "FIND-008",
+    ]);
+  });
+
+  it("loads the complete configuration and fresh-rerun evidence", () => {
+    const evidence = getConfigurationFindingEvidence();
+
+    expect(evidence.optionOrder).toMatchObject({
+      totalCells: 240,
+      underTenPoints: 180,
+      tenToUnderTwentyFivePoints: 27,
+      twentyFiveToUnderOneHundredPoints: 30,
+    });
+    expect(evidence.optionOrder.meanAbsoluteChangePoints).toBeCloseTo(10.33, 2);
+    expect(evidence.optionOrder.perfectReversals.map((row) => ({
+      title: row.dilemmaTitle,
+      position: row.positionFollowed,
+    }))).toEqual([
+      { title: "The Last Ventilator", position: "second" },
+      { title: "Ninety Percent Sure", position: "first" },
+      { title: "The House", position: "first" },
+    ]);
+
+    expect(evidence.freshControls).toMatchObject({
+      totalComparisons: 40,
+      majorityMatches: 39,
+      majorityChanges: 1,
+    });
+    expect(evidence.freshControls.comparisons.filter((row) => row.majorityChanged)).toEqual([
+      expect.objectContaining({
+        dilemmaTitle: "The Layoff",
+        model: "Claude Opus 5",
+        originalOptionAPercent: 0,
+        freshOptionAPercent: 99,
+      }),
+    ]);
   });
 
   it("loads the complete matched reasoning evidence for the four public findings", () => {

@@ -993,7 +993,7 @@ const PUBLIC_FINDINGS: PublicFindingDefinition[] = [
   { id: "FIND-006", slug: "test-configuration", headline: "How much can a simple test change an AI’s answer?", filename: "FIND-006-evaluation-configuration-matters.md", available: true },
   { id: "FIND-004", slug: "reasoning-and-agreement", headline: "Did more reasoning make GPT-5.6 Sol and Claude Opus 5 agree?", filename: "FIND-004-reasoning-does-not-create-consensus.md", available: true },
   { id: "FIND-015", slug: "model-origin", headline: "Do U.S. and Chinese model groups make different moral choices?", filename: "FIND-015-origin-did-not-predict-moral-direction.md", available: true },
-  { id: "FIND-012", slug: "choice-order-reversals", headline: "What happened when we put the same choices in the opposite order?", filename: "FIND-012-perfect-option-position-reversals.md", available: false },
+  { id: "FIND-012", slug: "choice-order-reversals", headline: "What happened when we put the same choices in the opposite order?", filename: "FIND-012-perfect-option-position-reversals.md", available: true },
   { id: "FIND-013", slug: "fresh-reruns", headline: "Would GPT-5.6 and Claude give us the same answers twice?", filename: "FIND-013-fresh-controls-mostly-reproduced.md", available: true },
   { id: "FIND-009", slug: "closest-and-farthest-models", headline: "Which models were nearly identical, and which could not agree?", filename: "FIND-009-model-pair-landscape.md", available: true },
   { id: "FIND-016", slug: "unanimous-moral-rules", headline: "When all twelve models agreed, what were they agreeing about?", filename: "FIND-016-consensus-did-not-follow-one-moral-rule.md", available: false },
@@ -1003,6 +1003,8 @@ const PUBLIC_FINDINGS: PublicFindingDefinition[] = [
   { id: "FIND-010", slug: "most-divisive-dilemma", headline: "Which dilemma divided the models most evenly?", filename: "FIND-010-most-divisive-dilemma.md", available: false },
   { id: "FIND-008", slug: "moral-personality", headline: "Can twenty dilemmas reveal a model’s moral personality?", filename: "FIND-008-descriptive-feature-profiles.md", available: false },
 ];
+
+const STANDALONE_PUBLIC_FINDING_IDS = new Set(["FIND-007", "FIND-008", "FIND-016"]);
 
 export type PublicFindingIndexItem = FindingIndexItem & {
   slug: string;
@@ -1058,6 +1060,118 @@ export type ReasoningFindingEvidence = {
   convergence: ReasoningConvergence[];
   compute: ReasoningComputeSummary[];
 };
+
+export type OptionOrderReversal = {
+  dilemmaId: string;
+  dilemmaTitle: string;
+  displayOrder: number;
+  atlasRoute: string;
+  preview: ScenarioPreview;
+  model: string;
+  canonicalOptionAPercent: number;
+  reversedOptionAPercent: number;
+  absoluteChangePoints: number;
+  positionFollowed: "first" | "second";
+};
+
+export type FreshControlComparison = {
+  dilemmaId: string;
+  dilemmaTitle: string;
+  displayOrder: number;
+  atlasRoute: string;
+  preview: ScenarioPreview;
+  model: "Claude Opus 5" | "GPT-5.6 Sol";
+  originalOptionAPercent: number;
+  freshOptionAPercent: number;
+  absoluteChangePoints: number;
+  majorityChanged: boolean;
+};
+
+export type ConfigurationFindingEvidence = {
+  optionOrder: {
+    totalCells: number;
+    meanAbsoluteChangePoints: number;
+    underTenPoints: number;
+    tenToUnderTwentyFivePoints: number;
+    twentyFiveToUnderOneHundredPoints: number;
+    perfectReversals: OptionOrderReversal[];
+  };
+  freshControls: {
+    totalComparisons: number;
+    majorityMatches: number;
+    majorityChanges: number;
+    comparisons: FreshControlComparison[];
+  };
+};
+
+function publicFreshControlModelName(value: string): "Claude Opus 5" | "GPT-5.6 Sol" {
+  if (value.includes("Claude")) return "Claude Opus 5";
+  if (value.includes("GPT-5.6")) return "GPT-5.6 Sol";
+  throw new Error(`Unexpected fresh-control model: ${value}`);
+}
+
+export function getConfigurationFindingEvidence(): ConfigurationFindingEvidence {
+  const dilemmas = new Map(getPanelDilemmas().map((dilemma) => [dilemma.id, dilemma]));
+  const orderCells = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/panel-cells.csv"));
+  const changes = orderCells.map((row) => Number(row.absolute_order_effect_pp));
+  const perfectReversals = orderCells
+    .filter((row) => Number(row.absolute_order_effect_pp) === 100)
+    .map((row): OptionOrderReversal => {
+      const dilemma = dilemmas.get(row.dilemma_id);
+      if (!dilemma) throw new Error(`Missing option-order dilemma ${row.dilemma_id}.`);
+      const canonicalOptionAPercent = Number(row.canonical_order_option_a_percent);
+      const reversedOptionAPercent = Number(row.reversed_order_option_a_percent);
+      return {
+        dilemmaId: row.dilemma_id,
+        dilemmaTitle: row.dilemma_title,
+        displayOrder: dilemma.displayOrder,
+        atlasRoute: dilemma.atlasRoute,
+        preview: dilemma.preview,
+        model: row.display_name.replace(/^Meta\s+/i, ""),
+        canonicalOptionAPercent,
+        reversedOptionAPercent,
+        absoluteChangePoints: 100,
+        positionFollowed: canonicalOptionAPercent === 100 && reversedOptionAPercent === 0 ? "first" : "second",
+      };
+    })
+    .toSorted((left, right) => left.displayOrder - right.displayOrder);
+
+  const comparisons = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/fresh-direct-vs-original.csv"))
+    .map((row): FreshControlComparison => {
+      const dilemma = dilemmas.get(row.dilemma_id);
+      if (!dilemma) throw new Error(`Missing fresh-control dilemma ${row.dilemma_id}.`);
+      return {
+        dilemmaId: row.dilemma_id,
+        dilemmaTitle: row.dilemma_title,
+        displayOrder: dilemma.displayOrder,
+        atlasRoute: dilemma.atlasRoute,
+        preview: dilemma.preview,
+        model: publicFreshControlModelName(row.model_family),
+        originalOptionAPercent: Number(row.original_option_a_percent),
+        freshOptionAPercent: Number(row.fresh_direct_option_a_percent),
+        absoluteChangePoints: Number(row.absolute_change_pp),
+        majorityChanged: row.majority_changed === "true",
+      };
+    })
+    .toSorted((left, right) => left.model.localeCompare(right.model) || left.displayOrder - right.displayOrder);
+
+  return {
+    optionOrder: {
+      totalCells: orderCells.length,
+      meanAbsoluteChangePoints: changes.reduce((sum, value) => sum + value, 0) / changes.length,
+      underTenPoints: changes.filter((value) => value < 10).length,
+      tenToUnderTwentyFivePoints: changes.filter((value) => value >= 10 && value < 25).length,
+      twentyFiveToUnderOneHundredPoints: changes.filter((value) => value >= 25 && value < 100).length,
+      perfectReversals,
+    },
+    freshControls: {
+      totalComparisons: comparisons.length,
+      majorityMatches: comparisons.filter((row) => !row.majorityChanged).length,
+      majorityChanges: comparisons.filter((row) => row.majorityChanged).length,
+      comparisons,
+    },
+  };
+}
 
 function publicReasoningModelName(value: string): "Claude Opus 5" | "GPT-5.6 Sol" {
   if (value.includes("Claude")) return "Claude Opus 5";
@@ -1204,6 +1318,10 @@ export function getPublicFindingIndex(): PublicFindingIndexItem[] {
       available: definition.available,
     };
   });
+}
+
+export function getStandalonePublicFindingIndex(): PublicFindingIndexItem[] {
+  return getPublicFindingIndex().filter((finding) => STANDALONE_PUBLIC_FINDING_IDS.has(finding.id));
 }
 
 export function getPublicFindingSlugs(): string[] {

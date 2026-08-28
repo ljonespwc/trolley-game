@@ -81,10 +81,6 @@ export function HumanNatureFinding({
     <main id="study-content" className={styles.page}>
       <article>
         <header className={styles.hero}>
-          <Link className={styles.backLink} href="/study/findings">
-            <span aria-hidden="true">←</span> All findings
-          </Link>
-
           <h1>{finding.headline}</h1>
           <p className={styles.deck}>
             They imagined people making more self-protective and cautious choices than they made themselves.
@@ -250,9 +246,7 @@ export function HumanNatureFinding({
           <p>
             We don&apos;t yet know whether that forecast is realistic or cynical. But systems can act on a picture of human nature before anyone checks whether it&apos;s true.
           </p>
-          <StudyEndLink href="/study/findings/expected-human-choices">
-            Next: The models chose decisively. What did they expect humans to do?
-          </StudyEndLink>
+          <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
         </section>
       </article>
     </main>
