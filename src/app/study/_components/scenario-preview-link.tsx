@@ -26,7 +26,8 @@ export function ScenarioPreviewLink({
   return (
     <span className={styles.scenarioPreviewLink}>
       <Link
-        className={className}
+        className={`${styles.scenarioPreviewTrigger}${className ? ` ${className}` : ""}`}
+        data-scenario-preview="true"
         id={id}
         href={href}
         target="_blank"

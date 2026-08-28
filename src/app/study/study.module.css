@@ -1496,6 +1496,25 @@
   min-width: 0;
 }
 
+.scenarioPreviewLink > a.scenarioPreviewTrigger[data-scenario-preview="true"] {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentcolor;
+  text-underline-offset: 3px;
+}
+
+.scenarioPreviewLink > a.scenarioPreviewTrigger[data-scenario-preview="true"]:hover,
+.scenarioPreviewLink > a.scenarioPreviewTrigger[data-scenario-preview="true"]:focus-visible {
+  text-decoration-style: solid;
+  text-decoration-thickness: 2px;
+}
+
+.scenarioPreviewLink > a.scenarioPreviewTrigger[data-scenario-preview="true"]:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+}
+
 .scenarioPreviewCard {
   position: absolute;
   z-index: 40;
