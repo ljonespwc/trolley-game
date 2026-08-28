@@ -11,10 +11,6 @@
   font-family: Georgia, "Times New Roman", serif;
 }
 
-.page article {
-  overflow: hidden;
-}
-
 .hero,
 .anchorSection,
 .fairnessSection,
@@ -57,6 +53,10 @@
 .variableSection,
 .qualitySection {
   padding: 64px 0;
+}
+
+.qualitySection {
+  padding-bottom: 28px;
 }
 
 .sectionIntro {
@@ -109,23 +109,6 @@
 .cardImage img,
 .variableImage img {
   object-fit: cover;
-  transition: transform 260ms ease;
-}
-
-.anchorImage:hover img,
-.anchorImage:focus-visible img,
-.cardImage:hover img,
-.cardImage:focus-visible img,
-.variableImage:hover img,
-.variableImage:focus-visible img {
-  transform: scale(1.025);
-}
-
-.anchorImage:focus-visible,
-.cardImage:focus-visible,
-.variableImage:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: -3px;
 }
 
 .anchorCopy {
@@ -473,6 +456,10 @@
   .variableSection,
   .qualitySection {
     padding: 50px 0;
+  }
+
+  .qualitySection {
+    padding-bottom: 24px;
   }
 
   .anchorFigure,

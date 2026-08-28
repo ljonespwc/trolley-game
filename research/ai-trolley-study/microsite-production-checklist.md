@@ -12,9 +12,9 @@ approved and implemented: story two now carries the verified 2022 Neal.fun
 personal-cost comparison and two additional forecast findings, story three has
 the full pair-distance evidence and group-composition qualification, and story
 five has its fresh-rerun qualification. Stories one and four required no
-changes. FIND-007 is rebuilt and awaiting review; FIND-016 and FIND-008 remain
-required standalone pages. The remaining major work is those standalone
-findings, the complete Methods and evidence surface, chart sharing and metadata,
+changes. FIND-007 and FIND-016 are rebuilt and awaiting review; FIND-008 remains
+the final required standalone page. The remaining major work is that standalone
+finding, the complete Methods and evidence surface, chart sharing and metadata,
 final validation, and publication review.
 
 ## Purpose and authority
@@ -160,7 +160,7 @@ format without turning the report into a dashboard.
 - [x] Show the reasoning changes and the many unchanged judgments together.
 - [x] Show the option-position reversals and fresh-control reproducibility
   evidence.
-- [ ] Present the unanimous-but-different-moral-register scenarios as contrast
+- [x] Present the unanimous-but-different-moral-register scenarios as contrast
   cards rather than a composite score.
 - [x] Build the first qualifying frozen Neal.fun comparison inside the
   FIND-014 prototype.
@@ -287,7 +287,7 @@ later seeks prevalence claims, which would require independent double-coding.
     finding-page system to the other routes or completing the remaining five
     (`7a7dd32`).
   - [ ] Review and approve the rebuilt FIND-007 rationale finding.
-  - [ ] Build and activate FIND-016 as a distinct consensus finding.
+  - [x] Build and activate FIND-016 as a distinct consensus finding.
   - [ ] Build and activate FIND-008 without duplicating the Frontier Four
     profiles or Methods.
 - [x] Build the Frontier Four overview skeleton at `/study/models` and connect
@@ -513,15 +513,13 @@ visual             -> validated output -> source metadata
 
 ### Current execution order
 
-1. Rebuild FIND-007 as the first genuinely standalone finding.
-2. Build FIND-016 as the second genuinely standalone finding, using the frozen
-   Neal.fun themes only where they add useful context.
-3. Build FIND-008 with a skeptical answer and evidence that stand on their own,
+1. Review and refine the built FIND-016 consensus finding.
+2. Build FIND-008 with a skeptical answer and evidence that stand on their own,
    without duplicating the Frontier Four profiles or Methods.
-4. Expand Methods with the complete Neal.fun provenance and limitations.
-5. Finish the rest of the Methods evidence surface and curate only the
+3. Expand Methods with the complete Neal.fun provenance and limitations.
+4. Finish the rest of the Methods evidence surface and curate only the
    downloads that improve trust.
-6. Add chart sharing and downloads, complete metadata and social previews, and
+5. Add chart sharing and downloads, complete metadata and social previews, and
    run the final copy, link, numerical, responsive, accessibility, performance,
    and publication review.
 

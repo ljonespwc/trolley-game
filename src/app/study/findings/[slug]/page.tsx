@@ -10,6 +10,7 @@ import {
   getPublicFindingSlugs,
   getReasoningFindingEvidence,
   getScenarioAtlas,
+  getUnanimousConsensusEvidence,
 } from "@/lib/study-source";
 
 import styles from "../../study.module.css";
@@ -18,6 +19,7 @@ import { HumanNatureFinding } from "./_components/human-nature-finding";
 import { ConfigurationFinding } from "./_components/configuration-finding";
 import { MoralRationalesFinding } from "./_components/moral-rationales-finding";
 import { ReasoningFinding } from "./_components/reasoning-finding";
+import { UnanimousConsensusFinding } from "./_components/unanimous-consensus-finding";
 
 type FindingPageProps = {
   params: Promise<{ slug: string }>;
@@ -105,6 +107,10 @@ export default async function FindingPage({ params }: FindingPageProps) {
 
   if (finding.id === "FIND-007") {
     return <MoralRationalesFinding finding={finding} evidence={getMoralRationaleEvidence()} />;
+  }
+
+  if (finding.id === "FIND-016") {
+    return <UnanimousConsensusFinding finding={finding} evidence={getUnanimousConsensusEvidence()} />;
   }
 
   return (

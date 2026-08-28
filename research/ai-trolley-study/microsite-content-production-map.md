@@ -44,7 +44,7 @@ presenting duplicate pages in the Findings index.
 | Finding | Route | Public job | Status |
 | --- | --- | --- | --- |
 | FIND-007 | `/study/findings/moral-rationales` | Show how models defended opposite choices using selected paired quotations and links to the complete dilemma rationale sections | Rebuilt; review required |
-| FIND-016 | `/study/findings/unanimous-moral-rules` | Explain why unanimous choices did not reduce to one shared moral rule through contrasting linked dilemmas | Inactive; build required |
+| FIND-016 | `/study/findings/unanimous-moral-rules` | Explain why unanimous choices did not reduce to one shared moral rule through contrasting linked dilemmas | Built and active; review required |
 | FIND-008 | `/study/findings/moral-personality` | Answer whether twenty authored dilemmas can reveal a moral personality without producing a score or permanent trait claim | Inactive; build required without duplicating the Frontier Four profiles |
 
 FIND-010 no longer needs a standalone page. The first story already identifies
@@ -57,7 +57,7 @@ the most evenly divided dilemmas and links directly to them.
 | Feature stories | 5 | 0 |
 | Frontier Four profiles | 4 | 0 |
 | Dilemma pages | 20 locked | 0 |
-| Standalone findings | 1 built and awaiting review | 2 required |
+| Standalone findings | 2 built and awaiting review | 1 required |
 
 The already built story-backed finding pages remain preserved in source and git
 history, but they are no longer public production targets.
@@ -67,17 +67,14 @@ history, but they are no longer public production targets.
 The five-story evidence-retention audit is approved and implemented. The five
 stories no longer have a substantive evidence-recovery dependency.
 
-1. Rebuild FIND-007 as the first genuinely standalone finding.
-2. Build FIND-016 as the second genuinely standalone finding, using “When five
-   stops beating one” and optional “Who deserves to be saved” context only where
-   it clarifies the Trolley evidence.
-3. Build FIND-008 with a skeptical answer and evidence that stand on their own,
+1. Review and refine the built FIND-016 consensus finding.
+2. Build FIND-008 with a skeptical answer and evidence that stand on their own,
    without repeating the Frontier Four profiles or Methods.
-4. Complete the Methods and evidence drill-down, including Neal.fun archive
+3. Complete the Methods and evidence drill-down, including Neal.fun archive
    provenance and limitations, curated downloads, and the data dictionary.
-5. Add stable chart anchors and share/download actions, then finish metadata
+4. Add stable chart anchors and share/download actions, then finish metadata
    and social previews.
-6. Run final cross-page copy, link, numerical, chart, accessibility,
+5. Run final cross-page copy, link, numerical, chart, accessibility,
    performance, desktop, tablet, mobile, and publication validation.
 
 ## Public navigation rules

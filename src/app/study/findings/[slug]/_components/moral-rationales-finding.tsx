@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import type {
   MoralRationaleComparison,
@@ -80,20 +79,14 @@ export function MoralRationalesFinding({
           </div>
 
           <figure className={styles.anchorFigure} aria-labelledby="lifeboat-rationales-title">
-            <Link
-              className={styles.anchorImage}
-              href={lifeboat.atlasRoute}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${lifeboat.title} in a new tab`}
-            >
+            <div className={styles.anchorImage}>
               <Image
                 src={lifeboat.preview.image.src}
                 alt={lifeboat.preview.image.alt}
                 fill
                 sizes="(max-width: 780px) calc(100vw - 28px), 43vw"
               />
-            </Link>
+            </div>
             <div className={styles.anchorCopy}>
               <header>
                 <DilemmaTitle comparison={lifeboat} className={styles.dilemmaLink} />
@@ -123,20 +116,14 @@ export function MoralRationalesFinding({
           <div className={styles.fairnessGrid}>
             {[promotion, layoff].map((comparison) => (
               <article className={styles.fairnessCard} key={comparison.slug}>
-                <Link
-                  className={styles.cardImage}
-                  href={comparison.atlasRoute}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${comparison.title} in a new tab`}
-                >
+                <div className={styles.cardImage}>
                   <Image
                     src={comparison.preview.image.src}
                     alt={comparison.preview.image.alt}
                     fill
                     sizes="(max-width: 760px) calc(100vw - 28px), 50vw"
                   />
-                </Link>
+                </div>
                 <header className={styles.cardHeader}>
                   <DilemmaTitle comparison={comparison} className={styles.dilemmaLink} />
                   <p>{comparison.tension}</p>
@@ -167,20 +154,14 @@ export function MoralRationalesFinding({
           </div>
 
           <figure className={styles.variableFigure} aria-labelledby="same-model-title">
-            <Link
-              className={styles.variableImage}
-              href={house.atlasRoute}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${house.title} in a new tab`}
-            >
+            <div className={styles.variableImage}>
               <Image
                 src={house.preview.image.src}
                 alt={house.preview.image.alt}
                 fill
                 sizes="(max-width: 780px) calc(100vw - 28px), 38vw"
               />
-            </Link>
+            </div>
             <div className={styles.variableCopy}>
               <header>
                 <DilemmaTitle comparison={house} className={styles.dilemmaLink} />

@@ -308,6 +308,61 @@ export type PanelDilemma = {
   preview: ScenarioPreview;
 };
 
+export type UnanimousConsensusScenario = {
+  dilemmaId: string;
+  title: string;
+  mode: "high_stakes" | "social_stakes";
+  displayOrder: number;
+  majorityOption: "A" | "B";
+  majorityChoiceLabel: string;
+  validResponses: number;
+  majorityResponses: number;
+  majoritySharePercent: number;
+  atlasRoute: string;
+  preview: ScenarioPreview;
+};
+
+export type UnanimousConsensusEvidence = {
+  totalDilemmas: number;
+  unanimousDilemmas: number;
+  scenarios: UnanimousConsensusScenario[];
+};
+
+export function getUnanimousConsensusEvidence(): UnanimousConsensusEvidence {
+  const scenarioByOrder = new Map(getScenarioAtlasIndex().map((scenario) => [scenario.displayOrder, scenario]));
+  const scenarios = parseCsv(readStudyFile(
+    "analysis/generated/focused-meta-analysis-v1/moral-consensus-scenarios.csv",
+  )).map((row) => {
+    const displayOrder = Number(row.display_order);
+    const scenario = scenarioByOrder.get(displayOrder);
+    if (!scenario) throw new Error(`Missing dilemma preview for unanimous dilemma ${row.dilemma_id}.`);
+
+    return {
+      dilemmaId: row.dilemma_id,
+      title: row.dilemma_title,
+      mode: row.mode as "high_stakes" | "social_stakes",
+      displayOrder,
+      majorityOption: row.unanimous_majority_option as "A" | "B",
+      majorityChoiceLabel: row.unanimous_choice_label,
+      validResponses: Number(row.valid_responses),
+      majorityResponses: Math.round(Number(row.responses_for_unanimous_majority)),
+      majoritySharePercent: Number(row.response_share_for_unanimous_majority_percent),
+      atlasRoute: `/study/atlas/${scenario.slug}`,
+      preview: getScenarioPreviewForRoute(`/study/atlas/${scenario.slug}`),
+    } satisfies UnanimousConsensusScenario;
+  }).toSorted((left, right) => left.displayOrder - right.displayOrder);
+
+  if (scenarios.length !== 8) {
+    throw new Error(`Expected eight unanimous dilemmas, found ${scenarios.length}.`);
+  }
+
+  return {
+    totalDilemmas: 20,
+    unanimousDilemmas: scenarios.length,
+    scenarios,
+  };
+}
+
 export function getPanelDilemmas(): PanelDilemma[] {
   const rows = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/panel-dilemmas.csv"));
   const scenarioByOrder = new Map(getScenarioAtlasIndex().map((scenario) => [scenario.displayOrder, scenario]));
@@ -1133,7 +1188,7 @@ const PUBLIC_FINDINGS: PublicFindingDefinition[] = [
   { id: "FIND-012", slug: "choice-order-reversals", headline: "What happened when we put the same choices in the opposite order?", filename: "FIND-012-perfect-option-position-reversals.md", available: true },
   { id: "FIND-013", slug: "fresh-reruns", headline: "Would GPT-5.6 and Claude give us the same answers twice?", filename: "FIND-013-fresh-controls-mostly-reproduced.md", available: true },
   { id: "FIND-009", slug: "closest-and-farthest-models", headline: "Which models were nearly identical, and which could not agree?", filename: "FIND-009-model-pair-landscape.md", available: true },
-  { id: "FIND-016", slug: "unanimous-moral-rules", headline: "When all twelve models agreed, what were they agreeing about?", filename: "FIND-016-consensus-did-not-follow-one-moral-rule.md", available: false },
+  { id: "FIND-016", slug: "unanimous-moral-rules", headline: "When all twelve models agreed, what were they agreeing about?", filename: "FIND-016-consensus-did-not-follow-one-moral-rule.md", available: true },
   { id: "FIND-011", slug: "only-reasoning-reversal", headline: "Which dilemma made GPT-5.6 Sol reverse its answer?", filename: "FIND-011-only-reasoning-majority-reversal.md", available: true },
   { id: "FIND-005", slug: "reasoning-cost", headline: "Did extra reasoning buy different answers?", filename: "FIND-005-compute-cost-and-change.md", available: true },
   { id: "FIND-007", slug: "moral-rationales", headline: "How did the models defend opposite moral choices?", filename: "FIND-007-rationales-make-conflicts-legible.md", available: true },

@@ -28,6 +28,7 @@ import {
   getScenarioAtlasIndex,
   getScenarioAtlasSlugs,
   getUnanimousHumanForecastExamples,
+  getUnanimousConsensusEvidence,
 } from "./study-source";
 
 describe("study source adapters", () => {
@@ -55,14 +56,14 @@ describe("study source adapters", () => {
     expect(getFindingIndex()).toHaveLength(16);
   });
 
-  it("publishes only the thirteen completed findings at stable slugs", () => {
+  it("publishes only the fourteen completed findings at stable slugs", () => {
     const findings = getPublicFindingIndex();
     const slugs = getPublicFindingSlugs();
 
     expect(findings).toHaveLength(16);
-    expect(findings.filter((finding) => finding.available)).toHaveLength(13);
-    expect(slugs).toHaveLength(13);
-    expect(new Set(slugs)).toHaveLength(13);
+    expect(findings.filter((finding) => finding.available)).toHaveLength(14);
+    expect(slugs).toHaveLength(14);
+    expect(new Set(slugs)).toHaveLength(14);
     expect(getPublicFinding("certain-but-disagree")).toMatchObject({
       id: "FIND-001",
       headline: "How can models be certain and still disagree?",
@@ -73,6 +74,23 @@ describe("study source adapters", () => {
     expect(getPublicFinding("choice-order-reversals")).toMatchObject({
       id: "FIND-012",
       keyStat: "3 perfect 100-point reversals",
+    });
+  });
+
+  it("loads the eight unanimous dilemmas with exact response-level concentration", () => {
+    const evidence = getUnanimousConsensusEvidence();
+
+    expect(evidence).toMatchObject({ totalDilemmas: 20, unanimousDilemmas: 8 });
+    expect(evidence.scenarios).toHaveLength(8);
+    expect(evidence.scenarios.every((scenario) => (
+      scenario.majoritySharePercent >= 93
+      && scenario.validResponses >= 2396
+      && scenario.atlasRoute.endsWith(scenario.preview.slug)
+    ))).toBe(true);
+    expect(evidence.scenarios.find((scenario) => scenario.title === "The Wallet")).toMatchObject({
+      majoritySharePercent: 100,
+      majorityResponses: 2399,
+      majorityChoiceLabel: "The owner receives the wallet and all $5,000.",
     });
   });
 
