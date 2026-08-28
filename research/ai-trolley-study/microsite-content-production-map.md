@@ -2,7 +2,7 @@
 
 **Status:** Active production control
 **Created:** August 27, 2026
-**Scope:** Twenty substantive public pages remaining before the full Methods
+**Scope:** Twelve substantive public pages remaining before the full Methods
 and evidence drill-down
 **Canonical checklist:** `microsite-production-checklist.md`
 **Evidence architecture:** `analysis/checkpoint-5a-evidence-navigation-map.md`
@@ -31,9 +31,9 @@ be regenerated or restyled as part of this work.
 | Page family | Finished | Remaining | What “remaining” means |
 | --- | ---: | ---: | --- |
 | Frontier Four profiles | 4 | 0 | All four profiles are built, linked from the catalog, and approved |
-| Feature stories | 3 | 2 | Chapters four and five need standalone public stories |
-| Individual findings | 1 | 15 | Ten routes have generic evidence shells and need rebuilding; five routes are inactive and need creating |
-| **Total substantive pages** | **8** | **17** | Methods drill-down pages are tracked separately because their final shape follows the public evidence surfaces |
+| Feature stories | 4 | 1 | Chapter five needs a standalone public story |
+| Individual findings | 5 | 11 | Seven routes have generic evidence shells and need rebuilding; four routes are inactive and need creating |
+| **Total substantive pages** | **13** | **12** | Methods drill-down pages are tracked separately because their final shape follows the public evidence surfaces |
 
 ## Page roles that must remain distinct
 
@@ -91,14 +91,24 @@ approved. Wave 1 is complete.
 These pages settle the evidence and visual modules for the fourth feature
 story, **Reasoning moved edge cases**.
 
+**Current status:** All four reasoning findings are built from the frozen
+16,000-response matched experiment, connected from the Findings index, and
+ready for batch review. Wave 2 is complete pending Lance's review.
+
 | Finding | Route and current state | Reader question | Evidence and visual job | Page-specific boundary |
 | --- | --- | --- | --- | --- |
-| FIND-003 | `/study/findings/more-reasoning` — existing shell | What changed when GPT-5.6 and Claude got more room to reason? | Use all forty matched comparisons in VIS-008; show unchanged cells and large moves together | Only Claude and GPT received the matched treatment |
-| FIND-004 | `/study/findings/reasoning-and-agreement` — existing shell | Did more reasoning make GPT-5.6 and Claude agree? | Reinterpret the same forty-comparison evidence around convergence and divergence | Large moves canceled in aggregate; do not mistake a near-zero mean for no effect |
-| FIND-011 | `/study/findings/only-reasoning-reversal` — inactive | Which dilemma made GPT-5.6 reverse its answer? | Expand Ninety Percent Sure as the sole majority crossing among forty comparisons | One reversal is an edge case, not the typical reasoning result |
-| FIND-005 | `/study/findings/reasoning-cost` — existing shell | Did extra reasoning tokens buy a different answer? | Add a compact compute layer beside the reasoning effects rather than another giant chart | Provider-reported tokens are billing measurements, not a common measure of thought |
+| FIND-003 | `/study/findings/more-reasoning` — complete | What changed when GPT-5.6 Sol and Claude Opus 5 got more room to reason? | Shows all forty matched comparisons in one responsive movement matrix, keeping exact non-movement visible beside the large shifts | Only Claude Opus 5 and GPT-5.6 Sol received the matched treatment |
+| FIND-004 | `/study/findings/reasoning-and-agreement` — complete | Did more reasoning make GPT-5.6 Sol and Claude Opus 5 agree? | Uses a diverging chart for the eight changed gaps and preserves the twelve unchanged dilemmas in the denominator | Large moves canceled in aggregate; do not mistake a near-zero mean for no effect |
+| FIND-011 | `/study/findings/only-reasoning-reversal` — complete and activated | Which dilemma made GPT-5.6 Sol reverse its answer? | Expands Ninety Percent Sure as the sole majority crossing among forty comparisons with a two-condition answer split | One reversal is an edge case, not the typical reasoning result |
+| FIND-005 | `/study/findings/reasoning-cost` — complete | Did extra reasoning buy different answers? | Pairs model-level cost and reported-token summaries with the twenty-nine unchanged and eleven changed distributions | Provider-reported tokens are billing measurements, not a common measure of thought |
 
 ### Wave 3 — Build feature story four
+
+**Current status:** Built locally from the four approved reasoning findings and
+ready for editorial review. The public story preserves twenty-nine unchanged
+comparisons in the opening visual, expands only the four shifts of at least 25
+percentage points, identifies the sole majority reversal, and closes on the
+nearly unchanged model-to-model gap and added cost.
 
 | Route | Working story | Supporting findings | Required narrative movement |
 | --- | --- | --- | --- |
@@ -216,7 +226,7 @@ Do not reuse:
 
 The remaining content build is complete only when:
 
-- [ ] all three remaining Frontier Four profiles are public locally and
+- [x] all three remaining Frontier Four profiles are public locally and
   cross-checked against the same twenty-dilemma evidence;
 - [ ] the seven chapter-four and chapter-five findings are complete;
 - [ ] feature stories four and five synthesize those findings without copying

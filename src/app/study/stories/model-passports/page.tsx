@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import {
   getModelGroupConcentrations,
@@ -7,6 +6,7 @@ import {
 } from "@/lib/study-source";
 
 import { GroupConcentrationChart, RegionalDirectionChart } from "../../_components/study-charts";
+import { StudyEndLink } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
 export const metadata: Metadata = {
@@ -66,9 +66,9 @@ export default function ModelPassportsStory() {
           </div>
         </aside>
 
-        <Link className={styles.storyNextLink} href="/study/models">
-          Next: Meet the Frontier Four <span aria-hidden="true">→</span>
-        </Link>
+        <div className={styles.chapterIntro}>
+          <StudyEndLink href="/study/findings">Explore all 16 findings</StudyEndLink>
+        </div>
       </section>
     </main>
   );

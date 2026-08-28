@@ -205,7 +205,7 @@ export function FrontierModelProfilePage({
                   href={cell.atlasRoute}
                   ariaLabel={`Open dilemma ${cell.displayOrder}, ${cell.dilemmaTitle}, in a new tab`}
                 >
-                  {cell.displayOrder}. {cell.dilemmaTitle}
+                  {cell.dilemmaTitle}
                 </ScenarioPreviewLink>
                 <div
                   className={styles.fingerprintTrack}

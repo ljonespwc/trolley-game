@@ -3,14 +3,13 @@
 **Status:** Active working checklist
 **Created:** August 25, 2026
 **Last updated:** August 27, 2026
-**Current phase:** The shared shell, home, findings index, first three feature
+**Current phase:** The shared shell, home, findings index, first four feature
 stories, Dilemmas index and twenty locked dilemma pages, Frontier Four
-overview, and approved Claude Opus 5 profile are built locally. FIND-014 is the
-approved representative individual-finding page. The remaining twenty-page
-content build is sequenced in `microsite-content-production-map.md`: fifteen
-individual findings and two feature stories remain after completing the four
-model profiles. The full Methods and evidence surface follows those content
-waves, then final production validation.
+overview and four profiles, FIND-014, and the four reasoning findings are built
+locally. Twelve substantive pages remain: eleven individual findings and one
+feature story. The fourth feature story is ready for editorial review. The full
+Methods and evidence surface follows those content waves, then final production
+validation.
 
 ## Purpose and authority
 
@@ -50,17 +49,17 @@ the twenty locked scenario pages.
 | Qualitative rationale analysis | Complete within its stated boundary | `analysis/checkpoint-3-rationale-analysis.md` | Makes disagreements legible without claiming hidden chain of thought or principle prevalence |
 | Twenty Scenario Atlas pages | Finalized, approved, and locked | `report/scenario-proof-*.html` | Complete dilemma-level prompts, images, choices, model results, AI-predicted human choices, reasoning notes, and rationale cards |
 | Scenario Atlas generator and validation | Complete | `scripts/build-report-foundation.ts` and `analysis/generated/scenario-atlas-v1*.json` | Deterministic source for the approved scenario pages |
-| Five-chapter report hierarchy | Selected and approved | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/checkpoint-5a-evidence-navigation-map.md` | Feature-story narrative arc; chapters one through three have standalone routes and chapters four and five remain to be built |
-| Sixteen validated findings | Selected and indexed; public pages incomplete | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Eleven evidence-backed routes exist, including one representative prototype; five remain inactive |
+| Five-chapter report hierarchy | Selected and approved | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/checkpoint-5a-evidence-navigation-map.md` | Feature-story narrative arc; chapters one through four have standalone routes and chapter five remains to be built |
+| Sixteen validated findings | Selected and indexed; public pages incomplete | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Twelve evidence-backed routes exist; five findings have complete public treatments and four remain inactive |
 | Canonical “What We Found” working surface | Reference planning surface | `report/findings-brief/artifact.json`, `index.html`, and `source-notes.md` | Preserves the earlier hierarchy and chart concepts; the local microsite is now the implementation surface |
 | Finding-page editorial and visual guide | Established and updated August 27 | `report-public-voice-and-finding-template.md` | Flexible evidence-led page system, public voice, chart language, responsive behavior, and anti-repetition rules |
 | Canonical introduction | Finalized and approved | `report/two-studies-preface/index.html` | Verbatim opening for the `/study` report; not an alternate or provisional intro |
 | Neal.fun 2022 and 2026 site-choice archives | Preserved and verified | `research/neal-fun-human-baseline/` | Pre-public-ChatGPT context and historical sensitivity evidence |
 | Neal.fun thematic codebook | Frozen version 1 | `analysis/neal-fun-thematic-codebook.md`, `.json`, and freeze record | Defines four themes and the seventeen-scenario archival evidence set |
 | Report production and validation workflow | Established | `report-production-plan.md` | Checkpoint 5 production and Checkpoint 6 validation gates |
-| Remaining content production map | Complete and active | `microsite-content-production-map.md` | Sequences the three profiles, fifteen findings, and two feature stories before the Methods drill-down |
+| Remaining content production map | Complete and active | `microsite-content-production-map.md` | Sequences the eleven remaining findings and final feature story before the Methods drill-down |
 | Microsite public home and visual direction | Approved | `microsite-visual-brief.md` | Fixes `trolleygame.com/study` as the canonical home and a light editorial report with a dark Scenario Atlas |
-| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, three feature stories, Dilemmas, Frontier Four overview and all four profiles, and Methods overview are available locally |
+| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, four feature stories, Dilemmas, Frontier Four overview and all four profiles, five complete findings, and Methods overview are available locally |
 
 ### Completed foundation checklist
 
@@ -249,9 +248,10 @@ later seeks prevalence claims, which would require independent double-coding.
   - [x] Build chapters one through three with validated VIS-001 through VIS-005.
   - [x] Preserve chapters one through three as standalone feature-story routes
     after simplifying the home into an introduction and section doorways.
-  - [ ] Build chapters four and five after review of the current reading arc.
+  - [x] Build chapter four from the four approved reasoning findings.
+  - [ ] Build chapter five after its three supporting findings are complete.
 - [ ] Build the findings index and its destinations.
-  - [x] Add the three feature stories above the sixteen-item findings index.
+  - [x] Add the four completed feature stories above the sixteen-item findings index.
   - [x] Create eleven evidence-backed individual finding routes and clearly
     leave the five unfinished entries inactive.
   - [x] Build FIND-014, “What did AI assume about human nature?”, as the
@@ -632,3 +632,16 @@ experiments in their own authoritative artifacts.
   profile cards from `/study/models`. Lance reviewed and approved both pages
   after focused copy and presentation refinements. No model calls, spend,
   locked-Dilemmas changes, push, deployment, or publication occurred.
+- **August 27, 2026:** Built the four linked reasoning findings as one public
+  evidence family: all forty matched choice shifts, convergence versus
+  divergence, the sole majority reversal, and the cost and provider-reported
+  token record. Activated FIND-011, added frozen-source adapters and validation
+  tests, and recomposed the dense forty-cell chart for mobile.
+  No model calls, spend, locked-Dilemmas changes, push, deployment, or
+  publication occurred.
+- **August 27, 2026:** Built the fourth feature story, “What did more reasoning
+  actually change?”, from FIND-003, FIND-004, FIND-011, and FIND-005. The story
+  introduces the twenty-nine unchanged comparisons before the four large
+  shifts, preserves the sole majority reversal as an exception, and closes on
+  the nearly unchanged model-to-model gap and added cost. It is connected from
+  the third feature story and Findings index and is ready for editorial review.

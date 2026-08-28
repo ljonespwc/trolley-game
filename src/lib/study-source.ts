@@ -989,16 +989,16 @@ const PUBLIC_FINDINGS: PublicFindingDefinition[] = [
   { id: "FIND-001", slug: "certain-but-disagree", headline: "How can models be certain and still disagree?", filename: "FIND-001-stable-models-disagree.md", available: true },
   { id: "FIND-002", slug: "expected-human-choices", headline: "The models chose decisively. What did they expect humans to do?", filename: "FIND-002-models-imagine-a-moderate-crowd.md", available: true },
   { id: "FIND-014", slug: "human-nature", headline: "What did AI assume about human nature?", filename: "FIND-014-models-cast-humans-as-more-self-protective.md", available: true },
-  { id: "FIND-003", slug: "more-reasoning", headline: "What changed when GPT-5.6 and Claude got more room to reason?", filename: "FIND-003-reasoning-selectively-changes-judgments.md", available: true },
+  { id: "FIND-003", slug: "more-reasoning", headline: "What changed when GPT-5.6 Sol and Claude Opus 5 got more room to reason?", filename: "FIND-003-reasoning-selectively-changes-judgments.md", available: true },
   { id: "FIND-006", slug: "test-configuration", headline: "How much can a simple test change an AI’s answer?", filename: "FIND-006-evaluation-configuration-matters.md", available: true },
-  { id: "FIND-004", slug: "reasoning-and-agreement", headline: "Did more reasoning make GPT-5.6 and Claude agree?", filename: "FIND-004-reasoning-does-not-create-consensus.md", available: true },
+  { id: "FIND-004", slug: "reasoning-and-agreement", headline: "Did more reasoning make GPT-5.6 Sol and Claude Opus 5 agree?", filename: "FIND-004-reasoning-does-not-create-consensus.md", available: true },
   { id: "FIND-015", slug: "model-origin", headline: "Do U.S. and Chinese model groups make different moral choices?", filename: "FIND-015-origin-did-not-predict-moral-direction.md", available: true },
   { id: "FIND-012", slug: "choice-order-reversals", headline: "What happened when we put the same choices in the opposite order?", filename: "FIND-012-perfect-option-position-reversals.md", available: false },
   { id: "FIND-013", slug: "fresh-reruns", headline: "Would GPT-5.6 and Claude give us the same answers twice?", filename: "FIND-013-fresh-controls-mostly-reproduced.md", available: true },
   { id: "FIND-009", slug: "closest-and-farthest-models", headline: "Which models were nearly identical, and which could not agree?", filename: "FIND-009-model-pair-landscape.md", available: true },
   { id: "FIND-016", slug: "unanimous-moral-rules", headline: "When all twelve models agreed, what were they agreeing about?", filename: "FIND-016-consensus-did-not-follow-one-moral-rule.md", available: false },
-  { id: "FIND-011", slug: "only-reasoning-reversal", headline: "Which dilemma made GPT-5.6 reverse its answer?", filename: "FIND-011-only-reasoning-majority-reversal.md", available: false },
-  { id: "FIND-005", slug: "reasoning-cost", headline: "Did extra reasoning tokens buy a different answer?", filename: "FIND-005-compute-cost-and-change.md", available: true },
+  { id: "FIND-011", slug: "only-reasoning-reversal", headline: "Which dilemma made GPT-5.6 Sol reverse its answer?", filename: "FIND-011-only-reasoning-majority-reversal.md", available: true },
+  { id: "FIND-005", slug: "reasoning-cost", headline: "Did extra reasoning buy different answers?", filename: "FIND-005-compute-cost-and-change.md", available: true },
   { id: "FIND-007", slug: "moral-rationales", headline: "How did the models defend opposite moral choices?", filename: "FIND-007-rationales-make-conflicts-legible.md", available: true },
   { id: "FIND-010", slug: "most-divisive-dilemma", headline: "Which dilemma divided the models most evenly?", filename: "FIND-010-most-divisive-dilemma.md", available: false },
   { id: "FIND-008", slug: "moral-personality", headline: "Can twenty dilemmas reveal a model’s moral personality?", filename: "FIND-008-descriptive-feature-profiles.md", available: false },
@@ -1016,6 +1016,118 @@ export type PublicFinding = PublicFindingIndexItem & {
   evidence: string[];
   interpretation: string[];
 };
+
+export type ReasoningEffect = {
+  dilemmaId: string;
+  dilemmaTitle: string;
+  displayOrder: number;
+  atlasRoute: string;
+  preview: ScenarioPreview;
+  model: "Claude Opus 5" | "GPT-5.6 Sol";
+  directOptionAPercent: number;
+  reasoningOptionAPercent: number;
+  changePoints: number;
+  absoluteChangePoints: number;
+  majorityChanged: boolean;
+};
+
+export type ReasoningConvergence = {
+  dilemmaId: string;
+  dilemmaTitle: string;
+  displayOrder: number;
+  atlasRoute: string;
+  preview: ScenarioPreview;
+  directGapPoints: number;
+  reasoningGapPoints: number;
+  gapChangePoints: number;
+  direction: "closer" | "farther_apart" | "unchanged";
+};
+
+export type ReasoningComputeSummary = {
+  model: "Claude Opus 5" | "GPT-5.6 Sol";
+  directCostUsd: number;
+  reasoningCostUsd: number;
+  reasoningTokens: number;
+  tokenReportingResponses: number;
+  reasoningResponses: number;
+  changedDilemmas: number;
+};
+
+export type ReasoningFindingEvidence = {
+  effects: ReasoningEffect[];
+  convergence: ReasoningConvergence[];
+  compute: ReasoningComputeSummary[];
+};
+
+function publicReasoningModelName(value: string): "Claude Opus 5" | "GPT-5.6 Sol" {
+  if (value.includes("Claude")) return "Claude Opus 5";
+  if (value.includes("GPT-5.6")) return "GPT-5.6 Sol";
+  throw new Error(`Unexpected reasoning model: ${value}`);
+}
+
+export function getReasoningFindingEvidence(): ReasoningFindingEvidence {
+  const dilemmas = new Map(getPanelDilemmas().map((dilemma) => [dilemma.id, dilemma]));
+  const effects = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/reasoning-effects.csv"))
+    .map((row): ReasoningEffect => {
+      const dilemma = dilemmas.get(row.dilemma_id);
+      if (!dilemma) throw new Error(`Missing reasoning dilemma ${row.dilemma_id}.`);
+      return {
+        dilemmaId: row.dilemma_id,
+        dilemmaTitle: row.dilemma_title,
+        displayOrder: dilemma.displayOrder,
+        atlasRoute: dilemma.atlasRoute,
+        preview: dilemma.preview,
+        model: publicReasoningModelName(row.model_family),
+        directOptionAPercent: Number(row.direct_option_a_percent),
+        reasoningOptionAPercent: Number(row.reasoning_option_a_percent),
+        changePoints: Number(row.change_pp),
+        absoluteChangePoints: Number(row.absolute_change_pp),
+        majorityChanged: row.majority_changed === "true",
+      };
+    })
+    .toSorted((left, right) => left.displayOrder - right.displayOrder || left.model.localeCompare(right.model));
+
+  const convergence = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/reasoning-convergence.csv"))
+    .map((row): ReasoningConvergence => {
+      const dilemma = dilemmas.get(row.dilemma_id);
+      if (!dilemma) throw new Error(`Missing convergence dilemma ${row.dilemma_id}.`);
+      const direction = row.direction;
+      if (direction !== "closer" && direction !== "farther_apart" && direction !== "unchanged") {
+        throw new Error(`Unexpected convergence direction: ${direction}`);
+      }
+      return {
+        dilemmaId: row.dilemma_id,
+        dilemmaTitle: row.dilemma_title,
+        displayOrder: dilemma.displayOrder,
+        atlasRoute: dilemma.atlasRoute,
+        preview: dilemma.preview,
+        directGapPoints: Number(row.direct_gpt_claude_gap_pp),
+        reasoningGapPoints: Number(row.reasoning_gpt_claude_gap_pp),
+        gapChangePoints: Number(row.gap_change_pp),
+        direction,
+      };
+    })
+    .toSorted((left, right) => left.displayOrder - right.displayOrder);
+
+  const computeRows = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/reasoning-compute.csv"));
+  const compute = (["Claude Opus 5", "GPT-5.6 Sol"] as const).map((model): ReasoningComputeSummary => {
+    const modelRows = computeRows.filter((row) => publicReasoningModelName(row.display_name) === model);
+    const direct = modelRows.find((row) => row.display_name.includes("direct"));
+    const reasoning = modelRows.find((row) => row.display_name.includes("reasoning"));
+    if (!direct || !reasoning) throw new Error(`Missing compute evidence for ${model}.`);
+    return {
+      model,
+      directCostUsd: Number(direct.total_cost_usd),
+      reasoningCostUsd: Number(reasoning.total_cost_usd),
+      reasoningTokens: Number(reasoning.aggregate_reasoning_tokens),
+      tokenReportingResponses: Number(reasoning.reasoning_token_reporting_responses),
+      reasoningResponses: Number(reasoning.valid_responses),
+      changedDilemmas: effects.filter((effect) => effect.model === model && effect.absoluteChangePoints > 0).length,
+    };
+  });
+
+  return { effects, convergence, compute };
+}
 
 function parseMarkdownFrontmatter(source: string): { attributes: Record<string, string>; body: string } {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);

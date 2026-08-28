@@ -328,9 +328,11 @@ export function FrontierChoiceMatrix({ study }: Readonly<{ study: FrontierFourSt
                   <ScenarioPreviewLink
                     scenario={dilemma.preview}
                     href={dilemma.atlasRoute}
+                    className={styles.frontierDilemmaMarker}
                     ariaLabel={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}${dilemma.frontierSplit ? ", which split the Frontier Four" : ""}, in a new tab`}
                   >
-                    {dilemma.displayOrder}
+                    <span aria-hidden="true" />
+                    <span className={styles.visuallyHidden}>{dilemma.title}</span>
                     {dilemma.frontierSplit ? <span className={styles.visuallyHidden}> (Frontier Four split)</span> : null}
                   </ScenarioPreviewLink>
                 </th>
@@ -366,7 +368,7 @@ export function FrontierChoiceMatrix({ study }: Readonly<{ study: FrontierFourSt
               href={dilemma.atlasRoute}
               ariaLabel={`Open dilemma ${dilemma.displayOrder}, ${dilemma.title}, in a new tab`}
             >
-              {dilemma.displayOrder}. {dilemma.title}
+              {dilemma.title}
             </ScenarioPreviewLink>
             <dl>
               {study.models.map((model) => {
@@ -380,7 +382,7 @@ export function FrontierChoiceMatrix({ study }: Readonly<{ study: FrontierFourSt
       </div>
 
       <ChartCaption id="frontier-matrix-note" tone="dark">
-        Each cell summarizes up to 200 fresh responses from that model. Hover over a number to preview the dilemma and its choices.
+        Each cell summarizes up to 200 fresh responses from that model. Hover over a marker to preview the dilemma and its choices.
       </ChartCaption>
     </figure>
   );

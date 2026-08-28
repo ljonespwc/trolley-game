@@ -272,7 +272,7 @@ rhetorical questions weakens the ending.
 - Chart titles and data marks keep their own scale. The shared editorial
   hierarchy governs the copy around a chart, not the chart's internal visual
   system.
-- On the Findings catalog, keep the three feature-story card titles at regular
+- On the Findings catalog, keep the feature-story card titles at regular
   weight and the individual finding questions at medium weight. The section
   headings remain bold so the page has structure without turning every line
   into an announcement.
@@ -285,11 +285,20 @@ rhetorical questions weakens the ending.
 - Keep essential labels and captions comfortably readable on mobile. Supporting
   source notes may be quiet, but they must not become microscopic.
 - Use color to organize comparisons, never as the only way to understand them.
+- Do not prefix dilemma names with their Atlas order number inside charts or
+  chart-like tables. When a dense matrix needs a compact interactive column
+  target, use an unnumbered marker and expose the full dilemma name in its
+  accessible label and preview.
+- On dark charts, use the established pale blue for interactive dilemma names;
+  do not alternate between blue and near-white link text for the same role.
 - Give interactive dilemma labels consistent hover, keyboard-focus, and preview
   behavior. Decorative scenario images do not need duplicate descriptions.
-- Use the established story-style next link on finding pages: red text on the
-  page background with a directional arrow. Do not wrap it in a filled closing
-  panel.
+- End every feature story with one unboxed “Explore all 16 findings” link. Do
+  not add a divider, evidence-link cluster, or story-to-story CTA after the
+  final evidence module.
+- End each individual finding with one unboxed “Next: …” link to the next
+  available finding. Do not put a divider between the final evidence or prose
+  and the CTA. The last available finding may return to all sixteen findings.
 
 ## Finding-page copy check
 

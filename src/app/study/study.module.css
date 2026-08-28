@@ -562,30 +562,6 @@
   text-underline-offset: 4px;
 }
 
-.storyNextLink {
-  display: inline-flex;
-  gap: 8px;
-  align-items: baseline;
-  margin-top: 42px;
-  margin-left: max(0px, calc((100% - var(--study-canvas)) / 2));
-  color: #a43e2c;
-  font-family: var(--font-body);
-  font-size: clamp(1rem, 1.45vw, 1.14rem);
-  font-weight: 750;
-  line-height: 1.4;
-  text-underline-offset: 4px;
-}
-
-.storyNextLink span {
-  display: inline-block;
-  transition: transform 160ms ease;
-}
-
-.storyNextLink:hover span,
-.storyNextLink:focus-visible span {
-  transform: translateX(4px);
-}
-
 .matrixChart {
   width: min(100%, 1120px);
   margin: -40px auto 72px;
@@ -1214,7 +1190,7 @@
 }
 
 .regionalGapRow a {
-  color: #f7f0e7;
+  color: #8fd7ff;
   font-family: var(--font-body);
   font-size: .78rem;
   font-weight: 700;
@@ -1772,6 +1748,16 @@
 
 .bigStoryBlue {
   background: #285f79;
+}
+
+.bigStoryGold {
+  color: #171a19;
+  background: #e2c56e;
+}
+
+.bigStoryCard:nth-child(4) {
+  grid-column: 1 / -1;
+  min-height: 220px;
 }
 
 .individualFindingsHeading {
@@ -2451,10 +2437,30 @@
   transition: color 140ms ease;
 }
 
+.frontierDilemmaMarker {
+  display: grid;
+  width: 100%;
+  min-height: 22px;
+  place-items: center;
+}
+
+.frontierDilemmaMarker > span:first-child {
+  width: 7px;
+  height: 7px;
+  background: currentcolor;
+  border-radius: 50%;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
 .frontierMatrixDesktop thead a:hover,
 .frontierMatrixDesktop thead a:focus-visible {
   color: #fff;
-  text-decoration: underline;
+}
+
+.frontierDilemmaMarker:hover > span:first-child,
+.frontierDilemmaMarker:focus-visible > span:first-child {
+  background: #edc35f;
+  transform: scale(1.35);
 }
 
 .frontierMatrixDesktop thead th:nth-last-child(-n + 5) .scenarioPreviewCard {
@@ -3156,11 +3162,6 @@
     padding: 24px 22px 26px;
   }
 
-  .storyNextLink {
-    margin-top: 36px;
-    margin-left: 0;
-  }
-
   .panelChart {
     margin: 52px auto;
     padding: 28px 18px 24px;
@@ -3697,6 +3698,11 @@
   .bigStoryCard {
     min-height: 330px;
     padding: 30px 26px;
+  }
+
+  .bigStoryCard:nth-child(4) {
+    grid-column: auto;
+    min-height: 260px;
   }
 
   .indexPage,

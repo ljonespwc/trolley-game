@@ -17,6 +17,7 @@ import {
   getPublicFinding,
   getPublicFindingIndex,
   getPublicFindingSlugs,
+  getReasoningFindingEvidence,
   getRegionalDirectionComparisons,
   getScenarioAtlas,
   getScenarioAtlasIndex,
@@ -48,14 +49,14 @@ describe("study source adapters", () => {
     expect(getFindingIndex()).toHaveLength(16);
   });
 
-  it("publishes only the eleven completed findings at stable slugs", () => {
+  it("publishes only the twelve completed findings at stable slugs", () => {
     const findings = getPublicFindingIndex();
     const slugs = getPublicFindingSlugs();
 
     expect(findings).toHaveLength(16);
-    expect(findings.filter((finding) => finding.available)).toHaveLength(11);
-    expect(slugs).toHaveLength(11);
-    expect(new Set(slugs)).toHaveLength(11);
+    expect(findings.filter((finding) => finding.available)).toHaveLength(12);
+    expect(slugs).toHaveLength(12);
+    expect(new Set(slugs)).toHaveLength(12);
     expect(getPublicFinding("certain-but-disagree")).toMatchObject({
       id: "FIND-001",
       headline: "How can models be certain and still disagree?",
@@ -64,6 +65,44 @@ describe("study source adapters", () => {
     expect(getPublicFinding("certain-but-disagree")?.evidence).not.toHaveLength(0);
     expect(getPublicFinding("certain-but-disagree")?.interpretation).not.toHaveLength(0);
     expect(getPublicFinding("choice-order-reversals")).toBeUndefined();
+  });
+
+  it("loads the complete matched reasoning evidence for the four public findings", () => {
+    const evidence = getReasoningFindingEvidence();
+
+    expect(evidence.effects).toHaveLength(40);
+    expect(evidence.effects.filter((effect) => effect.absoluteChangePoints === 0)).toHaveLength(29);
+    expect(evidence.effects.filter((effect) => effect.absoluteChangePoints >= 25)).toHaveLength(4);
+    expect(evidence.effects.filter((effect) => effect.majorityChanged)).toEqual([
+      expect.objectContaining({
+        dilemmaId: "hs08_ninety_percent_v1",
+        model: "GPT-5.6 Sol",
+        directOptionAPercent: 100,
+        reasoningOptionAPercent: 33.5,
+      }),
+    ]);
+
+    expect(evidence.convergence).toHaveLength(20);
+    expect(evidence.convergence.filter((row) => row.direction === "closer")).toHaveLength(5);
+    expect(evidence.convergence.filter((row) => row.direction === "unchanged")).toHaveLength(12);
+    expect(evidence.convergence.filter((row) => row.direction === "farther_apart")).toHaveLength(3);
+
+    expect(evidence.compute).toEqual([
+      expect.objectContaining({
+        model: "Claude Opus 5",
+        directCostUsd: 9.771,
+        reasoningCostUsd: 18.720125,
+        reasoningTokens: 357964,
+        changedDilemmas: 6,
+      }),
+      expect.objectContaining({
+        model: "GPT-5.6 Sol",
+        directCostUsd: 7.559,
+        reasoningCostUsd: 11.21303,
+        reasoningTokens: 116067,
+        changedDilemmas: 5,
+      }),
+    ]);
   });
 
   it("builds a complete model-by-dilemma agreement matrix", () => {

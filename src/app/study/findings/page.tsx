@@ -27,6 +27,11 @@ const bigStories = [
     title: "What actually separated U.S. and Chinese models.",
     className: styles.bigStoryBlue,
   },
+  {
+    href: "/study/stories/reasoning-moved-edge-cases",
+    title: "What did more reasoning actually change?",
+    className: styles.bigStoryGold,
+  },
 ] as const;
 
 export default function FindingsPage() {
@@ -39,7 +44,7 @@ export default function FindingsPage() {
         <p>We found models that disagreed, judgments that flipped, unexpected allies, and a dim view of humanity.</p>
       </header>
       <section className={styles.bigStories} aria-labelledby="big-stories-title">
-        <h2 id="big-stories-title">Start with the three big stories…</h2>
+        <h2 id="big-stories-title">Start with the big stories…</h2>
         <div className={styles.bigStoryGrid}>
           {bigStories.map((story) => (
             <Link className={`${styles.bigStoryCard} ${story.className}`} href={story.href} key={story.href}>

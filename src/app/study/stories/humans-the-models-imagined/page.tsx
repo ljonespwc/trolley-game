@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { getForecastDivergenceDilemmas, getMoralDirectionComparisons } from "@/lib/study-source";
 
 import { ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
+import { StudyEndLink } from "../../_components/study-end-link";
 import { ForecastDivergenceChart, MoralDirectionChart } from "../../_components/study-charts";
 import styles from "../../study.module.css";
 
@@ -46,9 +46,7 @@ export default function HumansTheModelsImaginedStory() {
         <ForecastDivergenceChart dilemmas={forecastDilemmas} />
 
         <div className={styles.chapterIntro}>
-          <Link className={styles.storyNextLink} href="/study/stories/model-passports">
-            Next: What actually separated U.S. and Chinese models <span aria-hidden="true">→</span>
-          </Link>
+          <StudyEndLink href="/study/findings">Explore all 16 findings</StudyEndLink>
         </div>
       </section>
     </main>

@@ -1,0 +1,157 @@
+import type { Metadata } from "next";
+
+import { getReasoningFindingEvidence, type ReasoningEffect } from "@/lib/study-source";
+
+import { ChartCaption } from "../../_components/chart-caption";
+import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
+import { StudyEndLink } from "../../_components/study-end-link";
+import styles from "./reasoning-story.module.css";
+
+export const metadata: Metadata = {
+  title: "What did more reasoning actually change?",
+  description: "We compared GPT-5.6 Sol and Claude Opus 5 across all twenty dilemmas, with and without added reasoning. Most results held. Four moved sharply, but the models ended just as far apart.",
+  alternates: { canonical: "/study/stories/reasoning-moved-edge-cases" },
+};
+
+function number(value: number): string {
+  return value.toFixed(1).replace(/\.0$/, "");
+}
+
+function percent(value: number): string {
+  return `${number(value)}%`;
+}
+
+function money(value: number): string {
+  return `$${value.toFixed(2)}`;
+}
+
+function effectClass(effect: ReasoningEffect): string {
+  if (effect.majorityChanged) return styles.cellReversal;
+  if (effect.absoluteChangePoints >= 25) return styles.cellLargeMove;
+  if (effect.absoluteChangePoints > 0) return styles.cellSmallMove;
+  return styles.cellUnchanged;
+}
+
+export default function ReasoningMovedEdgeCasesStory() {
+  const evidence = getReasoningFindingEvidence();
+  const unchanged = evidence.effects.filter((effect) => effect.absoluteChangePoints === 0);
+  const smallMoves = evidence.effects.filter((effect) => effect.absoluteChangePoints > 0 && effect.absoluteChangePoints < 25);
+  const largeMoves = evidence.effects
+    .filter((effect) => effect.absoluteChangePoints >= 25)
+    .toSorted((left, right) => right.absoluteChangePoints - left.absoluteChangePoints);
+  const largeMovesWithoutReversal = largeMoves.filter((effect) => !effect.majorityChanged);
+  const reversals = largeMoves.filter((effect) => effect.majorityChanged);
+  const comparisonCells = evidence.effects.toSorted((left, right) => {
+    const classOrder = (effect: ReasoningEffect) => {
+      if (effect.majorityChanged) return 3;
+      if (effect.absoluteChangePoints >= 25) return 2;
+      if (effect.absoluteChangePoints > 0) return 1;
+      return 0;
+    };
+    return classOrder(left) - classOrder(right) || left.absoluteChangePoints - right.absoluteChangePoints;
+  });
+  const directGap = evidence.convergence.reduce((sum, row) => sum + row.directGapPoints, 0) / evidence.convergence.length;
+  const reasoningGap = evidence.convergence.reduce((sum, row) => sum + row.reasoningGapPoints, 0) / evidence.convergence.length;
+  const closer = evidence.convergence.filter((row) => row.direction === "closer").length;
+  const unchangedGap = evidence.convergence.filter((row) => row.direction === "unchanged").length;
+  const farther = evidence.convergence.filter((row) => row.direction === "farther_apart").length;
+  const directCost = evidence.compute.reduce((sum, item) => sum + item.directCostUsd, 0);
+  const reasoningCost = evidence.compute.reduce((sum, item) => sum + item.reasoningCostUsd, 0);
+
+  return (
+    <main id="study-content" className={styles.story}>
+      <article className={styles.content}>
+        <header className={styles.hero}>
+          <h1>What did more reasoning actually change?</h1>
+          <p>
+            We compared GPT-5.6 Sol and Claude Opus 5 across all twenty dilemmas, with and without added reasoning. Most results held. Four moved sharply, but the models ended just as far apart.
+          </p>
+        </header>
+
+        <section className={styles.lead}>
+          <h2>The first surprise was how little changed.</h2>
+          <p>
+            GPT-5.6 Sol and Claude Opus 5 each answered all twenty dilemmas with and without added reasoning. That gave us 16,000 responses and forty before-and-after comparisons. In twenty-nine of them, the percentages choosing each answer were identical. Eleven moved. Only four moved by at least 25 percentage points.
+          </p>
+        </section>
+
+        <figure className={styles.overviewChart} aria-labelledby="reasoning-overview-title">
+          <header className={styles.chartHeader}>
+            <div>
+              <h2 id="reasoning-overview-title">Results across forty before-and-after comparisons</h2>
+              <p>How much the balance between the two answers changed after added reasoning.</p>
+            </div>
+            <div className={styles.legend} aria-label="Chart legend">
+              <span><i className={styles.unchanged} />{unchanged.length} no change</span>
+              <span><i className={styles.smallMove} />{smallMoves.length} under 25 points</span>
+              <span><i className={styles.largeMove} />{largeMovesWithoutReversal.length} at least 25 points</span>
+              <span><i className={styles.reversal} />{reversals.length} winning answer flipped</span>
+            </div>
+          </header>
+          <div
+            className={styles.comparisonGrid}
+            role="img"
+            aria-label="Forty squares show twenty-nine results with no change, seven changes under 25 percentage points, three changes of at least 25 points where the same answer still led, and one result where the winning answer flipped."
+          >
+            {comparisonCells.map((effect) => (
+              <span className={effectClass(effect)} key={`${effect.dilemmaId}-${effect.model}`} aria-hidden="true" />
+            ))}
+          </div>
+          <ChartCaption tone="dark">
+            Each square is one model answering one dilemma before and after added reasoning, with up to 200 answers in each version.
+          </ChartCaption>
+        </figure>
+
+        <section className={styles.shiftsIntro}>
+          <h2>The exceptions weren&apos;t small.</h2>
+          <p>
+            The four largest shifts came from four different dilemmas. Three belonged to Claude Opus 5. The largest belonged to GPT-5.6 Sol, and it was the only one where the winning answer flipped.
+          </p>
+          <div className={styles.shiftGrid}>
+            {largeMoves.map((effect) => (
+              <article className={styles.shiftCard} key={`${effect.dilemmaId}-${effect.model}`}>
+                <header>
+                  <ScenarioPreviewLink scenario={effect.preview} href={effect.atlasRoute}>
+                    {effect.dilemmaTitle}
+                  </ScenarioPreviewLink>
+                  <strong>{number(effect.absoluteChangePoints)} points</strong>
+                </header>
+                <p>{effect.model}</p>
+                <strong>
+                  {effect.preview.choices[0].name}: {percent(effect.directOptionAPercent)} → {percent(effect.reasoningOptionAPercent)}
+                </strong>
+                {effect.majorityChanged ? <p>The only result where the winning answer flipped.</p> : null}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.closing}>
+          <h2>More reasoning didn&apos;t lead to one shared answer.</h2>
+          <p>
+            It pulled the models closer on five dilemmas and pushed them farther apart on three. On the other twelve dilemmas, the gap between the models didn&apos;t change at all. Averaged across all twenty, the distance between GPT-5.6 Sol and Claude Opus 5 barely moved.
+          </p>
+          <div className={styles.closingGrid}>
+            <div className={styles.agreementPanel}>
+              <strong>{number(directGap)} → {number(reasoningGap)}</strong>
+              <p>Average gap, in percentage points, between the models before and after added reasoning.</p>
+              <div className={styles.agreementBreakdown} aria-label="How the distance between the models changed">
+                <span><b>{closer}</b>closer</span>
+                <span><b>{unchangedGap}</b>unchanged</span>
+                <span><b>{farther}</b>farther apart</span>
+              </div>
+            </div>
+            <div className={styles.costPanel}>
+              <strong>+{money(reasoningCost - directCost)}</strong>
+              <p>
+                Added reasoning cost {money(reasoningCost)}, compared with {money(directCost)} without it. The bill changed more reliably than the judgments did.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <StudyEndLink href="/study/findings">Explore all 16 findings</StudyEndLink>
+      </article>
+    </main>
+  );
+}

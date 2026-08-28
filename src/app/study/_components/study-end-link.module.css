@@ -1,0 +1,28 @@
+.link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-top: 42px;
+  color: #a43e2c;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.45vw, 1.14rem);
+  font-weight: 750;
+  line-height: 1.4;
+  text-underline-offset: 4px;
+}
+
+.link span {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+
+.link:hover span,
+.link:focus-visible span {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link span {
+    transition: none;
+  }
+}

@@ -6,12 +6,16 @@ import {
   getMoralDirectionComparisons,
   getNealFunThemeEvidence,
   getPublicFinding,
+  getPublicFindingIndex,
   getPublicFindingSlugs,
+  getReasoningFindingEvidence,
   getScenarioAtlas,
 } from "@/lib/study-source";
 
 import styles from "../../study.module.css";
+import { StudyEndLink } from "../../_components/study-end-link";
 import { HumanNatureFinding } from "./_components/human-nature-finding";
+import { ReasoningFinding } from "./_components/reasoning-finding";
 
 type FindingPageProps = {
   params: Promise<{ slug: string }>;
@@ -50,6 +54,9 @@ export default async function FindingPage({ params }: FindingPageProps) {
   const { slug } = await params;
   const finding = getPublicFinding(slug);
   if (!finding) notFound();
+  const availableFindings = getPublicFindingIndex().filter((item) => item.available);
+  const findingIndex = availableFindings.findIndex((item) => item.id === finding.id);
+  const nextFinding = findingIndex >= 0 ? availableFindings[findingIndex + 1] : undefined;
 
   if (finding.id === "FIND-014") {
     const nealTheme = getNealFunThemeEvidence("price_of_intervention");
@@ -70,6 +77,10 @@ export default async function FindingPage({ params }: FindingPageProps) {
         scenarios={scenarios}
       />
     );
+  }
+
+  if (["FIND-003", "FIND-004", "FIND-005", "FIND-011"].includes(finding.id)) {
+    return <ReasoningFinding finding={finding} evidence={getReasoningFindingEvidence()} />;
   }
 
   return (
@@ -98,6 +109,11 @@ export default async function FindingPage({ params }: FindingPageProps) {
             {finding.interpretation.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </section>
         </div>
+        {nextFinding ? (
+          <StudyEndLink href={`/study/findings/${nextFinding.slug}`}>Next: {nextFinding.headline}</StudyEndLink>
+        ) : (
+          <StudyEndLink href="/study/findings">Explore all 16 findings</StudyEndLink>
+        )}
       </article>
     </main>
   );

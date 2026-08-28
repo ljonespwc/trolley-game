@@ -1,0 +1,717 @@
+.page {
+  --ink: #171a19;
+  --paper: #fbfaf7;
+  --warm: #f0e7d8;
+  --blue: #2f86c5;
+  --rust: #b64b35;
+  --gold: #d9b852;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.page article {
+  overflow: hidden;
+}
+
+.hero,
+.section,
+.interpretation,
+.simpleFooter {
+  width: min(calc(100% - 40px), 1180px);
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 64px 0 42px;
+}
+
+.backLink {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 58px;
+  color: #a43e2c;
+  font-family: var(--font-body);
+  font-size: .86rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.backLink:hover,
+.backLink:focus-visible {
+  color: var(--ink);
+}
+
+.hero h1,
+.sectionIntro h2,
+.interpretation h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -.035em;
+}
+
+.hero h1 {
+  font-size: var(--study-title-size);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.hero > p {
+  margin: 36px 0 0;
+  color: #2f3432;
+  font-size: var(--study-deck-size);
+  line-height: 1.36;
+}
+
+.section {
+  padding: 36px 0 62px;
+}
+
+.sectionIntro {
+  margin-bottom: 42px;
+}
+
+.sectionIntro h2,
+.interpretation h2 {
+  font-size: var(--study-section-size);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+}
+
+.sectionIntro p,
+.interpretation > p {
+  margin: 18px 0 0;
+  color: #4e5351;
+  font-size: var(--study-body-size);
+  line-height: 1.6;
+}
+
+.darkChart,
+.reversalChart {
+  margin: 0;
+  padding: 38px 40px 28px;
+  color: #f8f4ed;
+  background: #171a19;
+  font-family: var(--font-body);
+}
+
+.lightChart,
+.costFigure {
+  margin: 0;
+  padding: 38px 40px 30px;
+  background: #fff;
+  border: 1px solid #d7d4cc;
+  font-family: var(--font-body);
+}
+
+.chartHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+
+.chartHeader h3 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+}
+
+.chartHeader p {
+  margin: 9px 0 0;
+  color: #666b68;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.darkChart .chartHeader p,
+.reversalChart .chartHeader p {
+  color: #bfc4c1;
+}
+
+.effectLegend,
+.convergenceLegend,
+.reversalLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding-top: 6px;
+  color: #d8dcda;
+  font-size: .76rem;
+  font-weight: 650;
+}
+
+.convergenceLegend {
+  color: #535956;
+}
+
+.effectLegend span,
+.convergenceLegend span,
+.reversalLegend span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.effectLegend i,
+.convergenceLegend i,
+.reversalLegend i {
+  display: block;
+  width: 11px;
+  height: 11px;
+}
+
+.legendQuiet { background: #4b504e; }
+.legendMoved { background: var(--gold); }
+.legendReversed { background: var(--rust); }
+.legendCloser { background: var(--blue); }
+.legendFarther { background: var(--rust); }
+.freeKey { background: var(--blue); }
+.detainKey { background: var(--rust); }
+
+.effectMatrix {
+  border-top: 1px solid #414644;
+}
+
+.effectMatrixHead,
+.effectRow {
+  display: grid;
+  grid-template-columns: minmax(250px, 1.2fr) repeat(2, minmax(190px, 1fr));
+  gap: 22px;
+  align-items: center;
+}
+
+.effectMatrixHead {
+  min-height: 45px;
+  color: #9fa5a2;
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.effectRow {
+  min-height: 55px;
+  border-top: 1px solid #303533;
+}
+
+.chartDilemmaLink {
+  display: inline-flex;
+  align-items: baseline;
+  color: #8fd7ff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.chartDilemmaLink:hover,
+.chartDilemmaLink:focus-visible {
+  color: #f0cb64;
+  text-decoration: underline;
+}
+
+.lightChart .chartDilemmaLink {
+  color: #9e3828;
+}
+
+.lightChart .chartDilemmaLink:hover,
+.lightChart .chartDilemmaLink:focus-visible {
+  color: #a43e2c;
+}
+
+.effectCell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(70px, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.effectModelLabel {
+  display: none;
+}
+
+.effectTrack {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  background: #373c3a;
+}
+
+.effectTrack i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+.effectReversed .effectTrack i {
+  background: var(--rust);
+}
+
+.effectCell strong {
+  min-width: 72px;
+  color: #f2eee7;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.effectUnchanged strong {
+  color: #949b97;
+  font-weight: 550;
+}
+
+.interpretation {
+  margin-bottom: 110px;
+  padding-top: 58px;
+}
+
+.interpretation > p a {
+  color: #9e3828;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.agreementSummary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 58px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid #cfcac0;
+}
+
+.agreementSummary > div {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 24px 22px;
+  border-right: 1px solid #d7d2c8;
+}
+
+.agreementSummary > div:last-child {
+  border-right: 0;
+}
+
+.agreementSummary strong {
+  color: var(--rust);
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.agreementSummary span {
+  color: #4e5351;
+  font-family: var(--font-body);
+  font-size: .84rem;
+}
+
+.divergingAxis {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  margin-left: min(32%, 290px);
+  color: #626865;
+  font-size: .68rem;
+  font-weight: 700;
+}
+
+.divergingAxis span:first-child { text-align: right; padding-right: 12px; }
+.divergingAxis span:last-child { padding-left: 12px; }
+.divergingAxis i { height: 28px; background: #9ca19e; }
+
+.convergenceRows {
+  border-top: 1px solid #ddd9d1;
+}
+
+.convergenceRow {
+  display: grid;
+  grid-template-columns: minmax(245px, 31%) 1fr;
+  gap: 24px;
+  align-items: center;
+  min-height: 62px;
+  border-bottom: 1px solid #e6e2da;
+}
+
+.divergingPlot {
+  position: relative;
+  height: 34px;
+}
+
+.divergingCenter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: #b9bdbb;
+}
+
+.closerBar,
+.fartherBar {
+  position: absolute;
+  top: 9px;
+  height: 16px;
+}
+
+.closerBar { background: var(--blue); }
+.fartherBar { background: var(--rust); }
+
+.closerValue,
+.fartherValue {
+  position: absolute;
+  top: 8px;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 750;
+}
+
+.closerValue { right: calc(50% + 9px); color: #000; }
+.fartherValue { left: calc(50% + 9px); color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / 30%); }
+
+.reversalBars {
+  display: grid;
+  gap: 36px;
+  padding: 20px 0 12px;
+  border-top: 1px solid #424644;
+}
+
+.reversalRow {
+  display: grid;
+  grid-template-columns: minmax(185px, .75fr) minmax(360px, 2.25fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.reversalRow > strong {
+  color: #e2e5e3;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.18rem;
+  font-weight: 500;
+}
+
+.stackedBar {
+  display: flex;
+  height: 64px;
+  overflow: hidden;
+  background: #303533;
+}
+
+.freeSegment,
+.detainSegment {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.freeSegment {
+  justify-content: flex-start;
+  color: #000;
+  background: var(--blue);
+}
+
+.detainSegment {
+  justify-content: flex-end;
+  color: #fff;
+  background: var(--rust);
+}
+
+.stackedBar b {
+  padding: 0 16px;
+  font-family: var(--font-mono);
+  font-size: .9rem;
+}
+
+.reversalChartTitleLink {
+  color: #8fd7ff;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+.reversalChartTitleLink:hover,
+.reversalChartTitleLink:focus-visible {
+  color: #f0cb64;
+  text-decoration-color: currentColor;
+}
+
+.simpleFooter {
+  margin-bottom: 110px;
+}
+
+.simpleFooterLink {
+  margin-top: 0;
+}
+
+.costCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.costCard {
+  padding: 28px;
+  background: #f4efe6;
+  border: 1px solid #d9d2c6;
+}
+
+.costCard h3 {
+  margin: 0 0 26px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.costComparison {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: end;
+}
+
+.costComparison > span {
+  padding-bottom: 8px;
+  color: #9f3d2c;
+  font-size: 1.2rem;
+}
+
+.costComparison div span,
+.costComparison div strong {
+  display: block;
+}
+
+.costComparison div span {
+  min-height: 34px;
+  color: #666b68;
+  font-size: .72rem;
+  line-height: 1.35;
+}
+
+.costComparison div strong {
+  margin-top: 8px;
+  color: var(--rust);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.25rem;
+  font-weight: 500;
+}
+
+.costBar {
+  height: 9px;
+  margin: 20px 0 24px;
+  background: var(--rust);
+}
+
+.costBar span {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+
+.costCard dl,
+.costCard dl div {
+  margin: 0;
+}
+
+.costCard dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid #d9d2c6;
+}
+
+.costCard dt {
+  color: #5c615e;
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+.costCard dd {
+  margin: 0;
+  color: #252927;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 750;
+  text-align: right;
+}
+
+.costCard dd small {
+  color: #666b68;
+  font-size: .64rem;
+  font-weight: 550;
+}
+
+.outcomeStrip {
+  display: grid;
+  grid-template-columns: 29fr 11fr;
+  margin-top: 20px;
+  color: #fff;
+}
+
+.outcomeStrip div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 18px 20px;
+}
+
+.outcomeStrip div:first-child { background: #4a504d; }
+.outcomeStrip div:last-child { background: var(--gold); color: #272a29; }
+
+.outcomeStrip strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.outcomeStrip span {
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .effectMatrixHead,
+  .effectRow {
+    grid-template-columns: minmax(190px, 1fr) repeat(2, minmax(150px, .85fr));
+    gap: 14px;
+  }
+
+  .costCards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero,
+  .section,
+  .interpretation,
+  .simpleFooter {
+    width: min(calc(100% - 28px), 1180px);
+  }
+
+  .hero {
+    padding: 46px 0 32px;
+  }
+
+  .backLink {
+    margin-bottom: 40px;
+  }
+
+  .hero > p {
+    margin-top: 26px;
+  }
+
+  .section {
+    padding-top: 28px;
+    padding-bottom: 48px;
+  }
+
+  .darkChart,
+  .lightChart,
+  .reversalChart,
+  .costFigure {
+    margin-right: -14px;
+    margin-left: -14px;
+    padding: 28px 20px 24px;
+  }
+
+  .chartHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .effectMatrixHead {
+    display: none;
+  }
+
+  .effectRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    padding: 18px 0;
+  }
+
+  .effectRow > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .effectCell {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .effectModelLabel {
+    display: block;
+    grid-column: 1 / -1;
+    color: #9ba19e;
+    font-size: .62rem;
+    font-weight: 700;
+  }
+
+  .effectCell strong {
+    min-width: 0;
+    font-size: .62rem;
+  }
+
+  .agreementSummary {
+    grid-template-columns: 1fr;
+    margin-bottom: 46px;
+  }
+
+  .agreementSummary > div {
+    border-right: 0;
+    border-bottom: 1px solid #d7d2c8;
+  }
+
+  .agreementSummary > div:last-child {
+    border-bottom: 0;
+  }
+
+  .divergingAxis {
+    margin-left: 0;
+  }
+
+  .convergenceRow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 18px 0;
+  }
+
+  .reversalRow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stackedBar {
+    height: 56px;
+  }
+
+  .simpleFooter { margin-bottom: 76px; }
+
+  .costCard {
+    padding: 22px;
+  }
+
+  .costComparison div strong {
+    font-size: 1.85rem;
+  }
+
+  .outcomeStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .interpretation {
+    margin-bottom: 76px;
+    padding-top: 48px;
+  }
+}

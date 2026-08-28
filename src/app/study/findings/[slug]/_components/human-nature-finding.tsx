@@ -9,6 +9,7 @@ import type {
 } from "@/lib/study-source";
 
 import { ChartCaption } from "../../../_components/chart-caption";
+import { StudyEndLink } from "../../../_components/study-end-link";
 import styles from "./human-nature-finding.module.css";
 
 type HumanNatureFindingProps = {
@@ -249,9 +250,9 @@ export function HumanNatureFinding({
           <p>
             We don&apos;t yet know whether that forecast is realistic or cynical. But systems can act on a picture of human nature before anyone checks whether it&apos;s true.
           </p>
-          <Link className={styles.storyNextLink} href="/study/findings/expected-human-choices">
-            Next: The models chose decisively. What did they expect humans to do? <span aria-hidden="true">→</span>
-          </Link>
+          <StudyEndLink href="/study/findings/expected-human-choices">
+            Next: The models chose decisively. What did they expect humans to do?
+          </StudyEndLink>
         </section>
       </article>
     </main>

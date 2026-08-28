@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { getPanelDilemmas } from "@/lib/study-source";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
 import { ChartCaption } from "../../_components/chart-caption";
+import { StudyEndLink } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
 export const metadata: Metadata = {
@@ -104,9 +104,9 @@ export default function NoSharedMoralCodeStory() {
           </p>
         </div>
 
-        <Link className={styles.storyNextLink} href="/study/stories/humans-the-models-imagined">
-          Next: What AIs think you would do under pressure <span aria-hidden="true">→</span>
-        </Link>
+        <div className={styles.findingCopy}>
+          <StudyEndLink href="/study/findings">Explore all 16 findings</StudyEndLink>
+        </div>
       </section>
     </main>
   );
