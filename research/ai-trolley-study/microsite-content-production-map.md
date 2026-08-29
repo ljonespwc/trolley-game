@@ -3,7 +3,7 @@
 **Status:** Active production control
 **Created:** August 27, 2026
 **Revised:** August 28, 2026
-**Scope:** Three standalone public findings, the Methods evidence surface, and final production validation
+**Scope:** One promoted lead finding, two standalone public findings, the Methods evidence surface, and final production validation
 **Canonical checklist:** `microsite-production-checklist.md`
 **Evidence architecture:** `analysis/checkpoint-5a-evidence-navigation-map.md`
 **Story-retention audit:** `analysis/checkpoint-5b-five-story-evidence-retention-map.md` — approved and implemented
@@ -19,7 +19,8 @@ and made the Findings index look larger without adding more insight. The public
 microsite therefore uses:
 
 - five canonical feature stories;
-- three distinct standalone findings; and
+- one distinct finding promoted to the lead story treatment;
+- two additional standalone findings; and
 - the full sixteen-finding analytical record behind the report and Methods.
 
 Do not delete, renumber, or rewrite the validated `FIND-*` evidence cards. This
@@ -45,7 +46,7 @@ presenting duplicate pages in the Findings index.
 | --- | --- | --- | --- |
 | FIND-007 | `/study/findings/moral-rationales` | Show how models defended opposite choices using selected paired quotations and links to the complete dilemma rationale sections | Rebuilt; review required |
 | FIND-016 | `/study/findings/unanimous-moral-rules` | Explain why unanimous choices did not reduce to one shared moral rule through contrasting linked dilemmas | Built and active; review required |
-| FIND-008 | `/study/findings/moral-personality` | Answer whether twenty authored dilemmas can reveal a moral personality without producing a score or permanent trait claim | Inactive; build required without duplicating the Frontier Four profiles |
+| FIND-008 | `/study/findings/moral-personality` | Answer whether twenty authored dilemmas can reveal a moral personality without producing a score or permanent trait claim | Built and promoted to the lead story treatment; review required |
 
 FIND-010 no longer needs a standalone page. The first story already identifies
 the most evenly divided dilemmas and links directly to them.
@@ -57,7 +58,8 @@ the most evenly divided dilemmas and links directly to them.
 | Feature stories | 5 | 0 |
 | Frontier Four profiles | 4 | 0 |
 | Dilemma pages | 20 locked | 0 |
-| Standalone findings | 2 built and awaiting review | 1 required |
+| Promoted lead finding | 1 built and awaiting final review | 0 required |
+| Additional standalone findings | 2 built and awaiting review | 0 required |
 
 The already built story-backed finding pages remain preserved in source and git
 history, but they are no longer public production targets.
@@ -67,20 +69,18 @@ history, but they are no longer public production targets.
 The five-story evidence-retention audit is approved and implemented. The five
 stories no longer have a substantive evidence-recovery dependency.
 
-1. Review and refine the built FIND-016 consensus finding.
-2. Build FIND-008 with a skeptical answer and evidence that stand on their own,
-   without repeating the Frontier Four profiles or Methods.
-3. Complete the Methods and evidence drill-down, including Neal.fun archive
+1. Review and refine the built FIND-008 moral-personality finding.
+2. Complete the Methods and evidence drill-down, including Neal.fun archive
    provenance and limitations, curated downloads, and the data dictionary.
-4. Add stable chart anchors and share/download actions, then finish metadata
+3. Add stable chart anchors and share/download actions, then finish metadata
    and social previews.
-5. Run final cross-page copy, link, numerical, chart, accessibility,
+4. Run final cross-page copy, link, numerical, chart, accessibility,
    performance, desktop, tablet, mobile, and publication validation.
 
 ## Public navigation rules
 
-- The Findings page shows the five stories first and only the standalone
-  findings below them.
+- The Findings page leads with moral personality, follows it with the five
+  canonical stories, and shows the other two standalone findings below them.
 - Do not use a fixed public count in headings or calls to action.
 - Every feature story and standalone finding ends with the same unboxed
   `Explore all findings` link.
@@ -92,8 +92,9 @@ stories no longer have a substantive evidence-recovery dependency.
 ## Methods dependencies
 
 The existing four-part Methods page is the approved overview. Its drill-down
-must document the evidence actually used by the five stories, the remaining
-standalone findings, the Frontier Four profiles, and the dilemma pages:
+must document the evidence actually used by the five stories, the promoted
+lead finding, the remaining standalone findings, the Frontier Four profiles,
+and the dilemma pages:
 
 1. the twelve fixed provider/model conditions;
 2. direct choices, AI-predicted human choices, stated rationales, and added

@@ -12,10 +12,9 @@ approved and implemented: story two now carries the verified 2022 Neal.fun
 personal-cost comparison and two additional forecast findings, story three has
 the full pair-distance evidence and group-composition qualification, and story
 five has its fresh-rerun qualification. Stories one and four required no
-changes. FIND-007 and FIND-016 are rebuilt and awaiting review; FIND-008 remains
-the final required standalone page. The remaining major work is that standalone
-finding, the complete Methods and evidence surface, chart sharing and metadata,
-final validation, and publication review.
+changes. FIND-007, FIND-016, and FIND-008 are built and awaiting review. The
+remaining major work is the complete Methods and evidence surface, chart
+sharing and metadata, final validation, and publication review.
 
 ## Purpose and authority
 
@@ -288,8 +287,18 @@ later seeks prevalence claims, which would require independent double-coding.
     (`7a7dd32`).
   - [ ] Review and approve the rebuilt FIND-007 rationale finding.
   - [x] Build and activate FIND-016 as a distinct consensus finding.
-  - [ ] Build and activate FIND-008 without duplicating the Frontier Four
+  - [x] Build and activate FIND-008 without duplicating the Frontier Four
     profiles or Methods.
+  - [x] Promote FIND-008 to the first story treatment on the Findings index,
+    using a distinct Wallet image and color while preserving its stable route.
+  - [ ] Decide whether FIND-007, FIND-016, and FIND-008 should join the five
+    existing feature stories as three more first-class stories. Keep the
+    current routes stable until that eight-story structure is approved.
+  - [ ] If the eight-story structure is approved, replace every story-ending
+    CTA with a clear progression: `Next: [story title]`, plus a quieter
+    `See all stories` escape link either below it or parenthetically. Settle
+    that secondary treatment in one visual proof before applying it to all
+    eight pages.
 - [x] Build the Frontier Four overview skeleton at `/study/models` and connect
   it to the report navigation.
 - [x] Complete the dedicated Frontier Four analysis and replace the overview's
@@ -349,6 +358,30 @@ later seeks prevalence claims, which would require independent double-coding.
 - [ ] Add further frozen Neal context only where it strengthens a Trolley
   finding; no separate Neal sections are required.
 - [ ] Write concise transitions between findings, scenarios, and methods.
+- [ ] If the eight-story structure is approved, deepen the two remaining
+  standalone findings and selectively add more narrative prose to the original
+  five stories. Every addition must introduce evidence, interpretation,
+  tension, or a useful question; do not pad pages to equal lengths.
+- [ ] Prototype a short homepage extension that asks where human morality
+  comes from and uses the moral-personality story as its doorway. Explore
+  innate moral instincts, education and culture, historic religious rules and
+  traditions (including the Golden Rule, the Ten Commandments, and Jewish,
+  Christian, and Muslim moral teaching), and the role of lived experience.
+  Then ask what changes when an AI has rules and instruction but no human lived
+  experience. Treat this as an open editorial question, source it carefully,
+  and do not imply that one tradition supplies a universal morality or that
+  consciousness has been settled.
+- [ ] Prototype a separate passage near the bottom of the homepage explaining
+  why these questions matter now. AI is moving beyond copy-and-paste chat into
+  systems that can act in files, codebases, databases, accounts, and business
+  workflows. Use a few sourced, concrete examples—such as deleting files or
+  data, publishing or sending something unintended, changing production
+  systems, or making consequential recommendations—to show how a model's
+  priorities can become real behavior. Focus on growing agency and consequence,
+  not sensational failure stories; do not imply that rare incidents are normal
+  or that catastrophe is inevitable. The section should end by making the
+  editorial case for investigating AI judgment before these systems have still
+  more authority.
 - [ ] Keep routine methodology in source affordances or the methods surface,
   not in the opening narrative.
 - [ ] Apply the public voice, number style, punctuation, and anti-repetition
@@ -411,7 +444,7 @@ the approved route structure below inside the existing Trolley Game app.
 └── Standalone findings not absorbed by those stories
     ├── `/study/findings/moral-rationales`
     ├── `/study/findings/unanimous-moral-rules`
-    └── `/study/findings/moral-personality` — required, not yet built
+    └── `/study/findings/moral-personality` — built and under review
 
 `/study/atlas` — The Dilemmas
 ├── Visual index of twenty dilemmas
@@ -434,6 +467,11 @@ the approved route structure below inside the existing Trolley Game app.
 ├── Study limitations
 └── Curated downloadable aggregate tables
 ```
+
+This is the current implemented structure. A possible promotion of the three
+standalone findings into an eight-story reading path is now an explicit
+information-architecture decision; do not rename or move routes until that
+decision is approved.
 
 ### Recommended information architecture
 
@@ -481,6 +519,15 @@ visual             -> validated output -> source metadata
 - [x] Keep all sixteen findings in the analytical ledger while using the five
   stories as the public destinations for thirteen of them.
 - [ ] Approve the selected main-report rationale quotations.
+- [ ] Decide whether the public Findings section should become eight
+  first-class stories rather than five stories plus three standalone findings.
+- [ ] If it becomes eight stories, approve their reading order. Treat moral
+  personality as a candidate lead because it begins with a broad human question.
+- [ ] Review and approve the homepage morality passage, now folded into the
+  main introduction rather than presented as a separate color block.
+- [ ] Review and approve the homepage “why now” passage and compact evidence
+  block, now placed inside the main reading flow before the final section
+  doorways.
 
 ### Information-architecture decisions
 
@@ -513,13 +560,21 @@ visual             -> validated output -> source metadata
 
 ### Current execution order
 
-1. Review and refine the built FIND-016 consensus finding.
-2. Build FIND-008 with a skeptical answer and evidence that stand on their own,
-   without duplicating the Frontier Four profiles or Methods.
-3. Expand Methods with the complete Neal.fun provenance and limitations.
-4. Finish the rest of the Methods evidence surface and curate only the
+1. Finish the editorial review of the built FIND-008 moral-personality page.
+2. Decide whether the five stories and three remaining findings become one
+   eight-story reading path, including the order and whether moral personality
+   leads.
+3. If approved, deepen FIND-007 and FIND-016, selectively strengthen the
+   original five stories, and implement the shared `Next` plus `See all
+   stories` ending.
+4. Prototype and review the two homepage additions: the question of where
+   morality comes from and the grounded “why investigate this now?” passage.
+   Do not replace the approved introduction or publish either addition until
+   its copy and placement are accepted.
+5. Expand Methods with the complete Neal.fun provenance and limitations.
+6. Finish the rest of the Methods evidence surface and curate only the
    downloads that improve trust.
-5. Add chart sharing and downloads, complete metadata and social previews, and
+7. Add chart sharing and downloads, complete metadata and social previews, and
    run the final copy, link, numerical, responsive, accessibility, performance,
    and publication review.
 
@@ -730,3 +785,30 @@ experiments in their own authoritative artifacts.
   TypeScript, lint, and desktop/mobile browser checks passed with no horizontal
   overflow. No model calls, new Neal.fun research, locked-Dilemmas changes,
   push, deployment, or publication occurred.
+- **August 28, 2026:** Added an editorial and information-architecture decision
+  to consider promoting the three remaining findings into an eight-story
+  reading path. If approved, all eight stories will use a sequential `Next`
+  CTA with a secondary `See all stories` route. Also queued a sourced homepage
+  exploration of innate morality, learned cultural and religious rules, lived
+  experience, and what a rules-based AI may lack. These are checklist items
+  only; no story routes, CTAs, homepage copy, or public structure changed.
+- **August 28, 2026:** Added a second homepage task for later editorial work:
+  explain why AI judgment deserves scrutiny as systems move from producing text
+  to acting in files, databases, code, accounts, and workflows. Candidate
+  examples include unintended deletion, publishing, messaging, production
+  changes, and consequential recommendations. The eventual copy must use
+  verified examples, emphasize expanding agency rather than fear, and remain
+  separate from the existing “where does morality come from?” passage. No
+  homepage copy or public route changed.
+- **August 28, 2026:** Promoted FIND-008 moral personality to the first story
+  treatment on the Findings index while keeping its stable `/study/findings/`
+  route. Added the requested light-blue homepage section on where human morals
+  come from and a dark closing section on why AI judgment matters as systems
+  gain the ability to act. The closing section uses three linked examples: the
+  reported PocketOS database deletion, OpenAI's Hugging Face incident report,
+  and Chaz Schlarp's Claude-assisted peripheral reverse-engineering test.
+- **August 28, 2026:** Reworked the two homepage additions after the first
+  visual review. The human-morality discussion now opens the existing moral-
+  compass section, the three recent AI examples now support the existing
+  why-now argument inside the prose column, and `Explore AI morality from every
+  angle` again closes the page.

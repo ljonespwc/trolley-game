@@ -170,6 +170,54 @@
   background: #f4efe6;
 }
 
+.introductionEvidence {
+  max-width: 900px;
+  margin: 34px auto 42px;
+  padding: 0 28px;
+  color: #f7f0e7;
+  background: #171a19;
+}
+
+.introductionEvidence article {
+  display: grid;
+  grid-template-columns: minmax(220px, .78fr) minmax(0, 1.22fr);
+  gap: 32px;
+  align-items: start;
+  padding: 25px 0 27px;
+  border-bottom: 1px solid rgb(247 240 231 / 28%);
+}
+
+.introductionEvidence article:last-child {
+  border-bottom: 0;
+}
+
+.introductionEvidence h3 {
+  margin: 0 0 13px;
+  color: #f7f0e7;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.24rem, 1.75vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -.018em;
+  line-height: 1.16;
+}
+
+.introductionEvidence a {
+  color: #9bc9dc;
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.introduction .introductionEvidence p {
+  margin: 0;
+  color: #d7d4cc;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
 .studyDoorwaysHeader,
 .studyDoorwayList {
   width: min(100%, var(--study-canvas));
@@ -2140,6 +2188,14 @@
   background: linear-gradient(90deg, rgb(62 76 57 / 95%) 0%, rgb(62 76 57 / 74%) 48%, rgb(62 76 57 / 18%) 100%);
 }
 
+.bigStoryPlum {
+  background: #68466d;
+}
+
+.bigStoryPlum .bigStoryOverlay {
+  background: linear-gradient(90deg, rgb(74 43 79 / 96%) 0%, rgb(74 43 79 / 76%) 48%, rgb(74 43 79 / 18%) 100%);
+}
+
 .individualFindingsHeading {
   width: min(100%, var(--study-canvas));
   margin: 0 auto 28px;
@@ -3468,6 +3524,18 @@
     gap: 8px;
   }
 
+  .introductionEvidence {
+    margin-top: 28px;
+    margin-bottom: 34px;
+    padding: 0 20px;
+  }
+
+  .introductionEvidence article {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 23px 0 25px;
+  }
+
   .studyDoorways {
     padding: 72px 14px 82px;
   }
@@ -4124,7 +4192,8 @@
   .bigStoryRust .bigStoryOverlay,
   .bigStoryBlue .bigStoryOverlay,
   .bigStoryGold .bigStoryOverlay,
-  .bigStoryOlive .bigStoryOverlay {
+  .bigStoryOlive .bigStoryOverlay,
+  .bigStoryPlum .bigStoryOverlay {
     background: linear-gradient(90deg, rgb(15 18 17 / 90%) 0%, rgb(15 18 17 / 62%) 72%, rgb(15 18 17 / 16%) 100%);
   }
 

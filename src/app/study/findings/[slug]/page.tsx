@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 
 import {
   getMoralDirectionComparisons,
+  getMoralPersonalityEvidence,
   getMoralRationaleEvidence,
   getNealFunThemeEvidence,
   getConfigurationFindingEvidence,
@@ -17,6 +18,7 @@ import styles from "../../study.module.css";
 import { StudyEndLink } from "../../_components/study-end-link";
 import { HumanNatureFinding } from "./_components/human-nature-finding";
 import { ConfigurationFinding } from "./_components/configuration-finding";
+import { MoralPersonalityFinding } from "./_components/moral-personality-finding";
 import { MoralRationalesFinding } from "./_components/moral-rationales-finding";
 import { ReasoningFinding } from "./_components/reasoning-finding";
 import { UnanimousConsensusFinding } from "./_components/unanimous-consensus-finding";
@@ -111,6 +113,10 @@ export default async function FindingPage({ params }: FindingPageProps) {
 
   if (finding.id === "FIND-016") {
     return <UnanimousConsensusFinding finding={finding} evidence={getUnanimousConsensusEvidence()} />;
+  }
+
+  if (finding.id === "FIND-008") {
+    return <MoralPersonalityFinding finding={finding} evidence={getMoralPersonalityEvidence()} />;
   }
 
   return (

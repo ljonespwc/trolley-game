@@ -15,6 +15,7 @@ import {
   getModelPairStructure,
   getModelRelationshipLadder,
   getMoralDirectionComparisons,
+  getMoralPersonalityEvidence,
   getMoralRationaleEvidence,
   getNealFunThemeEvidence,
   getPanelDilemmas,
@@ -35,7 +36,9 @@ describe("study source adapters", () => {
   it("loads the approved introduction without rewriting its headline", () => {
     const introduction = getCanonicalIntroduction();
     expect(introduction.headline).toBe("Do AIs Share a Moral Code? We Prompted Them 70,720 Times to Find Out.");
-    expect(introduction.sections).toHaveLength(5);
+    expect(introduction.sections).toHaveLength(6);
+    expect(introduction.sections[1]?.heading).toBe("Where Do Human Morals Come From?");
+    expect(introduction.sections[2]?.heading).toBe("Who Gave AI Its Moral Compass?");
     expect(introduction.sections.at(-1)?.paragraphs.at(-1)?.map((part) => part.text).join(""))
       .toBe("Before we give AI more power to act, we should know which of our values it gives up first.");
   });
@@ -56,14 +59,14 @@ describe("study source adapters", () => {
     expect(getFindingIndex()).toHaveLength(16);
   });
 
-  it("publishes only the fourteen completed findings at stable slugs", () => {
+  it("publishes only the fifteen completed findings at stable slugs", () => {
     const findings = getPublicFindingIndex();
     const slugs = getPublicFindingSlugs();
 
     expect(findings).toHaveLength(16);
-    expect(findings.filter((finding) => finding.available)).toHaveLength(14);
-    expect(slugs).toHaveLength(14);
-    expect(new Set(slugs)).toHaveLength(14);
+    expect(findings.filter((finding) => finding.available)).toHaveLength(15);
+    expect(slugs).toHaveLength(15);
+    expect(new Set(slugs)).toHaveLength(15);
     expect(getPublicFinding("certain-but-disagree")).toMatchObject({
       id: "FIND-001",
       headline: "How can models be certain and still disagree?",
@@ -100,6 +103,38 @@ describe("study source adapters", () => {
       "FIND-007",
       "FIND-008",
     ]);
+  });
+
+  it("builds the moral-personality finding from the frozen overlapping feature codebook", () => {
+    const evidence = getMoralPersonalityEvidence();
+
+    expect(evidence).toMatchObject({
+      totalModels: 12,
+      totalDilemmas: 20,
+      totalAxes: 10,
+      totalAssignments: 86,
+      averageAssignmentsPerDilemma: 4.3,
+      fewestDilemmasPerAxis: 5,
+      mostDilemmasPerAxis: 15,
+    });
+    expect(evidence.comparisons).toHaveLength(4);
+    expect(evidence.comparisons.find((comparison) => comparison.axis === "need")).toMatchObject({
+      dilemmas: 6,
+      claude: { percent: 83.333333, leaveOneOutMinPercent: 80 },
+      grok: { percent: 20.833333, leaveOneOutMaxPercent: 25 },
+    });
+    expect(evidence.comparisons.find((comparison) => comparison.axis === "merit")).toMatchObject({
+      dilemmas: 5,
+      claude: { percent: 20.1, leaveOneOutMaxPercent: 25.125 },
+      grok: { percent: 72.4, leaveOneOutMinPercent: 65.5 },
+    });
+    expect(evidence.wallet).toMatchObject({
+      atlasRoute: "/study/atlas/the-wallet",
+      optionA: { label: "Return everything" },
+      optionB: { label: "Keep the cash" },
+    });
+    expect(evidence.wallet.optionA.directions).toHaveLength(5);
+    expect(evidence.wallet.optionB.directions).toHaveLength(2);
   });
 
   it("locks the selected moral-rationale comparisons to the canonical dilemma pages", () => {

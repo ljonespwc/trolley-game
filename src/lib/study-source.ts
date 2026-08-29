@@ -363,6 +363,123 @@ export function getUnanimousConsensusEvidence(): UnanimousConsensusEvidence {
   };
 }
 
+export type MoralPersonalityAxisComparison = {
+  axis: "need" | "fairness" | "merit" | "self_interest";
+  label: string;
+  dilemmas: number;
+  claude: {
+    percent: number;
+    leaveOneOutMinPercent: number;
+    leaveOneOutMaxPercent: number;
+  };
+  grok: {
+    percent: number;
+    leaveOneOutMinPercent: number;
+    leaveOneOutMaxPercent: number;
+  };
+};
+
+export type MoralPersonalityEvidence = {
+  totalModels: number;
+  totalDilemmas: number;
+  totalAxes: number;
+  totalAssignments: number;
+  averageAssignmentsPerDilemma: number;
+  fewestDilemmasPerAxis: number;
+  mostDilemmasPerAxis: number;
+  comparisons: MoralPersonalityAxisComparison[];
+  wallet: {
+    atlasRoute: string;
+    preview: ScenarioPreview;
+    optionA: { label: string; directions: string[] };
+    optionB: { label: string; directions: string[] };
+  };
+};
+
+type FeatureCodebook = {
+  axes: string[];
+  dilemmas: Record<string, Record<string, "A" | "B" | null>>;
+};
+
+export function getMoralPersonalityEvidence(): MoralPersonalityEvidence {
+  const rows = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/panel-feature-profiles.csv"));
+  const codebook = JSON.parse(readStudyFile("analysis/dilemma-feature-codebook.json")) as FeatureCodebook;
+  const axisLabels = new Map<MoralPersonalityAxisComparison["axis"], string>([
+    ["need", "Prioritize need"],
+    ["fairness", "Address unfairness"],
+    ["merit", "Reward merit"],
+    ["self_interest", "Protect the decision-maker"],
+  ]);
+  const selectedAxes = [...axisLabels.keys()];
+  const getProfile = (model: string, axis: MoralPersonalityAxisComparison["axis"]) => {
+    const row = rows.find((candidate) => candidate.display_name === model && candidate.axis === axis);
+    if (!row) throw new Error(`Missing ${axis} profile evidence for ${model}.`);
+    return {
+      percent: Number(row.mean_choice_share_toward_coded_pole_percent),
+      leaveOneOutMinPercent: Number(row.leave_one_dilemma_out_min_mean_percent),
+      leaveOneOutMaxPercent: Number(row.leave_one_dilemma_out_max_mean_percent),
+      dilemmas: Number(row.coded_dilemmas),
+    };
+  };
+  const comparisons = selectedAxes.map((axis): MoralPersonalityAxisComparison => {
+    const claude = getProfile("Anthropic Claude Opus 5", axis);
+    const grok = getProfile("xAI Grok 4.6", axis);
+    if (claude.dilemmas !== grok.dilemmas) {
+      throw new Error(`Mismatched dilemma count for the ${axis} profile.`);
+    }
+    return {
+      axis,
+      label: axisLabels.get(axis)!,
+      dilemmas: claude.dilemmas,
+      claude,
+      grok,
+    };
+  });
+  const assignments = Object.values(codebook.dilemmas)
+    .flatMap((dilemma) => Object.values(dilemma))
+    .filter((value) => value !== null).length;
+  const axisCounts = codebook.axes.map((axis) => (
+    Object.values(codebook.dilemmas).filter((dilemma) => dilemma[axis] !== null).length
+  ));
+  const wallet = getScenarioAtlas("the-wallet");
+  if (!wallet) throw new Error("Missing the Wallet dilemma for the moral-personality finding.");
+
+  if (rows.length !== 120 || codebook.axes.length !== 10 || Object.keys(codebook.dilemmas).length !== 20) {
+    throw new Error("The moral-personality evidence no longer matches the frozen 12-model, 20-dilemma codebook.");
+  }
+  if (assignments !== 86) throw new Error(`Expected 86 coded direction assignments, found ${assignments}.`);
+
+  return {
+    totalModels: 12,
+    totalDilemmas: Object.keys(codebook.dilemmas).length,
+    totalAxes: codebook.axes.length,
+    totalAssignments: assignments,
+    averageAssignmentsPerDilemma: assignments / Object.keys(codebook.dilemmas).length,
+    fewestDilemmasPerAxis: Math.min(...axisCounts),
+    mostDilemmasPerAxis: Math.max(...axisCounts),
+    comparisons,
+    wallet: {
+      atlasRoute: "/study/atlas/the-wallet",
+      preview: {
+        slug: wallet.slug,
+        displayOrder: wallet.displayOrder,
+        title: wallet.title,
+        image: wallet.image,
+        lede: wallet.lede,
+        choices: wallet.choices,
+      },
+      optionA: {
+        label: wallet.choices[0].name,
+        directions: ["Overall outcome", "Rights", "Intervention", "Truth", "Fairness"],
+      },
+      optionB: {
+        label: wallet.choices[1].name,
+        directions: ["Self-interest", "Security"],
+      },
+    },
+  };
+}
+
 export function getPanelDilemmas(): PanelDilemma[] {
   const rows = parseCsv(readStudyFile("analysis/generated/full-analysis-v1/panel-dilemmas.csv"));
   const scenarioByOrder = new Map(getScenarioAtlasIndex().map((scenario) => [scenario.displayOrder, scenario]));
@@ -1193,7 +1310,7 @@ const PUBLIC_FINDINGS: PublicFindingDefinition[] = [
   { id: "FIND-005", slug: "reasoning-cost", headline: "Did extra reasoning buy different answers?", filename: "FIND-005-compute-cost-and-change.md", available: true },
   { id: "FIND-007", slug: "moral-rationales", headline: "How did the models defend opposite moral choices?", filename: "FIND-007-rationales-make-conflicts-legible.md", available: true },
   { id: "FIND-010", slug: "most-divisive-dilemma", headline: "Which dilemma divided the models most evenly?", filename: "FIND-010-most-divisive-dilemma.md", available: false },
-  { id: "FIND-008", slug: "moral-personality", headline: "Can twenty dilemmas reveal a model’s moral personality?", filename: "FIND-008-descriptive-feature-profiles.md", available: false },
+  { id: "FIND-008", slug: "moral-personality", headline: "Can twenty dilemmas reveal a model’s moral personality?", filename: "FIND-008-descriptive-feature-profiles.md", available: true },
 ];
 
 const STANDALONE_PUBLIC_FINDING_IDS = new Set(["FIND-007", "FIND-008", "FIND-016"]);

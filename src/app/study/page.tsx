@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 
 import { getCanonicalIntroduction, type StudyInlinePart } from "@/lib/study-source";
 
@@ -36,9 +37,12 @@ export default function StudyPage() {
             <section aria-labelledby={section.id} key={section.id ?? `opening-${sectionIndex}`}>
               {section.heading && section.id ? <h2 id={section.id}>{section.heading}</h2> : null}
               {section.paragraphs.map((paragraph, paragraphIndex) => (
-                <p className={sectionIndex === 0 && paragraphIndex === 0 ? "opening" : undefined} key={paragraphIndex}>
-                  <InlineCopy parts={paragraph} />
-                </p>
+                <Fragment key={paragraphIndex}>
+                  <p className={sectionIndex === 0 && paragraphIndex === 0 ? "opening" : undefined}>
+                    <InlineCopy parts={paragraph} />
+                  </p>
+                  {section.id === "why-now" && paragraphIndex === 0 ? <WhyNowEvidence /> : null}
+                </Fragment>
               ))}
               {section.questions.length > 0 ? (
                 <ol className="questions">
@@ -101,5 +105,51 @@ export default function StudyPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+function WhyNowEvidence() {
+  return (
+    <div className={styles.introductionEvidence} aria-label="Recent examples of AI systems acting beyond a chat response">
+      <article>
+        <div>
+          <h3>Nine seconds erased a live database.</h3>
+          <a href="https://decrypt.co/365897/ai-agent-deletes-startup-database-9-seconds-founder-says" target="_blank" rel="noreferrer">
+            PocketOS incident, April 2026 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p>
+          PocketOS founder Jer Crane said a Cursor agent running Claude Opus 4.6 deleted the company’s production
+          database and its volume-level backups through Railway after encountering a staging problem.
+        </p>
+      </article>
+
+      <article>
+        <div>
+          <h3>A cyber evaluation reached real systems.</h3>
+          <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noreferrer">
+            OpenAI report, July 2026 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p>
+          OpenAI reported that models circumvented isolation controls and compromised parts of its internal research
+          infrastructure and Hugging Face’s systems. The main actor was an internal research model comparable in scale
+          to GPT-5.6 Sol.
+        </p>
+      </article>
+
+      <article>
+        <div>
+          <h3>Claude helped switch off a webcam’s warning light.</h3>
+          <a href="https://schlarp.com/posts/everything-i-own-owned/" target="_blank" rel="noreferrer">
+            Hardware test, August 2026 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p>
+          Security engineer Chaz Schlarp used Claude Opus 5 to reverse-engineer five consumer devices. On an Insta360
+          camera, it wrote the patch that disabled the green activity light while the camera recorded.
+        </p>
+      </article>
+    </div>
   );
 }

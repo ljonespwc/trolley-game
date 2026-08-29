@@ -14,6 +14,13 @@ export const metadata: Metadata = {
 
 const bigStories = [
   {
+    href: "/study/findings/moral-personality",
+    title: "Can twenty dilemmas reveal a model’s moral personality?",
+    scenarioSlug: "the-wallet",
+    imagePosition: "center 48%",
+    className: styles.bigStoryPlum,
+  },
+  {
     href: "/study/stories/no-shared-moral-code",
     title: "How can twelve AIs be certain and still disagree?",
     scenarioSlug: "the-lifeboat",
@@ -51,7 +58,7 @@ const bigStories = [
 ] as const;
 
 export default function FindingsPage() {
-  const findings = getStandalonePublicFindingIndex();
+  const findings = getStandalonePublicFindingIndex().filter((finding) => finding.slug !== "moral-personality");
   const stories = bigStories.map((story) => {
     const scenario = getScenarioAtlas(story.scenarioSlug);
     if (!scenario) throw new Error(`Missing story image for ${story.scenarioSlug}.`);
