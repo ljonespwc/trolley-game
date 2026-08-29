@@ -453,7 +453,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   width: min(100%, var(--study-canvas));
-  margin: 46px auto 0;
+  margin: 46px auto 38px;
   font-family: var(--font-body);
 }
 
@@ -3493,7 +3493,7 @@
   .storyStatPair {
     grid-template-columns: 1fr;
     gap: 10px;
-    margin-top: 34px;
+    margin: 34px auto 28px;
   }
 
   .storyStatPair > div {

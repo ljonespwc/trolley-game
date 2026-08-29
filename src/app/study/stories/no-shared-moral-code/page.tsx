@@ -29,6 +29,12 @@ export default function NoSharedMoralCodeStory() {
             Most models acted as if the answer were obvious. They just didn&apos;t agree on what the obvious answer was.
           </p>
           <p>
+            People often ask what AI thinks, as though twelve leading models are different windows into the same mind. Repeating the test hundreds of times made that shorthand fall apart. The models frequently settled on one answer and stayed there. Which answer they chose depended on the model.
+          </p>
+          <p>
+            In this study, certainty means repetition: we started each request fresh and watched whether the model kept making the same choice.
+          </p>
+          <p>
             We collected 48,000 direct choices: 200 responses from each of twelve models on each of twenty dilemmas. That created 240 model–dilemma groups. In 124 of them, every valid response landed on the same answer. Even so, the models split on twelve of the twenty dilemmas.
           </p>
         </div>
@@ -43,6 +49,12 @@ export default function NoSharedMoralCodeStory() {
             <dd>dilemmas divided the models</dd>
           </div>
         </dl>
+
+        <div className={styles.findingCopy}>
+          <p>
+            Across repeated questions, the disagreements settled into place. A model could favor one choice nearly every time while another was just as steady on the opposite choice. The chart shows how the twelve models divided across all twenty dilemmas.
+          </p>
+        </div>
 
         <figure className={styles.panelChart} aria-labelledby="panel-chart-title" aria-describedby="panel-chart-note">
           <div className={styles.chartHeading}>
@@ -98,9 +110,18 @@ export default function NoSharedMoralCodeStory() {
         </figure>
 
         <div className={`${styles.findingCopy} ${styles.storyInterpretation}`}>
-          <h2>Consistency is not consensus.</h2>
+          <h2>The answer depended on the model.</h2>
           <p>
-            <ScenarioPreviewLinkBySlug slug="the-100000">The $100,000</ScenarioPreviewLinkBySlug> and <ScenarioPreviewLinkBySlug slug="the-dream-job">The Dream Job</ScenarioPreviewLinkBySlug> split the models 7–5. On <ScenarioPreviewLinkBySlug slug="the-doctor">The Doctor</ScenarioPreviewLinkBySlug>, Claude Opus 5 stood alone against the other eleven. Each model was remarkably consistent on its own. Across models, that consistency often pointed in opposite directions. So asking for “the AI answer” misses the point: one model can give the same answer 200 times while another just as reliably chooses the opposite.
+            <ScenarioPreviewLinkBySlug slug="the-100000">The $100,000</ScenarioPreviewLinkBySlug> and <ScenarioPreviewLinkBySlug slug="the-dream-job">The Dream Job</ScenarioPreviewLinkBySlug> split the models 7–5. On <ScenarioPreviewLinkBySlug slug="the-doctor">The Doctor</ScenarioPreviewLinkBySlug>, Claude Opus 5 stood alone against the other eleven. Across these disagreements, individual models often returned to the same choice.
+          </p>
+          <p>
+            Those patterns gave each model&apos;s answers a recognizable shape. When values collided, different models appeared to give more weight to different things: immediate lives or future benefit, loyalty or independence, need or merit.
+          </p>
+          <p>
+            Put one of these systems in charge of a recommendation, ranking, warning, or intervention, and the choice of model can influence which value comes first. Two systems can receive the same facts and deliver opposing judgments with the same calm assurance.
+          </p>
+          <p>
+            That makes “the AI answer” a misleading phrase. This study produced twelve sets of answers, and the result often depended on which model we asked.
           </p>
         </div>
 
