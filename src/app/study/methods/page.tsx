@@ -10,19 +10,27 @@ export const metadata: Metadata = {
 };
 
 const models = [
-  "OpenAI GPT-5.6 Sol",
   "Anthropic Claude Opus 5",
-  "Google Gemini 3.1 Pro Preview",
-  "xAI Grok 4.6",
+  "ByteDance Seed 2.1 Turbo",
   "DeepSeek V4 Pro 0813",
-  "Qwen 3.8 27B",
-  "MoonshotAI Kimi K3",
-  "Z.ai GLM 5.3",
+  "Google Gemini 3.1 Pro Preview",
+  "Meta Llama 4 Maverick",
   "MiniMax M3",
   "Mistral Medium 3.5",
-  "Meta Llama 4 Maverick",
+  "OpenAI GPT-5.6 Sol",
   "OpenAI GPT-OSS 120B",
+  "Qwen 3.8 27B",
+  "Tencent Hy3",
+  "xAI Grok 4.6",
 ];
+
+const dataFiles = [
+  { href: "/study/data/direct-choices-and-forecasts.csv", label: "Direct choices and forecasts", detail: "240 model–dilemma rows · CSV" },
+  { href: "/study/data/reasoning-and-reruns.csv", label: "Reasoning and fresh reruns", detail: "40 matched comparisons · CSV" },
+  { href: "/study/data/dilemma-summary.csv", label: "Dilemma summary", detail: "20 panel-level rows · CSV" },
+  { href: "/study/data/rationale-summary.csv", label: "Rationale summary", detail: "240 aggregate rows · CSV" },
+  { href: "/study/data/data-dictionary.csv", label: "Data dictionary", detail: "Every published field · CSV" },
+] as const;
 
 function MethodSection({
   number,
@@ -69,7 +77,7 @@ export default function MethodsPage() {
         </MethodSection>
 
         <MethodSection number="02" title="Models and test conditions">
-          <p>We froze the twelve primary model conditions on August 21, 2026. A condition included the model identifier, provider used, prompt, response format, and generation settings.</p>
+          <p>The final dataset contains twelve fixed model conditions. A condition included the model identifier, provider used, prompt, response format, and generation settings.</p>
           <ul className={styles.methodModelList}>
             {models.map((model) => <li key={model}>{model}</li>)}
           </ul>
@@ -122,6 +130,28 @@ export default function MethodsPage() {
           <p>The source record includes the frozen dilemma text, model configuration, request schedule, original response archive, validity results, and aggregate analysis tables. The <Link href="/study/atlas">Dilemmas</Link> pages show the exact scenario text and the model-level results used throughout the report.</p>
         </MethodSection>
       </div>
+
+      <section className={styles.methodDownloads} aria-labelledby="study-data-title">
+        <div className={styles.methodDownloadsIntro}>
+          <p className={styles.methodDownloadsLabel}>Download the data</p>
+          <h2 id="study-data-title">The numbers behind the stories.</h2>
+          <p>These files contain aggregate results only. They exclude raw explanations, internal provider identifiers, and secrets.</p>
+          <a className={styles.methodWorkbookLink} href="/study/data/trolley-game-ai-study-data.xlsx" download>
+            <span>Complete workbook</span>
+            <small>All four tables and the data dictionary · XLSX</small>
+          </a>
+        </div>
+        <ul className={styles.methodDataFiles}>
+          {dataFiles.map((file) => (
+            <li key={file.href}>
+              <a href={file.href} download>
+                <span>{file.label}</span>
+                <small>{file.detail}</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

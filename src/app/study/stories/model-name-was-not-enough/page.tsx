@@ -8,7 +8,7 @@ import {
 
 import { ChartCaption } from "../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
-import { StudyStoryProgression } from "../../_components/study-end-link";
+import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "./configuration-story.module.css";
 
 export const metadata: Metadata = {
@@ -196,6 +196,7 @@ export default function ModelNameWasNotEnoughStory() {
           </figure>
         </section>
 
+        <StudyDataLinks files={["direct", "reasoning"]} />
         <StudyStoryProgression currentHref="/study/stories/model-name-was-not-enough" />
       </article>
     </main>

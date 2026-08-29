@@ -10,7 +10,7 @@ import {
 } from "@/lib/study-source";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
-import { StudyStoryProgression } from "../../_components/study-end-link";
+import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import { ForecastDivergenceChart, MoralDirectionChart } from "../../_components/study-charts";
 import styles from "../../study.module.css";
 
@@ -179,6 +179,7 @@ export default function HumansTheModelsImaginedStory() {
         </section>
 
         <div className={styles.chapterIntro}>
+          <StudyDataLinks files={["direct", "summary"]} />
           <StudyStoryProgression currentHref="/study/stories/humans-the-models-imagined" />
         </div>
       </section>

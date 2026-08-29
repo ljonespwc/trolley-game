@@ -2,8 +2,8 @@
 
 **Status:** Active production control
 **Created:** August 27, 2026
-**Revised:** August 28, 2026
-**Scope:** Complete Methods and evidence, connect the eight-story reading path, add sharing and metadata, and run final production validation
+**Revised:** August 29, 2026
+**Scope:** Add chart sharing and metadata, then run final production validation
 **Canonical checklist:** `microsite-production-checklist.md`
 **Evidence architecture:** `analysis/checkpoint-5a-evidence-navigation-map.md`
 **Story-retention audit:** `analysis/checkpoint-5b-five-story-evidence-retention-map.md` — approved and implemented
@@ -73,11 +73,9 @@ history, but they are no longer public production targets.
 The five-story evidence-retention audit is approved and implemented. The five
 stories no longer have a substantive evidence-recovery dependency.
 
-1. Complete the Methods and evidence drill-down, including Neal.fun archive
-   provenance and limitations, curated downloads, and the data dictionary.
-2. Add stable chart anchors and share/download actions, then finish metadata
+1. Add stable chart anchors and share/download actions, then finish metadata
    and social previews.
-3. Run final cross-page copy, link, numerical, chart, accessibility,
+2. Run final cross-page copy, link, numerical, chart, accessibility,
    performance, desktop, tablet, mobile, and publication validation.
 
 ## Public navigation rules
@@ -108,6 +106,11 @@ is open by default; the remaining sections expand in place:
    attrition;
 7. curated aggregate downloads and a readable data dictionary; and
 8. public claim-to-source links without secrets or machine-only identifiers.
+
+All eight dependencies are now fulfilled. The downloadable package contains
+four aggregate CSV tables, a readable data dictionary, and one combined XLSX
+workbook. Each story links to the source tables that support its evidence
+family.
 
 ## Standard page-production contract
 
@@ -155,7 +158,7 @@ Every remaining page follows the same sequence:
   progression in Findings-index order.
 - [ ] Important charts have stable anchors, clear source language, and planned
   share/download behavior.
-- [ ] The complete Methods and evidence surface documents the final report.
+- [x] The complete Methods and evidence surface documents the final report.
 - [ ] Internal links, redirects, metadata, desktop/mobile layouts,
   accessibility, and headline numbers pass final validation.
 - [x] The twenty locked dilemma pages remain unchanged through the story build;

@@ -4,7 +4,7 @@ import { getReasoningFindingEvidence, type ReasoningEffect } from "@/lib/study-s
 
 import { ChartCaption } from "../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
-import { StudyStoryProgression } from "../../_components/study-end-link";
+import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "./reasoning-story.module.css";
 
 export const metadata: Metadata = {
@@ -165,6 +165,7 @@ export default function ReasoningMovedEdgeCasesStory() {
           </div>
         </section>
 
+        <StudyDataLinks files={["reasoning"]} />
         <StudyStoryProgression currentHref="/study/stories/reasoning-moved-edge-cases" />
       </article>
     </main>

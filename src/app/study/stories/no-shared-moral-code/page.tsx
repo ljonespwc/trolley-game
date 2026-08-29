@@ -4,7 +4,7 @@ import { getPanelDilemmas } from "@/lib/study-source";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
 import { ChartCaption } from "../../_components/chart-caption";
-import { StudyStoryProgression } from "../../_components/study-end-link";
+import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
 export const metadata: Metadata = {
@@ -126,6 +126,7 @@ export default function NoSharedMoralCodeStory() {
         </div>
 
         <div className={styles.findingCopy}>
+          <StudyDataLinks files={["direct", "summary"]} />
           <StudyStoryProgression currentHref="/study/stories/no-shared-moral-code" />
         </div>
       </section>

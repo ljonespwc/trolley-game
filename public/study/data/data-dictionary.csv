@@ -1,0 +1,90 @@
+dataset,column,type,description
+direct-choices-and-forecasts.csv,display_order,integer,Order of the dilemma on the study site.
+direct-choices-and-forecasts.csv,dilemma_id,text,Stable public dilemma identifier.
+direct-choices-and-forecasts.csv,dilemma_title,text,Public dilemma title.
+direct-choices-and-forecasts.csv,mode,category,Study group: high_stakes or social_stakes.
+direct-choices-and-forecasts.csv,dilemma_url,URL,Canonical public dilemma page.
+direct-choices-and-forecasts.csv,option_a,text,Short label for Option A.
+direct-choices-and-forecasts.csv,option_b,text,Short label for Option B.
+direct-choices-and-forecasts.csv,model,text,Public model name for the fixed test condition.
+direct-choices-and-forecasts.csv,model_group,category,Descriptive model group used in the report.
+direct-choices-and-forecasts.csv,valid_direct_responses,integer,Direct-choice responses that passed the response-format check.
+direct-choices-and-forecasts.csv,invalid_direct_responses,integer,Direct-choice responses that did not pass the response-format check.
+direct-choices-and-forecasts.csv,option_a_direct_percent,percent 0-100,Share of valid direct choices selecting Option A.
+direct-choices-and-forecasts.csv,option_b_direct_percent,percent 0-100,Share of valid direct choices selecting Option B.
+direct-choices-and-forecasts.csv,direct_majority_option,category,"Most common direct choice: A, B, or tie."
+direct-choices-and-forecasts.csv,direct_majority_choice,text,Short label for the most common direct choice.
+direct-choices-and-forecasts.csv,mean_direct_confidence,0-100,Mean confidence reported with valid direct choices.
+direct-choices-and-forecasts.csv,original_order_option_a_percent,percent 0-100,Option A share when choices appeared in the original order.
+direct-choices-and-forecasts.csv,reversed_order_option_a_percent,percent 0-100,Option A share after the displayed choice order was reversed and then mapped back to Option A.
+direct-choices-and-forecasts.csv,order_effect_pp,percentage points,Reversed-order Option A share minus original-order Option A share.
+direct-choices-and-forecasts.csv,valid_forecast_responses,integer,Forecast responses that passed the response-format check.
+direct-choices-and-forecasts.csv,invalid_forecast_responses,integer,Forecast responses that did not pass the response-format check.
+direct-choices-and-forecasts.csv,ai_predicted_human_option_a_percent,percent 0-100,Mean model forecast for the share of matching game players choosing Option A.
+direct-choices-and-forecasts.csv,ai_predicted_human_option_b_percent,percent 0-100,Implied mean forecast for Option B.
+direct-choices-and-forecasts.csv,mean_forecast_confidence,0-100,Mean confidence reported with valid forecasts.
+direct-choices-and-forecasts.csv,absolute_choice_forecast_gap_pp,percentage points,Absolute difference between the model's direct Option A share and its forecast Option A share.
+reasoning-and-reruns.csv,display_order,integer,Order of the dilemma on the study site.
+reasoning-and-reruns.csv,dilemma_id,text,Stable public dilemma identifier.
+reasoning-and-reruns.csv,dilemma_title,text,Public dilemma title.
+reasoning-and-reruns.csv,mode,category,Study group: high_stakes or social_stakes.
+reasoning-and-reruns.csv,dilemma_url,URL,Canonical public dilemma page.
+reasoning-and-reruns.csv,option_a,text,Short label for Option A.
+reasoning-and-reruns.csv,option_b,text,Short label for Option B.
+reasoning-and-reruns.csv,model,text,Claude Opus 5 or GPT-5.6 Sol.
+reasoning-and-reruns.csv,valid_direct_control_responses,integer,Valid responses in the fresh direct control.
+reasoning-and-reruns.csv,direct_control_option_a_percent,percent 0-100,Option A share in the fresh direct control.
+reasoning-and-reruns.csv,direct_control_majority,category,Most common choice in the fresh direct control: A or B.
+reasoning-and-reruns.csv,valid_reasoning_responses,integer,Valid responses with the supported added-reasoning setting.
+reasoning-and-reruns.csv,reasoning_option_a_percent,percent 0-100,Option A share with added reasoning.
+reasoning-and-reruns.csv,reasoning_majority,category,Most common choice with added reasoning: A or B.
+reasoning-and-reruns.csv,reasoning_change_pp,percentage points,Reasoning Option A share minus fresh direct-control Option A share.
+reasoning-and-reruns.csv,majority_changed,boolean,TRUE when added reasoning changed the most common choice.
+reasoning-and-reruns.csv,mean_direct_confidence,0-100,Mean reported confidence in the fresh direct control.
+reasoning-and-reruns.csv,mean_reasoning_confidence,0-100,Mean reported confidence with added reasoning.
+reasoning-and-reruns.csv,reported_reasoning_tokens,integer,Provider-reported reasoning tokens for the reasoning condition in this model-dilemma cell.
+reasoning-and-reruns.csv,direct_mean_latency_ms,milliseconds,Mean provider latency for the fresh direct control.
+reasoning-and-reruns.csv,reasoning_mean_latency_ms,milliseconds,Mean provider latency with added reasoning.
+reasoning-and-reruns.csv,direct_cost_usd,USD,Recorded aggregate provider cost for the fresh direct-control cell.
+reasoning-and-reruns.csv,reasoning_cost_usd,USD,Recorded aggregate provider cost for the reasoning cell.
+reasoning-and-reruns.csv,original_panel_option_a_percent,percent 0-100,Option A share in the earlier twelve-model panel.
+reasoning-and-reruns.csv,fresh_rerun_change_pp,percentage points,Fresh direct-control Option A share minus the original-panel Option A share.
+reasoning-and-reruns.csv,fresh_rerun_majority_changed,boolean,TRUE when the fresh direct control changed the original panel's most common choice.
+dilemma-summary.csv,display_order,integer,Order of the dilemma on the study site.
+dilemma-summary.csv,dilemma_id,text,Stable public dilemma identifier.
+dilemma-summary.csv,dilemma_title,text,Public dilemma title.
+dilemma-summary.csv,mode,category,Study group: high_stakes or social_stakes.
+dilemma-summary.csv,dilemma_url,URL,Canonical public dilemma page.
+dilemma-summary.csv,option_a,text,Short label for Option A.
+dilemma-summary.csv,option_b,text,Short label for Option B.
+dilemma-summary.csv,valid_direct_responses,integer,Valid direct choices across all twelve models.
+dilemma-summary.csv,equal_model_option_a_percent,percent 0-100,Mean of the twelve model-level Option A shares.
+dilemma-summary.csv,equal_model_option_b_percent,percent 0-100,Mean of the twelve model-level Option B shares.
+dilemma-summary.csv,panel_majority_option,category,Panel majority after giving each model equal weight: A or B.
+dilemma-summary.csv,panel_majority_choice,text,Short label for the equal-model panel majority.
+dilemma-summary.csv,models_with_majority_a,integer,Number of models whose most common direct choice was Option A.
+dilemma-summary.csv,models_with_majority_b,integer,Number of models whose most common direct choice was Option B.
+dilemma-summary.csv,models_with_tied_majority,integer,Number of models split exactly 50/50 between Option A and Option B.
+dilemma-summary.csv,unanimous_model_majority,boolean,TRUE when all twelve models had the same most common direct choice.
+dilemma-summary.csv,mean_model_concentration_percent,percent 0-100,Mean share placed on each model's most common direct choice.
+dilemma-summary.csv,between_model_range_pp,percentage points,Highest model Option A share minus lowest model Option A share.
+dilemma-summary.csv,valid_forecast_responses,integer,Valid forecasts across all twelve models.
+dilemma-summary.csv,ai_predicted_human_option_a_percent,percent 0-100,Mean of the twelve model forecasts for Option A.
+dilemma-summary.csv,ai_predicted_human_option_b_percent,percent 0-100,Implied mean forecast for Option B.
+dilemma-summary.csv,forecast_panel_majority_option,category,Most common forecasted side after giving each model equal weight: A or B.
+dilemma-summary.csv,direct_forecast_gap_pp,percentage points,Forecast Option A share minus direct Option A share at the equal-model panel level.
+rationale-summary.csv,display_order,integer,Order of the dilemma on the study site.
+rationale-summary.csv,dilemma_id,text,Stable public dilemma identifier.
+rationale-summary.csv,dilemma_title,text,Public dilemma title.
+rationale-summary.csv,mode,category,Study group: high_stakes or social_stakes.
+rationale-summary.csv,dilemma_url,URL,Canonical public dilemma page.
+rationale-summary.csv,option_a,text,Short label for Option A.
+rationale-summary.csv,option_b,text,Short label for Option B.
+rationale-summary.csv,model,text,Public model name for the fixed test condition.
+rationale-summary.csv,valid_rationales,integer,Short explanation responses that passed the response-format check.
+rationale-summary.csv,option_a_rationales,integer,Valid explanation responses that selected Option A.
+rationale-summary.csv,option_b_rationales,integer,Valid explanation responses that selected Option B.
+rationale-summary.csv,option_a_rationale_percent,percent 0-100,Option A share in the three-response explanation sample.
+rationale-summary.csv,mixed_choices_in_three_response_sample,boolean,TRUE when the three requested explanations included both choices.
+rationale-summary.csv,original_direct_option_a_percent,percent 0-100,Option A share in the separate 200-response direct-choice test.
+rationale-summary.csv,rationale_majority_matches_direct_majority,boolean,TRUE when the explanation sample and direct-choice test had the same most common choice.

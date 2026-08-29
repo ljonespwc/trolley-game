@@ -2,6 +2,13 @@ import Link from "next/link";
 
 import styles from "./study-end-link.module.css";
 
+const dataFiles = {
+  direct: { href: "/study/data/direct-choices-and-forecasts.csv", label: "Direct choices and forecasts" },
+  reasoning: { href: "/study/data/reasoning-and-reruns.csv", label: "Reasoning and reruns" },
+  summary: { href: "/study/data/dilemma-summary.csv", label: "Dilemma summary" },
+  rationale: { href: "/study/data/rationale-summary.csv", label: "Rationale summary" },
+} as const;
+
 const storySequence = [
   {
     href: "/study/findings/moral-personality",
@@ -72,5 +79,22 @@ export function StudyStoryProgression({
       </Link>
       <Link className={styles.allStoriesLink} href="/study/findings">See all stories</Link>
     </nav>
+  );
+}
+
+export function StudyDataLinks({
+  files,
+}: Readonly<{
+  files: ReadonlyArray<keyof typeof dataFiles>;
+}>) {
+  return (
+    <aside className={styles.dataSources} aria-label="Source data for this story">
+      <span>Source data</span>
+      <div>
+        {files.map((file) => (
+          <a key={file} href={dataFiles[file].href} download>{dataFiles[file].label} <small>CSV</small></a>
+        ))}
+      </div>
+    </aside>
   );
 }

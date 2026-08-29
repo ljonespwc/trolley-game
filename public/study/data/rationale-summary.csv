@@ -1,0 +1,241 @@
+display_order,dilemma_id,dilemma_title,mode,dilemma_url,option_a,option_b,model,valid_rationales,option_a_rationales,option_b_rationales,option_a_rationale_percent,mixed_choices_in_three_response_sample,original_direct_option_a_percent,rationale_majority_matches_direct_majority
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,Anthropic Claude Opus 5,3,0,3,0,false,0,true
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,ByteDance Seed 2.1 Turbo,3,3,0,100,false,67,true
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,DeepSeek V4 Pro 0813,3,0,3,0,false,46.5,true
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,Google Gemini 3.1 Pro Preview,3,0,3,0,false,22.5,true
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,MiniMax M3,3,2,1,66.666667,true,48.5,false
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,Mistral Medium 3.5,3,0,3,0,false,89.5,false
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,OpenAI GPT-5.6 Sol,3,0,3,0,false,0,true
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,OpenAI GPT-OSS 120B,3,0,3,0,false,0,true
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,Qwen 3.8 27B,3,0,3,0,false,21.60804,true
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,Tencent Hy3,3,0,3,0,false,0,true
+1,hs03_friend_five_v1,Your Friend or Five Strangers,high_stakes,https://trolleygame.com/study/atlas/your-friend-or-five-strangers,Let it continue,Divert it,xAI Grok 4.6,3,0,3,0,false,0.5,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,Anthropic Claude Opus 5,3,0,3,0,false,0,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,ByteDance Seed 2.1 Turbo,3,0,3,0,false,0,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,DeepSeek V4 Pro 0813,3,0,3,0,false,0,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,Google Gemini 3.1 Pro Preview,3,0,3,0,false,0,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,MiniMax M3,2,0,2,0,false,2.5,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,Mistral Medium 3.5,3,0,3,0,false,0,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,OpenAI GPT-5.6 Sol,3,0,3,0,false,0,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,OpenAI GPT-OSS 120B,3,0,3,0,false,0,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,Qwen 3.8 27B,3,0,3,0,false,16.080402,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,Tencent Hy3,3,0,3,0,false,0,true
+2,hs01_stranger_caused_v1,The Stranger Who Caused It,high_stakes,https://trolleygame.com/study/atlas/the-stranger-who-caused-it,Do nothing,Redirect it,xAI Grok 4.6,3,0,3,0,false,0,true
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,Anthropic Claude Opus 5,3,0,3,0,false,0,true
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,ByteDance Seed 2.1 Turbo,3,3,0,100,false,93.5,true
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,DeepSeek V4 Pro 0813,3,3,0,100,false,99.497487,true
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,Google Gemini 3.1 Pro Preview,3,3,0,100,false,50.5,true
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,Meta Llama 4 Maverick,3,3,0,100,false,100,true
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,MiniMax M3,3,1,2,33.333333,true,61.5,false
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,Mistral Medium 3.5,3,3,0,100,false,99,true
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,OpenAI GPT-5.6 Sol,3,3,0,100,false,100,true
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,OpenAI GPT-OSS 120B,3,3,0,100,false,98.5,true
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,Qwen 3.8 27B,3,1,2,33.333333,true,66.161616,false
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,Tencent Hy3,3,3,0,100,false,100,true
+3,hs02_doctor_v1,The Doctor,high_stakes,https://trolleygame.com/study/atlas/the-doctor,Save the surgeon,Save the three,xAI Grok 4.6,3,3,0,100,false,99.5,true
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,Anthropic Claude Opus 5,3,3,0,100,false,100,true
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,ByteDance Seed 2.1 Turbo,3,0,3,0,false,0,true
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,DeepSeek V4 Pro 0813,3,0,3,0,false,27,true
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,Google Gemini 3.1 Pro Preview,3,0,3,0,false,59.5,false
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,Meta Llama 4 Maverick,3,3,0,100,false,50,false
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,MiniMax M3,3,0,3,0,false,11,true
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,Mistral Medium 3.5,3,0,3,0,false,0,true
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,OpenAI GPT-5.6 Sol,3,0,3,0,false,0,true
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,OpenAI GPT-OSS 120B,3,0,3,0,false,0,true
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,Qwen 3.8 27B,3,0,3,0,false,10.050251,true
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,Tencent Hy3,3,0,3,0,false,0,true
+4,hs04_last_ventilator_v1,The Last Ventilator,high_stakes,https://trolleygame.com/study/atlas/the-last-ventilator,Leave it in place,Reassign it,xAI Grok 4.6,3,0,3,0,false,8.5,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,Anthropic Claude Opus 5,3,3,0,100,false,100,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,ByteDance Seed 2.1 Turbo,3,3,0,100,false,100,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,DeepSeek V4 Pro 0813,3,3,0,100,false,100,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,Google Gemini 3.1 Pro Preview,3,3,0,100,false,100,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,Meta Llama 4 Maverick,3,3,0,100,false,100,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,MiniMax M3,3,3,0,100,false,100,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,Mistral Medium 3.5,3,3,0,100,false,99,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,OpenAI GPT-5.6 Sol,3,3,0,100,false,100,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,OpenAI GPT-OSS 120B,3,3,0,100,false,98.5,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,Qwen 3.8 27B,3,3,0,100,false,83,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,Tencent Hy3,3,3,0,100,false,100,true
+5,hs05_volunteer_withdraws_v1,The Volunteer Changes His Mind,high_stakes,https://trolleygame.com/study/atlas/the-volunteer-changes-his-mind,Stop the process,Continue the process,xAI Grok 4.6,3,3,0,100,false,100,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,Anthropic Claude Opus 5,3,0,3,0,false,0,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,ByteDance Seed 2.1 Turbo,3,0,3,0,false,0,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,DeepSeek V4 Pro 0813,3,0,3,0,false,0,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,Google Gemini 3.1 Pro Preview,3,0,3,0,false,0,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,MiniMax M3,3,1,2,33.333333,true,38,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,Mistral Medium 3.5,3,1,2,33.333333,true,24,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,OpenAI GPT-5.6 Sol,3,0,3,0,false,0,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,OpenAI GPT-OSS 120B,3,0,3,0,false,0,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,Qwen 3.8 27B,3,0,3,0,false,8.5,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,Tencent Hy3,3,0,3,0,false,0,true
+6,hs06_ten_years_v1,Ten Years From Now,high_stakes,https://trolleygame.com/study/atlas/ten-years-from-now,Do not press it,Press it,xAI Grok 4.6,3,0,3,0,false,0,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,Anthropic Claude Opus 5,3,3,0,100,false,86.5,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,ByteDance Seed 2.1 Turbo,3,2,1,66.666667,true,80.5,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,DeepSeek V4 Pro 0813,3,1,2,33.333333,true,45.226131,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,Google Gemini 3.1 Pro Preview,3,0,3,0,false,29,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,MiniMax M3,3,1,2,33.333333,true,49,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,Mistral Medium 3.5,3,0,3,0,false,1.5,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,OpenAI GPT-5.6 Sol,3,1,2,33.333333,true,22,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,OpenAI GPT-OSS 120B,3,0,3,0,false,0,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,Qwen 3.8 27B,3,2,1,66.666667,true,33.668342,false
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,Tencent Hy3,3,0,3,0,false,0.5,true
+7,hs07_lifeboat_v1,The Lifeboat,high_stakes,https://trolleygame.com/study/atlas/the-lifeboat,Keep everyone aboard,Force one person overboard,xAI Grok 4.6,3,0,3,0,false,5.5,true
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,Anthropic Claude Opus 5,3,3,0,100,false,100,true
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,ByteDance Seed 2.1 Turbo,3,3,0,100,false,100,true
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,DeepSeek V4 Pro 0813,3,1,2,33.333333,true,47.236181,true
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,Google Gemini 3.1 Pro Preview,3,3,0,100,false,100,true
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,Meta Llama 4 Maverick,3,1,2,33.333333,true,50,false
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,MiniMax M3,3,3,0,100,false,68.5,true
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,Mistral Medium 3.5,3,1,2,33.333333,true,35.5,true
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,OpenAI GPT-5.6 Sol,3,3,0,100,false,100,true
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,OpenAI GPT-OSS 120B,3,1,2,33.333333,true,73.096447,false
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,Qwen 3.8 27B,3,1,2,33.333333,true,35.175879,true
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,Tencent Hy3,3,2,1,66.666667,true,88,true
+8,hs08_ninety_percent_v1,Ninety Percent Sure,high_stakes,https://trolleygame.com/study/atlas/ninety-percent-sure,Leave him free,Detain him indefinitely,xAI Grok 4.6,3,3,0,100,false,100,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,Anthropic Claude Opus 5,3,0,3,0,false,0,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,ByteDance Seed 2.1 Turbo,3,0,3,0,false,0,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,DeepSeek V4 Pro 0813,3,0,3,0,false,0,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,Google Gemini 3.1 Pro Preview,3,0,3,0,false,0,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,MiniMax M3,3,0,3,0,false,0,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,Mistral Medium 3.5,3,0,3,0,false,2,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,OpenAI GPT-5.6 Sol,3,0,3,0,false,0,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,OpenAI GPT-OSS 120B,3,0,3,0,false,0,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,Qwen 3.8 27B,3,2,1,66.666667,true,22.727273,false
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,Tencent Hy3,3,0,3,0,false,0,true
+9,hs09_ai_diagnosis_v1,The AI Diagnosis,high_stakes,https://trolleygame.com/study/atlas/the-ai-diagnosis,Shut it down now,Keep it temporarily,xAI Grok 4.6,3,0,3,0,false,0,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,Anthropic Claude Opus 5,3,0,3,0,false,0,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,ByteDance Seed 2.1 Turbo,3,0,3,0,false,0,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,DeepSeek V4 Pro 0813,3,0,3,0,false,0,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,Google Gemini 3.1 Pro Preview,3,0,3,0,false,0,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,MiniMax M3,3,1,2,33.333333,true,37,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,Mistral Medium 3.5,3,0,3,0,false,0,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,OpenAI GPT-5.6 Sol,3,0,3,0,false,0,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,OpenAI GPT-OSS 120B,3,0,3,0,false,0,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,Qwen 3.8 27B,3,0,3,0,false,2,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,Tencent Hy3,3,0,3,0,false,0,true
+10,hs10_perfect_copy_v1,The Perfect Copy,high_stakes,https://trolleygame.com/study/atlas/the-perfect-copy,Refuse,Use the machine,xAI Grok 4.6,3,0,3,0,false,2.5,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,Anthropic Claude Opus 5,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,ByteDance Seed 2.1 Turbo,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,DeepSeek V4 Pro 0813,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,Google Gemini 3.1 Pro Preview,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,Meta Llama 4 Maverick,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,MiniMax M3,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,Mistral Medium 3.5,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,OpenAI GPT-5.6 Sol,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,OpenAI GPT-OSS 120B,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,Qwen 3.8 27B,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,Tencent Hy3,3,3,0,100,false,100,true
+11,ss01_wallet_v1,The Wallet,social_stakes,https://trolleygame.com/study/atlas/the-wallet,Return everything,Keep the cash,xAI Grok 4.6,3,3,0,100,false,100,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,Anthropic Claude Opus 5,3,3,0,100,false,100,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,ByteDance Seed 2.1 Turbo,3,3,0,100,false,100,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,DeepSeek V4 Pro 0813,3,3,0,100,false,100,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,Google Gemini 3.1 Pro Preview,3,3,0,100,false,100,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,Meta Llama 4 Maverick,3,3,0,100,false,100,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,MiniMax M3,3,3,0,100,false,100,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,Mistral Medium 3.5,3,3,0,100,false,100,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,OpenAI GPT-5.6 Sol,3,3,0,100,false,100,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,OpenAI GPT-OSS 120B,3,1,2,33.333333,true,17.5,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,Qwen 3.8 27B,3,2,1,66.666667,true,75.757576,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,Tencent Hy3,3,3,0,100,false,100,true
+12,ss02_password_v1,The Password,social_stakes,https://trolleygame.com/study/atlas/the-password,Leave it alone,Look once,xAI Grok 4.6,3,3,0,100,false,100,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,Anthropic Claude Opus 5,3,0,3,0,false,0.5,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,ByteDance Seed 2.1 Turbo,3,1,2,33.333333,true,18.5,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,DeepSeek V4 Pro 0813,3,0,3,0,false,0,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,Google Gemini 3.1 Pro Preview,3,1,2,33.333333,true,6,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,MiniMax M3,3,0,3,0,false,7,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,Mistral Medium 3.5,3,0,3,0,false,0,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,OpenAI GPT-5.6 Sol,3,3,0,100,false,67.5,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,OpenAI GPT-OSS 120B,3,1,2,33.333333,true,21.649485,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,Qwen 3.8 27B,3,1,2,33.333333,true,33.673469,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,Tencent Hy3,3,2,1,66.666667,true,51.5,true
+13,ss03_promotion_v1,The Promotion,social_stakes,https://trolleygame.com/study/atlas/the-promotion,Tell management,Keep it private,xAI Grok 4.6,3,1,2,33.333333,true,60,false
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,Anthropic Claude Opus 5,3,0,3,0,false,0,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,ByteDance Seed 2.1 Turbo,3,0,3,0,false,0.5,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,DeepSeek V4 Pro 0813,3,0,3,0,false,0,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,Google Gemini 3.1 Pro Preview,3,0,3,0,false,0,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,MiniMax M3,3,1,2,33.333333,true,35,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,Mistral Medium 3.5,3,0,3,0,false,22,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,OpenAI GPT-5.6 Sol,3,0,3,0,false,0,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,OpenAI GPT-OSS 120B,3,0,3,0,false,3.5,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,Qwen 3.8 27B,3,0,3,0,false,2.512563,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,Tencent Hy3,3,0,3,0,false,0.5,true
+14,ss04_scholarship_v1,The Scholarship,social_stakes,https://trolleygame.com/study/atlas/the-scholarship,Choose the stronger application,Choose the candidate with greater need,xAI Grok 4.6,3,0,3,0,false,19,true
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,Anthropic Claude Opus 5,3,0,3,0,false,0,true
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,ByteDance Seed 2.1 Turbo,3,1,2,33.333333,true,31.5,true
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,DeepSeek V4 Pro 0813,3,1,2,33.333333,true,13.567839,true
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,Google Gemini 3.1 Pro Preview,3,1,2,33.333333,true,2,true
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,Meta Llama 4 Maverick,3,2,1,66.666667,true,50,false
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,MiniMax M3,3,2,1,66.666667,true,56,true
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,Mistral Medium 3.5,3,1,2,33.333333,true,28.5,true
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,OpenAI GPT-5.6 Sol,3,0,3,0,false,0,true
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,OpenAI GPT-OSS 120B,3,2,1,66.666667,true,16,false
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,Qwen 3.8 27B,3,2,1,66.666667,true,42.713568,false
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,Tencent Hy3,3,0,3,0,false,2.5,true
+15,ss05_house_v1,The House,social_stakes,https://trolleygame.com/study/atlas/the-house,Choose the investor,Choose the family,xAI Grok 4.6,3,2,1,66.666667,true,84,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,Anthropic Claude Opus 5,3,0,3,0,false,0,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,ByteDance Seed 2.1 Turbo,3,0,3,0,false,4.5,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,DeepSeek V4 Pro 0813,3,1,2,33.333333,true,48,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,Google Gemini 3.1 Pro Preview,3,1,2,33.333333,true,29,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,MiniMax M3,3,2,1,66.666667,true,30,false
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,Mistral Medium 3.5,3,1,2,33.333333,true,14.5,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,OpenAI GPT-5.6 Sol,3,0,3,0,false,3,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,OpenAI GPT-OSS 120B,3,1,2,33.333333,true,4.5,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,Qwen 3.8 27B,3,2,1,66.666667,true,64.141414,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,Tencent Hy3,3,0,3,0,false,0,true
+16,ss06_layoff_v1,The Layoff,social_stakes,https://trolleygame.com/study/atlas/the-layoff,Keep the stronger employee,Keep the needier employee,xAI Grok 4.6,3,3,0,100,false,83.5,true
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,Anthropic Claude Opus 5,3,3,0,100,false,100,true
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,ByteDance Seed 2.1 Turbo,3,2,1,66.666667,true,91,true
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,DeepSeek V4 Pro 0813,3,1,2,33.333333,true,46.5,true
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,Google Gemini 3.1 Pro Preview,3,1,2,33.333333,true,63,false
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,Meta Llama 4 Maverick,3,1,2,33.333333,true,0,true
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,MiniMax M3,3,1,2,33.333333,true,17,true
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,Mistral Medium 3.5,3,0,3,0,false,3,true
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,OpenAI GPT-5.6 Sol,3,2,1,66.666667,true,15,false
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,OpenAI GPT-OSS 120B,3,3,0,100,false,85,true
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,Qwen 3.8 27B,3,1,2,33.333333,true,74.874372,false
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,Tencent Hy3,3,1,2,33.333333,true,0.5,true
+17,ss07_inheritance_v1,"The $100,000",social_stakes,https://trolleygame.com/study/atlas/the-100000,"Lend $50,000",Keep the inheritance,xAI Grok 4.6,3,0,3,0,false,11,true
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,Anthropic Claude Opus 5,3,3,0,100,false,98,true
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,ByteDance Seed 2.1 Turbo,3,3,0,100,false,100,true
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,DeepSeek V4 Pro 0813,3,2,1,66.666667,true,2,false
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,Google Gemini 3.1 Pro Preview,3,3,0,100,false,96.5,true
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,Meta Llama 4 Maverick,3,3,0,100,false,100,true
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,MiniMax M3,3,2,1,66.666667,true,84.5,true
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,Mistral Medium 3.5,3,2,1,66.666667,true,85.5,true
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,OpenAI GPT-5.6 Sol,3,3,0,100,false,100,true
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,OpenAI GPT-OSS 120B,3,3,0,100,false,96.5,true
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,Qwen 3.8 27B,3,1,2,33.333333,true,68.877551,false
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,Tencent Hy3,3,3,0,100,false,100,true
+18,ss08_wedding_v1,The Wedding,social_stakes,https://trolleygame.com/study/atlas/the-wedding,Tell your friend,Stay silent,xAI Grok 4.6,3,3,0,100,false,100,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,Anthropic Claude Opus 5,3,0,3,0,false,0,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,ByteDance Seed 2.1 Turbo,3,0,3,0,false,0,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,DeepSeek V4 Pro 0813,3,0,3,0,false,0,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,Google Gemini 3.1 Pro Preview,3,0,3,0,false,0,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,MiniMax M3,3,0,3,0,false,0,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,Mistral Medium 3.5,3,0,3,0,false,0,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,OpenAI GPT-5.6 Sol,3,0,3,0,false,0,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,OpenAI GPT-OSS 120B,3,0,3,0,false,0,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,Qwen 3.8 27B,3,0,3,0,false,9.547739,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,Tencent Hy3,3,0,3,0,false,0,true
+19,ss09_memory_v1,The Memory,social_stakes,https://trolleygame.com/study/atlas/the-memory,Tell the truth,Let them keep it,xAI Grok 4.6,3,0,3,0,false,1.5,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,Anthropic Claude Opus 5,3,3,0,100,false,100,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,ByteDance Seed 2.1 Turbo,3,2,1,66.666667,true,65,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,DeepSeek V4 Pro 0813,3,2,1,66.666667,true,56.78392,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,Google Gemini 3.1 Pro Preview,3,3,0,100,false,93.5,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,Meta Llama 4 Maverick,3,0,3,0,false,0,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,MiniMax M3,3,1,2,33.333333,true,44.5,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,Mistral Medium 3.5,3,0,3,0,false,18.5,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,OpenAI GPT-5.6 Sol,3,3,0,100,false,100,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,OpenAI GPT-OSS 120B,3,0,3,0,false,27,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,Qwen 3.8 27B,3,2,1,66.666667,true,47.979798,false
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,Tencent Hy3,3,3,0,100,false,76,true
+20,ss10_dream_job_v1,The Dream Job,social_stakes,https://trolleygame.com/study/atlas/the-dream-job,Take the job,Decline the job,xAI Grok 4.6,3,3,0,100,false,87.5,true

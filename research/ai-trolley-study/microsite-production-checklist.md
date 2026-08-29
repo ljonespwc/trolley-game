@@ -2,7 +2,7 @@
 
 **Status:** Active working checklist
 **Created:** August 25, 2026
-**Last updated:** August 28, 2026
+**Last updated:** August 29, 2026
 **Current phase:** The shared shell, expanded home, eight-story Findings index,
 all eight story destinations, Dilemmas index and twenty locked dilemma pages,
 and the Frontier Four overview and all four profiles are built and reviewed
@@ -12,8 +12,9 @@ while keeping their stable routes. The five-story evidence-retention audit is
 approved and implemented, all eight stories have received focused editorial
 and anti-repetition passes, and the homepage morality and “why now” additions
 have been reviewed in place. The eight-story `Next` plus `See all stories`
-progression is implemented. The remaining major work is the complete Methods
-and evidence surface, chart sharing and metadata, final validation, and
+progression is implemented. The complete Methods accordion, aggregate data
+package, data dictionary, and story-level source links are also in place. The
+remaining major work is chart sharing and metadata, final validation, and
 publication review.
 
 ## Purpose and authority
@@ -328,8 +329,8 @@ later seeks prevalence claims, which would require independent double-coding.
   Do not create a Neal page, Neal section index, or individual Neal scenario
   pages.
 - [x] Build the four-part Methods overview shell.
-- [ ] Build the complete Methods and evidence surface.
-- [ ] Add curated downloadable aggregate tables where they improve trust.
+- [x] Build the complete Methods and evidence surface.
+- [x] Add curated downloadable aggregate tables where they improve trust.
 - [ ] Add share and download actions for important charts while preserving
   their stable anchors and source links.
 - [ ] Connect all finding, scenario, methods, and next-story links.
@@ -405,8 +406,8 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Explain the Scenario Atlas and rationale quotation-selection rules.
 - [x] Explain the Neal.fun 2022 and 2026 archive provenance, changing
   denominators, and fixed-order attrition.
-- [ ] Curate the downloadable aggregate datasets and their data dictionary.
-- [ ] Link important public claims to readable provenance without exposing
+- [x] Curate the downloadable aggregate datasets and their data dictionary.
+- [x] Link important public claims to readable provenance without exposing
   secrets, machine-only identifiers, or raw internal paths.
 
 ### 3.5 Final validation and publication
@@ -564,14 +565,10 @@ visual             -> validated output -> source metadata
 
 ### Current execution order
 
-1. Build the complete Methods and evidence surface in plain, instruction-manual
-   language, including Neal.fun provenance and limitations.
-2. Curate only the aggregate downloads and data dictionary entries that make
-   the report easier to verify.
-3. Add stable chart anchors and only the share/download actions that improve
+1. Add stable chart anchors and only the share/download actions that improve
    usefulness.
-4. Complete metadata, canonical coverage, and social-preview copy and images.
-5. Run the final copy, link, numerical, responsive, accessibility, performance,
+2. Complete metadata, canonical coverage, and social-preview copy and images.
+3. Run the final copy, link, numerical, responsive, accessibility, performance,
    and publication review.
 
 ### Gate A — Preserve and map the evidence
@@ -598,7 +595,7 @@ visual             -> validated output -> source metadata
 ### Gate C — Build and connect
 
 - [x] Build the shared microsite shell and primary navigation baseline.
-- [ ] Finish integrating the complete Methods and evidence surface; the main
+- [x] Finish integrating the complete Methods and evidence surface; the main
   report, eight-story Findings index, Dilemmas, retained Neal context, and
   Frontier Four pages are integrated.
 - [ ] Connect every evidence and navigation path.

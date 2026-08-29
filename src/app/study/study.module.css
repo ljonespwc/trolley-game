@@ -2416,6 +2416,110 @@
   text-underline-offset: 3px;
 }
 
+.methodDownloads {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr);
+  gap: 48px;
+  width: min(100%, var(--study-canvas));
+  margin: 68px auto 0;
+  padding: 38px 40px 40px;
+  color: #edf5f3;
+  background: #173f47;
+  font-family: var(--font-body);
+}
+
+.methodDownloadsIntro h2 {
+  margin: 8px 0 13px;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  letter-spacing: -.018em;
+  line-height: 1.08;
+}
+
+.methodDownloadsIntro > p:not(.methodDownloadsLabel) {
+  margin: 0;
+  color: #c5d5d2;
+  font-size: .96rem;
+  line-height: 1.55;
+}
+
+.methodDownloadsLabel {
+  margin: 0;
+  color: #edc35f;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.methodWorkbookLink {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 26px;
+  padding: 16px 18px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  color: #fff;
+  text-decoration: none;
+}
+
+.methodWorkbookLink:hover,
+.methodWorkbookLink:focus-visible {
+  border-color: #edc35f;
+  background: rgb(255 255 255 / 5%);
+}
+
+.methodWorkbookLink span,
+.methodDataFiles span {
+  font-weight: 750;
+}
+
+.methodWorkbookLink small,
+.methodDataFiles small {
+  color: #a9bfbb;
+  font-size: .72rem;
+  line-height: 1.4;
+}
+
+.methodDataFiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  align-self: stretch;
+  margin: 0;
+  padding: 1px;
+  background: rgb(255 255 255 / 18%);
+  list-style: none;
+}
+
+.methodDataFiles li {
+  display: flex;
+  min-height: 92px;
+  background: #1e4a52;
+}
+
+.methodDataFiles li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.methodDataFiles a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+  padding: 16px 18px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.methodDataFiles a:hover,
+.methodDataFiles a:focus-visible {
+  color: #edc35f;
+  background: rgb(255 255 255 / 5%);
+}
+
 .findingDetailPage {
   min-height: 80vh;
   padding: 64px 20px 112px;
@@ -4322,5 +4426,20 @@
 
   .methodModelList {
     grid-template-columns: 1fr;
+  }
+
+  .methodDownloads {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 52px;
+    padding: 30px 22px 24px;
+  }
+
+  .methodDataFiles {
+    grid-template-columns: 1fr;
+  }
+
+  .methodDataFiles li:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
