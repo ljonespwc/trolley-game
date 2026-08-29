@@ -196,8 +196,7 @@
 }
 
 .profileChart h3,
-.walletCopy h3,
-.measurementSummary h3 {
+.walletCopy h3 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 500;
@@ -338,29 +337,6 @@
   margin: 0;
 }
 
-.measurementSummary {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(220px, .6fr);
-  gap: 34px;
-  align-items: end;
-  margin-bottom: 22px;
-  padding: 30px 32px;
-  color: #f8f4ed;
-  background: var(--rust);
-}
-
-.measurementSummary h3 {
-  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
-  line-height: 1.18;
-}
-
-.measurementSummary p {
-  margin: 0;
-  color: #fee7df;
-  font-size: var(--study-body-size);
-  line-height: 1.55;
-}
-
 .walletFigure {
   display: grid;
   grid-template-columns: minmax(300px, .9fr) minmax(0, 1.1fr);
@@ -472,8 +448,7 @@
     padding: 28px 22px;
   }
 
-  .profileChart > header,
-  .measurementSummary {
+  .profileChart > header {
     display: block;
   }
 
@@ -506,10 +481,6 @@
 
   .profileValue {
     grid-template-columns: 88px minmax(0, 1fr) 44px;
-  }
-
-  .measurementSummary p {
-    margin-top: 16px;
   }
 
   .walletFigure {

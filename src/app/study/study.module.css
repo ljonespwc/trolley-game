@@ -2036,22 +2036,7 @@
 
 .bigStories {
   width: min(100%, var(--study-canvas));
-  margin: 0 auto 84px;
-}
-
-.bigStories > h2,
-.individualFindingsHeading {
-  margin: 0;
-  color: #171a19;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: var(--study-section-size);
-  font-weight: 700;
-  letter-spacing: -.015em;
-  line-height: 1.25;
-}
-
-.bigStories > h2 {
-  margin-bottom: 30px;
+  margin: 0 auto;
 }
 
 .bigStoryGrid {
@@ -2094,6 +2079,10 @@
   z-index: 1;
   background: linear-gradient(90deg, rgb(15 18 17 / 94%) 0%, rgb(15 18 17 / 76%) 48%, rgb(15 18 17 / 20%) 100%);
   transition: opacity 220ms ease;
+}
+
+.bigStoryCard:not(.bigStoryDark) .bigStoryOverlay {
+  filter: saturate(.68) brightness(.9);
 }
 
 .bigStoryCopy {
@@ -2196,24 +2185,28 @@
   background: linear-gradient(90deg, rgb(74 43 79 / 96%) 0%, rgb(74 43 79 / 76%) 48%, rgb(74 43 79 / 18%) 100%);
 }
 
-.individualFindingsHeading {
-  width: min(100%, var(--study-canvas));
-  margin: 0 auto 28px;
+.bigStoryTeal {
+  background: #286b68;
 }
 
-.fullFindingList,
+.bigStoryTeal .bigStoryOverlay {
+  background: linear-gradient(90deg, rgb(25 88 84 / 95%) 0%, rgb(25 88 84 / 74%) 48%, rgb(25 88 84 / 18%) 100%);
+}
+
+.bigStoryRose {
+  background: #9a5360;
+}
+
+.bigStoryRose .bigStoryOverlay {
+  background: linear-gradient(90deg, rgb(126 57 70 / 95%) 0%, rgb(126 57 70 / 73%) 48%, rgb(126 57 70 / 18%) 100%);
+}
+
 .methodList {
   width: min(100%, var(--study-canvas));
   margin: 0 auto;
   padding: 0;
 }
 
-.fullFindingList {
-  border-top: 2px solid #171a19;
-  list-style: none;
-}
-
-.fullFindingList li,
 .methodList section {
   display: grid;
   gap: 24px;
@@ -2222,12 +2215,6 @@
   border-bottom: 1px solid #d6d8d5;
 }
 
-.fullFindingList li {
-  display: block;
-  padding: 0;
-}
-
-.fullFindingList h2,
 .methodList h2 {
   margin: 0;
   color: #171a19;
@@ -2237,55 +2224,6 @@
   line-height: 1.25;
 }
 
-.fullFindingList h2 {
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  font-weight: 500;
-}
-
-.findingRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px;
-  align-items: center;
-  margin: 0 -18px;
-  padding: 26px 18px;
-  color: inherit;
-  text-decoration: none;
-}
-
-.findingRowActive {
-  transition: background-color 160ms ease, box-shadow 160ms ease;
-}
-
-.findingRowActive h2 {
-  transition: color 160ms ease, transform 160ms ease;
-}
-
-.findingRowActive:hover,
-.findingRowActive:focus-visible {
-  background: #f4efe6;
-  box-shadow: inset 4px 0 #a43e2c;
-}
-
-.findingRowActive:hover h2,
-.findingRowActive:focus-visible h2 {
-  color: #8f3424;
-  transform: translateX(6px);
-}
-
-.findingRowActive:hover .findingCta,
-.findingRowActive:focus-visible .findingCta {
-  background: #a43e2c;
-  border-color: #a43e2c;
-  transform: translateY(-1px);
-}
-
-.findingRowActive:focus-visible {
-  outline: 3px solid rgb(164 62 44 / 28%);
-  outline-offset: 3px;
-}
-
-.fullFindingList p,
 .methodList p {
   margin: 7px 0 0;
   color: #666b68;
@@ -2295,37 +2233,6 @@
 .methodList p {
   font-size: clamp(1.05rem, 1.5vw, 1.15rem);
   line-height: 1.6;
-}
-
-.findingCta {
-  display: inline-flex;
-  min-width: 124px;
-  min-height: 42px;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 16px;
-  color: #fff;
-  background: #171a19;
-  border: 1px solid #171a19;
-  border-radius: 4px;
-  font-family: var(--font-body);
-  font-size: .78rem;
-  font-weight: 750;
-  line-height: 1;
-  text-decoration: none;
-  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
-}
-
-.findingRowActive:active .findingCta {
-  transform: translateY(0);
-}
-
-.findingCtaDisabled {
-  color: #8b8f8d;
-  background: #f0f0ed;
-  border-color: #d6d8d5;
-  font-weight: 550;
-  cursor: default;
 }
 
 .findingDetailPage {
@@ -4137,18 +4044,8 @@
     justify-self: start;
   }
 
-  .findingRow {
-    grid-template-columns: 1fr;
-    margin-inline: 0;
-  }
-
   .scenarioPreviewCard {
     display: none;
-  }
-
-  .findingCta {
-    grid-column: 1;
-    justify-self: start;
   }
 
   .findingDetailPage {
@@ -4171,7 +4068,7 @@
   }
 
   .bigStories {
-    margin-bottom: 62px;
+    margin-bottom: 0;
   }
 
   .bigStoryGrid {
@@ -4193,7 +4090,9 @@
   .bigStoryBlue .bigStoryOverlay,
   .bigStoryGold .bigStoryOverlay,
   .bigStoryOlive .bigStoryOverlay,
-  .bigStoryPlum .bigStoryOverlay {
+  .bigStoryPlum .bigStoryOverlay,
+  .bigStoryTeal .bigStoryOverlay,
+  .bigStoryRose .bigStoryOverlay {
     background: linear-gradient(90deg, rgb(15 18 17 / 90%) 0%, rgb(15 18 17 / 62%) 72%, rgb(15 18 17 / 16%) 100%);
   }
 

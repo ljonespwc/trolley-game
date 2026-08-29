@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { getScenarioAtlas, getStandalonePublicFindingIndex } from "@/lib/study-source";
+import { getScenarioAtlas } from "@/lib/study-source";
 
 import styles from "../study.module.css";
 
 export const metadata: Metadata = {
   title: "Findings",
-  description: "Explore the primary and narrower findings from The Trolley Game AI study.",
+  description: "Explore the biggest stories from The Trolley Game AI study.",
   alternates: { canonical: "/study/findings" },
 };
 
@@ -36,7 +36,7 @@ const bigStories = [
   },
   {
     href: "/study/stories/model-passports",
-    title: "What actually separated U.S. and Chinese models.",
+    title: "What separated U.S. and Chinese models.",
     scenarioSlug: "the-doctor",
     imagePosition: "center 44%",
     className: styles.bigStoryBlue,
@@ -55,10 +55,23 @@ const bigStories = [
     imagePosition: "center 48%",
     className: styles.bigStoryOlive,
   },
+  {
+    href: "/study/findings/unanimous-moral-rules",
+    title: "When all twelve models agreed, what were they agreeing about?",
+    scenarioSlug: "the-scholarship",
+    imagePosition: "center 48%",
+    className: styles.bigStoryTeal,
+  },
+  {
+    href: "/study/findings/moral-rationales",
+    title: "How did the models defend opposite moral choices?",
+    scenarioSlug: "the-house",
+    imagePosition: "center 46%",
+    className: styles.bigStoryRose,
+  },
 ] as const;
 
 export default function FindingsPage() {
-  const findings = getStandalonePublicFindingIndex().filter((finding) => finding.slug !== "moral-personality");
   const stories = bigStories.map((story) => {
     const scenario = getScenarioAtlas(story.scenarioSlug);
     if (!scenario) throw new Error(`Missing story image for ${story.scenarioSlug}.`);
@@ -71,8 +84,7 @@ export default function FindingsPage() {
         <h1>The biggest surprises in AI morality.</h1>
         <p>We found models that disagreed, judgments that flipped, unexpected allies, and a dim view of humanity.</p>
       </header>
-      <section className={styles.bigStories} aria-labelledby="big-stories-title">
-        <h2 id="big-stories-title">Start with the big stories…</h2>
+      <section className={styles.bigStories} aria-label="Stories">
         <div className={styles.bigStoryGrid}>
           {stories.map((story) => (
             <Link className={`${styles.bigStoryCard} ${story.className}`} href={story.href} key={story.href}>
@@ -94,26 +106,6 @@ export default function FindingsPage() {
           ))}
         </div>
       </section>
-      <h2 className={styles.individualFindingsHeading}>Explore more findings…</h2>
-      <ul className={styles.fullFindingList}>
-        {findings.map((finding) => {
-          return (
-            <li id={finding.id} key={finding.id}>
-              {finding.available ? (
-                <Link className={`${styles.findingRow} ${styles.findingRowActive}`} href={`/study/findings/${finding.slug}`}>
-                  <h2>{finding.headline}</h2>
-                  <span className={styles.findingCta}>See details</span>
-                </Link>
-              ) : (
-                <div className={styles.findingRow}>
-                  <h2>{finding.headline}</h2>
-                  <span aria-disabled="true" className={`${styles.findingCta} ${styles.findingCtaDisabled}`}>Coming soon</span>
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
     </main>
   );
 }

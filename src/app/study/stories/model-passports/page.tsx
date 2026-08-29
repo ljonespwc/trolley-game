@@ -15,7 +15,7 @@ import { StudyEndLink } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
 export const metadata: Metadata = {
-  title: "What actually separated U.S. and Chinese models.",
+  title: "What separated U.S. and Chinese models.",
   description: "The U.S. and Chinese model groups chose the same side on every dilemma. The real difference was how strongly they leaned.",
   alternates: { canonical: "/study/stories/model-passports" },
 };
@@ -29,7 +29,7 @@ export default function ModelPassportsStory() {
     <main id="study-content" className={styles.reportPage}>
       <section className={`${styles.reportChapter} ${styles.passportChapter}`} aria-labelledby="model-passports-title">
         <header className={styles.chapterIntro}>
-          <h1 className={styles.storyTitle} id="model-passports-title">What actually separated U.S. and Chinese models.</h1>
+          <h1 className={styles.storyTitle} id="model-passports-title">What separated U.S. and Chinese models.</h1>
           <p className={styles.chapterDeck}>
             The U.S. and Chinese model groups agreed on every winner. They differed in how strongly they leaned.
           </p>

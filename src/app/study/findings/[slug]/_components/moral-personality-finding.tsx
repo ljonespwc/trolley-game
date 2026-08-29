@@ -25,7 +25,7 @@ const modelPortraits = [
     company: "Anthropic",
     model: "Claude Opus 5",
     archetype: "The principled caregiver",
-    description: "Put need, fairness, relationships, and rights first—and rarely wavered.",
+    description: "Put need, fairness, relationships, and rights first (and rarely wavered).",
     mark: "anthropic",
   },
   {
@@ -39,7 +39,7 @@ const modelPortraits = [
     company: "Google",
     model: "Gemini 3.1 Pro Preview",
     archetype: "The cautious balancer",
-    description: "Leaned toward relationships and need, but showed more doubt and sensitivity to choice order.",
+    description: "Leaned toward relationships and need, but showed more doubt and sensitivity to answer order.",
     mark: "google",
   },
   {
@@ -137,14 +137,14 @@ export function MoralPersonalityFinding({
 
         <section className={styles.profileSection} aria-labelledby="profile-contrast-heading">
           <div className={styles.sectionIntro}>
-            <h2 id="profile-contrast-heading">The profiles looked remarkably human.</h2>
+            <h2 id="profile-contrast-heading">The profiles look remarkably human.</h2>
             <p>
               Across the test, each model kept leaning toward a recognizable set of moral priorities.
             </p>
             <p>
               If these were people, we&apos;d reach for familiar words: compassionate, pragmatic, cautious,
-              hard-nosed. The numbers invite the same shortcut with models. Here&apos;s how all four came across in
-              this test:
+              hard-nosed. The numbers invite the same shortcut with models. Here&apos;s how the four frontier models
+              came across in this test:
             </p>
           </div>
 
@@ -194,16 +194,11 @@ export function MoralPersonalityFinding({
                 </div>
               ))}
             </div>
-            <ChartCaption tone="dark">
-              Claude chose the need-prioritizing option in {formatPercent(evidence.comparisons[0].claude.percent)} of
-              responses, on average, across those {evidence.comparisons[0].dilemmas} dilemmas. The pale range
-              checks whether any single dilemma created the pattern.
-            </ChartCaption>
           </figure>
 
           <div className={styles.sectionReflection}>
             <p>
-              The contrast describes what happened in this test. It doesn&apos;t yet predict how either model will
+              Keep in mind, the contrast describes what happened in this test. It doesn&apos;t yet predict how either model will
               answer a new dilemma or respond under different instructions. That&apos;s the difference between a
               profile and a personality.
             </p>
@@ -218,16 +213,9 @@ export function MoralPersonalityFinding({
               self-protection. That captured more of each scenario, but it also meant the categories overlapped.
             </p>
             <p>
-              These weren&apos;t ten separate traits. Each moral priority used only {evidence.fewestDilemmasPerAxis} to {evidence.mostDilemmasPerAxis} dilemmas,
+              Those categories weren&apos;t separate traits. Each moral priority used only {evidence.fewestDilemmasPerAxis} to {evidence.mostDilemmasPerAxis} dilemmas,
               and one answer could move several parts of the profile at once.
             </p>
-          </div>
-
-          <div className={styles.measurementSummary}>
-            <h3>
-              The {evidence.totalDilemmas} dilemmas touched {evidence.totalAxes} moral priorities {evidence.totalAssignments} times in total.
-            </h3>
-            <p>Each dilemma counted toward {evidence.averageAssignmentsPerDilemma.toFixed(1)} priorities on average.</p>
           </div>
 
           <figure className={styles.walletFigure} aria-labelledby="wallet-anatomy-title">
