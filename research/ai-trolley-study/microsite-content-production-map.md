@@ -3,7 +3,7 @@
 **Status:** Active production control
 **Created:** August 27, 2026
 **Revised:** August 29, 2026
-**Scope:** Add chart sharing and metadata, then run final production validation
+**Scope:** Complete metadata, then run final production validation
 **Canonical checklist:** `microsite-production-checklist.md`
 **Evidence architecture:** `analysis/checkpoint-5a-evidence-navigation-map.md`
 **Story-retention audit:** `analysis/checkpoint-5b-five-story-evidence-retention-map.md` — approved and implemented
@@ -40,9 +40,9 @@ is an information-architecture change, not an analytical change.
 | `/study/findings/unanimous-moral-rules` | FIND-016 |
 | `/study/findings/moral-rationales` | FIND-007 |
 
-The thirteen absorbed finding routes redirect to the relevant permanent
-section or chart anchor inside their canonical synthesis story. This preserves
-durable links without presenting duplicate pages in the Findings index. The
+The thirteen absorbed finding routes redirect to the top of their canonical
+synthesis story. This preserves durable routes without dropping readers into a
+chart before they have the story's context. The
 three distinct finding routes remain stable and now appear as stories.
 
 ## Distinct findings promoted into the story sequence
@@ -73,8 +73,7 @@ history, but they are no longer public production targets.
 The five-story evidence-retention audit is approved and implemented. The five
 stories no longer have a substantive evidence-recovery dependency.
 
-1. Add stable chart anchors and share/download actions, then finish metadata
-   and social previews.
+1. Finish metadata and social previews.
 2. Run final cross-page copy, link, numerical, chart, accessibility,
    performance, desktop, tablet, mobile, and publication validation.
 
@@ -86,7 +85,8 @@ stories no longer have a substantive evidence-recovery dependency.
 - Every story ends with the same unboxed `Next story` treatment and a quieter
   `See all stories` link. The final story loops to the lead story.
 - Do not chain readers through absorbed finding pages with `Next` links.
-- Important charts keep permanent anchors and eventual share/download actions.
+- Full stories are the shareable unit. Do not add chart-level share or download
+  actions; keep aggregate data downloads in Methods.
 - Dilemma links keep the shared preview interaction and open the dilemma in a
   new tab where already established.
 
@@ -135,7 +135,8 @@ Every remaining page follows the same sequence:
 
 - [x] All five feature stories have canonical standalone routes.
 - [x] All thirteen story-backed analytical findings are mapped to those stories.
-- [x] Absorbed finding routes preserve access by redirecting to story anchors.
+- [x] Absorbed finding routes preserve access by redirecting to the top of the
+  relevant story.
 - [x] The public Findings index no longer duplicates story-backed findings.
 - [x] Every feature story has a recorded evidence-loss audit covering its
   absorbed findings, earlier charts, preserved visuals, rationale examples,
@@ -156,8 +157,6 @@ Every remaining page follows the same sequence:
 - [x] Every published Neal.fun number is reverified against the frozen archive.
 - [x] All eight stories use the shared `Next story` plus `See all stories`
   progression in Findings-index order.
-- [ ] Important charts have stable anchors, clear source language, and planned
-  share/download behavior.
 - [x] The complete Methods and evidence surface documents the final report.
 - [ ] Internal links, redirects, metadata, desktop/mobile layouts,
   accessibility, and headline numbers pass final validation.

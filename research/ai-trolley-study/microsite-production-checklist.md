@@ -14,8 +14,7 @@ and anti-repetition passes, and the homepage morality and “why now” addition
 have been reviewed in place. The eight-story `Next` plus `See all stories`
 progression is implemented. The complete Methods accordion, aggregate data
 package, data dictionary, and story-level source links are also in place. The
-remaining major work is chart sharing and metadata, final validation, and
-publication review.
+remaining major work is metadata, final validation, and publication review.
 
 ## Purpose and authority
 
@@ -117,9 +116,6 @@ new Neal.fun study or research stream.
 - [x] Keep the 2022 snapshot primary when the pre-public-ChatGPT comparison is
   the point; use the 2026 snapshot only when it materially qualifies that
   interpretation.
-- [ ] Preserve the different per-level denominators and fixed-order attrition
-  limitation in methods or an adjacent source note.
-
 **Gate:** Do not create new Neal findings, model runs, pages, charts, scenario
 entries, or a standalone Neal report. Frozen Neal material may appear only as
 supporting evidence inside the Trolley Game story.
@@ -283,7 +279,7 @@ later seeks prevalence claims, which would require independent double-coding.
   - [x] Add the original five feature stories and promote the three distinct
     findings into the same full-width story treatment.
   - [x] Remove the thirteen story-backed findings from the lower public list
-    and redirect their old routes to relevant story anchors.
+    and redirect their old routes to the top of the relevant story.
   - [x] Build FIND-014, “What did AI assume about human nature?”, as the
     representative individual-page prototype with its own visual evidence,
     linked Atlas doors, reader questions, and frozen Neal.fun context.
@@ -331,8 +327,6 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Build the four-part Methods overview shell.
 - [x] Build the complete Methods and evidence surface.
 - [x] Add curated downloadable aggregate tables where they improve trust.
-- [ ] Add share and download actions for important charts while preserving
-  their stable anchors and source links.
 - [ ] Connect all finding, scenario, methods, and next-story links.
 - [ ] Add page titles, descriptions, canonical URLs, Open Graph metadata, and
   social images.
@@ -492,7 +486,7 @@ existing routes.
   not a replacement for the cross-model findings or a ranking of vendors.
 - Each Frontier Four profile uses the same evidence order and links back to the
   exact dilemmas that make the model's pattern understandable.
-- Absorbed finding routes redirect to permanent story sections. Standalone
+- Absorbed finding routes redirect to the top of permanent story pages. Standalone
   findings retain stable, shareable routes and evidence-specific designs.
 - Neal.fun appears only as bounded supporting context within relevant Trolley
   chapters. It does not receive a separate page or research lane.
@@ -565,10 +559,8 @@ visual             -> validated output -> source metadata
 
 ### Current execution order
 
-1. Add stable chart anchors and only the share/download actions that improve
-   usefulness.
-2. Complete metadata, canonical coverage, and social-preview copy and images.
-3. Run the final copy, link, numerical, responsive, accessibility, performance,
+1. Complete metadata, canonical coverage, and social-preview copy and images.
+2. Run the final copy, link, numerical, responsive, accessibility, performance,
    and publication review.
 
 ### Gate A — Preserve and map the evidence
@@ -744,7 +736,7 @@ experiments in their own authoritative artifacts.
   feature stories and all four Frontier Four profiles are now built and reviewed
   locally. Remaining public content is two required standalone findings, one
   provisional finding decision, and the complete Methods and evidence surface;
-  chart sharing, metadata, final validation, and publication approval follow.
+  metadata, final validation, and publication approval follow.
   The latest fifth-story changes remain uncommitted pending Lance's final visual
   spot-check. No push, deployment, publication, model calls, or locked-Dilemmas
   changes occurred.

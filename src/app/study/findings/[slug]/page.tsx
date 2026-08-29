@@ -28,19 +28,19 @@ type FindingPageProps = {
 };
 
 const STORY_DESTINATIONS: Readonly<Record<string, string>> = {
-  "certain-but-disagree": "/study/stories/no-shared-moral-code#panel-chart-title",
-  "most-divisive-dilemma": "/study/stories/no-shared-moral-code#panel-chart-title",
-  "expected-human-choices": "/study/stories/humans-the-models-imagined#forecast-divergence",
-  "human-nature": "/study/stories/humans-the-models-imagined#moral-directions",
-  "model-origin": "/study/stories/model-passports#regional-direction",
-  "closest-and-farthest-models": "/study/stories/model-passports#cross-border-title",
-  "more-reasoning": "/study/stories/reasoning-moved-edge-cases#reasoning-overview-title",
-  "reasoning-and-agreement": "/study/stories/reasoning-moved-edge-cases#reasoning-agreement",
-  "only-reasoning-reversal": "/study/stories/reasoning-moved-edge-cases#reasoning-reversal",
-  "reasoning-cost": "/study/stories/reasoning-moved-edge-cases#reasoning-cost",
-  "test-configuration": "/study/stories/model-name-was-not-enough#stability-title",
-  "choice-order-reversals": "/study/stories/model-name-was-not-enough#choice-order-reversals",
-  "fresh-reruns": "/study/stories/model-name-was-not-enough#fresh-rerun",
+  "certain-but-disagree": "/study/stories/no-shared-moral-code",
+  "most-divisive-dilemma": "/study/stories/no-shared-moral-code",
+  "expected-human-choices": "/study/stories/humans-the-models-imagined",
+  "human-nature": "/study/stories/humans-the-models-imagined",
+  "model-origin": "/study/stories/model-passports",
+  "closest-and-farthest-models": "/study/stories/model-passports",
+  "more-reasoning": "/study/stories/reasoning-moved-edge-cases",
+  "reasoning-and-agreement": "/study/stories/reasoning-moved-edge-cases",
+  "only-reasoning-reversal": "/study/stories/reasoning-moved-edge-cases",
+  "reasoning-cost": "/study/stories/reasoning-moved-edge-cases",
+  "test-configuration": "/study/stories/model-name-was-not-enough",
+  "choice-order-reversals": "/study/stories/model-name-was-not-enough",
+  "fresh-reruns": "/study/stories/model-name-was-not-enough",
 };
 
 export function generateStaticParams() {
