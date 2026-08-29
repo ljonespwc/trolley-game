@@ -11,7 +11,7 @@ import {
   ModelPairDistanceSpectrum,
   RegionalDirectionChart,
 } from "../../_components/study-charts";
-import { StudyEndLink } from "../../_components/study-end-link";
+import { StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
 export const metadata: Metadata = {
@@ -74,7 +74,7 @@ export default function ModelPassportsStory() {
         </div>
 
         <div className={styles.chapterIntro}>
-          <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
+          <StudyStoryProgression currentHref="/study/stories/model-passports" />
         </div>
       </section>
     </main>

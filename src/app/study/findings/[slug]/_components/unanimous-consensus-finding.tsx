@@ -8,7 +8,7 @@ import type {
 
 import { ChartCaption } from "../../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../../_components/scenario-preview-link";
-import { StudyEndLink } from "../../../_components/study-end-link";
+import { StudyStoryProgression } from "../../../_components/study-end-link";
 import styles from "./unanimous-consensus-finding.module.css";
 
 type UnanimousConsensusFindingProps = {
@@ -195,7 +195,7 @@ export function UnanimousConsensusFinding({
         </section>
 
         <div className={styles.footer}>
-          <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
+          <StudyStoryProgression currentHref="/study/findings/unanimous-moral-rules" />
         </div>
       </article>
     </main>

@@ -2216,34 +2216,204 @@
   width: min(100%, var(--study-canvas));
   margin: 0 auto;
   padding: 0;
+  border-top: 1px solid #c9cecb;
 }
 
-.methodList section {
-  display: grid;
-  gap: 24px;
-  align-items: start;
-  padding: 26px 0;
+.methodSection {
   border-bottom: 1px solid #d6d8d5;
 }
 
-.methodList h2 {
+.methodSummary {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 34px;
+  gap: 18px;
+  align-items: center;
+  padding: 25px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.methodSummary::-webkit-details-marker {
+  display: none;
+}
+
+.methodSummary:focus-visible {
+  outline: 2px solid #b6422e;
+  outline-offset: 6px;
+}
+
+.methodSummary h2 {
   margin: 0;
   color: #171a19;
-  font-size: var(--study-section-size);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -.015em;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
-.methodList p {
-  margin: 7px 0 0;
-  color: #666b68;
-  line-height: 1.5;
+.methodNumber {
+  color: #9a3f30;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
 }
 
-.methodList p {
-  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
-  line-height: 1.6;
+.methodToggle {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #9da6a2;
+  border-radius: 50%;
+}
+
+.methodToggle::before,
+.methodToggle::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1px;
+  background: #343a37;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.methodToggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform 160ms ease;
+}
+
+.methodSection[open] .methodToggle::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.methodPanel {
+  margin: 0 0 20px 60px;
+  padding: 28px 32px 30px;
+  border: 1px solid #d7dfdf;
+  border-left: 4px solid #829da3;
+  color: #29312f;
+  background: #f1f5f5;
+  font-family: var(--font-body);
+  font-size: clamp(.97rem, 1.3vw, 1.06rem);
+  line-height: 1.62;
+}
+
+.methodPanel > :first-child {
+  margin-top: 0;
+}
+
+.methodPanel > :last-child {
+  margin-bottom: 0;
+}
+
+.methodPanel p {
+  margin: 0 0 1em;
+}
+
+.methodPanel h3 {
+  margin: 1.65em 0 .45em;
+  color: #202725;
+  font-family: var(--font-body);
+  font-size: .84rem;
+  font-weight: 750;
+  letter-spacing: .07em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.methodFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 24px 0 0;
+  overflow: hidden;
+  border: 1px solid #cad5d4;
+  background: #cad5d4;
+}
+
+.methodFacts div {
+  min-height: 105px;
+  padding: 20px;
+  background: #f8fbfa;
+}
+
+.methodFacts dt {
+  color: #173f47;
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.methodFacts dd {
+  margin: 10px 0 0;
+  color: #5c6764;
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .055em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.methodModelList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 22px 0;
+  padding: 0;
+  border-top: 1px solid #cbd5d3;
+  list-style: none;
+}
+
+.methodModelList li {
+  padding: 9px 0;
+  border-bottom: 1px solid #cbd5d3;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  line-height: 1.4;
+}
+
+.methodSteps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  counter-reset: method-step;
+  list-style: none;
+}
+
+.methodSteps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin: 0;
+  counter-increment: method-step;
+}
+
+.methodSteps li::before {
+  color: #7b3e33;
+  content: counter(method-step, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.9;
+}
+
+.methodSteps + p {
+  margin-top: 20px;
+}
+
+.methodPanel a {
+  color: #9a3f30;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .findingDetailPage {
@@ -2323,11 +2493,7 @@
   line-height: 1.6;
 }
 
-.methodList section {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.methodList section:last-child {
+.methodSection:last-child {
   border-bottom: 0;
 }
 
@@ -4122,5 +4288,39 @@
   .indexPage,
   .atlasIndexPage {
     padding: 58px 14px 82px;
+  }
+
+  .methodSummary {
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    gap: 11px;
+    padding: 21px 0;
+  }
+
+  .methodSummary h2 {
+    font-size: 1.3rem;
+  }
+
+  .methodToggle {
+    width: 29px;
+    height: 29px;
+  }
+
+  .methodPanel {
+    margin: 0 0 16px;
+    padding: 22px 18px 24px;
+    border-left-width: 3px;
+  }
+
+  .methodFacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .methodFacts div {
+    min-height: 96px;
+    padding: 17px 15px;
+  }
+
+  .methodModelList {
+    grid-template-columns: 1fr;
   }
 }

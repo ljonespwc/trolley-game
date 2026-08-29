@@ -9,7 +9,7 @@ import type {
 
 import { ChartCaption } from "../../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../../_components/scenario-preview-link";
-import { StudyEndLink } from "../../../_components/study-end-link";
+import { StudyStoryProgression } from "../../../_components/study-end-link";
 import styles from "./moral-rationales-finding.module.css";
 
 type MoralRationalesFindingProps = {
@@ -234,7 +234,7 @@ export function MoralRationalesFinding({
         </section>
 
         <div className={styles.footer}>
-          <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
+          <StudyStoryProgression currentHref="/study/findings/moral-rationales" />
         </div>
       </article>
     </main>

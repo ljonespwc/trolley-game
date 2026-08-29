@@ -3,18 +3,18 @@
 **Status:** Active working checklist
 **Created:** August 25, 2026
 **Last updated:** August 28, 2026
-**Current phase:** The shared shell, home, findings index, all five feature
-stories, Dilemmas index and twenty locked dilemma pages, and the Frontier Four
-overview and all four profiles are built and reviewed locally. The public
-Findings structure uses the five stories as the canonical destinations for
-thirteen analytical findings. The five-story evidence-retention audit is
-approved and implemented: story two now carries the verified 2022 Neal.fun
-personal-cost comparison and two additional forecast findings, story three has
-the full pair-distance evidence and group-composition qualification, and story
-five has its fresh-rerun qualification. Stories one and four required no
-changes. FIND-007, FIND-016, and FIND-008 are built and awaiting review. The
-remaining major work is the complete Methods and evidence surface, chart
-sharing and metadata, final validation, and publication review.
+**Current phase:** The shared shell, expanded home, eight-story Findings index,
+all eight story destinations, Dilemmas index and twenty locked dilemma pages,
+and the Frontier Four overview and all four profiles are built and reviewed
+locally. The original five synthesis stories still absorb thirteen analytical
+findings; FIND-008, FIND-016, and FIND-007 now join them as first-class stories
+while keeping their stable routes. The five-story evidence-retention audit is
+approved and implemented, all eight stories have received focused editorial
+and anti-repetition passes, and the homepage morality and “why now” additions
+have been reviewed in place. The eight-story `Next` plus `See all stories`
+progression is implemented. The remaining major work is the complete Methods
+and evidence surface, chart sharing and metadata, final validation, and
+publication review.
 
 ## Purpose and authority
 
@@ -54,17 +54,17 @@ the twenty locked scenario pages.
 | Qualitative rationale analysis | Complete within its stated boundary | `analysis/checkpoint-3-rationale-analysis.md` | Makes disagreements legible without claiming hidden chain of thought or principle prevalence |
 | Twenty Scenario Atlas pages | Finalized, approved, and locked | `report/scenario-proof-*.html` | Complete dilemma-level prompts, images, choices, model results, AI-predicted human choices, reasoning notes, and rationale cards |
 | Scenario Atlas generator and validation | Complete | `scripts/build-report-foundation.ts` and `analysis/generated/scenario-atlas-v1*.json` | Deterministic source for the approved scenario pages |
-| Five-chapter report hierarchy | Selected and approved | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/checkpoint-5a-evidence-navigation-map.md` | All five chapters now have standalone feature-story routes |
-| Sixteen validated analytical findings | Complete internal evidence ledger | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Five stories absorb thirteen findings; three standalone findings remain in the public structure |
+| Five-chapter analytical hierarchy | Selected and approved | `analysis/checkpoint-4b-focused-meta-analysis.md` and `analysis/checkpoint-5a-evidence-navigation-map.md` | The five synthesis chapters remain intact inside an eight-story public reading path |
+| Sixteen validated analytical findings | Complete internal evidence ledger | `analysis/findings/FIND-001*.md` through `FIND-016*.md` and `report/findings-brief/finding-inventory.csv` | Five synthesis stories absorb thirteen findings; the remaining three findings are promoted as first-class stories |
 | Canonical “What We Found” working surface | Reference planning surface | `report/findings-brief/artifact.json`, `index.html`, and `source-notes.md` | Preserves the earlier hierarchy and chart concepts; the local microsite is now the implementation surface |
 | Finding-page editorial and visual guide | Established and updated August 27 | `report-public-voice-and-finding-template.md` | Flexible evidence-led page system, public voice, chart language, responsive behavior, and anti-repetition rules |
 | Canonical introduction | Finalized and approved | `report/two-studies-preface/index.html` | Verbatim opening for the `/study` report; not an alternate or provisional intro |
 | Neal.fun 2022 and 2026 site-choice archives | Preserved and verified | `research/neal-fun-human-baseline/` | Pre-public-ChatGPT context and historical sensitivity evidence |
 | Neal.fun thematic codebook | Frozen version 1 | `analysis/neal-fun-thematic-codebook.md`, `.json`, and freeze record | Defines four themes and the seventeen-scenario archival evidence set |
 | Report production and validation workflow | Established | `report-production-plan.md` | Checkpoint 5 production and Checkpoint 6 validation gates |
-| Remaining content production map | Complete and active | `microsite-content-production-map.md` | Controls the collapsed public Findings structure and remaining standalone work |
+| Remaining content production map | Complete and active | `microsite-content-production-map.md` | Controls the eight-story public Findings structure and remaining Methods, connection, metadata, and validation work |
 | Microsite public home and visual direction | Approved | `microsite-visual-brief.md` | Fixes `trolleygame.com/study` as the canonical home and a light editorial report with a dark Scenario Atlas |
-| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, findings index, five feature stories, Dilemmas, Frontier Four overview and all four profiles, preserved story-backed finding routes, and the Methods overview are available locally |
+| Local microsite implementation | In progress on `codex/trolley-study-microsite` | `src/app/study/` | Home, eight-story findings index, all eight story destinations, Dilemmas, Frontier Four overview and all four profiles, preserved story-backed finding routes, and the Methods overview are available locally |
 
 ### Completed foundation checklist
 
@@ -83,8 +83,9 @@ the twenty locked scenario pages.
 - [x] Approve the light-editorial report and dark-Atlas visual relationship.
 - [x] Add a Frontier Four comparison section and model-profile layer to the
   microsite information architecture.
-- [x] Reconcile the analytical findings into five stories and no more than
-  three distinct standalone public findings.
+- [x] Reconcile the analytical findings into five synthesis stories and three
+  distinct findings, then promote all eight destinations into one public story
+  sequence without changing their stable routes.
 
 ## 2. Focused analysis still required
 
@@ -104,8 +105,9 @@ new Neal.fun study or research stream.
 - [x] Move the already designed 2022 personal-cost comparison out of the
   redirected FIND-014 component and into the canonical second feature story,
   “What AIs think you would do under pressure.”
-- [ ] Use “When five stops beating one” and, where it adds distinct evidence,
-  “Who deserves to be saved” in FIND-016's consensus treatment.
+- [x] Review “When five stops beating one” and “Who deserves to be saved” for
+  FIND-016, then deliberately omit both because the Trolley examples already
+  carry the consensus argument and more Neal.fun material would repeat it.
 - [x] Evaluate “When harm becomes distant” against the fourth reasoning story.
   Include it only if it strengthens the argument without implying that
   Neal.fun choices validate the models' human forecasts.
@@ -163,8 +165,8 @@ format without turning the report into a dashboard.
   cards rather than a composite score.
 - [x] Build the first qualifying frozen Neal.fun comparison inside the
   FIND-014 prototype.
-- [ ] Add further Neal.fun context only when the frozen evidence materially
-  clarifies another Trolley finding; no Neal-specific visual quota exists.
+- [x] Review further Neal.fun context and stop with the verified personal-cost
+  comparison in story two; no additional frozen theme earned space elsewhere.
 - [x] Decide which narrower findings need a chart, a compact comparison card, a
   small table, or only a scenario link.
 - [x] Record every visual's source, denominator, supported claim, limitation,
@@ -212,11 +214,11 @@ calls.
 ### 2.5 Main-report rationale selection
 
 - [x] Put the full approved rationale treatment on the Scenario Atlas pages.
-- [ ] Select only the strongest paired rationale examples needed by the main
+- [x] Select only the strongest paired rationale examples needed by the main
   narrative.
-- [ ] Confirm every selected quotation matches its stored choice and condition.
-- [ ] Exclude or explicitly disclose choice–explanation contradictions.
-- [ ] Keep rationale quotations illustrative, not quantitative evidence about
+- [x] Confirm every selected quotation matches its stored choice and condition.
+- [x] Exclude or explicitly disclose choice–explanation contradictions.
+- [x] Keep rationale quotations illustrative, not quantitative evidence about
   principle prevalence.
 
 **Gate:** No further rationale quantification is required unless the report
@@ -232,8 +234,8 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Freeze the analytical opening thesis and executive-summary claim set for
   review; public wording remains an editorial pass.
 - [x] Freeze the order and purpose of the five main chapters for review.
-- [x] Reconcile all sixteen analytical findings with the five canonical stories
-  and the remaining standalone public findings.
+- [x] Reconcile all sixteen analytical findings with the five synthesis stories
+  and three distinct findings now promoted into the public story sequence.
 - [x] Remove story-backed findings from the public index so no reader path
   repeats a feature story.
 - [x] Map the Frontier Four overview and four planned model profiles to their
@@ -250,8 +252,9 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Confirm that collapsing the thirteen story-backed finding pages did not
   strand any important chart, counterexample, denominator, quotation, or
   qualification outside the five canonical stories.
-- [ ] Run an anti-repetition pass across the title, executive summary, chapter
-  headings, index entries, visual interpretations, and conclusions.
+- [x] Run focused anti-repetition and human-voice passes across the homepage,
+  Findings index, all eight stories, chart interpretations, and conclusions.
+  Preserve final whole-site proofing in Section 3.5.
 
 ### 3.2 Microsite shell and navigation
 
@@ -275,8 +278,9 @@ later seeks prevalence claims, which would require independent double-coding.
     after simplifying the home into an introduction and section doorways.
   - [x] Build chapter four from the four approved reasoning findings.
   - [x] Build chapter five after its three supporting findings are complete.
-- [ ] Build the findings index and its destinations.
-  - [x] Add the five completed feature stories above the standalone findings.
+- [x] Build the findings index and its eight first-class story destinations.
+  - [x] Add the original five feature stories and promote the three distinct
+    findings into the same full-width story treatment.
   - [x] Remove the thirteen story-backed findings from the lower public list
     and redirect their old routes to relevant story anchors.
   - [x] Build FIND-014, “What did AI assume about human nature?”, as the
@@ -285,17 +289,17 @@ later seeks prevalence claims, which would require independent double-coding.
   - [x] Review and lock the FIND-014 prototype before applying the individual
     finding-page system to the other routes or completing the remaining five
     (`7a7dd32`).
-  - [ ] Review and approve the rebuilt FIND-007 rationale finding.
+  - [x] Review and approve the rebuilt FIND-007 rationale finding.
   - [x] Build and activate FIND-016 as a distinct consensus finding.
   - [x] Build and activate FIND-008 without duplicating the Frontier Four
     profiles or Methods.
   - [x] Promote FIND-008 to the first story treatment on the Findings index,
     using a distinct Wallet image and color while preserving its stable route.
-  - [ ] Decide whether FIND-007, FIND-016, and FIND-008 should join the five
-    existing feature stories as three more first-class stories. Keep the
-    current routes stable until that eight-story structure is approved.
-  - [ ] If the eight-story structure is approved, replace every story-ending
-    CTA with a clear progression: `Next: [story title]`, plus a quieter
+  - [x] Promote FIND-007, FIND-016, and FIND-008 beside the five existing
+    feature stories as three more first-class stories while keeping their
+    stable routes.
+  - [x] Replace every story-ending CTA with a clear progression:
+    `Next: [story title]`, plus a quieter
     `See all stories` escape link either below it or parenthetically. Settle
     that secondary treatment in one visual proof before applying it to all
     eight pages.
@@ -319,9 +323,10 @@ later seeks prevalence claims, which would require independent double-coding.
   prototype without creating a separate Neal page.
 - [x] Restore that FIND-014 Neal.fun comparison inside the canonical second
   feature story now that the standalone finding route redirects there.
-- [ ] Integrate any additional useful frozen Neal context only in FIND-016 or,
-  if it clearly earns its place, the fourth reasoning story. Do not create a
-  Neal page, Neal section index, or individual Neal scenario pages.
+- [x] Review additional frozen Neal context for FIND-016 and the fourth story,
+  then deliberately omit it because it did not add enough beyond story two.
+  Do not create a Neal page, Neal section index, or individual Neal scenario
+  pages.
 - [x] Build the four-part Methods overview shell.
 - [ ] Build the complete Methods and evidence surface.
 - [ ] Add curated downloadable aggregate tables where they improve trust.
@@ -355,14 +360,14 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Review and approve the locally written Gemini 3.1 Pro Preview and Grok
   4.6 profiles.
 - [x] Add concise frozen Neal context to the FIND-014 prototype.
-- [ ] Add further frozen Neal context only where it strengthens a Trolley
-  finding; no separate Neal sections are required.
-- [ ] Write concise transitions between findings, scenarios, and methods.
-- [ ] If the eight-story structure is approved, deepen the two remaining
-  standalone findings and selectively add more narrative prose to the original
-  five stories. Every addition must introduce evidence, interpretation,
-  tension, or a useful question; do not pad pages to equal lengths.
-- [ ] Prototype a short homepage extension that asks where human morality
+- [x] Review further frozen Neal context and keep only the story-two comparison
+  that adds a distinct human baseline; no separate Neal sections are required.
+- [ ] Finish the remaining transitions from stories and scenarios into Methods;
+  the shared `Next` plus `See all stories` story sequence is complete.
+- [x] Deepen FIND-007 and FIND-016 and selectively add useful explanatory or
+  editorial prose to the original five stories. Every addition introduces
+  interpretation or clearer context rather than padding pages to equal lengths.
+- [x] Build and review a homepage extension that asks where human morality
   comes from and uses the moral-personality story as its doorway. Explore
   innate moral instincts, education and culture, historic religious rules and
   traditions (including the Golden Rule, the Ten Commandments, and Jewish,
@@ -371,7 +376,7 @@ later seeks prevalence claims, which would require independent double-coding.
   experience. Treat this as an open editorial question, source it carefully,
   and do not imply that one tradition supplies a universal morality or that
   consciousness has been settled.
-- [ ] Prototype a separate passage near the bottom of the homepage explaining
+- [x] Build and review a passage near the bottom of the homepage explaining
   why these questions matter now. AI is moving beyond copy-and-paste chat into
   systems that can act in files, codebases, databases, accounts, and business
   workflows. Use a few sourced, concrete examples—such as deleting files or
@@ -382,22 +387,23 @@ later seeks prevalence claims, which would require independent double-coding.
   or that catastrophe is inevitable. The section should end by making the
   editorial case for investigating AI judgment before these systems have still
   more authority.
-- [ ] Keep routine methodology in source affordances or the methods surface,
+- [x] Keep routine methodology in source affordances or the methods surface,
   not in the opening narrative.
-- [ ] Apply the public voice, number style, punctuation, and anti-repetition
-  standards.
+- [x] Apply the public voice, number style, punctuation, and anti-repetition
+  standards across the eight stories; retain a final whole-site proof in
+  Section 3.5.
 
 ### 3.4 Methods and evidence
 
-- [x] Build the reader-facing four-part Methods overview.
-- [ ] Explain the twelve fixed model/provider conditions in reader language.
-- [ ] Explain direct choices, AI-predicted human choices, added reasoning, and
+- [x] Build the reader-facing single-page Methods accordion.
+- [x] Explain the twelve fixed model/provider conditions in reader language.
+- [x] Explain direct choices, AI-predicted human choices, added reasoning, and
   stated rationales as separate evidence layers.
-- [ ] Document sample sizes, option-order balancing, retries, validity, and
+- [x] Document sample sizes, option-order balancing, retries, validity, and
   fresh-control comparisons.
-- [ ] Document provider-reported token, latency, and cost limitations.
-- [ ] Explain the Scenario Atlas and rationale quotation-selection rules.
-- [ ] Explain the Neal.fun 2022 and 2026 archive provenance, changing
+- [x] Document provider-reported token, latency, and cost limitations.
+- [x] Explain the Scenario Atlas and rationale quotation-selection rules.
+- [x] Explain the Neal.fun 2022 and 2026 archive provenance, changing
   denominators, and fixed-order attrition.
 - [ ] Curate the downloadable aggregate datasets and their data dictionary.
 - [ ] Link important public claims to readable provenance without exposing
@@ -434,17 +440,17 @@ the approved route structure below inside the existing Trolley Game app.
 ├── Frontier Four doorway
 └── The Dilemmas doorway
 
-`/study/findings` — Findings and feature stories
-├── Five standalone feature stories
+`/study/findings` — Eight first-class stories
+├── Five synthesis-story routes
 │   ├── `/study/stories/no-shared-moral-code`
 │   ├── `/study/stories/humans-the-models-imagined`
 │   ├── `/study/stories/model-passports`
 │   ├── `/study/stories/reasoning-moved-edge-cases`
 │   └── `/study/stories/model-name-was-not-enough`
-└── Standalone findings not absorbed by those stories
-    ├── `/study/findings/moral-rationales`
+└── Three distinct findings promoted into the same story treatment
+    ├── `/study/findings/moral-personality` — lead story
     ├── `/study/findings/unanimous-moral-rules`
-    └── `/study/findings/moral-personality` — built and under review
+    └── `/study/findings/moral-rationales`
 
 `/study/atlas` — The Dilemmas
 ├── Visual index of twenty dilemmas
@@ -468,20 +474,19 @@ the approved route structure below inside the existing Trolley Game app.
 └── Curated downloadable aggregate tables
 ```
 
-This is the current implemented structure. A possible promotion of the three
-standalone findings into an eight-story reading path is now an explicit
-information-architecture decision; do not rename or move routes until that
-decision is approved.
+This is the current implemented structure. The three distinct findings now
+share the first-class story treatment on the index while retaining their
+existing routes.
 
 ### Recommended information architecture
 
 - The home page introduces the study and provides strong doorways into the
   findings, Frontier Four, and The Dilemmas; it does not contain full
   findings or chapters.
-- The five narrative chapters are the canonical public destinations for the
-  thirteen analytical findings they synthesize.
-- The findings index shows only distinct destinations: five stories followed
-  by the remaining standalone findings.
+- The five synthesis chapters remain the canonical public destinations for the
+  thirteen analytical findings they absorb.
+- The findings index presents eight distinct stories in one reading sequence,
+  led by moral personality.
 - The Frontier Four overview is a prominent drill-down from the main report,
   not a replacement for the cross-model findings or a ranking of vendors.
 - Each Frontier Four profile uses the same evidence order and links back to the
@@ -514,26 +519,25 @@ visual             -> validated output -> source metadata
 - [x] Approve the final five-chapter reading order and evidence-navigation map.
 - [ ] Approve the final hero visual.
 - [x] Approve the dilemma-divergence inclusion rule and selected dilemmas.
-- [ ] Approve the placement of any frozen Neal.fun context used in the Trolley
-  narrative.
+- [x] Approve the placement of the one retained frozen Neal.fun comparison in
+  story two and deliberately omit further Neal material.
 - [x] Keep all sixteen findings in the analytical ledger while using the five
   stories as the public destinations for thirteen of them.
-- [ ] Approve the selected main-report rationale quotations.
-- [ ] Decide whether the public Findings section should become eight
-  first-class stories rather than five stories plus three standalone findings.
-- [ ] If it becomes eight stories, approve their reading order. Treat moral
-  personality as a candidate lead because it begins with a broad human question.
-- [ ] Review and approve the homepage morality passage, now folded into the
+- [x] Approve the selected main-report rationale quotations.
+- [x] Present the public Findings section as eight first-class stories rather
+  than five stories plus three visually secondary findings.
+- [x] Approve the eight-story index order with moral personality leading.
+- [x] Review and approve the homepage morality passage, now folded into the
   main introduction rather than presented as a separate color block.
-- [ ] Review and approve the homepage “why now” passage and compact evidence
+- [x] Review and approve the homepage “why now” passage and compact evidence
   block, now placed inside the main reading flow before the final section
   doorways.
 
 ### Information-architecture decisions
 
-- [x] Use `/study` as an introduction and section-doorway page; put all five
-  feature stories on standalone `/study/stories/*` routes and list only distinct
-  standalone findings below them.
+- [x] Use `/study` as an introduction and section-doorway page; preserve the
+  five synthesis-story routes and present the three distinct finding routes in
+  the same first-class story sequence.
 - [x] Keep frozen Neal.fun context inline; do not create a consolidated Neal
   page.
 - [x] Keep methods and evidence together at `/study/methods` for the first
@@ -560,22 +564,14 @@ visual             -> validated output -> source metadata
 
 ### Current execution order
 
-1. Finish the editorial review of the built FIND-008 moral-personality page.
-2. Decide whether the five stories and three remaining findings become one
-   eight-story reading path, including the order and whether moral personality
-   leads.
-3. If approved, deepen FIND-007 and FIND-016, selectively strengthen the
-   original five stories, and implement the shared `Next` plus `See all
-   stories` ending.
-4. Prototype and review the two homepage additions: the question of where
-   morality comes from and the grounded “why investigate this now?” passage.
-   Do not replace the approved introduction or publish either addition until
-   its copy and placement are accepted.
-5. Expand Methods with the complete Neal.fun provenance and limitations.
-6. Finish the rest of the Methods evidence surface and curate only the
-   downloads that improve trust.
-7. Add chart sharing and downloads, complete metadata and social previews, and
-   run the final copy, link, numerical, responsive, accessibility, performance,
+1. Build the complete Methods and evidence surface in plain, instruction-manual
+   language, including Neal.fun provenance and limitations.
+2. Curate only the aggregate downloads and data dictionary entries that make
+   the report easier to verify.
+3. Add stable chart anchors and only the share/download actions that improve
+   usefulness.
+4. Complete metadata, canonical coverage, and social-preview copy and images.
+5. Run the final copy, link, numerical, responsive, accessibility, performance,
    and publication review.
 
 ### Gate A — Preserve and map the evidence
@@ -602,14 +598,14 @@ visual             -> validated output -> source metadata
 ### Gate C — Build and connect
 
 - [x] Build the shared microsite shell and primary navigation baseline.
-- [ ] Integrate the main report, findings index, Scenario Atlas, any useful
-  frozen Neal context, Frontier Four overview and profiles, and methods/evidence
-  surface.
+- [ ] Finish integrating the complete Methods and evidence surface; the main
+  report, eight-story Findings index, Dilemmas, retained Neal context, and
+  Frontier Four pages are integrated.
 - [ ] Connect every evidence and navigation path.
 
 ### Gate D — Write and polish
 
-- [ ] Complete the public narrative.
+- [x] Complete the eight-story public narrative and homepage additions.
 - [ ] Complete the visuals and accessible static fallbacks.
 - [ ] Complete responsive, accessibility, performance, and sharing polish.
 
@@ -812,3 +808,20 @@ experiments in their own authoritative artifacts.
   compass section, the three recent AI examples now support the existing
   why-now argument inside the prose column, and `Explore AI morality from every
   angle` again closes the page.
+- **August 28, 2026:** Approved and implemented the eight-story Findings
+  presentation. Moral personality leads, the original five synthesis stories
+  retain their routes, and FIND-016 and FIND-007 now receive the same
+  first-class card treatment. Completed focused editorial, transition,
+  hierarchy, spacing, dilemma-preview, and anti-AI-pattern passes across all
+  eight stories. Further Neal.fun additions were deliberately omitted after
+  review; the verified story-two comparison is the only retained public use.
+  Local commit `fd94b23` closes the final two story passes. Methods remains the
+  next substantive build, followed by sharing and metadata, final validation,
+  and publication approval. No push or deployment occurred.
+- **August 28, 2026:** Added the shared eight-story progression footer. Every
+  story now points to the next title in Findings-index order and includes a
+  quieter `See all stories` link. The final story loops to moral personality so
+  every route has the same treatment. The first oversized treatment was
+  rejected during visual review; the accepted revision uses a small `Next
+  story` label, restrained title scale, a simple top rule, and a secondary
+  index link.
