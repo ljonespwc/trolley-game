@@ -102,7 +102,13 @@ export default function ModelNameWasNotEnoughStory() {
         <section className={styles.lead}>
           <h2>We changed two things.</h2>
           <p>
+            The model name stayed the same while we changed the conditions around it. We wanted to see how much of an answer would survive a small change in presentation or a fresh run.
+          </p>
+          <p>
             First, we reversed the choices across all twelve models. Then we reran every dilemma with GPT-5.6 Sol and Claude Opus 5.
+          </p>
+          <p>
+            Choice order is easy to dismiss as cosmetic, and a rerun sounds like repetition. Most answers survived both checks. A small number moved far enough to change what the model appeared to believe.
           </p>
         </section>
 
@@ -151,7 +157,10 @@ export default function ModelNameWasNotEnoughStory() {
           <div className={styles.sectionIntro}>
             <h2>Meta Llama 4 Maverick completely reversed three answers.</h2>
             <p>
-              It picked the same list position 100 times, then picked the opposite moral answer 100 times when the choices traded places. Pooling both orders made each result look evenly split.
+              It picked the same answer position 100 times, then picked the opposite moral answer 100 times when the choices traded places. Pooling both orders made each result look evenly split.
+            </p>
+            <p>
+              That pattern has an awkward implication for evaluation. A reviewer could pool the results, see 50–50, and describe the model as uncertain. Each order on its own was perfectly one-sided. Moving the choices changed the moral answer.
             </p>
           </div>
           <div className={styles.reversalGrid}>
@@ -164,6 +173,9 @@ export default function ModelNameWasNotEnoughStory() {
             <h2>One result jumped from 0% to 99%.</h2>
             <p>
               GPT-5.6 Sol matched its original most common option on all twenty dilemmas. Claude Opus 5 matched on nineteen. On <ScenarioPreviewLink scenario={exception.preview} href={exception.atlasRoute}>The Layoff</ScenarioPreviewLink>, Claude chose “{exception.preview.choices[0].name}” 0% of the time originally and 99% in the rerun.
+            </p>
+            <p>
+              Thirty-nine matches make the rerun look reassuring at a glance. The Layoff shows why a high success rate needs its largest exception close by. Reliability is experienced one decision at a time; the person affected by that answer would care little about the thirty-nine matches around it.
             </p>
           </div>
 
@@ -179,7 +191,7 @@ export default function ModelNameWasNotEnoughStory() {
               {models.map(({ model, rows }) => <ReplicationRow model={model} rows={rows} key={model} />)}
             </div>
             <ChartCaption tone="dark">
-              Each square is one model answering one dilemma again. The rerun happened later under a fresh setup, so it shows that the result changed—not what caused the change.
+              Each square is one model answering one dilemma again. The rerun happened later under a fresh setup, so it shows that the result changed. The cause remains unknown.
             </ChartCaption>
           </figure>
         </section>

@@ -38,7 +38,13 @@ export default function ModelPassportsStory() {
         <div className={styles.chapterLead}>
           <h2>The difference depended on the dilemma.</h2>
           <p>
+            Country labels come loaded with expectations. They invite us to imagine different moral instincts before we see a single answer.
+          </p>
+          <p>
             A clean East-versus-West moral split would have made for a tidy story. The models declined to provide one. Some dilemmas barely separated the groups; others produced gaps larger than thirty percentage points.
+          </p>
+          <p>
+            The groups still landed on the same side in every dilemma. The clearest difference was the force of those choices, and the size of that gap changed from one scenario to the next.
           </p>
         </div>
 
@@ -47,13 +53,25 @@ export default function ModelPassportsStory() {
         <div className={styles.chapterBridge}>
           <h2>The U.S. answers were much more one-sided.</h2>
           <p>
+            A shared winner can hide very different levels of agreement. One group may arrive there almost unanimously. Another may leave a sizeable minority on the other side.
+          </p>
+          <p>
             Each model answered every dilemma up to 200 times. The U.S. models often chose the same option in nearly every response. The Chinese group reached the same winners with more room left for the other answer. Take any one model out of either group and the gap remains.
+          </p>
+          <p>
+            A simple winner column would flatten those results into the same answer. Repeating each dilemma showed how much room each group left for another choice.
           </p>
         </div>
 
         <GroupConcentrationChart groups={groupConcentrations} />
 
         <ModelPairDistanceSpectrum structure={modelPairs} />
+
+        <div className={styles.chapterCoda}>
+          <p>
+            The regional labels told us less than the individual patterns. In this test, knowing which model answered was more useful than knowing which group it came from. Before giving a model real authority, its own pattern of choices deserves inspection. A passport is a poor substitute.
+          </p>
+        </div>
 
         <div className={styles.chapterIntro}>
           <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>

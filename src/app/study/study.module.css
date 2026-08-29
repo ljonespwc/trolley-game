@@ -969,6 +969,17 @@
   margin-top: 78px;
 }
 
+.chapterCoda {
+  width: min(100%, 1120px);
+  margin: 48px auto 0;
+}
+
+.chapterCoda p {
+  margin: 0;
+  font-size: var(--study-body-size);
+  line-height: 1.6;
+}
+
 .chapterLead + .moralDirectionChart,
 .chapterLead + .regionalDirectionChart {
   margin-top: 46px;
@@ -3646,6 +3657,10 @@
 
   .chapterLead {
     margin-top: 58px;
+  }
+
+  .chapterCoda {
+    margin-top: 36px;
   }
 
   .forecastSimilarity {

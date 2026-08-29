@@ -354,6 +354,9 @@ export function ModelPairDistanceSpectrum({
         <p>
           Same-group pairs were only slightly more alike than pairs from different groups. Model identity mattered more than a simple regional label.
         </p>
+        <p>
+          Regional labels offer a ready-made explanation. The individual pairings made the story messier. OpenAI GPT-5.6 Sol and Tencent Hy3 were the closest match in the study. At the far end sat Claude Opus 5 and Grok 4.6, two models from the U.S. group.
+        </p>
       </header>
 
       <div className={styles.modelPairScale} aria-hidden="true">

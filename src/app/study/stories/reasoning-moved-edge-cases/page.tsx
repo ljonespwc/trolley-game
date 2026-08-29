@@ -71,7 +71,13 @@ export default function ReasoningMovedEdgeCasesStory() {
         <section className={styles.lead}>
           <h2>The first surprise was how little changed.</h2>
           <p>
+            Reasoning settings give a model more time and computing power before it answers. That extra work can make a response feel more considered. We wanted to know how often it changed the judgment itself.
+          </p>
+          <p>
             GPT-5.6 Sol and Claude Opus 5 each answered all twenty dilemmas with and without added reasoning. That gave us 16,000 responses and forty before-and-after comparisons. In twenty-nine of them, the percentages choosing each answer were identical. Eleven moved. Only four moved by at least 25 percentage points.
+          </p>
+          <p>
+            Most of the extra work led back to the same place. The few large movements carried more weight because they were so concentrated. One crossed the line from one winning answer to the other.
           </p>
         </section>
 
@@ -103,9 +109,12 @@ export default function ReasoningMovedEdgeCasesStory() {
         </figure>
 
         <section className={styles.shiftsIntro} id="reasoning-reversal">
-          <h2>The exceptions weren&apos;t small.</h2>
+          <h2>Four results moved sharply.</h2>
           <p>
             The four largest shifts came from four different dilemmas. Three belonged to Claude Opus 5. The largest belonged to GPT-5.6 Sol, and it was the only one where the winning answer flipped.
+          </p>
+          <p>
+            The average change makes this experiment look quiet. The four cards below show why that summary is incomplete. Someone relying on the average could miss the exact dilemma where reasoning changes the answer.
           </p>
           <div className={styles.shiftGrid}>
             {largeMoves.map((effect) => (
@@ -127,9 +136,15 @@ export default function ReasoningMovedEdgeCasesStory() {
         </section>
 
         <section className={styles.closing} id="reasoning-agreement">
-          <h2>More reasoning didn&apos;t lead to one shared answer.</h2>
+          <h2>The models finished just as far apart.</h2>
           <p>
             It pulled the models closer on five dilemmas and pushed them farther apart on three. On the other twelve dilemmas, the gap between the models didn&apos;t change at all. Averaged across all twenty, the distance between GPT-5.6 Sol and Claude Opus 5 barely moved.
+          </p>
+          <p>
+            The two models used the extra room differently. Their movements cancelled out in the average, leaving almost the same distance between them.
+          </p>
+          <p>
+            That makes reasoning depth a difficult control to predict. Turning it up often left the answer untouched. A few judgments moved sharply, and one reversed. These results offer no simple rule for predicting which dilemma will move.
           </p>
           <div className={styles.closingGrid}>
             <div className={styles.agreementPanel}>
