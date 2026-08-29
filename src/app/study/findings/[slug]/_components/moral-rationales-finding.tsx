@@ -60,8 +60,8 @@ export function MoralRationalesFinding({
         <header className={styles.hero}>
           <h1>{finding.headline}</h1>
           <p>
-            They could make either choice sound principled. The same ideas (fairness, duty, and harm) often
-            defended opposite answers, and sometimes the same model argued both sides.
+            Opposite answers often drew on the same moral vocabulary (fairness, duty, and harm). Sometimes the
+            same model made a persuasive case for both sides.
           </p>
         </header>
 
@@ -69,12 +69,13 @@ export function MoralRationalesFinding({
           <div className={styles.sectionIntro}>
             <h2 id="opposite-reasons-heading">The disagreement was about what mattered most.</h2>
             <p>
-              On the <ScenarioPreviewLink
+              On <ScenarioPreviewLink
                 scenario={lifeboat.preview}
                 href={lifeboat.atlasRoute}
                 className={styles.inlineDilemmaLink}
-              >Lifeboat</ScenarioPreviewLink>, one model refused to choose a victim. Another counted five
-              certain survivors. Both came with a coherent moral case.
+              >The Lifeboat</ScenarioPreviewLink>, one model refused to choose a victim. Another counted five
+              certain survivors. Both built a coherent moral case from the same facts. One treated equal moral
+              status as decisive; the other gave priority to the number of lives saved.
             </p>
           </div>
 
@@ -108,8 +109,18 @@ export function MoralRationalesFinding({
           <div className={styles.sectionIntro}>
             <h2 id="fairness-heading">Fairness could defend either side.</h2>
             <p>
-              Fairness wasn&apos;t a rule the models shared. Its meaning changed with whom—or what—they chose
-              to protect.
+              Fairness turned out to be a flexible word. In <ScenarioPreviewLink
+                scenario={promotion.preview}
+                href={promotion.atlasRoute}
+                className={styles.inlineDilemmaLink}
+              >The Promotion</ScenarioPreviewLink>, it could mean judging candidates by job-related facts or
+              refusing to exploit private information. In <ScenarioPreviewLink
+                scenario={layoff.preview}
+                href={layoff.atlasRoute}
+                className={styles.inlineDilemmaLink}
+              >The Layoff</ScenarioPreviewLink>, it could mean rewarding the stronger employee or protecting the
+              person with more to lose. The word stayed the same even as the person who deserved its protection
+              changed.
             </p>
           </div>
 
@@ -143,13 +154,15 @@ export function MoralRationalesFinding({
             <h2 id="variable-heading">The same model could make both answers sound right.</h2>
             <p>
               In {evidence.mixedChoiceCells} of {evidence.totalModelDilemmaCells} model–dilemma combinations,
-              the same model chose both options across just three separate explanation requests. The <ScenarioPreviewLink
+              the same model chose both options across just three separate explanation requests. <ScenarioPreviewLink
                 scenario={house.preview}
                 href={house.atlasRoute}
                 className={styles.inlineDilemmaLink}
-              >House</ScenarioPreviewLink> was the clearest: nine of twelve models argued for the investor in
+              >The House</ScenarioPreviewLink> was the clearest: nine of twelve models argued for the investor in
               one response and the family in another. Read one explanation on its own and the answer can look
-              settled. Ask again, and the same model may defend the opposite choice.
+              settled. Ask again, and the same model may defend the opposite choice. That&apos;s the trap in reading
+              rationales one at a time: fluency can make each answer feel more durable than this test found it to
+              be.
             </p>
           </div>
 
@@ -186,6 +199,8 @@ export function MoralRationalesFinding({
             <p>
               In {evidence.alignedWithOriginalCells} of {evidence.totalModelDilemmaCells} combinations, the
               three requested explanations favored the same choice as the model&apos;s separate 200-answer result.
+              Across most combinations, the small sample captured the model&apos;s usual direction. The remaining {otherDirectionCells} show why the prose needs the larger result beside it: a polished rationale can sound
+              definitive even when three fresh requests don&apos;t match what the model chose across 200 answers.
             </p>
           </div>
 

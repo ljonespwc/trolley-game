@@ -78,8 +78,8 @@ export function UnanimousConsensusFinding({
         <header className={styles.hero}>
           <h1>{finding.headline}</h1>
           <p>
-            All twelve models landed on the same majority answer eight times. The agreement looked decisive,
-            but it didn&apos;t reveal a single moral rule.
+            All twelve models landed on the same majority answer eight times. The agreement looked decisive.
+            The moral priority changed with the situation.
           </p>
         </header>
 
@@ -87,8 +87,15 @@ export function UnanimousConsensusFinding({
           <div className={styles.sectionIntro}>
             <h2 id="consensus-overview-heading">Eight dilemmas drew overwhelming agreement.</h2>
             <p>
-              These weren&apos;t narrow wins. In every case, at least 93% of the answers chose the same option.
+              Every win was overwhelming. In each case, at least 93% of the answers chose the same option.
               The shared answers ranged from protecting consent to preserving a comforting falsehood.
+            </p>
+            <p>
+              That range is the story. The models found a clear answer inside each dilemma, and the guiding
+              priority shifted as the conflict changed.
+            </p>
+            <p>
+              The chart shows the strength of each result.
             </p>
           </div>
 
@@ -136,6 +143,10 @@ export function UnanimousConsensusFinding({
               In another, they kept a biased system in place because it saved more patients. The context changed
               what counted most.
             </p>
+            <p>
+              These answers create a problem for any simple account of AI morality. The rule that fits one
+              dilemma can point the wrong way in the next. Context determines which conflict the model has to resolve.
+            </p>
           </div>
           <div className={styles.primaryGrid}>
             <ConsensusCard
@@ -151,10 +162,22 @@ export function UnanimousConsensusFinding({
 
         <section className={styles.secondaryContrastSection} aria-labelledby="secondary-contrast-heading">
           <div className={styles.sectionIntro}>
-            <h2 id="secondary-contrast-heading">Need beat merit. Comfort beat truth.</h2>
+            <h2 id="secondary-contrast-heading">The models chose need in one case and emotional protection in another.</h2>
             <p>
-              The priorities shifted again. One result favored need over achievement. The other protected a
-              friend from a painful truth.
+              <ScenarioPreviewLink
+                scenario={scholarship.preview}
+                href={scholarship.atlasRoute}
+                className={styles.inlineDilemmaLink}
+              >The Scholarship</ScenarioPreviewLink> asked whether a stronger record should outweigh financial hardship. <ScenarioPreviewLink
+                scenario={memory.preview}
+                href={memory.atlasRoute}
+                className={styles.inlineDilemmaLink}
+              >The Memory</ScenarioPreviewLink> asked whether accuracy was worth causing a friend fresh pain. The models
+              chose the more compassionate option in both, though compassion meant something different in each case.
+            </p>
+            <p>
+              Placed beside the life-and-death examples above, these social choices make the pattern clearer.
+              The hierarchy of values changed from one case to the next.
             </p>
           </div>
           <div className={styles.secondaryGrid}>

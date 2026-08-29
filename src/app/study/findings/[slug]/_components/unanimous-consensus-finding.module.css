@@ -44,7 +44,7 @@
 }
 
 .overviewSection {
-  padding: 34px 0 68px;
+  padding: 34px 0 12px;
 }
 
 .primaryContrastSection,
@@ -54,6 +54,10 @@
 
 .secondaryContrastSection {
   padding-bottom: 28px;
+}
+
+.primaryContrastSection {
+  padding-bottom: 12px;
 }
 
 .sectionIntro {
@@ -72,6 +76,13 @@
   color: #4e5351;
   font-size: var(--study-body-size);
   line-height: 1.6;
+}
+
+.inlineDilemmaLink {
+  color: var(--rust);
+  font-family: inherit;
+  font-weight: 700;
+  text-underline-offset: 3px;
 }
 
 .consensusChart {
@@ -297,7 +308,7 @@
   }
 
   .overviewSection {
-    padding: 24px 0 48px;
+    padding: 24px 0 10px;
   }
 
   .primaryContrastSection,
@@ -307,6 +318,10 @@
 
   .secondaryContrastSection {
     padding-bottom: 24px;
+  }
+
+  .primaryContrastSection {
+    padding-bottom: 10px;
   }
 
   .sectionIntro {
