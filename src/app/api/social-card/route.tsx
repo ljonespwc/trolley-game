@@ -84,7 +84,7 @@ export async function GET(request: Request) {
           </div>
         </div>
         {imageUrl ? (
-          <div style={{ display: "flex", height: "100%", position: "absolute", right: 0, top: 0, width: "43%" }}>
+          <div style={{ display: "flex", height: "100%", position: "absolute", right: 0, top: 0, width: study ? "36%" : "43%" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img alt="" src={imageUrl} style={{ height: "100%", objectFit: "cover", width: "100%" }} />
             <div
