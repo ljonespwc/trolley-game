@@ -4,7 +4,6 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/trolley/app-shell";
 import { STUDY_NAME } from "@/lib/site-metadata";
 
-import { StudyAuthor } from "./_components/study-author";
 import { StudyNavigation } from "./_components/study-navigation";
 import styles from "./study.module.css";
 
@@ -32,7 +31,6 @@ export default function StudyLayout({ children }: Readonly<{ children: React.Rea
           <StudyNavigation />
         </header>
         {children}
-        <StudyAuthor variant="footer" />
       </div>
       <div className={styles.studyGlobalChrome}>
         <SiteFooter />
