@@ -54,35 +54,6 @@ export async function GET(request: Request) {
             width: 18,
           }}
         />
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            padding: "62px 58px 56px 72px",
-            width: imageUrl ? "64%" : "100%",
-          }}
-        >
-          <div style={{ color: accent, display: "flex", fontSize: 24, fontWeight: 700, letterSpacing: 2.2 }}>
-            {kicker.toUpperCase()}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: title.length > 92 ? 54 : title.length > 62 ? 62 : 72,
-              fontWeight: 700,
-              letterSpacing: -2.7,
-              lineHeight: 1.03,
-              maxWidth: imageUrl ? 690 : 1040,
-            }}
-          >
-            {title}
-          </div>
-          <div style={{ alignItems: "center", display: "flex", fontSize: 22, fontWeight: 600, gap: 16 }}>
-            <span style={{ background: accent, display: "flex", height: 4, width: 74 }} />
-            trolleygame.com
-          </div>
-        </div>
         {imageUrl ? (
           <div style={{ display: "flex", height: "100%", position: "absolute", right: 0, top: 0, width: study ? "36%" : "43%" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -116,6 +87,36 @@ export async function GET(request: Request) {
             }}
           />
         )}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: "62px 58px 56px 72px",
+            position: "relative",
+            width: imageUrl ? "64%" : "100%",
+          }}
+        >
+          <div style={{ color: accent, display: "flex", fontSize: 24, fontWeight: 700, letterSpacing: 2.2 }}>
+            {kicker.toUpperCase()}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              fontSize: title.length > 92 ? 54 : title.length > 62 ? 62 : 72,
+              fontWeight: 700,
+              letterSpacing: -2.7,
+              lineHeight: 1.03,
+              maxWidth: imageUrl ? 690 : 1040,
+            }}
+          >
+            {title}
+          </div>
+          <div style={{ alignItems: "center", display: "flex", fontSize: 22, fontWeight: 600, gap: 16 }}>
+            <span style={{ background: accent, display: "flex", height: 4, width: 74 }} />
+            trolleygame.com
+          </div>
+        </div>
       </div>
     ),
     SIZE,
