@@ -45,7 +45,6 @@ const STORY_DESTINATIONS: Readonly<Record<string, string>> = {
 };
 
 const FINDING_SOCIAL_IMAGES: Readonly<Record<string, string>> = {
-  "moral-personality": "/assets/scenarios/review/ss01-wallet-1c-v1.png",
   "unanimous-moral-rules": "/assets/scenarios/review/ss04-scholarship-4c-v1.png",
   "moral-rationales": "/assets/scenarios/review/ss05-house-5a-v1.png",
 };
@@ -67,6 +66,7 @@ export async function generateMetadata({ params }: FindingPageProps): Promise<Me
     path,
     theme: "study",
     image: FINDING_SOCIAL_IMAGES[finding.slug],
+    visual: finding.slug === "moral-personality" ? "moral-profile" : undefined,
     type: "article",
   });
 }

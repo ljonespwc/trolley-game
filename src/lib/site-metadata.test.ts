@@ -35,6 +35,16 @@ describe("site metadata", () => {
     );
   });
 
+  it("encodes a purpose-built social visual", () => {
+    expect(socialCardPath({
+      title: "Eight big questions",
+      theme: "study",
+      visual: "findings-overview",
+    })).toBe(
+      "/api/social-card?title=Eight+big+questions&theme=study&visual=findings-overview",
+    );
+  });
+
   it("keeps private and stateful routes out of search", () => {
     expect(createPrivateMetadata("Your Results")).toMatchObject({
       title: "Your Results",

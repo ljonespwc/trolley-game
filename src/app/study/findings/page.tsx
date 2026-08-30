@@ -13,7 +13,7 @@ export const metadata: Metadata = createPublicMetadata({
   description: "Explore eight data stories from The Trolley Game AI Study, covering model personality, disagreement, human forecasts, reasoning, reliability, and moral rationales.",
   path: "/study/findings",
   theme: "study",
-  image: "/assets/scenarios/review/ss01-wallet-1c-v1.png",
+  visual: "findings-overview",
 });
 
 const bigStories = [
