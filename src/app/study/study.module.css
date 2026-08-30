@@ -1,3 +1,16 @@
+.studyFrame {
+  min-height: 100vh;
+  background: #061321;
+}
+
+.studyGlobalChrome {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 4%, rgb(255 106 78 / 13%), transparent 24rem),
+    radial-gradient(circle at 92% 18%, rgb(73 212 225 / 10%), transparent 26rem),
+    #061321;
+}
+
 .studyShell {
   --study-canvas: 1180px;
   --study-title-size: clamp(3rem, 6.4vw, 5.8rem);
@@ -47,8 +60,15 @@
 }
 
 .studyNav a:hover,
-.studyNav a:focus-visible {
+.studyNav a:focus-visible,
+.studyNav a[aria-current="page"] {
   color: #a43e2c;
+}
+
+.studyNav nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
 }
 
 .studyWordmark {
@@ -3690,7 +3710,20 @@
   }
 
   .studyNav nav {
-    gap: 8px 18px;
+    width: 100%;
+    padding: 0 0 5px;
+    flex-wrap: nowrap;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .studyNav nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .studyNav nav a {
+    flex: 0 0 auto;
   }
 
   .introduction {

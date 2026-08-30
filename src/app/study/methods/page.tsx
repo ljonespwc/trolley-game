@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import styles from "../study.module.css";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPublicMetadata({
   title: "Methods and Evidence",
+  socialTitle: "How the AI morality study was run.",
   description: "How twelve AI model conditions were tested across twenty moral dilemmas using direct choices, human forecasts, added reasoning, and stated explanations.",
-  alternates: { canonical: "/study/methods" },
-};
+  path: "/study/methods",
+  theme: "study",
+});
 
 const models = [
   "Anthropic Claude Opus 5",

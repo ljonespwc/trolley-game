@@ -5,6 +5,7 @@ import {
   getModelPairStructure,
   getRegionalDirectionComparisons,
 } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import {
   GroupConcentrationChart,
@@ -14,11 +15,14 @@ import {
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
-export const metadata: Metadata = {
-  title: "What separated U.S. and Chinese models.",
+export const metadata: Metadata = createPublicMetadata({
+  title: "What Separated U.S. and Chinese Models",
   description: "The U.S. and Chinese model groups chose the same side on every dilemma. The real difference was how strongly they leaned.",
-  alternates: { canonical: "/study/stories/model-passports" },
-};
+  path: "/study/stories/model-passports",
+  theme: "study",
+  image: "/assets/scenarios/review/hs02-doctor-3a-v2.png",
+  type: "article",
+});
 
 export default function ModelPassportsStory() {
   const regionalDirections = getRegionalDirectionComparisons();

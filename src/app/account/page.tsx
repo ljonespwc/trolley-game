@@ -8,8 +8,9 @@ import { PreferenceSaveNotice } from "@/components/trolley/preference-save-notic
 import styles from "@/components/trolley/trolley.module.css";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { createServiceClient, requireData } from "@/lib/supabase/service";
+import { createPrivateMetadata } from "@/lib/site-metadata";
 
-export const metadata = { title: "Account" };
+export const metadata = createPrivateMetadata("Account", "Manage your Trolley Game account and result notifications.");
 
 export default async function AccountPage({ searchParams }: {
   searchParams: Promise<{ preference?: string }>;

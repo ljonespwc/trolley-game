@@ -3,14 +3,18 @@ import Link from "next/link";
 
 import { FrontierChoiceMatrix } from "@/app/study/_components/study-charts";
 import { getFrontierFourStudy } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import styles from "../study.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPublicMetadata({
   title: "The Frontier Four",
-  description: "Compare Claude Opus 5, GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok 4.6 across The Trolley Game AI study.",
-  alternates: { canonical: "/study/models" },
-};
+  socialTitle: "Four frontier models. Four different ways of deciding.",
+  description: "Compare Claude Opus 5, GPT-5.6 Sol, Gemini 3.1 Pro Preview, and Grok 4.6 across The Trolley Game AI Study.",
+  path: "/study/models",
+  theme: "study",
+  image: "/assets/scenarios/review/hs02-doctor-3a-v2.png",
+});
 
 const modelHooks = new Map([
   ["claude-opus-5", "Claude stood alone on The Doctor and The Lifeboat, yet chose the same side every time on seventeen of twenty dilemmas."],

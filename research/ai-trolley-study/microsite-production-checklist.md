@@ -328,7 +328,7 @@ later seeks prevalence claims, which would require independent double-coding.
 - [x] Build the complete Methods and evidence surface.
 - [x] Add curated downloadable aggregate tables where they improve trust.
 - [ ] Connect all finding, scenario, methods, and next-story links.
-- [ ] Add page titles, descriptions, canonical URLs, Open Graph metadata, and
+- [x] Add page titles, descriptions, canonical URLs, Open Graph metadata, and
   social images.
 
 ### 3.3 Public narrative
@@ -416,7 +416,7 @@ later seeks prevalence claims, which would require independent double-coding.
 - [ ] Test keyboard navigation, focus visibility, headings, alt text, color
   contrast, and reduced-motion behavior.
 - [ ] Check page performance and image loading.
-- [ ] Check titles, descriptions, canonical URLs, Open Graph cards, and social
+- [x] Check titles, descriptions, canonical URLs, Open Graph cards, and social
   share previews.
 - [ ] Run repository checks, report validators, secret scans, and
   `git diff --check`.
@@ -549,7 +549,9 @@ visual             -> validated output -> source metadata
   canonical host.
 - [x] Use the light-editorial report and dark-Atlas system defined in
   `microsite-visual-brief.md`.
-- [ ] Choose the final report title and microsite name.
+- [x] Use **The Trolley Game AI Study** as the microsite name and retain
+  **Do AIs Share a Moral Code? We Prompted Them 70,720 Times to Find Out.**
+  as the study-home headline and social title.
 - [x] Use the existing Trolley Game repository and Vercel project at
   `trolleygame.com/study`.
 - [ ] Approve social-preview copy and images.
@@ -559,7 +561,7 @@ visual             -> validated output -> source metadata
 
 ### Current execution order
 
-1. Complete metadata, canonical coverage, and social-preview copy and images.
+1. Review and approve the locally generated game and study social previews.
 2. Run the final copy, link, numerical, responsive, accessibility, performance,
    and publication review.
 
@@ -814,3 +816,14 @@ experiments in their own authoritative artifacts.
   rejected during visual review; the accepted revision uses a small `Next
   story` label, restrained title scale, a simple top rule, and a secondary
   index link.
+- **August 29, 2026:** Completed the local metadata system across the combined
+  Trolley Game and AI Study. The public name is **The Trolley Game AI Study**;
+  every major public route now has a specific title, description,
+  `trolleygame.com` canonical URL, Open Graph metadata, Twitter metadata, and a
+  generated 1200×630 social card. The dark game and light editorial study use
+  related but distinct card treatments. Account, results, sign-in, gameplay,
+  circle, pair, and private invitation routes are explicitly excluded from
+  search. Representative cards were rendered and inspected locally, all major
+  public routes were checked for canonical and Open Graph coverage, and the
+  production build completed. Social-card approval and final publication
+  validation remain open. No push or deployment occurred.

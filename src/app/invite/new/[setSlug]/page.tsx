@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { notFound, redirect } from "next/navigation";
 
 import { AppShell } from "@/components/trolley/app-shell";
+import { createPrivateMetadata } from "@/lib/site-metadata";
 import { InvitationForm } from "@/components/trolley/invitation-form";
 import styles from "@/components/trolley/trolley.module.css";
 import { CONTENT_CATALOG } from "@/content/catalog";
@@ -11,7 +12,7 @@ import { getVerifiedUser } from "@/lib/auth/server";
 import { createInvitationToken } from "@/lib/invitations/secret";
 import { createServiceClient } from "@/lib/supabase/service";
 
-export const metadata = { title: "Invite a friend", robots: { index: false, follow: false } };
+export const metadata = createPrivateMetadata("Invite a Friend");
 
 export default async function NewInvitationPage({ params, searchParams }: {
   params: Promise<{ setSlug: string }>;

@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 
 import { getPanelDilemmas } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
 import { ChartCaption } from "../../_components/chart-caption";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
-export const metadata: Metadata = {
-  title: "How can twelve AIs be certain and still disagree?",
+export const metadata: Metadata = createPublicMetadata({
+  title: "How Can Twelve AIs Be Certain and Still Disagree?",
   description: "Most models acted as if the answer were obvious. They just did not agree on what the obvious answer was.",
-  alternates: { canonical: "/study/stories/no-shared-moral-code" },
-};
+  path: "/study/stories/no-shared-moral-code",
+  theme: "study",
+  image: "/assets/scenarios/review/hs07-lifeboat-7b-v1.png",
+  type: "article",
+});
 
 export default function NoSharedMoralCodeStory() {
   const dilemmas = getPanelDilemmas().toSorted((left, right) => {

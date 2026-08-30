@@ -14,8 +14,9 @@ import { getVerifiedUser } from "@/lib/auth/server";
 import { hasReturningPlayerMarker, RETURNING_PLAYER_COOKIE } from "@/lib/auth/session-recovery";
 import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
 import { resolveGuestCredentialHint } from "@/lib/guest/data";
+import { createPrivateMetadata } from "@/lib/site-metadata";
 
-export const metadata = { title: "Sign in" };
+export const metadata = createPrivateMetadata("Sign In", "Sign in to continue a saved Trolley Game or private challenge.");
 
 function PasswordlessForm({ error, incomingChallenge = false, invitationFlow, nextPath, recoveryFlow = false }: {
   error?: string;

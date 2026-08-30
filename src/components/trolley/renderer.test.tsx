@@ -20,6 +20,7 @@ describe("Trolley content renderers", () => {
     expect(account).toContain("Play");
     expect(account).toContain("Your Results");
     expect(account).toContain("Your Friends");
+    expect(account).toContain("Study");
     expect(account).toContain("Account");
     expect(account).toContain('href="/circles"');
     expect(account).toContain('aria-current="page"');

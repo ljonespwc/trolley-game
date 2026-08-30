@@ -2,13 +2,14 @@ import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
 import { AppShell } from "@/components/trolley/app-shell";
+import { createPrivateMetadata } from "@/lib/site-metadata";
 import styles from "@/components/trolley/trolley.module.css";
 import { YourCircle } from "@/components/trolley/your-circle";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { loadCircleDashboard } from "@/lib/circle/dashboard";
 import { loadInvitationPreview } from "@/lib/invitations/data";
 
-export const metadata = { title: "Your Friends", robots: { index: false, follow: false } };
+export const metadata = createPrivateMetadata("Share Your Challenge");
 
 export default async function ShareInvitationPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;

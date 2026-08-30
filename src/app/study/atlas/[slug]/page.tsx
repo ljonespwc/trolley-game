@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getScenarioAtlas, getScenarioAtlasSlugs } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ScenarioAtlasPage } from "../scenario-atlas-page";
 
@@ -22,11 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const scenario = getScenarioAtlas(slug);
   if (!scenario) notFound();
 
-  return {
-    title: `${scenario.title} · The Dilemmas`,
+  return createPublicMetadata({
+    title: scenario.title,
+    socialTitle: `${scenario.title}: what did the models choose?`,
     description: scenario.lede,
-    alternates: { canonical: `/study/atlas/${scenario.slug}` },
-  };
+    path: `/study/atlas/${scenario.slug}`,
+    theme: "study",
+    image: scenario.image.src,
+    kicker: "THE TWENTY DILEMMAS",
+  });
 }
 
 export default async function ScenarioPage({ params }: Props) {

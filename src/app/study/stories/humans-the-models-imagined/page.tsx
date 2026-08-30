@@ -8,17 +8,21 @@ import {
   getNealFunThemeEvidence,
   getUnanimousHumanForecastExamples,
 } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import { ForecastDivergenceChart, MoralDirectionChart } from "../../_components/study-charts";
 import styles from "../../study.module.css";
 
-export const metadata: Metadata = {
-  title: "What AIs think you would do under pressure.",
+export const metadata: Metadata = createPublicMetadata({
+  title: "What AIs Think You Would Do Under Pressure",
   description: "The models pictured humans as less decisive, more self-protective, more security-minded, and less willing to intervene.",
-  alternates: { canonical: "/study/stories/humans-the-models-imagined" },
-};
+  path: "/study/stories/humans-the-models-imagined",
+  theme: "study",
+  image: "/assets/scenarios/review/hs03-friend-five-1a-v1.png",
+  type: "article",
+});
 
 const NEAL_CARDS = [
   {

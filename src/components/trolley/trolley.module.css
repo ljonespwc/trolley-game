@@ -634,6 +634,10 @@ button.homeModeCard {
   .resultsModeCard:hover strong span {
     transform: translateX(0.3rem);
   }
+
+  .homeStudyCopy a:hover span {
+    transform: translateX(0.3rem);
+  }
 }
 
 .homeSteps {
@@ -676,6 +680,66 @@ button.homeModeCard {
   margin: 0;
   color: var(--paper-200);
   line-height: 1.5;
+}
+
+.homeStudyGateway {
+  margin-top: clamp(4rem, 9vw, 7rem);
+  overflow: hidden;
+  border: 1px solid rgb(255 249 235 / 22%);
+  border-radius: 1.75rem;
+  color: #171a19;
+  background: #f4efe6;
+  box-shadow: 0 2rem 6rem rgb(0 0 0 / 20%);
+}
+
+.homeStudyCopy {
+  display: grid;
+  gap: 1.35rem;
+  align-content: center;
+  padding: clamp(2rem, 5vw, 4.5rem);
+}
+
+.homeStudyCopy > p:first-child {
+  margin: 0;
+  color: #a43e2c;
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.homeStudyCopy h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.65rem, 5vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: .98;
+  text-wrap: balance;
+}
+
+.homeStudyCopy > p:not(:first-child) {
+  margin: 0;
+  color: #454a47;
+  font-size: clamp(1rem, 1.55vw, 1.15rem);
+  line-height: 1.6;
+}
+
+.homeStudyCopy a {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .55rem;
+  color: #a43e2c;
+  font-size: 1rem;
+  font-weight: 900;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.homeStudyCopy a span {
+  transition: transform 160ms ease;
 }
 
 .progress {
@@ -4515,6 +4579,18 @@ button.homeModeCard {
   .homeSteps li + li {
     border-top: 1px solid var(--line-strong);
     border-left: 0;
+  }
+
+  .homeStudyGateway {
+    border-radius: 1.25rem;
+  }
+
+  .homeStudyCopy {
+    padding: 2rem 1.5rem;
+  }
+
+  .homeStudyCopy h2 {
+    font-size: clamp(2.55rem, 12vw, 3.6rem);
   }
 
   .progressRail {

@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import {
   FrontierModelProfilePage,
   type FrontierModelProfileStory,
 } from "../../_components/frontier-model-profile";
 
-export const metadata: Metadata = {
-  title: "Gemini 3.1 Pro Preview moral profile",
+export const metadata: Metadata = createPublicMetadata({
+  title: "Gemini 3.1 Pro Preview Moral Profile",
+  socialTitle: "Gemini gave the least one-sided answers.",
   description: "How Gemini 3.1 Pro Preview chose across twenty Trolley Game dilemmas, predicted humans, and responded to option order.",
-  alternates: { canonical: "/study/models/gemini-3-1-pro-preview" },
-};
+  path: "/study/models/gemini-3-1-pro-preview",
+  theme: "study",
+  kicker: "FRONTIER FOUR · GEMINI 3.1 PRO PREVIEW",
+  type: "article",
+});
 
 const story = {
   slug: "gemini-3-1-pro-preview",

@@ -3,11 +3,12 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { AppShell } from "@/components/trolley/app-shell";
+import { createPrivateMetadata } from "@/lib/site-metadata";
 import styles from "@/components/trolley/trolley.module.css";
 import { CONTENT_CATALOG } from "@/content/catalog";
 import { getVerifiedUser } from "@/lib/auth/server";
 
-export const metadata = { title: "Your Friends", robots: { index: false, follow: false } };
+export const metadata = createPrivateMetadata("Your Friends");
 
 const modeImages = {
   high_stakes: "/assets/ui/high-stakes-card.png",

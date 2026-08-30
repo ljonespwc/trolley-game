@@ -3,7 +3,7 @@
 **Status:** Active production control
 **Created:** August 27, 2026
 **Revised:** August 29, 2026
-**Scope:** Complete metadata, then run final production validation
+**Scope:** Run final production validation after the completed local metadata build
 **Canonical checklist:** `microsite-production-checklist.md`
 **Evidence architecture:** `analysis/checkpoint-5a-evidence-navigation-map.md`
 **Story-retention audit:** `analysis/checkpoint-5b-five-story-evidence-retention-map.md` — approved and implemented
@@ -73,7 +73,7 @@ history, but they are no longer public production targets.
 The five-story evidence-retention audit is approved and implemented. The five
 stories no longer have a substantive evidence-recovery dependency.
 
-1. Finish metadata and social previews.
+1. Review the locally generated game and study social-preview families.
 2. Run final cross-page copy, link, numerical, chart, accessibility,
    performance, desktop, tablet, mobile, and publication validation.
 

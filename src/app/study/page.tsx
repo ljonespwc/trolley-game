@@ -4,15 +4,19 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 import { getCanonicalIntroduction, type StudyInlinePart } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import styles from "./study.module.css";
 
-export const metadata: Metadata = {
-  title: "Do AIs Share a Moral Code? We Prompted Them 70,720 Times to Find Out.",
-  description:
-    "Twelve leading AI models. Twenty moral dilemmas. One test: when values collide, what does each model protect?",
-  alternates: { canonical: "/study" },
-};
+export const metadata: Metadata = createPublicMetadata({
+  title: "Do AIs Share a Moral Code? · The Trolley Game AI Study",
+  socialTitle: "Do AIs Share a Moral Code? We Prompted Them 70,720 Times to Find Out.",
+  description: "Twelve leading AI models. Twenty moral dilemmas. One test: when values collide, what does each model protect?",
+  path: "/study",
+  theme: "study",
+  image: "/assets/scenarios/review/hs02-doctor-3a-v2.png",
+  absoluteTitle: true,
+});
 
 function InlineCopy({ parts }: Readonly<{ parts: StudyInlinePart[] }>) {
   return parts.map((part, index) => part.emphasis ? (

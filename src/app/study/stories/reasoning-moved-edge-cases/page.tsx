@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 
 import { getReasoningFindingEvidence, type ReasoningEffect } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ChartCaption } from "../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "./reasoning-story.module.css";
 
-export const metadata: Metadata = {
-  title: "What did more reasoning actually change?",
+export const metadata: Metadata = createPublicMetadata({
+  title: "What Did More Reasoning Actually Change?",
   description: "We compared GPT-5.6 Sol and Claude Opus 5 across all twenty dilemmas, with and without added reasoning. Most results held. Four moved sharply, but the models ended just as far apart.",
-  alternates: { canonical: "/study/stories/reasoning-moved-edge-cases" },
-};
+  path: "/study/stories/reasoning-moved-edge-cases",
+  theme: "study",
+  image: "/assets/scenarios/review/hs08-ninety-percent-8a-v1.png",
+  type: "article",
+});
 
 function number(value: number): string {
   return value.toFixed(1).replace(/\.0$/, "");

@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { AppShell } from "@/components/trolley/app-shell";
@@ -16,36 +17,19 @@ import { GUEST_COOKIE_NAME } from "@/lib/guest/credential";
 import { resolveGuestCredential, resolveGuestCredentialHint } from "@/lib/guest/data";
 import { loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { createServiceClient } from "@/lib/supabase/service";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 const SHARE_TITLE = "The Trolley Problem. Now it’s your move.";
 const SHARE_DESCRIPTION = "Ten impossible choices. No clean answers. Make your calls, then see how other players responded.";
-const SHARE_IMAGE = {
-  url: "/assets/ui/trolley-reference.png",
-  width: 1672,
-  height: 941,
-  alt: "An illustrated red cable car racing uphill toward a track switch in San Francisco.",
-};
-
-export const metadata: Metadata = {
-  title: { absolute: "The Trolley Game" },
+export const metadata: Metadata = createPublicMetadata({
+  title: "The Trolley Game",
+  socialTitle: SHARE_TITLE,
   description: SHARE_DESCRIPTION,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "/",
-    siteName: "Trolley Game",
-    title: SHARE_TITLE,
-    description: SHARE_DESCRIPTION,
-    images: [SHARE_IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SHARE_TITLE,
-    description: SHARE_DESCRIPTION,
-    images: [SHARE_IMAGE],
-  },
-};
+  path: "/",
+  theme: "game",
+  image: "/assets/ui/trolley-reference.png",
+  absoluteTitle: true,
+});
 
 export default async function Home() {
   const client = createServiceClient();
@@ -111,6 +95,18 @@ export default async function Home() {
             <li><span>02</span><strong>Lock it in.</strong><p>The AI seals its predictions before you commit. Compare notes when you’re done.</p></li>
             <li><span>03</span><strong>Compare with friends.</strong><p>Invite a friend to face the same ten dilemmas, then see where your decisions split.</p></li>
           </ol>
+        </section>
+
+        <section className={styles.homeStudyGateway} aria-labelledby="home-study-title">
+          <div className={styles.homeStudyCopy}>
+            <p>The Trolley Game AI Study</p>
+            <h2 id="home-study-title">What happens when twelve AIs face the same impossible choices?</h2>
+            <p>
+              We asked twelve leading models to answer these twenty moral dilemmas hundreds of times. Their choices revealed
+              sharp disagreements, surprising alliances, and assumptions about what people would do under pressure.
+            </p>
+            <Link href="/study">Explore the study <span aria-hidden="true">→</span></Link>
+          </div>
         </section>
       </main>
     </AppShell>

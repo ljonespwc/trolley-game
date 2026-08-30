@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 
 import { SoundControllerProvider } from "@/components/trolley/sound-controller";
+import { SITE_URL } from "@/lib/site-metadata";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.APP_BASE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Trolley Game",
     template: "%s · Trolley Game",

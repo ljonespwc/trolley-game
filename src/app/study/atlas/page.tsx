@@ -3,14 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { getScenarioAtlasIndex } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import styles from "../study.module.css";
 
-export const metadata: Metadata = {
-  title: "The Dilemmas",
-  description: "Explore the twenty moral dilemmas used in The Trolley Game AI study.",
-  alternates: { canonical: "/study/atlas" },
-};
+export const metadata: Metadata = createPublicMetadata({
+  title: "The Twenty Dilemmas",
+  socialTitle: "See the twenty moral dilemmas the models faced.",
+  description: "Explore every moral dilemma in The Trolley Game AI Study, compare model choices, see their forecasts about people, and read their rationales.",
+  path: "/study/atlas",
+  theme: "study",
+  image: "/assets/scenarios/review/hs02-doctor-3a-v2.png",
+});
 
 export default function AtlasPage() {
   const scenarios = getScenarioAtlasIndex();

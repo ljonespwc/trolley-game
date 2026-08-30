@@ -1,7 +1,13 @@
 import { AppShell } from "@/components/trolley/app-shell";
 import styles from "@/components/trolley/trolley.module.css";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
-export const metadata = { title: "Privacy" };
+export const metadata = createPublicMetadata({
+  title: "Privacy Notice",
+  description: "What Trolley Game saves, what stays private, and how account, game, and invitation data are used.",
+  path: "/privacy",
+  theme: "game",
+});
 
 export default function PrivacyPage() {
   return (

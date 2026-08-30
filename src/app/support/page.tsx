@@ -3,10 +3,17 @@ import Image from "next/image";
 
 import { AppShell } from "@/components/trolley/app-shell";
 import styles from "@/components/trolley/trolley.module.css";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { sendSupportRequestAction } from "./actions";
 
-export const metadata = { title: "Support" };
+export const metadata = createPublicMetadata({
+  title: "Support",
+  description: "Get help with a Trolley Game, account, invitation, or result.",
+  path: "/support",
+  theme: "game",
+  socialTitle: "Need help with Trolley?",
+});
 
 export default async function SupportPage({
   searchParams,

@@ -13,6 +13,7 @@ import {
   getScenarioAtlas,
   getUnanimousConsensusEvidence,
 } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import styles from "../../study.module.css";
 import { StudyEndLink } from "../../_components/study-end-link";
@@ -43,6 +44,12 @@ const STORY_DESTINATIONS: Readonly<Record<string, string>> = {
   "fresh-reruns": "/study/stories/model-name-was-not-enough",
 };
 
+const FINDING_SOCIAL_IMAGES: Readonly<Record<string, string>> = {
+  "moral-personality": "/assets/scenarios/review/ss01-wallet-1c-v1.png",
+  "unanimous-moral-rules": "/assets/scenarios/review/ss04-scholarship-4c-v1.png",
+  "moral-rationales": "/assets/scenarios/review/ss05-house-5a-v1.png",
+};
+
 export function generateStaticParams() {
   return getPublicFindingSlugs().map((slug) => ({ slug }));
 }
@@ -53,23 +60,15 @@ export async function generateMetadata({ params }: FindingPageProps): Promise<Me
 
   if (!finding) return { title: "Finding not found" };
 
-  const url = `/study/findings/${finding.slug}`;
-  return {
+  const path = `/study/findings/${finding.slug}`;
+  return createPublicMetadata({
     title: finding.headline,
     description: finding.summary,
-    alternates: { canonical: url },
-    openGraph: {
-      title: finding.headline,
-      description: finding.summary,
-      type: "article",
-      url,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: finding.headline,
-      description: finding.summary,
-    },
-  };
+    path,
+    theme: "study",
+    image: FINDING_SOCIAL_IMAGES[finding.slug],
+    type: "article",
+  });
 }
 
 export default async function FindingPage({ params }: FindingPageProps) {

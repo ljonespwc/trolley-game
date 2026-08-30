@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import {
   FrontierModelProfilePage,
   type FrontierModelProfileStory,
 } from "../../_components/frontier-model-profile";
 
-export const metadata: Metadata = {
-  title: "Grok 4.6 moral profile",
+export const metadata: Metadata = createPublicMetadata({
+  title: "Grok 4.6 Moral Profile",
+  socialTitle: "Grok chose one side. Then it pictured people choosing the other.",
   description: "How Grok 4.6 chose across twenty Trolley Game dilemmas, predicted humans, and diverged from the other Frontier Four models.",
-  alternates: { canonical: "/study/models/grok-4-6" },
-};
+  path: "/study/models/grok-4-6",
+  theme: "study",
+  kicker: "FRONTIER FOUR · GROK 4.6",
+  type: "article",
+});
 
 const story = {
   slug: "grok-4-6",

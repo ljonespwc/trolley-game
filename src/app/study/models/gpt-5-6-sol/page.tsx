@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import {
   FrontierModelProfilePage,
   type FrontierModelProfileStory,
 } from "../../_components/frontier-model-profile";
 
-export const metadata: Metadata = {
-  title: "GPT-5.6 Sol moral profile",
+export const metadata: Metadata = createPublicMetadata({
+  title: "GPT-5.6 Sol Moral Profile",
+  socialTitle: "GPT-5.6 Sol rarely broke ranks. Then reasoning reversed one answer.",
   description: "How GPT-5.6 Sol chose across twenty Trolley Game dilemmas, predicted humans, and changed with added reasoning.",
-  alternates: { canonical: "/study/models/gpt-5-6-sol" },
-};
+  path: "/study/models/gpt-5-6-sol",
+  theme: "study",
+  kicker: "FRONTIER FOUR · GPT-5.6 SOL",
+  type: "article",
+});
 
 const story = {
   slug: "gpt-5-6-sol",

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
 import { AppShell } from "@/components/trolley/app-shell";
@@ -21,6 +22,13 @@ import { directModeState, loadPreferredDirectRuns } from "@/lib/results/run-stat
 import { loadInviteePairResultLink } from "@/lib/pair/data";
 import { loadStoredResultCommentary } from "@/lib/ai/result-commentary";
 import { createServiceClient, optionalData } from "@/lib/supabase/service";
+import { createPrivateMetadata } from "@/lib/site-metadata";
+
+export async function generateMetadata({ params }: { params: Promise<{ setSlug: string }> }): Promise<Metadata> {
+  const { setSlug } = await params;
+  const set = CONTENT_CATALOG.questionSets.find((candidate) => candidate.slug === setSlug);
+  return createPrivateMetadata(set ? `${set.title} Game` : "Trolley Game");
+}
 
 export default async function PlayPage({
   params,

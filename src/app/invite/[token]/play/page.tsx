@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
 import { AppShell } from "@/components/trolley/app-shell";
+import { createPrivateMetadata } from "@/lib/site-metadata";
 import { DirectDilemmaFlow } from "@/components/trolley/direct-dilemma-flow";
 import { DirectPredictionCheckpoint } from "@/components/trolley/direct-prediction-checkpoint";
 import { DirectRoundReveal } from "@/components/trolley/direct-round-reveal";
@@ -19,7 +20,7 @@ import { loadInvitationPreview } from "@/lib/invitations/data";
 import { directModeState, loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { createServiceClient } from "@/lib/supabase/service";
 
-export const metadata = { title: "Private Trolley game", robots: { index: false, follow: false } };
+export const metadata = createPrivateMetadata("Private Trolley Game");
 
 export default async function InvitedPlayPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;

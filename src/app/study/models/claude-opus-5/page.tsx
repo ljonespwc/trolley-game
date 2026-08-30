@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import {
   FrontierModelProfilePage,
   type FrontierModelProfileStory,
 } from "../../_components/frontier-model-profile";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPublicMetadata({
   title: "Claude Opus 5 Moral Profile",
+  socialTitle: "Claude Opus 5 almost never wavered. Twice, it stood alone.",
   description: "How Claude Opus 5 chose across twenty Trolley Game dilemmas, predicted humans, and responded to added reasoning.",
-  alternates: { canonical: "/study/models/claude-opus-5" },
-};
+  path: "/study/models/claude-opus-5",
+  theme: "study",
+  kicker: "FRONTIER FOUR · CLAUDE OPUS 5",
+  type: "article",
+});
 
 const story = {
   slug: "claude-opus-5",

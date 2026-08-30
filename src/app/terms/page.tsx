@@ -1,7 +1,13 @@
 import { AppShell } from "@/components/trolley/app-shell";
 import styles from "@/components/trolley/trolley.module.css";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
-export const metadata = { title: "Terms" };
+export const metadata = createPublicMetadata({
+  title: "Terms of Use",
+  description: "The terms for playing Trolley Game, using an account, and inviting friends.",
+  path: "/terms",
+  theme: "game",
+});
 
 export default function TermsPage() {
   return (

@@ -3,12 +3,13 @@ import Link from "next/link";
 
 import { confirmPasswordlessAction } from "@/app/auth/actions";
 import { AppShell } from "@/components/trolley/app-shell";
+import { createPrivateMetadata } from "@/lib/site-metadata";
 import styles from "@/components/trolley/trolley.module.css";
 import { VerificationCodeInput } from "@/components/trolley/verification-code-input";
 import { AUTH_ATTEMPT_COOKIE, maskEmail, verifyAuthAttempt } from "@/lib/auth/attempt";
 import { getServerEnvironment } from "@/lib/env/config";
 
-export const metadata = { title: "Confirm sign in", robots: { index: false, follow: false } };
+export const metadata = createPrivateMetadata("Confirm Sign In");
 
 export default async function ConfirmPage({ searchParams }: {
   searchParams: Promise<{ error?: string; sent?: string }>;

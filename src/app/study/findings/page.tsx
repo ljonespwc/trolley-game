@@ -3,14 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { getScenarioAtlas } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import styles from "../study.module.css";
 
-export const metadata: Metadata = {
-  title: "Findings",
-  description: "Explore the biggest stories from The Trolley Game AI study.",
-  alternates: { canonical: "/study/findings" },
-};
+export const metadata: Metadata = createPublicMetadata({
+  title: "AI Morality Findings",
+  socialTitle: "Eight big questions about how AI makes moral choices.",
+  description: "Explore eight data stories from The Trolley Game AI Study, covering model personality, disagreement, human forecasts, reasoning, reliability, and moral rationales.",
+  path: "/study/findings",
+  theme: "study",
+  image: "/assets/scenarios/review/ss01-wallet-1c-v1.png",
+});
 
 const bigStories = [
   {

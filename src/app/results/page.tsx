@@ -15,8 +15,9 @@ import { loadPreferredDirectRuns } from "@/lib/results/run-status";
 import { getVerifiedUser } from "@/lib/auth/server";
 import { hasReturningPlayerMarker, RETURNING_PLAYER_COOKIE } from "@/lib/auth/session-recovery";
 import { createServiceClient } from "@/lib/supabase/service";
+import { createPrivateMetadata } from "@/lib/site-metadata";
 
-export const metadata = { title: "Results" };
+export const metadata = createPrivateMetadata("Your Results", "Return to your saved Trolley Game results.");
 
 const modeImages = {
   high_stakes: "/assets/ui/high-stakes-card.png",

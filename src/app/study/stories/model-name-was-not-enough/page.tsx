@@ -5,17 +5,21 @@ import {
   type FreshControlComparison,
   type OptionOrderReversal,
 } from "@/lib/study-source";
+import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ChartCaption } from "../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "./configuration-story.module.css";
 
-export const metadata: Metadata = {
-  title: "Why the same model didn't always give the same answer.",
+export const metadata: Metadata = createPublicMetadata({
+  title: "Why the Same Model Didn't Always Give the Same Answer",
   description: "Most results held. A few changed completely when we reversed the choices or repeated the test.",
-  alternates: { canonical: "/study/stories/model-name-was-not-enough" },
-};
+  path: "/study/stories/model-name-was-not-enough",
+  theme: "study",
+  image: "/assets/scenarios/review/ss06-layoff-6c-v1.png",
+  type: "article",
+});
 
 function OrderReversalCard({ row }: Readonly<{ row: OptionOrderReversal }>) {
   const [optionA, optionB] = row.preview.choices;
