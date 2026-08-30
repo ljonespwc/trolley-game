@@ -47,7 +47,7 @@ export default async function SupportPage({
             <div>
               <h2 id="support-creator-title">Hi, I&apos;m Lance.</h2>
               <p>
-                I created Trolley because I wanted to turn the classic thought experiment into a game you could actually play. You make the calls, see what AI expected, and compare choices with people you know.
+                I created the Trolley Game because I wanted to turn the classic thought experiment into a game you could actually play. You make the calls, see what AI expected, and compare choices with people you know.
               </p>
               <p>If something feels confusing or off, I want to know.</p>
             </div>

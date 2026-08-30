@@ -8,6 +8,7 @@ import type {
 
 import { ChartCaption } from "../../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../../_components/scenario-preview-link";
+import { StudyAuthor } from "../../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../../_components/study-end-link";
 import styles from "./unanimous-consensus-finding.module.css";
 
@@ -81,6 +82,7 @@ export function UnanimousConsensusFinding({
             All twelve models landed on the same majority answer eight times. The agreement looked decisive.
             The moral priority changed with the situation.
           </p>
+          <StudyAuthor variant="story" />
         </header>
 
         <section className={styles.overviewSection} aria-labelledby="consensus-overview-heading">

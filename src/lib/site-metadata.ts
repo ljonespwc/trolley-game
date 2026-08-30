@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://trolleygame.com";
 export const SITE_NAME = "Trolley Game";
 export const STUDY_NAME = "The Trolley Game AI Study";
+export const STUDY_AUTHOR = "Lance Jones";
 
 type SocialTheme = "game" | "study";
 type SocialVisual = "findings-overview" | "moral-profile";
@@ -62,6 +63,7 @@ export function createPublicMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
+    authors: theme === "study" ? [{ name: STUDY_AUTHOR }] : undefined,
     alternates: { canonical: new URL(path, SITE_URL).toString() },
     openGraph: {
       type,

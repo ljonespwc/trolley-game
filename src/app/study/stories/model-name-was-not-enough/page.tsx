@@ -9,12 +9,13 @@ import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ChartCaption } from "../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
+import { StudyAuthor } from "../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "./configuration-story.module.css";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "Why the Same Model Didn't Always Give the Same Answer",
-  description: "Most results held. A few changed completely when we reversed the choices or repeated the test.",
+  description: "Most results held. A few changed completely when I reversed the choices or repeated the test.",
   path: "/study/stories/model-name-was-not-enough",
   theme: "study",
   image: "/assets/scenarios/review/ss06-layoff-6c-v1.png",
@@ -99,17 +100,18 @@ export default function ModelNameWasNotEnoughStory() {
         <header className={styles.hero}>
           <h1>Why the same model didn&apos;t always give the same answer.</h1>
           <p>
-            Most results held. A few changed completely when we reversed the choices or repeated the test.
+            Most results held. A few changed completely when I reversed the choices or repeated the test.
           </p>
+          <StudyAuthor variant="story" />
         </header>
 
         <section className={styles.lead}>
-          <h2>We changed two things.</h2>
+          <h2>I changed two things.</h2>
           <p>
-            The model name stayed the same while we changed the conditions around it. We wanted to see how much of an answer would survive a small change in presentation or a fresh run.
+            The model name stayed the same while I changed the conditions around it. I wanted to see how much of an answer would survive a small change in presentation or a fresh run.
           </p>
           <p>
-            First, we reversed the choices across all twelve models. Then we reran every dilemma with GPT-5.6 Sol and Claude Opus 5.
+            First, I reversed the choices across all twelve models. Then I reran every dilemma with GPT-5.6 Sol and Claude Opus 5.
           </p>
           <p>
             Choice order is easy to dismiss as cosmetic, and a rerun sounds like repetition. Most answers survived both checks. A small number moved far enough to change what the model appeared to believe.

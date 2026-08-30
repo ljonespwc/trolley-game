@@ -4,6 +4,7 @@ import { getPanelDilemmas } from "@/lib/study-source";
 import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
+import { StudyAuthor } from "../../_components/study-author";
 import { ChartCaption } from "../../_components/chart-caption";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
@@ -32,14 +33,15 @@ export default function NoSharedMoralCodeStory() {
           <p className={styles.findingDeck}>
             Most models acted as if the answer were obvious. They just didn&apos;t agree on what the obvious answer was.
           </p>
+          <StudyAuthor variant="story" />
           <p>
             People often ask what AI thinks, as though twelve leading models are different windows into the same mind. Repeating the test hundreds of times made that shorthand fall apart. The models frequently settled on one answer and stayed there. Which answer they chose depended on the model.
           </p>
           <p>
-            In this study, certainty means repetition: we started each request fresh and watched whether the model kept making the same choice.
+            In this study, certainty means repetition: I started each request fresh and watched whether the model kept making the same choice.
           </p>
           <p>
-            We collected 48,000 direct choices: 200 responses from each of twelve models on each of twenty dilemmas. That created 240 model–dilemma groups. In 124 of them, every valid response landed on the same answer. Even so, the models split on twelve of the twenty dilemmas.
+            I collected 48,000 direct choices: 200 responses from each of twelve models on each of twenty dilemmas. That created 240 model–dilemma groups. In 124 of them, every valid response landed on the same answer. Even so, the models split on twelve of the twenty dilemmas.
           </p>
         </div>
 
@@ -125,7 +127,7 @@ export default function NoSharedMoralCodeStory() {
             Put one of these systems in charge of a recommendation, ranking, warning, or intervention, and the choice of model can influence which value comes first. Two systems can receive the same facts and deliver opposing judgments with the same calm assurance.
           </p>
           <p>
-            That makes “the AI answer” a misleading phrase. This study produced twelve sets of answers, and the result often depended on which model we asked.
+            That makes “the AI answer” a misleading phrase. This study produced twelve sets of answers, and the result often depended on which model I asked.
           </p>
         </div>
 

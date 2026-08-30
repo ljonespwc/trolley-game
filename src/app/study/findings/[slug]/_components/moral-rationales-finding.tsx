@@ -9,6 +9,7 @@ import type {
 
 import { ChartCaption } from "../../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../../_components/scenario-preview-link";
+import { StudyAuthor } from "../../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../../_components/study-end-link";
 import styles from "./moral-rationales-finding.module.css";
 
@@ -63,6 +64,7 @@ export function MoralRationalesFinding({
             Opposite answers often drew on the same moral vocabulary (fairness, duty, and harm). Sometimes the
             same model made a persuasive case for both sides.
           </p>
+          <StudyAuthor variant="story" />
         </header>
 
         <section className={styles.anchorSection} aria-labelledby="opposite-reasons-heading">

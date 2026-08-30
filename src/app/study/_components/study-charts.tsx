@@ -236,7 +236,7 @@ export function RegionalDirectionChart({
       </div>
 
       <ChartCaption id="regional-direction-note" tone="dark">
-        Bars compare support for the shared majority choice. The full groups matched on all twenty. When we took one model out of each group, sixteen still matched every time. Four depended on who remained: {compositionSensitive.map((dilemma, index) => (
+        Bars compare support for the shared majority choice. The full groups matched on all twenty. When I took one model out of each group, sixteen still matched every time. Four depended on who remained: {compositionSensitive.map((dilemma, index) => (
           <span key={dilemma.dilemmaId}>
             {index > 0 ? (index === compositionSensitive.length - 1 ? ", and " : ", ") : ""}
             <ScenarioPreviewLink scenario={dilemma.preview} href={dilemma.atlasRoute}>{dilemma.title}</ScenarioPreviewLink>

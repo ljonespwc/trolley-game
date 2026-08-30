@@ -56,7 +56,7 @@ function TestConfigurationFinding({
   return (
     <PageShell
       finding={finding}
-      deck="We reversed the choices and reran GPT-5.6 Sol and Claude Opus 5 to see how much the results depended on the test itself."
+      deck="I reversed the choices and reran GPT-5.6 Sol and Claude Opus 5 to see how much the results depended on the test itself."
     >
       <section className={styles.section}>
         <div className={styles.sectionIntro}>
@@ -93,7 +93,7 @@ function TestConfigurationFinding({
             <section className={styles.testPanel} aria-labelledby="rerun-test-title">
               <div className={styles.testPanelHeading}>
                 <h3 id="rerun-test-title">When GPT and Claude ran again</h3>
-                <p>We repeated all 20 dilemmas with each model and compared the answer chosen most often.</p>
+                <p>I repeated all 20 dilemmas with each model and compared the answer chosen most often.</p>
                 <strong>{fresh.majorityMatches} of {fresh.totalComparisons} chose the same option most often</strong>
               </div>
               <div className={styles.testPanelVisual}>
@@ -236,7 +236,7 @@ function FreshRerunsFinding({
         <div className={styles.sectionIntro}>
           <h2>Thirty-nine of forty winners held.</h2>
           <p>
-            We reran every dilemma with both models and compared the most common answer with the original result. One square below is the exception.
+            I reran every dilemma with both models and compared the most common answer with the original result. One square below is the exception.
           </p>
         </div>
 

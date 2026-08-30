@@ -8,6 +8,7 @@ import type {
 
 import { ChartCaption } from "../../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../../_components/scenario-preview-link";
+import { StudyAuthor } from "../../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../../_components/study-end-link";
 import styles from "./moral-personality-finding.module.css";
 
@@ -131,8 +132,9 @@ export function MoralPersonalityFinding({
           <p>
             At first glance, yes. Claude Opus 5 more often prioritized need and fairness, while Grok 4.6 more
             often rewarded merit and protected the person making the choice. But those patterns looked less
-            like personality once we examined how they were calculated.
+            like personality once I examined how they were calculated.
           </p>
+          <StudyAuthor variant="story" />
         </header>
 
         <section className={styles.profileSection} aria-labelledby="profile-contrast-heading">
@@ -142,7 +144,7 @@ export function MoralPersonalityFinding({
               Across the test, each model kept leaning toward a recognizable set of moral priorities.
             </p>
             <p>
-              If these were people, we&apos;d reach for familiar words: compassionate, pragmatic, cautious,
+              If these were people, I&apos;d reach for familiar words: compassionate, pragmatic, cautious,
               hard-nosed. The numbers invite the same shortcut with models. Here&apos;s how the four frontier models
               came across in this test:
             </p>
@@ -209,7 +211,7 @@ export function MoralPersonalityFinding({
           <div className={styles.sectionIntro}>
             <h2 id="measurement-heading">But the profile was built from overlapping evidence.</h2>
             <p>
-              We mapped each dilemma to every moral priority it involved, including fairness, need, merit, and
+              I mapped each dilemma to every moral priority it involved, including fairness, need, merit, and
               self-protection. That captured more of each scenario, but it also meant the categories overlapped.
             </p>
             <p>
@@ -259,8 +261,9 @@ export function MoralPersonalityFinding({
               repeated choice.
             </p>
             <p>
-              Our categories show which moral priorities overlap in these scenarios. They can&apos;t prove the model
-              itself organizes morality the same way. Our questions and categories helped create the shape we see.
+              The categories show which moral priorities overlap in these scenarios. They can&apos;t prove the model
+              itself organizes morality the same way. I chose the questions and categories, so they helped create
+              the shape in this chart.
             </p>
           </div>
         </section>
@@ -272,13 +275,13 @@ export function MoralPersonalityFinding({
             can keep nudging it toward the same arguments. Repetition alone can look like belief.
           </p>
           <p>
-            We saw some answers move when we reordered choices, added reasoning instructions, or repeated the
-            test. That doesn&apos;t erase the stable patterns here. It warns us not to treat them as permanent beliefs.
+            I saw some answers move when I reordered choices, added reasoning instructions, or repeated the
+            test. That doesn&apos;t erase the stable patterns here. It warns against treating them as permanent beliefs.
           </p>
           <p>
             A model can defend fairness in one situation and merit in another, with both explanations sounding
             coherent. From the outside, a stable output pattern and a stable belief can look remarkably similar.
-            We can measure the pattern. This study can&apos;t tell us what, if anything, is behind it.
+            The pattern is measurable. This study can&apos;t reveal what, if anything, is behind it.
           </p>
         </section>
 
@@ -291,7 +294,7 @@ export function MoralPersonalityFinding({
           </p>
           <p>
             Those impressions could influence which system people trust with hiring, medicine, lending, or
-            advice. A profile like this only helps if we remember exactly how it was measured. A better question
+            advice. A profile like this only helps when its method stays attached. A better question
             is: “Which trade-offs does this model resolve consistently, and what makes those choices change?”
           </p>
         </section>
@@ -301,7 +304,7 @@ export function MoralPersonalityFinding({
           <p>
             Enough to sketch how these models answered this test. Calling that a personality would take much
             more: the same pattern across more dilemmas, different prompts and providers, and repeated tests over
-            time. For now, we have a useful outline of their behavior under one set of conditions.
+            time. For now, this is a useful outline of their behavior under one set of conditions.
           </p>
         </section>
 

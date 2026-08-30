@@ -13,6 +13,7 @@ describe("site metadata", () => {
     });
 
     expect(metadata.alternates).toEqual({ canonical: "https://trolleygame.com/study/atlas" });
+    expect(metadata.authors).toEqual([{ name: "Lance Jones" }]);
     expect(metadata.openGraph).toMatchObject({
       title: "The Twenty Dilemmas",
       description: "Explore the dilemmas.",

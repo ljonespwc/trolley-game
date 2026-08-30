@@ -86,7 +86,7 @@ export default function FindingsPage() {
     <main id="study-content" className={styles.indexPage}>
       <header className={styles.indexHeader}>
         <h1>The biggest surprises in AI morality.</h1>
-        <p>We found models that disagreed, judgments that flipped, unexpected allies, and a dim view of humanity.</p>
+        <p>I found models that disagreed, judgments that flipped, unexpected allies, and a dim view of humanity.</p>
       </header>
       <section className={styles.bigStories} aria-label="Stories">
         <div className={styles.bigStoryGrid}>

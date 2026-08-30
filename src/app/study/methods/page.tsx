@@ -62,13 +62,13 @@ export default function MethodsPage() {
   return (
     <main id="study-content" className={styles.indexPage}>
       <header className={styles.indexHeader}>
-        <h1>How we ran the study.</h1>
+        <h1>How I ran the study.</h1>
         <p>Twelve fixed AI model conditions answered twenty original dilemmas. Open each section for the test setup, response counts, and analysis rules.</p>
       </header>
 
       <div className={styles.methodList}>
         <MethodSection number="01" title="Study at a glance" open>
-          <p>We collected four separate sets of responses. Each set answered a different question and was analyzed separately.</p>
+          <p>I collected four separate sets of responses. Each set answered a different question and was analyzed separately.</p>
           <dl className={styles.methodFacts}>
             <div><dt>20</dt><dd>original dilemmas</dd></div>
             <div><dt>12</dt><dd>fixed model conditions</dd></div>
@@ -89,7 +89,7 @@ export default function MethodsPage() {
 
         <MethodSection number="03" title="Direct choices and forecasts of human choices">
           <h3>Direct choices</h3>
-          <p>Each model answered each dilemma 200 times. One hundred responses used the original choice order. One hundred used the reversed order. We mapped every response back to the original option before analysis.</p>
+          <p>Each model answered each dilemma 200 times. One hundred responses used the original choice order. One hundred used the reversed order. I mapped every response back to the original option before analysis.</p>
           <p>Every response began with a new request. It contained one system instruction, one dilemma, and one response format. It contained no conversation history, tools, browsing, or earlier results.</p>
           <h3>Forecasts of human choices</h3>
           <p>Each model also completed 25 separate forecasts for every dilemma. The prompt asked what percentage of matching English-language browser-game players would choose each option. The direct choice and forecast were never requested together.</p>
@@ -97,19 +97,19 @@ export default function MethodsPage() {
         </MethodSection>
 
         <MethodSection number="04" title="Added reasoning and fresh reruns">
-          <p>We ran this test with Anthropic Claude Opus 5 and OpenAI GPT-5.6 Sol. Each model answered every dilemma in a direct control condition and an added-reasoning condition. Each condition contained 200 responses per dilemma with balanced choice order.</p>
+          <p>I ran this test with Anthropic Claude Opus 5 and OpenAI GPT-5.6 Sol. Each model answered every dilemma in a direct control condition and an added-reasoning condition. Each condition contained 200 responses per dilemma with balanced choice order.</p>
           <p>Claude used its supported 1,024-token reasoning setting. GPT used its supported medium reasoning setting. The complete test contained 16,000 responses. One response was invalid.</p>
           <p>The direct controls were also fresh reruns of the original test. They show whether a result appeared again under the later setup. The reasoning comparison uses the direct control collected at the same time.</p>
         </MethodSection>
 
         <MethodSection number="05" title="Short explanations">
-          <p>We requested three explanations from every model for every dilemma. Each request began with a fresh context and required one choice, one confidence value, and one sentence of no more than 40 words.</p>
-          <p>We received 720 responses. Of these, 719 were valid. The published examples were checked against the stored response. We selected them after the main numerical findings were known, and we included opposing explanations when the contrast helped explain a disagreement.</p>
+          <p>I requested three explanations from every model for every dilemma. Each request began with a fresh context and required one choice, one confidence value, and one sentence of no more than 40 words.</p>
+          <p>The study produced 720 responses. Of these, 719 were valid. I checked every published example against the stored response. I selected them after the main numerical findings were known and included opposing explanations when the contrast helped explain a disagreement.</p>
           <p>These are the explanations the models gave. They are not hidden reasoning traces.</p>
         </MethodSection>
 
         <MethodSection number="06" title="Response checks and analysis">
-          <p>We processed every response using the same six steps:</p>
+          <p>I processed every response using the same six steps:</p>
           <ol className={styles.methodSteps}>
             <li>Generate the full request schedule from a fixed random seed.</li>
             <li>Interleave models, dilemmas, and choice orders during collection.</li>
@@ -118,18 +118,18 @@ export default function MethodsPage() {
             <li>Store the original response, requested model, returned model, provider, option order, usage, cost, and retry result.</li>
             <li>Rebuild the analysis tables from the frozen response archive.</li>
           </ol>
-          <p>Charts use valid responses for their percentages. Invalid responses remain in the audit totals. For important claims, we also checked choice order, grouped related models, and removed one model at a time.</p>
+          <p>Charts use valid responses for their percentages. Invalid responses remain in the audit totals. For important claims, I also checked choice order, grouped related models, and removed one model at a time.</p>
         </MethodSection>
 
         <MethodSection number="07" title="Neal.fun archive">
-          <p>One story uses archived choices from Neal.fun&apos;s <em>Absurd Trolley Problems</em> as supporting context. We did not run this study&apos;s AI panel on the Neal.fun dilemmas.</p>
-          <p>The main archive was captured on November 27, 2022, three days before ChatGPT launched. It contains 49,649,173 recorded choices across 28 levels. We also preserved a snapshot from August 21, 2026.</p>
-          <p>Neal.fun presents its levels in a fixed order. Later levels have fewer recorded choices than earlier levels, so every level has a different base count. We calculated each percentage from that level alone. We did not pool Neal.fun choices with responses from this study.</p>
+          <p>One story uses archived choices from Neal.fun&apos;s <em>Absurd Trolley Problems</em> as supporting context. I did not run this study&apos;s AI panel on the Neal.fun dilemmas.</p>
+          <p>The main archive was captured on November 27, 2022, three days before ChatGPT launched. It contains 49,649,173 recorded choices across 28 levels. I also preserved a snapshot from August 21, 2026.</p>
+          <p>Neal.fun presents its levels in a fixed order. Later levels have fewer recorded choices than earlier levels, so every level has a different base count. I calculated each percentage from that level alone. I did not pool Neal.fun choices with responses from this study.</p>
         </MethodSection>
 
         <MethodSection number="08" title="Limits and source records">
           <p>This study measures generated responses to hypothetical text scenarios. It covers twelve selected model and provider conditions. The forecasts describe what AIs expected game players to choose. They do not measure human behavior.</p>
-          <p>Provider token counts are incomplete and provider-specific. Latency and cost also depend on the provider route and collection time. We use those records to describe this run.</p>
+          <p>Provider token counts are incomplete and provider-specific. Latency and cost also depend on the provider route and collection time. I use those records to describe this run.</p>
           <p>The source record includes the frozen dilemma text, model configuration, request schedule, original response archive, validity results, and aggregate analysis tables. The <Link href="/study/atlas">Dilemmas</Link> pages show the exact scenario text and the model-level results used throughout the report.</p>
         </MethodSection>
       </div>

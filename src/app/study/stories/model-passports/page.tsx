@@ -12,6 +12,7 @@ import {
   ModelPairDistanceSpectrum,
   RegionalDirectionChart,
 } from "../../_components/study-charts";
+import { StudyAuthor } from "../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
@@ -37,12 +38,13 @@ export default function ModelPassportsStory() {
           <p className={styles.chapterDeck}>
             The U.S. and Chinese model groups agreed on every winner. They differed in how strongly they leaned.
           </p>
+          <StudyAuthor variant="story" />
         </header>
 
         <div className={styles.chapterLead}>
           <h2>The difference depended on the dilemma.</h2>
           <p>
-            Country labels come loaded with expectations. They invite us to imagine different moral instincts before we see a single answer.
+            Country labels come loaded with expectations. They can make different moral instincts feel obvious before a single answer appears.
           </p>
           <p>
             A clean East-versus-West moral split would have made for a tidy story. The models declined to provide one. Some dilemmas barely separated the groups; others produced gaps larger than thirty percentage points.
@@ -73,7 +75,7 @@ export default function ModelPassportsStory() {
 
         <div className={styles.chapterCoda}>
           <p>
-            The regional labels told us less than the individual patterns. In this test, knowing which model answered was more useful than knowing which group it came from. Before giving a model real authority, its own pattern of choices deserves inspection. A passport is a poor substitute.
+            The regional labels told me less than the individual patterns. In this test, knowing which model answered was more useful than knowing which group it came from. Before giving a model real authority, its own pattern of choices deserves inspection. A passport is a poor substitute.
           </p>
         </div>
 

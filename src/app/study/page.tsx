@@ -6,11 +6,12 @@ import { Fragment } from "react";
 import { getCanonicalIntroduction, type StudyInlinePart } from "@/lib/study-source";
 import { createPublicMetadata } from "@/lib/site-metadata";
 
+import { StudyAuthor } from "./_components/study-author";
 import styles from "./study.module.css";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "Do AIs Share a Moral Code? · The Trolley Game AI Study",
-  socialTitle: "Do AIs Share a Moral Code? We Prompted Them 70,720 Times to Find Out.",
+  socialTitle: "Do AIs Share a Moral Code? I Prompted Them 70,720 Times to Find Out.",
   description: "Twelve leading AI models. Twenty moral dilemmas. One test: when values collide, what does each model protect?",
   path: "/study",
   theme: "study",
@@ -35,6 +36,7 @@ export default function StudyPage() {
         <header>
           <h1>{introduction.headline}</h1>
           <p className="dek">{introduction.deck}</p>
+          <StudyAuthor variant="home" />
         </header>
         <article>
           {introduction.sections.map((section, sectionIndex) => (

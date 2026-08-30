@@ -49,7 +49,7 @@ const story = {
   },
   reasoning: {
     heading: "Reasoning changed Claude's confidence, not its conclusions.",
-    deck: "We ran the same dilemmas again, this time asking Claude to reason through its answer. Its confidence shifted on four dilemmas, but it never changed which side won.",
+    deck: "I ran the same dilemmas again, this time asking Claude to reason through its answer. Its confidence shifted on four dilemmas, but it never changed which side won.",
   },
   relationships: {
     heading: "Claude's closest match was Gemini. Its farthest was Mistral.",

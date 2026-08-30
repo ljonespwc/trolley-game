@@ -5,12 +5,13 @@ import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ChartCaption } from "../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
+import { StudyAuthor } from "../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "./reasoning-story.module.css";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "What Did More Reasoning Actually Change?",
-  description: "We compared GPT-5.6 Sol and Claude Opus 5 across all twenty dilemmas, with and without added reasoning. Most results held. Four moved sharply, but the models ended just as far apart.",
+  description: "I compared GPT-5.6 Sol and Claude Opus 5 across all twenty dilemmas, with and without added reasoning. Most results held. Four moved sharply, but the models ended just as far apart.",
   path: "/study/stories/reasoning-moved-edge-cases",
   theme: "study",
   image: "/assets/scenarios/review/hs08-ninety-percent-8a-v1.png",
@@ -68,17 +69,18 @@ export default function ReasoningMovedEdgeCasesStory() {
         <header className={styles.hero}>
           <h1>What did more reasoning actually change?</h1>
           <p>
-            We compared GPT-5.6 Sol and Claude Opus 5 across all twenty dilemmas, with and without added reasoning. Most results held. Four moved sharply, but the models ended just as far apart.
+            I compared GPT-5.6 Sol and Claude Opus 5 across all twenty dilemmas, with and without added reasoning. Most results held. Four moved sharply, but the models ended just as far apart.
           </p>
+          <StudyAuthor variant="story" />
         </header>
 
         <section className={styles.lead}>
           <h2>The first surprise was how little changed.</h2>
           <p>
-            Reasoning settings give a model more time and computing power before it answers. That extra work can make a response feel more considered. We wanted to know how often it changed the judgment itself.
+            Reasoning settings give a model more time and computing power before it answers. That extra work can make a response feel more considered. I wanted to know how often it changed the judgment itself.
           </p>
           <p>
-            GPT-5.6 Sol and Claude Opus 5 each answered all twenty dilemmas with and without added reasoning. That gave us 16,000 responses and forty before-and-after comparisons. In twenty-nine of them, the percentages choosing each answer were identical. Eleven moved. Only four moved by at least 25 percentage points.
+            GPT-5.6 Sol and Claude Opus 5 each answered all twenty dilemmas with and without added reasoning. That gave me 16,000 responses and forty before-and-after comparisons. In twenty-nine of them, the percentages choosing each answer were identical. Eleven moved. Only four moved by at least 25 percentage points.
           </p>
           <p>
             Most of the extra work led back to the same place. The few large movements carried more weight because they were so concentrated. One crossed the line from one winning answer to the other.

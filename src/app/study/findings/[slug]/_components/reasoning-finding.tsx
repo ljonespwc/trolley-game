@@ -93,7 +93,7 @@ function MoreReasoningFinding({ finding, effects }: Readonly<{ finding: PublicFi
         <div className={styles.sectionIntro}>
           <h2>Reasoning was quiet until it wasn&apos;t.</h2>
           <p>
-            We tested GPT-5.6 Sol and Claude Opus 5 on all twenty dilemmas, with and without added reasoning. In most comparisons, the percentages didn&apos;t move at all. The exceptions weren&apos;t subtle.
+            I tested GPT-5.6 Sol and Claude Opus 5 on all twenty dilemmas, with and without added reasoning. In most comparisons, the percentages didn&apos;t move at all. The exceptions weren&apos;t subtle.
           </p>
         </div>
 

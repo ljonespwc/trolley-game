@@ -35,12 +35,12 @@ import {
 describe("study source adapters", () => {
   it("loads the approved introduction without rewriting its headline", () => {
     const introduction = getCanonicalIntroduction();
-    expect(introduction.headline).toBe("Do AIs Share a Moral Code? We Prompted Them 70,720 Times to Find Out.");
+    expect(introduction.headline).toBe("Do AIs Share a Moral Code? I Prompted Them 70,720 Times to Find Out.");
     expect(introduction.sections).toHaveLength(6);
     expect(introduction.sections[1]?.heading).toBe("Where Do Human Morals Come From?");
     expect(introduction.sections[2]?.heading).toBe("Who Gave AI Its Moral Compass?");
     expect(introduction.sections.at(-1)?.paragraphs.at(-1)?.map((part) => part.text).join(""))
-      .toBe("Before we give AI more power to act, we should know which of our values it gives up first.");
+      .toBe("Before AI gets more power to act, people should know which human values it gives up first.");
   });
 
   it("loads the complete validated panel landscape", () => {

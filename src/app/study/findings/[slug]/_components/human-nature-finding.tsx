@@ -244,7 +244,7 @@ export function HumanNatureFinding({
         <section className={styles.closing} aria-labelledby="questions-heading">
           <h2 id="questions-heading">What happens when AI plans for a more selfish humanity?</h2>
           <p>
-            We don&apos;t yet know whether that forecast is realistic or cynical. But systems can act on a picture of human nature before anyone checks whether it&apos;s true.
+            It is still unclear whether that forecast is realistic or cynical. But systems can act on a picture of human nature before anyone checks whether it&apos;s true.
           </p>
           <StudyEndLink href="/study/findings">Explore all findings</StudyEndLink>
         </section>

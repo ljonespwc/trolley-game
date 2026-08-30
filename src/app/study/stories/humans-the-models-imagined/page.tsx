@@ -11,6 +11,7 @@ import {
 import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
+import { StudyAuthor } from "../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import { ForecastDivergenceChart, MoralDirectionChart } from "../../_components/study-charts";
 import styles from "../../study.module.css";
@@ -69,12 +70,13 @@ export default function HumansTheModelsImaginedStory() {
           <p className={styles.chapterDeck}>
             The models thought humans would be more self-protective, more cautious, and less willing to step in than they were themselves.
           </p>
+          <StudyAuthor variant="story" />
         </header>
 
         <div className={styles.chapterLead}>
           <h2>The models expected humans to be less decisive almost every time.</h2>
           <p>
-            We collected 6,000 forecasts of human choices: 25 from each model for each dilemma. In 221 of 240 cases, models were more decisive about their own answers than they expected humans to be. The same forecasts revealed a separate pattern; the models&apos; predictions about humans were much closer together than their own answers:
+            I collected 6,000 forecasts of human choices: 25 from each model for each dilemma. In 221 of 240 cases, models were more decisive about their own answers than they expected humans to be. The same forecasts revealed a separate pattern; the models&apos; predictions about humans were much closer together than their own answers:
           </p>
         </div>
 
@@ -139,7 +141,7 @@ export default function HumansTheModelsImaginedStory() {
           <div className={styles.nealStoryIntro}>
             <h2 id="neal-story-title">Neal.fun visitors stepped in less as the cost became personal.</h2>
             <p>
-              Neal.fun is a website of interactive games created by Neal Agarwal. Its <em>Absurd Trolley Problems</em> game asks visitors to make a series of increasingly strange moral choices. An archived snapshot from November 2022—three days before ChatGPT launched—gives us recorded human choices, not an AI forecast. Intervention fell from 83% when the cost was a late package to 40% when it meant sacrificing yourself.
+              Neal.fun is a website of interactive games created by Neal Agarwal. Its <em>Absurd Trolley Problems</em> game asks visitors to make a series of increasingly strange moral choices. An archived snapshot from November 2022—three days before ChatGPT launched—provides recorded human choices, not an AI forecast. Intervention fell from 83% when the cost was a late package to 40% when it meant sacrificing yourself.
             </p>
           </div>
 

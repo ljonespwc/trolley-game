@@ -50,7 +50,7 @@ const story = {
   },
   optionOrder: {
     heading: "Moving the choices changed two answers.",
-    deck: "We tested each dilemma 100 times with Option A first and 100 times with it second. The two highlighted cards show the only times changing the order changed the winning answer. In the other two, the percentages moved but the winner stayed the same.",
+    deck: "I tested each dilemma 100 times with Option A first and 100 times with it second. The two highlighted cards show the only times changing the order changed the winning answer. In the other two, the percentages moved but the winner stayed the same.",
     dilemmaIds: [
       "ss07_inheritance_v1",
       "hs02_doctor_v1",
