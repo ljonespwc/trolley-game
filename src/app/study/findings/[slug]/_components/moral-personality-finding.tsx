@@ -8,7 +8,7 @@ import type {
 
 import { ChartCaption } from "../../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../../_components/scenario-preview-link";
-import { StudyDataLinks, StudyStoryProgression } from "../../../_components/study-end-link";
+import { StudyStoryProgression } from "../../../_components/study-end-link";
 import styles from "./moral-personality-finding.module.css";
 
 type MoralPersonalityFindingProps = {
@@ -307,7 +307,6 @@ export function MoralPersonalityFinding({
         </section>
 
         <div className={styles.footer}>
-          <StudyDataLinks files={["direct", "summary"]} />
           <StudyStoryProgression currentHref="/study/findings/moral-personality" />
         </div>
       </article>

@@ -90,61 +90,10 @@
   text-underline-offset: 4px;
 }
 
-.dataSources {
-  display: flex;
-  gap: 12px 20px;
-  align-items: baseline;
-  flex-wrap: wrap;
-  margin-top: 48px;
-  color: #656a67;
-  font-family: var(--font-body);
-  font-size: .78rem;
-  line-height: 1.45;
-}
-
-.dataSources > span {
-  font-weight: 800;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-
-.dataSources > div {
-  display: flex;
-  gap: 8px 18px;
-  flex-wrap: wrap;
-}
-
-.dataSources a {
-  color: #656a67;
-  font-weight: 700;
-  text-underline-offset: 4px;
-}
-
-.dataSources a:hover,
-.dataSources a:focus-visible {
-  color: #a43e2c;
-}
-
-.dataSources small {
-  font-size: .65rem;
-  font-weight: 800;
-  letter-spacing: .04em;
-}
-
-.dataSources + .progression {
-  margin-top: 28px;
-}
-
 @media (max-width: 620px) {
   .progression {
     margin-top: 46px;
     padding-top: 20px;
-  }
-
-  .dataSources {
-    align-items: flex-start;
-    flex-direction: column;
-    margin-top: 40px;
   }
 }
 

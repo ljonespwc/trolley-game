@@ -5,7 +5,7 @@ import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
 import { ChartCaption } from "../../_components/chart-caption";
-import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
+import { StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
 export const metadata: Metadata = createPublicMetadata({
@@ -130,7 +130,6 @@ export default function NoSharedMoralCodeStory() {
         </div>
 
         <div className={styles.findingCopy}>
-          <StudyDataLinks files={["direct", "summary"]} />
           <StudyStoryProgression currentHref="/study/stories/no-shared-moral-code" />
         </div>
       </section>
