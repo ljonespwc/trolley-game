@@ -13,8 +13,9 @@ approved and implemented, all eight stories have received focused editorial
 and anti-repetition passes, and the homepage morality and “why now” additions
 have been reviewed in place. The eight-story `Next` plus `See all stories`
 progression is implemented. The complete Methods accordion, aggregate data
-package, data dictionary, and story-level source links are also in place. The
-remaining major work is metadata, final validation, and publication review.
+package, data dictionary, and story-level source links are also in place.
+Metadata and the game and study social-preview families are built, tested, and
+approved. The remaining major work is final validation and publication review.
 
 ## Purpose and authority
 
@@ -406,21 +407,21 @@ later seeks prevalence claims, which would require independent double-coding.
 
 ### 3.5 Final validation and publication
 
-- [ ] Recalculate every headline number from frozen sources.
-- [ ] Verify every chart series, label, denominator, ordering, and static
+- [x] Recalculate every headline number from frozen sources.
+- [x] Verify every chart series, label, denominator, ordering, and static
   fallback.
-- [ ] Verify that original-panel, forecast, reasoning, rationale, operational,
+- [x] Verify that original-panel, forecast, reasoning, rationale, operational,
   authentic-player, and Neal evidence cannot be confused.
-- [ ] Check every internal and external link.
-- [ ] Test desktop, phone, and tablet reading paths.
-- [ ] Test keyboard navigation, focus visibility, headings, alt text, color
+- [x] Check every internal and external link.
+- [x] Test desktop, phone, and tablet reading paths.
+- [x] Test keyboard navigation, focus visibility, headings, alt text, color
   contrast, and reduced-motion behavior.
-- [ ] Check page performance and image loading.
+- [x] Check page performance and image loading.
 - [x] Check titles, descriptions, canonical URLs, Open Graph cards, and social
   share previews.
-- [ ] Run repository checks, report validators, secret scans, and
+- [x] Run repository checks, report validators, secret scans, and
   `git diff --check`.
-- [ ] Complete a final claim-by-claim editorial and methodological review.
+- [x] Complete a final claim-by-claim editorial and methodological review.
 - [ ] Obtain explicit approval before publishing or deploying the microsite.
 
 ## 4. Proposed microsite structure
@@ -554,16 +555,14 @@ visual             -> validated output -> source metadata
   as the study-home headline and social title.
 - [x] Use the existing Trolley Game repository and Vercel project at
   `trolleygame.com/study`.
-- [ ] Approve social-preview copy and images.
+- [x] Approve social-preview copy and images.
 - [ ] Approve the final publication build.
 
 ## 6. Recommended working sequence
 
 ### Current execution order
 
-1. Review and approve the locally generated game and study social previews.
-2. Run the final copy, link, numerical, responsive, accessibility, performance,
-   and publication review.
+1. Obtain explicit approval of the final publication build.
 
 ### Gate A — Preserve and map the evidence
 
@@ -592,17 +591,17 @@ visual             -> validated output -> source metadata
 - [x] Finish integrating the complete Methods and evidence surface; the main
   report, eight-story Findings index, Dilemmas, retained Neal context, and
   Frontier Four pages are integrated.
-- [ ] Connect every evidence and navigation path.
+- [x] Connect every evidence and navigation path.
 
 ### Gate D — Write and polish
 
 - [x] Complete the eight-story public narrative and homepage additions.
-- [ ] Complete the visuals and accessible static fallbacks.
-- [ ] Complete responsive, accessibility, performance, and sharing polish.
+- [x] Complete the visuals and accessible static fallbacks.
+- [x] Complete responsive, accessibility, performance, and sharing polish.
 
 ### Gate E — Validate and publish
 
-- [ ] Complete numerical, source, chart, link, and narrative validation.
+- [x] Complete numerical, source, chart, link, and narrative validation.
 - [ ] Obtain explicit publication approval.
 - [ ] Publish the approved microsite through the chosen route.
 

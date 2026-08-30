@@ -1230,7 +1230,7 @@
 
 .nealStorySource {
   margin: 14px 0 0;
-  color: #737875;
+  color: #626764;
   font-family: var(--font-body);
   font-size: .78rem;
   line-height: 1.5;
@@ -1598,7 +1598,7 @@
   position: absolute;
   z-index: 40;
   bottom: calc(100% + 13px);
-  left: 0;
+  left: 50%;
   width: min(310px, calc(100vw - 36px));
   overflow: hidden;
   color: #171a19;
@@ -1608,7 +1608,7 @@
   text-align: left;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(7px);
+  transform: translate(-50%, 7px);
   visibility: hidden;
   transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
 }
@@ -1616,7 +1616,7 @@
 .scenarioPreviewLink:hover .scenarioPreviewCard,
 .scenarioPreviewLink:focus-within .scenarioPreviewCard {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, 0);
   visibility: visible;
 }
 
@@ -1668,6 +1668,12 @@
 }
 
 @media (hover: none) {
+  .scenarioPreviewCard {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
   .scenarioPreviewCard {
     display: none;
   }
@@ -1748,7 +1754,7 @@
 }
 
 .concentrationReferenceRow header span {
-  color: #777c79;
+  color: #686d6a;
 }
 
 .concentrationTrack {
@@ -3093,6 +3099,12 @@
 .frontierMatrixDesktop thead th:nth-last-child(-n + 5) .scenarioPreviewCard {
   right: 0;
   left: auto;
+  transform: translateY(7px);
+}
+
+.frontierMatrixDesktop thead th:nth-last-child(-n + 5) .scenarioPreviewLink:hover .scenarioPreviewCard,
+.frontierMatrixDesktop thead th:nth-last-child(-n + 5) .scenarioPreviewLink:focus-within .scenarioPreviewCard {
+  transform: translateY(0);
 }
 
 .frontierMatrixDesktop tbody th {
@@ -3460,7 +3472,7 @@
   grid-template-columns: minmax(190px, .8fr) minmax(240px, 1fr) minmax(240px, 1fr);
   gap: 24px;
   padding: 16px 0 13px;
-  color: #6c716e;
+  color: #5b605d;
   font-family: var(--font-body);
   font-size: .68rem;
   font-weight: 800;
@@ -3498,7 +3510,7 @@
 }
 
 .modelGapList article > div > em {
-  color: #6c716e;
+  color: #5b605d;
   font-size: .72rem;
   font-style: normal;
 }
@@ -3581,7 +3593,7 @@
   display: flex;
   justify-content: space-between;
   margin: 24px 0 7px;
-  color: #7a7e7b;
+  color: #656a67;
   font-size: .64rem;
 }
 
@@ -3637,7 +3649,7 @@
 
 .reasoningChanges p {
   margin: 2px 0 0;
-  color: #6a6f6c;
+  color: #5b605d;
   font-size: .72rem;
 }
 

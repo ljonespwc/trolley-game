@@ -3,7 +3,7 @@
 **Status:** Active production control
 **Created:** August 27, 2026
 **Revised:** August 29, 2026
-**Scope:** Run final production validation after the completed local metadata build
+**Scope:** Final production validation complete; awaiting publication approval
 **Canonical checklist:** `microsite-production-checklist.md`
 **Evidence architecture:** `analysis/checkpoint-5a-evidence-navigation-map.md`
 **Story-retention audit:** `analysis/checkpoint-5b-five-story-evidence-retention-map.md` — approved and implemented
@@ -71,11 +71,10 @@ history, but they are no longer public production targets.
 ## Immediate production order
 
 The five-story evidence-retention audit is approved and implemented. The five
-stories no longer have a substantive evidence-recovery dependency.
+stories no longer have a substantive evidence-recovery dependency. Final
+cross-page validation is complete.
 
-1. Review the locally generated game and study social-preview families.
-2. Run final cross-page copy, link, numerical, chart, accessibility,
-   performance, desktop, tablet, mobile, and publication validation.
+1. Obtain explicit approval of the final publication build.
 
 ## Public navigation rules
 
@@ -158,7 +157,7 @@ Every remaining page follows the same sequence:
 - [x] All eight stories use the shared `Next story` plus `See all stories`
   progression in Findings-index order.
 - [x] The complete Methods and evidence surface documents the final report.
-- [ ] Internal links, redirects, metadata, desktop/mobile layouts,
+- [x] Internal links, redirects, metadata, desktop/mobile layouts,
   accessibility, and headline numbers pass final validation.
 - [x] The twenty locked dilemma pages remain unchanged through the story build;
   verify that invariant again during final validation.
