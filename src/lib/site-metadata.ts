@@ -56,11 +56,11 @@ export function createPublicMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: new URL(path, SITE_URL).toString() },
     openGraph: {
       type,
       locale: "en_US",
-      url: path,
+      url: new URL(path, SITE_URL).toString(),
       siteName: theme === "study" ? STUDY_NAME : SITE_NAME,
       title: socialTitle,
       description,

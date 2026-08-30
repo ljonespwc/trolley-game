@@ -12,11 +12,11 @@ describe("site metadata", () => {
       image: "/assets/scenarios/review/hs02-doctor-3a-v2.png",
     });
 
-    expect(metadata.alternates).toEqual({ canonical: "/study/atlas" });
+    expect(metadata.alternates).toEqual({ canonical: "https://trolleygame.com/study/atlas" });
     expect(metadata.openGraph).toMatchObject({
       title: "The Twenty Dilemmas",
       description: "Explore the dilemmas.",
-      url: "/study/atlas",
+      url: "https://trolleygame.com/study/atlas",
       siteName: "The Trolley Game AI Study",
     });
     expect(metadata.twitter).toMatchObject({
