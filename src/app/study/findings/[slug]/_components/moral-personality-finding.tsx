@@ -8,7 +8,6 @@ import type {
 
 import { ChartCaption } from "../../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../../_components/scenario-preview-link";
-import { StudyAuthor } from "../../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../../_components/study-end-link";
 import styles from "./moral-personality-finding.module.css";
 
@@ -134,7 +133,6 @@ export function MoralPersonalityFinding({
             often rewarded merit and protected the person making the choice. But those patterns looked less
             like personality once I examined how they were calculated.
           </p>
-          <StudyAuthor variant="story" />
         </header>
 
         <section className={styles.profileSection} aria-labelledby="profile-contrast-heading">

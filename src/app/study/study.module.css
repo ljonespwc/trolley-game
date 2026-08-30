@@ -72,9 +72,20 @@
 }
 
 .studyWordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .48rem;
   color: #171a19 !important;
-  font-weight: 800;
-  letter-spacing: -.025em;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+
+.studyByline {
+  color: #68645e;
+  font-size: .72rem;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 
 .studyNav nav {

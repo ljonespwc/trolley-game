@@ -4,7 +4,6 @@ import { getPanelDilemmas } from "@/lib/study-source";
 import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
-import { StudyAuthor } from "../../_components/study-author";
 import { ChartCaption } from "../../_components/chart-caption";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
@@ -33,7 +32,6 @@ export default function NoSharedMoralCodeStory() {
           <p className={styles.findingDeck}>
             Most models acted as if the answer were obvious. They just didn&apos;t agree on what the obvious answer was.
           </p>
-          <StudyAuthor variant="story" />
           <p>
             People often ask what AI thinks, as though twelve leading models are different windows into the same mind. Repeating the test hundreds of times made that shorthand fall apart. The models frequently settled on one answer and stayed there. Which answer they chose depended on the model.
           </p>

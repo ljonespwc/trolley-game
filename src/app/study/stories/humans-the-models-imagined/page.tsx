@@ -11,7 +11,6 @@ import {
 import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
-import { StudyAuthor } from "../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import { ForecastDivergenceChart, MoralDirectionChart } from "../../_components/study-charts";
 import styles from "../../study.module.css";
@@ -70,7 +69,6 @@ export default function HumansTheModelsImaginedStory() {
           <p className={styles.chapterDeck}>
             The models thought humans would be more self-protective, more cautious, and less willing to step in than they were themselves.
           </p>
-          <StudyAuthor variant="story" />
         </header>
 
         <div className={styles.chapterLead}>

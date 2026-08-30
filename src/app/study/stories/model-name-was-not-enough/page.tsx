@@ -9,7 +9,6 @@ import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ChartCaption } from "../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
-import { StudyAuthor } from "../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "./configuration-story.module.css";
 
@@ -102,7 +101,6 @@ export default function ModelNameWasNotEnoughStory() {
           <p>
             Most results held. A few changed completely when I reversed the choices or repeated the test.
           </p>
-          <StudyAuthor variant="story" />
         </header>
 
         <section className={styles.lead}>

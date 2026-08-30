@@ -26,7 +26,9 @@ export default function StudyLayout({ children }: Readonly<{ children: React.Rea
         </a>
         <header className={styles.studyNav}>
           <Link className={styles.studyWordmark} href="/study">
-            The Study
+            <span>The Study</span>
+            {" "}
+            <span className={styles.studyByline}>by Lance Jones</span>
           </Link>
           <StudyNavigation />
         </header>

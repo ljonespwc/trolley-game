@@ -12,7 +12,6 @@ import {
   ModelPairDistanceSpectrum,
   RegionalDirectionChart,
 } from "../../_components/study-charts";
-import { StudyAuthor } from "../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
@@ -38,7 +37,6 @@ export default function ModelPassportsStory() {
           <p className={styles.chapterDeck}>
             The U.S. and Chinese model groups agreed on every winner. They differed in how strongly they leaned.
           </p>
-          <StudyAuthor variant="story" />
         </header>
 
         <div className={styles.chapterLead}>

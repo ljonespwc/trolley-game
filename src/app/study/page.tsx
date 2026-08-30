@@ -6,7 +6,6 @@ import { Fragment } from "react";
 import { getCanonicalIntroduction, type StudyInlinePart } from "@/lib/study-source";
 import { createPublicMetadata } from "@/lib/site-metadata";
 
-import { StudyAuthor } from "./_components/study-author";
 import styles from "./study.module.css";
 
 export const metadata: Metadata = createPublicMetadata({
@@ -36,7 +35,6 @@ export default function StudyPage() {
         <header>
           <h1>{introduction.headline}</h1>
           <p className="dek">{introduction.deck}</p>
-          <StudyAuthor variant="home" />
         </header>
         <article>
           {introduction.sections.map((section, sectionIndex) => (

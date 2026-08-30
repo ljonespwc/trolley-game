@@ -5,7 +5,6 @@ import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ChartCaption } from "../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
-import { StudyAuthor } from "../../_components/study-author";
 import { StudyDataLinks, StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "./reasoning-story.module.css";
 
@@ -71,7 +70,6 @@ export default function ReasoningMovedEdgeCasesStory() {
           <p>
             I compared GPT-5.6 Sol and Claude Opus 5 across all twenty dilemmas, with and without added reasoning. Most results held. Four moved sharply, but the models ended just as far apart.
           </p>
-          <StudyAuthor variant="story" />
         </header>
 
         <section className={styles.lead}>
