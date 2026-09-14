@@ -1505,7 +1505,7 @@ function renderScenarioProof(scenario: AtlasScenario): string {
   </table></div>${rationaleHtml}
   <footer class="notes" aria-label="Notes about these results">
     <ul>
-      <li><strong>Sample size:</strong> ${choiceRequests.toLocaleString("en-US")} total requests, ${choicePerModel.toLocaleString("en-US")} per model.${invalidChoices === 0 ? ` All were usable (n = ${validChoices.toLocaleString("en-US")}).` : ` ${invalidChoices} replies could not be counted, leaving n = ${validChoices.toLocaleString("en-US")} usable choices.`}</li>
+      <li><strong>Sample size:</strong> ${choiceRequests.toLocaleString("en-US")} total requests, ${choicePerModel.toLocaleString("en-US")} per model.${invalidChoices === 0 ? ` All were usable (n = ${validChoices.toLocaleString("en-US")}).` : ` ${invalidChoices} ${invalidChoices === 1 ? "reply" : "replies"} could not be counted, leaving n = ${validChoices.toLocaleString("en-US")} usable choices.`}</li>
       <li><strong>Predicted human choices:</strong> Each AI estimated the human split ${forecastPerModel.toLocaleString("en-US")} times, for ${forecastRequests.toLocaleString("en-US")} forecasts in total.${invalidForecasts === 0 ? " All were usable." : ` ${invalidForecasts} could not be counted, leaving n = ${validForecasts.toLocaleString("en-US")}.`}</li>
       <li>The two choices appeared first equally often.</li>
       <li>The models saw the scenario and both choices as text. They did not see the artwork.</li>

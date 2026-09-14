@@ -55,6 +55,15 @@ describe("study source adapters", () => {
     });
   });
 
+  it("uses singular grammar when one scenario reply could not be counted", () => {
+    const notes = getScenarioAtlasIndex().flatMap((scenario) => (
+      scenario.notes.map((note) => note.map((part) => part.text).join(""))
+    ));
+
+    expect(notes.filter((note) => note.includes("1 reply could not be counted"))).toHaveLength(9);
+    expect(notes.some((note) => note.includes("1 replies could not be counted"))).toBe(false);
+  });
+
   it("loads all approved finding-index entries", () => {
     expect(getFindingIndex()).toHaveLength(16);
   });
