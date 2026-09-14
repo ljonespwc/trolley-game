@@ -160,6 +160,22 @@
   margin: 0 auto 1.25em;
 }
 
+.introduction :global(p a) {
+  color: #b44732;
+  text-decoration: underline;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .18em;
+}
+
+.introduction :global(p a:hover) {
+  color: #7d3022;
+}
+
+.introduction :global(p a:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .introduction :global(.opening) {
   font-size: 1.26rem;
   line-height: 1.65;

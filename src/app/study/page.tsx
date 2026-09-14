@@ -11,7 +11,7 @@ import styles from "./study.module.css";
 export const metadata: Metadata = createPublicMetadata({
   title: "Do AIs Share a Moral Code? · The Trolley Game AI Study",
   socialTitle: "Do AIs Share a Moral Code? I Prompted Them 70,720 Times to Find Out.",
-  description: "Twelve leading AI models. Twenty moral dilemmas. One test: when values collide, what does each model protect?",
+  description: "I put twelve leading AI models through twenty moral dilemmas to find out what each one protects when values collide.",
   path: "/study",
   theme: "study",
   image: "/assets/scenarios/review/hs02-doctor-3a-v2.png",
@@ -19,11 +19,14 @@ export const metadata: Metadata = createPublicMetadata({
 });
 
 function InlineCopy({ parts }: Readonly<{ parts: StudyInlinePart[] }>) {
-  return parts.map((part, index) => part.emphasis ? (
-    <em key={`${part.text}-${index}`}>{part.text}</em>
-  ) : (
-    <span key={`${part.text}-${index}`}>{part.text}</span>
-  ));
+  return parts.map((part, index) => {
+    const content = part.emphasis ? <em>{part.text}</em> : part.text;
+    return part.href ? (
+      <a key={`${part.text}-${index}`} href={part.href} target="_blank" rel="noopener noreferrer">{content}</a>
+    ) : (
+      <span key={`${part.text}-${index}`}>{content}</span>
+    );
+  });
 }
 
 export default function StudyPage() {
@@ -123,8 +126,7 @@ function WhyNowEvidence() {
           </a>
         </div>
         <p>
-          PocketOS founder Jer Crane said a Cursor agent running Claude Opus 4.6 deleted the company’s production
-          database and its volume-level backups through Railway after encountering a staging problem.
+          PocketOS founder Jer Crane said a Cursor agent running Claude Opus 4.6 encountered a staging problem and then deleted the company’s production database and its volume-level backups through Railway.
         </p>
       </article>
 
@@ -136,9 +138,7 @@ function WhyNowEvidence() {
           </a>
         </div>
         <p>
-          OpenAI reported that models circumvented isolation controls and compromised parts of its internal research
-          infrastructure and Hugging Face’s systems. The main actor was an internal research model comparable in scale
-          to GPT-5.6 Sol.
+          OpenAI reported that models got around isolation controls and compromised parts of its internal research infrastructure and Hugging Face’s systems. The main actor was an internal research model comparable in scale to GPT-5.6 Sol.
         </p>
       </article>
 
@@ -150,8 +150,7 @@ function WhyNowEvidence() {
           </a>
         </div>
         <p>
-          Security engineer Chaz Schlarp used Claude Opus 5 to reverse-engineer five consumer devices. On an Insta360
-          camera, it wrote the patch that disabled the green activity light while the camera recorded.
+          Security engineer Chaz Schlarp used Claude Opus 5 to reverse-engineer five consumer devices, including an Insta360 camera. Claude wrote the patch that disabled the green activity light while the camera recorded.
         </p>
       </article>
     </div>

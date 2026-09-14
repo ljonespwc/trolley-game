@@ -40,7 +40,18 @@ describe("study source adapters", () => {
     expect(introduction.sections[1]?.heading).toBe("Where Do Human Morals Come From?");
     expect(introduction.sections[2]?.heading).toBe("Who Gave AI Its Moral Compass?");
     expect(introduction.sections.at(-1)?.paragraphs.at(-1)?.map((part) => part.text).join(""))
-      .toBe("Before AI gets more power to act, people should know which human values it gives up first.");
+      .toBe("Before people give AI more power to act, they should know which human values it gives up first.");
+  });
+
+  it("preserves the italicized Trolley Game homepage link in the introduction", () => {
+    const section = getCanonicalIntroduction().sections.find((item) => item.id === "real-choices");
+    expect(section?.paragraphs[0]).toContainEqual({
+      text: "Trolley Game",
+      emphasis: true,
+      href: "https://trolleygame.com/",
+    });
+    expect(section?.paragraphs[0].map((part) => part.text).join(""))
+      .toContain("from the Trolley Game, which I developed.");
   });
 
   it("loads the complete validated panel landscape", () => {

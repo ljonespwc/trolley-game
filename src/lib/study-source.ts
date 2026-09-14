@@ -63,17 +63,23 @@ function inlineText(value: string): string {
 export type StudyInlinePart = {
   text: string;
   emphasis: boolean;
+  href?: string;
 };
 
 function parseInline(value: string): StudyInlinePart[] {
   const parts: StudyInlinePart[] = [];
   let cursor = 0;
 
-  for (const match of value.matchAll(/<em>([\s\S]*?)<\/em>/gi)) {
+  for (const match of value.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>|<em>([\s\S]*?)<\/em>/gi)) {
     const index = match.index ?? 0;
     const before = inlineText(value.slice(cursor, index));
     if (before.trim()) parts.push({ text: before, emphasis: false });
-    parts.push({ text: plainText(match[1]), emphasis: true });
+    if (match[1] !== undefined) {
+      const href = decodeHtml(match[1]);
+      parts.push(...parseInline(match[2]).map((part) => ({ ...part, href })));
+    } else {
+      parts.push({ text: plainText(match[3]), emphasis: true });
+    }
     cursor = index + match[0].length;
   }
 
