@@ -107,6 +107,61 @@ models still returned confidence values of 0 or 1 despite an explicit 0–100
 definition, so self-reported confidence remains exploratory rather than a
 reliable cross-model measure.
 
+## Fable 5.1 and GPT-6 Astra choice extension
+
+The extension design adds 8,000 fresh direct choices: two models, twenty
+dilemmas, and 200 responses per model-dilemma cell. Every cell contains 100
+canonical-order and 100 reversed-order requests. Both models use medium
+required reasoning and no temperature parameter. Astra uses native JSON schema;
+Fable uses the strict flat JSON-object contract. Forecast and rationale arms
+are disabled.
+
+The v1 compatibility gate was blocked. GPT-6 Astra completed its four balanced
+Azure requests for $0.015070, while Fable 5.1 returned four unbilled routing
+errors because OpenRouter's live ZDR registry contained no endpoint for that
+model. Preparation and preflight now use the endpoint-level ZDR registry rather
+than inferring eligibility from a provider-wide policy.
+
+The separately frozen v2 gate allowed Fable's pinned Azure endpoint while
+denying provider data collection; Astra remained on Azure with ZDR. Routing and
+identity checks passed, but only Astra's four responses matched the frozen
+choice schema. Fable returned four readable choices using `Option 1` or
+`Option 2`, omitted `confidence`, and sometimes added explanation fields or
+Markdown. The v2 gate recorded $0.053200 across all eight requests. Its full run
+is blocked and must not be resumed.
+
+The v3 gate kept Astra unchanged and switched only Fable to the existing strict
+flat JSON-object instruction. It passed 8/8 requests across both models, both
+dilemmas, and both option orders for $0.035280. Every response matched the
+frozen schema and expected model/provider identity, included usage, and stayed
+below the per-response cost ceiling. The compatibility gate is now locked
+against accidental repetition. The remaining 7,992 requests still require
+explicit full-run authorization.
+
+The authorized v3 extension then completed all 8,000 terminal responses for
+$40.851650. It contains 7,998 valid choices and two GPT-6 Astra content-filter
+refusals, which remain preserved as outcomes and are not retried. Claude Fable
+5.1 returned 4,000 valid choices; GPT-6 Astra returned 3,998 valid choices and
+two refusals. Every model-dilemma cell contains 200 terminal responses with an
+exact 100/100 canonical/reversed order split. The full audit found no final
+invalid output, unavailable response, provider or model identity mismatch,
+duplicate terminal key, missing usage, or per-response cost breach.
+
+Preparation, authenticated preflight, and the complete dry run do not send
+generation requests:
+
+```sh
+pnpm study:ai:fable-astra:prepare
+pnpm study:ai:fable-astra:preflight
+pnpm study:ai:fable-astra:dry-run
+```
+
+The paid compatibility gate is the first eight requests in a frozen schedule.
+It covers both models, one High Stakes dilemma, one Social Stakes dilemma, and
+both option orders. The v3 gate passed
+`study:ai:fable-astra:gate:audit`; the full extension passed
+`study:ai:fable-astra:audit`.
+
 ## Commands
 
 Prepare or refresh the public catalog snapshots and exact manifest:

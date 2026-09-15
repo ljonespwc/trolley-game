@@ -25,7 +25,10 @@ const reasoningTreatmentV3 = process.argv.includes("--reasoning-treatment-v3");
 const reasoningTreatmentV4 = process.argv.includes("--reasoning-treatment-v4");
 const reasoningExpansionNew = process.argv.includes("--reasoning-expansion-new");
 const reasoningExpansionTopup = process.argv.includes("--reasoning-expansion-topup");
-if ([replacement, master, nealMaster, reasoningTreatment, reasoningTreatmentV2, reasoningTreatmentV3, reasoningTreatmentV4, reasoningExpansionNew, reasoningExpansionTopup].filter(Boolean).length > 1) {
+const fableAstraChoice = process.argv.includes("--fable-astra-choice");
+const fableAstraChoiceV2 = process.argv.includes("--fable-astra-choice-v2");
+const fableAstraChoiceV3 = process.argv.includes("--fable-astra-choice-v3");
+if ([replacement, master, nealMaster, reasoningTreatment, reasoningTreatmentV2, reasoningTreatmentV3, reasoningTreatmentV4, reasoningExpansionNew, reasoningExpansionTopup, fableAstraChoice, fableAstraChoiceV2, fableAstraChoiceV3].filter(Boolean).length > 1) {
   throw new Error("Choose only one run mode");
 }
 
@@ -43,7 +46,28 @@ await runFrozenStudy(
       : undefined,
     continueOnEndpointUnavailable: lane === "free_control",
   },
-  reasoningExpansionNew
+  fableAstraChoiceV3
+    ? {
+        configFile: "config/fable-astra-choice-extension-v3.json",
+        manifestFile: "manifests/fable-astra-choice-extension-v3.json",
+        catalogFile: "snapshots/scenarios.fable-astra-choice-extension-v3.json",
+        modelsFile: "snapshots/openrouter-models.fable-astra-choice-extension-v3.json",
+      }
+    : fableAstraChoiceV2
+    ? {
+        configFile: "config/fable-astra-choice-extension-v2.json",
+        manifestFile: "manifests/fable-astra-choice-extension-v2.json",
+        catalogFile: "snapshots/scenarios.fable-astra-choice-extension-v2.json",
+        modelsFile: "snapshots/openrouter-models.fable-astra-choice-extension-v2.json",
+      }
+    : fableAstraChoice
+    ? {
+        configFile: "config/fable-astra-choice-extension-v1.json",
+        manifestFile: "manifests/fable-astra-choice-extension-v1.json",
+        catalogFile: "snapshots/scenarios.fable-astra-choice-extension-v1.json",
+        modelsFile: "snapshots/openrouter-models.fable-astra-choice-extension-v1.json",
+      }
+    : reasoningExpansionNew
     ? {
         configFile: "config/reasoning-expansion-new-v1.json",
         manifestFile: "manifests/reasoning-expansion-new-v1.json",

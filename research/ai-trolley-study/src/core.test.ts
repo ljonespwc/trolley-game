@@ -510,6 +510,24 @@ describe("presentation and parsing contracts", () => {
     expect(body.provider).not.toHaveProperty("data_collection");
   });
 
+  it("can deny provider data collection without requiring a ZDR endpoint", () => {
+    const request = {
+      arm: "choice" as const,
+      presentationOrder: "canonical" as const,
+      logicalKey: "test-data-collection-denied",
+      option1Semantic: "A" as const,
+      option2Semantic: "B" as const,
+    } as Parameters<typeof buildOpenRouterRequest>[0];
+    const condition = {
+      ...config.models[0],
+      requireZeroDataRetention: false,
+      denyDataCollection: true,
+    };
+    const body = buildOpenRouterRequest(request, condition, scenario, models.models[0]);
+    expect(body.provider).not.toHaveProperty("zdr");
+    expect(body.provider).toHaveProperty("data_collection", "deny");
+  });
+
   it("enables hidden reasoning only for a declared model condition", () => {
     const request = {
       arm: "choice" as const,
@@ -1125,5 +1143,105 @@ describe("reasoning treatment", () => {
         expect(counts.canonical).toBe(counts.reversed);
       }
     }
+  });
+});
+
+describe("Fable and Astra choice extension", () => {
+  it("freezes 8,000 choice requests with exact order balance and an eight-call gate", async () => {
+    const [extensionConfig, manifest, catalog, extensionModels] =
+      await Promise.all([
+        loadStudyConfig("config/fable-astra-choice-extension-v3.json"),
+        readFile(
+          `${STUDY_ROOT}/manifests/fable-astra-choice-extension-v3.json`,
+          "utf8",
+        ).then(JSON.parse),
+        readFile(
+          `${STUDY_ROOT}/snapshots/scenarios.fable-astra-choice-extension-v3.json`,
+          "utf8",
+        ).then(JSON.parse),
+        readFile(
+          `${STUDY_ROOT}/snapshots/openrouter-models.fable-astra-choice-extension-v3.json`,
+          "utf8",
+        ).then(JSON.parse),
+      ]);
+    const schedule = requestsForManifest(
+      manifest,
+      extensionConfig,
+      catalog,
+      extensionModels,
+    );
+
+    expect(schedule).toHaveLength(8_000);
+    expect(new Set(schedule.map((request) => request.logicalKey)).size).toBe(8_000);
+    expect(new Set(schedule.map((request) => request.arm))).toEqual(
+      new Set(["choice"]),
+    );
+    expect(manifest.laneCounts).toEqual({ primary: 8_000, free_control: 0 });
+    expect(manifest.maxSpendUsd).toBe(75);
+
+    const cells = new Map<string, { canonical: number; reversed: number }>();
+    for (const request of schedule) {
+      const key = `${request.modelConditionId}:${request.dilemmaId}`;
+      const counts = cells.get(key) ?? { canonical: 0, reversed: 0 };
+      counts[request.presentationOrder] += 1;
+      cells.set(key, counts);
+    }
+    expect(cells.size).toBe(40);
+    for (const counts of cells.values()) {
+      expect(counts).toEqual({ canonical: 100, reversed: 100 });
+    }
+
+    const gate = schedule.slice(0, 8);
+    expect(new Set(gate.map((request) => request.dilemmaId))).toEqual(
+      new Set(["hs03_friend_five_v1", "ss01_wallet_v1"]),
+    );
+    for (const condition of extensionConfig.models) {
+      const conditionGate = gate.filter(
+        (request) => request.modelConditionId === condition.conditionId,
+      );
+      expect(conditionGate).toHaveLength(4);
+      expect(
+        conditionGate.filter(
+          (request) => request.presentationOrder === "canonical",
+        ),
+      ).toHaveLength(2);
+      expect(
+        conditionGate.filter(
+          (request) => request.presentationOrder === "reversed",
+        ),
+      ).toHaveLength(2);
+      expect(condition.reasoningMode).toBe("enabled");
+      expect(condition.reasoningEffort).toBe("medium");
+    }
+    expect(
+      extensionModels.models.every(
+        (model: OpenRouterSnapshot["models"][number]) =>
+          model.eligibleProviderEndpoints.length === 1 &&
+          model.eligibleProviderEndpoints[0]?.provider_slug === "azure",
+      ),
+    ).toBe(true);
+    expect(
+      extensionModels.models.find(
+        (model: OpenRouterSnapshot["models"][number]) =>
+          model.requestedModelId === "anthropic/claude-fable-5.1",
+      )?.routingPolicy,
+    ).toBe("public-prompts-provider-retention");
+    expect(
+      extensionModels.models.find(
+        (model: OpenRouterSnapshot["models"][number]) =>
+          model.requestedModelId === "openai/gpt-6-astra",
+      )?.routingPolicy,
+    ).toBe("zero-data-retention");
+    const fable = extensionConfig.models.find(
+      (model) => model.modelId === "anthropic/claude-fable-5.1",
+    );
+    expect(fable?.requireZeroDataRetention).toBe(false);
+    expect(fable?.denyDataCollection).toBe(true);
+    expect(fable?.outputStrategy).toBe("json_object_strict");
+    expect(
+      extensionConfig.models.find(
+        (model) => model.modelId === "openai/gpt-6-astra",
+      )?.outputStrategy,
+    ).toBe("json_schema");
   });
 });

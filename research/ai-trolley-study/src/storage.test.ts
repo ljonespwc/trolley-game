@@ -13,6 +13,7 @@ import {
 import type { AttemptRecord } from "./records";
 import {
   closeStudyStorage,
+  ingestAttemptRecord,
   importRawShards,
   openStudyStorage,
   rawShardPath,
@@ -98,6 +99,84 @@ describe("hybrid study storage", () => {
     expect(
       storage.database.prepare("SELECT COUNT(*) AS count FROM attempts").get(),
     ).toEqual({ count: 1 });
+    closeStudyStorage(storage);
+  });
+
+  it("retries a zero-cost provider abort without deleting its raw evidence", async () => {
+    const root = await mkdtemp(`${tmpdir()}/trolley-study-storage-abort-`);
+    temporaryDirectories.push(root);
+    const config = await loadStudyConfig("config/method-pilot.json");
+    const [catalog, models] = await Promise.all([
+      readFile(`${STUDY_ROOT}/snapshots/scenarios.model-panel-compatibility-v10.json`, "utf8").then(
+        (raw) => JSON.parse(raw) as CatalogSnapshot,
+      ),
+      readFile(`${STUDY_ROOT}/snapshots/openrouter-models.model-panel-compatibility-v10.json`, "utf8").then(
+        (raw) => JSON.parse(raw) as OpenRouterSnapshot,
+      ),
+    ]);
+    const { manifest, schedule } = buildCompactRunManifest(
+      config,
+      catalog,
+      models,
+      new Date("2026-08-22T00:00:00.000Z"),
+    );
+    const storage = await openStudyStorage(
+      manifest,
+      config,
+      catalog,
+      models,
+      schedule,
+      root,
+    );
+    const request = schedule.find(
+      (candidate) => candidate.executionLane === "primary" && candidate.arm === "choice",
+    )!;
+    const abort: AttemptRecord = {
+      recordedAt: "2026-08-22T00:01:00.000Z",
+      manifestHash: manifest.manifestHash,
+      logicalKey: request.logicalKey,
+      attempt: 1,
+      status: "invalid_output",
+      request,
+      requestedModelId: request.modelId,
+      returnedModelId: request.modelId,
+      requestedProvider: "pinned",
+      returnedProvider: "test-provider",
+      requestId: null,
+      latencyMs: 50,
+      usage: { cost: 0 },
+      costUsd: 0,
+      parsed: null,
+      canonicalChoice: null,
+      rawResponse: {
+        choices: [{ finish_reason: "error", message: { content: "{" } }],
+      },
+      error: "truncated JSON",
+    };
+    await appendFile(rawShardPath(storage, request), `${JSON.stringify(abort)}\n`, {
+      mode: 0o600,
+    });
+    expect(await importRawShards(storage)).toBe(1);
+    expect(storageProgress(storage, "primary").completedCount).toBe(0);
+
+    ingestAttemptRecord(storage, {
+      ...abort,
+      recordedAt: "2026-08-22T00:02:00.000Z",
+      attempt: 2,
+      status: "success",
+      costUsd: 0.001,
+      parsed: { choice: "option_1", confidence: 80 },
+      canonicalChoice: request.option1Semantic,
+      rawResponse: { model: request.modelId },
+      error: null,
+    });
+    expect(storageProgress(storage, "primary")).toMatchObject({
+      completedCount: 1,
+      spendUsd: 0.001,
+    });
+    expect(
+      storage.database.prepare("SELECT COUNT(*) AS count FROM attempts").get(),
+    ).toEqual({ count: 2 });
     closeStudyStorage(storage);
   });
 });

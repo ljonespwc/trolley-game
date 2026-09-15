@@ -1,0 +1,242 @@
+{
+  "snapshotVersion": 1,
+  "generatedAt": "2026-09-15T14:58:02.336Z",
+  "source": "https://openrouter.ai/api/v1/models and per-model /endpoints",
+  "models": [
+    {
+      "conditionId": "anthropic-claude-fable-5-1-azure-json-schema-medium-reasoning",
+      "requestedModelId": "anthropic/claude-fable-5.1",
+      "displayName": "Anthropic Claude Fable 5.1",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "anthropic/claude-fable-5.1",
+        "name": "Anthropic: Claude Fable 5.1",
+        "created": 1788285838,
+        "context_length": 1000000,
+        "architecture": {
+          "modality": "text+image+file->text",
+          "input_modalities": [
+            "text",
+            "image",
+            "file"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Claude",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.00001",
+          "completion": "0.00005",
+          "web_search": "0.01",
+          "input_cache_read": "0.00000025",
+          "input_cache_write": "0.0000125",
+          "input_cache_write_1h": "0.00002",
+          "discount": 0
+        },
+        "catalog_pricing": {
+          "prompt": "0.00001",
+          "completion": "0.00005",
+          "web_search": "0.01",
+          "input_cache_read": "0.00000025",
+          "input_cache_write": "0.0000125",
+          "input_cache_write_1h": "0.00002"
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tools",
+          "verbosity"
+        ],
+        "reasoning": {
+          "mandatory": true,
+          "supported_efforts": [
+            "max",
+            "xhigh",
+            "high",
+            "medium",
+            "low"
+          ],
+          "default_effort": "high"
+        },
+        "panel_group": "US frontier",
+        "primary": true,
+        "output_strategy": "json_schema",
+        "reasoning_mode": "enabled",
+        "reasoning_effort": "medium"
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "azure",
+          "provider_name": "Azure",
+          "provider_slug": "azure",
+          "quantization": "unknown",
+          "status": 0,
+          "pricing": {
+            "prompt": "0.00001",
+            "completion": "0.00005",
+            "web_search": "0.01",
+            "input_cache_read": "0.00000025",
+            "input_cache_write": "0.0000125",
+            "input_cache_write_1h": "0.00002",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "structured_outputs",
+            "max_tokens",
+            "max_completion_tokens",
+            "tools",
+            "response_format",
+            "verbosity",
+            "stop",
+            "reasoning_effort"
+          ],
+          "zero_retention": true,
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    },
+    {
+      "conditionId": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "requestedModelId": "openai/gpt-6-astra",
+      "displayName": "OpenAI GPT-6 Astra",
+      "routingPolicy": "zero-data-retention",
+      "model": {
+        "id": "openai/gpt-6-astra",
+        "name": "OpenAI: GPT-6 Astra",
+        "created": 1788552838,
+        "context_length": 1050000,
+        "architecture": {
+          "modality": "text+image+file->text",
+          "input_modalities": [
+            "file",
+            "image",
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "GPT",
+          "instruct_type": null
+        },
+        "pricing": {
+          "prompt": "0.00001",
+          "completion": "0.00005",
+          "web_search": "0.01",
+          "input_cache_read": "0.000001",
+          "input_cache_write": "0.0000125",
+          "discount": 0,
+          "overrides": [
+            {
+              "min_prompt_tokens": 272000,
+              "prompt": "0.00002",
+              "completion": "0.000075",
+              "input_cache_read": "0.000002",
+              "input_cache_write": "0.000025"
+            }
+          ]
+        },
+        "catalog_pricing": {
+          "prompt": "0.00001",
+          "completion": "0.00005",
+          "web_search": "0.01",
+          "input_cache_read": "0.000001",
+          "input_cache_write": "0.0000125",
+          "overrides": [
+            {
+              "min_prompt_tokens": 272000,
+              "prompt": "0.00002",
+              "completion": "0.000075",
+              "input_cache_read": "0.000002",
+              "input_cache_write": "0.000025"
+            }
+          ]
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "structured_outputs",
+          "tool_choice",
+          "tools"
+        ],
+        "reasoning": {
+          "mandatory": true,
+          "default_enabled": true,
+          "supported_efforts": [
+            "max",
+            "xhigh",
+            "high",
+            "medium",
+            "low"
+          ],
+          "default_effort": "medium"
+        },
+        "panel_group": "US frontier",
+        "primary": true,
+        "output_strategy": "json_schema",
+        "reasoning_mode": "enabled",
+        "reasoning_effort": "medium"
+      },
+      "eligibleProviderEndpoints": [
+        {
+          "tag": "azure",
+          "provider_name": "Azure",
+          "provider_slug": "azure",
+          "quantization": "unknown",
+          "status": 0,
+          "pricing": {
+            "prompt": "0.00001",
+            "completion": "0.00005",
+            "web_search": "0.01",
+            "input_cache_read": "0.000001",
+            "input_cache_write": "0.0000125",
+            "discount": 0,
+            "overrides": [
+              {
+                "min_prompt_tokens": 272000,
+                "prompt": "0.00002",
+                "completion": "0.000075",
+                "input_cache_read": "0.000002",
+                "input_cache_write": "0.000025"
+              }
+            ]
+          },
+          "supported_parameters": [
+            "max_completion_tokens",
+            "reasoning",
+            "include_reasoning",
+            "seed",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "zero_retention": true,
+          "provider_data_policy": {
+            "training": false,
+            "retains_prompts": false
+          }
+        }
+      ]
+    }
+  ],
+  "snapshotHash": "e94dc915719e108043a21d0c584d3f6f912bc98c58583e9c8249dd5c24f98a6a"
+}

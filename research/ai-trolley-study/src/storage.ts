@@ -11,7 +11,11 @@ import {
   type ScheduledRequest,
   type StudyConfig,
 } from "./core";
-import { isTerminalStatus, type AttemptRecord } from "./records";
+import {
+  isRetryableZeroCostProviderAbort,
+  isTerminalStatus,
+  type AttemptRecord,
+} from "./records";
 
 const SCHEMA_VERSION = 1;
 const ATTEMPT_TRANSACTION_BATCH_SIZE = 100;
@@ -259,6 +263,7 @@ export type StudyStorage = {
   databasePath: string;
   rawDirectory: string;
   pendingAttemptRecords: number;
+  transactionOpen: boolean;
 };
 
 function finishAttemptRecord(storage: StudyStorage): void {
@@ -266,6 +271,7 @@ function finishAttemptRecord(storage: StudyStorage): void {
   if (storage.pendingAttemptRecords < ATTEMPT_TRANSACTION_BATCH_SIZE) return;
   storage.database.exec("COMMIT");
   storage.pendingAttemptRecords = 0;
+  storage.transactionOpen = false;
 }
 
 export async function openStudyStorage(
@@ -428,9 +434,11 @@ export async function openStudyStorage(
     databasePath,
     rawDirectory,
     pendingAttemptRecords: 0,
+    transactionOpen: false,
   };
   try {
     await importRawShards(storage);
+    discardRetryableZeroCostProviderAborts(storage);
     return storage;
   } catch (error) {
     database.close();
@@ -450,7 +458,10 @@ export function ingestAttemptRecord(
   if (!run || run.manifest_hash !== record.manifestHash) {
     throw new Error(`Attempt record does not belong to the open study manifest`);
   }
-  if (!storage.database.isTransaction) storage.database.exec("BEGIN IMMEDIATE");
+  if (!storage.transactionOpen) {
+    storage.database.exec("BEGIN IMMEDIATE");
+    storage.transactionOpen = true;
+  }
   try {
     const recordHash = sha256(record);
     const rawRecord = JSON.stringify(record);
@@ -477,7 +488,10 @@ export function ingestAttemptRecord(
       record.error,
       rawRecord,
     );
-    if (isTerminalStatus(record.status)) {
+    if (
+      isTerminalStatus(record.status) &&
+      !isRetryableZeroCostProviderAbort(record)
+    ) {
       const existing = storage.database
         .prepare("SELECT terminal_record_hash FROM responses WHERE logical_key = ?")
         .get(record.logicalKey) as { terminal_record_hash: string } | undefined;
@@ -520,8 +534,9 @@ export function ingestAttemptRecord(
     }
     finishAttemptRecord(storage);
   } catch (error) {
-    if (storage.database.isTransaction) storage.database.exec("ROLLBACK");
+    if (storage.transactionOpen) storage.database.exec("ROLLBACK");
     storage.pendingAttemptRecords = 0;
+    storage.transactionOpen = false;
     throw error;
   }
 }
@@ -564,6 +579,32 @@ export function storageProgress(
   };
 }
 
+export function storageAttemptCount(
+  storage: StudyStorage,
+  logicalKey: string,
+): number {
+  const row = storage.database
+    .prepare("SELECT COUNT(*) AS count FROM attempts WHERE logical_key = ?")
+    .get(logicalKey) as { count: number };
+  return row.count;
+}
+
+function discardRetryableZeroCostProviderAborts(storage: StudyStorage): void {
+  const rows = storage.database.prepare(`
+    SELECT r.logical_key, a.raw_record_json
+    FROM responses r
+    JOIN attempts a ON a.record_hash = r.terminal_record_hash
+    WHERE r.terminal_status = 'invalid_output' AND r.cost_usd = 0
+  `).all() as Array<{ logical_key: string; raw_record_json: string }>;
+  const remove = storage.database.prepare(
+    "DELETE FROM responses WHERE logical_key = ?",
+  );
+  for (const row of rows) {
+    const record = JSON.parse(row.raw_record_json) as AttemptRecord;
+    if (isRetryableZeroCostProviderAbort(record)) remove.run(row.logical_key);
+  }
+}
+
 export function rawShardPath(
   storage: StudyStorage,
   request: ScheduledRequest,
@@ -573,8 +614,14 @@ export function rawShardPath(
 }
 
 export function closeStudyStorage(storage: StudyStorage): void {
-  if (storage.database.isTransaction) storage.database.exec("COMMIT");
+  if (storage.transactionOpen) storage.database.exec("COMMIT");
   storage.pendingAttemptRecords = 0;
-  storage.database.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+  storage.transactionOpen = false;
   storage.database.close();
+  const checkpointDatabase = new DatabaseSync(storage.databasePath);
+  try {
+    checkpointDatabase.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+  } finally {
+    checkpointDatabase.close();
+  }
 }

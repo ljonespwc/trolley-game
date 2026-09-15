@@ -33,6 +33,11 @@ type ApiProvider = {
     retentionDays?: number;
   };
 };
+type ApiZdrEndpoint = {
+  model_id: string;
+  provider_name: string;
+  tag: string;
+};
 
 const pinnedConditionSchema = modelConditionSchema.extend({
   panelGroup: z.string().min(1),
@@ -83,6 +88,7 @@ async function loadPanelConfig(
     | "repair_compatibility"
     | "rationale_compatibility"
     | "reasoning_treatment"
+    | "choice_extension"
     | "method"
     | "master",
 ) {
@@ -104,9 +110,10 @@ async function snapshotModels(
   conditions: readonly PinnedCondition[],
   now: Date,
 ): Promise<OpenRouterSnapshot> {
-  const [catalog, providerCatalog] = await Promise.all([
+  const [catalog, providerCatalog, zdrCatalog] = await Promise.all([
     fetchJson<ApiList<ApiModel>>(`${OPENROUTER_BASE_URL}/models`),
     fetchJson<ApiList<ApiProvider>>("https://openrouter.ai/api/frontend/v1/all-providers"),
+    fetchJson<ApiList<ApiZdrEndpoint>>(`${OPENROUTER_BASE_URL}/endpoints/zdr`),
   ]);
   const models: OpenRouterModelSnapshot[] = [];
 
@@ -146,11 +153,17 @@ async function snapshotModels(
       }
     }
 
-    const endpointZdr = condition.endpointTag.split("/").includes("zdr");
-    const zeroRetention =
-      endpointZdr ||
-      (provider.dataPolicy?.training === false &&
-        provider.dataPolicy?.retainsPrompts === false);
+    const zeroRetention = zdrCatalog.data.some(
+      (candidate) =>
+        candidate.model_id === condition.modelId &&
+        candidate.provider_name === condition.providerName &&
+        candidate.tag === condition.endpointTag,
+    );
+    if (condition.requireZeroDataRetention && !zeroRetention) {
+      throw new Error(
+        `Pinned endpoint is not in OpenRouter's live ZDR registry: ${condition.modelId} ${condition.endpointTag}`,
+      );
+    }
     models.push({
       conditionId: condition.conditionId,
       requestedModelId: condition.modelId,
@@ -224,10 +237,34 @@ const reasoningTreatmentV3 = process.argv.includes("--reasoning-treatment-v3");
 const reasoningTreatmentV4 = process.argv.includes("--reasoning-treatment-v4");
 const reasoningExpansionNew = process.argv.includes("--reasoning-expansion-new");
 const reasoningExpansionTopup = process.argv.includes("--reasoning-expansion-topup");
-if ([qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2, master, nealMaster, minimaxRoutes, minimaxRoutesV2, reasoningTreatment, reasoningTreatmentV2, reasoningTreatmentV3, reasoningTreatmentV4, reasoningExpansionNew, reasoningExpansionTopup].filter(Boolean).length > 1) {
+const fableAstraChoice = process.argv.includes("--fable-astra-choice");
+const fableAstraChoiceV2 = process.argv.includes("--fable-astra-choice-v2");
+const fableAstraChoiceV3 = process.argv.includes("--fable-astra-choice-v3");
+if ([qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2, master, nealMaster, minimaxRoutes, minimaxRoutesV2, reasoningTreatment, reasoningTreatmentV2, reasoningTreatmentV3, reasoningTreatmentV4, reasoningExpansionNew, reasoningExpansionTopup, fableAstraChoice, fableAstraChoiceV2, fableAstraChoiceV3].filter(Boolean).length > 1) {
   throw new Error("Choose only one preparation mode");
 }
-const preparation = reasoningExpansionNew
+const preparation = fableAstraChoiceV3
+  ? {
+      configFile: "config/fable-astra-choice-extension-v3.json",
+      artifactStem: "fable-astra-choice-extension-v3",
+      modelCount: 2,
+      runType: "choice_extension" as const,
+    }
+  : fableAstraChoiceV2
+  ? {
+      configFile: "config/fable-astra-choice-extension-v2.json",
+      artifactStem: "fable-astra-choice-extension-v2",
+      modelCount: 2,
+      runType: "choice_extension" as const,
+    }
+  : fableAstraChoice
+  ? {
+      configFile: "config/fable-astra-choice-extension-v1.json",
+      artifactStem: "fable-astra-choice-extension-v1",
+      modelCount: 2,
+      runType: "choice_extension" as const,
+    }
+  : reasoningExpansionNew
   ? {
       configFile: "config/reasoning-expansion-new-v1.json",
       artifactStem: "reasoning-expansion-new-v1",
@@ -359,7 +396,7 @@ const config = await loadPanelConfig(
 );
 const catalog = await buildCatalogSnapshotForConfig(config, now);
 const models = await snapshotModels(config.models, now);
-const manifest = method || replacement || master || nealMaster || reasoningTreatment || reasoningTreatmentV2 || reasoningTreatmentV3 || reasoningTreatmentV4 || reasoningExpansionNew || reasoningExpansionTopup
+const manifest = method || replacement || master || nealMaster || reasoningTreatment || reasoningTreatmentV2 || reasoningTreatmentV3 || reasoningTreatmentV4 || reasoningExpansionNew || reasoningExpansionTopup || fableAstraChoice || fableAstraChoiceV2 || fableAstraChoiceV3
   ? buildCompactRunManifest(config, catalog, models, now).manifest
   : buildRunManifest(config, catalog, models, now);
 

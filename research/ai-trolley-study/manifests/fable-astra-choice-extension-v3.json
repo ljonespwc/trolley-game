@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "scheduleAlgorithmVersion": "balanced-poolable-v1",
+  "studyVersion": "ai-trolley-fable-astra-choice-extension-v3",
+  "runType": "choice_extension",
+  "generatedAt": "2026-09-15T15:21:52.860Z",
+  "randomizationSeed": "trolley-fable-astra-choice-extension-2026-09-15-v3",
+  "executionConfirmation": "run-ai-trolley-fable-astra-choice-extension-v3",
+  "maxCompletedResponses": 8000,
+  "maxSpendUsd": 75,
+  "maxCostPerResponseUsd": 0.15,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "catalogHash": "838c9eeead38e303601ccacaba7557b3146aef2c944bc37eccb88ea7d3be44c9",
+  "modelSnapshotHash": "12a8934c26a93f09fb1bb971ee48faeb74aed92ea7c5bc893b22f26d2159964d",
+  "promptContractHash": "08af4ae7f6767b5ddfbc9356c9fa1c525227d206a213b6c6a9cc4e0b6a683117",
+  "projectedMaxCostUsd": 898.7120000000004,
+  "scheduleCount": 8000,
+  "scheduleHash": "85f0edfdb06409585bb26cd3a61fe2871a4ae94cc12ab165f94fb9800eaad204",
+  "laneCounts": {
+    "primary": 8000,
+    "free_control": 0
+  },
+  "laneBudgetsUsd": {
+    "primary": 75,
+    "free_control": 0.01
+  },
+  "manifestHash": "5043a9fc956fe1ccf0c080682988bdb7c1329c4aa7942a5d425d66c5c69303c4"
+}

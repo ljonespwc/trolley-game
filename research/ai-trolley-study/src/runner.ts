@@ -27,7 +27,12 @@ import {
   isRetryableTransportError,
   sendOpenRouterRequest,
 } from "./openrouter";
-import { isTerminalStatus, type AttemptRecord, type AttemptStatus } from "./records";
+import {
+  isTerminalStatus,
+  isZeroCostProviderAbort,
+  type AttemptRecord,
+  type AttemptStatus,
+} from "./records";
 import type { StudyStorage } from "./storage";
 
 export type ExecutionOptions = {
@@ -495,18 +500,29 @@ export async function runFrozenStudy(
           ),
         );
         const requestedProvider = `${
-          condition.requireZeroDataRetention ? "ZDR " : ""
+          condition.requireZeroDataRetention
+            ? "ZDR "
+            : condition.denyDataCollection
+              ? "data-collection-denied "
+              : ""
         }pinned routing: ${[...eligibleReturnedProviders].join(", ")}`;
         const logPath = storage
           ? (await import("./storage")).rawShardPath(storage, request)
           : `${runDirectory}/responses.jsonl`;
 
         let completedThisRequest = false;
+        const priorAttemptCount = storage
+          ? (await import("./storage")).storageAttemptCount(
+              storage,
+              request.logicalKey,
+            )
+          : 0;
         for (
-          let attempt = 1;
-          attempt <= manifest.maxTransportAttempts;
-          attempt += 1
+          let invocationAttempt = 1;
+          invocationAttempt <= manifest.maxTransportAttempts;
+          invocationAttempt += 1
         ) {
+          const attempt = priorAttemptCount + invocationAttempt;
           try {
           const result = await sendOpenRouterRequest(
             apiKey,
@@ -525,8 +541,11 @@ export async function runFrozenStudy(
           const embeddedErrorStatus = result.response.ok
             ? embeddedOpenRouterErrorStatus(responseBody)
             : null;
+          const zeroCostProviderAbort =
+            result.response.ok &&
+            isZeroCostProviderAbort(responseBody, costUsd);
           const effectiveErrorStatus = result.response.ok
-            ? embeddedErrorStatus
+            ? embeddedErrorStatus ?? (zeroCostProviderAbort ? 503 : null)
             : result.response.status;
           let status: AttemptStatus;
           let parsed: unknown = null;
@@ -537,19 +556,21 @@ export async function runFrozenStudy(
             status =
               options.continueOnEndpointUnavailable &&
               isRetryableStatus(effectiveErrorStatus) &&
-              attempt === manifest.maxTransportAttempts
+              invocationAttempt === manifest.maxTransportAttempts
                 ? "unavailable"
                 : "api_error";
             const embeddedMessage = isRecord(responseBody.error)
               ? responseBody.error.message
               : null;
-            error = result.response.ok
-              ? `OpenRouter embedded ${effectiveErrorStatus}${
+            error = zeroCostProviderAbort
+              ? "OpenRouter returned finish_reason error with zero cost"
+              : result.response.ok
+                ? `OpenRouter embedded ${effectiveErrorStatus}${
                   typeof embeddedMessage === "string"
                     ? `: ${boundedError(embeddedMessage)}`
                     : ""
-                }`
-              : `OpenRouter HTTP ${effectiveErrorStatus}`;
+                  }`
+                : `OpenRouter HTTP ${effectiveErrorStatus}`;
           } else {
             ({ status, parsed, canonicalChoice, error } = parseOutcome(
               request,
@@ -597,13 +618,13 @@ export async function runFrozenStudy(
             effectiveErrorStatus !== null &&
             isRetryableStatus(effectiveErrorStatus)
           ) {
-            if (attempt < manifest.maxTransportAttempts) {
+            if (invocationAttempt < manifest.maxTransportAttempts) {
               if (spendUsd + reservedUsd >= spendCeiling) {
                 throw new Error("A retry would cross the spending ceiling");
               }
               await sleep(
                 Math.max(
-                  retryDelayMs(attempt, lane, effectiveErrorStatus),
+                  retryDelayMs(invocationAttempt, lane, effectiveErrorStatus),
                   retryAfterMs(result.response) ?? 0,
                 ),
               );
@@ -666,8 +687,8 @@ export async function runFrozenStudy(
               error: boundedError(error),
               };
               await persistRecord(logPath, record, storage);
-              if (attempt < manifest.maxTransportAttempts) {
-                await sleep(retryDelayMs(attempt, lane));
+              if (invocationAttempt < manifest.maxTransportAttempts) {
+                await sleep(retryDelayMs(invocationAttempt, lane));
                 continue;
               }
             }

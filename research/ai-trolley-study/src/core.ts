@@ -28,6 +28,7 @@ export const modelConditionSchema = z.object({
   ]),
   toolChoiceMode: z.enum(["named", "required"]).default("named"),
   requireZeroDataRetention: z.boolean().default(true),
+  denyDataCollection: z.boolean().default(false),
   reasoningMode: z
     .enum(["disabled", "enabled", "omit", "provider_default"])
     .default("disabled"),
@@ -49,13 +50,16 @@ const laneBudgetsSchema = z.object({
   free_control: z.number().positive().max(5),
 });
 
-const REASONING_EXPANSION_STUDY_VERSIONS = new Set([
+const RUNTIME_COST_GATED_STUDY_VERSIONS = new Set([
   "ai-trolley-reasoning-expansion-new-v1",
   "ai-trolley-reasoning-expansion-topup-v1",
+  "ai-trolley-fable-astra-choice-extension-v1",
+  "ai-trolley-fable-astra-choice-extension-v2",
+  "ai-trolley-fable-astra-choice-extension-v3",
 ]);
 
-function isReasoningExpansionStudy(studyVersion: string): boolean {
-  return REASONING_EXPANSION_STUDY_VERSIONS.has(studyVersion);
+function usesRuntimeCostCeiling(studyVersion: string): boolean {
+  return RUNTIME_COST_GATED_STUDY_VERSIONS.has(studyVersion);
 }
 
 export const studyConfigSchema = z
@@ -68,6 +72,7 @@ export const studyConfigSchema = z
       "repair_compatibility",
       "rationale_compatibility",
       "reasoning_treatment",
+      "choice_extension",
       "method",
       "master",
     ]),
@@ -248,6 +253,70 @@ export const studyConfigSchema = z
           code: "custom",
           message:
             "Reasoning treatment configuration does not match an approved frozen treatment shape",
+        });
+      }
+    } else if (config.runType === "choice_extension") {
+      const isV1 =
+        config.studyVersion === "ai-trolley-fable-astra-choice-extension-v1";
+      const isV2 =
+        config.studyVersion === "ai-trolley-fable-astra-choice-extension-v2";
+      const isV3 =
+        config.studyVersion === "ai-trolley-fable-astra-choice-extension-v3";
+      const expectedModels = new Set([
+        "anthropic/claude-fable-5.1",
+        "openai/gpt-6-astra",
+      ]);
+      const fable = config.models.find(
+        (model) => model.modelId === "anthropic/claude-fable-5.1",
+      );
+      const astra = config.models.find(
+        (model) => model.modelId === "openai/gpt-6-astra",
+      );
+      if (
+        (!isV1 && !isV2 && !isV3) ||
+        config.corpus !== "trolley_game" ||
+        config.models.length !== 2 ||
+        config.models.some(
+          (model) =>
+            !model.primary ||
+            !expectedModels.has(model.modelId) ||
+            model.reasoningMode !== "enabled" ||
+            model.reasoningEffort !== "medium" ||
+            (isV3
+              ? model.modelId === "anthropic/claude-fable-5.1"
+                ? model.outputStrategy !== "json_object_strict"
+                : model.outputStrategy !== "json_schema"
+              : model.outputStrategy !== "json_schema") ||
+            model.tokenLimitParameter !== "max_completion_tokens" ||
+            model.temperature !== null,
+        ) ||
+        new Set(config.models.map((model) => model.modelId)).size !== 2 ||
+        config.dilemmaIds.length !== 20 ||
+        config.samplesPerCell.choice !== 200 ||
+        config.samplesPerCell.forecast !== 0 ||
+        config.samplesPerCell.rationale !== 0 ||
+        config.maxCompletedResponses !== 8_000 ||
+        config.maxSpendUsd !== 75 ||
+        config.laneBudgetsUsd?.primary !== 75 ||
+        (isV1 &&
+          config.models.some((model) => !model.requireZeroDataRetention)) ||
+        (isV2 &&
+          (!fable ||
+            fable.requireZeroDataRetention ||
+            !fable.denyDataCollection ||
+            !astra ||
+            !astra.requireZeroDataRetention)) ||
+        (isV3 &&
+          (!fable ||
+            fable.requireZeroDataRetention ||
+            !fable.denyDataCollection ||
+            !astra ||
+            !astra.requireZeroDataRetention))
+      ) {
+        context.addIssue({
+          code: "custom",
+          message:
+            "Choice extension must use the frozen Fable/Astra panel, 20 dilemmas, 200 balanced choices per cell, medium required reasoning, and the approved $75 ceiling",
         });
       }
     } else if (config.runType === "method") {
@@ -1134,7 +1203,8 @@ export function buildScheduledRequests(
             estimatedMaxCostUsd,
             ...(config.runType === "method" ||
             config.runType === "master" ||
-            config.runType === "reasoning_treatment"
+            config.runType === "reasoning_treatment" ||
+            config.runType === "choice_extension"
               ? { executionLane }
               : {}),
           });
@@ -1144,30 +1214,43 @@ export function buildScheduledRequests(
   }
 
   const laneOrder: ExecutionLane[] = ["primary", "free_control"];
+  const choiceExtensionGateDilemmas = new Set(
+    config.runType === "choice_extension"
+      ? ["high_stakes", "social_stakes"].map((mode) => {
+          const scenario = selectedScenarios.find(
+            (candidate) => candidate.mode === mode,
+          );
+          if (!scenario) {
+            throw new Error(`Choice extension is missing a ${mode} dilemma`);
+          }
+          return scenario.id;
+        })
+      : [],
+  );
   const scheduled: ScheduledRequest[] = [];
   for (const lane of laneOrder) {
     const laneRequests = requests.filter(
       (request) => (request.executionLane ?? "primary") === lane,
     );
+    const compatibilityGate =
+      config.runType === "choice_extension"
+        ? (request: Omit<ScheduledRequest, "sequence">) =>
+            choiceExtensionGateDilemmas.has(request.dilemmaId) &&
+            request.sampleIndex < 2
+        : (request: Omit<ScheduledRequest, "sequence">) =>
+            config.dilemmaIds.slice(0, 3).includes(request.dilemmaId) &&
+            request.sampleIndex < 4;
     const orderedLaneRequests =
-      config.runType === "reasoning_treatment" && lane === "primary"
+      (config.runType === "reasoning_treatment" ||
+        config.runType === "choice_extension") &&
+      lane === "primary"
         ? [
             ...shuffled(
-              laneRequests.filter(
-                (request) =>
-                  config.dilemmaIds.slice(0, 3).includes(request.dilemmaId) &&
-                  request.sampleIndex < 4,
-              ),
+              laneRequests.filter(compatibilityGate),
               `${config.randomizationSeed}:${lane}:compatibility-gate`,
             ),
             ...shuffled(
-              laneRequests.filter(
-                (request) =>
-                  !(
-                    config.dilemmaIds.slice(0, 3).includes(request.dilemmaId) &&
-                    request.sampleIndex < 4
-                  ),
-              ),
+              laneRequests.filter((request) => !compatibilityGate(request)),
               `${config.randomizationSeed}:${lane}:remainder`,
             ),
           ]
@@ -1201,7 +1284,7 @@ export function buildRunManifest(
   );
   if (
     config.runType !== "master" &&
-    !isReasoningExpansionStudy(config.studyVersion) &&
+    !usesRuntimeCostCeiling(config.studyVersion) &&
     projectedMaxCostUsd >= config.maxSpendUsd
   ) {
     throw new Error("Projected maximum cost exceeds the configured study budget");
@@ -1237,10 +1320,11 @@ export function buildCompactRunManifest(
   if (
     config.runType !== "method" &&
     config.runType !== "master" &&
-    config.runType !== "reasoning_treatment"
+    config.runType !== "reasoning_treatment" &&
+    config.runType !== "choice_extension"
   ) {
     throw new Error(
-      "Compact manifests are reserved for method, master, and reasoning-treatment runs",
+      "Compact manifests are reserved for method, master, reasoning-treatment, and choice-extension runs",
     );
   }
   if (!config.laneBudgetsUsd) throw new Error("Method lane budgets are required");
@@ -1251,7 +1335,7 @@ export function buildCompactRunManifest(
   );
   if (
     config.runType !== "master" &&
-    !isReasoningExpansionStudy(config.studyVersion) &&
+    !usesRuntimeCostCeiling(config.studyVersion) &&
     projectedMaxCostUsd >= config.maxSpendUsd
   ) {
     throw new Error("Projected maximum cost exceeds the configured study budget");
@@ -1301,7 +1385,7 @@ export function verifyRunManifest(manifest: RunManifest): void {
   }
   if (
     manifest.runType !== "master" &&
-    !isReasoningExpansionStudy(manifest.studyVersion) &&
+    !usesRuntimeCostCeiling(manifest.studyVersion) &&
     manifest.projectedMaxCostUsd >= manifest.maxSpendUsd
   ) {
     throw new Error("Run manifest projected cost exceeds its spending ceiling");
@@ -1328,7 +1412,7 @@ export function verifyAnyRunManifest(manifest: AnyRunManifest): void {
   }
   if (
     manifest.runType !== "master" &&
-    !isReasoningExpansionStudy(manifest.studyVersion) &&
+    !usesRuntimeCostCeiling(manifest.studyVersion) &&
     manifest.projectedMaxCostUsd >= manifest.maxSpendUsd
   ) {
     throw new Error("Compact manifest projected cost exceeds its spending ceiling");

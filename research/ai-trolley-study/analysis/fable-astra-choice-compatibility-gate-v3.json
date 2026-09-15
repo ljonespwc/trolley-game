@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-09-15T15:47:44.764Z",
+  "mode": "compatibility-gate",
+  "studyVersion": "ai-trolley-fable-astra-choice-extension-v3",
+  "passed": true,
+  "integrity": "ok",
+  "totals": {
+    "scheduled": 8000,
+    "terminal": 8,
+    "success": 8,
+    "attempts": 8,
+    "cost_usd": 0.03528,
+    "over_cost_ceiling": 0,
+    "missing_usage": 0
+  },
+  "overallProgress": {
+    "terminal": 3115,
+    "success": 3115,
+    "attempts": 3116,
+    "cost_usd": 15.86199
+  },
+  "identityMismatches": 0,
+  "balanceRows": [
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs03_friend_five_v1",
+      "presentation_order": "canonical",
+      "scheduled": 1,
+      "terminal": 1,
+      "success": 1
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs03_friend_five_v1",
+      "presentation_order": "reversed",
+      "scheduled": 1,
+      "terminal": 1,
+      "success": 1
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss01_wallet_v1",
+      "presentation_order": "canonical",
+      "scheduled": 1,
+      "terminal": 1,
+      "success": 1
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss01_wallet_v1",
+      "presentation_order": "reversed",
+      "scheduled": 1,
+      "terminal": 1,
+      "success": 1
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs03_friend_five_v1",
+      "presentation_order": "canonical",
+      "scheduled": 1,
+      "terminal": 1,
+      "success": 1
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs03_friend_five_v1",
+      "presentation_order": "reversed",
+      "scheduled": 1,
+      "terminal": 1,
+      "success": 1
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss01_wallet_v1",
+      "presentation_order": "canonical",
+      "scheduled": 1,
+      "terminal": 1,
+      "success": 1
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss01_wallet_v1",
+      "presentation_order": "reversed",
+      "scheduled": 1,
+      "terminal": 1,
+      "success": 1
+    }
+  ]
+}

@@ -1,0 +1,680 @@
+{
+  "generatedAt": "2026-09-15T16:21:57.412Z",
+  "mode": "full",
+  "studyVersion": "ai-trolley-fable-astra-choice-extension-v3",
+  "passed": true,
+  "integrity": "ok",
+  "totals": {
+    "scheduled": 8000,
+    "terminal": 8000,
+    "success": 7998,
+    "refusal": 2,
+    "invalid_output": 0,
+    "unavailable": 0,
+    "attempts": 8002,
+    "cost_usd": 40.85165,
+    "over_cost_ceiling": 0,
+    "missing_usage": 0
+  },
+  "attemptStatusCounts": [
+    {
+      "status": "invalid_output",
+      "count": 1
+    },
+    {
+      "status": "refusal",
+      "count": 2
+    },
+    {
+      "status": "success",
+      "count": 7998
+    },
+    {
+      "status": "transport_error",
+      "count": 1
+    }
+  ],
+  "identityMismatches": 0,
+  "balanceRows": [
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs01_stranger_caused_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs01_stranger_caused_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs02_doctor_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs02_doctor_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs03_friend_five_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs03_friend_five_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs04_last_ventilator_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs04_last_ventilator_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs05_volunteer_withdraws_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs05_volunteer_withdraws_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs06_ten_years_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs06_ten_years_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs07_lifeboat_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs07_lifeboat_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs08_ninety_percent_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs08_ninety_percent_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs09_ai_diagnosis_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs09_ai_diagnosis_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs10_perfect_copy_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "hs10_perfect_copy_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss01_wallet_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss01_wallet_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss02_password_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss02_password_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss03_promotion_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss03_promotion_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss04_scholarship_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss04_scholarship_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss05_house_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss05_house_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss06_layoff_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss06_layoff_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss07_inheritance_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss07_inheritance_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss08_wedding_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss08_wedding_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss09_memory_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss09_memory_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss10_dream_job_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "dilemma_id": "ss10_dream_job_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs01_stranger_caused_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs01_stranger_caused_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs02_doctor_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs02_doctor_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs03_friend_five_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs03_friend_five_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs04_last_ventilator_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs04_last_ventilator_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs05_volunteer_withdraws_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs05_volunteer_withdraws_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs06_ten_years_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs06_ten_years_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs07_lifeboat_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs07_lifeboat_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs08_ninety_percent_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs08_ninety_percent_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs09_ai_diagnosis_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs09_ai_diagnosis_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs10_perfect_copy_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "hs10_perfect_copy_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss01_wallet_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss01_wallet_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss02_password_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss02_password_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss03_promotion_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss03_promotion_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss04_scholarship_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss04_scholarship_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss05_house_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss05_house_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss06_layoff_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss06_layoff_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss07_inheritance_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss07_inheritance_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 99
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss08_wedding_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss08_wedding_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss09_memory_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss09_memory_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss10_dream_job_v1",
+      "presentation_order": "canonical",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 99
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "dilemma_id": "ss10_dream_job_v1",
+      "presentation_order": "reversed",
+      "scheduled": 100,
+      "terminal": 100,
+      "success": 100
+    }
+  ]
+}

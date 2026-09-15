@@ -68,7 +68,7 @@ export function buildOpenRouterRequest(
     throw new Error(`Frozen pricing is invalid for ${condition.conditionId}`);
   }
   if (eligibleProviderSlugs.length === 0) {
-    throw new Error(`No frozen zero-retention providers for ${condition.conditionId}`);
+    throw new Error(`No frozen eligible providers for ${condition.conditionId}`);
   }
   const body: OpenRouterRequestBody = {
     model: condition.modelId,
@@ -82,9 +82,10 @@ export function buildOpenRouterRequest(
       only: eligibleProviderSlugs,
       allow_fallbacks: false,
       require_parameters: true,
-      ...(condition.requireZeroDataRetention
-        ? { data_collection: "deny", zdr: true }
+      ...(condition.requireZeroDataRetention || condition.denyDataCollection
+        ? { data_collection: "deny" }
         : {}),
+      ...(condition.requireZeroDataRetention ? { zdr: true } : {}),
       max_price: {
         prompt: String(promptPricePerToken * 1_000_000),
         completion: String(completionPricePerToken * 1_000_000),

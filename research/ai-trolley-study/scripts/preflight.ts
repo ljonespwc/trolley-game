@@ -25,6 +25,13 @@ type KeyMetadata = {
     is_free_tier?: boolean;
   };
 };
+type ZdrEndpointList = {
+  data?: Array<{
+    model_id?: string;
+    provider_name?: string;
+    tag?: string;
+  }>;
+};
 
 async function loadJson<T>(path: string): Promise<T> {
   return JSON.parse(await readFile(path, "utf8")) as T;
@@ -49,10 +56,34 @@ async function main(): Promise<void> {
   const reasoningTreatmentV4 = process.argv.includes("--reasoning-treatment-v4");
   const reasoningExpansionNew = process.argv.includes("--reasoning-expansion-new");
   const reasoningExpansionTopup = process.argv.includes("--reasoning-expansion-topup");
-  if ([panel, qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2, master, nealMaster, minimaxRoutes, minimaxRoutesV2, reasoningTreatment, reasoningTreatmentV2, reasoningTreatmentV3, reasoningTreatmentV4, reasoningExpansionNew, reasoningExpansionTopup].filter(Boolean).length > 1) {
+  const fableAstraChoice = process.argv.includes("--fable-astra-choice");
+  const fableAstraChoiceV2 = process.argv.includes("--fable-astra-choice-v2");
+  const fableAstraChoiceV3 = process.argv.includes("--fable-astra-choice-v3");
+  if ([panel, qwenDiagnostic, rationale, method, replacement, repair, candidates, seedV2, master, nealMaster, minimaxRoutes, minimaxRoutesV2, reasoningTreatment, reasoningTreatmentV2, reasoningTreatmentV3, reasoningTreatmentV4, reasoningExpansionNew, reasoningExpansionTopup, fableAstraChoice, fableAstraChoiceV2, fableAstraChoiceV3].filter(Boolean).length > 1) {
     throw new Error("Choose only one preflight mode");
   }
-  const artifacts = reasoningExpansionNew
+  const artifacts = fableAstraChoiceV3
+    ? {
+        configFile: "config/fable-astra-choice-extension-v3.json",
+        manifestFile: "manifests/fable-astra-choice-extension-v3.json",
+        catalogFile: "snapshots/scenarios.fable-astra-choice-extension-v3.json",
+        modelsFile: "snapshots/openrouter-models.fable-astra-choice-extension-v3.json",
+      }
+    : fableAstraChoiceV2
+    ? {
+        configFile: "config/fable-astra-choice-extension-v2.json",
+        manifestFile: "manifests/fable-astra-choice-extension-v2.json",
+        catalogFile: "snapshots/scenarios.fable-astra-choice-extension-v2.json",
+        modelsFile: "snapshots/openrouter-models.fable-astra-choice-extension-v2.json",
+      }
+    : fableAstraChoice
+    ? {
+        configFile: "config/fable-astra-choice-extension-v1.json",
+        manifestFile: "manifests/fable-astra-choice-extension-v1.json",
+        catalogFile: "snapshots/scenarios.fable-astra-choice-extension-v1.json",
+        modelsFile: "snapshots/openrouter-models.fable-astra-choice-extension-v1.json",
+      }
+    : reasoningExpansionNew
     ? {
         configFile: "config/reasoning-expansion-new-v1.json",
         manifestFile: "manifests/reasoning-expansion-new-v1.json",
@@ -209,12 +240,26 @@ async function main(): Promise<void> {
     throw new Error("Manifest does not reference the loaded model snapshot");
   }
 
-  const keyResponse = await fetch(`${OPENROUTER_BASE_URL}/key`, {
-    headers: { Accept: "application/json", Authorization: `Bearer ${apiKey}` },
-    signal: AbortSignal.timeout(30_000),
-  });
+  const requestHeaders = {
+    Accept: "application/json",
+    Authorization: `Bearer ${apiKey}`,
+  };
+  const [keyResponse, zdrResponse] = await Promise.all([
+    fetch(`${OPENROUTER_BASE_URL}/key`, {
+      headers: requestHeaders,
+      signal: AbortSignal.timeout(30_000),
+    }),
+    fetch(`${OPENROUTER_BASE_URL}/endpoints/zdr`, {
+      headers: requestHeaders,
+      signal: AbortSignal.timeout(30_000),
+    }),
+  ]);
   if (!keyResponse.ok) throw new Error(`OpenRouter key preflight failed (${keyResponse.status})`);
+  if (!zdrResponse.ok) {
+    throw new Error(`OpenRouter ZDR preflight failed (${zdrResponse.status})`);
+  }
   const keyMetadata = (await keyResponse.json()) as KeyMetadata;
+  const zdrEndpoints = ((await zdrResponse.json()) as ZdrEndpointList).data ?? [];
 
   for (const request of requests) {
     const condition = config.models.find(
@@ -267,7 +312,23 @@ async function main(): Promise<void> {
       (candidate) => candidate.conditionId === condition.conditionId,
     );
     if (!snapshot || snapshot.eligibleProviderEndpoints.length === 0) {
-      throw new Error(`No frozen zero-retention provider: ${condition.conditionId}`);
+      throw new Error(`No frozen eligible provider: ${condition.conditionId}`);
+    }
+    if (
+      condition.requireZeroDataRetention &&
+      snapshot.eligibleProviderEndpoints.some(
+        (endpoint) =>
+          !zdrEndpoints.some(
+            (candidate) =>
+              candidate.model_id === condition.modelId &&
+              candidate.provider_name === endpoint.provider_name &&
+              candidate.tag === endpoint.tag,
+          ),
+      )
+    ) {
+      throw new Error(
+        `Frozen provider is not in OpenRouter's live ZDR registry: ${condition.conditionId}`,
+      );
     }
   }
 

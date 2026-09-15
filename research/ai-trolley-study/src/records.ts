@@ -29,6 +29,32 @@ export type AttemptRecord = {
   error: string | null;
 };
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object";
+}
+
+export function isZeroCostProviderAbort(
+  rawResponse: unknown,
+  costUsd: number | null,
+): boolean {
+  if (costUsd !== 0 || !isRecord(rawResponse)) return false;
+  const choices = rawResponse.choices;
+  return (
+    Array.isArray(choices) &&
+    isRecord(choices[0]) &&
+    choices[0].finish_reason === "error"
+  );
+}
+
+export function isRetryableZeroCostProviderAbort(
+  record: AttemptRecord,
+): boolean {
+  return (
+    record.status === "invalid_output" &&
+    isZeroCostProviderAbort(record.rawResponse, record.costUsd)
+  );
+}
+
 export function isTerminalStatus(status: AttemptStatus): boolean {
   return ["success", "refusal", "invalid_output", "unavailable"].includes(
     status,

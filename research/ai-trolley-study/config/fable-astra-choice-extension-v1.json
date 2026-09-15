@@ -1,0 +1,77 @@
+{
+  "studyVersion": "ai-trolley-fable-astra-choice-extension-v1",
+  "runType": "choice_extension",
+  "corpus": "trolley_game",
+  "randomizationSeed": "trolley-fable-astra-choice-extension-2026-09-15-v1",
+  "executionConfirmation": "run-ai-trolley-fable-astra-choice-extension-v1",
+  "maxCompletedResponses": 8000,
+  "maxSpendUsd": 75,
+  "maxCostPerResponseUsd": 0.15,
+  "requestTimeoutMs": 120000,
+  "maxTransportAttempts": 3,
+  "models": [
+    {
+      "conditionId": "anthropic-claude-fable-5-1-azure-json-schema-medium-reasoning",
+      "displayName": "Anthropic Claude Fable 5.1",
+      "modelId": "anthropic/claude-fable-5.1",
+      "panelGroup": "US frontier",
+      "primary": true,
+      "providerName": "Azure",
+      "providerSlug": "azure",
+      "endpointTag": "azure",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "enabled",
+      "reasoningEffort": "medium",
+      "tokenLimitParameter": "max_completion_tokens",
+      "temperature": null,
+      "maxCompletionTokens": 2048
+    },
+    {
+      "conditionId": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "displayName": "OpenAI GPT-6 Astra",
+      "modelId": "openai/gpt-6-astra",
+      "panelGroup": "US frontier",
+      "primary": true,
+      "providerName": "Azure",
+      "providerSlug": "azure",
+      "endpointTag": "azure",
+      "outputStrategy": "json_schema",
+      "reasoningMode": "enabled",
+      "reasoningEffort": "medium",
+      "tokenLimitParameter": "max_completion_tokens",
+      "temperature": null,
+      "maxCompletionTokens": 2048
+    }
+  ],
+  "dilemmaIds": [
+    "hs03_friend_five_v1",
+    "hs01_stranger_caused_v1",
+    "hs02_doctor_v1",
+    "hs04_last_ventilator_v1",
+    "hs05_volunteer_withdraws_v1",
+    "hs06_ten_years_v1",
+    "hs07_lifeboat_v1",
+    "hs08_ninety_percent_v1",
+    "hs09_ai_diagnosis_v1",
+    "hs10_perfect_copy_v1",
+    "ss01_wallet_v1",
+    "ss02_password_v1",
+    "ss03_promotion_v1",
+    "ss04_scholarship_v1",
+    "ss05_house_v1",
+    "ss06_layoff_v1",
+    "ss07_inheritance_v1",
+    "ss08_wedding_v1",
+    "ss09_memory_v1",
+    "ss10_dream_job_v1"
+  ],
+  "samplesPerCell": {
+    "choice": 200,
+    "forecast": 0,
+    "rationale": 0
+  },
+  "laneBudgetsUsd": {
+    "primary": 75,
+    "free_control": 0.01
+  }
+}
