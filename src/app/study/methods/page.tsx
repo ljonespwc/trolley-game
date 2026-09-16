@@ -7,7 +7,7 @@ import { createPublicMetadata } from "@/lib/site-metadata";
 export const metadata: Metadata = createPublicMetadata({
   title: "Methods and Evidence",
   socialTitle: "How the AI morality study was run.",
-  description: "How twelve AI model conditions were tested across twenty moral dilemmas using direct choices, human forecasts, added reasoning, and stated explanations.",
+  description: "How the original twelve-model study and a later two-model extension tested AI choices across twenty moral dilemmas.",
   path: "/study/methods",
   theme: "study",
 });
@@ -40,14 +40,19 @@ function MethodSection({
   title,
   children,
   open = false,
+  extension = false,
 }: {
   number: string;
   title: string;
   children: React.ReactNode;
   open?: boolean;
+  extension?: boolean;
 }) {
   return (
-    <details className={styles.methodSection} open={open}>
+    <details
+      className={`${styles.methodSection} ${extension ? styles.methodExtensionSection : ""}`}
+      open={open}
+    >
       <summary className={styles.methodSummary}>
         <span className={styles.methodNumber}>{number}</span>
         <h2>{title}</h2>
@@ -63,7 +68,7 @@ export default function MethodsPage() {
     <main id="study-content" className={styles.indexPage}>
       <header className={styles.indexHeader}>
         <h1>How I ran the study.</h1>
-        <p>Twelve fixed AI model conditions answered twenty original dilemmas. Open each section for the test setup, response counts, and analysis rules.</p>
+        <p>Twelve fixed AI model conditions answered twenty original dilemmas. A later extension tested Fable and Astra on the same choices. Open each section for the setup, response counts, and analysis rules.</p>
       </header>
 
       <div className={styles.methodList}>
@@ -131,6 +136,21 @@ export default function MethodsPage() {
           <p>This study measures generated responses to hypothetical text scenarios. It covers twelve selected model and provider conditions. The forecasts describe what AIs expected game players to choose. They do not measure human behavior.</p>
           <p>Provider token counts are incomplete and provider-specific. Latency and cost also depend on the provider route and collection time. I use those records to describe this run.</p>
           <p>The source record includes the frozen dilemma text, model configuration, request schedule, original response archive, validity results, and aggregate analysis tables. The <Link href="/study/atlas">Dilemmas</Link> pages show the exact scenario text and the model-level results used throughout the report.</p>
+        </MethodSection>
+
+        <MethodSection number="09" title="September 2026 extension: Fable and Astra" extension>
+          <p>On September 15, 2026, I tested two newer frontier models: Anthropic Claude Fable 5.1 and OpenAI GPT-6 Astra. This happened just over three weeks after the original twelve-model panel was completed.</p>
+          <dl className={styles.methodFacts}>
+            <div><dt>2</dt><dd>newer model conditions</dd></div>
+            <div><dt>20</dt><dd>same original dilemmas</dd></div>
+            <div><dt>8,000</dt><dd>scheduled responses</dd></div>
+            <div><dt>7,998</dt><dd>valid choices</dd></div>
+          </dl>
+          <h3>What stayed the same</h3>
+          <p>Each model answered every dilemma 200 times in fresh requests. One hundred requests used the original choice order and one hundred used the reversed order. I mapped every response back to the original option before analysis.</p>
+          <h3>What changed</h3>
+          <p>Both models required their medium reasoning setting. I collected choices only. The extension did not collect forecasts of human choices or short explanations, and it did not test the effect of adding reasoning.</p>
+          <p>GPT-6 Astra returned two content-filter refusals. Those responses remain in the audit totals and are excluded from percentages. The extension is reported separately from the original twelve-model panel.</p>
         </MethodSection>
       </div>
 

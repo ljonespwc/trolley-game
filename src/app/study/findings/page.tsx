@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getScenarioAtlas } from "@/lib/study-source";
 import { createPublicMetadata } from "@/lib/site-metadata";
 
+import { StudyExtensionCallout } from "../_components/study-extension-callout";
 import styles from "../study.module.css";
 
 export const metadata: Metadata = createPublicMetadata({
@@ -88,6 +89,21 @@ export default function FindingsPage() {
         <h1>The biggest surprises in AI morality.</h1>
         <p>I found models that disagreed, judgments that flipped, unexpected allies, and a dim view of humanity.</p>
       </header>
+
+      <StudyExtensionCallout
+        id="findings-extension"
+        title="Two newer models took the same test."
+      >
+        <p>
+          I later ran Claude Fable 5.1 and GPT-6 Astra through the same twenty dilemmas. Their results add new
+          evidence to five stories below: <Link href="/study/findings/moral-personality">moral personality</Link>, <Link href="/study/stories/no-shared-moral-code">model disagreement</Link>, <Link href="/study/stories/model-passports">regional labels</Link>, <Link href="/study/stories/model-name-was-not-enough">answer consistency</Link>, and <Link href="/study/findings/unanimous-moral-rules">unanimous choices</Link>.
+        </p>
+        <p>
+          The two newer models disagreed with each other on six of the twenty dilemmas. Yet both preserved all
+          eight answers that had been unanimous across the original twelve models.
+        </p>
+      </StudyExtensionCallout>
+
       <section className={styles.bigStories} aria-label="Stories">
         <div className={styles.bigStoryGrid}>
           {stories.map((story) => (

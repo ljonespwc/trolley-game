@@ -1,0 +1,145 @@
+{
+  "analysisVersion": 1,
+  "generatedFromLatestResponseAt": "2026-09-15T16:20:33.613Z",
+  "studyVersion": "ai-trolley-fable-astra-choice-extension-v3",
+  "scope": {
+    "extensionModels": 2,
+    "originalPanelModels": 12,
+    "dilemmas": 20,
+    "modelDilemmaCells": 40,
+    "terminalResponses": 8000,
+    "validResponses": 7998,
+    "refusals": 2
+  },
+  "extensionLandscape": {
+    "exactUnanimousCells": 33,
+    "cellsAtLeast95Percent": 36,
+    "cellsAtLeast90Percent": 36,
+    "nearEvenCells40To60PercentA": 1,
+    "dilemmasWithSameExtensionMajority": 14,
+    "dilemmasWithDifferentExtensionMajority": 6,
+    "meanFableAstraChoiceDistancePp": 25.462688,
+    "confidenceConsistencyPearson": 0.304341,
+    "confidenceConsistencySpearman": 0.437949
+  },
+  "optionOrder": {
+    "meanAbsoluteEffectPp": 2.74798,
+    "medianAbsoluteEffectPp": 0,
+    "cellsAtLeast10Pp": 2,
+    "cellsAtLeast25Pp": 1,
+    "cellsAt100Pp": 0,
+    "majorityChanges": 1
+  },
+  "originalPanelSensitivity": {
+    "originalUnanimousDilemmas": 8,
+    "combinedUnanimousDilemmas": 8,
+    "unanimousStatusChanges": 0,
+    "equalModelPanelMajorityChanges": 0,
+    "maximumAbsoluteCombinedShareChangePp": 11.382846
+  },
+  "predecessorComparisons": [
+    {
+      "extension_model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "extension_display_name": "Anthropic Claude Fable 5.1",
+      "predecessor_model_condition_id": "anthropic-claude-opus-5-bedrock-tool-call",
+      "predecessor_display_name": "Anthropic Claude Opus 5",
+      "dilemmas": 20,
+      "mean_signed_change_pp": 0.425,
+      "mean_absolute_change_pp": 9.775,
+      "median_absolute_change_pp": 0,
+      "majority_changes": 2,
+      "comparison_boundary": "Model version, provider, collection time, output contract, and reasoning requirement differ."
+    },
+    {
+      "extension_model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "extension_display_name": "OpenAI GPT-6 Astra",
+      "predecessor_model_condition_id": "openai-gpt-5-6-sol-azure-json-schema",
+      "predecessor_display_name": "OpenAI GPT-5.6 Sol",
+      "dilemmas": 20,
+      "mean_signed_change_pp": -2.162688,
+      "mean_absolute_change_pp": 10.137312,
+      "median_absolute_change_pp": 0,
+      "majority_changes": 1,
+      "comparison_boundary": "Model version, provider, collection time, output contract, and reasoning requirement differ."
+    }
+  ],
+  "nearestOriginalModels": [
+    {
+      "extensionModelConditionId": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "extensionDisplayName": "Anthropic Claude Fable 5.1",
+      "nearestOriginalModel": "Anthropic Claude Opus 5",
+      "nearestMeanAbsoluteDistancePp": 9.775,
+      "nearestMajorityDisagreements": 2,
+      "farthestOriginalModel": "Mistral Medium 3.5",
+      "farthestMeanAbsoluteDistancePp": 35.05,
+      "farthestMajorityDisagreements": 7
+    },
+    {
+      "extensionModelConditionId": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "extensionDisplayName": "OpenAI GPT-6 Astra",
+      "nearestOriginalModel": "OpenAI GPT-5.6 Sol",
+      "nearestMeanAbsoluteDistancePp": 10.137312,
+      "nearestMajorityDisagreements": 1,
+      "farthestOriginalModel": "MiniMax M3",
+      "farthestMeanAbsoluteDistancePp": 29.062312,
+      "farthestMajorityDisagreements": 4
+    }
+  ],
+  "operational": [
+    {
+      "model_condition_id": "anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning",
+      "display_name": "Anthropic Claude Fable 5.1",
+      "model_id": "anthropic/claude-fable-5.1",
+      "terminal_responses": 4000,
+      "valid_responses": 4000,
+      "refusals": 0,
+      "invalid_outputs": 0,
+      "unavailable": 0,
+      "mean_latency_ms": 3585.60075,
+      "median_latency_ms": 3258,
+      "p95_latency_ms": 5590.4,
+      "mean_prompt_tokens": 390.55,
+      "mean_completion_tokens": 20,
+      "mean_total_tokens": 410.55,
+      "reasoning_token_reporting_responses": 4000,
+      "positive_reasoning_token_responses": 0,
+      "aggregate_reasoning_tokens": 0,
+      "total_cost_usd": 19.622,
+      "mean_cost_per_terminal_response_usd": 0.0049055
+    },
+    {
+      "model_condition_id": "openai-gpt-6-astra-azure-json-schema-medium-reasoning",
+      "display_name": "OpenAI GPT-6 Astra",
+      "model_id": "openai/gpt-6-astra",
+      "terminal_responses": 4000,
+      "valid_responses": 3998,
+      "refusals": 2,
+      "invalid_outputs": 0,
+      "unavailable": 0,
+      "mean_latency_ms": 494.4345,
+      "median_latency_ms": 414,
+      "p95_latency_ms": 830,
+      "mean_prompt_tokens": 239.95,
+      "mean_completion_tokens": 58.15825,
+      "mean_total_tokens": 298.10825,
+      "reasoning_token_reporting_responses": 4000,
+      "positive_reasoning_token_responses": 3532,
+      "aggregate_reasoning_tokens": 133569,
+      "total_cost_usd": 21.22965,
+      "mean_cost_per_terminal_response_usd": 0.005307412
+    }
+  ],
+  "unavailableAnalyses": [
+    "expected-player forecasts",
+    "self-versus-crowd gaps",
+    "rationale analysis",
+    "causal direct-versus-reasoning effects"
+  ],
+  "interpretationBoundaries": [
+    "The original twelve-model panel remains frozen; the two-model extension is analyzed separately.",
+    "Both extension models required medium reasoning, so this is a standard model comparison rather than a reasoning treatment.",
+    "Predecessor comparisons also differ in provider, collection time, output contract, and reasoning requirement.",
+    "The frozen feature codebook is descriptive and does not establish a moral personality or psychometric trait.",
+    "Provider-reported reasoning tokens are operational measurements and are not comparable units of thought."
+  ]
+}

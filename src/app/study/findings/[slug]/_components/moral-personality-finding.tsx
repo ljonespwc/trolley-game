@@ -8,6 +8,7 @@ import type {
 
 import { ChartCaption } from "../../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../../_components/scenario-preview-link";
+import { StudyExtensionCallout } from "../../../_components/study-extension-callout";
 import { StudyStoryProgression } from "../../../_components/study-end-link";
 import styles from "./moral-personality-finding.module.css";
 
@@ -198,15 +199,37 @@ export function MoralPersonalityFinding({
               different instructions.
             </p>
           </div>
+
+          <StudyExtensionCallout
+            id="newer-model-profiles"
+            title="The two newer models developed different profiles too."
+            headingLevel="h3"
+            metrics={[
+              {
+                value: "81.4%",
+                label: "Relationship protection was Claude Fable 5.1’s strongest moral direction.",
+              },
+              {
+                value: "75.2%",
+                label: "Aggregate outcomes were GPT-6 Astra’s strongest moral direction.",
+              },
+            ]}
+          >
+            <p>
+              I applied the same ten-priority framework to Claude Fable 5.1 and GPT-6 Astra. Fable most often
+              protected relationships. Astra most often favored the larger overall result. Their profiles were
+              25.5 percentage points apart on average.
+            </p>
+          </StudyExtensionCallout>
         </section>
 
         <section className={styles.measurementSection} aria-labelledby="measurement-heading">
           <div className={styles.sectionIntro}>
-            <h2 id="measurement-heading">But the profile was built from overlapping evidence.</h2>
+            <h2 id="measurement-heading">How I built each model&apos;s moral profile.</h2>
             <p>
-              I mapped each dilemma to every moral priority it involved, including fairness, need, merit, and
-              self-protection. That captured more of each scenario, but it meant the categories overlapped.
-              Each priority drew on only {evidence.fewestDilemmasPerAxis} to {evidence.mostDilemmasPerAxis} dilemmas.
+              To build the profiles above, I tagged each dilemma with every moral priority it raised. A single
+              dilemma could count toward several priorities, so one answer could influence several parts of a
+              model&apos;s profile at once. Each priority was represented by {evidence.fewestDilemmasPerAxis} to {evidence.mostDilemmasPerAxis} of the twenty dilemmas. Here&apos;s how that worked in The Wallet.
             </p>
           </div>
 
@@ -246,14 +269,15 @@ export function MoralPersonalityFinding({
 
           <div className={styles.sectionReflection}>
             <p>
-              The Wallet counted toward seven priorities, and returning everything affected five categories
-              at once. All five labels may fit the choice, but repeating it doesn&apos;t independently
-              demonstrate five traits.
+              In The Wallet, returning everything counted toward five priorities: overall outcome, rights,
+              intervention, truth, and fairness. Choosing that answer repeatedly would raise a model&apos;s score in
+              all five categories. Those five signals still came from the same underlying choice.
             </p>
             <p>
-              The categories show how moral priorities overlap in these scenarios. They can&apos;t establish that
-              a model organizes morality the same way. I chose the questions and categories, so I helped shape
-              the profiles.
+              That&apos;s how to read these profiles: as comparisons made with one consistent framework. Every model
+              answered the same dilemmas and was scored using the same categories, so their differences are
+              meaningful within this test. The shape of each profile also reflects my decisions about which
+              priorities each dilemma represented.
             </p>
           </div>
         </section>

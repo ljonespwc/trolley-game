@@ -189,3 +189,28 @@ filter is a substantive terminal outcome rather than an operational failure.
 - A low-versus-high reasoning experiment.
 - Automatic revision or publication of existing findings, charts, stories, or
   model profiles.
+
+## Post-run analysis checkpoint
+
+The September 15 post-run sequence is complete through editorial assessment:
+
+1. **Local evidence archive:** Complete and verified. The timestamped package
+   is `runs/ai-trolley-fable-astra-choice-extension-v3/archives/2026-09-15T17-59-34-592Z`.
+   Its 26-file inventory totals 96,314,901 bytes. Every recorded size and
+   SHA-256 hash matched, every gzip stream tested successfully, and all three
+   archived SQLite databases returned `PRAGMA integrity_check = ok`.
+2. **Versioned analysis:** Complete in
+   `analysis/generated/fable-astra-extension-v1/` with a narrative summary in
+   `analysis/fable-astra-choice-extension-analysis-v1.md`.
+3. **Independent calculation validation:** Passed. The machine-readable result
+   is `analysis/generated/fable-astra-extension-v1/validation.json`.
+4. **Eight-story editorial impact assessment:** Complete in
+   `analysis/fable-astra-extension-editorial-impact.md`.
+5. **Public report layering:** Complete on the selected surfaces. The original
+   twelve-model findings remain intact, with the extension identified separately
+   on the Study homepage, Findings index, Frontier Four page, Methods page, and
+   the five stories the newer results could directly inform.
+
+The verified archive currently lives inside the local ignored run directory.
+An off-machine copy needs an explicitly selected destination; no remote target
+was inferred during this checkpoint.

@@ -1,0 +1,5 @@
+model_condition_id,display_name,mode,dilemmas,mean_majority_concentration_percent,mean_binary_entropy,mean_absolute_order_effect_pp
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,high_stakes,10,97.35,0.08999,0.5
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,social_stakes,10,97,0.109768,1.8
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,high_stakes,10,99.8,0.014144,0.2
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,social_stakes,10,93.775377,0.155727,8.491919

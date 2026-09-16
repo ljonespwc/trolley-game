@@ -1,0 +1,20 @@
+{
+  "validationVersion": 1,
+  "studyVersion": "ai-trolley-fable-astra-choice-extension-v3",
+  "passed": true,
+  "checks": {
+    "sourceHashesMatch": true,
+    "outputHashesMatch": true,
+    "sqliteIntegrity": "ok",
+    "choiceOnlyArm": true,
+    "terminalResponses": 8000,
+    "validResponses": 7998,
+    "refusals": 2,
+    "modelDilemmaCellsChecked": 40,
+    "exactOrderBalanceCells": 40,
+    "dilemmaIdsMatchFrozenAtlas": true,
+    "panelSensitivityRowsChecked": 20,
+    "predecessorSummariesChecked": 2,
+    "featureProfileRowsChecked": 20
+  }
+}

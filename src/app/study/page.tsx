@@ -6,12 +6,13 @@ import { Fragment } from "react";
 import { getCanonicalIntroduction, type StudyInlinePart } from "@/lib/study-source";
 import { createPublicMetadata } from "@/lib/site-metadata";
 
+import { StudyExtensionCallout } from "./_components/study-extension-callout";
 import styles from "./study.module.css";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "Do AIs Share a Moral Code? · The Trolley Game AI Study",
-  socialTitle: "Do AIs Share a Moral Code? I Prompted Them 70,720 Times to Find Out.",
-  description: "I put twelve leading AI models through twenty moral dilemmas to find out what each one protects when values collide.",
+  socialTitle: "Do AIs Share a Moral Code? I Prompted Them 78,720 Times to Find Out.",
+  description: "I put fourteen leading AI models through twenty moral dilemmas to find out what each one protects when values collide.",
   path: "/study",
   theme: "study",
   image: "/assets/scenarios/review/hs02-doctor-3a-v2.png",
@@ -36,8 +37,13 @@ export default function StudyPage() {
     <main id="study-content" className={styles.reportPage}>
       <div className={styles.introduction}>
         <header>
-          <h1>{introduction.headline}</h1>
-          <p className="dek">{introduction.deck}</p>
+          <h1>
+            Do AIs Share a Moral Code? I Prompted Them 78,720 Times to Find Out.
+          </h1>
+          <p className="dek">
+            I put <span className={styles.studyRevision}><del>twelve</del><ins>fourteen</ins></span> leading AI
+            models through twenty moral dilemmas to find out what each one protects when values collide.
+          </p>
         </header>
         <article>
           {introduction.sections.map((section, sectionIndex) => (
@@ -61,6 +67,19 @@ export default function StudyPage() {
             </section>
           ))}
         </article>
+
+        <StudyExtensionCallout
+          id="study-home-extension"
+          title="The study continued with two newer frontier models."
+          quiet
+        >
+          <p>
+            Just over three weeks after the original panel, I ran Claude Fable 5.1 and GPT-6 Astra through the
+            same twenty dilemmas. I kept the twelve-model report intact and added the newer results to the five
+            stories they could genuinely inform. <Link href="/study/findings">Explore the updated findings</Link> or
+            read the <Link href="/study/methods">extension method</Link>.
+          </p>
+        </StudyExtensionCallout>
       </div>
 
       <section className={styles.studyDoorways} aria-labelledby="study-doorways-title">

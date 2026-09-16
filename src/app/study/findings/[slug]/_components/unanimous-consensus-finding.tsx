@@ -8,6 +8,7 @@ import type {
 
 import { ChartCaption } from "../../../_components/chart-caption";
 import { ScenarioPreviewLink } from "../../../_components/scenario-preview-link";
+import { StudyExtensionCallout } from "../../../_components/study-extension-callout";
 import { StudyStoryProgression } from "../../../_components/study-end-link";
 import styles from "./unanimous-consensus-finding.module.css";
 
@@ -133,6 +134,18 @@ export function UnanimousConsensusFinding({
               Share of valid responses choosing the shared answer. Each model answered every dilemma 200 times.
             </ChartCaption>
           </figure>
+
+          <StudyExtensionCallout
+            id="newer-model-consensus"
+            title="The eight shared answers survived a newer-model check."
+            headingLevel="h3"
+          >
+            <p>
+              Claude Fable 5.1 and GPT-6 Astra chose the same majority side as the original twelve-model panel on
+              every one of these dilemmas. The original chart remains a twelve-model result; this extension shows
+              that its eight clearest points of agreement held with two newer models.
+            </p>
+          </StudyExtensionCallout>
         </section>
 
         <section className={styles.primaryContrastSection} aria-labelledby="primary-contrast-heading">

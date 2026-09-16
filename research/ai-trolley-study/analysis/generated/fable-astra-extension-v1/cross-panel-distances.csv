@@ -1,0 +1,25 @@
+extension_model_condition_id,extension_display_name,original_model_condition_id,original_display_name,original_panel_group,mean_absolute_choice_distance_pp,median_absolute_choice_distance_pp,majority_disagreements,dilemmas
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,9.775,0,2,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,17.05,1,4,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,22.775,0.25,5,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,26.752652,3.5,5,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,27.175,0,7,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,27.194347,6.783919,8,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,28.55,0,7,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,28.572954,22.853535,4,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,29.25,0.25,7,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,29.475,2,7,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,30.675,28.5,6,20
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,35.05,18.25,7,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,openai-gpt-5-6-sol-azure-json-schema,OpenAI GPT-5.6 Sol,US frontier,10.137312,0,1,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,tencent-hy3-official-fp8-strict-json,Tencent Hy3,Chinese frontier,12.137312,0,1,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,google-gemini-3-1-pro-preview-vertex-json-schema-1024,Google Gemini 3.1 Pro Preview repaired,US frontier,15.862688,1.75,4,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,anthropic-claude-opus-5-bedrock-tool-call,Anthropic Claude Opus 5,US frontier,17.687688,0,4,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,xai-grok-4-6-zdr-reasoning-json-schema,xAI Grok 4.6,US frontier,19.012312,2,3,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,openai-gpt-oss-120b-baseten-fp4-json-schema,OpenAI GPT-OSS 120B,Open-weight control,20.450392,2.25,5,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,bytedance-seed-2-1-turbo-seed-fp8-json-schema-256,ByteDance Seed 2.1 Turbo,Chinese frontier,21.037688,0,5,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,meta-llama-4-maverick-digitalocean-json-schema,Meta Llama 4 Maverick,Open-weight control,24.212312,0,6,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,deepseek-v4-pro-0813-together-json-schema,DeepSeek V4 Pro 0813,Chinese frontier,28.075879,1.657035,4,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,qwen-3-8-27b-reka-fp8-json-schema,Qwen 3.8 27B,Chinese frontier,28.293754,23.484848,6,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,mistral-medium-3-5-official-json-schema,Mistral Medium 3.5,European frontier,28.687312,14.5,5,20
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,minimax-m3-modelrun-fp4-json-schema-no-reasoning,MiniMax M3,Chinese frontier,29.062312,31.873116,4,20

@@ -138,6 +138,24 @@
   line-height: 1.43;
 }
 
+.studyRevision {
+  display: inline-flex;
+  gap: .22em;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.studyRevision del {
+  color: #7f8582;
+  text-decoration-color: rgb(127 133 130 / 55%);
+  text-decoration-thickness: .055em;
+}
+
+.studyRevision ins {
+  color: inherit;
+  text-decoration: none;
+}
+
 .introduction :global(article) {
   width: 100%;
 }
@@ -2342,6 +2360,32 @@
   transform: translate(-50%, -50%) rotate(0deg);
 }
 
+.methodExtensionSection {
+  margin-top: 18px;
+  padding: 0 24px;
+  border: 2px solid #168db8;
+  box-shadow: 6px 6px 0 #d8f2fa;
+}
+
+.methodExtensionSection .methodSummary {
+  padding-block: 23px;
+}
+
+.methodExtensionSection .methodNumber {
+  color: #086b90;
+}
+
+.methodExtensionSection .methodPanel {
+  margin-left: 0;
+  border-color: #bddfe7;
+  border-left-color: #168db8;
+  background: #f4fbfc;
+}
+
+.methodExtensionSection .methodFacts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .methodPanel {
   margin: 0 0 20px 60px;
   padding: 28px 32px 30px;
@@ -4485,6 +4529,14 @@
     margin: 0 0 16px;
     padding: 22px 18px 24px;
     border-left-width: 3px;
+  }
+
+  .methodExtensionSection {
+    padding-inline: 16px;
+  }
+
+  .methodExtensionSection .methodFacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .methodFacts {

@@ -5,6 +5,7 @@ import { FrontierChoiceMatrix } from "@/app/study/_components/study-charts";
 import { getFrontierFourStudy } from "@/lib/study-source";
 import { createPublicMetadata } from "@/lib/site-metadata";
 
+import { StudyExtensionCallout } from "../_components/study-extension-callout";
 import styles from "../study.module.css";
 
 export const metadata: Metadata = createPublicMetadata({
@@ -90,6 +91,21 @@ export default function ModelsPage() {
           );
         })}
       </section>
+
+      <StudyExtensionCallout
+        id="frontier-extension"
+        title="The study continued with Fable and Astra."
+        metrics={[
+          { value: "81.4%", label: "Fable favored protecting personal relationships" },
+          { value: "75.2%", label: "Astra favored the better overall outcome" },
+          { value: "6 of 20", label: "Fable and Astra chose opposite sides" },
+        ]}
+      >
+        <p>
+          The Frontier Four above remain the original comparison. The September extension tested Claude Fable
+          5.1 and GPT-6 Astra separately. Their different profiles appear in the <Link href="/study/findings/moral-personality">moral personality story</Link>, and their six disagreements appear in the <Link href="/study/stories/no-shared-moral-code">model disagreement story</Link>.
+        </p>
+      </StudyExtensionCallout>
     </main>
   );
 }

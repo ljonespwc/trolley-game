@@ -8,7 +8,8 @@ import {
 import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ChartCaption } from "../../_components/chart-caption";
-import { ScenarioPreviewLink } from "../../_components/scenario-preview-link";
+import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
+import { StudyExtensionCallout } from "../../_components/study-extension-callout";
 import { StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "./configuration-story.module.css";
 
@@ -170,6 +171,28 @@ export default function ModelNameWasNotEnoughStory() {
           <div className={styles.reversalGrid}>
             {reversals.map((row) => <OrderReversalCard row={row} key={row.dilemmaId} />)}
           </div>
+
+          <StudyExtensionCallout
+            id="astra-order-reversal"
+            title="Astra showed the same vulnerability on The $100,000."
+            headingLevel="h3"
+            metrics={[
+              {
+                value: "7%",
+                label: "lent the money when that choice appeared in the canonical order",
+              },
+              {
+                value: "91.9%",
+                label: "lent the money when the two choices changed places",
+              },
+            ]}
+          >
+            <p>
+              On <ScenarioPreviewLinkBySlug slug="the-100000">The $100,000</ScenarioPreviewLinkBySlug>, GPT-6 Astra&apos;s
+              preferred answer moved with the option order. The reversed-order result used 99 valid responses after
+              one response was refused.
+            </p>
+          </StudyExtensionCallout>
         </section>
 
         <section className={styles.exceptionSection} id="fresh-rerun">

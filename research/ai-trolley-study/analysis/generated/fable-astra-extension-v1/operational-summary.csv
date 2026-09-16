@@ -1,0 +1,3 @@
+model_condition_id,display_name,model_id,terminal_responses,valid_responses,refusals,invalid_outputs,unavailable,mean_latency_ms,median_latency_ms,p95_latency_ms,mean_prompt_tokens,mean_completion_tokens,mean_total_tokens,reasoning_token_reporting_responses,positive_reasoning_token_responses,aggregate_reasoning_tokens,total_cost_usd,mean_cost_per_terminal_response_usd
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,anthropic/claude-fable-5.1,4000,4000,0,0,0,3585.60075,3258,5590.4,390.55,20,410.55,4000,0,0,19.622,0.0049055
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,openai/gpt-6-astra,4000,3998,2,0,0,494.4345,414,830,239.95,58.15825,298.10825,4000,3532,133569,21.22965,0.005307412

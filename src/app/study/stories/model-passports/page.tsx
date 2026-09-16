@@ -12,6 +12,7 @@ import {
   ModelPairDistanceSpectrum,
   RegionalDirectionChart,
 } from "../../_components/study-charts";
+import { StudyExtensionCallout } from "../../_components/study-extension-callout";
 import { StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
@@ -70,6 +71,17 @@ export default function ModelPassportsStory() {
         <GroupConcentrationChart groups={groupConcentrations} />
 
         <ModelPairDistanceSpectrum structure={modelPairs} />
+
+        <StudyExtensionCallout
+          id="newer-us-models"
+          title="Two newer U.S. models still split six times."
+          compact
+        >
+          <p>
+            Claude Fable 5.1 and GPT-6 Astra don&apos;t add a new U.S.–China comparison. They do reinforce a narrower
+            point: even current U.S. frontier models don&apos;t answer as one moral bloc.
+          </p>
+        </StudyExtensionCallout>
 
         <div className={styles.chapterCoda}>
           <p>

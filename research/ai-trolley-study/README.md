@@ -135,8 +135,7 @@ flat JSON-object instruction. It passed 8/8 requests across both models, both
 dilemmas, and both option orders for $0.035280. Every response matched the
 frozen schema and expected model/provider identity, included usage, and stayed
 below the per-response cost ceiling. The compatibility gate is now locked
-against accidental repetition. The remaining 7,992 requests still require
-explicit full-run authorization.
+against accidental repetition.
 
 The authorized v3 extension then completed all 8,000 terminal responses for
 $40.851650. It contains 7,998 valid choices and two GPT-6 Astra content-filter
@@ -161,6 +160,20 @@ It covers both models, one High Stakes dilemma, one Social Stakes dilemma, and
 both option orders. The v3 gate passed
 `study:ai:fable-astra:gate:audit`; the full extension passed
 `study:ai:fable-astra:audit`.
+
+Archive, analyze, and independently validate the completed extension:
+
+```sh
+pnpm study:ai:fable-astra:archive
+pnpm study:ai:fable-astra:analyze
+pnpm study:ai:fable-astra:validate-analysis
+```
+
+The versioned analysis package is written to
+`analysis/generated/fable-astra-extension-v1/`. The narrative analysis and
+story-by-story editorial assessment are
+`analysis/fable-astra-choice-extension-analysis-v1.md` and
+`analysis/fable-astra-extension-editorial-impact.md`.
 
 ## Commands
 

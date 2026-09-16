@@ -1,0 +1,3 @@
+model_condition_id,display_name,model_id,panel_group,dilemmas,exact_unanimous_cells,cells_at_least_95_percent,cells_at_least_90_percent,near_even_cells_40_to_60_percent_a,mean_option_a_percent,mean_majority_concentration_percent,mean_binary_entropy,mean_reported_confidence,mean_absolute_order_effect_pp,order_effects_at_least_10_pp,order_effects_at_least_25_pp,order_majority_changes,refusals
+anthropic-claude-fable-5-1-azure-strict-json-medium-reasoning,Anthropic Claude Fable 5.1,anthropic/claude-fable-5.1,US frontier,20,16,18,18,0,44.675,97.175,0.099879,67.785,1.15,1,0,0,0
+openai-gpt-6-astra-azure-json-schema-medium-reasoning,OpenAI GPT-6 Astra,openai/gpt-6-astra,US frontier,20,17,18,18,1,38.212312,96.787688,0.084936,87.653338,4.34596,1,1,1,2

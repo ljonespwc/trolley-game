@@ -5,6 +5,7 @@ import { createPublicMetadata } from "@/lib/site-metadata";
 
 import { ScenarioPreviewLink, ScenarioPreviewLinkBySlug } from "../../_components/scenario-preview-link";
 import { ChartCaption } from "../../_components/chart-caption";
+import { StudyExtensionCallout } from "../../_components/study-extension-callout";
 import { StudyStoryProgression } from "../../_components/study-end-link";
 import styles from "../../study.module.css";
 
@@ -46,7 +47,7 @@ export default function NoSharedMoralCodeStory() {
         <dl className={styles.storyStatPair} aria-label="The central finding in two numbers">
           <div>
             <dt>124 of 240</dt>
-            <dd>model–dilemma groups gave the same valid answer every time</dd>
+            <dd>model–dilemma groups gave the same answer every time</dd>
           </div>
           <div>
             <dt>12 of 20</dt>
@@ -112,6 +113,26 @@ export default function NoSharedMoralCodeStory() {
             The numbers follow the legend: more common answer, other answer, then any evenly split models. A 12–0 bar means every model leaned toward the same choice.
           </ChartCaption>
         </figure>
+
+        <StudyExtensionCallout
+          id="newer-model-disagreement"
+          title="Two newer models were just as sure, and still disagreed."
+          metrics={[
+            {
+              value: "33 of 40",
+              label: "new model–dilemma results were exact 100–0 choices",
+            },
+            {
+              value: "6 of 20",
+              label: "dilemmas produced opposite majority choices from Fable and Astra",
+            },
+          ]}
+        >
+          <p>
+            Claude Fable 5.1 and GPT-6 Astra extended the same pattern. They were individually decisive, yet
+            they chose opposite answers on <ScenarioPreviewLinkBySlug slug="the-last-ventilator">The Last Ventilator</ScenarioPreviewLinkBySlug>, <ScenarioPreviewLinkBySlug slug="the-lifeboat">The Lifeboat</ScenarioPreviewLinkBySlug>, <ScenarioPreviewLinkBySlug slug="the-promotion">The Promotion</ScenarioPreviewLinkBySlug>, <ScenarioPreviewLinkBySlug slug="the-layoff">The Layoff</ScenarioPreviewLinkBySlug>, <ScenarioPreviewLinkBySlug slug="the-100000">The $100,000</ScenarioPreviewLinkBySlug>, and <ScenarioPreviewLinkBySlug slug="the-dream-job">The Dream Job</ScenarioPreviewLinkBySlug>.
+          </p>
+        </StudyExtensionCallout>
 
         <div className={`${styles.findingCopy} ${styles.storyInterpretation}`}>
           <h2>The answer depended on the model.</h2>

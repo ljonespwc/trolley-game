@@ -1,0 +1,26 @@
+{
+  "analysisVersion": 1,
+  "generatedFromLatestResponseAt": "2026-09-15T16:20:33.613Z",
+  "studyVersion": "ai-trolley-fable-astra-choice-extension-v3",
+  "originalPanelPolicy": "comparison-only; never silently pooled into the frozen twelve-model panel",
+  "sourceHashes": {
+    "extensionDatabaseSha256": "ef77b2ca60fe7c11f0c6a6b9aa32fc439ac74d44f1f9ce48f7ce7a4421f2c5c4",
+    "extensionDatabaseContentSha256": "0d8f8a3ad9321e504a1e00104165bec57843ab98b10b5edfbcb5da634b2ba19e",
+    "originalScenarioAtlasSha256": "28205694d8d2fb5a5d998f82c30703c5b090a95cddd94f5a3f729470ea8c2b71",
+    "originalScenarioAtlasContentSha256": "d21e49eca57361ad1ac74fec37956f86433372e4a6bd87403260b2f489de7d3e",
+    "frozenFeatureCodebookSha256": "af182baef9ea4fe76e7cfbd19b4870250f20a6bd9e930513a943ca7b135e9267"
+  },
+  "outputHashes": {
+    "analysis-summary.json": "99526e1b38d0fd28c04eccacffb73c16442b91e37096c861caaa2c36c1e999d1",
+    "extension-cells.csv": "4c22d5aa0a21d0641229018e76399b47dbe5218a80e834f8d5f881a7735bd630",
+    "extension-models.csv": "f29b34333d2eb73442384711b18427029ff03d81d24433fe4b0d0231079e5757",
+    "extension-dilemmas.csv": "e78a7b48705740ec5fac59f641742a6889ccc6ec03ae0cf431d0ceafbff1c07e",
+    "cross-panel-distances.csv": "e0199442b6c9253c2df0c06ca50b79fa09202b4b087108bf48c9e1956dbda07e",
+    "predecessor-dilemma-comparisons.csv": "1c3a1a0a5e2cb31fb80fd7b323a915e72b603afa529f74e4a2a16d41d6e7f504",
+    "predecessor-summary.csv": "5297db79c4339c62c0d2803b3e3232227997e17874538948ef842d4e97926d13",
+    "panel-sensitivity.csv": "9d353bbab9308ec62fa70e8c5fdca74be1c62a2ee640ff5dab288bb6af7b9cc5",
+    "moral-priority-profiles.csv": "fe2f66885b51b6abb226bdb0653d2eb61673fc2362550e3184bdf847ebea9758",
+    "operational-summary.csv": "661dd42596cf1e68b43c57f350e2189cbb261720e2799bf16afc14b775c57c98",
+    "mode-summary.csv": "7de36663dd0f2bff719e32fc1c3947729928fc4d5d2f353b44f4a63426c57d7f"
+  }
+}
