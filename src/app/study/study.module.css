@@ -3780,6 +3780,81 @@
   text-align: right;
 }
 
+@media (min-width: 761px) and (max-width: 950px) {
+  .forecastSimilarity,
+  .moralDirectionRow,
+  .forecastDilemma {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .forecastSimilarity > p {
+    grid-column: 1;
+    margin: -8px 24px 0;
+  }
+
+  .forecastDilemma header {
+    grid-row: auto;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 850px) {
+  .regionalGapScale {
+    display: none;
+  }
+
+  .modelPairScale {
+    display: none;
+  }
+
+  .regionalGapRows {
+    margin-top: 18px;
+  }
+
+  .modelPairRows {
+    margin-top: 26px;
+  }
+
+  .regionalGapRow,
+  .fingerprintRow,
+  .modelPairRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .regionalGapRow {
+    gap: 8px 14px;
+    padding: 12px 0;
+  }
+
+  .regionalGapTrack,
+  .fingerprintTrack,
+  .modelPairTrack {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .regionalGapRow > strong,
+  .fingerprintRow > strong,
+  .modelPairRow > b {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .modelPairRow {
+    gap: 11px 14px;
+    padding: 18px 0;
+  }
+
+  .fingerprintRow {
+    gap: 7px 12px;
+    padding: 4px 0;
+  }
+
+  .fingerprintRow > strong {
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+
 @media (max-width: 760px) {
   .studyNav,
   .findingsPreview {
