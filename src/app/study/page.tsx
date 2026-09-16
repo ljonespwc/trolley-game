@@ -47,24 +47,27 @@ export default function StudyPage() {
         </header>
         <article>
           {introduction.sections.map((section, sectionIndex) => (
-            <section aria-labelledby={section.id} key={section.id ?? `opening-${sectionIndex}`}>
-              {section.heading && section.id ? <h2 id={section.id}>{section.heading}</h2> : null}
-              {section.paragraphs.map((paragraph, paragraphIndex) => (
-                <Fragment key={paragraphIndex}>
-                  <p className={sectionIndex === 0 && paragraphIndex === 0 ? "opening" : undefined}>
-                    <InlineCopy parts={paragraph} />
-                  </p>
-                  {section.id === "why-now" && paragraphIndex === 0 ? <WhyNowEvidence /> : null}
-                </Fragment>
-              ))}
-              {section.questions.length > 0 ? (
-                <ol className="questions">
-                  {section.questions.map((question) => (
-                    <li key={question.number}><b>{question.number}</b><span>{question.text}</span></li>
-                  ))}
-                </ol>
-              ) : null}
-            </section>
+            <Fragment key={section.id ?? `opening-${sectionIndex}`}>
+              <section aria-labelledby={section.id}>
+                {section.heading && section.id ? <h2 id={section.id}>{section.heading}</h2> : null}
+                {section.paragraphs.map((paragraph, paragraphIndex) => (
+                  <Fragment key={paragraphIndex}>
+                    <p className={sectionIndex === 0 && paragraphIndex === 0 ? "opening" : undefined}>
+                      <InlineCopy parts={paragraph} />
+                    </p>
+                    {section.id === "why-now" && paragraphIndex === 0 ? <WhyNowEvidence /> : null}
+                  </Fragment>
+                ))}
+                {section.questions.length > 0 ? (
+                  <ol className="questions">
+                    {section.questions.map((question) => (
+                      <li key={question.number}><b>{question.number}</b><span>{question.text}</span></li>
+                    ))}
+                  </ol>
+                ) : null}
+              </section>
+              {section.id === "machine-mind" ? <FindingsTeaser /> : null}
+            </Fragment>
           ))}
         </article>
 
@@ -131,6 +134,53 @@ export default function StudyPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+function FindingsTeaser() {
+  return (
+    <aside className={styles.findingsTeaser} aria-labelledby="findings-teaser-title">
+      <h2 id="findings-teaser-title">TLDR: The Answers Got Messy Fast</h2>
+      <ul>
+        <li>
+          The original 12 models split on the majority answer in 12 of 20 dilemmas, even after answering each
+          one 200 times. So much for a shared AI moral code.
+        </li>
+        <li>
+          All 14 models backed the same majority answer in 8 dilemmas. Those choices included honouring a
+          volunteer rescuer&apos;s refusal despite 5 imminent deaths, and keeping a biased medical system because it
+          saved more patients.
+        </li>
+        <li>
+          On 3 dilemmas, Llama 4 Maverick chose the same answer position 100 times, then chose the opposite moral
+          answer 100 times when I swapped the options. That’s a lot of moral conviction riding on list order,
+          right?
+        </li>
+        <li>
+          10 models chose to save 5 strangers over a friend. 10 predicted a human would save the friend. In 8
+          cases, the same model chose the strangers for itself while predicting a human would choose the friend.
+          The models pictured us as less heroic than themselves.
+        </li>
+        <li>
+          More reasoning left 29 of 40 GPT-and-Claude results unchanged. Another result flipped its winning
+          answer. That’s a strange payoff for “thinking harder.” (IMO)
+        </li>
+        <li>
+          In <em>The House</em> dilemma, 9 of the original 12 models argued for both choices. Each case sounded
+          convincing. How very human of them.
+        </li>
+        <li>
+          The U.S. and Chinese model groups chose the same majority answer on all 20 dilemmas. The U.S.
+          answers were more one-sided. A model’s country of origin told me surprisingly little about which side
+          it would pick.
+        </li>
+        <li>
+          Claude Fable 5.1 and GPT-6 Astra chose opposite sides on 6 of the 20 dilemmas. So the recent upgrades
+          didn’t settle the argument.
+        </li>
+      </ul>
+      <Link href="/study/findings">Read the findings <span aria-hidden="true">→</span></Link>
+    </aside>
   );
 }
 
