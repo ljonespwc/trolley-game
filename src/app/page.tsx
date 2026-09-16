@@ -100,9 +100,9 @@ export default async function Home() {
         <section className={styles.homeStudyGateway} aria-labelledby="home-study-title">
           <div className={styles.homeStudyCopy}>
             <p>The Trolley Game AI Study</p>
-            <h2 id="home-study-title">What happens when twelve AIs face the same impossible choices?</h2>
+            <h2 id="home-study-title">What happens when fourteen AIs face the same impossible choices?</h2>
             <p>
-              We asked twelve leading models to answer these twenty moral dilemmas hundreds of times. Their choices revealed
+              We asked fourteen leading models to answer these twenty moral dilemmas hundreds of times. Their choices revealed
               sharp disagreements, surprising alliances, and assumptions about what people would do under pressure.
             </p>
             <Link href="/study">Explore the study <span aria-hidden="true">→</span></Link>
