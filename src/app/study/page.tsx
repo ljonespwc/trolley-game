@@ -41,8 +41,8 @@ export default function StudyPage() {
             Do AIs Share a Moral Code? I Prompted Them 78,720 Times to Find Out.
           </h1>
           <p className="dek">
-            I put <span className={styles.studyRevision}><del>twelve</del><ins>fourteen</ins></span> leading AI
-            models through twenty moral dilemmas to find out what each one protects when values collide.
+            I gave <span className={styles.studyRevision}><del>twelve</del><ins>fourteen</ins></span> leading AI
+            models twenty twists on the trolley problem to see what each one protects when values collide.
           </p>
         </header>
         <article>
